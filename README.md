@@ -37,12 +37,23 @@ The regular right action checks the order of composition. This is not a
 construction of the geometric spectral action, and does not identify
 the geometric left action with the right-action convention.
 
+## Left-action adapter
+
+[GLC1LeftOrbit.lean](GLC1LeftOrbit.lean) uses Mathlib's monoidal opposite
+to model a genuine ordinary left action. It reverses tensor order but
+not arrows, so acting by s ⊗ t acts by t first, then s; no braiding is
+assumed. The module checks spectral naturality, associativity and both
+unit laws, tests the order on the regular action, and passes the left
+orbit to the conditional coarse normalization. This still assumes an
+action and representability; it does not construct their geometric or
+DG versions.
+
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite # optional
 sh check.sh
 ```
 
@@ -52,8 +63,8 @@ tracks the proof and parallel work packages.
 
 ## Next milestones
 
-1. Relate the ordinary right-action model to the symmetric spectral action
-   without dropping its enriched module-functor structure.
+1. Specify the enrichment and the comparison with the actual symmetric
+   spectral action; the ordinary left-action adapter alone does not give it.
 2. Set up the enriched adjunction and its geometric inputs: half-twisted
    D-modules, derived LocSys, and the vacuum Poincaré object.
 3. Track GLC I Theorem 1.6.2, the eventual coconnectivity estimate on compact

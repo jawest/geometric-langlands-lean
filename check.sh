@@ -5,7 +5,7 @@ lake build
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 cat > "$tmp/Audit.lean" <<'LEAN'
-import GLC1MonoidalOrbit
+import GLC1LeftOrbit
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -20,6 +20,14 @@ set_option warningAsError true
 #print axioms GLC1.orbitTensorIso_associativity
 #print axioms GLC1.orbitTensorIso_left_unit
 #print axioms GLC1.orbitTensorIso_right_unit
+#print axioms GLC1.leftOrbit
+#print axioms GLC1.leftOrbitUnit
+#print axioms GLC1.leftOrbitTensorIso
+#print axioms GLC1.leftOrbitTensorIso_spectral_naturality
+#print axioms GLC1.leftOrbitTensorIso_associativity
+#print axioms GLC1.leftOrbitTensorIso_left_unit
+#print axioms GLC1.leftOrbitTensorIso_right_unit
+#print axioms GLC1.leftCoarseNormalization
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -44,6 +52,14 @@ expected = {
     "GLC1.orbitTensorIso_associativity",
     "GLC1.orbitTensorIso_left_unit",
     "GLC1.orbitTensorIso_right_unit",
+    "GLC1.leftOrbit",
+    "GLC1.leftOrbitUnit",
+    "GLC1.leftOrbitTensorIso",
+    "GLC1.leftOrbitTensorIso_spectral_naturality",
+    "GLC1.leftOrbitTensorIso_associativity",
+    "GLC1.leftOrbitTensorIso_left_unit",
+    "GLC1.leftOrbitTensorIso_right_unit",
+    "GLC1.leftCoarseNormalization",
 }
 seen = {}
 for line in open(sys.argv[1]):

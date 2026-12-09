@@ -32,7 +32,8 @@ L_G ──┬─ critical-level FLE and localization comparison      [II]
 
 The ordinary orbit construction and tensor laws are checked in
 [GLC1Orbit.lean](GLC1Orbit.lean) and
-[GLC1MonoidalOrbit.lean](GLC1MonoidalOrbit.lean). The
+[GLC1MonoidalOrbit.lean](GLC1MonoidalOrbit.lean), with the left-action
+adapter in [GLC1LeftOrbit.lean](GLC1LeftOrbit.lean). The
 [coarse adjunction and normalization](GLC1Coarse.lean) are checked
 **conditionally** on representability. These are the ordinary Hom-set
 calculations in I §1.4, not the DG categories or the derived mapping
@@ -57,7 +58,7 @@ can then make progress without editing each other's files.
 
 | Work package | First deliverable | What it must not claim |
 |---|---|---|
-| **Categorical core** | Use Mathlib's monoidal opposite (reverse tensor order, not arrows) for the genuine left action. Test the order independently of the optional braided comparison; then isolate what enrichment and presentability must add beyond the ordinary orbit. | An ordinary natural isomorphism is not a DG equivalence. |
+| **Categorical core** | The monoidal-opposite left action and its order test are checked. Specify the enriched comparison with the actual spectral action; then isolate what enrichment and presentability must add beyond the ordinary orbit. | An ordinary natural isomorphism is not a DG equivalence. |
 | **Automorphic geometry** | State Bun_G and the Hecke and parabolic correspondences with their projections, then check functor variance and a torus example. Record the half-twist and Whittaker inputs separately. | A moduli functor of isomorphism classes is not the stack and loses stabilizers. |
 | **Spectral geometry** | Specify derived LocSys, irreducible/reducible loci, and the bounded coarsening comparison as separate interfaces. Use the torus zero-section calculation as a first test. | QCoh on an underived moduli space is not IndCoh with nilpotent singular support. |
 | **Proof assembly / simplification** | Extract precise hypotheses of the Barr–Beck reduction and unit comparison from V §1, keeping the reducible and irreducible inputs separate. As a small separate Lean target, prove the endpoint criterion: an invertible unit and a conservative right adjoint imply equivalence, by a triangle identity and reflection of isomorphisms. Compare where II and III really enter IV. | A checked formally conditional assembly leaves every open input open. |
