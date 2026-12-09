@@ -47,7 +47,8 @@ sh check.sh
 ```
 
 See [verification notes](CHECKS.md) for what the checks establish and
-[reuse decisions](REUSE.md) for source provenance.
+[reuse decisions](REUSE.md) for source provenance. The [dependency map](DEPENDENCIES.md)
+tracks the proof and parallel work packages.
 
 ## Next milestones
 
