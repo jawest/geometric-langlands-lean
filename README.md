@@ -20,12 +20,29 @@ encode mapping complexes, higher coherence, continuity, QCoh-linearity, or
 nilpotent singular support. The earlier dependency-free calculation is retained
 as an [example](examples/Standalone.lean), not as a required library.
 
+## Second milestone: the orbit of the vacuum
+
+[GLC1Orbit.lean](GLC1Orbit.lean) constructs the ordinary orbit functor
+by evaluating a supplied action at the vacuum. It proves functoriality
+in the vacuum, derives the unit identification from the action's
+unitor, and composes that with the coarse-adjoint construction.
+Representability is still an explicit input.
+
+[GLC1MonoidalOrbit.lean](GLC1MonoidalOrbit.lean) connects the construction
+to Mathlib's strong monoidal functors into the category of endofunctors.
+Mathlib's composition order gives a **right** action: acting by
+s ⊗ t acts by s first, then t. The tensor comparison is natural in the vacuum and spectral variables;
+its associativity and unit laws follow from the monoidal functor axioms.
+The regular right action checks the order of composition. This is not a
+construction of the geometric spectral action, and does not identify
+the geometric left action with the right-action convention.
+
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Adjunction.Basic # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End # optional
 sh check.sh
 ```
 
@@ -34,8 +51,8 @@ See [verification notes](CHECKS.md) for what the checks establish and
 
 ## Next milestones
 
-1. Construct the orbit functor from a categorical action and identify its
-   value at the unit. Keep this separate from constructing the spectral action.
+1. Relate the ordinary right-action model to the symmetric spectral action
+   without dropping its enriched module-functor structure.
 2. Set up the enriched adjunction and its geometric inputs: half-twisted
    D-modules, derived LocSys, and the vacuum Poincaré object.
 3. Track GLC I Theorem 1.6.2, the eventual coconnectivity estimate on compact

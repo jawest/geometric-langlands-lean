@@ -1,6 +1,6 @@
 name = "geometric-langlands-lean"
 version = "0.1.0"
-defaultTargets = ["GLC1Coarse"]
+defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit"]
 
 [[lean_lib]]
 name = "GLC1Coarse"
@@ -9,3 +9,9 @@ name = "GLC1Coarse"
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.19.0"
+
+[[lean_lib]]
+name = "GLC1Orbit"
+
+[[lean_lib]]
+name = "GLC1MonoidalOrbit"

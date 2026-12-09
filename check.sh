@@ -1,16 +1,25 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-lake build GLC1Coarse
+lake build
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 cat > "$tmp/Audit.lean" <<'LEAN'
-import GLC1Coarse
+import GLC1MonoidalOrbit
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
+#print axioms GLC1.UnitalAction.orbitFamily
+#print axioms GLC1.UnitalAction.orbitUnit_naturality
+#print axioms GLC1.UnitalAction.coarseNormalization
+#print axioms GLC1.UnitalAction.ofMonoidal
+#print axioms GLC1.orbitTensorIso_naturality
+#print axioms GLC1.orbitTensorIso_spectral_naturality
+#print axioms GLC1.orbitTensorIso_associativity
+#print axioms GLC1.orbitTensorIso_left_unit
+#print axioms GLC1.orbitTensorIso_right_unit
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -26,7 +35,16 @@ import re
 import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-expected = {"GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization"}
+expected = {
+    "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
+    "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
+    "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",
+    "GLC1.orbitTensorIso_naturality",
+    "GLC1.orbitTensorIso_spectral_naturality",
+    "GLC1.orbitTensorIso_associativity",
+    "GLC1.orbitTensorIso_left_unit",
+    "GLC1.orbitTensorIso_right_unit",
+}
 seen = {}
 for line in open(sys.argv[1]):
     line = line.strip()
