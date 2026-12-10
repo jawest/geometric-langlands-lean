@@ -38,6 +38,11 @@ adapter in [GLC1LeftOrbit.lean](GLC1LeftOrbit.lean). The
 **conditionally** on representability. These are the ordinary Hom-set
 calculations in I §1.4, not the DG categories or the derived mapping
 identity. Every geometric box above remains open here.
+The final arrow has a checked ordinary-category counterpart in
+[GLCEndpoint.lean](GLCEndpoint.lean): given the left adjoint of the lifted
+functor, conservativity and an invertible **adjunction** unit suffice
+(GLC V §1.1.4). The passage from the algebra unit to the adjunction unit,
+using the tensor description, is not checked by this module.
 
 ### Paper-level checkpoints
 
@@ -61,7 +66,7 @@ can then make progress without editing each other's files.
 | **Categorical core** | The monoidal-opposite left action and its order test are checked. Specify the enriched comparison with the actual spectral action; then isolate what enrichment and presentability must add beyond the ordinary orbit. | An ordinary natural isomorphism is not a DG equivalence. |
 | **Automorphic geometry** | State Bun_G and the Hecke and parabolic correspondences with their projections, then check functor variance and a torus example. Record the half-twist and Whittaker inputs separately. | A moduli functor of isomorphism classes is not the stack and loses stabilizers. |
 | **Spectral geometry** | Specify derived LocSys, irreducible/reducible loci, and the bounded coarsening comparison as separate interfaces. Use the torus zero-section calculation as a first test. | QCoh on an underived moduli space is not IndCoh with nilpotent singular support. |
-| **Proof assembly / simplification** | Extract precise hypotheses of the Barr–Beck reduction and unit comparison from V §1, keeping the reducible and irreducible inputs separate. As a small separate Lean target, prove the endpoint criterion: an invertible unit and a conservative right adjoint imply equivalence, by a triangle identity and reflection of isomorphisms. Compare where II and III really enter IV. | A checked formally conditional assembly leaves every open input open. |
+| **Proof assembly / simplification** | Extract precise hypotheses of the Barr–Beck reduction and unit comparison from V §1, keeping the reducible and irreducible inputs separate. The ordinary endpoint criterion is checked: an invertible adjunction unit and a conservative right adjoint imply equivalence. Next, isolate how the algebra unit induces the adjunction unit. Compare where II and III really enter IV. | A checked formally conditional assembly leaves every open input open. |
 | **Verification** | Maintain statement/proof status, pin imports, and independently audit core declarations against [CHECKS.md](CHECKS.md). | Green builds and standard axioms alone do not ensure faithful geometric statements. |
 
 The likely critical path is the shared enriched category and stack

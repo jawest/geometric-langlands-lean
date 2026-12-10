@@ -48,6 +48,23 @@ orbit to the conditional coarse normalization. This still assumes an
 action and representability; it does not construct their geometric or
 DG versions.
 
+## Categorical endpoint
+
+[GLCEndpoint.lean](GLCEndpoint.lean) checks the ordinary-category
+counterpart of [GLC V §1.1.4](https://arxiv.org/html/2409.09856#S1.SS1):
+if the right adjoint reflects isomorphisms and the adjunction unit is
+invertible, the adjunction is an equivalence. The triangle identity
+makes the image of the counit invertible, so conservativity makes the
+counit invertible. The forward functor of the resulting
+automorphic-to-spectral equivalence is definitionally the supplied right
+adjoint. Here this models the adjunction with the **lifted** functor as
+right adjoint, not the coarse adjunction of GLC I. The proof does not
+construct either geometric adjoint or prove conservativity, nor does it
+identify the adjunction unit with the algebra unit or prove multiplicity
+one. No monadicity is needed for this final step once the adjunction
+unit is known to be invertible; this does not replace the geometric
+work that proves it.
+
 ## Build
 
 With Elan installed, run:
