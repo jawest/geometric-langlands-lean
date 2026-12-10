@@ -7,6 +7,7 @@ trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 cat > "$tmp/Audit.lean" <<'LEAN'
 import GLC1LeftOrbit
 import GLCEndpoint
+import GLC1CompactLift
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -32,6 +33,10 @@ set_option warningAsError true
 #print axioms GLCEndpoint.counit_isIso_of_unit
 #print axioms GLCEndpoint.equivalenceOfUnit
 #print axioms GLCEndpoint.spectralEquivalence
+#print axioms GLC1.CompactLift.boundedLift
+#print axioms GLC1.CompactLift.lift
+#print axioms GLC1.CompactLift.comparison
+#print axioms GLC1.CompactLift.boundedLiftIso
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -67,6 +72,10 @@ expected = {
     "GLCEndpoint.counit_isIso_of_unit",
     "GLCEndpoint.equivalenceOfUnit",
     "GLCEndpoint.spectralEquivalence",
+    "GLC1.CompactLift.boundedLift",
+    "GLC1.CompactLift.lift",
+    "GLC1.CompactLift.comparison",
+    "GLC1.CompactLift.boundedLiftIso",
 }
 seen = {}
 for line in open(sys.argv[1]):

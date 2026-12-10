@@ -38,6 +38,9 @@ adapter in [GLC1LeftOrbit.lean](GLC1LeftOrbit.lean). The
 **conditionally** on representability. These are the ordinary Hom-set
 calculations in I §1.4, not the DG categories or the derived mapping
 identity. Every geometric box above remains open here.
+The compact-stage lift and comparison are checked with abstract inputs in
+[GLC1CompactLift.lean](GLC1CompactLift.lean); the [assumption ledger](COMPACT-LIFT.md)
+separates the remaining Ind-extension and geometry.
 The final arrow has a checked ordinary-category counterpart in
 [GLCEndpoint.lean](GLCEndpoint.lean): given the left adjoint of the lifted
 functor, conservativity and an invertible **adjunction** unit suffice

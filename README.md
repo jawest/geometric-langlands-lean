@@ -48,6 +48,14 @@ orbit to the conditional coarse normalization. This still assumes an
 action and representability; it does not construct their geometric or
 DG versions.
 
+## Compact-stage lift
+
+[GLC1CompactLift.lean](GLC1CompactLift.lean) factors the coarse functor
+on a supplied compact-stage category through the inverse of a supplied
+equivalence on bounded objects. It checks the natural comparison after
+coarsening. The [assumption ledger](COMPACT-LIFT.md) distinguishes this
+ordinary result from the geometric estimate and enriched Ind-extension.
+
 ## Categorical endpoint
 
 [GLCEndpoint.lean](GLCEndpoint.lean) checks the ordinary-category
@@ -84,5 +92,5 @@ tracks the proof and parallel work packages.
    spectral action; the ordinary left-action adapter alone does not give it.
 2. Set up the enriched adjunction and its geometric inputs: half-twisted
    D-modules, derived LocSys, and the vacuum Poincaré object.
-3. Track GLC I Theorem 1.6.2, the eventual coconnectivity estimate on compact
-   objects, separately from the IndCoh lift in Corollary 1.6.5.
+3. Formalize the extension and its natural comparison separately from
+   Theorem 1.6.2, the eventual coconnectivity estimate on compact objects.
