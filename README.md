@@ -68,10 +68,17 @@ automorphic-to-spectral equivalence is definitionally the supplied right
 adjoint. Here this models the adjunction with the **lifted** functor as
 right adjoint, not the coarse adjunction of GLC I. The proof does not
 construct either geometric adjoint or prove conservativity, nor does it
-identify the adjunction unit with the algebra unit or prove multiplicity
-one. No monadicity is needed for this final step once the adjunction
-unit is known to be invertible; this does not replace the geometric
-work that proves it.
+prove multiplicity one.
+
+[GLCUnit.lean](GLCUnit.lean) connects this endpoint to the
+[algebra unit in GLC V §1.2.2](https://arxiv.org/html/2409.09856#S1.SS2).
+It checks that an invertible algebra unit gives an invertible adjunction
+unit **provided** the tensor description explicitly identifies the two maps.
+An isomorphism of endofunctors alone is not enough: even the identity
+endofunctor of abelian groups has distinct identity and zero natural
+endomorphisms. The geometric compatibility and invertibility are inputs.
+Neither monad multiplication nor Barr–Beck is needed for this implication;
+that does not replace the geometric work of proving the inputs.
 
 ## Build
 

@@ -8,6 +8,7 @@ cat > "$tmp/Audit.lean" <<'LEAN'
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
+import GLCUnit
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -37,6 +38,8 @@ set_option warningAsError true
 #print axioms GLC1.CompactLift.lift
 #print axioms GLC1.CompactLift.comparison
 #print axioms GLC1.CompactLift.boundedLiftIso
+#print axioms GLCUnit.unit_isIso
+#print axioms GLCUnit.spectralEquivalence
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -76,6 +79,8 @@ expected = {
     "GLC1.CompactLift.lift",
     "GLC1.CompactLift.comparison",
     "GLC1.CompactLift.boundedLiftIso",
+    "GLCUnit.unit_isIso",
+    "GLCUnit.spectralEquivalence",
 }
 seen = {}
 for line in open(sys.argv[1]):

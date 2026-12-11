@@ -1,6 +1,6 @@
 name = "geometric-langlands-lean"
 version = "0.1.0"
-defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift"]
+defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit"]
 
 [[lean_lib]]
 name = "GLC1Coarse"
@@ -24,3 +24,6 @@ name = "GLCEndpoint"
 
 [[lean_lib]]
 name = "GLC1CompactLift"
+
+[[lean_lib]]
+name = "GLCUnit"
