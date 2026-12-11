@@ -22,11 +22,17 @@ DG or geometric hypotheses of either part.
    constructs a degree −1 cycle that is not a boundary between two
    one-term complexes on a nonzero object, while degree-zero cochains
    vanish. It also specializes the cycle test to the ground field.
-   Next, identify this representative in a derived mapping complex.
+   [GLCMappingUnit.lean](GLCMappingUnit.lean) checks the natural chain
+   isomorphism `HomComplex(R[0], G) ≅ G` by evaluation at one, for any
+   commutative ring `R`. In degree `n`, the inverse sends an element
+   of `Gⁿ` to the cochain that takes the free generator to that element.
+   All other source components vanish and the source differential is zero.
 2. **Test a derived mapping complex and extension.** The underived
    mapping complex does not descend through quasi-isomorphisms in both
    variables without appropriate models or resolutions. Establish the
-   comparison using a suitable projective test source, then use perfect
+   quasi-isomorphism preservation in the target for the free rank-one
+   source via the natural chain isomorphism, and check the relation to
+   Mathlib's ordinary derived localization. Then use perfect
    complexes over a field and their stable Ind-completion as the first
    test of the extension interface. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide

@@ -1,6 +1,6 @@
 name = "geometric-langlands-lean"
 version = "0.1.0"
-defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit", "GLCDetection", "GLC1CompactExtension", "GLCMappingComplex", "GLCMappingSingle"]
+defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit", "GLCDetection", "GLC1CompactExtension", "GLCMappingComplex", "GLCMappingSingle", "GLCMappingUnit"]
 
 [[lean_lib]]
 name = "GLC1Coarse"
@@ -39,3 +39,6 @@ name = "GLCMappingComplex"
 
 [[lean_lib]]
 name = "GLCMappingSingle"
+
+[[lean_lib]]
+name = "GLCMappingUnit"

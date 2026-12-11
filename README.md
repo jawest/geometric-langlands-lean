@@ -106,9 +106,12 @@ scalar-linear mapping complex between two cochain complexes and checks
 that forgetting scalars gives Mathlib's mapping complex. Pre- and
 post-composition form a checked bifunctor to complexes of modules. This retains
 nonzero cochain degrees: [the one-term example](GLCMappingSingle.lean)
-checks a degree −1 cycle that is not a boundary. It does not yet compute
-derived Hom between geometric objects. See [the foundations plan](FOUNDATIONS.md) for the
-next tests and the reuse audit.
+checks a degree −1 cycle that is not a boundary. For a commutative ring
+`R`, [evaluation at one](GLCMappingUnit.lean) identifies
+`HomComplex(R[0], G)` with `G`, naturally in the cochain complex `G`.
+This is a chain-level calculation, not yet a comparison with a derived
+localization. See [the foundations plan](FOUNDATIONS.md) for the next
+tests and the reuse audit.
 
 ## Build
 
