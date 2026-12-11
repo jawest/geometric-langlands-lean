@@ -1,0 +1,67 @@
+# From the checked outline to the geometric proof
+
+The ordinary categorical outline now covers two separate ends of the
+argument. In [Part I](https://arxiv.org/html/2405.03599v3#S1.SS6), the
+vacuum orbit gives a conditional coarse adjoint; a bounded comparison
+gives the lift on compact objects; and a restriction universal property
+gives the global comparison. In [Part V](https://arxiv.org/html/2409.09856#S1.SS2),
+the supported and open tests detect invertibility together, the tensor
+description transports an invertible algebra unit, and conservativity
+then gives the equivalence. The [dependency map](DEPENDENCIES.md) links
+the individual checked statements. This is not a formalization of the
+DG or geometric hypotheses of either part.
+
+## Where to spend the next effort
+
+1. **Make an enriched example work over a field.**
+   [GLCMappingComplex.lean](GLCMappingComplex.lean) now constructs the
+   scalar-linear mapping complex of two actual cochain complexes, using
+   the pinned Mathlib differential, and checks the scalar-forgetting
+   comparison. The contravariant/covariant bifunctor is checked, including
+   chain-level pre- and post-composition. [GLCMappingSingle.lean](GLCMappingSingle.lean)
+   constructs a degree −1 cycle that is not a boundary between two
+   one-term complexes on a nonzero object, while degree-zero cochains
+   vanish. It also specializes the cycle test to the ground field.
+   Next, identify this representative in a derived mapping complex.
+2. **Test a derived mapping complex and extension.** The underived
+   mapping complex does not descend through quasi-isomorphisms in both
+   variables without appropriate models or resolutions. Establish the
+   comparison using a suitable projective test source, then use perfect
+   complexes over a field and their stable Ind-completion as the first
+   test of the extension interface. The exactness and filtered-colimit
+   steps must be kept separate; ordinary Ind-objects alone do not provide
+   the needed mapping-space property.
+3. **Pick the smallest geometric end-to-end test.** Use the torus
+   identification of lifted and coarse targets in
+   [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the
+   Fourier–Mukai normalization of §1.5.3 as a check. Start by specifying
+   which derived moduli objects and kernel need to exist, not by declaring
+   the torus equivalence as a field of a structure. The torus removes the
+   nilpotent-lift distinction; it does not supply Ran/Hecke or the
+   general singular-support argument.
+
+## Reuse decision
+
+The current Mathlib pin has
+[graded cochains, their differential and signed composition](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.lean),
+[ordinary derived categories](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/DerivedCategory),
+and [ordinary Ind-objects](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/CategoryTheory/Limits/Indization).
+Use the first of these now. The other two are useful checks on an
+enhancement, not substitutes for one.
+
+Two candidates for a separate compatibility trial are
+[DerivedAlgGeo's DG category implementation](https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/dd60ee77ff48a88bf1c6d94e7911e993f634a36e/DerivedAlgGeo/Algebra/Homology/DGCategory/Basic.lean)
+and [the ∞-Cosmos project](https://github.com/emilyriehl/infinity-cosmos/tree/d5b7e3ca91c8fe51cacbdf580d7e39ead4945ec6).
+The former explicitly distinguishes its
+[H⁰ presentation](https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/dd60ee77ff48a88bf1c6d94e7911e993f634a36e/DerivedAlgGeo/CategoryTheory/Triangulated/DGEnhancement/Basic.lean)
+from reconstructing DG data from H⁰. Both use newer toolchains. Do not
+upgrade the project or add either dependency on the strength of its
+README. Require a pinned build and axiom audit of the actual
+declarations that would replace or extend the field example.
+
+For proof compression, keep two ledgers: which formal glue is removed
+and which mathematical input is removed. For example, the compact-stage
+comparison isolates the eventual coconnectivity estimate rather than
+proving it. At the other end, the triangle shortcut avoids using the
+category of modules at the final implication, but not the geometric
+proof of the tensor description or of invertibility of the algebra unit.

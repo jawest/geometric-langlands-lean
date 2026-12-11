@@ -11,6 +11,7 @@ import GLC1CompactLift
 import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
+import GLCMappingSingle
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -54,6 +55,22 @@ set_option warningAsError true
 #print axioms GLC1.CompactExtension.comparison_restrict
 #print axioms GLC1.CompactExtension.comparison_unique
 #print axioms GLC1.CompactExtension.assemble
+#print axioms GLCFoundations.linearHomComplex
+#print axioms GLCFoundations.forget_linearHomComplex
+#print axioms GLCFoundations.precompose
+#print axioms GLCFoundations.postcompose
+#print axioms GLCFoundations.precompose_id
+#print axioms GLCFoundations.postcompose_id
+#print axioms GLCFoundations.precompose_comp
+#print axioms GLCFoundations.postcompose_comp
+#print axioms GLCFoundations.precompose_postcompose
+#print axioms GLCFoundations.mappingInTarget
+#print axioms GLCFoundations.mappingBifunctor
+#print axioms GLCFoundations.singleAt
+#print axioms GLCFoundations.offDegree_eq_zero
+#print axioms GLCFoundations.witness
+#print axioms GLCFoundations.witness_not_zero
+#print axioms GLCFoundations.witness_cycle_not_boundary
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -107,6 +124,22 @@ expected = {
     "GLC1.CompactExtension.comparison_restrict",
     "GLC1.CompactExtension.comparison_unique",
     "GLC1.CompactExtension.assemble",
+    "GLCFoundations.linearHomComplex",
+    "GLCFoundations.forget_linearHomComplex",
+    "GLCFoundations.precompose",
+    "GLCFoundations.postcompose",
+    "GLCFoundations.precompose_id",
+    "GLCFoundations.postcompose_id",
+    "GLCFoundations.precompose_comp",
+    "GLCFoundations.postcompose_comp",
+    "GLCFoundations.precompose_postcompose",
+    "GLCFoundations.mappingInTarget",
+    "GLCFoundations.mappingBifunctor",
+    "GLCFoundations.singleAt",
+    "GLCFoundations.offDegree_eq_zero",
+    "GLCFoundations.witness",
+    "GLCFoundations.witness_not_zero",
+    "GLCFoundations.witness_cycle_not_boundary",
 }
 seen = {}
 for line in open(sys.argv[1]):

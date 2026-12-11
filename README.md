@@ -99,12 +99,23 @@ inclusion of supported objects, not ordinary pullback to the closed
 substack. The localization triangles and both geometric unit checks
 are still inputs.
 
+## First enriched foundation
+
+[GLCMappingComplex.lean](GLCMappingComplex.lean) constructs the
+scalar-linear mapping complex between two cochain complexes and checks
+that forgetting scalars gives Mathlib's mapping complex. Pre- and
+post-composition form a checked bifunctor to complexes of modules. This retains
+nonzero cochain degrees: [the one-term example](GLCMappingSingle.lean)
+checks a degree −1 cycle that is not a boundary. It does not yet compute
+derived Hom between geometric objects. See [the foundations plan](FOUNDATIONS.md) for the
+next tests and the reuse audit.
+
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Basic # optional
 sh check.sh
 ```
 

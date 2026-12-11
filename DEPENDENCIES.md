@@ -82,6 +82,7 @@ can then make progress without editing each other's files.
 | **Proof assembly / simplification** | Extract precise hypotheses of the Barr–Beck reduction and unit comparison from V §1, keeping the reducible and irreducible inputs separate. The ordinary endpoint criterion is checked: an invertible adjunction unit and a conservative right adjoint imply equivalence. The unit-compatible tensor step is now checked conditionally. Joint detection by local cohomology and open restriction is checked given a natural localization triangle. Compare where II and III really enter IV. | A checked formally conditional assembly leaves every open input open. |
 | **Verification** | Maintain statement/proof status, pin imports, and independently audit core declarations against [CHECKS.md](CHECKS.md). | Green builds and standard axioms alone do not ensure faithful geometric statements. |
 
+See [FOUNDATIONS.md](FOUNDATIONS.md) for a pinned reuse audit and the first tests.
 The likely critical path is the shared enriched category and stack
 interfaces, then geometric spectral-action and sheaf-theory
 instantiation. Abstract assembly and bounded examples can proceed in
