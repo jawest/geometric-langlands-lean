@@ -80,12 +80,26 @@ endomorphisms. The geometric compatibility and invertibility are inputs.
 Neither monad multiplication nor Barr–Beck is needed for this implication;
 that does not replace the geometric work of proving the inputs.
 
+## Open and supported detection
+
+[GLCDetection.lean](GLCDetection.lean) checks the triangulated version of
+[GLC V §1.3](https://arxiv.org/html/2409.09856#S1.SS3): a morphism is
+invertible if and only if both its local-cohomology image and its open
+restriction are invertible. Given natural localization triangles, the
+two outer maps are invertible and Mathlib's two-out-of-three lemma for
+distinguished triangle morphisms handles the middle map. Once the
+supported image of the algebra unit is known to be invertible, only the
+open test remains. The supported functor models the right adjoint to the
+inclusion of supported objects, not ordinary pullback to the closed
+substack. The localization triangles and both geometric unit checks
+are still inputs.
+
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated # optional
 sh check.sh
 ```
 

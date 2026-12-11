@@ -9,6 +9,7 @@ import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
 import GLCUnit
+import GLCDetection
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -40,6 +41,10 @@ set_option warningAsError true
 #print axioms GLC1.CompactLift.boundedLiftIso
 #print axioms GLCUnit.unit_isIso
 #print axioms GLCUnit.spectralEquivalence
+#print axioms GLCDetection.localizationTriangle
+#print axioms GLCDetection.triangleMap
+#print axioms GLCDetection.isIso_iff
+#print axioms GLCDetection.isIso_iff_on_open
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -81,6 +86,10 @@ expected = {
     "GLC1.CompactLift.boundedLiftIso",
     "GLCUnit.unit_isIso",
     "GLCUnit.spectralEquivalence",
+    "GLCDetection.localizationTriangle",
+    "GLCDetection.triangleMap",
+    "GLCDetection.isIso_iff",
+    "GLCDetection.isIso_iff_on_open",
 }
 seen = {}
 for line in open(sys.argv[1]):
