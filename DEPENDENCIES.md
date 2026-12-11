@@ -40,7 +40,11 @@ calculations in I §1.4, not the DG categories or the derived mapping
 identity. Every geometric box above remains open here.
 The compact-stage lift and comparison are checked with abstract inputs in
 [GLC1CompactLift.lean](GLC1CompactLift.lean); the [assumption ledger](COMPACT-LIFT.md)
-separates the remaining Ind-extension and geometry.
+separates the enriched Ind-extension and geometry.
+[GLC1CompactExtension.lean](GLC1CompactExtension.lean) verifies the
+ordinary global comparison, assuming an extension and the required
+fully faithful restriction. It does not prove that those hypotheses
+hold for the enriched functor categories.
 The final arrow has a checked ordinary-category counterpart in
 [GLCEndpoint.lean](GLCEndpoint.lean): given the left adjoint of the lifted
 functor, conservativity and an invertible **adjunction** unit suffice

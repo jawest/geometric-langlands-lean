@@ -53,8 +53,13 @@ DG versions.
 [GLC1CompactLift.lean](GLC1CompactLift.lean) factors the coarse functor
 on a supplied compact-stage category through the inverse of a supplied
 equivalence on bounded objects. It checks the natural comparison after
-coarsening. The [assumption ledger](COMPACT-LIFT.md) distinguishes this
-ordinary result from the geometric estimate and enriched Ind-extension.
+coarsening. [GLC1CompactExtension.lean](GLC1CompactExtension.lean) then
+checks the global comparison from an extension of the compact lift,
+continuity under coarsening, and fully faithful restriction of continuous
+functors. It proves that the comparison restricts to the specified
+one and is unique for the chosen extension. The
+[assumption ledger](COMPACT-LIFT.md) records which geometric and enriched
+inputs are still missing.
 
 ## Categorical endpoint
 
@@ -113,5 +118,6 @@ tracks the proof and parallel work packages.
    spectral action; the ordinary left-action adapter alone does not give it.
 2. Set up the enriched adjunction and its geometric inputs: half-twisted
    D-modules, derived LocSys, and the vacuum Poincaré object.
-3. Formalize the extension and its natural comparison separately from
-   Theorem 1.6.2, the eventual coconnectivity estimate on compact objects.
+3. Supply the enriched Ind universal property and the hypotheses of the
+   ordinary extension comparison, separately from the boundedness estimate
+   in Theorem 1.6.2.

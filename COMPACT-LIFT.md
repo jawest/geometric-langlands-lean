@@ -9,8 +9,19 @@ geometric and enriched inputs in
 | Restrict the already continuous coarse functor to the compact automorphic objects. Its image is eventually coconnective, with a bound allowed to depend on the object (Theorem 1.6.2). | The restriction and bound are supplied as a functor and an object predicate; the estimate in §2 is open. |
 | The coarsening functor is t-exact and gives an equivalence between the eventually coconnective parts (§1.6.3). | Supply the equivalence and a natural comparison square, not just unrelated objectwise isomorphisms. No global equivalence is assumed. |
 | Factor the restriction through bounded QCoh, apply the inverse bounded equivalence, and include in IndCoh. | Lean checks the ordinary functor, the natural isomorphism after coarsening, and an isomorphism between any two bounded lifts equipped with comparisons. |
-| Extend from the compact subcategory and compare after coarsening (Corollary 1.6.5). | Open. Use compact generation and the enriched Ind universal property; justify continuity of the extended lift and coarsening. Restriction must recover the natural comparison between continuous functors, not just comparisons on objects. |
+| Extend from the compact subcategory and compare after coarsening (Corollary 1.6.5). | [The ordinary assembly](GLC1CompactExtension.lean) is checked given existence of a continuous extension of the chosen compact lift, continuity after coarsening, and full faithfulness of restriction on continuous functors to the coarse target. The enriched universal property and its application remain open. |
 | Upgrade the lift to a QCoh-module functor (§1.7). | Separate and open. |
+
+The extension lemma applies a chosen comparison on compact objects.
+Lean checks its restriction equation and uniqueness for the fixed
+extension. It does not prove existence or uniqueness of an enriched
+continuous lift. To supply these inputs, identify the automorphic
+category as the stable Ind-completion of its compact subcategory,
+show the compact lift is exact, and use the stable Ind universal
+property in both targets. Exactness is needed to pass from the
+filtered-colimit extension to a continuous functor; full faithfulness
+in the lifted target supplies uniqueness of the lift with its
+compact restriction.
 
 The compact-stage functor must land in the eventually coconnective
 subcategory; the extension need not. For example, let `E_N` be the finite direct sum of copies of a field

@@ -10,6 +10,7 @@ import GLCEndpoint
 import GLC1CompactLift
 import GLCUnit
 import GLCDetection
+import GLC1CompactExtension
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -45,6 +46,14 @@ set_option warningAsError true
 #print axioms GLCDetection.triangleMap
 #print axioms GLCDetection.isIso_iff
 #print axioms GLCDetection.isIso_iff_on_open
+#print axioms GLC1.CompactExtension.restriction
+#print axioms GLC1.CompactExtension.Extension
+#print axioms GLC1.CompactExtension.chooseExtension
+#print axioms GLC1.CompactExtension.restrictedComparison
+#print axioms GLC1.CompactExtension.comparison
+#print axioms GLC1.CompactExtension.comparison_restrict
+#print axioms GLC1.CompactExtension.comparison_unique
+#print axioms GLC1.CompactExtension.assemble
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -90,6 +99,14 @@ expected = {
     "GLCDetection.triangleMap",
     "GLCDetection.isIso_iff",
     "GLCDetection.isIso_iff_on_open",
+    "GLC1.CompactExtension.restriction",
+    "GLC1.CompactExtension.Extension",
+    "GLC1.CompactExtension.chooseExtension",
+    "GLC1.CompactExtension.restrictedComparison",
+    "GLC1.CompactExtension.comparison",
+    "GLC1.CompactExtension.comparison_restrict",
+    "GLC1.CompactExtension.comparison_unique",
+    "GLC1.CompactExtension.assemble",
 }
 seen = {}
 for line in open(sys.argv[1]):
