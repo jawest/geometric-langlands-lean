@@ -30,10 +30,16 @@ DG or geometric hypotheses of either part.
 2. **Test a derived mapping complex and extension.** The underived
    mapping complex does not descend through quasi-isomorphisms in both
    variables without appropriate models or resolutions. Establish the
-   quasi-isomorphism preservation in the target for the free rank-one
-   source via the natural chain isomorphism, and check the relation to
-   Mathlib's ordinary derived localization. Then use perfect
-   complexes over a field and their stable Ind-completion as the first
+   comparison for suitable sources rather than all source complexes.
+   [GLCMappingUnitDerived.lean](GLCMappingUnitDerived.lean) proves
+   preservation and reflection of target quasi-isomorphisms for
+   `R[0]` and identifies the localized functor with the identity on
+   Mathlib's ordinary derived category. It checks that the resulting
+   natural isomorphism restricts to evaluation on presented complexes.
+   This does not provide an enriched localization. Next, relate the
+   cohomology of the mapping complex to ordinary derived morphisms for
+   the free source, and use perfect complexes over a field and their
+   stable Ind-completion as the first
    test of the extension interface. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.

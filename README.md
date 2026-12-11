@@ -109,16 +109,19 @@ nonzero cochain degrees: [the one-term example](GLCMappingSingle.lean)
 checks a degree −1 cycle that is not a boundary. For a commutative ring
 `R`, [evaluation at one](GLCMappingUnit.lean) identifies
 `HomComplex(R[0], G)` with `G`, naturally in the cochain complex `G`.
-This is a chain-level calculation, not yet a comparison with a derived
-localization. See [the foundations plan](FOUNDATIONS.md) for the next
-tests and the reuse audit.
+[The derived comparison](GLCMappingUnitDerived.lean) proves that this
+fixed-source functor preserves and reflects quasi-isomorphisms in the
+target. Its ordinary derived localization is naturally isomorphic to the
+identity, with the comparison induced by evaluation at one. This is not
+a DG localization or a geometric derived-Hom calculation. See
+[the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Basic # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.Basic # optional
 sh check.sh
 ```
 

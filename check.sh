@@ -11,7 +11,7 @@ import GLC1CompactLift
 import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
-import GLCMappingUnit
+import GLCMappingUnitDerived
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -76,6 +76,12 @@ set_option warningAsError true
 #print axioms GLCFoundations.evalUnit_bijective
 #print axioms GLCFoundations.evalUnitIso
 #print axioms GLCFoundations.mappingUnitNatIso
+#print axioms GLCFoundations.quasiIso_mappingUnit_iff
+#print axioms GLCFoundations.mappingUnit_inverts
+#print axioms GLCFoundations.derivedMappingUnit
+#print axioms GLCFoundations.derivedMappingUnit_fac
+#print axioms GLCFoundations.derivedMappingUnitIso
+#print axioms GLCFoundations.derivedMappingUnitIso_app
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -150,6 +156,12 @@ expected = {
     "GLCFoundations.evalUnit_bijective",
     "GLCFoundations.evalUnitIso",
     "GLCFoundations.mappingUnitNatIso",
+    "GLCFoundations.quasiIso_mappingUnit_iff",
+    "GLCFoundations.mappingUnit_inverts",
+    "GLCFoundations.derivedMappingUnit",
+    "GLCFoundations.derivedMappingUnit_fac",
+    "GLCFoundations.derivedMappingUnitIso",
+    "GLCFoundations.derivedMappingUnitIso_app",
 }
 seen = {}
 for line in open(sys.argv[1]):
