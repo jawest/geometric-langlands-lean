@@ -136,15 +136,18 @@ cohomology of complexes of modules commutes with small coproducts and
 filtered colimits. [The derived coproduct
 comparison](GLCDerivedCoproduct.lean) shows that when coproducts are exact
 in the coefficient category, ordinary derived localization preserves
-them and the derived category has those coproducts. Compactness and
-stable Ind-completion are separate checks. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+them and the derived category has those coproducts. [The compactness
+test](GLCFreeSourceCompact.lean) shows that the additive representable
+functor of the free rank-one module in degree zero preserves small
+coproducts. This gives an ordinary triangulated compact generator,
+not a stable Ind-completion. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions Mathlib.Algebra.Category.ModuleCat.AB Mathlib.CategoryTheory.Abelian.FunctorCategory # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions Mathlib.Algebra.Category.ModuleCat.AB Mathlib.CategoryTheory.Abelian.FunctorCategory Mathlib.CategoryTheory.Preadditive.Yoneda.Basic # optional
 sh check.sh
 ```
 

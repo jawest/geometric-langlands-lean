@@ -1,6 +1,6 @@
 name = "geometric-langlands-lean"
 version = "0.1.0"
-defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit", "GLCDetection", "GLC1CompactExtension", "GLCMappingComplex", "GLCMappingSingle", "GLCMappingUnit", "GLCMappingUnitDerived", "GLCMappingUnitHomology", "GLCFreeSourceHomotopy", "GLCFreeSourceDerivedHom", "GLCFreeSourceShiftedHom", "GLCFreeSourceGenerator", "GLCExactColimitHomology", "GLCDerivedCoproduct"]
+defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit", "GLCDetection", "GLC1CompactExtension", "GLCMappingComplex", "GLCMappingSingle", "GLCMappingUnit", "GLCMappingUnitDerived", "GLCMappingUnitHomology", "GLCFreeSourceHomotopy", "GLCFreeSourceDerivedHom", "GLCFreeSourceShiftedHom", "GLCFreeSourceGenerator", "GLCExactColimitHomology", "GLCDerivedCoproduct", "GLCFreeSourceCompact"]
 
 [[lean_lib]]
 name = "GLC1Coarse"
@@ -66,3 +66,6 @@ name = "GLCExactColimitHomology"
 
 [[lean_lib]]
 name = "GLCDerivedCoproduct"
+
+[[lean_lib]]
+name = "GLCFreeSourceCompact"

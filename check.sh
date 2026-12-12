@@ -11,8 +11,7 @@ import GLC1CompactLift
 import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
-import GLCFreeSourceGenerator
-import GLCDerivedCoproduct
+import GLCFreeSourceCompact
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -139,6 +138,10 @@ set_option warningAsError true
 #print axioms GLCFoundations.localizedCoproductIsColimit
 #print axioms GLCFoundations.derivedQ_preservesCoproducts
 #print axioms GLCFoundations.derived_hasCoproducts
+#print axioms GLCFoundations.derivedHomology_preservesCoproducts
+#print axioms GLCFoundations.freeDerivedCoyoneda
+#print axioms GLCFoundations.freeDerivedCoyonedaIso
+#print axioms GLCFoundations.freeDerivedCoyoneda_preservesCoproducts
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -275,6 +278,10 @@ expected = {
     "GLCFoundations.localizedCoproductIsColimit",
     "GLCFoundations.derivedQ_preservesCoproducts",
     "GLCFoundations.derived_hasCoproducts",
+    "GLCFoundations.derivedHomology_preservesCoproducts",
+    "GLCFoundations.freeDerivedCoyoneda",
+    "GLCFoundations.freeDerivedCoyonedaIso",
+    "GLCFoundations.freeDerivedCoyoneda_preservesCoproducts",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.

@@ -67,8 +67,14 @@ DG or geometric hypotheses of either part.
    in the coefficient category. Right fractions assemble the map out
    of the coproduct; for uniqueness, left fractions and componentwise
    null homotopies reduce to the chain-level universal property.
-   Next, use the cohomology comparison and degree-zero evaluation to
-   prove compactness. The stable Ind-completion is a separate test. The exactness and filtered-colimit
+   [GLCFreeSourceCompact.lean](GLCFreeSourceCompact.lean) then proves
+   cohomology preserves these coproducts, identifies the additive
+   representable with underlying degree-zero cohomology, and verifies
+   the usual coproduct criterion for compactness. Together with
+   shifted detection this gives an ordinary triangulated compact
+   generator. Next, test perfect complexes over a field and the
+   stable Ind-completion separately; the additive representable
+   result does not construct mapping spaces or a stable category. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
