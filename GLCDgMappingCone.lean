@@ -54,7 +54,8 @@ theorem linearHomCone_differential {n m p : ℤ} (hn : n + 1 = m) (hm : m + 1 = 
 section Modules
 variable {M N : CochainComplex (ModuleCat.{v} R) ℤ} (ψ : M ⟶ N)
 
-private noncomputable def moduleConeCoords (n : ℤ) :
+/-- Coordinates of a cone of module complexes, ordered by the two projections. -/
+noncomputable def moduleConeCoords (n : ℤ) :
     (mappingCone ψ).X n ≃ₗ[R] (M.X (n + 1) × N.X n) where
   toFun z := (((mappingCone.fst ψ).1.v n (n + 1) rfl).hom z,
     ((mappingCone.snd ψ).v n n (add_zero n)).hom z)
@@ -78,7 +79,8 @@ private noncomputable def moduleConeCoords (n : ℤ) :
   map_add' z w := Prod.ext (map_add _ z w) (map_add _ z w)
   map_smul' c z := Prod.ext (map_smul _ c z) (map_smul _ c z)
 
-private theorem moduleConeCoords_d (n : ℤ) (z : (mappingCone ψ).X n) :
+/-- The differential in module cone coordinates. -/
+theorem moduleConeCoords_d (n : ℤ) (z : (mappingCone ψ).X n) :
     moduleConeCoords R ψ (n + 1) (((mappingCone ψ).d n (n + 1)).hom z) =
       (-((M.d (n + 1) (n + 1 + 1)).hom (moduleConeCoords R ψ n z).1),
         (ψ.f (n + 1)).hom (moduleConeCoords R ψ n z).1 +

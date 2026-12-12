@@ -26,6 +26,7 @@ import GLCDgComplexes
 import GLCDgHZero
 import GLCDgStrictCone
 import GLCDgMappingCone
+import GLCDgSourceCone
 import GLCFieldDgLocalization
 import GLCDgMappingInvariance
 import GLCDgMappingShift
@@ -519,6 +520,16 @@ set_option warningAsError true
 #print axioms GLCFoundations.cochainConeFunctor
 #print axioms GLCFoundations.linearHomTargetConeNatIso
 #print axioms GLCFoundations.linearHomConeSquare_signed_test
+#print axioms GLCFoundations.moduleConeCoords
+#print axioms GLCFoundations.moduleConeCoords_d
+#print axioms GLCFoundations.linearHomSourceConeCoords
+#print axioms GLCFoundations.linearHomSourceCone_differential
+#print axioms GLCFoundations.linearHomSourceConeIso
+#print axioms GLCFoundations.linearHomSourceConeIso_apply
+#print axioms GLCFoundations.linearHomSourceConeCoords_map
+#print axioms GLCFoundations.precompose_square
+#print axioms GLCFoundations.linearHomSourceConeIso_naturality_source
+#print axioms GLCFoundations.linearHomSourceCone_signed_test
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -1138,6 +1149,25 @@ example :
   have ht := congrArg Prod.snd hout
   exact fun he => hne (Prod.ext he (ht.trans hs.symm))
 
+-- The degree −2 comparison negates the nonzero left restriction of δz.
+example :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let b : Cochain W W (-3) := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of ℚ ℚ))
+    let dz := δ (-3) (-2) (mappingCone.descCochain (𝟙 W) (0 : Cochain W W (-4)) b rfl)
+    let ψ := precompose (R := ℚ) (G := W) (𝟙 W)
+    let y := ((linearHomSourceConeIso ℚ W (𝟙 W)).hom.f (-2)).hom dz
+    let out := ((mappingCone.snd ψ).v (-3) (-3) (add_zero _)).hom y
+    out ≠ (mappingCone.inl (𝟙 W)).comp dz rfl ∧
+      ((out.v 0 (-3) rfl).hom (Rat.ofInt 1)) = Rat.ofInt (-1) := by
+  intro W b dz ψ y out
+  obtain ⟨h, he, hn⟩ := linearHomSourceCone_signed_test ℚ
+  change (mappingCone.inl (𝟙 W)).comp dz rfl = b at h
+  change out = -b at he
+  rw [h]
+  refine ⟨hn, ?_⟩
+  rw [he, Cochain.neg_v]
+  rfl
+
 end ConeSmoke
 
 open GLCFoundations in
@@ -1694,6 +1724,16 @@ expected = {
     "GLCFoundations.cochainConeFunctor",
     "GLCFoundations.linearHomTargetConeNatIso",
     "GLCFoundations.linearHomConeSquare_signed_test",
+    "GLCFoundations.moduleConeCoords",
+    "GLCFoundations.moduleConeCoords_d",
+    "GLCFoundations.linearHomSourceConeCoords",
+    "GLCFoundations.linearHomSourceCone_differential",
+    "GLCFoundations.linearHomSourceConeIso",
+    "GLCFoundations.linearHomSourceConeIso_apply",
+    "GLCFoundations.linearHomSourceConeCoords_map",
+    "GLCFoundations.precompose_square",
+    "GLCFoundations.linearHomSourceConeIso_naturality_source",
+    "GLCFoundations.linearHomSourceCone_signed_test",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

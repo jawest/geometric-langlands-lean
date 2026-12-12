@@ -185,6 +185,10 @@ to the cone of postcomposition, natural in the source and, with binary
 biproducts, in commuting squares of target arrows. Rational tests in
 degrees −2 and −1 check the differential sign and the action of a
 nonidentity square.
+[Mapping out of a cone](GLCDgSourceCone.lean) identifies the full
+linear Hom complex with the cone of precomposition shifted by −1.
+The comparison reverses commuting squares of source arrows. A rational
+test checks the minus sign on a degree −2 differential.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

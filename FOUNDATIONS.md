@@ -127,6 +127,13 @@ DG or geometric hypotheses of either part.
    In degree −1 the square from the identity to its negative with sides
    `−𝟙` and `𝟙` changes the shifted coordinate and preserves a nonzero
    second coordinate.
+   [Mapping out of the ambient cone](GLCDgSourceCone.lean) gives the
+   chain isomorphism `Hom(Cone(φ), K) ≅ Cone(φ*)[−1]`, where `φ*` is
+   precomposition. In degree `n`, restrictions `a` and `b` of degrees
+   `n−1` and `n` map to `(b, (−1)^(n−1) a)`. With binary biproducts,
+   strictly commuting squares act contravariantly by their right and
+   left sides in that order. For the identity cone on a graded line,
+   a differential from degree −3 to −2 detects the sign over ℚ.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy
