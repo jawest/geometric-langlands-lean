@@ -194,6 +194,17 @@ polynomials. `chevalley_eq_zero_iff` proves this forces the covector to
 vanish and proves the converse over every commutative test algebra.
 The audit checks a nonzero square-zero coefficient over the dual numbers.
 
+`chevalley_changeBasis_iff` proves that
+pulling a covector back along any invertible linear change of frame
+preserves and reflects the zero-fiber test. In finite free coordinates
+`baseChangeCovector` applies a map of test algebras to each coefficient.
+This respects identities, composition, vector pairing, and evaluation
+of every polynomial over the fixed base ring. Any such map preserves
+the test. An injective map also reflects it. The audit checks the sign
+from inversion and shows why reflection needs care by reducing a
+nonzero covector with coefficient ε modulo ε. These statements are local
+and require no gluing of torsors.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.

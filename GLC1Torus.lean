@@ -96,4 +96,87 @@ theorem chevalley_eq_zero_iff (k : Type u) [CommRing k] [Algebra k R] [Finite ι
   · rintro rfl p _
     rfl
 
+/-! ## Changes of linear frame and test algebra -/
+
+variable {τ : Type*} [DecidableEq τ]
+
+/-- A new frame sends the new coordinate vectors into the old tangent space.
+The covector pulls back along this map. Individual polynomial values can
+change while the zero-fiber test stays invariant. -/
+theorem chevalley_changeBasis_iff (k : Type u) [CommRing k] [Algebra k R]
+    [Finite ι] [Finite τ] (e : (τ → R) ≃ₗ[R] (ι → R)) (A : (ι → R) →ₗ[R] R) :
+    (∀ p : MvPolynomial τ k, IsInvariant p →
+      aeval (fun j => A (e (Pi.single j 1))) p = aeval (0 : τ → R) p) ↔
+    (∀ p : MvPolynomial ι k, IsInvariant p →
+      aeval (fun i => A (Pi.single i 1)) p = aeval (0 : ι → R) p) := by
+  refine (chevalley_eq_zero_iff k (A.comp e.toLinearMap)).trans ?_
+  rw [chevalley_eq_zero_iff k A]
+  constructor
+  · intro h
+    apply LinearMap.ext
+    intro x
+    obtain ⟨y, rfl⟩ := e.surjective x
+    exact LinearMap.congr_fun h y
+  · rintro rfl
+    rfl
+
+variable {S : Type u} [CommRing S] [Algebra k R] [Algebra k S] [Fintype ι]
+    (φ : R →ₐ[k] S) (A : (ι → R) →ₗ[R] R)
+
+/-- Extend a covector by applying the algebra map to its coefficients. -/
+noncomputable def baseChangeCovector : (ι → S) →ₗ[S] S :=
+  (LinearEquiv.piRing S S ι S).symm (fun i => φ (A (Pi.single i 1)))
+
+theorem baseChangeCovector_single (i : ι) :
+    baseChangeCovector φ A (Pi.single i 1) = φ (A (Pi.single i 1)) :=
+  congrFun ((LinearEquiv.piRing S S ι S).apply_symm_apply
+    (fun j => φ (A (Pi.single j 1)))) i
+
+theorem baseChangeCovector_id : baseChangeCovector (AlgHom.id k R) A = A := by
+  apply (LinearEquiv.piRing R R ι R).injective
+  funext i
+  exact baseChangeCovector_single _ A i
+
+theorem baseChangeCovector_comp {T : Type u} [CommRing T] [Algebra k T] (ψ : S →ₐ[k] T) :
+    baseChangeCovector (ψ.comp φ) A = baseChangeCovector ψ (baseChangeCovector φ A) := by
+  apply (LinearEquiv.piRing T T ι T).injective
+  funext i
+  simp only [LinearEquiv.piRing_apply, baseChangeCovector_single, AlgHom.comp_apply]
+
+/-- Pairing a covector with a vector commutes with extending both. -/
+theorem baseChangeCovector_apply (v : ι → R) :
+    baseChangeCovector φ A (φ ∘ v) = φ (A v) := by
+  have hv : A v = ∑ i, v i * A (Pi.single i 1) := by
+    simpa only [LinearEquiv.piRing_symm_apply, LinearEquiv.piRing_apply, smul_eq_mul]
+      using (LinearMap.congr_fun ((LinearEquiv.piRing R R ι R).symm_apply_apply A) v).symm
+  rw [hv]
+  simp only [baseChangeCovector, LinearEquiv.piRing_symm_apply, Function.comp_apply,
+    smul_eq_mul, map_sum, map_mul]
+
+/-- The whole polynomial evaluation, including its constants, commutes with base change. -/
+theorem baseChangeCovector_aeval (p : MvPolynomial ι k) :
+    aeval (fun i => baseChangeCovector φ A (Pi.single i 1)) p =
+      φ (aeval (fun i => A (Pi.single i 1)) p) := by
+  simp only [baseChangeCovector_single, comp_aeval_apply]
+
+theorem chevalley_baseChange
+    (h : ∀ p : MvPolynomial ι k, IsInvariant p →
+      aeval (fun i => A (Pi.single i 1)) p = aeval (0 : ι → R) p) :
+    ∀ p : MvPolynomial ι k, IsInvariant p →
+      aeval (fun i => baseChangeCovector φ A (Pi.single i 1)) p = aeval (0 : ι → S) p := by
+  intro p hp
+  rw [baseChangeCovector_aeval, h p hp, comp_aeval_apply]
+  simp only [Pi.zero_apply, map_zero]
+  rfl
+
+theorem chevalley_baseChange_iff (hφ : Function.Injective φ) :
+    (∀ p : MvPolynomial ι k, IsInvariant p →
+      aeval (fun i => baseChangeCovector φ A (Pi.single i 1)) p = aeval (0 : ι → S) p) ↔
+    (∀ p : MvPolynomial ι k, IsInvariant p →
+      aeval (fun i => A (Pi.single i 1)) p = aeval (0 : ι → R) p) := by
+  refine ⟨fun h p hp => hφ ?_, chevalley_baseChange φ A⟩
+  rw [← baseChangeCovector_aeval, h p hp, comp_aeval_apply]
+  simp only [Pi.zero_apply, map_zero]
+  rfl
+
 end GLC1.Torus

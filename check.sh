@@ -65,6 +65,15 @@ set_option warningAsError true
 #print axioms GLC1.Torus.IsInvariant
 #print axioms GLC1.Torus.isInvariant_all
 #print axioms GLC1.Torus.chevalley_eq_zero_iff
+#print axioms GLC1.Torus.chevalley_changeBasis_iff
+#print axioms GLC1.Torus.baseChangeCovector
+#print axioms GLC1.Torus.baseChangeCovector_single
+#print axioms GLC1.Torus.baseChangeCovector_id
+#print axioms GLC1.Torus.baseChangeCovector_comp
+#print axioms GLC1.Torus.baseChangeCovector_apply
+#print axioms GLC1.Torus.baseChangeCovector_aeval
+#print axioms GLC1.Torus.chevalley_baseChange
+#print axioms GLC1.Torus.chevalley_baseChange_iff
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -448,6 +457,34 @@ example :
 
 end TorusSmoke
 
+section TorusCoordinatesSmoke
+open GLC1.Torus MvPolynomial DualNumber
+
+-- The sign from inversion gives a change of frame in rank two.
+example (A : (Fin 2 → ℚ) →ₗ[ℚ] ℚ) :
+    (∀ p : MvPolynomial (Fin 2) ℚ, IsInvariant p →
+      aeval (fun j => A (-Pi.single j 1)) p = aeval (0 : Fin 2 → ℚ) p) ↔ A = 0 :=
+  (chevalley_changeBasis_iff ℚ (LinearEquiv.neg (M := Fin 2 → ℚ) ℚ) A).trans
+    (chevalley_eq_zero_iff ℚ A)
+
+-- Reduction modulo ε sends a nonzero rank-one covector to the zero fiber.
+example :
+    let A : (Unit → ℚ[ε]) →ₗ[ℚ[ε]] ℚ[ε] := (ε : ℚ[ε]) • LinearMap.proj ()
+    let φ := TrivSqZeroExt.fstHom ℚ ℚ ℚ
+    A ≠ 0 ∧ ∀ p : MvPolynomial Unit ℚ, IsInvariant p →
+      aeval (fun j => baseChangeCovector φ A (Pi.single j 1)) p = aeval (0 : Unit → ℚ) p := by
+  intro A φ
+  constructor
+  · intro h
+    have he : (ε : ℚ[ε]) = 0 := by simpa [A] using LinearMap.congr_fun h (fun _ => 1)
+    exact one_ne_zero (show (1 : ℚ) = 0 from congrArg TrivSqZeroExt.snd he)
+  · apply (chevalley_eq_zero_iff ℚ _).mpr
+    apply (LinearEquiv.piRing ℚ ℚ Unit ℚ).injective
+    funext j
+    simp [baseChangeCovector_single, A, φ]
+
+end TorusCoordinatesSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -673,6 +710,15 @@ expected = {
     "GLC1.Torus.IsInvariant",
     "GLC1.Torus.isInvariant_all",
     "GLC1.Torus.chevalley_eq_zero_iff",
+    "GLC1.Torus.chevalley_changeBasis_iff",
+    "GLC1.Torus.baseChangeCovector",
+    "GLC1.Torus.baseChangeCovector_single",
+    "GLC1.Torus.baseChangeCovector_id",
+    "GLC1.Torus.baseChangeCovector_comp",
+    "GLC1.Torus.baseChangeCovector_apply",
+    "GLC1.Torus.baseChangeCovector_aeval",
+    "GLC1.Torus.chevalley_baseChange",
+    "GLC1.Torus.chevalley_baseChange_iff",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",
