@@ -95,11 +95,18 @@ DG or geometric hypotheses of either part.
    the general finite-support criterion for additive coyoneda to preserve
    coproducts. It checks closure under retracts and finite coproducts, and
    shows that a compact source mapping into any coproduct factors through
-   a finite subcoproduct. Next apply this to the field decompositions,
-   checking compactness of shifted one-term fields and preservation of
-   perfectness under the finite coproducts and retracts of the converse.
-   Treat stable Ind-completion separately: these are ordinary categorical
-   coproducts, not a mapping-space or stable Ind universal property.
+   a finite subcoproduct.
+   [GLCFieldCompactPerfect.lean](GLCFieldCompactPerfect.lean) proves that
+   perfect objects of the ordinary derived category over a field are
+   exactly the compact objects for small coproducts. The forward direction
+   uses compact one-term fields and finite sums. For the converse, finite
+   support of the identity makes the object a retract of a finite sum of
+   one-term fields; bounded finite-dimensional cohomology passes to that
+   retract. This completes the ordinary compactness test. Next, keep the
+   actual graded mapping complexes and their signed composition in an
+   enriched model, then compare any stable Ind construction to that model.
+   Ordinary categorical coproducts do not give the mapping-space or
+   stable Ind universal property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in
    [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the

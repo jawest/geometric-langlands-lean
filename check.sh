@@ -16,6 +16,7 @@ import GLCFieldCohomologyModel
 import GLCFieldPerfect
 import GLCFieldBasisCoproduct
 import GLCCoproductCompactness
+import GLCFieldCompactPerfect
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -197,6 +198,13 @@ set_option warningAsError true
 #print axioms GLCFoundations.coproductFiniteSupport_of_finiteCofan
 #print axioms GLCFoundations.coproductFiniteSupport_factors_through_finite
 #print axioms GLCFoundations.coproductFiniteSupport_retract_finite
+#print axioms GLCFoundations.fieldTermDerivedShiftIso
+#print axioms GLCFoundations.fieldTermDerived_preservesCoproducts
+#print axioms GLCFoundations.fieldFiniteCofan_perfect
+#print axioms GLCFoundations.fieldPerfect_of_retract
+#print axioms GLCFoundations.fieldPerfect_finiteSupport
+#print axioms GLCFoundations.fieldPerfect_of_finiteSupport
+#print axioms GLCFoundations.fieldPerfect_iff_coproductCompact
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -247,6 +255,20 @@ example : CoproductFiniteSupport ℕ ((Qℚ).obj (unitComplex ℚ)) := by
   intro _ t ht f
   exact ((coproductCompact_iff_finiteSupport ℕ _).mp
     (freeDerivedCoyoneda_preservesCoproducts ℚ ℕ)) t ht f
+open CategoryTheory.Limits in
+example : PreservesColimitsOfShape (Discrete ℕ)
+    (preadditiveCoyoneda.obj (Opposite.op ((Qℚ).obj (fieldTerm ℚ (-2))))) :=
+  fieldTermDerived_preservesCoproducts (k := ℚ) ℕ (-2)
+
+open CategoryTheory.Limits in
+example : ¬ (∀ J : Type, PreservesColimitsOfShape (Discrete J)
+    (preadditiveCoyoneda.obj
+      (Opposite.op ((Qℚ).obj (fieldRankComplex ℚ (fun _ => 1)))))) := by
+  intro h
+  have hp := (fieldPerfect_iff_coproductCompact (k := ℚ)
+    ((Qℚ).obj (fieldRankComplex ℚ (fun _ => 1)))).mpr h
+  obtain ⟨_, hi, hz⟩ := (fieldRankComplex_perfect_iff _).mp hp
+  exact Nat.one_ne_zero (hz (hi + 1) (Or.inr (by omega)))
 end PerfectSmoke
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
@@ -435,6 +457,13 @@ expected = {
     "GLCFoundations.coproductFiniteSupport_of_finiteCofan",
     "GLCFoundations.coproductFiniteSupport_factors_through_finite",
     "GLCFoundations.coproductFiniteSupport_retract_finite",
+    "GLCFoundations.fieldTermDerivedShiftIso",
+    "GLCFoundations.fieldTermDerived_preservesCoproducts",
+    "GLCFoundations.fieldFiniteCofan_perfect",
+    "GLCFoundations.fieldPerfect_of_retract",
+    "GLCFoundations.fieldPerfect_finiteSupport",
+    "GLCFoundations.fieldPerfect_of_finiteSupport",
+    "GLCFoundations.fieldPerfect_iff_coproductCompact",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.

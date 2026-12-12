@@ -153,7 +153,10 @@ many summands for perfect objects.
 [The finite-support test](GLCCoproductCompactness.lean) characterizes
 ordinary compactness for coproducts of a fixed shape, with finite
 subcoproduct factorization and closure under finite coproducts and
-retracts. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+retracts. [The compact–perfect theorem](GLCFieldCompactPerfect.lean)
+uses these results to prove that the compact objects of the ordinary
+derived category over a field are exactly the perfect objects.
+See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 

@@ -1,6 +1,6 @@
 name = "geometric-langlands-lean"
 version = "0.1.0"
-defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit", "GLCDetection", "GLC1CompactExtension", "GLCMappingComplex", "GLCMappingSingle", "GLCMappingUnit", "GLCMappingUnitDerived", "GLCMappingUnitHomology", "GLCFreeSourceHomotopy", "GLCFreeSourceDerivedHom", "GLCFreeSourceShiftedHom", "GLCFreeSourceGenerator", "GLCExactColimitHomology", "GLCDerivedCoproduct", "GLCFreeSourceCompact", "GLCFieldCohomologyModel", "GLCFieldPerfect", "GLCFieldBasisCoproduct", "GLCCoproductCompactness"]
+defaultTargets = ["GLC1Coarse", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit", "GLCDetection", "GLC1CompactExtension", "GLCMappingComplex", "GLCMappingSingle", "GLCMappingUnit", "GLCMappingUnitDerived", "GLCMappingUnitHomology", "GLCFreeSourceHomotopy", "GLCFreeSourceDerivedHom", "GLCFreeSourceShiftedHom", "GLCFreeSourceGenerator", "GLCExactColimitHomology", "GLCDerivedCoproduct", "GLCFreeSourceCompact", "GLCFieldCohomologyModel", "GLCFieldPerfect", "GLCFieldBasisCoproduct", "GLCCoproductCompactness", "GLCFieldCompactPerfect"]
 
 [[lean_lib]]
 name = "GLC1Coarse"
@@ -81,3 +81,6 @@ name = "GLCFieldBasisCoproduct"
 
 [[lean_lib]]
 name = "GLCCoproductCompactness"
+
+[[lean_lib]]
+name = "GLCFieldCompactPerfect"
