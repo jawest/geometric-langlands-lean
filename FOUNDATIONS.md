@@ -144,9 +144,14 @@ DG or geometric hypotheses of either part.
    The signed shift is a strict dg functor, agrees with the ordinary shift
    on chain maps, and is a chain isomorphism on each Hom complex.
    The inverse shift on objects gives essential surjectivity on H⁰,
-   so each signed shift is a dg quasi-equivalence. Next compare the
-   composite of two signed shifts with the shift by their sum on all
-   cochains. This does not construct a dg localization, nerve, or stable
+   so each signed shift is a dg quasi-equivalence.
+   [GLCDgShiftComposition.lean](GLCDgShiftComposition.lean) checks that
+   the shift-by-sum isomorphism and its inverse commute with every graded
+   cochain. It checks the zero comparison and both unit and triple-shift
+   associativity equations on the degree-zero comparison cochains.
+   The rational smoke test verifies that the signs from two odd shifts
+   cancel. Next check finite direct sums on the full Hom complexes.
+   These are dg foundations, not a dg localization, nerve, or stable
    Ind-completion.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in

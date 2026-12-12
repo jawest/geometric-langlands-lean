@@ -175,6 +175,9 @@ check the sign on an odd shift of the source.
 [Simultaneous shifting](GLCDgShiftFunctor.lean) gives a strict dg
 quasi-equivalence, with the degree-dependent sign checked on the
 differential and graded composition.
+[The shift-by-sum comparison](GLCDgShiftComposition.lean) is natural on
+every graded cochain and satisfies the unit and associativity equations
+on its closed degree-zero comparison maps.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

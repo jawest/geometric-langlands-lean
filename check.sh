@@ -25,6 +25,7 @@ import GLCFieldDgLocalization
 import GLCDgMappingInvariance
 import GLCDgMappingShift
 import GLCDgShiftFunctor
+import GLCDgShiftComposition
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.Torus.tangentEquiv
@@ -293,6 +294,15 @@ set_option warningAsError true
 #print axioms GLCFoundations.cochainDgShift
 #print axioms GLCFoundations.dgShiftHomMap_isIso
 #print axioms GLCFoundations.cochainDgShift_isQuasiEquivalence
+#print axioms GLCFoundations.dgShiftAddIso
+#print axioms GLCFoundations.dgShiftAddIso_naturality
+#print axioms GLCFoundations.dgShiftAddIso_inv_naturality
+#print axioms GLCFoundations.dgShiftZeroIso
+#print axioms GLCFoundations.dgShiftZeroIso_naturality
+#print axioms GLCFoundations.dgShiftAddIsoOfEq
+#print axioms GLCFoundations.dgShiftAddIso_assoc
+#print axioms GLCFoundations.dgShiftAddIso_zero_add
+#print axioms GLCFoundations.dgShiftAddIso_add_zero
 #print axioms GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms
 #print axioms GLCFoundations.dgRestrictionHZero_map_eq
 #print axioms GLCFoundations.splitFieldHZeroEquivalence
@@ -429,6 +439,20 @@ example :
   dsimp only [z]
   rw [Cochain.mk_v, one_mul, Int.negOnePow_one, Units.neg_smul, one_smul]
   change (-(LinearMap.id : ℚ →ₗ[ℚ] ℚ)) (Rat.ofInt 1) = Rat.ofInt (-1)
+  rfl
+
+open GLCFoundations CochainComplex.HomComplex in
+example :
+    let K : CochainComplex (ModuleCat ℚ) ℤ := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let z : Cochain K K 1 := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of ℚ ℚ))
+    ((((dgShiftHomMap ℚ (K⟦(1 : ℤ)⟧) (K⟦(1 : ℤ)⟧) 1).f 1).hom
+      (((dgShiftHomMap ℚ K K 1).f 1).hom z)).v 0 1 (by decide)).hom (Rat.ofInt 1) =
+      Rat.ofInt 1 := by
+  intro K z
+  simp only [dgShiftHomMap_apply, Cochain.shift_units_smul, smul_smul, Int.units_mul_self,
+    one_smul, Cochain.shift_v']
+  dsimp only [z]
+  rw [Cochain.mk_v]
   rfl
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
@@ -704,6 +728,15 @@ expected = {
     "GLCFoundations.cochainDgShift",
     "GLCFoundations.dgShiftHomMap_isIso",
     "GLCFoundations.cochainDgShift_isQuasiEquivalence",
+    "GLCFoundations.dgShiftAddIso",
+    "GLCFoundations.dgShiftAddIso_naturality",
+    "GLCFoundations.dgShiftAddIso_inv_naturality",
+    "GLCFoundations.dgShiftZeroIso",
+    "GLCFoundations.dgShiftZeroIso_naturality",
+    "GLCFoundations.dgShiftAddIsoOfEq",
+    "GLCFoundations.dgShiftAddIso_assoc",
+    "GLCFoundations.dgShiftAddIso_zero_add",
+    "GLCFoundations.dgShiftAddIso_add_zero",
     "GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms",
     "GLCFoundations.dgRestrictionHZero_map_eq",
     "GLCFoundations.splitFieldHZeroEquivalence",
