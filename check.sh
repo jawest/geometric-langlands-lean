@@ -24,6 +24,7 @@ import GLCDgStrictCone
 import GLCFieldDgLocalization
 import GLCDgMappingInvariance
 import GLCDgMappingShift
+import GLCDgShiftFunctor
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.Torus.tangentEquiv
@@ -286,6 +287,12 @@ set_option warningAsError true
 #print axioms GLCFoundations.linearHomTargetShiftIso_naturality_source
 #print axioms GLCFoundations.mappingInTarget_sourceShiftIso
 #print axioms GLCFoundations.linearHomSourceShiftIso_one_id_component
+#print axioms GLCFoundations.dgShiftHomMap
+#print axioms GLCFoundations.dgShiftHomMap_apply
+#print axioms GLCFoundations.dgShiftHomMap_ofHom
+#print axioms GLCFoundations.cochainDgShift
+#print axioms GLCFoundations.dgShiftHomMap_isIso
+#print axioms GLCFoundations.cochainDgShift_isQuasiEquivalence
 #print axioms GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms
 #print axioms GLCFoundations.dgRestrictionHZero_map_eq
 #print axioms GLCFoundations.splitFieldHZeroEquivalence
@@ -408,6 +415,19 @@ example :
       (Cochain.ofHom (𝟙 K))).v (-1) 0 (by decide)).hom (Rat.ofInt 1) = Rat.ofInt (-1) := by
   intro K
   rw [linearHomSourceShiftIso_one_id_component]
+  change (-(LinearMap.id : ℚ →ₗ[ℚ] ℚ)) (Rat.ofInt 1) = Rat.ofInt (-1)
+  rfl
+
+open GLCFoundations CochainComplex.HomComplex in
+example :
+    let K : CochainComplex (ModuleCat ℚ) ℤ := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let z : Cochain K K 1 := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of ℚ ℚ))
+    ((((dgShiftHomMap ℚ K K 1).f 1).hom z).v 0 1 (by decide)).hom (Rat.ofInt 1) =
+      Rat.ofInt (-1) := by
+  intro K z
+  rw [dgShiftHomMap_apply, Cochain.units_smul_v, Cochain.shift_v']
+  dsimp only [z]
+  rw [Cochain.mk_v, one_mul, Int.negOnePow_one, Units.neg_smul, one_smul]
   change (-(LinearMap.id : ℚ →ₗ[ℚ] ℚ)) (Rat.ofInt 1) = Rat.ofInt (-1)
   rfl
 LEAN
@@ -678,6 +698,12 @@ expected = {
     "GLCFoundations.linearHomTargetShiftIso_naturality_source",
     "GLCFoundations.mappingInTarget_sourceShiftIso",
     "GLCFoundations.linearHomSourceShiftIso_one_id_component",
+    "GLCFoundations.dgShiftHomMap",
+    "GLCFoundations.dgShiftHomMap_apply",
+    "GLCFoundations.dgShiftHomMap_ofHom",
+    "GLCFoundations.cochainDgShift",
+    "GLCFoundations.dgShiftHomMap_isIso",
+    "GLCFoundations.cochainDgShift_isQuasiEquivalence",
     "GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms",
     "GLCFoundations.dgRestrictionHZero_map_eq",
     "GLCFoundations.splitFieldHZeroEquivalence",

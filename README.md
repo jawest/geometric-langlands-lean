@@ -172,6 +172,9 @@ quasi-isomorphisms in every degree.
 [The linear shift comparisons](GLCDgMappingShift.lean) are isomorphisms
 of the full Hom complexes, natural in the unshifted variable. They
 check the sign on an odd shift of the source.
+[Simultaneous shifting](GLCDgShiftFunctor.lean) gives a strict dg
+quasi-equivalence, with the degree-dependent sign checked on the
+differential and graded composition.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

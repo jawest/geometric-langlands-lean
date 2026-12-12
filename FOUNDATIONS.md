@@ -138,10 +138,16 @@ DG or geometric hypotheses of either part.
    isomorphisms for shifting either variable, with the same shift in the
    target and the opposite shift in the source, and verifies naturality in the unshifted
    variable. The audit checks an odd source shift on the identity cochain
-   over the rationals, where the sign is observable. Next package
-   simultaneous shifts as dg functors and compare their composition.
-   These comparisons do not construct a dg localization, nerve, or
-   stable Ind-completion.
+   over the rationals, where the sign is observable.
+   [GLCDgShiftFunctor.lean](GLCDgShiftFunctor.lean) checks that simultaneous
+   shifting by `a` acts on degree `n` cochains with sign `(-1)^(a*n)`.
+   The signed shift is a strict dg functor, agrees with the ordinary shift
+   on chain maps, and is a chain isomorphism on each Hom complex.
+   The inverse shift on objects gives essential surjectivity on H⁰,
+   so each signed shift is a dg quasi-equivalence. Next compare the
+   composite of two signed shifts with the shift by their sum on all
+   cochains. This does not construct a dg localization, nerve, or stable
+   Ind-completion.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in
    [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the
