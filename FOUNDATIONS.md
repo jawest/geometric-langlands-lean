@@ -263,8 +263,10 @@ No dependency or toolchain upgrade is required for the former.
    with the equalizer of two maps after tensoring, before flatness.
    [Flat reconstruction](GLCAmitsurEffective.lean) then identifies
    the original module with the scalar extension of its invariant
-   module, compatibly with the coaction. Comparison with Čech cocycles
-   and descent of rank-one local freeness are separate obligations.
+   module, compatibly with the coaction. The [round-trip comparison](GLCAmitsurRoundTrip.lean)
+   recovers a specified base module under faithful flatness and checks
+   naturality on coaction-preserving maps. Comparison with Čech
+   cocycles and descent of rank-one local freeness remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

@@ -38,9 +38,24 @@ import GLCAmitsurHom
 import GLCAmitsurIso
 import GLCAmitsurCoaction
 import GLCAmitsurEffective
+import GLCAmitsurRoundTrip
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurRoundTrip.baseInclusion
+#print axioms GLCAmitsurRoundTrip.baseEquiv
+#print axioms GLCAmitsurRoundTrip.baseEquiv_val
+#print axioms GLCAmitsurRoundTrip.roundTrip
+#print axioms GLCAmitsurRoundTrip.Preserves
+#print axioms GLCAmitsurRoundTrip.preserves_id
+#print axioms GLCAmitsurRoundTrip.preserves_comp
+#print axioms GLCAmitsurRoundTrip.mapInvariants
+#print axioms GLCAmitsurRoundTrip.mapInvariants_val
+#print axioms GLCAmitsurRoundTrip.mapInvariants_id
+#print axioms GLCAmitsurRoundTrip.mapInvariants_comp
+#print axioms GLCAmitsurRoundTrip.recover_natural
+#print axioms GLCAmitsurRoundTrip.canonical_preserves
+#print axioms GLCAmitsurRoundTrip.baseEquiv_natural
 #print axioms GLCAmitsurEffective.canonical
 #print axioms GLCAmitsurEffective.canonical_tmul
 #print axioms GLCAmitsurEffective.equalizerBaseChange
@@ -749,6 +764,32 @@ example :
 
 end AmitsurEffectiveSmoke
 
+section AmitsurRoundTripSmoke
+open TensorProduct
+
+local notation "P" => MvPolynomial Unit ℚ
+local notation "V" => ℚ × ℚ
+
+-- Recovering the original base vector commutes with second projection.
+example :
+    let f : V →ₗ[ℚ] ℚ := LinearMap.snd ℚ ℚ ℚ
+    (GLCAmitsurRoundTrip.mapInvariants ℚ P (AlgebraTensorModule.lTensor P P f)
+      (GLCAmitsurRoundTrip.canonical_preserves ℚ P f)
+      (GLCAmitsurRoundTrip.baseEquiv ℚ P V (2, -3))).val =
+        (1 : P) ⊗ₜ[ℚ] (-3 : ℚ) := by
+  intro f
+  rw [GLCAmitsurRoundTrip.baseEquiv_natural, GLCAmitsurRoundTrip.baseEquiv_val]
+  rfl
+
+-- The two comparisons cancel after extension, on a nonconstant tensor.
+example :
+    let x : P ⊗[ℚ] V := (MvPolynomial.X () : P) ⊗ₜ[ℚ] ((2, -3) : V)
+    GLCAmitsurEffective.recover ℚ P (P ⊗[ℚ] V) (GLCAmitsurEffective.canonical ℚ P V)
+      (AlgebraTensorModule.lTensor P P (GLCAmitsurRoundTrip.baseEquiv ℚ P V).toLinearMap x) =
+      x := GLCAmitsurRoundTrip.roundTrip ℚ P V _
+
+end AmitsurRoundTripSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -942,6 +983,20 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurRoundTrip.baseInclusion",
+    "GLCAmitsurRoundTrip.baseEquiv",
+    "GLCAmitsurRoundTrip.baseEquiv_val",
+    "GLCAmitsurRoundTrip.roundTrip",
+    "GLCAmitsurRoundTrip.Preserves",
+    "GLCAmitsurRoundTrip.preserves_id",
+    "GLCAmitsurRoundTrip.preserves_comp",
+    "GLCAmitsurRoundTrip.mapInvariants",
+    "GLCAmitsurRoundTrip.mapInvariants_val",
+    "GLCAmitsurRoundTrip.mapInvariants_id",
+    "GLCAmitsurRoundTrip.mapInvariants_comp",
+    "GLCAmitsurRoundTrip.recover_natural",
+    "GLCAmitsurRoundTrip.canonical_preserves",
+    "GLCAmitsurRoundTrip.baseEquiv_natural",
     "GLCAmitsurEffective.canonical",
     "GLCAmitsurEffective.canonical_tmul",
     "GLCAmitsurEffective.equalizerBaseChange",

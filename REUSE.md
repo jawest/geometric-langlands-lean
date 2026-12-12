@@ -138,6 +138,8 @@ source-checked, not built on this repository's pin.
    reuses the Amitsur contraction. The [flat reconstruction](GLCAmitsurEffective.lean)
    now reuses pinned Mathlib's `LinearMap.tensorEqLocusEquiv` to
    reconstruct the module and coaction from scalar-extended invariants.
+   The [faithfully flat round trip](GLCAmitsurRoundTrip.lean) reuses the
+   earlier module equalizer and checks naturality of both comparisons.
    This is not yet a comparison to standard Čech descent data or
    arbitrary line-bundle descent.
    The upstream lemmas are
