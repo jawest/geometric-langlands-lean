@@ -140,8 +140,10 @@ source-checked, not built on this repository's pin.
    reconstruct the module and coaction from scalar-extended invariants.
    The [faithfully flat round trip](GLCAmitsurRoundTrip.lean) reuses the
    earlier module equalizer and checks naturality of both comparisons.
-   This is not yet a comparison to standard Čech descent data or
-   arbitrary line-bundle descent.
+   The [two-factor transition](GLCAmitsurOverlap.lean) uses Mathlib
+   tensor symmetry and absorbs a scalar through the module action. It
+   exchanges the scalar actions and is inverse to itself. The full
+   Čech cocycle comparison and line-bundle descent are not yet checked.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).

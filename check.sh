@@ -39,9 +39,29 @@ import GLCAmitsurIso
 import GLCAmitsurCoaction
 import GLCAmitsurEffective
 import GLCAmitsurRoundTrip
+import GLCAmitsurOverlap
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurOverlap.rightScalar
+#print axioms GLCAmitsurOverlap.rightScalar_tmul
+#print axioms GLCAmitsurOverlap.rightScalar_one
+#print axioms GLCAmitsurOverlap.rightScalar_mul
+#print axioms GLCAmitsurOverlap.rightScalar_comm
+#print axioms GLCAmitsurOverlap.absorb
+#print axioms GLCAmitsurOverlap.absorb_tmul
+#print axioms GLCAmitsurOverlap.absorb_rightScalar
+#print axioms GLCAmitsurOverlap.absorb_unit
+#print axioms GLCAmitsurOverlap.transition
+#print axioms GLCAmitsurOverlap.transition_tmul
+#print axioms GLCAmitsurOverlap.transition_unit
+#print axioms GLCAmitsurOverlap.transition_left
+#print axioms GLCAmitsurOverlap.transition_right
+#print axioms GLCAmitsurOverlap.transition_rho
+#print axioms GLCAmitsurOverlap.transition_involutive
+#print axioms GLCAmitsurOverlap.overlapEquiv
+#print axioms GLCAmitsurOverlap.overlapEquiv_apply
+#print axioms GLCAmitsurOverlap.overlapEquiv_symm_apply
 #print axioms GLCAmitsurRoundTrip.baseInclusion
 #print axioms GLCAmitsurRoundTrip.baseEquiv
 #print axioms GLCAmitsurRoundTrip.baseEquiv_val
@@ -738,6 +758,24 @@ example :
   rw [GLCAmitsurCoaction.splitEquiv_symm_apply, GLCAmitsurCoaction.counit_tmul]
   simp [smul_eq_mul]
 
+-- The nonconstant overlap coordinate moves between the two factors.
+example :
+    GLCAmitsurOverlap.overlapEquiv ℚ P P polynomialCoaction
+      ((MvPolynomial.X () : P) ⊗ₜ[ℚ] (1 : P)) =
+        (1 : P) ⊗ₜ[ℚ] (MvPolynomial.X () : P) := by
+  rw [GLCAmitsurOverlap.overlapEquiv_apply, GLCAmitsurOverlap.transition_tmul]
+  change GLCAmitsurOverlap.rightScalar ℚ P P (MvPolynomial.X ())
+    ((1 : P) ⊗ₜ[ℚ] (1 : P)) = _
+  rw [GLCAmitsurOverlap.rightScalar_tmul]
+  simp [smul_eq_mul]
+
+example :
+    (GLCAmitsurOverlap.overlapEquiv ℚ P P polynomialCoaction).symm
+      ((1 : P) ⊗ₜ[ℚ] (MvPolynomial.X () : P)) =
+        (MvPolynomial.X () : P) ⊗ₜ[ℚ] (1 : P) := by
+  rw [GLCAmitsurOverlap.overlapEquiv_symm_apply, GLCAmitsurOverlap.transition_unit]
+  rfl
+
 end AmitsurCoactionSmoke
 
 section AmitsurEffectiveSmoke
@@ -983,6 +1021,25 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurOverlap.rightScalar",
+    "GLCAmitsurOverlap.rightScalar_tmul",
+    "GLCAmitsurOverlap.rightScalar_one",
+    "GLCAmitsurOverlap.rightScalar_mul",
+    "GLCAmitsurOverlap.rightScalar_comm",
+    "GLCAmitsurOverlap.absorb",
+    "GLCAmitsurOverlap.absorb_tmul",
+    "GLCAmitsurOverlap.absorb_rightScalar",
+    "GLCAmitsurOverlap.absorb_unit",
+    "GLCAmitsurOverlap.transition",
+    "GLCAmitsurOverlap.transition_tmul",
+    "GLCAmitsurOverlap.transition_unit",
+    "GLCAmitsurOverlap.transition_left",
+    "GLCAmitsurOverlap.transition_right",
+    "GLCAmitsurOverlap.transition_rho",
+    "GLCAmitsurOverlap.transition_involutive",
+    "GLCAmitsurOverlap.overlapEquiv",
+    "GLCAmitsurOverlap.overlapEquiv_apply",
+    "GLCAmitsurOverlap.overlapEquiv_symm_apply",
     "GLCAmitsurRoundTrip.baseInclusion",
     "GLCAmitsurRoundTrip.baseEquiv",
     "GLCAmitsurRoundTrip.baseEquiv_val",
