@@ -128,8 +128,9 @@ source-checked, not built on this repository's pin.
    resulting frame torsor with the original cocycle. The pinned
    [scalar Amitsur equalizer](GLCAmitsur.lean) now checks the split
    contraction and reflects exactness before base change. No external
-   library is needed for this scalar slice; arbitrary module and line
-   bundle descent still need more. The upstream lemmas are
+   library is needed for the scalar slice or its [extension to
+   elements of a given base module](GLCAmitsurModule.lean). Effective
+   descent of modules and line bundles still needs more. The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).
 2. **OpenAI Math for the affine Picard/Poincaré algebra.**

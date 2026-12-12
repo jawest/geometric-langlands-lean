@@ -252,8 +252,11 @@ No dependency or toolchain upgrade is required for the former.
    effective fpqc descent for the groupoid of torsors on the base-changed
    curve. [The scalar Amitsur test](GLCAmitsur.lean) proves the
    faithfully flat ring equalizer using a tensor contraction and Mathlib
-   exactness reflection. Extend this first to modules, then to arbitrary
-   rank-one descent data; the scalar statement does not glue a torsor.
+   exactness reflection. The [module version](GLCAmitsurModule.lean)
+   proves unique descent of an element of a scalar-extended module
+   satisfying both face tests. This starts with a base module. For
+   arbitrary rank-one descent data one must still recover the base
+   module, prove base change recovers the datum, and check its rank.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

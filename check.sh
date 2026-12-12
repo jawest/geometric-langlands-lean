@@ -33,9 +33,26 @@ import GLCDgMappingBiprod
 import GLCAffineOperator
 import GLCAffineLineStalk
 import GLCAmitsur
+import GLCAmitsurModule
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurModule.unit
+#print axioms GLCAmitsurModule.faceZero
+#print axioms GLCAmitsurModule.faceOne
+#print axioms GLCAmitsurModule.delta
+#print axioms GLCAmitsurModule.unit_apply
+#print axioms GLCAmitsurModule.faceZero_apply
+#print axioms GLCAmitsurModule.faceOne_tmul
+#print axioms GLCAmitsurModule.delta_tmul
+#print axioms GLCAmitsurModule.contract
+#print axioms GLCAmitsurModule.contract_tmul
+#print axioms GLCAmitsurModule.contract_unit
+#print axioms GLCAmitsurModule.contract_delta
+#print axioms GLCAmitsurModule.tensor_exact
+#print axioms GLCAmitsurModule.exact
+#print axioms GLCAmitsurModule.unit_injective
+#print axioms GLCAmitsurModule.equalizer
 #print axioms GLCAmitsur.delta
 #print axioms GLCAmitsur.delta_apply
 #print axioms GLCAmitsur.delta_algebraMap
@@ -544,6 +561,34 @@ example : (1 : MvPolynomial Unit ℚ) ⊗ₜ[ℚ] (MvPolynomial.X () : MvPolynom
 
 end AmitsurSmoke
 
+section AmitsurModuleSmoke
+open TensorProduct
+
+local notation "P" => MvPolynomial Unit ℚ
+local notation "V" => ℚ × ℚ
+
+-- This uniquely descends the vector, including its nonzero second component.
+example : ∃! m : V, GLCAmitsurModule.unit ℚ P V m =
+    (1 : P) ⊗ₜ[ℚ] ((3, -1) : V) :=
+  (GLCAmitsurModule.equalizer ℚ P V _).mp (by simp)
+
+-- Multiplying the second basis vector by X gives a non-descending element.
+example : GLCAmitsurModule.faceZero ℚ P V ((MvPolynomial.X () : P) ⊗ₜ[ℚ] ((0, 1) : V)) ≠
+    GLCAmitsurModule.faceOne ℚ P V ((MvPolynomial.X () : P) ⊗ₜ[ℚ] ((0, 1) : V)) := by
+  intro h
+  obtain ⟨m, hm, _⟩ := (GLCAmitsurModule.equalizer ℚ P V _).mp h
+  let pr : P ⊗[ℚ] V →ₗ[ℚ] P :=
+    (TensorProduct.rid ℚ P).toLinearMap.comp ((LinearMap.snd ℚ ℚ ℚ).lTensor P)
+  have hc : MvPolynomial.C m.2 = (MvPolynomial.X () : P) := by
+    have hp' := congrArg pr hm
+    simpa [pr, Algebra.smul_def] using hp'
+  have hc' := congrArg (MvPolynomial.coeff (Finsupp.single () 1)) hc
+  rw [MvPolynomial.coeff_C, MvPolynomial.coeff_X,
+    if_neg ((Finsupp.single_ne_zero.mpr (one_ne_zero : (1 : ℕ) ≠ 0)).symm)] at hc'
+  exact zero_ne_one hc'
+
+end AmitsurModuleSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -737,6 +782,22 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurModule.unit",
+    "GLCAmitsurModule.faceZero",
+    "GLCAmitsurModule.faceOne",
+    "GLCAmitsurModule.delta",
+    "GLCAmitsurModule.unit_apply",
+    "GLCAmitsurModule.faceZero_apply",
+    "GLCAmitsurModule.faceOne_tmul",
+    "GLCAmitsurModule.delta_tmul",
+    "GLCAmitsurModule.contract",
+    "GLCAmitsurModule.contract_tmul",
+    "GLCAmitsurModule.contract_unit",
+    "GLCAmitsurModule.contract_delta",
+    "GLCAmitsurModule.tensor_exact",
+    "GLCAmitsurModule.exact",
+    "GLCAmitsurModule.unit_injective",
+    "GLCAmitsurModule.equalizer",
     "GLCAmitsur.delta",
     "GLCAmitsur.delta_apply",
     "GLCAmitsur.delta_algebraMap",
