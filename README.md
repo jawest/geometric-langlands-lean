@@ -162,7 +162,10 @@ by identity on Hom complexes and reaches all objects up to chain
 homotopy equivalence. [The H⁰ comparison](GLCDgHZero.lean) checks
 composition modulo boundaries, identifies this category with the
 homotopy category of complexes, and proves the split inclusion is a dg
-quasi-equivalence. This does not yet construct a stable Ind-completion.
+quasi-equivalence. [The field localization comparison](GLCFieldDgLocalization.lean)
+checks that every field quasi-isomorphism is a chain homotopy equivalence,
+so both dg models present the ordinary derived category on H⁰. This does
+not yet construct a dg localization or a stable Ind-completion.
 See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build

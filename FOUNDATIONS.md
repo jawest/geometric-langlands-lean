@@ -115,10 +115,17 @@ DG or geometric hypotheses of either part.
    using signed Leibniz, and proves compatibility with chain-homotopy
    classes and their composition. The split field inclusion is a dg
    quasi-equivalence: its Hom maps are isomorphisms of complexes and its
-   H⁰ functor is essentially surjective. Next compare this dg model
-   with localization at quasi-isomorphisms over a field and then the
-   actual stable construction. Neither H⁰ nor ordinary categorical
-   coproducts give the mapping-space or stable Ind universal property.
+   H⁰ functor is essentially surjective.
+   [GLCFieldDgLocalization.lean](GLCFieldDgLocalization.lean) proves that
+   a quasi-isomorphism between split field complexes is a chain
+   isomorphism, then uses the homotopy splittings to show that an arbitrary
+   field quasi-isomorphism is a chain homotopy equivalence with the
+   original forward map. H⁰ of the ambient and split field dg models
+   therefore presents the ordinary derived category, compatibly with
+   localization of chain maps. Next prove quasi-isomorphism invariance
+   of the actual mapping complexes in both variables, then test the
+   stable mapping-space and Ind constructions. This H⁰ comparison is
+   not a dg localization or a stable nerve theorem.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in
    [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the

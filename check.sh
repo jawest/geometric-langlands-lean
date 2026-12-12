@@ -19,6 +19,7 @@ import GLCCoproductCompactness
 import GLCFieldCompactPerfect
 import GLCDgComplexes
 import GLCDgHZero
+import GLCFieldDgLocalization
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -246,6 +247,19 @@ set_option warningAsError true
 #print axioms GLCFoundations.cochainHZeroComparison_isEquivalence
 #print axioms GLCFoundations.cochainHZeroEquivalence
 #print axioms GLCFoundations.splitFieldDgInclusion_isQuasiEquivalence
+#print axioms GLCFoundations.zeroDifferentialHomologyIso_naturality
+#print axioms GLCFoundations.zeroDifferential_isIso_of_quasiIso
+#print axioms GLCFoundations.fieldQuasiIso_homotopyCategory_isIso
+#print axioms GLCFoundations.fieldQuasiIsoHomotopyEquiv
+#print axioms GLCFoundations.fieldQuasiIsoHomotopyEquiv_hom
+#print axioms GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms
+#print axioms GLCFoundations.dgRestrictionHZero_map_eq
+#print axioms GLCFoundations.splitFieldHZeroEquivalence
+#print axioms GLCFoundations.fieldQh_isEquivalence
+#print axioms GLCFoundations.fieldDgHZeroDerivedEquivalence
+#print axioms GLCFoundations.splitFieldHZeroDerivedEquivalence
+#print axioms GLCFoundations.fieldChainToDgHZero
+#print axioms GLCFoundations.fieldDgHZeroDerivedComparisonIso
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -323,6 +337,11 @@ example (K : CochainComplex (ModuleCat.{0} ℚ) ℤ) (h : K.Acyclic) :
     (cochainDgModel ℚ).hZeroClass (cochainCycleOfHom ℚ (𝟙 K)) =
     (cochainDgModel ℚ).hZeroClass (cochainCycleOfHom ℚ (0 : K ⟶ K)) :=
   (cochainHZeroClass_eq_iff_homotopy ℚ _ _).mpr ⟨fieldAcyclicContraction K h⟩
+
+open GLCFoundations in
+example {K L : CochainComplex (ModuleCat.{0} ℚ) ℤ} (f : K ⟶ L) [QuasiIso f] :
+    ∃ e : HomotopyEquiv K L, e.hom = f :=
+  ⟨fieldQuasiIsoHomotopyEquiv f, fieldQuasiIsoHomotopyEquiv_hom f⟩
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
@@ -556,6 +575,19 @@ expected = {
     "GLCFoundations.cochainHZeroComparison_isEquivalence",
     "GLCFoundations.cochainHZeroEquivalence",
     "GLCFoundations.splitFieldDgInclusion_isQuasiEquivalence",
+    "GLCFoundations.zeroDifferentialHomologyIso_naturality",
+    "GLCFoundations.zeroDifferential_isIso_of_quasiIso",
+    "GLCFoundations.fieldQuasiIso_homotopyCategory_isIso",
+    "GLCFoundations.fieldQuasiIsoHomotopyEquiv",
+    "GLCFoundations.fieldQuasiIsoHomotopyEquiv_hom",
+    "GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms",
+    "GLCFoundations.dgRestrictionHZero_map_eq",
+    "GLCFoundations.splitFieldHZeroEquivalence",
+    "GLCFoundations.fieldQh_isEquivalence",
+    "GLCFoundations.fieldDgHZeroDerivedEquivalence",
+    "GLCFoundations.splitFieldHZeroDerivedEquivalence",
+    "GLCFoundations.fieldChainToDgHZero",
+    "GLCFoundations.fieldDgHZeroDerivedComparisonIso",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.
