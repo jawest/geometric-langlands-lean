@@ -109,10 +109,16 @@ DG or geometric hypotheses of either part.
    split field complexes includes by identity on every Hom complex.
    Every field complex is chain-homotopy equivalent to an object of that
    restriction. Its Hom differentials are zero, not its nonzero-degree
-   Hom groups. The next test is a comparison on H⁰, with composition and
-   boundaries checked, followed by the derived/enriched localization
-   comparison. Neither the full Hom complexes nor ordinary categorical
-   coproducts alone give the mapping-space or stable Ind universal property.
+   Hom groups.
+   [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
+   degree-zero arrows by boundaries, checks the two-sided congruence
+   using signed Leibniz, and proves compatibility with chain-homotopy
+   classes and their composition. The split field inclusion is a dg
+   quasi-equivalence: its Hom maps are isomorphisms of complexes and its
+   H⁰ functor is essentially surjective. Next compare this dg model
+   with localization at quasi-isomorphisms over a field and then the
+   actual stable construction. Neither H⁰ nor ordinary categorical
+   coproducts give the mapping-space or stable Ind universal property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in
    [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the

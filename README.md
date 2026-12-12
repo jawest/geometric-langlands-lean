@@ -159,7 +159,10 @@ derived category over a field are exactly the perfect objects.
 [The dg model](GLCDgComplexes.lean) retains the full mapping complexes
 and their signed composition. Its full split-field restriction includes
 by identity on Hom complexes and reaches all objects up to chain
-homotopy equivalence. This does not yet construct a stable Ind-completion.
+homotopy equivalence. [The H⁰ comparison](GLCDgHZero.lean) checks
+composition modulo boundaries, identifies this category with the
+homotopy category of complexes, and proves the split inclusion is a dg
+quasi-equivalence. This does not yet construct a stable Ind-completion.
 See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build

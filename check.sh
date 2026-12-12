@@ -18,6 +18,7 @@ import GLCFieldBasisCoproduct
 import GLCCoproductCompactness
 import GLCFieldCompactPerfect
 import GLCDgComplexes
+import GLCDgHZero
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -220,6 +221,31 @@ set_option warningAsError true
 #print axioms GLCFoundations.splitFieldDgHom_d_eq_zero
 #print axioms GLCFoundations.splitFieldDgObjectHomotopyEquiv
 #print axioms GLCFoundations.splitFieldDgObjectHomotopyIso
+#print axioms GLCFoundations.DgModel.CyclesZero
+#print axioms GLCFoundations.DgModel.BoundaryRel
+#print axioms GLCFoundations.DgModel.boundarySetoid
+#print axioms GLCFoundations.DgModel.cycleId
+#print axioms GLCFoundations.DgModel.cycleComp
+#print axioms GLCFoundations.DgModel.cycleComp_boundary
+#print axioms GLCFoundations.DgModel.HZero
+#print axioms GLCFoundations.DgModel.hZeroObj
+#print axioms GLCFoundations.DgModel.hZeroCategory
+#print axioms GLCFoundations.DgModel.hZeroClass
+#print axioms GLCFoundations.DgModel.hZeroClass_eq_iff
+#print axioms GLCFoundations.DgModel.hZeroClass_id
+#print axioms GLCFoundations.DgModel.hZeroClass_comp
+#print axioms GLCFoundations.DgModel.StrictFunctor.hZero
+#print axioms GLCFoundations.DgModel.StrictFunctor.IsQuasiEquivalence
+#print axioms GLCFoundations.cochainCycleOfHom
+#print axioms GLCFoundations.cochainHomOfCycle
+#print axioms GLCFoundations.ofHom_cochainHomOfCycle
+#print axioms GLCFoundations.cochainHomOfCycle_ofHom
+#print axioms GLCFoundations.cochainBoundaryRel_iff_homotopy
+#print axioms GLCFoundations.cochainHZeroClass_eq_iff_homotopy
+#print axioms GLCFoundations.cochainHZeroComparison
+#print axioms GLCFoundations.cochainHZeroComparison_isEquivalence
+#print axioms GLCFoundations.cochainHZeroEquivalence
+#print axioms GLCFoundations.splitFieldDgInclusion_isQuasiEquivalence
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -291,6 +317,12 @@ example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
         (unitComplex ℚ) (singleAt (ModuleCat.of ℚ ℚ) (-1))).homology (-1), z ≠ 0 :=
   ⟨fieldMappingClass ℚ, fieldMappingClass_ne_zero ℚ⟩
+
+open GLCFoundations in
+example (K : CochainComplex (ModuleCat.{0} ℚ) ℤ) (h : K.Acyclic) :
+    (cochainDgModel ℚ).hZeroClass (cochainCycleOfHom ℚ (𝟙 K)) =
+    (cochainDgModel ℚ).hZeroClass (cochainCycleOfHom ℚ (0 : K ⟶ K)) :=
+  (cochainHZeroClass_eq_iff_homotopy ℚ _ _).mpr ⟨fieldAcyclicContraction K h⟩
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
@@ -499,6 +531,31 @@ expected = {
     "GLCFoundations.splitFieldDgHom_d_eq_zero",
     "GLCFoundations.splitFieldDgObjectHomotopyEquiv",
     "GLCFoundations.splitFieldDgObjectHomotopyIso",
+    "GLCFoundations.DgModel.CyclesZero",
+    "GLCFoundations.DgModel.BoundaryRel",
+    "GLCFoundations.DgModel.boundarySetoid",
+    "GLCFoundations.DgModel.cycleId",
+    "GLCFoundations.DgModel.cycleComp",
+    "GLCFoundations.DgModel.cycleComp_boundary",
+    "GLCFoundations.DgModel.HZero",
+    "GLCFoundations.DgModel.hZeroObj",
+    "GLCFoundations.DgModel.hZeroCategory",
+    "GLCFoundations.DgModel.hZeroClass",
+    "GLCFoundations.DgModel.hZeroClass_eq_iff",
+    "GLCFoundations.DgModel.hZeroClass_id",
+    "GLCFoundations.DgModel.hZeroClass_comp",
+    "GLCFoundations.DgModel.StrictFunctor.hZero",
+    "GLCFoundations.DgModel.StrictFunctor.IsQuasiEquivalence",
+    "GLCFoundations.cochainCycleOfHom",
+    "GLCFoundations.cochainHomOfCycle",
+    "GLCFoundations.ofHom_cochainHomOfCycle",
+    "GLCFoundations.cochainHomOfCycle_ofHom",
+    "GLCFoundations.cochainBoundaryRel_iff_homotopy",
+    "GLCFoundations.cochainHZeroClass_eq_iff_homotopy",
+    "GLCFoundations.cochainHZeroComparison",
+    "GLCFoundations.cochainHZeroComparison_isEquivalence",
+    "GLCFoundations.cochainHZeroEquivalence",
+    "GLCFoundations.splitFieldDgInclusion_isQuasiEquivalence",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.
