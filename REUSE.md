@@ -129,8 +129,11 @@ source-checked, not built on this repository's pin.
    [scalar Amitsur equalizer](GLCAmitsur.lean) now checks the split
    contraction and reflects exactness before base change. No external
    library is needed for the scalar slice or its [extension to
-   elements of a given base module](GLCAmitsurModule.lean). Effective
-   descent of modules and line bundles still needs more. The upstream lemmas are
+   elements of a given base module](GLCAmitsurModule.lean). The
+   [morphism comparison](GLCAmitsurHom.lean) reuses Mathlib's
+   `AlgebraTensorModule.lTensor`: it characterizes descent of maps
+   between specified scalar extensions. It does not give effective
+   descent for arbitrary module or line-bundle data. The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).
 2. **OpenAI Math for the affine Picard/Poincaré algebra.**

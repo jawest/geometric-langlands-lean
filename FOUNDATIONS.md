@@ -254,9 +254,11 @@ No dependency or toolchain upgrade is required for the former.
    faithfully flat ring equalizer using a tensor contraction and Mathlib
    exactness reflection. The [module version](GLCAmitsurModule.lean)
    proves unique descent of an element of a scalar-extended module
-   satisfying both face tests. This starts with a base module. For
-   arbitrary rank-one descent data one must still recover the base
-   module, prove base change recovers the datum, and check its rank.
+   satisfying both face tests. [The morphism comparison](GLCAmitsurHom.lean)
+   identifies the maps between given scalar extensions that descend
+   uniquely, by the second-face square. To handle arbitrary rank-one
+   descent data, recover the base module, prove base change recovers
+   the datum, and check its rank.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

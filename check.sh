@@ -34,9 +34,23 @@ import GLCAffineOperator
 import GLCAffineLineStalk
 import GLCAmitsur
 import GLCAmitsurModule
+import GLCAmitsurHom
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurHom.extend
+#print axioms GLCAmitsurHom.extend_tmul
+#print axioms GLCAmitsurHom.extend_unit
+#print axioms GLCAmitsurHom.Compatible
+#print axioms GLCAmitsurHom.compatible_extend
+#print axioms GLCAmitsurHom.descend
+#print axioms GLCAmitsurHom.unit_descend
+#print axioms GLCAmitsurHom.extend_descend
+#print axioms GLCAmitsurHom.extend_injective
+#print axioms GLCAmitsurHom.compatible_iff_existsUnique
+#print axioms GLCAmitsurHom.faceZero_commutes
+#print axioms GLCAmitsurHom.compatible_iff_faceOne
+#print axioms GLCAmitsurHom.comparison
 #print axioms GLCAmitsurModule.unit
 #print axioms GLCAmitsurModule.faceZero
 #print axioms GLCAmitsurModule.faceOne
@@ -589,6 +603,41 @@ example : GLCAmitsurModule.faceZero ℚ P V ((MvPolynomial.X () : P) ⊗ₜ[ℚ]
 
 end AmitsurModuleSmoke
 
+section AmitsurHomSmoke
+open TensorProduct
+
+local notation "P" => MvPolynomial Unit ℚ
+local notation "V" => ℚ × ℚ
+
+-- The map (x,y) ↦ x − y descends, with a concrete check on a nonzero vector.
+example :
+    let f : V →ₗ[ℚ] ℚ := LinearMap.fst ℚ ℚ ℚ - LinearMap.snd ℚ ℚ ℚ
+    let F := GLCAmitsurHom.extend ℚ P V ℚ f
+    (∃! g : V →ₗ[ℚ] ℚ, GLCAmitsurHom.extend ℚ P V ℚ g = F) ∧
+      F ((1 : P) ⊗ₜ[ℚ] ((2, 3) : V)) = (1 : P) ⊗ₜ[ℚ] (-1 : ℚ) := by
+  intro f F
+  exact ⟨(GLCAmitsurHom.compatible_iff_existsUnique ℚ P V ℚ F).mp
+      (GLCAmitsurHom.compatible_extend ℚ P V ℚ f), by simp [F, f]; norm_num⟩
+
+-- Multiplying the second-coordinate projection by X prevents descent.
+example :
+    let F := (MvPolynomial.X () : P) •
+      GLCAmitsurHom.extend ℚ P V ℚ (LinearMap.snd ℚ ℚ ℚ)
+    ¬ GLCAmitsurHom.Compatible ℚ P V ℚ F := by
+  intro F h
+  have hu := GLCAmitsurHom.unit_descend ℚ P V ℚ F h ((0, 1) : V)
+  let n : ℚ := GLCAmitsurHom.descend ℚ P V ℚ F h (0, 1)
+  change GLCAmitsurModule.unit ℚ P ℚ n = F (GLCAmitsurModule.unit ℚ P V (0, 1)) at hu
+  have hc : (MvPolynomial.C n : P) = MvPolynomial.X () := by
+    have hr := congrArg (TensorProduct.rid ℚ P) hu
+    simpa [F, Algebra.smul_def, TensorProduct.smul_tmul'] using hr
+  have ht := congrArg (MvPolynomial.coeff (Finsupp.single () 1)) hc
+  rw [MvPolynomial.coeff_C, MvPolynomial.coeff_X,
+    if_neg ((Finsupp.single_ne_zero.mpr (one_ne_zero : (1 : ℕ) ≠ 0)).symm)] at ht
+  exact zero_ne_one ht
+
+end AmitsurHomSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -782,6 +831,19 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurHom.extend",
+    "GLCAmitsurHom.extend_tmul",
+    "GLCAmitsurHom.extend_unit",
+    "GLCAmitsurHom.Compatible",
+    "GLCAmitsurHom.compatible_extend",
+    "GLCAmitsurHom.descend",
+    "GLCAmitsurHom.unit_descend",
+    "GLCAmitsurHom.extend_descend",
+    "GLCAmitsurHom.extend_injective",
+    "GLCAmitsurHom.compatible_iff_existsUnique",
+    "GLCAmitsurHom.faceZero_commutes",
+    "GLCAmitsurHom.compatible_iff_faceOne",
+    "GLCAmitsurHom.comparison",
     "GLCAmitsurModule.unit",
     "GLCAmitsurModule.faceZero",
     "GLCAmitsurModule.faceOne",
