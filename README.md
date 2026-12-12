@@ -180,6 +180,9 @@ every graded cochain and satisfies the unit and associativity equations
 on its closed degree-zero comparison maps.
 [Binary direct sums](GLCDgMappingBiprod.lean) split full Hom
 complexes in both variables using actual inclusions and projections.
+[Mapping into a cone](GLCDgMappingCone.lean) gives a chain isomorphism
+to the cone of postcomposition, natural in the source. A degree −2
+test over the rationals detects the minus sign in the shifted component.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

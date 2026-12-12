@@ -116,6 +116,11 @@ DG or geometric hypotheses of either part.
    In the split model this differential vanishes, so even a nonzero
    identity cannot have these strict data. This leaves cones up to
    homotopy open.
+   [Mapping into the ambient cone](GLCDgMappingCone.lean) identifies
+   the full Hom complex with the cone of postcomposition, naturally
+   in the source. In degree `n`, the two components have degrees `n+1`
+   and `n`. The differential takes `(a, b)` to `(-δa, φ ∘ a + δb)`.
+   A degree −2 cochain in an iterated cone distinguishes the two signs.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy

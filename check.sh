@@ -21,6 +21,7 @@ import GLCFieldCompactPerfect
 import GLCDgComplexes
 import GLCDgHZero
 import GLCDgStrictCone
+import GLCDgMappingCone
 import GLCFieldDgLocalization
 import GLCDgMappingInvariance
 import GLCDgMappingShift
@@ -257,6 +258,13 @@ set_option warningAsError true
 #print axioms GLCFoundations.splitField_noConeInclusions
 #print axioms GLCFoundations.splitField_ground_id_ne_zero
 #print axioms GLCFoundations.splitField_identity_cone_test
+#print axioms GLCFoundations.linearHomConeCoords
+#print axioms GLCFoundations.linearHomCone_differential
+#print axioms GLCFoundations.linearHomTargetConeIso
+#print axioms GLCFoundations.linearHomTargetConeIso_apply
+#print axioms GLCFoundations.linearHomTargetConeIso_inv_apply
+#print axioms GLCFoundations.linearHomTargetConeIso_naturality_source
+#print axioms GLCFoundations.linearHomCone_signed_test
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -440,6 +448,28 @@ example : ¬ (∀ J : Type, PreservesColimitsOfShape (Discrete J)
   obtain ⟨_, hi, hz⟩ := (fieldRankComplex_perfect_iff _).mp hp
   exact Nat.one_ne_zero (hz (hi + 1) (Or.inr (by omega)))
 end PerfectSmoke
+
+section ConeSmoke
+open GLCFoundations CochainComplex CochainComplex.HomComplex
+
+-- The first projection after the actual chain comparison detects the negative sign.
+example :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let T := mappingCone (𝟙 W)
+    let a := mappingCone.inl (𝟙 W)
+    let z := mappingCone.liftCochain (𝟙 T) a (0 : Cochain W T (-2)) rfl
+    let y := ((linearHomTargetConeIso ℚ W (𝟙 T)).hom.f (-1)).hom (δ (-2) (-1) z)
+    let ψ := postcompose (R := ℚ) (F := W) (𝟙 T)
+    (((mappingCone.fst ψ).1.v (-1) 0 rfl).hom y) ≠ Cochain.ofHom (mappingCone.inr (𝟙 W)) := by
+  intro W T a z y ψ
+  have hc := linearHomTargetConeIso_apply ℚ W (𝟙 T) (-1) (δ (-2) (-1) z)
+  have hs := linearHomCone_signed_test ℚ
+  have hsnd := congrArg Prod.snd hs.1
+  intro h
+  apply hs.2
+  exact Prod.ext ((congrArg Prod.fst hc).symm.trans h) hsnd
+
+end ConeSmoke
 
 open GLCFoundations in
 example :
@@ -751,6 +781,13 @@ expected = {
     "GLCFoundations.splitField_noConeInclusions",
     "GLCFoundations.splitField_ground_id_ne_zero",
     "GLCFoundations.splitField_identity_cone_test",
+    "GLCFoundations.linearHomConeCoords",
+    "GLCFoundations.linearHomCone_differential",
+    "GLCFoundations.linearHomTargetConeIso",
+    "GLCFoundations.linearHomTargetConeIso_apply",
+    "GLCFoundations.linearHomTargetConeIso_inv_apply",
+    "GLCFoundations.linearHomTargetConeIso_naturality_source",
+    "GLCFoundations.linearHomCone_signed_test",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",
