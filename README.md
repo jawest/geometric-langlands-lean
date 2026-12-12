@@ -143,8 +143,11 @@ coproducts. This gives an ordinary triangulated compact generator,
 not a stable Ind-completion. [The field model](GLCFieldCohomologyModel.lean)
 constructs a homotopy equivalence between any cochain complex of
 vector spaces and its cohomology with zero differential, and contracts
-every acyclic such complex. The choices are objectwise. See
-[the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+every acyclic such complex. The choices are objectwise.
+[The perfect field case](GLCFieldPerfect.lean) characterizes bounded
+finite free representatives by bounded finite-dimensional cohomology.
+It gives a split representative classified by its degreewise ranks.
+See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 

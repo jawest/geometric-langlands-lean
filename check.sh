@@ -13,6 +13,7 @@ import GLCDetection
 import GLC1CompactExtension
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
+import GLCFieldPerfect
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -158,6 +159,19 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldCohomologyModelHomotopyEquiv
 #print axioms GLCFoundations.fieldAcyclicContraction
 #print axioms GLCFoundations.fieldDerivedCohomologyModelIso
+#print axioms GLCFoundations.BoundedFiniteFieldGrading
+#print axioms GLCFoundations.boundedFiniteFieldGrading_congr
+#print axioms GLCFoundations.boundedFiniteFieldCohomology
+#print axioms GLCFoundations.fieldRankComplex
+#print axioms GLCFoundations.fieldFinrank_bounded
+#print axioms GLCFoundations.fieldRankComplex_bounded
+#print axioms GLCFoundations.fieldRankComplexIso
+#print axioms GLCFoundations.FieldPerfect
+#print axioms GLCFoundations.fieldPerfect_iff_boundedCohomology
+#print axioms GLCFoundations.fieldPerfect_iff_rankComplex
+#print axioms GLCFoundations.fieldRankComplex_cohomology_finrank
+#print axioms GLCFoundations.fieldRankComplex_iso_iff
+#print axioms GLCFoundations.fieldRankComplex_perfect_iff
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -170,6 +184,23 @@ example :
       (fieldMappingClass ℚ) ≠ 0 := by
   rw [fieldCohomologyModelMap_homologyMap, Iso.inv_hom_id]
   exact fieldMappingClass_ne_zero ℚ
+
+section PerfectSmoke
+open GLCFoundations
+variable [HasDerivedCategory (ModuleCat ℚ)]
+local notation "Qℚ" => DerivedCategory.Q (C := ModuleCat ℚ)
+
+example : FieldPerfect ((Qℚ).obj (fieldRankComplex ℚ (fun i => if i = -1 then 1 else 0))) := by
+  apply (fieldRankComplex_perfect_iff _).mpr
+  refine ⟨-1, -1, fun i hi => ?_⟩
+  have hne : i ≠ -1 := by omega
+  simp [hne]
+
+example : ¬ FieldPerfect ((Qℚ).obj (fieldRankComplex ℚ (fun _ => 1))) := by
+  intro h
+  obtain ⟨lo, hi, hz⟩ := (fieldRankComplex_perfect_iff _).mp h
+  exact Nat.one_ne_zero (hz (hi + 1) (Or.inr (by omega)))
+end PerfectSmoke
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
@@ -321,6 +352,19 @@ expected = {
     "GLCFoundations.fieldCohomologyModelHomotopyEquiv",
     "GLCFoundations.fieldAcyclicContraction",
     "GLCFoundations.fieldDerivedCohomologyModelIso",
+    "GLCFoundations.BoundedFiniteFieldGrading",
+    "GLCFoundations.boundedFiniteFieldGrading_congr",
+    "GLCFoundations.boundedFiniteFieldCohomology",
+    "GLCFoundations.fieldRankComplex",
+    "GLCFoundations.fieldFinrank_bounded",
+    "GLCFoundations.fieldRankComplex_bounded",
+    "GLCFoundations.fieldRankComplexIso",
+    "GLCFoundations.FieldPerfect",
+    "GLCFoundations.fieldPerfect_iff_boundedCohomology",
+    "GLCFoundations.fieldPerfect_iff_rankComplex",
+    "GLCFoundations.fieldRankComplex_cohomology_finrank",
+    "GLCFoundations.fieldRankComplex_iso_iff",
+    "GLCFoundations.fieldRankComplex_perfect_iff",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.
