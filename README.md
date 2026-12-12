@@ -166,6 +166,9 @@ quasi-equivalence. [The field localization comparison](GLCFieldDgLocalization.le
 checks that every field quasi-isomorphism is a chain homotopy equivalence,
 so both dg models present the ordinary derived category on H⁰. This does
 not yet construct a dg localization or a stable Ind-completion.
+[Full Hom-complex invariance](GLCDgMappingInvariance.lean) checks that
+pre- and postcomposition by field quasi-isomorphisms induce
+quasi-isomorphisms in every degree.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

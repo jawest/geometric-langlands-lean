@@ -22,6 +22,7 @@ import GLCDgComplexes
 import GLCDgHZero
 import GLCDgStrictCone
 import GLCFieldDgLocalization
+import GLCDgMappingInvariance
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.Torus.tangentEquiv
@@ -269,6 +270,13 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldQuasiIso_homotopyCategory_isIso
 #print axioms GLCFoundations.fieldQuasiIsoHomotopyEquiv
 #print axioms GLCFoundations.fieldQuasiIsoHomotopyEquiv_hom
+#print axioms GLCFoundations.postcomposeHomotopy
+#print axioms GLCFoundations.precomposeHomotopy
+#print axioms GLCFoundations.postcomposeHomotopyEquiv
+#print axioms GLCFoundations.precomposeHomotopyEquiv
+#print axioms GLCFoundations.postcompose_field_quasiIso
+#print axioms GLCFoundations.precompose_field_quasiIso
+#print axioms GLCFoundations.mapping_field_quasiIso
 #print axioms GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms
 #print axioms GLCFoundations.dgRestrictionHZero_map_eq
 #print axioms GLCFoundations.splitFieldHZeroEquivalence
@@ -375,6 +383,14 @@ open GLCFoundations in
 example {K L : CochainComplex (ModuleCat.{0} ℚ) ℤ} (f : K ⟶ L) [QuasiIso f] :
     ∃ e : HomotopyEquiv K L, e.hom = f :=
   ⟨fieldQuasiIsoHomotopyEquiv f, fieldQuasiIsoHomotopyEquiv_hom f⟩
+
+open GLCFoundations in
+example {E F G H : CochainComplex (ModuleCat.{0} ℚ) ℤ}
+    (f : E ⟶ F) (g : G ⟶ H) [QuasiIso f] [QuasiIso g] :
+    IsIso (HomologicalComplex.homologyMap
+      (precompose (R := ℚ) (G := G) f ≫ postcompose g) (-1)) := by
+  letI := mapping_field_quasiIso f g
+  exact (quasiIsoAt_iff_isIso_homologyMap _ _).mp inferInstance
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
@@ -628,6 +644,13 @@ expected = {
     "GLCFoundations.fieldQuasiIso_homotopyCategory_isIso",
     "GLCFoundations.fieldQuasiIsoHomotopyEquiv",
     "GLCFoundations.fieldQuasiIsoHomotopyEquiv_hom",
+    "GLCFoundations.postcomposeHomotopy",
+    "GLCFoundations.precomposeHomotopy",
+    "GLCFoundations.postcomposeHomotopyEquiv",
+    "GLCFoundations.precomposeHomotopyEquiv",
+    "GLCFoundations.postcompose_field_quasiIso",
+    "GLCFoundations.precompose_field_quasiIso",
+    "GLCFoundations.mapping_field_quasiIso",
     "GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms",
     "GLCFoundations.dgRestrictionHZero_map_eq",
     "GLCFoundations.splitFieldHZeroEquivalence",
