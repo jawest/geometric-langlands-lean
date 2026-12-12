@@ -256,9 +256,15 @@ No dependency or toolchain upgrade is required for the former.
    [Simplicial mapping modules](GLCMappingSimplicial.lean) now apply that
    composite to the linear Hom bifunctor. Normalization recovers its good
    truncation naturally in both arguments. The [bounded field test](GLCMappingSimplicialTests.lean)
-   carries the degree −1 witness into normalized H₁. Identifying homotopy
-   groups and proving coherent composition remain open. A nerve comparison
-   and a stable Ind universal property require additional work.
+   carries the degree −1 witness into normalized H₁.
+   [The Moore calculation](GLCMappingMoore.lean) describes classes using
+   the actual simplicial faces. Vertices agree in H₀ exactly when an
+   edge joins them. Edges based at zero agree in H₁ exactly when they
+   are faces 0 and 1 of a triangle with face 2 zero. The field example
+   realizes the original witness by a based edge with no such triangle
+   to zero. These are algebraic comparisons. The identification with
+   simplicial-set homotopy groups, coherent composition, a nerve comparison
+   and a stable Ind universal property remain open.
 2. **Start automorphic geometry in parallel, with the affine case.**
    Compare the intrinsic operator algebra and principal-open localization
    in AlgebraicAnalysis against the needed local input to D-modules.

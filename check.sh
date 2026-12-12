@@ -15,6 +15,7 @@ import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
 import GLCMappingSimplicialTests
+import GLCMappingMoore
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -354,6 +355,23 @@ set_option warningAsError true
 #print axioms GLCFoundations.identityDisk_goodTruncation_isZero
 #print axioms GLCFoundations.identityDisk_brutalXZeroIso
 #print axioms GLCFoundations.identityDisk_brutalXZero_not_isZero
+#print axioms GLCFoundations.Moore.vertexClass
+#print axioms GLCFoundations.Moore.vertexClass_surjective
+#print axioms GLCFoundations.Moore.vertexClass_eq_iff
+#print axioms GLCFoundations.Moore.basedEdges
+#print axioms GLCFoundations.Moore.edgeClass
+#print axioms GLCFoundations.Moore.edgeClass_surjective
+#print axioms GLCFoundations.Moore.edgeClass_eq_iff
+#print axioms GLCFoundations.Moore.vertexClass_eq_iff_edge
+#print axioms GLCFoundations.Moore.edgeClass_eq_iff_triangle
+#print axioms GLCFoundations.fieldMappingSimplices
+#print axioms GLCFoundations.fieldMapping_vertex_boundary
+#print axioms GLCFoundations.fieldMappingEdgeScalar
+#print axioms GLCFoundations.fieldMappingEdgeScalar_surjective
+#print axioms GLCFoundations.fieldMappingEdgeScalar_eq_iff
+#print axioms GLCFoundations.fieldMapping_exists_nonboundary_edge
+#print axioms GLCFoundations.diskMappingSimplices
+#print axioms GLCFoundations.diskMapping_normalization_isZero
 #print axioms GLCFoundations.evalFreeMap
 #print axioms GLCFoundations.evalFreeMap_closed
 #print axioms GLCFoundations.freeMapCycleEquiv
@@ -585,6 +603,28 @@ set_option warningAsError true
 #print axioms GLCFoundations.splitFieldHZeroDerivedEquivalence
 #print axioms GLCFoundations.fieldChainToDgHZero
 #print axioms GLCFoundations.fieldDgHZeroDerivedComparisonIso
+
+section MooreSmoke
+open GLCFoundations GLCFoundations.Moore Simplicial
+
+-- A based edge of scalar one over ℚ has no triangle to the zero edge.
+example :
+    ∃ e : basedEdges (fieldMappingSimplices ℚ),
+      fieldMappingEdgeScalar ℚ e = 1 ∧
+      ¬ ∃ t : (fieldMappingSimplices ℚ) _⦋2⦌,
+        ((fieldMappingSimplices ℚ).δ 0).hom t = e.val ∧
+        ((fieldMappingSimplices ℚ).δ 1).hom t = 0 ∧
+        ((fieldMappingSimplices ℚ).δ 2).hom t = 0 := by
+  obtain ⟨e, he⟩ := fieldMappingEdgeScalar_surjective ℚ 1
+  refine ⟨e, he, ?_⟩
+  intro ht
+  have h := (edgeClass_eq_iff_triangle (fieldMappingSimplices ℚ) e 0).mpr ht
+  have hs := congrArg (normalizedFieldMappingH1Iso ℚ).hom.hom h
+  change fieldMappingEdgeScalar ℚ e = fieldMappingEdgeScalar ℚ 0 at hs
+  rw [he, map_zero] at hs
+  exact one_ne_zero hs
+
+end MooreSmoke
 
 section AffineStalkSmoke
 open GLCAffineLineStalk ModuleCat AlgebraicGeometry
@@ -1490,6 +1530,23 @@ expected = {
     "GLCFoundations.identityDisk_goodTruncation_isZero",
     "GLCFoundations.identityDisk_brutalXZeroIso",
     "GLCFoundations.identityDisk_brutalXZero_not_isZero",
+    "GLCFoundations.Moore.vertexClass",
+    "GLCFoundations.Moore.vertexClass_surjective",
+    "GLCFoundations.Moore.vertexClass_eq_iff",
+    "GLCFoundations.Moore.basedEdges",
+    "GLCFoundations.Moore.edgeClass",
+    "GLCFoundations.Moore.edgeClass_surjective",
+    "GLCFoundations.Moore.edgeClass_eq_iff",
+    "GLCFoundations.Moore.vertexClass_eq_iff_edge",
+    "GLCFoundations.Moore.edgeClass_eq_iff_triangle",
+    "GLCFoundations.fieldMappingSimplices",
+    "GLCFoundations.fieldMapping_vertex_boundary",
+    "GLCFoundations.fieldMappingEdgeScalar",
+    "GLCFoundations.fieldMappingEdgeScalar_surjective",
+    "GLCFoundations.fieldMappingEdgeScalar_eq_iff",
+    "GLCFoundations.fieldMapping_exists_nonboundary_edge",
+    "GLCFoundations.diskMappingSimplices",
+    "GLCFoundations.diskMapping_normalization_isZero",
     "GLCFoundations.evalFreeMap",
     "GLCFoundations.evalFreeMap_closed",
     "GLCFoundations.freeMapCycleEquiv",
