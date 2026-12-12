@@ -120,14 +120,18 @@ field appears in degree −1, all other degrees vanish, and ordinary
 localization preserves the degree −1 calculation. [The homotopy-class
 comparison](GLCFreeSourceHomotopy.lean) identifies maps out of `R[0]`
 in the homotopy category with degree-zero cohomology, by an
-`R`-linear equivalence. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+`R`-linear equivalence. [The derived morphism comparison](GLCFreeSourceDerivedHom.lean)
+uses target fractions to show that every ordinary derived morphism out of
+`R[0]` is represented by a chain map, and computes the derived morphism
+group as degree-zero cohomology of the actual mapping complex. See
+[the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions # optional
 sh check.sh
 ```
 

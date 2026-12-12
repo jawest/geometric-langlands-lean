@@ -11,8 +11,7 @@ import GLC1CompactLift
 import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
-import GLCMappingUnitHomology
-import GLCFreeSourceHomotopy
+import GLCFreeSourceDerivedHom
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -103,6 +102,15 @@ set_option warningAsError true
 #print axioms GLCFoundations.freeHomotopyEquiv
 #print axioms GLCFoundations.freeHomotopyEquiv_map
 #print axioms GLCFoundations.freeHomotopyLinearEquiv
+#print axioms GLCFoundations.freeH0Generator
+#print axioms GLCFoundations.freeHomotopyEquiv_homologyMap
+#print axioms GLCFoundations.evalFreeDerived
+#print axioms GLCFoundations.evalFreeDerived_map
+#print axioms GLCFoundations.freeDerived_map_surjective
+#print axioms GLCFoundations.freeDerivedHomEquiv
+#print axioms GLCFoundations.evalFreeDerived_comp
+#print axioms GLCFoundations.freeDerivedHomAddEquiv
+#print axioms GLCFoundations.freeDerivedHomMappingAddEquiv
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -203,6 +211,15 @@ expected = {
     "GLCFoundations.freeHomotopyEquiv",
     "GLCFoundations.freeHomotopyEquiv_map",
     "GLCFoundations.freeHomotopyLinearEquiv",
+    "GLCFoundations.freeH0Generator",
+    "GLCFoundations.freeHomotopyEquiv_homologyMap",
+    "GLCFoundations.evalFreeDerived",
+    "GLCFoundations.evalFreeDerived_map",
+    "GLCFoundations.freeDerived_map_surjective",
+    "GLCFoundations.freeDerivedHomEquiv",
+    "GLCFoundations.evalFreeDerived_comp",
+    "GLCFoundations.freeDerivedHomAddEquiv",
+    "GLCFoundations.freeDerivedHomMappingAddEquiv",
 }
 seen = {}
 for line in open(sys.argv[1]):

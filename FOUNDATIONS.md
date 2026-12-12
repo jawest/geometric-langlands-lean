@@ -44,10 +44,14 @@ DG or geometric hypotheses of either part.
    [GLCFreeSourceHomotopy.lean](GLCFreeSourceHomotopy.lean) identifies
    maps from `R[0]` modulo chain homotopy with degree-zero cohomology:
    evaluation gives a cycle and homotopy gives exactly a boundary.
-   The comparison is scalar-linear. Next, check that the comparison is
-   natural for postcomposition, use fractions to pass to ordinary
-   derived morphisms, and test the extension interface on perfect
-   complexes over a field and their stable Ind-completion. The exactness and filtered-colimit
+   The comparison is scalar-linear.
+   [GLCFreeSourceDerivedHom.lean](GLCFreeSourceDerivedHom.lean) computes
+   degree-zero ordinary derived morphisms out of `R[0]` by the same
+   evaluation, naturally under postcomposition by derived morphisms of
+   presented targets. Target fractions reduce the calculation to
+   the homotopy comparison. Next, check shifted morphisms in every
+   degree and test the extension interface on perfect complexes over
+   a field and their stable Ind-completion. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
