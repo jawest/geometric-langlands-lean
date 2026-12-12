@@ -12,7 +12,7 @@ import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
 import GLCFreeSourceGenerator
-import GLCExactColimitHomology
+import GLCDerivedCoproduct
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -133,6 +133,12 @@ set_option warningAsError true
 #print axioms GLCFoundations.quasiIso_exactColimMap
 #print axioms GLCFoundations.moduleCoproductHomologyIso
 #print axioms GLCFoundations.moduleFilteredHomologyIso
+#print axioms GLCFoundations.derivedMap_eq_zero_lift
+#print axioms GLCFoundations.localizedCoproduct_hom_ext
+#print axioms GLCFoundations.localizedCoproduct_exists_desc
+#print axioms GLCFoundations.localizedCoproductIsColimit
+#print axioms GLCFoundations.derivedQ_preservesCoproducts
+#print axioms GLCFoundations.derived_hasCoproducts
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -263,6 +269,12 @@ expected = {
     "GLCFoundations.quasiIso_exactColimMap",
     "GLCFoundations.moduleCoproductHomologyIso",
     "GLCFoundations.moduleFilteredHomologyIso",
+    "GLCFoundations.derivedMap_eq_zero_lift",
+    "GLCFoundations.localizedCoproduct_hom_ext",
+    "GLCFoundations.localizedCoproduct_exists_desc",
+    "GLCFoundations.localizedCoproductIsColimit",
+    "GLCFoundations.derivedQ_preservesCoproducts",
+    "GLCFoundations.derived_hasCoproducts",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.

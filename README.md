@@ -133,8 +133,11 @@ these shifted mapping groups jointly detect isomorphisms and zero
 objects in the ordinary derived category. [The exact-colimit
 comparison](GLCExactColimitHomology.lean) proves at the chain level that
 cohomology of complexes of modules commutes with small coproducts and
-filtered colimits. Preservation of coproducts by the localization and
-compactness in the derived category remain separate checks. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+filtered colimits. [The derived coproduct
+comparison](GLCDerivedCoproduct.lean) shows that when coproducts are exact
+in the coefficient category, ordinary derived localization preserves
+them and the derived category has those coproducts. Compactness and
+stable Ind-completion are separate checks. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 

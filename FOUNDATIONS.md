@@ -61,10 +61,14 @@ DG or geometric hypotheses of either part.
    the chain-level cohomology comparison with exact colimits, checks
    naturality and the colimit legs, and shows that exact colimits
    preserve objectwise quasi-isomorphisms. The module cases use AB4 for
-   coproducts and AB5 for filtered colimits. Next, show that ordinary
-   localization takes the chain coproduct to a derived coproduct,
-   then use the comparison to check compactness. The stable
-   Ind-completion is a separate test. The exactness and filtered-colimit
+   coproducts and AB5 for filtered colimits.
+   [GLCDerivedCoproduct.lean](GLCDerivedCoproduct.lean) constructs
+   coproducts in the ordinary derived category from exact coproducts
+   in the coefficient category. Right fractions assemble the map out
+   of the coproduct; for uniqueness, left fractions and componentwise
+   null homotopies reduce to the chain-level universal property.
+   Next, use the cohomology comparison and degree-zero evaluation to
+   prove compactness. The stable Ind-completion is a separate test. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
