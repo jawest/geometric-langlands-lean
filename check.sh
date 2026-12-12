@@ -12,6 +12,7 @@ import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
 import GLCFreeSourceGenerator
+import GLCExactColimitHomology
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -124,6 +125,14 @@ set_option warningAsError true
 #print axioms GLCFoundations.freeShiftedPost_bijective_of_isIso
 #print axioms GLCFoundations.isIso_iff_freeShiftedPost_bijective
 #print axioms GLCFoundations.isZero_iff_freeShiftedHom_subsingleton
+#print axioms GLCFoundations.exactColimitHomologyIso
+#print axioms GLCFoundations.exactColimitHomologyIso_ι
+#print axioms GLCFoundations.colimitHomologyIso
+#print axioms GLCFoundations.colimitHomologyIso_ι
+#print axioms GLCFoundations.colimitHomologyIso_naturality
+#print axioms GLCFoundations.quasiIso_exactColimMap
+#print axioms GLCFoundations.moduleCoproductHomologyIso
+#print axioms GLCFoundations.moduleFilteredHomologyIso
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -246,6 +255,14 @@ expected = {
     "GLCFoundations.freeShiftedPost_bijective_of_isIso",
     "GLCFoundations.isIso_iff_freeShiftedPost_bijective",
     "GLCFoundations.isZero_iff_freeShiftedHom_subsingleton",
+    "GLCFoundations.exactColimitHomologyIso",
+    "GLCFoundations.exactColimitHomologyIso_ι",
+    "GLCFoundations.colimitHomologyIso",
+    "GLCFoundations.colimitHomologyIso_ι",
+    "GLCFoundations.colimitHomologyIso_naturality",
+    "GLCFoundations.quasiIso_exactColimMap",
+    "GLCFoundations.moduleCoproductHomologyIso",
+    "GLCFoundations.moduleFilteredHomologyIso",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.

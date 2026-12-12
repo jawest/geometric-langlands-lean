@@ -56,10 +56,15 @@ DG or geometric hypotheses of either part.
    witness to a nonzero shifted derived morphism.
    [GLCFreeSourceGenerator.lean](GLCFreeSourceGenerator.lean) proves
    that shifted maps from the free source detect isomorphisms and
-   zero objects of the ordinary derived category. It does not prove
-   compactness. Next, construct and check the comparison with
-   coproducts, then test the extension interface on perfect
-   complexes over a field and their stable Ind-completion. The exactness and filtered-colimit
+   zero objects of the ordinary derived category.
+   [GLCExactColimitHomology.lean](GLCExactColimitHomology.lean) constructs
+   the chain-level cohomology comparison with exact colimits, checks
+   naturality and the colimit legs, and shows that exact colimits
+   preserve objectwise quasi-isomorphisms. The module cases use AB4 for
+   coproducts and AB5 for filtered colimits. Next, show that ordinary
+   localization takes the chain coproduct to a derived coproduct,
+   then use the comparison to check compactness. The stable
+   Ind-completion is a separate test. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus

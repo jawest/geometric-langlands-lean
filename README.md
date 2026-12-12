@@ -130,15 +130,18 @@ for every integer `n`. The original field cycle gives a nonzero shifted
 derived map in degree −1, and maps in all other shifts vanish for that
 example. [The generator test](GLCFreeSourceGenerator.lean) shows that
 these shifted mapping groups jointly detect isomorphisms and zero
-objects in the ordinary derived category. It does not yet prove
-compactness. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+objects in the ordinary derived category. [The exact-colimit
+comparison](GLCExactColimitHomology.lean) proves at the chain level that
+cohomology of complexes of modules commutes with small coproducts and
+filtered colimits. Preservation of coproducts by the localization and
+compactness in the derived category remain separate checks. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions Mathlib.Algebra.Category.ModuleCat.AB Mathlib.CategoryTheory.Abelian.FunctorCategory # optional
 sh check.sh
 ```
 
