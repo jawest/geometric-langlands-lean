@@ -35,9 +35,22 @@ import GLCAffineLineStalk
 import GLCAmitsur
 import GLCAmitsurModule
 import GLCAmitsurHom
+import GLCAmitsurIso
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurIso.extend
+#print axioms GLCAmitsurIso.extend_toLinearMap
+#print axioms GLCAmitsurIso.extend_tmul
+#print axioms GLCAmitsurIso.extend_symm
+#print axioms GLCAmitsurIso.compatible_extend
+#print axioms GLCAmitsurIso.bijective_extend_iff
+#print axioms GLCAmitsurIso.descend
+#print axioms GLCAmitsurIso.extend_descend
+#print axioms GLCAmitsurIso.extend_injective
+#print axioms GLCAmitsurIso.compatible_iff_existsUnique
+#print axioms GLCAmitsurIso.compatible_symm
+#print axioms GLCAmitsurIso.descend_symm
 #print axioms GLCAmitsurHom.extend
 #print axioms GLCAmitsurHom.extend_tmul
 #print axioms GLCAmitsurHom.extend_unit
@@ -638,6 +651,32 @@ example :
 
 end AmitsurHomSmoke
 
+section AmitsurIsoSmoke
+open TensorProduct
+
+local notation "P" => MvPolynomial Unit ℚ
+local notation "V" => ℚ × ℚ
+
+-- A signed swap is not its own inverse. Both descended values are checked.
+example :
+    let e : V ≃ₗ[ℚ] V :=
+      ((LinearEquiv.neg ℚ).prodCongr (LinearEquiv.refl ℚ ℚ)).trans
+        (LinearEquiv.prodComm ℚ ℚ ℚ)
+    let F := GLCAmitsurIso.extend ℚ P V V e
+    let h := GLCAmitsurIso.compatible_extend ℚ P V V e
+    let d := GLCAmitsurIso.descend ℚ P V V F h
+    let di := GLCAmitsurIso.descend ℚ P V V F.symm
+      (GLCAmitsurIso.compatible_symm ℚ P V V F h)
+    d (2, 3) = (3, -2) ∧ di (2, 3) = (-3, 2) := by
+  intro e F h d di
+  have hd : d = e := GLCAmitsurIso.extend_injective ℚ P V V
+    (GLCAmitsurIso.extend_descend ℚ P V V F h)
+  have hi : d.symm = di := GLCAmitsurIso.descend_symm ℚ P V V F h
+  rw [← hi, hd]
+  constructor <;> rfl
+
+end AmitsurIsoSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -831,6 +870,18 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurIso.extend",
+    "GLCAmitsurIso.extend_toLinearMap",
+    "GLCAmitsurIso.extend_tmul",
+    "GLCAmitsurIso.extend_symm",
+    "GLCAmitsurIso.compatible_extend",
+    "GLCAmitsurIso.bijective_extend_iff",
+    "GLCAmitsurIso.descend",
+    "GLCAmitsurIso.extend_descend",
+    "GLCAmitsurIso.extend_injective",
+    "GLCAmitsurIso.compatible_iff_existsUnique",
+    "GLCAmitsurIso.compatible_symm",
+    "GLCAmitsurIso.descend_symm",
     "GLCAmitsurHom.extend",
     "GLCAmitsurHom.extend_tmul",
     "GLCAmitsurHom.extend_unit",
