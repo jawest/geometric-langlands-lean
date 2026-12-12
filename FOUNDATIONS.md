@@ -150,7 +150,14 @@ DG or geometric hypotheses of either part.
    cochain. It checks the zero comparison and both unit and triple-shift
    associativity equations on the degree-zero comparison cochains.
    The rational smoke test verifies that the signs from two odd shifts
-   cancel. Next check finite direct sums on the full Hom complexes.
+   cancel.
+   [GLCDgMappingBiprod.lean](GLCDgMappingBiprod.lean) verifies both
+   binary direct sum comparisons as isomorphisms of full Hom complexes.
+   The forward and inverse maps use actual biproduct projections and
+   inclusions, in variance-appropriate order. Both comparisons are
+   natural in the other variable. The audit checks that cross terms
+   vanish in degree −1. Next construct finite-family direct sums and
+   verify the empty-family case.
    These are dg foundations, not a dg localization, nerve, or stable
    Ind-completion.
 3. **Pick the smallest geometric end-to-end test.** Use the torus

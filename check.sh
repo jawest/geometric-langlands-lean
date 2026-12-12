@@ -26,6 +26,7 @@ import GLCDgMappingInvariance
 import GLCDgMappingShift
 import GLCDgShiftFunctor
 import GLCDgShiftComposition
+import GLCDgMappingBiprod
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.Torus.tangentEquiv
@@ -303,6 +304,22 @@ set_option warningAsError true
 #print axioms GLCFoundations.dgShiftAddIso_assoc
 #print axioms GLCFoundations.dgShiftAddIso_zero_add
 #print axioms GLCFoundations.dgShiftAddIso_add_zero
+#print axioms GLCFoundations.precompose_add
+#print axioms GLCFoundations.postcompose_add
+#print axioms GLCFoundations.precompose_zero
+#print axioms GLCFoundations.postcompose_zero
+#print axioms GLCFoundations.linearHomTargetBiprodIso
+#print axioms GLCFoundations.linearHomTargetBiprodIso_hom_fst
+#print axioms GLCFoundations.linearHomTargetBiprodIso_hom_snd
+#print axioms GLCFoundations.linearHomTargetBiprodIso_inl_inv
+#print axioms GLCFoundations.linearHomTargetBiprodIso_inr_inv
+#print axioms GLCFoundations.linearHomSourceBiprodIso
+#print axioms GLCFoundations.linearHomSourceBiprodIso_hom_fst
+#print axioms GLCFoundations.linearHomSourceBiprodIso_hom_snd
+#print axioms GLCFoundations.linearHomSourceBiprodIso_inl_inv
+#print axioms GLCFoundations.linearHomSourceBiprodIso_inr_inv
+#print axioms GLCFoundations.linearHomTargetBiprodIso_naturality_source
+#print axioms GLCFoundations.linearHomSourceBiprodIso_naturality_target
 #print axioms GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms
 #print axioms GLCFoundations.dgRestrictionHZero_map_eq
 #print axioms GLCFoundations.splitFieldHZeroEquivalence
@@ -454,6 +471,20 @@ example :
   dsimp only [z]
   rw [Cochain.mk_v]
   rfl
+
+open GLCFoundations CategoryTheory.Limits in
+example (E F G : CochainComplex (ModuleCat ℚ) ℤ) :
+    ((biprod.inl ≫ (linearHomTargetBiprodIso ℚ E F G).inv ≫
+      (linearHomTargetBiprodIso ℚ E F G).hom ≫ biprod.snd).f (-1)) = 0 := by
+  rw [linearHomTargetBiprodIso_inl_inv_assoc, linearHomTargetBiprodIso_hom_snd,
+    ← postcompose_comp, biprod.inl_snd, postcompose_zero, HomologicalComplex.zero_f]
+
+open GLCFoundations CategoryTheory.Limits in
+example (E F G : CochainComplex (ModuleCat ℚ) ℤ) :
+    ((biprod.inr ≫ (linearHomSourceBiprodIso ℚ E F G).inv ≫
+      (linearHomSourceBiprodIso ℚ E F G).hom ≫ biprod.fst).f (-1)) = 0 := by
+  rw [linearHomSourceBiprodIso_inr_inv_assoc, linearHomSourceBiprodIso_hom_fst,
+    ← precompose_comp, biprod.inl_snd, precompose_zero, HomologicalComplex.zero_f]
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
@@ -737,6 +768,22 @@ expected = {
     "GLCFoundations.dgShiftAddIso_assoc",
     "GLCFoundations.dgShiftAddIso_zero_add",
     "GLCFoundations.dgShiftAddIso_add_zero",
+    "GLCFoundations.precompose_add",
+    "GLCFoundations.postcompose_add",
+    "GLCFoundations.precompose_zero",
+    "GLCFoundations.postcompose_zero",
+    "GLCFoundations.linearHomTargetBiprodIso",
+    "GLCFoundations.linearHomTargetBiprodIso_hom_fst",
+    "GLCFoundations.linearHomTargetBiprodIso_hom_snd",
+    "GLCFoundations.linearHomTargetBiprodIso_inl_inv",
+    "GLCFoundations.linearHomTargetBiprodIso_inr_inv",
+    "GLCFoundations.linearHomSourceBiprodIso",
+    "GLCFoundations.linearHomSourceBiprodIso_hom_fst",
+    "GLCFoundations.linearHomSourceBiprodIso_hom_snd",
+    "GLCFoundations.linearHomSourceBiprodIso_inl_inv",
+    "GLCFoundations.linearHomSourceBiprodIso_inr_inv",
+    "GLCFoundations.linearHomTargetBiprodIso_naturality_source",
+    "GLCFoundations.linearHomSourceBiprodIso_naturality_target",
     "GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms",
     "GLCFoundations.dgRestrictionHZero_map_eq",
     "GLCFoundations.splitFieldHZeroEquivalence",

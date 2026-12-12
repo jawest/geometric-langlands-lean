@@ -178,6 +178,8 @@ differential and graded composition.
 [The shift-by-sum comparison](GLCDgShiftComposition.lean) is natural on
 every graded cochain and satisfies the unit and associativity equations
 on its closed degree-zero comparison maps.
+[Binary direct sums](GLCDgMappingBiprod.lean) split full Hom
+complexes in both variables using actual inclusions and projections.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a
