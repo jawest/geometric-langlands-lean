@@ -43,9 +43,20 @@ import GLCAmitsurRoundTrip
 import GLCAmitsurOverlap
 import GLCAmitsurTriple
 import GLCAmitsurOverlapConverse
+import GLCAmitsurOverlapRing
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurOverlapRing.action
+#print axioms GLCAmitsurOverlapRing.overlapModule
+#print axioms GLCAmitsurOverlapRing.action_tmul_tmul
+#print axioms GLCAmitsurOverlapRing.action_tmul
+#print axioms GLCAmitsurOverlapRing.swapRing
+#print axioms GLCAmitsurOverlapRing.swapRing_tmul
+#print axioms GLCAmitsurOverlapRing.transition_action
+#print axioms GLCAmitsurOverlapRing.semilinear
+#print axioms GLCAmitsurOverlapRing.semilinear_apply
+#print axioms GLCAmitsurOverlapRing.semilinear_involutive
 #print axioms GLCAmitsurOverlapConverse.Overlap
 #print axioms GLCAmitsurOverlapConverse.rho
 #print axioms GLCAmitsurOverlapConverse.rho_apply
@@ -921,6 +932,16 @@ example :
   rw [ofCoaction_toCoaction_map]
   exact polynomialTransition _ _
 
+open GLCAmitsurOverlapRing in
+example :
+    let x : P := MvPolynomial.X ()
+    semilinear ℚ P P polynomialCoaction
+      (action ℚ P P (x ⊗ₜ[ℚ] (2 : P)) ((1 : P) ⊗ₜ[ℚ] (x ^ 2))) =
+        ((2 : P) * x ^ 2) ⊗ₜ[ℚ] x := by
+  dsimp only
+  rw [semilinear_apply, transition_action, swapRing_tmul, polynomialTransition, action_tmul_tmul]
+  simp [smul_eq_mul]
+
 end AmitsurCoactionSmoke
 
 section AmitsurEffectiveSmoke
@@ -1166,6 +1187,16 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurOverlapRing.action",
+    "GLCAmitsurOverlapRing.overlapModule",
+    "GLCAmitsurOverlapRing.action_tmul_tmul",
+    "GLCAmitsurOverlapRing.action_tmul",
+    "GLCAmitsurOverlapRing.swapRing",
+    "GLCAmitsurOverlapRing.swapRing_tmul",
+    "GLCAmitsurOverlapRing.transition_action",
+    "GLCAmitsurOverlapRing.semilinear",
+    "GLCAmitsurOverlapRing.semilinear_apply",
+    "GLCAmitsurOverlapRing.semilinear_involutive",
     "GLCAmitsurOverlapConverse.Overlap",
     "GLCAmitsurOverlapConverse.rho",
     "GLCAmitsurOverlapConverse.rho_apply",

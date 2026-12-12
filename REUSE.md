@@ -146,8 +146,10 @@ source-checked, not built on this repository's pin.
    [triple tensor checks](GLCAmitsurTriple.lean) verify the diagonal
    and full braid identities in this presentation. The [converse](GLCAmitsurOverlapConverse.lean)
    uses the normalized braid to recover coassociativity; it gives a
-   bijection on the two types of data for a fixed module. Packaging
-   over the overlap rings and line-bundle descent remain open.
+   bijection on the two types of data for a fixed module. The
+   [overlap-ring action](GLCAmitsurOverlapRing.lean) reuses Mathlib's
+   `Module.endTensorEndAlgHom` and proves semilinearity under swapping
+   the factors. Scheme pullback comparison and line-bundle descent remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).

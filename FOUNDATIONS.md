@@ -285,8 +285,10 @@ No dependency or toolchain upgrade is required for the former.
    compatibility and the braid on the full triple tensor, by tracking
    all three scalar actions. The [converse](GLCAmitsurOverlapConverse.lean)
    recovers the coaction by inserting the unit and proves the two
-   constructions inverse on a fixed module. Bundling the Čech datum
-   over the overlap rings and rank-one descent remain separate.
+   constructions inverse on a fixed module. The [overlap-ring module](GLCAmitsurOverlapRing.lean)
+   identifies the transition as semilinear for the swap on `B ⊗ₐ B`.
+   Comparison with scheme pullbacks and descent of rank-one local
+   freeness remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
