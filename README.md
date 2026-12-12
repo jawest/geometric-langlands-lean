@@ -128,7 +128,10 @@ group as degree-zero cohomology of the actual mapping complex.
 from `R[0]` to `G[n]` with that mapping complex's degree-`n` cohomology
 for every integer `n`. The original field cycle gives a nonzero shifted
 derived map in degree −1, and maps in all other shifts vanish for that
-example. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+example. [The generator test](GLCFreeSourceGenerator.lean) shows that
+these shifted mapping groups jointly detect isomorphisms and zero
+objects in the ordinary derived category. It does not yet prove
+compactness. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 

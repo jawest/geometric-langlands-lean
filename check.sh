@@ -11,7 +11,7 @@ import GLC1CompactLift
 import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
-import GLCFreeSourceShiftedHom
+import GLCFreeSourceGenerator
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -118,6 +118,12 @@ set_option warningAsError true
 #print axioms GLCFoundations.negativeFieldDerivedMap
 #print axioms GLCFoundations.negativeFieldDerivedMap_ne_zero
 #print axioms GLCFoundations.negativeFieldDerivedMap_other_degree
+#print axioms GLCFoundations.freeShiftedHom
+#print axioms GLCFoundations.freeShiftedPost
+#print axioms GLCFoundations.freeShiftedPost_comp
+#print axioms GLCFoundations.freeShiftedPost_bijective_of_isIso
+#print axioms GLCFoundations.isIso_iff_freeShiftedPost_bijective
+#print axioms GLCFoundations.isZero_iff_freeShiftedHom_subsingleton
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -234,6 +240,12 @@ expected = {
     "GLCFoundations.negativeFieldDerivedMap",
     "GLCFoundations.negativeFieldDerivedMap_ne_zero",
     "GLCFoundations.negativeFieldDerivedMap_other_degree",
+    "GLCFoundations.freeShiftedHom",
+    "GLCFoundations.freeShiftedPost",
+    "GLCFoundations.freeShiftedPost_comp",
+    "GLCFoundations.freeShiftedPost_bijective_of_isIso",
+    "GLCFoundations.isIso_iff_freeShiftedPost_bijective",
+    "GLCFoundations.isZero_iff_freeShiftedHom_subsingleton",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.

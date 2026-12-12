@@ -53,10 +53,13 @@ DG or geometric hypotheses of either part.
    [GLCFreeSourceShiftedHom.lean](GLCFreeSourceShiftedHom.lean) checks
    the comparison for every integer shift, including naturality for
    target chain maps, and transports the original negative-degree
-   witness to a nonzero shifted derived morphism. Next, test
-   generation and compactness of the free source, then test the
-   extension interface on perfect complexes over a field and their
-   stable Ind-completion. The exactness and filtered-colimit
+   witness to a nonzero shifted derived morphism.
+   [GLCFreeSourceGenerator.lean](GLCFreeSourceGenerator.lean) proves
+   that shifted maps from the free source detect isomorphisms and
+   zero objects of the ordinary derived category. It does not prove
+   compactness. Next, construct and check the comparison with
+   coproducts, then test the extension interface on perfect
+   complexes over a field and their stable Ind-completion. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
