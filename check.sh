@@ -32,8 +32,20 @@ import GLCDgShiftComposition
 import GLCDgMappingBiprod
 import GLCAffineOperator
 import GLCAffineLineStalk
+import GLCAmitsur
+import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsur.delta
+#print axioms GLCAmitsur.delta_apply
+#print axioms GLCAmitsur.delta_algebraMap
+#print axioms GLCAmitsur.contract
+#print axioms GLCAmitsur.contract_tmul
+#print axioms GLCAmitsur.contract_delta
+#print axioms GLCAmitsur.tensor_exact
+#print axioms GLCAmitsur.scalar_exact
+#print axioms GLCAmitsur.scalar_injective
+#print axioms GLCAmitsur.equalizer
 #print axioms GLCAffineLineStalk.Stalk
 #print axioms GLCAffineLineStalk.stalkFraction
 #print axioms GLCAffineLineStalk.mapStalk
@@ -510,6 +522,28 @@ example {C : Type} [SmallCategory C] {J : GrothendieckTopology C}
 
 end TorusDescentSmoke
 
+section AmitsurSmoke
+open TensorProduct
+
+-- Constants in the faithfully flat polynomial extension descend uniquely.
+example (c : ℚ) :
+    ∃! a : ℚ, algebraMap ℚ (MvPolynomial Unit ℚ) a = MvPolynomial.C c :=
+  (GLCAmitsur.equalizer ℚ (MvPolynomial Unit ℚ) (MvPolynomial.C c)).mp
+    (sub_eq_zero.mp (GLCAmitsur.delta_algebraMap ℚ (MvPolynomial Unit ℚ) c))
+
+-- The two images of the polynomial coordinate are distinct.
+example : (1 : MvPolynomial Unit ℚ) ⊗ₜ[ℚ] (MvPolynomial.X () : MvPolynomial Unit ℚ) ≠
+    (MvPolynomial.X () : MvPolynomial Unit ℚ) ⊗ₜ[ℚ] (1 : MvPolynomial Unit ℚ) := by
+  intro h
+  obtain ⟨a, ha, _⟩ := (GLCAmitsur.equalizer ℚ (MvPolynomial Unit ℚ) (MvPolynomial.X ())).mp h
+  have hc := congrArg (MvPolynomial.coeff (Finsupp.single () 1)) ha
+  change MvPolynomial.coeff (Finsupp.single () 1) (MvPolynomial.C a) =
+    MvPolynomial.coeff (Finsupp.single () 1) (MvPolynomial.X () : MvPolynomial Unit ℚ) at hc
+  rw [MvPolynomial.coeff_X, MvPolynomial.coeff_C, if_neg ((Finsupp.single_ne_zero.mpr (one_ne_zero : (1 : ℕ) ≠ 0)).symm)] at hc
+  exact zero_ne_one hc
+
+end AmitsurSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -703,6 +737,16 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsur.delta",
+    "GLCAmitsur.delta_apply",
+    "GLCAmitsur.delta_algebraMap",
+    "GLCAmitsur.contract",
+    "GLCAmitsur.contract_tmul",
+    "GLCAmitsur.contract_delta",
+    "GLCAmitsur.tensor_exact",
+    "GLCAmitsur.scalar_exact",
+    "GLCAmitsur.scalar_injective",
+    "GLCAmitsur.equalizer",
     "GLCAffineLineStalk.Stalk",
     "GLCAffineLineStalk.stalkFraction",
     "GLCAffineLineStalk.mapStalk",

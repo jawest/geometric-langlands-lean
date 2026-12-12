@@ -250,8 +250,10 @@ No dependency or toolchain upgrade is required for the former.
    in AlgebraicAnalysis against the needed local input to D-modules.
    Separately compare StacksCore and Alper's torsor gluing statements against
    effective fpqc descent for the groupoid of torsors on the base-changed
-   curve. Start with a split torus; first prove the descent hypotheses
-   rather than assume a glued torsor already exists.
+   curve. [The scalar Amitsur test](GLCAmitsur.lean) proves the
+   faithfully flat ring equalizer using a tensor contraction and Mathlib
+   exactness reflection. Extend this first to modules, then to arbitrary
+   rank-one descent data; the scalar statement does not glue a torsor.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
