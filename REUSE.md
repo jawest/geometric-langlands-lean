@@ -84,3 +84,70 @@ before changing the project's pin.
   `LocSys` with nilpotent singular support, or the Ran/Hecke spectral
   action. Keep those as explicit gaps, not abstract interfaces counted
   as their proofs.
+
+### Targeted scan: Alpöge, Axiom, Harmonic, OpenAI
+
+**Best next candidates after the affine operator trial.** These were
+source-checked, not built on this repository's pin.
+
+1. **AxiomMath/Weil for classical fpqc descent.**
+   The [QCoh lemma](https://github.com/AxiomMath/Weil/blob/27cdb2049be62ee2911429b47f54774078450e32/Weil/AlgebraicGeometry/Descent/QuasiCoherent/FpqcEffectiveUnconditional.lean)
+   has the actual scheme morphism hypotheses `Flat f`, `Surjective f`,
+   and `QuasiCompact f` and turns any quasi-coherent descent datum into
+   an effective one. It wraps the arbitrary-family result in
+   StacksFrontier. The [affine-morphism descent lemma](https://github.com/AxiomMath/Weil/blob/27cdb2049be62ee2911429b47f54774078450e32/Weil/AlgebraicGeometry/Descent/AffineDescentEffective.lean)
+   is a separate candidate for gluing an affine total space. Try the
+   `G_m` case over an affine base first: descend the module and its
+   isomorphisms, check rank-one local freeness descends, and compare the
+   resulting frame torsor with the original cocycle. These lemmas are
+   not themselves stack-level or derived descent. The external pin is
+   Lean 4.34.0-rc2 (Apache-2.0).
+2. **OpenAI Math for the affine Picard/Poincaré algebra.**
+   [`affineTildeIso`](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/AlgebraicGeometry/Picard/PoincareBundle/QuasiCoherent.lean)
+   identifies an affine line bundle's module sheaf with the tilde of
+   its global sections. The [Čech module](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/AlgebraicGeometry/Picard/PoincareBundle/Affine/CechInvariantQuasiCoherent.lean)
+   shows quasi-coherence of the relevant equalizers and invariant
+   sheaf. [Framed morphism descent](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/AlgebraicGeometry/Picard/Homomorphisms/FramedModuleHomDescent.lean)
+   has a separate effective-epimorphism and frame hypothesis. Use the
+   scheme-level affine comparison first; only move to the framed result
+   once its hypotheses match. This does not supply the global de Rham
+   kernel or Fourier–Mukai equivalence. The external pin is Lean
+   4.34.1 (Apache-2.0). Its [manuscript map](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/CONTENTS.md)
+   includes restricted GLC in positive characteristic (014) and
+   quantum GLC at irrational level (069); neither appears in the
+   [Lean catalogue](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/formalization.yaml)
+   at this revision. The cohomological Satake-parameter files are not
+   factorization geometric Satake.
+3. **AxiomMath/BondalThomsen as a secondary Čech reference.** The
+   [finite-affine module](https://github.com/AxiomMath/BondalThomsen/blob/9a2bdcdcf6b25710459f7f476c9c62de3039b7bb/BondalThomsen/Cohomology/FiniteAffineCechDerivedIso.lean)
+   proves naturality and exactness of a concrete Čech augmentation.
+   Its neighboring usual derived comparisons may help when we reach
+   global sections; do not import the toric exceptional-collection
+   development for an affine lemma. Axiom's
+   [Ramanujan–Petersson](https://github.com/AxiomMath/RamanujanPetersson/tree/370925d38490a88e5e8c302ea3a9086279eb8f2b)
+   Hecke files implement modular-form operators, not the Ran/Hecke
+   correspondence.
+
+**Reuse the verification pattern, not the dependencies.**
+
+- The [community cleanup of Alpöge's GRH sources](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e)
+  distinguishes the original branch and the condensed rewrite. The
+  [readable rewrite's challenge and Comparator configuration](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh)
+  make a practical template: freeze the statement, then check its
+  implementation independently. Its arithmetic Langlands code does
+  not discharge our geometric prerequisites. The independent
+  [formalization of Alpöge's Jacobian example](https://github.com/alerad/alpoge-lean/tree/b8eec94711a9b73151929b78cbd7cb999a008590)
+  is a polynomial/monodromy example, not a replacement for cotangent
+  complexes or local-system stacks.
+- [Harmonic's public Aristotle repo](https://github.com/harmonic-ai/aristotle/tree/529573063040bb0c2c3f6cf14c8cadf3030ac8d3)
+  is a client, and its inspected public
+  [Lean IMO files](https://github.com/harmonic-ai/IMO2025/tree/72b62405a176a7eaeadb335a7fa6ee80b6667161)
+  do not overlap with these foundations. [AXLE's public client](https://github.com/AxiomMath/axiom-lean-engine/tree/76ea9037b588c836d00465f1799c74b45b2415e7)
+  is verification tooling, not reusable foundation proofs. No service
+  was called or project code sent to one.
+- For the first two candidates, carry only the exact declaration,
+  hypotheses and direct imports into the compatibility trial. Check
+  pinned Mathlib first; test the smallest transitive slice next. Record
+  one failed import or hypothesis mismatch rather than repeatedly
+  trying the whole project. For a real port, freeze the proposed GLC
+  statement and audit its implementation on the pin before merging.
