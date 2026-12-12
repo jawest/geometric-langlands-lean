@@ -90,11 +90,16 @@ DG or geometric hypotheses of either part.
    universal property against arbitrary target complexes. Ordinary
    localization preserves the cocone. Thus every derived object over a
    field admits such a decomposition, and a perfect object admits one
-   with finitely many summands. Next, use the finite decomposition to
-   prove compactness of perfect objects, and the arbitrary decomposition
-   to test the converse by finite support. Treat stable Ind-completion
-   separately: these are ordinary categorical coproducts, not a
-   mapping-space or stable Ind universal property.
+   with finitely many summands.
+   [GLCCoproductCompactness.lean](GLCCoproductCompactness.lean) proves
+   the general finite-support criterion for additive coyoneda to preserve
+   coproducts. It checks closure under retracts and finite coproducts, and
+   shows that a compact source mapping into any coproduct factors through
+   a finite subcoproduct. Next apply this to the field decompositions,
+   checking compactness of shifted one-term fields and preservation of
+   perfectness under the finite coproducts and retracts of the converse.
+   Treat stable Ind-completion separately: these are ordinary categorical
+   coproducts, not a mapping-space or stable Ind universal property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in
    [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the

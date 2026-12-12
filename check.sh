@@ -15,6 +15,7 @@ import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
 import GLCFieldBasisCoproduct
+import GLCCoproductCompactness
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -182,6 +183,20 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldDerivedBasisPresentation
 #print axioms GLCFoundations.fieldDerived_hasBasisPresentation
 #print axioms GLCFoundations.fieldPerfect_hasFiniteBasisPresentation
+#print axioms GLCFoundations.addGroupDirectSumCofan
+#print axioms GLCFoundations.addGroupDirectSumCofanIsColimit
+#print axioms GLCFoundations.CoproductFiniteSupport
+#print axioms GLCFoundations.coproductHomComparison
+#print axioms GLCFoundations.coproductHomComparison_of
+#print axioms GLCFoundations.coproductHomComparison_coordinate
+#print axioms GLCFoundations.coproductHomComparison_injective
+#print axioms GLCFoundations.coproductHomComparison_surjective_iff
+#print axioms GLCFoundations.coproductHom_isColimit_iff_finiteSupport
+#print axioms GLCFoundations.coproductCompact_iff_finiteSupport
+#print axioms GLCFoundations.coproductFiniteSupport_of_retract
+#print axioms GLCFoundations.coproductFiniteSupport_of_finiteCofan
+#print axioms GLCFoundations.coproductFiniteSupport_factors_through_finite
+#print axioms GLCFoundations.coproductFiniteSupport_retract_finite
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -226,6 +241,12 @@ example :
     simp [r, hn, hz]
   exact fieldPerfect_hasFiniteBasisPresentation (k := ℚ)
     ((Qℚ).obj (fieldRankComplex ℚ r)) ((fieldRankComplex_perfect_iff (k := ℚ) r).mpr hr)
+example : CoproductFiniteSupport ℕ ((Qℚ).obj (unitComplex ℚ)) := by
+  letI : CategoryTheory.Limits.HasCoproductsOfShape ℕ (DerivedCategory (ModuleCat ℚ)) :=
+    derived_hasCoproducts
+  intro _ t ht f
+  exact ((coproductCompact_iff_finiteSupport ℕ _).mp
+    (freeDerivedCoyoneda_preservesCoproducts ℚ ℕ)) t ht f
 end PerfectSmoke
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
@@ -400,6 +421,20 @@ expected = {
     "GLCFoundations.fieldDerivedBasisPresentation",
     "GLCFoundations.fieldDerived_hasBasisPresentation",
     "GLCFoundations.fieldPerfect_hasFiniteBasisPresentation",
+    "GLCFoundations.addGroupDirectSumCofan",
+    "GLCFoundations.addGroupDirectSumCofanIsColimit",
+    "GLCFoundations.CoproductFiniteSupport",
+    "GLCFoundations.coproductHomComparison",
+    "GLCFoundations.coproductHomComparison_of",
+    "GLCFoundations.coproductHomComparison_coordinate",
+    "GLCFoundations.coproductHomComparison_injective",
+    "GLCFoundations.coproductHomComparison_surjective_iff",
+    "GLCFoundations.coproductHom_isColimit_iff_finiteSupport",
+    "GLCFoundations.coproductCompact_iff_finiteSupport",
+    "GLCFoundations.coproductFiniteSupport_of_retract",
+    "GLCFoundations.coproductFiniteSupport_of_finiteCofan",
+    "GLCFoundations.coproductFiniteSupport_factors_through_finite",
+    "GLCFoundations.coproductFiniteSupport_retract_finite",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.

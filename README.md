@@ -150,7 +150,10 @@ It gives a split representative classified by its degreewise ranks.
 [The basis coproduct](GLCFieldBasisCoproduct.lean) builds each derived
 object over a field as a coproduct of one-term fields, with finitely
 many summands for perfect objects.
-See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+[The finite-support test](GLCCoproductCompactness.lean) characterizes
+ordinary compactness for coproducts of a fixed shape, with finite
+subcoproduct factorization and closure under finite coproducts and
+retracts. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 
