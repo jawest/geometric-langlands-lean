@@ -258,9 +258,12 @@ No dependency or toolchain upgrade is required for the former.
    identifies the maps between given scalar extensions that descend
    uniquely, by the second-face square. The [equivalence comparison](GLCAmitsurIso.lean)
    reflects bijectivity and checks descent of the inverse without another
-   compatibility hypothesis. To handle arbitrary rank-one descent data,
-   recover the base module, prove base change recovers the datum, and
-   check its rank.
+   compatibility hypothesis. The [coaction split equalizer](GLCAmitsurCoaction.lean)
+   adds an object-level step: the coaction identifies a given module
+   with the equalizer of two maps after tensoring, before flatness.
+   Flat base change of the invariant equalizer is the next step.
+   Comparison with Čech cocycles and descent of rank-one local
+   freeness are separate obligations.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

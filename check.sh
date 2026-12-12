@@ -36,9 +36,24 @@ import GLCAmitsur
 import GLCAmitsurModule
 import GLCAmitsurHom
 import GLCAmitsurIso
+import GLCAmitsurCoaction
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurCoaction.counit
+#print axioms GLCAmitsurCoaction.counit_tmul
+#print axioms GLCAmitsurCoaction.Datum
+#print axioms GLCAmitsurCoaction.Datum.rho
+#print axioms GLCAmitsurCoaction.Datum.counit_rho
+#print axioms GLCAmitsurCoaction.Datum.coassoc
+#print axioms GLCAmitsurCoaction.splitEqualizer
+#print axioms GLCAmitsurCoaction.invariants
+#print axioms GLCAmitsurCoaction.contract_rho
+#print axioms GLCAmitsurCoaction.contract_unit
+#print axioms GLCAmitsurCoaction.rho_counit
+#print axioms GLCAmitsurCoaction.splitEquiv
+#print axioms GLCAmitsurCoaction.splitEquiv_apply
+#print axioms GLCAmitsurCoaction.splitEquiv_symm_apply
 #print axioms GLCAmitsurIso.extend
 #print axioms GLCAmitsurIso.extend_toLinearMap
 #print axioms GLCAmitsurIso.extend_tmul
@@ -677,6 +692,32 @@ example :
 
 end AmitsurIsoSmoke
 
+section AmitsurCoactionSmoke
+open TensorProduct
+local notation "P" => MvPolynomial Unit ℚ
+
+-- The split coaction on the scalar algebra sends b to b ⊗ 1.
+noncomputable def polynomialCoaction : GLCAmitsurCoaction.Datum ℚ P P where
+  rho := {
+    toFun := fun b => b ⊗ₜ[ℚ] (1 : P)
+    map_add' := fun b c => TensorProduct.add_tmul b c 1
+    map_smul' := fun _ _ => rfl }
+  counit_rho b := by simp [GLCAmitsurCoaction.counit_tmul, smul_eq_mul]
+  coassoc _ := rfl
+
+example :
+    (GLCAmitsurCoaction.splitEquiv ℚ P P polynomialCoaction (MvPolynomial.X ())).val =
+      (MvPolynomial.X () : P) ⊗ₜ[ℚ] (1 : P) := rfl
+
+example :
+    (GLCAmitsurCoaction.splitEquiv ℚ P P polynomialCoaction).symm
+      ⟨(MvPolynomial.X () : P) ⊗ₜ[ℚ] (1 : P), by rfl⟩ =
+        MvPolynomial.X () := by
+  rw [GLCAmitsurCoaction.splitEquiv_symm_apply, GLCAmitsurCoaction.counit_tmul]
+  simp [smul_eq_mul]
+
+end AmitsurCoactionSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -870,6 +911,20 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurCoaction.counit",
+    "GLCAmitsurCoaction.counit_tmul",
+    "GLCAmitsurCoaction.Datum",
+    "GLCAmitsurCoaction.Datum.rho",
+    "GLCAmitsurCoaction.Datum.counit_rho",
+    "GLCAmitsurCoaction.Datum.coassoc",
+    "GLCAmitsurCoaction.splitEqualizer",
+    "GLCAmitsurCoaction.invariants",
+    "GLCAmitsurCoaction.contract_rho",
+    "GLCAmitsurCoaction.contract_unit",
+    "GLCAmitsurCoaction.rho_counit",
+    "GLCAmitsurCoaction.splitEquiv",
+    "GLCAmitsurCoaction.splitEquiv_apply",
+    "GLCAmitsurCoaction.splitEquiv_symm_apply",
     "GLCAmitsurIso.extend",
     "GLCAmitsurIso.extend_toLinearMap",
     "GLCAmitsurIso.extend_tmul",

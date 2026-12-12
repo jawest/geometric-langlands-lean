@@ -134,8 +134,12 @@ source-checked, not built on this repository's pin.
    `AlgebraTensorModule.lTensor`: it characterizes descent of maps
    between specified scalar extensions. [Compatible isomorphisms](GLCAmitsurIso.lean)
    descend with their inverses by Mathlib faithful-flat reflection of
-   injectivity and surjectivity. This is not effective descent for
-   arbitrary module or line-bundle data. The upstream lemmas are
+   injectivity and surjectivity. The [split coaction equalizer](GLCAmitsurCoaction.lean)
+   reuses the Amitsur contraction. The pinned Mathlib
+   `LinearMap.tensorEqLocusEquiv` is the next bridge: flatness lets
+   us compare the invariant module with this split equalizer after
+   tensoring. This is not yet Čech or arbitrary line-bundle descent.
+   The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).
 2. **OpenAI Math for the affine Picard/Poincaré algebra.**
