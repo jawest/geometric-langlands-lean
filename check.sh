@@ -40,9 +40,31 @@ import GLCAmitsurCoaction
 import GLCAmitsurEffective
 import GLCAmitsurRoundTrip
 import GLCAmitsurOverlap
+import GLCAmitsurTriple
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurTriple.counit_rightScalar
+#print axioms GLCAmitsurTriple.counit_transition
+#print axioms GLCAmitsurTriple.swap
+#print axioms GLCAmitsurTriple.inner
+#print axioms GLCAmitsurTriple.swap_tmul
+#print axioms GLCAmitsurTriple.inner_tmul
+#print axioms GLCAmitsurTriple.swap_unit
+#print axioms GLCAmitsurTriple.inner_swap_unit
+#print axioms GLCAmitsurTriple.braid_unit
+#print axioms GLCAmitsurTriple.middle
+#print axioms GLCAmitsurTriple.last
+#print axioms GLCAmitsurTriple.middle_tmul
+#print axioms GLCAmitsurTriple.last_tmul
+#print axioms GLCAmitsurTriple.swap_first
+#print axioms GLCAmitsurTriple.swap_middle
+#print axioms GLCAmitsurTriple.swap_last
+#print axioms GLCAmitsurTriple.inner_first
+#print axioms GLCAmitsurTriple.inner_middle
+#print axioms GLCAmitsurTriple.inner_last
+#print axioms GLCAmitsurTriple.braid_apply
+#print axioms GLCAmitsurTriple.braid
 #print axioms GLCAmitsurOverlap.rightScalar
 #print axioms GLCAmitsurOverlap.rightScalar_tmul
 #print axioms GLCAmitsurOverlap.rightScalar_one
@@ -776,6 +798,25 @@ example :
   rw [GLCAmitsurOverlap.overlapEquiv_symm_apply, GLCAmitsurOverlap.transition_unit]
   rfl
 
+private theorem polynomialTransition (b c : P) :
+    GLCAmitsurOverlap.transition ℚ P P polynomialCoaction (b ⊗ₜ[ℚ] c) =
+      c ⊗ₜ[ℚ] b := by
+  rw [GLCAmitsurOverlap.transition_tmul]
+  change GLCAmitsurOverlap.rightScalar ℚ P P b (c ⊗ₜ[ℚ] (1 : P)) = _
+  rw [GLCAmitsurOverlap.rightScalar_tmul]
+  simp [smul_eq_mul]
+
+-- Three different polynomial inputs check the order of all factors.
+example :
+    let x : P := MvPolynomial.X ()
+    let S := GLCAmitsurTriple.swap ℚ P P
+    let T := GLCAmitsurTriple.inner ℚ P P polynomialCoaction
+    T (S (T (x ⊗ₜ[ℚ] ((x ^ 2) ⊗ₜ[ℚ] (2 : P))))) =
+      (2 : P) ⊗ₜ[ℚ] ((x ^ 2) ⊗ₜ[ℚ] x) := by
+  dsimp only
+  rw [GLCAmitsurTriple.braid_apply]
+  simp only [GLCAmitsurTriple.swap_tmul, GLCAmitsurTriple.inner_tmul, polynomialTransition]
+
 end AmitsurCoactionSmoke
 
 section AmitsurEffectiveSmoke
@@ -1021,6 +1062,27 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurTriple.counit_rightScalar",
+    "GLCAmitsurTriple.counit_transition",
+    "GLCAmitsurTriple.swap",
+    "GLCAmitsurTriple.inner",
+    "GLCAmitsurTriple.swap_tmul",
+    "GLCAmitsurTriple.inner_tmul",
+    "GLCAmitsurTriple.swap_unit",
+    "GLCAmitsurTriple.inner_swap_unit",
+    "GLCAmitsurTriple.braid_unit",
+    "GLCAmitsurTriple.middle",
+    "GLCAmitsurTriple.last",
+    "GLCAmitsurTriple.middle_tmul",
+    "GLCAmitsurTriple.last_tmul",
+    "GLCAmitsurTriple.swap_first",
+    "GLCAmitsurTriple.swap_middle",
+    "GLCAmitsurTriple.swap_last",
+    "GLCAmitsurTriple.inner_first",
+    "GLCAmitsurTriple.inner_middle",
+    "GLCAmitsurTriple.inner_last",
+    "GLCAmitsurTriple.braid_apply",
+    "GLCAmitsurTriple.braid",
     "GLCAmitsurOverlap.rightScalar",
     "GLCAmitsurOverlap.rightScalar_tmul",
     "GLCAmitsurOverlap.rightScalar_one",

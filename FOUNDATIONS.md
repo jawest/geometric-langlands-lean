@@ -267,8 +267,10 @@ No dependency or toolchain upgrade is required for the former.
    recovers a specified base module under faithful flatness and checks
    naturality on coaction-preserving maps. The [affine overlap transition](GLCAmitsurOverlap.lean)
    is involutive and exchanges the two scalar actions on the overlap.
-   The triple-overlap cocycle, converse comparison and descent of
-   rank-one local freeness remain separate.
+   The [triple-overlap check](GLCAmitsurTriple.lean) proves diagonal
+   compatibility and the braid on the full triple tensor, by tracking
+   all three scalar actions. The converse comparison, bundling the
+   Čech datum over the overlap rings, and rank-one descent remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

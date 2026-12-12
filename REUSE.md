@@ -142,8 +142,10 @@ source-checked, not built on this repository's pin.
    earlier module equalizer and checks naturality of both comparisons.
    The [two-factor transition](GLCAmitsurOverlap.lean) uses Mathlib
    tensor symmetry and absorbs a scalar through the module action. It
-   exchanges the scalar actions and is inverse to itself. The full
-   Čech cocycle comparison and line-bundle descent are not yet checked.
+   exchanges the scalar actions and is inverse to itself. The
+   [triple tensor checks](GLCAmitsurTriple.lean) verify the diagonal
+   and full braid identities in this presentation. Packaging over
+   the overlap rings, the converse, and line-bundle descent remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).
