@@ -14,6 +14,7 @@ import GLC1CompactExtension
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
+import GLCFieldBasisCoproduct
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -172,6 +173,15 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldRankComplex_cohomology_finrank
 #print axioms GLCFoundations.fieldRankComplex_iso_iff
 #print axioms GLCFoundations.fieldRankComplex_perfect_iff
+#print axioms GLCFoundations.fieldTerm
+#print axioms GLCFoundations.fieldBasisLeg
+#print axioms GLCFoundations.fieldBasisCofan
+#print axioms GLCFoundations.fieldBasisCofanIsColimit
+#print axioms GLCFoundations.fieldRankBasis_finite
+#print axioms GLCFoundations.fieldBasisCofanDerivedIsColimit
+#print axioms GLCFoundations.fieldDerivedBasisPresentation
+#print axioms GLCFoundations.fieldDerived_hasBasisPresentation
+#print axioms GLCFoundations.fieldPerfect_hasFiniteBasisPresentation
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -187,7 +197,7 @@ example :
 
 section PerfectSmoke
 open GLCFoundations
-variable [HasDerivedCategory (ModuleCat ℚ)]
+variable [HasDerivedCategory.{0} (ModuleCat.{0} ℚ)]
 local notation "Qℚ" => DerivedCategory.Q (C := ModuleCat ℚ)
 
 example : FieldPerfect ((Qℚ).obj (fieldRankComplex ℚ (fun i => if i = -1 then 1 else 0))) := by
@@ -200,6 +210,22 @@ example : ¬ FieldPerfect ((Qℚ).obj (fieldRankComplex ℚ (fun _ => 1))) := by
   intro h
   obtain ⟨lo, hi, hz⟩ := (fieldRankComplex_perfect_iff _).mp h
   exact Nat.one_ne_zero (hz (hi + 1) (Or.inr (by omega)))
+
+open CategoryTheory.Limits in
+example :
+    let r : ℤ → ℕ := fun i => if i = -1 then 2 else if i = 0 then 1 else 0
+    let X := (Qℚ).obj (fieldRankComplex ℚ r)
+    ∃ I : ℤ → Type, Finite (Sigma I) ∧
+      ∃ legs : ∀ s : Sigma I, (Qℚ).obj (fieldTerm ℚ s.1) ⟶ X,
+        Nonempty (IsColimit (Cofan.mk X legs)) := by
+  let r : ℤ → ℕ := fun i => if i = -1 then 2 else if i = 0 then 1 else 0
+  have hr : ∃ lo hi : ℤ, ∀ i : ℤ, i < lo ∨ hi < i → r i = 0 := by
+    refine ⟨-1, 0, fun i hi => ?_⟩
+    have hn : i ≠ -1 := by omega
+    have hz : i ≠ 0 := by omega
+    simp [r, hn, hz]
+  exact fieldPerfect_hasFiniteBasisPresentation (k := ℚ)
+    ((Qℚ).obj (fieldRankComplex ℚ r)) ((fieldRankComplex_perfect_iff (k := ℚ) r).mpr hr)
 end PerfectSmoke
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
@@ -365,6 +391,15 @@ expected = {
     "GLCFoundations.fieldRankComplex_cohomology_finrank",
     "GLCFoundations.fieldRankComplex_iso_iff",
     "GLCFoundations.fieldRankComplex_perfect_iff",
+    "GLCFoundations.fieldTerm",
+    "GLCFoundations.fieldBasisLeg",
+    "GLCFoundations.fieldBasisCofan",
+    "GLCFoundations.fieldBasisCofanIsColimit",
+    "GLCFoundations.fieldRankBasis_finite",
+    "GLCFoundations.fieldBasisCofanDerivedIsColimit",
+    "GLCFoundations.fieldDerivedBasisPresentation",
+    "GLCFoundations.fieldDerived_hasBasisPresentation",
+    "GLCFoundations.fieldPerfect_hasFiniteBasisPresentation",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.

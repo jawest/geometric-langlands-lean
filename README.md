@@ -147,6 +147,9 @@ every acyclic such complex. The choices are objectwise.
 [The perfect field case](GLCFieldPerfect.lean) characterizes bounded
 finite free representatives by bounded finite-dimensional cohomology.
 It gives a split representative classified by its degreewise ranks.
+[The basis coproduct](GLCFieldBasisCoproduct.lean) builds each derived
+object over a field as a coproduct of one-term fields, with finitely
+many summands for perfect objects.
 See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build

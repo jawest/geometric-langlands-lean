@@ -85,10 +85,16 @@ DG or geometric hypotheses of either part.
    free representatives with bounded rank support and recovers the rank
    profile uniquely from cohomology. A one-term rank-one example passes,
    while rank one in every degree fails perfectness.
-   Next, test the coproduct criterion for general perfect objects, not
-   just the degree-zero generator. Treat stable Ind-completion separately:
-   neither the split model nor ordinary Ind-objects supply the required
-   mapping spaces or their universal property.
+   [GLCFieldBasisCoproduct.lean](GLCFieldBasisCoproduct.lean) shows that
+   a graded basis gives a coproduct cocone of one-term fields with the
+   universal property against arbitrary target complexes. Ordinary
+   localization preserves the cocone. Thus every derived object over a
+   field admits such a decomposition, and a perfect object admits one
+   with finitely many summands. Next, use the finite decomposition to
+   prove compactness of perfect objects, and the arbitrary decomposition
+   to test the converse by finite support. Treat stable Ind-completion
+   separately: these are ordinary categorical coproducts, not a
+   mapping-space or stable Ind universal property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in
    [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the
