@@ -144,8 +144,10 @@ source-checked, not built on this repository's pin.
    tensor symmetry and absorbs a scalar through the module action. It
    exchanges the scalar actions and is inverse to itself. The
    [triple tensor checks](GLCAmitsurTriple.lean) verify the diagonal
-   and full braid identities in this presentation. Packaging over
-   the overlap rings, the converse, and line-bundle descent remain open.
+   and full braid identities in this presentation. The [converse](GLCAmitsurOverlapConverse.lean)
+   uses the normalized braid to recover coassociativity; it gives a
+   bijection on the two types of data for a fixed module. Packaging
+   over the overlap rings and line-bundle descent remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).

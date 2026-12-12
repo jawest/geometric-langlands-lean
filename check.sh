@@ -41,9 +41,27 @@ import GLCAmitsurEffective
 import GLCAmitsurRoundTrip
 import GLCAmitsurOverlap
 import GLCAmitsurTriple
+import GLCAmitsurOverlapConverse
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurOverlapConverse.Overlap
+#print axioms GLCAmitsurOverlapConverse.rho
+#print axioms GLCAmitsurOverlapConverse.rho_apply
+#print axioms GLCAmitsurOverlapConverse.inner_swap
+#print axioms GLCAmitsurOverlapConverse.toCoaction
+#print axioms GLCAmitsurOverlapConverse.ofCoaction
+#print axioms GLCAmitsurOverlapConverse.toCoaction_ofCoaction_rho
+#print axioms GLCAmitsurOverlapConverse.ofCoaction_toCoaction_map
+#print axioms GLCAmitsurOverlapConverse.toCoaction_ofCoaction
+#print axioms GLCAmitsurOverlapConverse.ofCoaction_toCoaction
+#print axioms GLCAmitsurOverlapConverse.coactionEquiv
+#print axioms GLCAmitsurOverlapConverse.overlap_involutive
+#print axioms GLCAmitsurOverlapConverse.Overlap.map
+#print axioms GLCAmitsurOverlapConverse.Overlap.left
+#print axioms GLCAmitsurOverlapConverse.Overlap.right
+#print axioms GLCAmitsurOverlapConverse.Overlap.diagonal
+#print axioms GLCAmitsurOverlapConverse.Overlap.braid
 #print axioms GLCAmitsurTriple.counit_rightScalar
 #print axioms GLCAmitsurTriple.counit_transition
 #print axioms GLCAmitsurTriple.swap
@@ -817,6 +835,25 @@ example :
   rw [GLCAmitsurTriple.braid_apply]
   simp only [GLCAmitsurTriple.swap_tmul, GLCAmitsurTriple.inner_tmul, polynomialTransition]
 
+open GLCAmitsurOverlapConverse in
+example :
+    let O := ofCoaction ℚ P P polynomialCoaction
+    (toCoaction ℚ P P O).rho (MvPolynomial.X () : P) =
+      (MvPolynomial.X () : P) ⊗ₜ[ℚ] (1 : P) := by
+  dsimp only
+  rw [toCoaction_ofCoaction_rho]
+  rfl
+
+open GLCAmitsurOverlapConverse in
+example :
+    let O := ofCoaction ℚ P P polynomialCoaction
+    (ofCoaction ℚ P P (toCoaction ℚ P P O)).map
+      ((MvPolynomial.X () : P) ⊗ₜ[ℚ] (2 : P)) =
+        (2 : P) ⊗ₜ[ℚ] (MvPolynomial.X () : P) := by
+  dsimp only
+  rw [ofCoaction_toCoaction_map]
+  exact polynomialTransition _ _
+
 end AmitsurCoactionSmoke
 
 section AmitsurEffectiveSmoke
@@ -1062,6 +1099,23 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurOverlapConverse.Overlap",
+    "GLCAmitsurOverlapConverse.rho",
+    "GLCAmitsurOverlapConverse.rho_apply",
+    "GLCAmitsurOverlapConverse.inner_swap",
+    "GLCAmitsurOverlapConverse.toCoaction",
+    "GLCAmitsurOverlapConverse.ofCoaction",
+    "GLCAmitsurOverlapConverse.toCoaction_ofCoaction_rho",
+    "GLCAmitsurOverlapConverse.ofCoaction_toCoaction_map",
+    "GLCAmitsurOverlapConverse.toCoaction_ofCoaction",
+    "GLCAmitsurOverlapConverse.ofCoaction_toCoaction",
+    "GLCAmitsurOverlapConverse.coactionEquiv",
+    "GLCAmitsurOverlapConverse.overlap_involutive",
+    "GLCAmitsurOverlapConverse.Overlap.map",
+    "GLCAmitsurOverlapConverse.Overlap.left",
+    "GLCAmitsurOverlapConverse.Overlap.right",
+    "GLCAmitsurOverlapConverse.Overlap.diagonal",
+    "GLCAmitsurOverlapConverse.Overlap.braid",
     "GLCAmitsurTriple.counit_rightScalar",
     "GLCAmitsurTriple.counit_transition",
     "GLCAmitsurTriple.swap",
