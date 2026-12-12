@@ -190,8 +190,11 @@ nonidentity square.
 polynomials detect the zero covector in split coordinates over a
 commutative test algebra. [The covering test](GLC1TorusDescent.lean)
 detects zero for a given module-sheaf section from the tests in
-trivializing charts. It does not construct or glue the associated
-sheaf or identify the spectral categories.
+trivializing charts. [The coadjoint calculation](GLC1TorusAssociated.lean)
+shows that changes of split torus frame act trivially on covectors.
+On a specified trivializing cover, matching covectors therefore glue
+uniquely in the free coordinate sheaf. The geometric bundle comparison
+and identification of the spectral categories remain open.
 
 [The affine operator test](GLCAffineOperator.lean) reuses Mathlib's
 étale base change for Kähler differentials to extend derivations uniquely

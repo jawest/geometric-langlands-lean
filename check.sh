@@ -7,6 +7,7 @@ trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 cat > "$tmp/Audit.lean" <<'LEAN'
 import GLC1Torus
 import GLC1TorusDescent
+import GLC1TorusAssociated
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -232,6 +233,22 @@ set_option warningAsError true
 #print axioms GLC1.Torus.InChevalleyZeroFiber
 #print axioms GLC1.Torus.chevalley_on_cover_iff
 #print axioms GLC1.Torus.chevalley_on_cover_iff_all
+#print axioms GLC1.Torus.TorusAction
+#print axioms GLC1.Torus.TorusAction.transition
+#print axioms GLC1.Torus.TorusAction.act_transition
+#print axioms GLC1.Torus.TorusAction.transition_mul
+#print axioms GLC1.Torus.TorusAction.transition_res
+#print axioms GLC1.Torus.coadjoint
+#print axioms GLC1.Torus.coadjoint_eq
+#print axioms GLC1.Torus.TorusAction.coadjoint_transition
+#print axioms GLC1.Torus.coordinatePresheaf
+#print axioms GLC1.Torus.coordinateSheaf
+#print axioms GLC1.Torus.coadjointFrame
+#print axioms GLC1.Torus.restrictCovector
+#print axioms GLC1.Torus.coadjointFrame_restrict
+#print axioms GLC1.Torus.TorusAction.Matches
+#print axioms GLC1.Torus.TorusAction.matches_iff
+#print axioms GLC1.Torus.TorusAction.matches_iff_existsUnique
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -662,6 +679,56 @@ example {C : Type} [SmallCategory C] {J : GrothendieckTopology C}
     (fun i => e (O.val.obj (op (U i)))) (1 : O.val.obj (op X))).mp h)
 
 end TorusDescentSmoke
+
+namespace TorusAssociatedSmoke
+open GLC1.Torus Opposite
+
+-- Use two frames on the same open of the one-point site.
+abbrev point := Discrete.mk ()
+abbrev O : Sheaf (⊥ : GrothendieckTopology (Discrete Unit)) CommRingCat.{0} :=
+  ⟨(Functor.const _).obj (CommRingCat.of ℚ), Presheaf.isSheaf_bot _⟩
+
+def T : TorusAction O Unit where
+  P := ⟨(Functor.const _).obj (Unit → ℚˣ), Presheaf.isSheaf_bot _⟩
+  act (p g : Unit → ℚˣ) := p * g
+  one (p : Unit → ℚˣ) := mul_one p
+  mul (p g h : Unit → ℚˣ) := mul_assoc p g h
+  res _ _ _ := rfl
+  unique (p q : Unit → ℚˣ) := ⟨p⁻¹ * q, mul_inv_cancel_left p q, fun (g : Unit → ℚˣ) hg => by
+    change p * g = q at hg
+    rw [← hg, inv_mul_cancel_left]⟩
+
+def p (i : Bool) : T.P.val.obj (op point) :=
+  fun _ => if i then (-1 : ℚˣ) else 1
+
+example : T.transition (p false) (p true) () = (-1 : ℚˣ) := by
+  have h := congrFun (T.act_transition (p false) (p true)) ()
+  change 1 * T.transition (p false) (p true) () = (-1 : ℚˣ) at h
+  exact (one_mul _).symm.trans h
+
+-- The transition is −1 but the covectors must agree, without a sign.
+example (A : Bool → (Unit → ℚ) →ₗ[ℚ] ℚ) :
+    T.Matches (fun _ : Bool => 𝟙 point) p A ↔ A false = A true := by
+  let f : Bool → (point ⟶ point) := fun _ => 𝟙 point
+  have hf : Sieve.ofArrows (fun _ => point) f ∈ (⊥ : GrothendieckTopology _) point := by
+    rw [Sieve.id_mem_iff_eq_top.mp (Sieve.ofArrows_mk _ f false)]
+    exact GrothendieckTopology.top_mem _ _
+  rw [T.matches_iff_existsUnique f hf p A]
+  let e := coadjointFrame O Unit point
+  change (∃! v, ∀ i, e v = A i) ↔ _
+  constructor
+  · rintro ⟨v, h, _⟩
+    exact (h false).symm.trans (h true)
+  · intro h
+    refine ⟨e.symm (A false), ?_, ?_⟩
+    · intro i
+      rw [e.apply_symm_apply]
+      cases i
+      · rfl
+      · exact h
+    · exact fun v hv => e.eq_symm_apply.mpr (hv false)
+
+end TorusAssociatedSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -1286,6 +1353,22 @@ expected = {
     "GLC1.Torus.InChevalleyZeroFiber",
     "GLC1.Torus.chevalley_on_cover_iff",
     "GLC1.Torus.chevalley_on_cover_iff_all",
+    "GLC1.Torus.TorusAction",
+    "GLC1.Torus.TorusAction.transition",
+    "GLC1.Torus.TorusAction.act_transition",
+    "GLC1.Torus.TorusAction.transition_mul",
+    "GLC1.Torus.TorusAction.transition_res",
+    "GLC1.Torus.coadjoint",
+    "GLC1.Torus.coadjoint_eq",
+    "GLC1.Torus.TorusAction.coadjoint_transition",
+    "GLC1.Torus.coordinatePresheaf",
+    "GLC1.Torus.coordinateSheaf",
+    "GLC1.Torus.coadjointFrame",
+    "GLC1.Torus.restrictCovector",
+    "GLC1.Torus.coadjointFrame_restrict",
+    "GLC1.Torus.TorusAction.Matches",
+    "GLC1.Torus.TorusAction.matches_iff",
+    "GLC1.Torus.TorusAction.matches_iff_existsUnique",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

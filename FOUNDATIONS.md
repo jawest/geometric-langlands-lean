@@ -211,16 +211,30 @@ ringed site. In linear charts on a covering family, the test detects
 vanishing by sheaf separatedness; the result is independent of the
 cover and charts. The rank-one smoke test excludes the unit section.
 
+[GLC1TorusAssociated.lean](GLC1TorusAssociated.lean) supplies these
+charts for a classical split torus on a small ringed site. The input
+is a sheaf with a restriction-compatible right action of `ι → O(−)ˣ`,
+unique transport between any two sections, and a section on each
+member of a specified cover. On common refinements the transitions
+defined by `q = p · g` commute with restriction and satisfy the cocycle
+law. Precomposition with `Ad(g⁻¹)` fixes every covector. For finite `ι`,
+`coadjointFrame` identifies the free module sheaf `O^ι` in each chart
+with the linear dual of the tangent coordinates.
+`TorusAction.matches_iff_existsUnique` proves that the coadjoint overlap
+rule holds exactly when the family comes from a unique section of
+`O^ι`. The audit checks two rational frames with transition −1.
+The cover and its frames are inputs. General torsor descent remains open.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.
   Identify their singularity stack with triples consisting of a bundle,
   connection and horizontal coadjoint section
   ([Corollary 10.4.7](https://arxiv.org/pdf/1201.6343v4#page=97)).
-  Construct the associated sheaf and its charts from the torsor, and
-  identify the horizontal section with a section of this sheaf. The
-  single-point test needs an additional argument from horizontality
-  and connectedness.
+  Realize the geometric torsor on the relevant site, identify its
+  associated coadjoint bundle with the sheaf above, and construct the
+  induced connection and its horizontal sections. The single-point
+  test needs an additional argument from horizontality and connectedness.
 * Construct singular support and identify the zero-support subcategory of
   IndCoh with the image of QCoh
   ([Corollary 8.2.8](https://arxiv.org/pdf/1201.6343v4#page=78)).
