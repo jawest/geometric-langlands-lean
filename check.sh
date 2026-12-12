@@ -27,8 +27,21 @@ import GLCDgMappingShift
 import GLCDgShiftFunctor
 import GLCDgShiftComposition
 import GLCDgMappingBiprod
+import GLCAffineOperator
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineOperator.extendDerivation
+#print axioms GLCAffineOperator.extendDerivation_algebraMap
+#print axioms GLCAffineOperator.localizationDerivation_ext
+#print axioms GLCAffineOperator.extendDerivation_unique
+#print axioms GLCAffineOperator.AwayX
+#print axioms GLCAffineOperator.derivAwayX
+#print axioms GLCAffineOperator.derivAwayX_apply_polynomial
+#print axioms GLCAffineOperator.derivAwayX_apply_X
+#print axioms GLCAffineOperator.derivAwayX_apply_invX
+#print axioms GLCAffineOperator.derivation_mul_commutator
+#print axioms GLCAffineOperator.derivAwayX_commutator
+#print axioms GLCAffineOperator.polynomial_commutator
 #print axioms GLC1.Torus.tangentEquiv
 #print axioms GLC1.Torus.tangentEquiv_add
 #print axioms GLC1.Torus.tangentEquiv_neg
@@ -329,6 +342,24 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldChainToDgHZero
 #print axioms GLCFoundations.fieldDgHZeroDerivedComparisonIso
 
+section AffineOperatorSmoke
+open GLCAffineOperator
+
+-- This input is the inverse coordinate, not in the image of the polynomial generator.
+-- Check the commutator on it as well as the derivative of the inverse.
+example :
+    let x : AwayX ℚ := algebraMap (Polynomial ℚ) (AwayX ℚ) Polynomial.X
+    let u : AwayX ℚ := IsLocalization.Away.invSelf (S := AwayX ℚ) (Polynomial.X : Polynomial ℚ)
+    derivAwayX ℚ (x * u) - x * derivAwayX ℚ u = u := by
+  exact LinearMap.congr_fun (derivAwayX_commutator ℚ) _
+
+example :
+    let u : AwayX ℚ := IsLocalization.Away.invSelf (S := AwayX ℚ) (Polynomial.X : Polynomial ℚ)
+    derivAwayX ℚ u = -u^2 :=
+  derivAwayX_apply_invX ℚ
+
+end AffineOperatorSmoke
+
 section TorusSmoke
 open GLC1.Torus MvPolynomial DualNumber
 
@@ -497,6 +528,18 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineOperator.extendDerivation",
+    "GLCAffineOperator.extendDerivation_algebraMap",
+    "GLCAffineOperator.localizationDerivation_ext",
+    "GLCAffineOperator.extendDerivation_unique",
+    "GLCAffineOperator.AwayX",
+    "GLCAffineOperator.derivAwayX",
+    "GLCAffineOperator.derivAwayX_apply_polynomial",
+    "GLCAffineOperator.derivAwayX_apply_X",
+    "GLCAffineOperator.derivAwayX_apply_invX",
+    "GLCAffineOperator.derivation_mul_commutator",
+    "GLCAffineOperator.derivAwayX_commutator",
+    "GLCAffineOperator.polynomial_commutator",
     "GLC1.Torus.tangentEquiv",
     "GLC1.Torus.tangentEquiv_add",
     "GLC1.Torus.tangentEquiv_neg",

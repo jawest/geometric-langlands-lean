@@ -85,6 +85,19 @@ before changing the project's pin.
   action. Keep those as explicit gaps, not abstract interfaces counted
   as their proofs.
 
+### Affine operator compatibility result
+
+The [localization construction in AlgebraicAnalysis](https://github.com/itpplasma/algebraic-analysis/blob/22b3946c0cfc13960cd238319acea76ae0d5f168/AlgebraicAnalysis/DifferentialOperators/LocalizedPolynomialDerivations.lean)
+uses the same Mathlib Kähler base-change API already present at the 4.19
+pin (with the same-universe restriction recorded in our module).
+[GLCAffineOperator.lean](GLCAffineOperator.lean) uses that API directly
+and proves uniqueness by clearing a unit denominator. It checks the
+Weyl commutator before and after restriction to the basic open and the
+derivative of its inverse coordinate. No AlgebraicAnalysis dependency
+is required for this slice. The full Weyl algebra presentation and
+operator-ring comparison are not imported, and the test says nothing
+yet about categorical D-module descent.
+
 ### Targeted scan: Alpöge, Axiom, Harmonic, OpenAI
 
 **Best next candidates after the affine operator trial.** These were

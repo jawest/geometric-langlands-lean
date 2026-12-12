@@ -186,6 +186,13 @@ polynomials detect the zero covector in split coordinates over a
 commutative test algebra. It does not prove descent to the global
 zero section or identify the spectral categories.
 
+[The affine operator test](GLCAffineOperator.lean) reuses Mathlib's
+étale base change for Kähler differentials to extend derivations uniquely
+through localization. For the polynomial coordinate and the open where
+it is invertible, the derivative and multiplication satisfy the Weyl
+commutator; the derivative of the inverse is minus its square. This is
+not a presentation of all differential operators or D-module descent.
+
 See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
@@ -193,7 +200,7 @@ See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.Algebra.DualNumber Mathlib.Algebra.MvPolynomial.Eval Mathlib.LinearAlgebra.Pi Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions Mathlib.Algebra.Category.ModuleCat.AB Mathlib.CategoryTheory.Abelian.FunctorCategory Mathlib.CategoryTheory.Preadditive.Yoneda.Basic # optional
+lake exe cache get Mathlib.Algebra.Polynomial.Derivation Mathlib.RingTheory.Etale.Kaehler Mathlib.Algebra.DualNumber Mathlib.Algebra.MvPolynomial.Eval Mathlib.LinearAlgebra.Pi Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions Mathlib.Algebra.Category.ModuleCat.AB Mathlib.CategoryTheory.Abelian.FunctorCategory Mathlib.CategoryTheory.Preadditive.Yoneda.Basic # optional
 sh check.sh
 ```
 
