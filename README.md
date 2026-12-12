@@ -140,7 +140,11 @@ them and the derived category has those coproducts. [The compactness
 test](GLCFreeSourceCompact.lean) shows that the additive representable
 functor of the free rank-one module in degree zero preserves small
 coproducts. This gives an ordinary triangulated compact generator,
-not a stable Ind-completion. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+not a stable Ind-completion. [The field model](GLCFieldCohomologyModel.lean)
+constructs a homotopy equivalence between any cochain complex of
+vector spaces and its cohomology with zero differential, and contracts
+every acyclic such complex. The choices are objectwise. See
+[the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 

@@ -72,11 +72,17 @@ DG or geometric hypotheses of either part.
    representable with underlying degree-zero cohomology, and verifies
    the usual coproduct criterion for compactness. Together with
    shifted detection this gives an ordinary triangulated compact
-   generator. Next, test perfect complexes over a field and the
-   stable Ind-completion separately; the additive representable
-   result does not construct mapping spaces or a stable category. The exactness and filtered-colimit
-   steps must be kept separate; ordinary Ind-objects alone do not provide
-   the needed mapping-space property.
+   generator.
+   [GLCFieldCohomologyModel.lean](GLCFieldCohomologyModel.lean) constructs
+   a homotopy equivalence from the zero-differential cohomology model of
+   an arbitrary complex of vector spaces. It includes a direct chain
+   retraction and proves that every acyclic complex over a field is
+   contractible. The splitting choices are objectwise, not a natural
+   chain-level comparison. Next, use the model to test finite-dimensional,
+   bounded cohomology against bounded finite free complexes and the
+   coproduct criterion for compactness. Treat stable Ind-completion
+   separately: neither the split model nor ordinary Ind-objects
+   supply the required mapping spaces or their universal property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in
    [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the

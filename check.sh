@@ -12,6 +12,7 @@ import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
 import GLCFreeSourceCompact
+import GLCFieldCohomologyModel
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -142,10 +143,33 @@ set_option warningAsError true
 #print axioms GLCFoundations.freeDerivedCoyoneda
 #print axioms GLCFoundations.freeDerivedCoyonedaIso
 #print axioms GLCFoundations.freeDerivedCoyoneda_preservesCoproducts
+#print axioms GLCFoundations.zeroDifferentialComplex
+#print axioms GLCFoundations.zeroDifferentialHomologyIso
+#print axioms GLCFoundations.fieldCohomologySection
+#print axioms GLCFoundations.fieldCohomologySection_π
+#print axioms GLCFoundations.fieldCohomologyModelMap
+#print axioms GLCFoundations.fieldCohomologyModelMap_homologyMap
+#print axioms GLCFoundations.fieldCohomologyModelMap_quasiIso
+#print axioms GLCFoundations.fieldCyclesRetraction
+#print axioms GLCFoundations.fieldCyclesRetraction_comp
+#print axioms GLCFoundations.fieldCohomologyModelProjection
+#print axioms GLCFoundations.fieldCohomologyModelMap_projection
+#print axioms GLCFoundations.fieldCohomologyModelHomotopy
+#print axioms GLCFoundations.fieldCohomologyModelHomotopyEquiv
+#print axioms GLCFoundations.fieldAcyclicContraction
+#print axioms GLCFoundations.fieldDerivedCohomologyModelIso
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
+
+open GLCFoundations in
+example :
+    ((zeroDifferentialHomologyIso (fun j => (fieldMapping ℚ).homology j) (-1)).inv ≫
+        HomologicalComplex.homologyMap (fieldCohomologyModelMap (fieldMapping ℚ)) (-1)).hom
+      (fieldMappingClass ℚ) ≠ 0 := by
+  rw [fieldCohomologyModelMap_homologyMap, Iso.inv_hom_id]
+  exact fieldMappingClass_ne_zero ℚ
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
@@ -282,6 +306,21 @@ expected = {
     "GLCFoundations.freeDerivedCoyoneda",
     "GLCFoundations.freeDerivedCoyonedaIso",
     "GLCFoundations.freeDerivedCoyoneda_preservesCoproducts",
+    "GLCFoundations.zeroDifferentialComplex",
+    "GLCFoundations.zeroDifferentialHomologyIso",
+    "GLCFoundations.fieldCohomologySection",
+    "GLCFoundations.fieldCohomologySection_π",
+    "GLCFoundations.fieldCohomologyModelMap",
+    "GLCFoundations.fieldCohomologyModelMap_homologyMap",
+    "GLCFoundations.fieldCohomologyModelMap_quasiIso",
+    "GLCFoundations.fieldCyclesRetraction",
+    "GLCFoundations.fieldCyclesRetraction_comp",
+    "GLCFoundations.fieldCohomologyModelProjection",
+    "GLCFoundations.fieldCohomologyModelMap_projection",
+    "GLCFoundations.fieldCohomologyModelHomotopy",
+    "GLCFoundations.fieldCohomologyModelHomotopyEquiv",
+    "GLCFoundations.fieldAcyclicContraction",
+    "GLCFoundations.fieldDerivedCohomologyModelIso",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.
