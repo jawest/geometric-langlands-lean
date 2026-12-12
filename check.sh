@@ -278,6 +278,15 @@ set_option warningAsError true
 #print axioms GLCFoundations.linearHomTargetConeIso_inv_apply
 #print axioms GLCFoundations.linearHomTargetConeIso_naturality_source
 #print axioms GLCFoundations.linearHomCone_signed_test
+#print axioms GLCFoundations.coneMap_fst
+#print axioms GLCFoundations.coneMap_snd
+#print axioms GLCFoundations.linearHomConeCoords_map
+#print axioms GLCFoundations.postcompose_square
+#print axioms GLCFoundations.linearHomTargetConeIso_naturality_target
+#print axioms GLCFoundations.linearHomTargetConeIso_map_apply
+#print axioms GLCFoundations.cochainConeFunctor
+#print axioms GLCFoundations.linearHomTargetConeNatIso
+#print axioms GLCFoundations.linearHomConeSquare_signed_test
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -504,6 +513,25 @@ example :
   intro h
   apply hs.2
   exact Prod.ext ((congrArg Prod.fst hc).symm.trans h) hsnd
+
+-- Under the square (−𝟙, 𝟙) from 𝟙 T to −𝟙 T the shifted coordinate changes.
+example :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let T := mappingCone (𝟙 W)
+    let a := mappingCone.inl (𝟙 W)
+    let z := δ (-2) (-1) (mappingCone.liftCochain (𝟙 T) a (0 : Cochain W T (-2)) rfl)
+    let h : 𝟙 T ≫ 𝟙 T = (-𝟙 T) ≫ (-𝟙 T) := by simp
+    let ψ := postcompose (R := ℚ) (F := W) (-𝟙 T)
+    let y := ((linearHomTargetConeIso ℚ W (𝟙 T)).hom.f (-1)).hom z
+    let y' := ((mappingCone.map (postcompose (𝟙 T)) ψ (postcompose (-𝟙 T)) (postcompose (𝟙 T))
+      (postcompose_square ℚ W (𝟙 T) (-𝟙 T) (-𝟙 T) (𝟙 T) h)).f (-1)).hom y
+    (((mappingCone.fst ψ).1.v (-1) 0 rfl).hom y') ≠
+      (linearHomConeCoords ℚ W (𝟙 T) (-1) z).1 := by
+  intro W T a z h ψ y y'
+  obtain ⟨hout, hne, _⟩ := linearHomConeSquare_signed_test ℚ
+  have hs := congrArg Prod.snd (linearHomCone_signed_test ℚ).1
+  have ht := congrArg Prod.snd hout
+  exact fun he => hne (Prod.ext he (ht.trans hs.symm))
 
 end ConeSmoke
 
@@ -836,6 +864,15 @@ expected = {
     "GLCFoundations.linearHomTargetConeIso_inv_apply",
     "GLCFoundations.linearHomTargetConeIso_naturality_source",
     "GLCFoundations.linearHomCone_signed_test",
+    "GLCFoundations.coneMap_fst",
+    "GLCFoundations.coneMap_snd",
+    "GLCFoundations.linearHomConeCoords_map",
+    "GLCFoundations.postcompose_square",
+    "GLCFoundations.linearHomTargetConeIso_naturality_target",
+    "GLCFoundations.linearHomTargetConeIso_map_apply",
+    "GLCFoundations.cochainConeFunctor",
+    "GLCFoundations.linearHomTargetConeNatIso",
+    "GLCFoundations.linearHomConeSquare_signed_test",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

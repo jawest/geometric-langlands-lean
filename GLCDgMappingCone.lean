@@ -9,7 +9,9 @@ postcomposition by `φ` on the full linear mapping complexes. In degree `n`
 the coordinates are a degree `n+1` cochain to `F` and a degree `n` cochain to
 `G`. The differential sends `(a, b)` to `(-δa, φ ∘ a + δb)`. We use Mathlib's
 actual cones on both sides and compare their differentials in these coordinates.
-The construction is contravariantly natural in `K` and uses no localization.
+The construction is contravariantly natural in `K`. With binary biproducts
+it is also natural in strictly commuting squares of target arrows.
+All comparisons take place before localization.
 -/
 
 open CategoryTheory CochainComplex CochainComplex.HomComplex
@@ -133,16 +135,19 @@ theorem linearHomTargetConeIso_inv_apply (n : ℤ) (y : (mappingCone P).X n) :
 
 section Map
 
-variable {M N M' N' : CochainComplex (ModuleCat.{v} R) ℤ}
+variable {B : Type*} [Category B] [Preadditive B] [Limits.HasBinaryBiproducts B]
+variable {M N M' N' : CochainComplex B ℤ}
 variable (ψ : M ⟶ N) (ψ' : M' ⟶ N') (a : M ⟶ M') (b : N ⟶ N') (h : ψ ≫ b = a ≫ ψ')
 
-private theorem coneMap_fst (n : ℤ) :
+/-- The shifted projection sees the left side of a square, one degree higher. -/
+theorem coneMap_fst (n : ℤ) :
     (mappingCone.map ψ ψ' a b h).f n ≫ (mappingCone.fst ψ').1.v n (n + 1) rfl =
       (mappingCone.fst ψ).1.v n (n + 1) rfl ≫ a.f (n + 1) := by
   apply mappingCone.ext_from ψ (n + 1) n rfl <;>
     simp [mappingCone.map]
 
-private theorem coneMap_snd (n : ℤ) :
+/-- The unshifted projection sees the right side in the same degree. -/
+theorem coneMap_snd (n : ℤ) :
     (mappingCone.map ψ ψ' a b h).f n ≫ (mappingCone.snd ψ').v n n (add_zero n) =
       (mappingCone.snd ψ).v n n (add_zero n) ≫ b.f n := by
   apply mappingCone.ext_from ψ (n + 1) n rfl <;>
@@ -215,5 +220,162 @@ theorem linearHomCone_signed_test (k : Type u) [Field k] [CharZero k] :
   rw [Cochain.neg_v, Cochain.ofHom_v, HomologicalComplex.id_f] at h0
   have bad : -(1 : k) = 1 := congrArg (fun f => f.hom (1 : k)) h0
   exact one_ne_zero (CharZero.neg_eq_self_iff.mp bad)
+
+section Target
+
+variable [Limits.HasBinaryBiproducts A] {F' G' : CochainComplex A ℤ}
+variable (φ₁ : F ⟶ G) (φ₂ : F' ⟶ G') (a : F ⟶ F') (b : G ⟶ G')
+  (h : φ₁ ≫ b = a ≫ φ₂)
+
+local notation "Cmap" => mappingCone.map φ₁ φ₂ a b h
+
+/-- Each graded coordinate is taken to its postcomposition along the square. -/
+theorem linearHomConeCoords_map (n : ℤ) (z : Cochain K (mappingCone φ₁) n) :
+    linearHomConeCoords R K φ₂ n (z.comp (Cochain.ofHom Cmap) (add_zero n)) =
+      (((linearHomConeCoords R K φ₁ n z).1).comp (Cochain.ofHom a) (add_zero _),
+       ((linearHomConeCoords R K φ₁ n z).2).comp (Cochain.ofHom b) (add_zero _)) := by
+  have hf : (Cochain.ofHom Cmap).comp (mappingCone.fst φ₂).1 (zero_add 1) =
+      (mappingCone.fst φ₁).1.comp (Cochain.ofHom a) (add_zero 1) := by
+    apply Cochain.ext
+    rintro i _ rfl
+    rw [Cochain.zero_cochain_comp_v, Cochain.comp_zero_cochain_v,
+      Cochain.ofHom_v, Cochain.ofHom_v]
+    exact coneMap_fst φ₁ φ₂ a b h i
+  have hs : (Cochain.ofHom Cmap).comp (mappingCone.snd φ₂) (zero_add 0) =
+      (mappingCone.snd φ₁).comp (Cochain.ofHom b) (add_zero 0) := by
+    apply Cochain.ext₀
+    intro i
+    rw [Cochain.zero_cochain_comp_v, Cochain.comp_zero_cochain_v,
+      Cochain.ofHom_v, Cochain.ofHom_v]
+    exact coneMap_snd φ₁ φ₂ a b h i
+  apply Prod.ext
+  · change (z.comp (Cochain.ofHom Cmap) (add_zero n)).comp (mappingCone.fst φ₂).1 rfl =
+      (z.comp (mappingCone.fst φ₁).1 rfl).comp (Cochain.ofHom a) (add_zero _)
+    rw [Cochain.comp_assoc_of_second_is_zero_cochain, hf,
+      Cochain.comp_assoc_of_third_is_zero_cochain]
+  · change (z.comp (Cochain.ofHom Cmap) (add_zero n)).comp (mappingCone.snd φ₂) (add_zero n) =
+      (z.comp (mappingCone.snd φ₁) (add_zero n)).comp (Cochain.ofHom b) (add_zero n)
+    rw [Cochain.comp_assoc_of_second_is_zero_cochain, hs,
+      Cochain.comp_assoc_of_third_is_zero_cochain]
+
+omit [Limits.HasBinaryBiproducts A] in
+include h in
+/-- Postcomposition transports a strictly commuting square to the mapping complexes. -/
+theorem postcompose_square :
+    postcompose (R := R) (F := K) φ₁ ≫ postcompose b =
+      postcompose a ≫ postcompose φ₂ := by
+  rw [← postcompose_comp, h, postcompose_comp]
+
+/-- The chain comparison is natural in a commutative square of target arrows. -/
+theorem linearHomTargetConeIso_naturality_target :
+    postcompose (R := R) (F := K) Cmap ≫ (linearHomTargetConeIso R K φ₂).hom =
+      (linearHomTargetConeIso R K φ₁).hom ≫
+        mappingCone.map (postcompose φ₁) (postcompose φ₂)
+          (postcompose a) (postcompose b) (postcompose_square R K φ₁ φ₂ a b h) := by
+  ext1 n
+  apply mappingCone.ext_to _ n (n + 1) rfl
+  · simp only [HomologicalComplex.comp_f, Category.assoc, coneMap_fst]
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext
+    intro z
+    simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+    have hl := congrArg Prod.fst (linearHomTargetConeIso_apply R K φ₂ n
+      (((postcompose (R := R) (F := K) Cmap).f n).hom z))
+    have hr := congrArg Prod.fst (linearHomTargetConeIso_apply R K φ₁ n z)
+    dsimp only at hl hr
+    rw [hl, hr]
+    exact congrArg Prod.fst (linearHomConeCoords_map R K φ₁ φ₂ a b h n z)
+  · simp only [HomologicalComplex.comp_f, Category.assoc, coneMap_snd]
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext
+    intro z
+    simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+    have hl := congrArg Prod.snd (linearHomTargetConeIso_apply R K φ₂ n
+      (((postcompose (R := R) (F := K) Cmap).f n).hom z))
+    have hr := congrArg Prod.snd (linearHomTargetConeIso_apply R K φ₁ n z)
+    dsimp only at hl hr
+    rw [hl, hr]
+    exact congrArg Prod.snd (linearHomConeCoords_map R K φ₁ φ₂ a b h n z)
+
+/-- Compute the two projections after the square of postcomposition maps
+acts on the cone of modules, in every integer degree. -/
+theorem linearHomTargetConeIso_map_apply (n : ℤ) (z : Cochain K (mappingCone φ₁) n) :
+    let ψ := postcompose (R := R) (F := K) φ₂
+    let y := ((linearHomTargetConeIso R K φ₁).hom.f n).hom z
+    let y' := ((mappingCone.map (postcompose φ₁) ψ (postcompose a) (postcompose b)
+      (postcompose_square R K φ₁ φ₂ a b h)).f n).hom y
+    (((mappingCone.fst ψ).1.v n (n + 1) rfl).hom y',
+      ((mappingCone.snd ψ).v n n (add_zero n)).hom y') =
+      (((linearHomConeCoords R K φ₁ n z).1).comp (Cochain.ofHom a) (add_zero _),
+       ((linearHomConeCoords R K φ₁ n z).2).comp (Cochain.ofHom b) (add_zero _)) := by
+  intro ψ y y'
+  have e := congrArg (fun f => (f.f n).hom z)
+    (linearHomTargetConeIso_naturality_target R K φ₁ φ₂ a b h)
+  change ((linearHomTargetConeIso R K φ₂).hom.f n).hom
+    (z.comp (Cochain.ofHom Cmap) (add_zero n)) = y' at e
+  rw [← e]
+  exact (linearHomTargetConeIso_apply R K φ₂ n
+    (z.comp (Cochain.ofHom Cmap) (add_zero n))).trans
+      (linearHomConeCoords_map R K φ₁ φ₂ a b h n z)
+
+end Target
+
+section Arrow
+
+/-- The actual cone as a functor on chain maps and strictly commuting squares. -/
+noncomputable def cochainConeFunctor (B : Type*) [Category B] [Preadditive B]
+    [Limits.HasBinaryBiproducts B] :
+    Arrow (CochainComplex B ℤ) ⥤ CochainComplex B ℤ where
+  obj f := mappingCone f.hom
+  map {f g} s := mappingCone.map f.hom g.hom s.left s.right (Arrow.w s).symm
+  map_id f := mappingCone.map_id f.hom
+  map_comp {f g j} s t :=
+    mappingCone.map_comp f.hom g.hom j.hom s.left s.right (Arrow.w s).symm t.left t.right
+      (Arrow.w t).symm
+
+variable [Limits.HasBinaryBiproducts A]
+
+/-- Computing the cone before or after mapping from `K` gives naturally
+isomorphic functors on the category of arrows of cochain complexes. -/
+noncomputable def linearHomTargetConeNatIso :
+    cochainConeFunctor A ⋙ mappingInTarget R K ≅
+      (mappingInTarget R K).mapArrow ⋙ cochainConeFunctor (ModuleCat.{v} R) :=
+  NatIso.ofComponents (fun f => linearHomTargetConeIso R K f.hom) (by
+    intro f g s
+    exact linearHomTargetConeIso_naturality_target R K f.hom g.hom s.left s.right (Arrow.w s).symm)
+
+end Arrow
+
+/-- On `T = Cone(𝟙 W)`, use the square from `𝟙 T` to `-𝟙 T` with sides
+`-𝟙 T` and `𝟙 T`. After comparison, the degree −1 differential of the earlier
+degree −2 test maps from `(-b,a)` to `(b,a)`, with nonzero right coordinate. -/
+theorem linearHomConeSquare_signed_test (k : Type u) [Field k] [CharZero k] :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of k k)
+    let T := mappingCone (𝟙 W)
+    let a := mappingCone.inl (𝟙 W)
+    let b := Cochain.ofHom (mappingCone.inr (𝟙 W))
+    let z := δ (-2) (-1) (mappingCone.liftCochain (𝟙 T) a (0 : Cochain W T (-2)) rfl)
+    let h : 𝟙 T ≫ 𝟙 T = (-𝟙 T) ≫ (-𝟙 T) := by simp
+    let ψ := postcompose (R := k) (F := W) (-𝟙 T)
+    let y := ((linearHomTargetConeIso k W (𝟙 T)).hom.f (-1)).hom z
+    let y' := ((mappingCone.map (postcompose (𝟙 T)) ψ (postcompose (-𝟙 T)) (postcompose (𝟙 T))
+      (postcompose_square k W (𝟙 T) (-𝟙 T) (-𝟙 T) (𝟙 T) h)).f (-1)).hom y
+    let out := (((mappingCone.fst ψ).1.v (-1) 0 rfl).hom y',
+      ((mappingCone.snd ψ).v (-1) (-1) (add_zero _)).hom y')
+    out = (b, a) ∧ out ≠ linearHomConeCoords k W (𝟙 T) (-1) z ∧ a ≠ 0 := by
+  intro W T a b z h ψ y y' out
+  obtain ⟨hs, hn⟩ := linearHomCone_signed_test k
+  change linearHomConeCoords k W (𝟙 T) (-1) z = (-b, a) at hs
+  change linearHomConeCoords k W (𝟙 T) (-1) z ≠ (b, a) at hn
+  have he : out = (b, a) := by
+    have e := linearHomTargetConeIso_map_apply k W (𝟙 T) (-𝟙 T) (-𝟙 T) (𝟙 T) h (-1) z
+    rw [hs] at e
+    simpa only [Cochain.ofHom_neg, Cochain.comp_neg, Cochain.comp_id, neg_neg] using e
+  refine ⟨he, fun e => hn (e.symm.trans he), fun ha => ?_⟩
+  have hb : δ (-1) 0 a = b := by
+    dsimp only [a, b]
+    rw [mappingCone.δ_inl, Category.id_comp]
+  rw [ha, δ_zero] at hb
+  exact hn (hs.trans (Prod.ext (by rw [← hb, neg_zero]) rfl))
 
 end GLCFoundations

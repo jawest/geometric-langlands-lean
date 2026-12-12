@@ -181,8 +181,10 @@ on its closed degree-zero comparison maps.
 [Binary direct sums](GLCDgMappingBiprod.lean) split full Hom
 complexes in both variables using actual inclusions and projections.
 [Mapping into a cone](GLCDgMappingCone.lean) gives a chain isomorphism
-to the cone of postcomposition, natural in the source. A degree −2
-test over the rationals detects the minus sign in the shifted component.
+to the cone of postcomposition, natural in the source and, with binary
+biproducts, in commuting squares of target arrows. Rational tests in
+degrees −2 and −1 check the differential sign and the action of a
+nonidentity square.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

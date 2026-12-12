@@ -121,6 +121,12 @@ DG or geometric hypotheses of either part.
    in the source. In degree `n`, the two components have degrees `n+1`
    and `n`. The differential takes `(a, b)` to `(-δa, φ ∘ a + δb)`.
    A degree −2 cochain in an iterated cone distinguishes the two signs.
+   With binary biproducts, the comparison is a natural isomorphism on
+   the arrow category of complexes. A strictly commuting square acts on
+   the two coordinates by postcomposition with its left and right sides.
+   In degree −1 the square from the identity to its negative with sides
+   `−𝟙` and `𝟙` changes the shifted coordinate and preserves a nonzero
+   second coordinate.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy
