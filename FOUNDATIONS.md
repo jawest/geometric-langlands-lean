@@ -135,6 +135,37 @@ DG or geometric hypotheses of either part.
    nilpotent-lift distinction; it does not supply Ran/Hecke or the
    general singular-support argument.
 
+## Split torus calculation and its boundary
+
+[GLC1Torus.lean](GLC1Torus.lean) treats the local algebra behind
+[GLC I §§1.5.3–1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5).
+In split coordinates the dual torus has points `ι → Rˣ` for a finite index
+type `ι`. The kernel of reduction from dual numbers consists of
+`1 + εv`. Conjugation fixes every such point. Thus every polynomial on the
+dual Lie algebra is coadjoint-invariant, including each coordinate. By
+[Arinkin–Gaitsgory §§11.1.1–11.1.2](https://arxiv.org/pdf/1201.6343v4#page=103),
+the local test for nilpotence is equality with the origin on all invariant
+polynomials. `chevalley_eq_zero_iff` proves this forces the covector to
+vanish and proves the converse over every commutative test algebra.
+The audit checks a nonzero square-zero coefficient over the dual numbers.
+
+The following geometric steps remain open.
+
+* Construct derived de Rham local systems for the dual torus on the curve.
+  Identify their singularity stack with triples consisting of a bundle,
+  connection and horizontal coadjoint section
+  ([Corollary 10.4.7](https://arxiv.org/pdf/1201.6343v4#page=97)).
+  Apply the local criterion in trivializations and descend vanishing.
+* Construct singular support and identify the zero-support subcategory of
+  IndCoh with the image of QCoh
+  ([Corollary 8.2.8](https://arxiv.org/pdf/1201.6343v4#page=78)).
+  This supplies the target identification in §1.5.4.
+* For §1.5.3 one also needs the two bundle stacks, the Weil-pairing
+  Poincaré line bundle, and the enhanced Fourier–Mukai transform from
+  D-modules on `Bun_T` to QCoh on dual local systems. The coarse functor
+  first applies inversion, then the enhanced transform. Only the effect
+  of inversion on tangent coordinates is checked here.
+
 ## Reuse decision
 
 The current Mathlib pin has

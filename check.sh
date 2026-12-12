@@ -5,6 +5,7 @@ lake build
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 cat > "$tmp/Audit.lean" <<'LEAN'
+import GLC1Torus
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -22,6 +23,14 @@ import GLCDgHZero
 import GLCFieldDgLocalization
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLC1.Torus.tangentEquiv
+#print axioms GLC1.Torus.tangentEquiv_add
+#print axioms GLC1.Torus.tangentEquiv_neg
+#print axioms GLC1.Torus.adjoint
+#print axioms GLC1.Torus.adjoint_eq
+#print axioms GLC1.Torus.IsInvariant
+#print axioms GLC1.Torus.isInvariant_all
+#print axioms GLC1.Torus.chevalley_eq_zero_iff
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -261,6 +270,22 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldChainToDgHZero
 #print axioms GLCFoundations.fieldDgHZeroDerivedComparisonIso
 
+section TorusSmoke
+open GLC1.Torus MvPolynomial DualNumber
+
+-- The first coordinate ε squares to zero but is detected by an invariant.
+example :
+    let A : (Fin 2 → ℚ[ε]) →ₗ[ℚ[ε]] ℚ[ε] := (ε : ℚ[ε]) • LinearMap.proj 0
+    ¬ ∀ p : MvPolynomial (Fin 2) ℚ, IsInvariant p →
+      aeval (fun i => A (Pi.single i 1)) p = aeval (0 : Fin 2 → ℚ[ε]) p := by
+  intro A h
+  have hz := (chevalley_eq_zero_iff ℚ A).mp h
+  have he := LinearMap.congr_fun hz (fun _ => 1)
+  have he' : (ε : ℚ[ε]) = 0 := by simpa [A] using he
+  exact one_ne_zero (show (1 : ℚ) = 0 from congrArg TrivSqZeroExt.snd he')
+
+end TorusSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -354,6 +379,14 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLC1.Torus.tangentEquiv",
+    "GLC1.Torus.tangentEquiv_add",
+    "GLC1.Torus.tangentEquiv_neg",
+    "GLC1.Torus.adjoint",
+    "GLC1.Torus.adjoint_eq",
+    "GLC1.Torus.IsInvariant",
+    "GLC1.Torus.isInvariant_all",
+    "GLC1.Torus.chevalley_eq_zero_iff",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

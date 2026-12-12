@@ -166,6 +166,12 @@ quasi-equivalence. [The field localization comparison](GLCFieldDgLocalization.le
 checks that every field quasi-isomorphism is a chain homotopy equivalence,
 so both dg models present the ordinary derived category on H⁰. This does
 not yet construct a dg localization or a stable Ind-completion.
+
+[The split-torus calculation](GLC1Torus.lean) proves that invariant
+polynomials detect the zero covector in split coordinates over a
+commutative test algebra. It does not prove descent to the global
+zero section or identify the spectral categories.
+
 See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
@@ -173,7 +179,7 @@ See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions Mathlib.Algebra.Category.ModuleCat.AB Mathlib.CategoryTheory.Abelian.FunctorCategory Mathlib.CategoryTheory.Preadditive.Yoneda.Basic # optional
+lake exe cache get Mathlib.Algebra.DualNumber Mathlib.Algebra.MvPolynomial.Eval Mathlib.LinearAlgebra.Pi Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat Mathlib.Algebra.Homology.DerivedCategory.Fractions Mathlib.Algebra.Category.ModuleCat.AB Mathlib.CategoryTheory.Abelian.FunctorCategory Mathlib.CategoryTheory.Preadditive.Yoneda.Basic # optional
 sh check.sh
 ```
 
