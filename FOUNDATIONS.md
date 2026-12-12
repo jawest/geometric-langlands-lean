@@ -261,9 +261,10 @@ No dependency or toolchain upgrade is required for the former.
    compatibility hypothesis. The [coaction split equalizer](GLCAmitsurCoaction.lean)
    adds an object-level step: the coaction identifies a given module
    with the equalizer of two maps after tensoring, before flatness.
-   Flat base change of the invariant equalizer is the next step.
-   Comparison with Čech cocycles and descent of rank-one local
-   freeness are separate obligations.
+   [Flat reconstruction](GLCAmitsurEffective.lean) then identifies
+   the original module with the scalar extension of its invariant
+   module, compatibly with the coaction. Comparison with Čech cocycles
+   and descent of rank-one local freeness are separate obligations.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

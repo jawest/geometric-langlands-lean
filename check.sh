@@ -37,9 +37,16 @@ import GLCAmitsurModule
 import GLCAmitsurHom
 import GLCAmitsurIso
 import GLCAmitsurCoaction
+import GLCAmitsurEffective
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAmitsurEffective.canonical
+#print axioms GLCAmitsurEffective.canonical_tmul
+#print axioms GLCAmitsurEffective.equalizerBaseChange
+#print axioms GLCAmitsurEffective.recover
+#print axioms GLCAmitsurEffective.recover_tmul
+#print axioms GLCAmitsurEffective.recover_compatible
 #print axioms GLCAmitsurCoaction.counit
 #print axioms GLCAmitsurCoaction.counit_tmul
 #print axioms GLCAmitsurCoaction.Datum
@@ -718,6 +725,30 @@ example :
 
 end AmitsurCoactionSmoke
 
+section AmitsurEffectiveSmoke
+open TensorProduct
+
+local notation "RPoly" => MvPolynomial Unit ℚ
+local notation "V" => ℚ × ℚ
+local notation "W" => (RPoly ⊗[ℚ] V)
+
+-- For a rank-two module, the concrete invariant comes from the base vector.
+noncomputable def rankTwoInvariant :
+    GLCAmitsurCoaction.invariants ℚ RPoly W (GLCAmitsurEffective.canonical ℚ RPoly V) :=
+  ⟨(1 : RPoly) ⊗ₜ[ℚ] ((2, -3) : V), by rfl⟩
+
+example :
+    GLCAmitsurEffective.recover ℚ RPoly W (GLCAmitsurEffective.canonical ℚ RPoly V)
+      ((MvPolynomial.X () : RPoly) ⊗ₜ[ℚ] rankTwoInvariant) =
+    (MvPolynomial.X () : RPoly) ⊗ₜ[ℚ] ((2, -3) : V) := by
+  rw [GLCAmitsurEffective.recover_tmul]
+  change (MvPolynomial.X () : RPoly) • ((1 : RPoly) ⊗ₜ[ℚ] ((2, -3) : V)) = _
+  rw [TensorProduct.smul_tmul']
+  change ((MvPolynomial.X () : RPoly) * 1) ⊗ₜ[ℚ] ((2, -3) : V) = _
+  rw [mul_one]
+
+end AmitsurEffectiveSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -911,6 +942,12 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAmitsurEffective.canonical",
+    "GLCAmitsurEffective.canonical_tmul",
+    "GLCAmitsurEffective.equalizerBaseChange",
+    "GLCAmitsurEffective.recover",
+    "GLCAmitsurEffective.recover_tmul",
+    "GLCAmitsurEffective.recover_compatible",
     "GLCAmitsurCoaction.counit",
     "GLCAmitsurCoaction.counit_tmul",
     "GLCAmitsurCoaction.Datum",
