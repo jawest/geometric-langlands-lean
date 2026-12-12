@@ -202,22 +202,38 @@ The following geometric steps remain open.
 
 ## Reuse decision
 
-The current Mathlib pin has
-[graded cochains, their differential and signed composition](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.lean),
-[ordinary derived categories](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/DerivedCategory),
-and [ordinary Ind-objects](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/CategoryTheory/Limits/Indization).
-Use the first of these now. The other two are useful checks on an
-enhancement, not substitutes for one.
+The [revision-pinned reuse ledger](REUSE.md#foundation-reconciliation-2026-12-12)
+distinguishes upstream APIs we tested on this pin from external candidates.
+No dependency or toolchain upgrade is required for the former.
 
-Two candidates for a separate compatibility trial are
-[DerivedAlgGeo's DG category implementation](https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/dd60ee77ff48a88bf1c6d94e7911e993f634a36e/DerivedAlgGeo/Algebra/Homology/DGCategory/Basic.lean)
-and [the ∞-Cosmos project](https://github.com/emilyriehl/infinity-cosmos/tree/d5b7e3ca91c8fe51cacbdf580d7e39ead4945ec6).
-The former explicitly distinguishes its
-[H⁰ presentation](https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/dd60ee77ff48a88bf1c6d94e7911e993f634a36e/DerivedAlgGeo/CategoryTheory/Triangulated/DGEnhancement/Basic.lean)
-from reconstructing DG data from H⁰. Both use newer toolchains. Do not
-upgrade the project or add either dependency on the strength of its
-README. Require a pinned build and axiom audit of the actual
-declarations that would replace or extend the field example.
+1. **Build the higher comparison on Mathlib.** Keep its Hom differential,
+   ordinary localization, good truncation and Dold–Kan. The [compatibility
+   probe](examples/UpstreamFoundations.lean) checks the truncation–Dold–Kan
+   composite on the current pin. What remains is the comparison on actual
+   mapping objects, including the negative-degree witness and coherent
+   composition. Only then does a comparison with a nerve model test the
+   relevant higher data. Ordinary Ind is a comparison target; it does
+   not prove a stable Ind universal property.
+2. **Start automorphic geometry in parallel, with the affine case.**
+   Compare the intrinsic operator algebra and principal-open localization
+   in AlgebraicAnalysis against the needed local input to D-modules.
+   Separately compare StacksCore and Alper's torsor gluing statements against
+   effective fpqc descent for the groupoid of torsors on the base-changed
+   curve. Start with a split torus; first prove the descent hypotheses
+   rather than assume a glued torsor already exists.
+3. **Start spectral geometry at the affine comparison.** Review the
+   perfect-complex and graded-Hom descent candidates from the Weil project
+   and the derived module localization from Stacks. Demand a statement
+   about actual rings/modules and base-change maps with the required
+   hypotheses. Reserve derived LocSys, QCoh/IndCoh and nilpotent support
+   for separate stages; these affine results do not construct them.
+4. **Test external code before merging.** DerivedAlgGeo is the first
+   candidate for replacing overlapping DG machinery; compare on the same
+   complexes and require agreement on identities, composition and signed
+   shifts, not merely equivalence at H⁰. ∞-Cosmos is the candidate for the
+   higher machinery, not proof that a usable stable category is available.
+   Port a small audited slice if possible; test a full toolchain upgrade
+   separately only if it removes a concrete blocker.
 
 For proof compression, keep two ledgers: which formal glue is removed
 and which mathematical input is removed. For example, the compact-stage

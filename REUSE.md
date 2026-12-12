@@ -15,3 +15,72 @@
   have a [flat-surjective ideal-sheaf pullback lemma](https://github.com/CBirkbeck/resolutionOfSingularities/blob/31c5631b817735908d72adef5215744094d0782a/ResolutionCharZero/Descent/FlatDescentIdealSheaf.lean).
   That is not categorical descent of D-modules. No code copied or vendored;
   redistribution terms were not verified.
+
+## Foundation reconciliation (2026-12-12)
+
+The dependency remains Lean v4.19.0 with Mathlib at
+`c44e0c8ee63ca166450922a373c7409c5d26b00b`. Links to external
+implementations below are revision-pinned. Source inspection is not a
+build or axiom audit, and kernel checking does not imply a statement
+matches the geometry we need.
+
+### Reuse on the current pin
+
+| Layer | Use upstream | What stays here |
+| --- | --- | --- |
+| Chain-level algebra | [Mathlib HomComplex](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.lean), mapping cones and ordinary derived localization. | Scalar-linear packaging of the actual families of Hom complexes and comparison on maps, not a second definition of the differential. |
+| First simplicial layer | [Good truncation](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/Embedding/TruncLE.lean) followed by [abelian Dold–Kan](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/AlgebraicTopology/DoldKan/Equivalence.lean). The composite below elaborates on the pin. | Mapping objects from actual linear Hom complexes; `π₀` and a nonzero `π₁` test; the monoidal comparison for composition, coherence, and a nerve. An objectwise composite is not a simplicially enriched category. |
+| Ind and classical geometry | [Ordinary Ind](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/CategoryTheory/Limits/Indization) and [scheme module sheaves](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/AlgebraicGeometry/Modules/Sheaf.lean). | Use ordinary Ind as a comparison, not as stable Ind. The module sheaves are not derived QCoh, IndCoh, or D-modules. |
+
+The [optional compatibility probe](examples/UpstreamFoundations.lean)
+imports and checks the exact APIs on the existing pin. Use the cache for
+the four imports shown in the file, then run
+`lake env lean examples/UpstreamFoundations.lean`.
+
+The composite uses only `propext`, `Classical.choice`, and `Quot.sound`.
+The truncation at degree zero uses cycles, not the full degree-zero
+term, so degree-zero simplices come from closed cochains.
+
+### Compare or port selectively, not new dependencies
+
+| Candidate | Verified overlap and decision |
+| --- | --- |
+| [DerivedAlgGeo DGCategory](https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/dd60ee77ff48a88bf1c6d94e7911e993f634a36e/DerivedAlgGeo/Algebra/Homology/DGCategory.lean), Lean 4.35 | Selected DG and strict-cone modules built separately on their own pin. Its linear DG structures, shifts, adjunctions, and H⁰ comparison overlap with our work. Prefer a comparison on the same Mathlib complexes, preserving the Hom differential, composition, identity and shift signs, over expanding two generic DG APIs. No dg nerve or stable Ind construction identified in the inspected revision. |
+| [∞-Cosmos](https://github.com/emilyriehl/infinity-cosmos/tree/d5b7e3ca91c8fe51cacbdf580d7e39ead4945ec6), Lean 4.34.0-rc1 | Source-checked candidate for quasi-categories and the formal theory of ∞-categories. Not a verified import on our pin, and not a construction of the stable category of field complexes or its stable Ind universal property. |
+| [AxiomMath Stacks: site descent](https://github.com/AxiomMath/Stacks/blob/0fda22615cc667db43a1f335ab21abba659c976e/StacksCore/CategoryTheory/Sites/Descent/DescentData.lean) and [derived DG-module localization](https://github.com/AxiomMath/Stacks/blob/0fda22615cc667db43a1f335ab21abba659c976e/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/DifferentialGradedDerivedCategoryLocalization.lean), Lean 4.37.0-rc1 | Read Core descent first. Frontier has ordinary derived localization for DG-module sheaves on a ringed site, including an acyclic-cone comparison. A DG module over a DG algebra on a site is not a sheaf of algebraic differential-operator modules on `Bun_G` with shriek descent. Review the exact Frontier hypotheses and dependencies before using it. |
+| [Alper's Stacks and Moduli: fpqc principal bundle descent](https://github.com/JarodAlper/stacks-and-moduli/blob/b3699d1342bfd3344b69d5299bf4b905c1e40afb/StacksAndModuli/API/GlobalPrincipalBundleFpqcDescent.lean), Lean 4.34.0-rc1 | Its `exists_gluing_of_underlying` constructs the comparison maps assuming underlying gluing data, properties of the glued projection, and invertibility of the descended torsor map. It is not itself effectivity for arbitrary fpqc torsor descent data. First classical lead for a `Bun_G` construction, not `Bun_G` on a varying curve family or derived `LocSys`. Check the surrounding hypotheses and the upstream project's explicit misformalization warning before porting. |
+| [Weil conjectures: affine perfect graded-Hom descent](https://github.com/formal-arithmetic-geometry/weil-conjectures/blob/a2ae5ad0333b1556ca991af66f8ca85ac4ed983f/WeilConjectures/Algebra/Homology/AffinePerfectGradedHomDescent.lean), Lean 4.36 | Named comparison for perfect complexes over affine rings. A candidate for spectral-side affine algebra, not descent of the full derived category. Its étale/pro-étale formalism is not the de Rham D-module formalism. |
+| [AlgebraicAnalysis: differential operators and localization](https://github.com/itpplasma/algebraic-analysis/tree/22b3946c0cfc13960cd238319acea76ae0d5f168/AlgebraicAnalysis/DifferentialOperators), Lean 4.35.0-rc3 | Best affine automorphic-side candidate: intrinsic finite-order operators, the polynomial `weylGenerator_commutator` and `weylEquiv`, smooth algebra results, and separate localization modules. Use the [Global Stafford application](https://github.com/itpplasma/global-stafford-formal/tree/0960073f46443e44d1ad673841abbcf262f48264) as a worked reference, not as a dependency. Operators on affine rings do not by themselves provide derived D-modules, !-pullback, or half-twisted descent on stacks. |
+| [LeanCondensed: derived solid scaffold](https://github.com/dagurtomas/LeanCondensed/blob/339ecc99fdc4bdb68ef248c16da0148dce61a639/LeanCondensed/Projects/DerivedSolid.lean), Lean 4.34.0-rc2 | Reference only. This file explicitly leaves derived tensor and adjunction obligations with `sorry`; ordinary derived interfaces here are not a stable category or a completed derived enrichment. |
+| [Independent Langlands blueprint](https://github.com/przchojecki/langlands/tree/f1af78f011c7371b08916153eaf60fc2fc5e0379) | Useful cross-check of decomposition only. No Lean files or toolchain at this revision. |
+
+No external code was copied or vendored. Before adding an import or
+porting code, verify the license for the specific files, review
+statement fidelity, run a pinned build and transitive axiom audit, and
+show that the result replaces a concrete local obligation. If an
+upgrade wins, test it separately against the entire current audit
+before changing the project's pin.
+
+### What to build next
+
+- On the categorical side, reuse the existing Mathlib composite rather
+  than re-proving Dold–Kan. Keep the negative-degree mapping test as the
+  acceptance criterion, then verify composition. Stable Ind still
+  requires a higher-categorical universal property.
+- On the geometric side, run an affine operator compatibility spike
+  before writing a D-module API from scratch. Take a single
+  polynomial ring over a characteristic-zero field, test the actual
+  multiplication/derivation commutator and its restriction to a
+  principal open, and audit only the required declarations. Treat these
+  as tests of the operator algebra, not of categorical descent.
+- In parallel, compare the fpqc torsor interfaces from Alper
+  and StacksCore against the ordinary functor of points
+  `S ↦ G-torsors on X × S`. A reusable proof of effective descent of
+  that groupoid would discharge a real input to `Bun_G`; extending to
+  local systems needs integrable connections or a de Rham prestack and
+  the derived mapping-stack construction.
+- No inspected implementation supplied the exact GLC inputs:
+  half-twisted D-modules and !-descent on `Bun_G`, derived
+  `LocSys` with nilpotent singular support, or the Ran/Hecke spectral
+  action. Keep those as explicit gaps, not abstract interfaces counted
+  as their proofs.
