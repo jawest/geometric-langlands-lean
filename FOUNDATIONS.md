@@ -49,9 +49,14 @@ DG or geometric hypotheses of either part.
    degree-zero ordinary derived morphisms out of `R[0]` by the same
    evaluation, naturally under postcomposition by derived morphisms of
    presented targets. Target fractions reduce the calculation to
-   the homotopy comparison. Next, check shifted morphisms in every
-   degree and test the extension interface on perfect complexes over
-   a field and their stable Ind-completion. The exactness and filtered-colimit
+   the homotopy comparison.
+   [GLCFreeSourceShiftedHom.lean](GLCFreeSourceShiftedHom.lean) checks
+   the comparison for every integer shift, including naturality for
+   target chain maps, and transports the original negative-degree
+   witness to a nonzero shifted derived morphism. Next, test
+   generation and compactness of the free source, then test the
+   extension interface on perfect complexes over a field and their
+   stable Ind-completion. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus

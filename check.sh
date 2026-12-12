@@ -11,7 +11,7 @@ import GLC1CompactLift
 import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
-import GLCFreeSourceDerivedHom
+import GLCFreeSourceShiftedHom
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -111,6 +111,13 @@ set_option warningAsError true
 #print axioms GLCFoundations.evalFreeDerived_comp
 #print axioms GLCFoundations.freeDerivedHomAddEquiv
 #print axioms GLCFoundations.freeDerivedHomMappingAddEquiv
+#print axioms GLCFoundations.freeShiftedDerivedHomAddEquiv
+#print axioms GLCFoundations.freeShiftedDerivedHomAddEquiv_comp_map
+#print axioms GLCFoundations.freeShiftedDerivedHomMappingAddEquiv
+#print axioms GLCFoundations.freeShiftedDerivedHomMappingAddEquiv_comp_map
+#print axioms GLCFoundations.negativeFieldDerivedMap
+#print axioms GLCFoundations.negativeFieldDerivedMap_ne_zero
+#print axioms GLCFoundations.negativeFieldDerivedMap_other_degree
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -220,14 +227,23 @@ expected = {
     "GLCFoundations.evalFreeDerived_comp",
     "GLCFoundations.freeDerivedHomAddEquiv",
     "GLCFoundations.freeDerivedHomMappingAddEquiv",
+    "GLCFoundations.freeShiftedDerivedHomAddEquiv",
+    "GLCFoundations.freeShiftedDerivedHomAddEquiv_comp_map",
+    "GLCFoundations.freeShiftedDerivedHomMappingAddEquiv",
+    "GLCFoundations.freeShiftedDerivedHomMappingAddEquiv_comp_map",
+    "GLCFoundations.negativeFieldDerivedMap",
+    "GLCFoundations.negativeFieldDerivedMap_ne_zero",
+    "GLCFoundations.negativeFieldDerivedMap_other_degree",
 }
 seen = {}
-for line in open(sys.argv[1]):
-    line = line.strip()
-    message = re.fullmatch(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[(.*)\])", line)
-    if message:
-        name, _, deps = message.groups()
-        seen[name] = {d.strip() for d in (deps or "").split(",") if d.strip()}
+# Lean may wrap a long axiom report across several lines.
+report = open(sys.argv[1]).read()
+pattern = r"^'([^'\n]+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])$"
+for message in re.finditer(pattern, report, re.MULTILINE):
+    name, _, deps = message.groups()
+    if name in seen:
+        sys.exit(f"Duplicate audit output: {name}")
+    seen[name] = {d.strip() for d in (deps or "").split(",") if d.strip()}
 if set(seen) != expected:
     sys.exit(f"Missing or unexpected audit output: {set(seen) ^ expected}")
 for name, deps in seen.items():

@@ -123,8 +123,12 @@ in the homotopy category with degree-zero cohomology, by an
 `R`-linear equivalence. [The derived morphism comparison](GLCFreeSourceDerivedHom.lean)
 uses target fractions to show that every ordinary derived morphism out of
 `R[0]` is represented by a chain map, and computes the derived morphism
-group as degree-zero cohomology of the actual mapping complex. See
-[the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+group as degree-zero cohomology of the actual mapping complex.
+[The shifted comparison](GLCFreeSourceShiftedHom.lean) identifies maps
+from `R[0]` to `G[n]` with that mapping complex's degree-`n` cohomology
+for every integer `n`. The original field cycle gives a nonzero shifted
+derived map in degree −1, and maps in all other shifts vanish for that
+example. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 
