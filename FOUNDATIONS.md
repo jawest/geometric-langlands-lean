@@ -36,11 +36,14 @@ DG or geometric hypotheses of either part.
    `R[0]` and identifies the localized functor with the identity on
    Mathlib's ordinary derived category. It checks that the resulting
    natural isomorphism restricts to evaluation on presented complexes.
-   This does not provide an enriched localization. Next, relate the
-   cohomology of the mapping complex to ordinary derived morphisms for
-   the free source, and use perfect complexes over a field and their
-   stable Ind-completion as the first
-   test of the extension interface. The exactness and filtered-colimit
+   [GLCMappingUnitHomology.lean](GLCMappingUnitHomology.lean) computes
+   cohomology naturally in the target, compares with the cohomology
+   functor on the ordinary localization, and realizes the field
+   example's nonzero class in degree −1. This does not identify these
+   groups with shifted morphisms or supply an enriched localization.
+   Next, relate the cohomology to ordinary derived morphisms for the free
+   source, and test the extension interface on perfect complexes over a
+   field and their stable Ind-completion. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus

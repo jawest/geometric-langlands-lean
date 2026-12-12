@@ -11,7 +11,7 @@ import GLC1CompactLift
 import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
-import GLCMappingUnitDerived
+import GLCMappingUnitHomology
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -82,6 +82,14 @@ set_option warningAsError true
 #print axioms GLCFoundations.derivedMappingUnit_fac
 #print axioms GLCFoundations.derivedMappingUnitIso
 #print axioms GLCFoundations.derivedMappingUnitIso_app
+#print axioms GLCFoundations.mappingUnitHomologyNatIso
+#print axioms GLCFoundations.mappingUnitLocalizedHomologyNatIso
+#print axioms GLCFoundations.fieldMapping
+#print axioms GLCFoundations.fieldMappingHomologyIso
+#print axioms GLCFoundations.localizedFieldMappingHomologyIso
+#print axioms GLCFoundations.fieldMapping_isZero_homology
+#print axioms GLCFoundations.fieldMappingClass
+#print axioms GLCFoundations.fieldMappingClass_ne_zero
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -162,6 +170,14 @@ expected = {
     "GLCFoundations.derivedMappingUnit_fac",
     "GLCFoundations.derivedMappingUnitIso",
     "GLCFoundations.derivedMappingUnitIso_app",
+    "GLCFoundations.mappingUnitHomologyNatIso",
+    "GLCFoundations.mappingUnitLocalizedHomologyNatIso",
+    "GLCFoundations.fieldMapping",
+    "GLCFoundations.fieldMappingHomologyIso",
+    "GLCFoundations.localizedFieldMappingHomologyIso",
+    "GLCFoundations.fieldMapping_isZero_homology",
+    "GLCFoundations.fieldMappingClass",
+    "GLCFoundations.fieldMappingClass_ne_zero",
 }
 seen = {}
 for line in open(sys.argv[1]):
