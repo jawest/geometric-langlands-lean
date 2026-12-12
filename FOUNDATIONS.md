@@ -110,6 +110,12 @@ DG or geometric hypotheses of either part.
    Every field complex is chain-homotopy equivalent to an object of that
    restriction. Its Hom differentials are zero, not its nonzero-degree
    Hom groups.
+   [The strict cone test](GLCDgStrictCone.lean) realizes the two inclusions
+   and the graded right projection in Mathlib's mapping cone. Projecting
+   the differential of the left inclusion recovers the original map.
+   In the split model this differential vanishes, so even a nonzero
+   identity cannot have these strict data. This leaves cones up to
+   homotopy open.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy

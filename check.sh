@@ -20,6 +20,7 @@ import GLCCoproductCompactness
 import GLCFieldCompactPerfect
 import GLCDgComplexes
 import GLCDgHZero
+import GLCDgStrictCone
 import GLCFieldDgLocalization
 open CategoryTheory
 set_option warningAsError true
@@ -231,6 +232,13 @@ set_option warningAsError true
 #print axioms GLCFoundations.splitFieldDgHom_d_eq_zero
 #print axioms GLCFoundations.splitFieldDgObjectHomotopyEquiv
 #print axioms GLCFoundations.splitFieldDgObjectHomotopyIso
+#print axioms GLCFoundations.DgModel.ConeInclusions
+#print axioms GLCFoundations.DgModel.ConeInclusions.recover
+#print axioms GLCFoundations.DgModel.ConeInclusions.eq_zero
+#print axioms GLCFoundations.mappingConeInclusions
+#print axioms GLCFoundations.splitField_noConeInclusions
+#print axioms GLCFoundations.splitField_ground_id_ne_zero
+#print axioms GLCFoundations.splitField_identity_cone_test
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -583,6 +591,13 @@ expected = {
     "GLCFoundations.splitFieldDgHom_d_eq_zero",
     "GLCFoundations.splitFieldDgObjectHomotopyEquiv",
     "GLCFoundations.splitFieldDgObjectHomotopyIso",
+    "GLCFoundations.DgModel.ConeInclusions",
+    "GLCFoundations.DgModel.ConeInclusions.recover",
+    "GLCFoundations.DgModel.ConeInclusions.eq_zero",
+    "GLCFoundations.mappingConeInclusions",
+    "GLCFoundations.splitField_noConeInclusions",
+    "GLCFoundations.splitField_ground_id_ne_zero",
+    "GLCFoundations.splitField_identity_cone_test",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",
