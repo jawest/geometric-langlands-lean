@@ -169,6 +169,9 @@ not yet construct a dg localization or a stable Ind-completion.
 [Full Hom-complex invariance](GLCDgMappingInvariance.lean) checks that
 pre- and postcomposition by field quasi-isomorphisms induce
 quasi-isomorphisms in every degree.
+[The linear shift comparisons](GLCDgMappingShift.lean) are isomorphisms
+of the full Hom complexes, natural in the unshifted variable. They
+check the sign on an odd shift of the source.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

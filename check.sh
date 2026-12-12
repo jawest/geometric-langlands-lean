@@ -23,6 +23,7 @@ import GLCDgHZero
 import GLCDgStrictCone
 import GLCFieldDgLocalization
 import GLCDgMappingInvariance
+import GLCDgMappingShift
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.Torus.tangentEquiv
@@ -277,6 +278,14 @@ set_option warningAsError true
 #print axioms GLCFoundations.postcompose_field_quasiIso
 #print axioms GLCFoundations.precompose_field_quasiIso
 #print axioms GLCFoundations.mapping_field_quasiIso
+#print axioms GLCFoundations.linearHomTargetShiftIso
+#print axioms GLCFoundations.linearHomSourceShiftIso
+#print axioms GLCFoundations.linearHomTargetShiftIso_hom_apply
+#print axioms GLCFoundations.linearHomSourceShiftIso_hom_apply
+#print axioms GLCFoundations.linearHomSourceShiftIso_naturality_target
+#print axioms GLCFoundations.linearHomTargetShiftIso_naturality_source
+#print axioms GLCFoundations.mappingInTarget_sourceShiftIso
+#print axioms GLCFoundations.linearHomSourceShiftIso_one_id_component
 #print axioms GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms
 #print axioms GLCFoundations.dgRestrictionHZero_map_eq
 #print axioms GLCFoundations.splitFieldHZeroEquivalence
@@ -391,6 +400,16 @@ example {E F G H : CochainComplex (ModuleCat.{0} ℚ) ℤ}
       (precompose (R := ℚ) (G := G) f ≫ postcompose g) (-1)) := by
   letI := mapping_field_quasiIso f g
   exact (quasiIsoAt_iff_isIso_homologyMap _ _).mp inferInstance
+
+open GLCFoundations CochainComplex.HomComplex in
+example :
+    let K : CochainComplex (ModuleCat ℚ) ℤ := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    ((((linearHomSourceShiftIso ℚ K K 1).hom.f 1).hom
+      (Cochain.ofHom (𝟙 K))).v (-1) 0 (by decide)).hom (Rat.ofInt 1) = Rat.ofInt (-1) := by
+  intro K
+  rw [linearHomSourceShiftIso_one_id_component]
+  change (-(LinearMap.id : ℚ →ₗ[ℚ] ℚ)) (Rat.ofInt 1) = Rat.ofInt (-1)
+  rfl
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
@@ -651,6 +670,14 @@ expected = {
     "GLCFoundations.postcompose_field_quasiIso",
     "GLCFoundations.precompose_field_quasiIso",
     "GLCFoundations.mapping_field_quasiIso",
+    "GLCFoundations.linearHomTargetShiftIso",
+    "GLCFoundations.linearHomSourceShiftIso",
+    "GLCFoundations.linearHomTargetShiftIso_hom_apply",
+    "GLCFoundations.linearHomSourceShiftIso_hom_apply",
+    "GLCFoundations.linearHomSourceShiftIso_naturality_target",
+    "GLCFoundations.linearHomTargetShiftIso_naturality_source",
+    "GLCFoundations.mappingInTarget_sourceShiftIso",
+    "GLCFoundations.linearHomSourceShiftIso_one_id_component",
     "GLCFoundations.fieldHomotopyQuasiIso_le_isomorphisms",
     "GLCFoundations.dgRestrictionHZero_map_eq",
     "GLCFoundations.splitFieldHZeroEquivalence",
