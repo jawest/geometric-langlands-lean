@@ -218,13 +218,13 @@ distinguishes upstream APIs we tested on this pin from external candidates.
 No dependency or toolchain upgrade is required for the former.
 
 1. **Build the higher comparison on Mathlib.** Keep its Hom differential,
-   ordinary localization, good truncation and Dold–Kan. The [compatibility
-   probe](examples/UpstreamFoundations.lean) checks the truncation–Dold–Kan
-   composite on the current pin. What remains is the comparison on actual
-   mapping objects, including the negative-degree witness and coherent
-   composition. Only then does a comparison with a nerve model test the
-   relevant higher data. Ordinary Ind is a comparison target; it does
-   not prove a stable Ind universal property.
+   ordinary localization, good truncation and Dold–Kan.
+   [Simplicial mapping modules](GLCMappingSimplicial.lean) now apply that
+   composite to the linear Hom bifunctor. Normalization recovers its good
+   truncation naturally in both arguments. The [bounded field test](GLCMappingSimplicialTests.lean)
+   carries the degree −1 witness into normalized H₁. Identifying homotopy
+   groups and proving coherent composition remain open. A nerve comparison
+   and a stable Ind universal property require additional work.
 2. **Start automorphic geometry in parallel, with the affine case.**
    Compare the intrinsic operator algebra and principal-open localization
    in AlgebraicAnalysis against the needed local input to D-modules.

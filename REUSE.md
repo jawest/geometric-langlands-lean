@@ -29,7 +29,7 @@ matches the geometry we need.
 | Layer | Use upstream | What stays here |
 | --- | --- | --- |
 | Chain-level algebra | [Mathlib HomComplex](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.lean), mapping cones and ordinary derived localization. | Scalar-linear packaging of the actual families of Hom complexes and comparison on maps, not a second definition of the differential. |
-| First simplicial layer | [Good truncation](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/Embedding/TruncLE.lean) followed by [abelian Dold–Kan](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/AlgebraicTopology/DoldKan/Equivalence.lean). The composite below elaborates on the pin. | Mapping objects from actual linear Hom complexes; `π₀` and a nonzero `π₁` test; the monoidal comparison for composition, coherence, and a nerve. An objectwise composite is not a simplicially enriched category. |
+| First simplicial layer | [Good truncation](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Algebra/Homology/Embedding/TruncLE.lean) followed by [abelian Dold–Kan](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/AlgebraicTopology/DoldKan/Equivalence.lean). | [Linear Hom mapping modules and their normalization](GLCMappingSimplicial.lean), with [bounded field and truncation tests](GLCMappingSimplicialTests.lean). Homotopy groups, composition, coherence and a nerve remain open. |
 | Ind and classical geometry | [Ordinary Ind](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/CategoryTheory/Limits/Indization) and [scheme module sheaves](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/AlgebraicGeometry/Modules/Sheaf.lean). | Use ordinary Ind as a comparison, not as stable Ind. The module sheaves are not derived QCoh, IndCoh, or D-modules. |
 
 The [optional compatibility probe](examples/UpstreamFoundations.lean)
@@ -63,10 +63,11 @@ before changing the project's pin.
 
 ### What to build next
 
-- On the categorical side, reuse the existing Mathlib composite rather
-  than re-proving Dold–Kan. Keep the negative-degree mapping test as the
-  acceptance criterion, then verify composition. Stable Ind still
-  requires a higher-categorical universal property.
+- On the categorical side, compare normalized homology with homotopy
+  groups of the underlying simplicial sets, starting with the field test
+  where normalized H₀ vanishes and H₁ is the field. Composition requires
+  a monoidal comparison. Stable Ind still requires a higher-categorical
+  universal property.
 - On the geometric side, run an affine operator compatibility spike
   before writing a D-module API from scratch. Take a single
   polynomial ring over a characteristic-zero field, test the actual

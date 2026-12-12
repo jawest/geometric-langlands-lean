@@ -1,6 +1,6 @@
 name = "geometric-langlands-lean"
 version = "0.1.0"
-defaultTargets = ["GLC1Coarse", "GLC1Torus", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit", "GLCDetection", "GLC1CompactExtension", "GLCMappingComplex", "GLCMappingSingle", "GLCMappingUnit", "GLCMappingUnitDerived", "GLCMappingUnitHomology", "GLCFreeSourceHomotopy", "GLCFreeSourceDerivedHom", "GLCFreeSourceShiftedHom", "GLCFreeSourceGenerator", "GLCExactColimitHomology", "GLCDerivedCoproduct", "GLCFreeSourceCompact", "GLCFieldCohomologyModel", "GLCFieldPerfect", "GLCFieldBasisCoproduct", "GLCCoproductCompactness", "GLCFieldCompactPerfect", "GLCDgComplexes", "GLCDgHZero", "GLCDgStrictCone", "GLCFieldDgLocalization", "GLCDgMappingInvariance", "GLCDgMappingShift", "GLCDgShiftFunctor", "GLCDgShiftComposition", "GLCDgMappingBiprod", "GLCAffineOperator", "GLCDgMappingCone", "GLCAffineLineStalk"]
+defaultTargets = ["GLC1Coarse", "GLC1Torus", "GLC1Orbit", "GLC1MonoidalOrbit", "GLC1LeftOrbit", "GLCEndpoint", "GLC1CompactLift", "GLCUnit", "GLCDetection", "GLC1CompactExtension", "GLCMappingComplex", "GLCMappingSingle", "GLCMappingUnit", "GLCMappingUnitDerived", "GLCMappingUnitHomology", "GLCMappingSimplicial", "GLCMappingSimplicialTests", "GLCFreeSourceHomotopy", "GLCFreeSourceDerivedHom", "GLCFreeSourceShiftedHom", "GLCFreeSourceGenerator", "GLCExactColimitHomology", "GLCDerivedCoproduct", "GLCFreeSourceCompact", "GLCFieldCohomologyModel", "GLCFieldPerfect", "GLCFieldBasisCoproduct", "GLCCoproductCompactness", "GLCFieldCompactPerfect", "GLCDgComplexes", "GLCDgHZero", "GLCDgStrictCone", "GLCFieldDgLocalization", "GLCDgMappingInvariance", "GLCDgMappingShift", "GLCDgShiftFunctor", "GLCDgShiftComposition", "GLCDgMappingBiprod", "GLCAffineOperator", "GLCDgMappingCone", "GLCAffineLineStalk"]
 
 [[lean_lib]]
 name = "GLC1Coarse"
@@ -78,6 +78,12 @@ name = "GLCMappingUnitDerived"
 
 [[lean_lib]]
 name = "GLCMappingUnitHomology"
+
+[[lean_lib]]
+name = "GLCMappingSimplicial"
+
+[[lean_lib]]
+name = "GLCMappingSimplicialTests"
 
 [[lean_lib]]
 name = "GLCFreeSourceHomotopy"

@@ -12,6 +12,7 @@ import GLC1CompactLift
 import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
+import GLCMappingSimplicialTests
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -140,6 +141,24 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldMapping_isZero_homology
 #print axioms GLCFoundations.fieldMappingClass
 #print axioms GLCFoundations.fieldMappingClass_ne_zero
+#print axioms GLCFoundations.goodTruncationHomologyIso
+#print axioms GLCFoundations.mappingChains
+#print axioms GLCFoundations.simplicialMapping
+#print axioms GLCFoundations.simplicialMappingNormalization
+#print axioms GLCFoundations.simplicialMappingHomologyIso
+#print axioms GLCFoundations.boundedFieldComplex
+#print axioms GLCFoundations.boundedFieldSimplicialMapping
+#print axioms GLCFoundations.boundedFieldSimplicialMappingNormalization
+#print axioms GLCFoundations.boundedFieldSingle
+#print axioms GLCFoundations.normalizedFieldMapping
+#print axioms GLCFoundations.normalizedFieldMapping_isZero_H0
+#print axioms GLCFoundations.normalizedFieldMappingH1Iso
+#print axioms GLCFoundations.normalizedFieldMappingClass
+#print axioms GLCFoundations.normalizedFieldMappingClass_ne_zero
+#print axioms GLCFoundations.identityDisk
+#print axioms GLCFoundations.identityDisk_goodTruncation_isZero
+#print axioms GLCFoundations.identityDisk_brutalXZeroIso
+#print axioms GLCFoundations.identityDisk_brutalXZero_not_isZero
 #print axioms GLCFoundations.evalFreeMap
 #print axioms GLCFoundations.evalFreeMap_closed
 #print axioms GLCFoundations.freeMapCycleEquiv
@@ -726,6 +745,24 @@ expected = {
     "GLCFoundations.fieldMapping_isZero_homology",
     "GLCFoundations.fieldMappingClass",
     "GLCFoundations.fieldMappingClass_ne_zero",
+    "GLCFoundations.goodTruncationHomologyIso",
+    "GLCFoundations.mappingChains",
+    "GLCFoundations.simplicialMapping",
+    "GLCFoundations.simplicialMappingNormalization",
+    "GLCFoundations.simplicialMappingHomologyIso",
+    "GLCFoundations.boundedFieldComplex",
+    "GLCFoundations.boundedFieldSimplicialMapping",
+    "GLCFoundations.boundedFieldSimplicialMappingNormalization",
+    "GLCFoundations.boundedFieldSingle",
+    "GLCFoundations.normalizedFieldMapping",
+    "GLCFoundations.normalizedFieldMapping_isZero_H0",
+    "GLCFoundations.normalizedFieldMappingH1Iso",
+    "GLCFoundations.normalizedFieldMappingClass",
+    "GLCFoundations.normalizedFieldMappingClass_ne_zero",
+    "GLCFoundations.identityDisk",
+    "GLCFoundations.identityDisk_goodTruncation_isZero",
+    "GLCFoundations.identityDisk_brutalXZeroIso",
+    "GLCFoundations.identityDisk_brutalXZero_not_isZero",
     "GLCFoundations.evalFreeMap",
     "GLCFoundations.evalFreeMap_closed",
     "GLCFoundations.freeMapCycleEquiv",
