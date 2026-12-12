@@ -29,8 +29,21 @@ import GLCDgShiftFunctor
 import GLCDgShiftComposition
 import GLCDgMappingBiprod
 import GLCAffineOperator
+import GLCAffineLineStalk
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineLineStalk.Stalk
+#print axioms GLCAffineLineStalk.stalkFraction
+#print axioms GLCAffineLineStalk.mapStalk
+#print axioms GLCAffineLineStalk.mapStalk_toStalk
+#print axioms GLCAffineLineStalk.mapStalk_fraction
+#print axioms GLCAffineLineStalk.mapStalk_id
+#print axioms GLCAffineLineStalk.mapStalk_comp
+#print axioms GLCAffineLineStalk.frameStalkEquiv
+#print axioms GLCAffineLineStalk.frameStalkEquiv_toStalk
+#print axioms GLCAffineLineStalk.frameStalkEquiv_fraction
+#print axioms GLCAffineLineStalk.frameStalkEquiv_naturality
+#print axioms GLCAffineLineStalk.frameStalkEquiv_symm_one
 #print axioms GLCAffineOperator.extendDerivation
 #print axioms GLCAffineOperator.extendDerivation_algebraMap
 #print axioms GLCAffineOperator.localizationDerivation_ext
@@ -350,6 +363,29 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldChainToDgHZero
 #print axioms GLCFoundations.fieldDgHZeroDerivedComparisonIso
 
+section AffineStalkSmoke
+open GLCAffineLineStalk ModuleCat AlgebraicGeometry
+
+private noncomputable def polynomialGenericPoint : PrimeSpectrum.Top (Polynomial ℚ) :=
+  ⟨⊥, Ideal.bot_prime⟩
+
+private noncomputable def polynomialGenericDenominator : polynomialGenericPoint.asIdeal.primeCompl :=
+  ⟨Polynomial.X, by
+    change (Polynomial.X : Polynomial ℚ) ∉ (⊥ : Ideal (Polynomial ℚ))
+    exact fun h => Polynomial.X_ne_zero (Ideal.mem_bot.mp h)⟩
+
+-- Test 3/X in the actual stalk at the generic point of the affine line.
+example :
+    frameStalkEquiv (M := ModuleCat.of (Polynomial ℚ) (Polynomial ℚ))
+      polynomialGenericPoint (LinearEquiv.refl (Polynomial ℚ) (Polynomial ℚ))
+      (stalkFraction (ModuleCat.of (Polynomial ℚ) (Polynomial ℚ)) polynomialGenericPoint
+        (Polynomial.C 3) polynomialGenericDenominator) =
+      IsLocalization.mk' (Localization.AtPrime polynomialGenericPoint.asIdeal)
+        (Polynomial.C 3) polynomialGenericDenominator :=
+  frameStalkEquiv_fraction _ _ _ _
+
+end AffineStalkSmoke
+
 section AffineOperatorSmoke
 open GLCAffineOperator
 
@@ -558,6 +594,18 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineLineStalk.Stalk",
+    "GLCAffineLineStalk.stalkFraction",
+    "GLCAffineLineStalk.mapStalk",
+    "GLCAffineLineStalk.mapStalk_toStalk",
+    "GLCAffineLineStalk.mapStalk_fraction",
+    "GLCAffineLineStalk.mapStalk_id",
+    "GLCAffineLineStalk.mapStalk_comp",
+    "GLCAffineLineStalk.frameStalkEquiv",
+    "GLCAffineLineStalk.frameStalkEquiv_toStalk",
+    "GLCAffineLineStalk.frameStalkEquiv_fraction",
+    "GLCAffineLineStalk.frameStalkEquiv_naturality",
+    "GLCAffineLineStalk.frameStalkEquiv_symm_one",
     "GLCAffineOperator.extendDerivation",
     "GLCAffineOperator.extendDerivation_algebraMap",
     "GLCAffineOperator.localizationDerivation_ext",

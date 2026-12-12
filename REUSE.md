@@ -98,6 +98,18 @@ is required for this slice. The full Weyl algebra presentation and
 operator-ring comparison are not imported, and the test says nothing
 yet about categorical D-module descent.
 
+### Affine Picard compatibility result
+
+OpenAI's `affineTildeIso` uses the newer
+`Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree`, which is not a
+module at the Lean 4.19 pin. It has not been imported. The smaller
+stalk comparison needs no upgrade: [GLCAffineLineStalk.lean](GLCAffineLineStalk.lean)
+uses the pin's actual `tildeInModuleCat` and `Tilde.toStalk`. It proves
+functoriality of localization on stalk maps and a rank-one frame
+comparison compatible with fraction representatives and changes of frame. The smoke
+test uses the fraction 3/X at the generic point of the affine line. The comparison is base-ring linear; gluing rank-one frames
+or constructing the global Poincaré line bundle remains separate.
+
 ### Targeted scan: Alpöge, Axiom, Harmonic, OpenAI
 
 **Best next candidates after the affine operator trial.** These were
