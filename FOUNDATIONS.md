@@ -102,11 +102,17 @@ DG or geometric hypotheses of either part.
    uses compact one-term fields and finite sums. For the converse, finite
    support of the identity makes the object a retract of a finite sum of
    one-term fields; bounded finite-dimensional cohomology passes to that
-   retract. This completes the ordinary compactness test. Next, keep the
-   actual graded mapping complexes and their signed composition in an
-   enriched model, then compare any stable Ind construction to that model.
-   Ordinary categorical coproducts do not give the mapping-space or
-   stable Ind universal property.
+   retract. This completes the ordinary compactness test.
+   [GLCDgComplexes.lean](GLCDgComplexes.lean) packages the actual linear
+   mapping complexes into a dg model, with bilinear composition, units,
+   associativity and the signed Leibniz rule. The full restriction to
+   split field complexes includes by identity on every Hom complex.
+   Every field complex is chain-homotopy equivalent to an object of that
+   restriction. Its Hom differentials are zero, not its nonzero-degree
+   Hom groups. The next test is a comparison on H⁰, with composition and
+   boundaries checked, followed by the derived/enriched localization
+   comparison. Neither the full Hom complexes nor ordinary categorical
+   coproducts alone give the mapping-space or stable Ind universal property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus
    identification of lifted and coarse targets in
    [GLC I §1.5.4](https://arxiv.org/html/2405.03599v3#S1.SS5), with the

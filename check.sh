@@ -17,6 +17,7 @@ import GLCFieldPerfect
 import GLCFieldBasisCoproduct
 import GLCCoproductCompactness
 import GLCFieldCompactPerfect
+import GLCDgComplexes
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -205,6 +206,20 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldPerfect_finiteSupport
 #print axioms GLCFoundations.fieldPerfect_of_finiteSupport
 #print axioms GLCFoundations.fieldPerfect_iff_coproductCompact
+#print axioms GLCFoundations.DgModel
+#print axioms GLCFoundations.DgModel.StrictFunctor
+#print axioms GLCFoundations.DgModel.restrict
+#print axioms GLCFoundations.DgModel.restrictInclusion
+#print axioms GLCFoundations.DgModel.restrictInclusion_map_isIso
+#print axioms GLCFoundations.dgCochainComp
+#print axioms GLCFoundations.cochainDgModel
+#print axioms GLCFoundations.dgCochainComp_ofHom
+#print axioms GLCFoundations.splitFieldDgModel
+#print axioms GLCFoundations.splitFieldDgInclusion
+#print axioms GLCFoundations.splitFieldDgInclusion_map_isIso
+#print axioms GLCFoundations.splitFieldDgHom_d_eq_zero
+#print axioms GLCFoundations.splitFieldDgObjectHomotopyEquiv
+#print axioms GLCFoundations.splitFieldDgObjectHomotopyIso
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -270,6 +285,12 @@ example : ¬ (∀ J : Type, PreservesColimitsOfShape (Discrete J)
   obtain ⟨_, hi, hz⟩ := (fieldRankComplex_perfect_iff _).mp hp
   exact Nat.one_ne_zero (hz (hi + 1) (Or.inr (by omega)))
 end PerfectSmoke
+
+open GLCFoundations in
+example :
+    ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
+        (unitComplex ℚ) (singleAt (ModuleCat.of ℚ ℚ) (-1))).homology (-1), z ≠ 0 :=
+  ⟨fieldMappingClass ℚ, fieldMappingClass_ne_zero ℚ⟩
 LEAN
 lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
@@ -464,6 +485,20 @@ expected = {
     "GLCFoundations.fieldPerfect_finiteSupport",
     "GLCFoundations.fieldPerfect_of_finiteSupport",
     "GLCFoundations.fieldPerfect_iff_coproductCompact",
+    "GLCFoundations.DgModel",
+    "GLCFoundations.DgModel.StrictFunctor",
+    "GLCFoundations.DgModel.restrict",
+    "GLCFoundations.DgModel.restrictInclusion",
+    "GLCFoundations.DgModel.restrictInclusion_map_isIso",
+    "GLCFoundations.dgCochainComp",
+    "GLCFoundations.cochainDgModel",
+    "GLCFoundations.dgCochainComp_ofHom",
+    "GLCFoundations.splitFieldDgModel",
+    "GLCFoundations.splitFieldDgInclusion",
+    "GLCFoundations.splitFieldDgInclusion_map_isIso",
+    "GLCFoundations.splitFieldDgHom_d_eq_zero",
+    "GLCFoundations.splitFieldDgObjectHomotopyEquiv",
+    "GLCFoundations.splitFieldDgObjectHomotopyIso",
 }
 seen = {}
 # Lean may wrap a long axiom report across several lines.
