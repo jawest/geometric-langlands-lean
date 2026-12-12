@@ -205,13 +205,22 @@ from inversion and shows why reflection needs care by reducing a
 nonzero covector with coefficient ε modulo ε. These statements are local
 and require no gluing of torsors.
 
+[GLC1TorusDescent.lean](GLC1TorusDescent.lean) checks the zero-fiber
+test for a section already given in a Mathlib sheaf of modules on a
+ringed site. In linear charts on a covering family, the test detects
+vanishing by sheaf separatedness; the result is independent of the
+cover and charts. The rank-one smoke test excludes the unit section.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.
   Identify their singularity stack with triples consisting of a bundle,
   connection and horizontal coadjoint section
   ([Corollary 10.4.7](https://arxiv.org/pdf/1201.6343v4#page=97)).
-  Apply the local criterion in trivializations and descend vanishing.
+  Construct the associated sheaf and its charts from the torsor, and
+  identify the horizontal section with a section of this sheaf. The
+  single-point test needs an additional argument from horizontality
+  and connectedness.
 * Construct singular support and identify the zero-support subcategory of
   IndCoh with the image of QCoh
   ([Corollary 8.2.8](https://arxiv.org/pdf/1201.6343v4#page=78)).

@@ -6,6 +6,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 cat > "$tmp/Audit.lean" <<'LEAN'
 import GLC1Torus
+import GLC1TorusDescent
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -74,6 +75,10 @@ set_option warningAsError true
 #print axioms GLC1.Torus.baseChangeCovector_aeval
 #print axioms GLC1.Torus.chevalley_baseChange
 #print axioms GLC1.Torus.chevalley_baseChange_iff
+#print axioms GLC1.Torus.restrictions_zero_iff
+#print axioms GLC1.Torus.InChevalleyZeroFiber
+#print axioms GLC1.Torus.chevalley_on_cover_iff
+#print axioms GLC1.Torus.chevalley_on_cover_iff_all
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -485,6 +490,26 @@ example :
 
 end TorusCoordinatesSmoke
 
+section TorusDescentSmoke
+open GLC1.Torus Opposite
+
+-- With a nontrivial ring of global sections the unit section cannot pass the local test everywhere.
+example {C : Type} [SmallCategory C] {J : GrothendieckTopology C}
+    (O : Sheaf J CommRingCat.{0}) [∀ V, Algebra ℚ (O.val.obj V)]
+    {X : C} [Nontrivial (O.val.obj (op X))] {I : Type} {U : I → C}
+    (f : ∀ i, U i ⟶ X) (hf : Sieve.ofArrows U f ∈ J X) :
+    let M := SheafOfModules.unit ((sheafCompose J (forget₂ CommRingCat RingCat)).obj O)
+    let e := fun (S : Type) [CommRing S] =>
+      (LinearMap.ringLmapEquivSelf S S S).symm.trans
+        (LinearEquiv.arrowCongr (LinearEquiv.funUnique Unit S S).symm (LinearEquiv.refl S S))
+    ¬ ∀ i, InChevalleyZeroFiber ℚ
+      (e (O.val.obj (op (U i))) (M.val.map (f i).op (1 : O.val.obj (op X)))) := by
+  intro M e h
+  exact (one_ne_zero : (1 : O.val.obj (op X)) ≠ 0) ((chevalley_on_cover_iff ℚ O M f hf
+    (fun i => e (O.val.obj (op (U i)))) (1 : O.val.obj (op X))).mp h)
+
+end TorusDescentSmoke
+
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
   GLC1.whittakerNormalization CategoryTheory.Adjunction.id (Fin 2) (CategoryTheory.Iso.refl _)
@@ -719,6 +744,10 @@ expected = {
     "GLC1.Torus.baseChangeCovector_aeval",
     "GLC1.Torus.chevalley_baseChange",
     "GLC1.Torus.chevalley_baseChange_iff",
+    "GLC1.Torus.restrictions_zero_iff",
+    "GLC1.Torus.InChevalleyZeroFiber",
+    "GLC1.Torus.chevalley_on_cover_iff",
+    "GLC1.Torus.chevalley_on_cover_iff_all",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

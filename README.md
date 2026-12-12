@@ -188,8 +188,10 @@ nonidentity square.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a
-commutative test algebra. It does not prove descent to the global
-zero section or identify the spectral categories.
+commutative test algebra. [The covering test](GLC1TorusDescent.lean)
+detects zero for a given module-sheaf section from the tests in
+trivializing charts. It does not construct or glue the associated
+sheaf or identify the spectral categories.
 
 [The affine operator test](GLCAffineOperator.lean) reuses Mathlib's
 étale base change for Kähler differentials to extend derivations uniquely
