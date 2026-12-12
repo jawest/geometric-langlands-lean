@@ -41,9 +41,13 @@ DG or geometric hypotheses of either part.
    functor on the ordinary localization, and realizes the field
    example's nonzero class in degree −1. This does not identify these
    groups with shifted morphisms or supply an enriched localization.
-   Next, relate the cohomology to ordinary derived morphisms for the free
-   source, and test the extension interface on perfect complexes over a
-   field and their stable Ind-completion. The exactness and filtered-colimit
+   [GLCFreeSourceHomotopy.lean](GLCFreeSourceHomotopy.lean) identifies
+   maps from `R[0]` modulo chain homotopy with degree-zero cohomology:
+   evaluation gives a cycle and homotopy gives exactly a boundary.
+   The comparison is scalar-linear. Next, check that the comparison is
+   natural for postcomposition, use fractions to pass to ordinary
+   derived morphisms, and test the extension interface on perfect
+   complexes over a field and their stable Ind-completion. The exactness and filtered-colimit
    steps must be kept separate; ordinary Ind-objects alone do not provide
    the needed mapping-space property.
 3. **Pick the smallest geometric end-to-end test.** Use the torus

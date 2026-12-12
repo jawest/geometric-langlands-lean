@@ -117,15 +117,17 @@ a DG localization or a geometric derived-Hom calculation.
 [The cohomology calculation](GLCMappingUnitHomology.lean) realizes the
 earlier witness as a nonzero class in Mathlib's cohomology module: the
 field appears in degree −1, all other degrees vanish, and ordinary
-localization preserves the degree −1 calculation. See
-[the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
+localization preserves the degree −1 calculation. [The homotopy-class
+comparison](GLCFreeSourceHomotopy.lean) identifies maps out of `R[0]`
+in the homotopy category with degree-zero cohomology, by an
+`R`-linear equivalence. See [the foundations plan](FOUNDATIONS.md) for the next tests and reuse audit.
 
 ## Build
 
 With Elan installed, run:
 
 ```sh
-lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology # optional
+lake exe cache get Mathlib.CategoryTheory.Monoidal.End Mathlib.CategoryTheory.Monoidal.Opposite Mathlib.CategoryTheory.Triangulated.Pretriangulated Mathlib.Algebra.Homology.HomotopyCategory.HomComplex Mathlib.Algebra.Category.ModuleCat.Abelian Mathlib.Algebra.Homology.DerivedCategory.HomologySequence Mathlib.Algebra.Homology.SingleHomology Mathlib.Algebra.Homology.ShortComplex.ModuleCat # optional
 sh check.sh
 ```
 

@@ -12,6 +12,7 @@ import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
 import GLCMappingUnitHomology
+import GLCFreeSourceHomotopy
 open CategoryTheory
 set_option warningAsError true
 #print axioms GLC1.coarse
@@ -90,6 +91,18 @@ set_option warningAsError true
 #print axioms GLCFoundations.fieldMapping_isZero_homology
 #print axioms GLCFoundations.fieldMappingClass
 #print axioms GLCFoundations.fieldMappingClass_ne_zero
+#print axioms GLCFoundations.evalFreeMap
+#print axioms GLCFoundations.evalFreeMap_closed
+#print axioms GLCFoundations.freeMapCycleEquiv
+#print axioms GLCFoundations.freeMap_homotopy_iff
+#print axioms GLCFoundations.freeMapShort
+#print axioms GLCFoundations.freeMapClass
+#print axioms GLCFoundations.freeMapClass_surjective
+#print axioms GLCFoundations.freeMapClass_eq_iff
+#print axioms GLCFoundations.freeMapHomologyIso
+#print axioms GLCFoundations.freeHomotopyEquiv
+#print axioms GLCFoundations.freeHomotopyEquiv_map
+#print axioms GLCFoundations.freeHomotopyLinearEquiv
 
 example : (𝟭 (Type)) ⋙ CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) ≅
     CategoryTheory.coyoneda.obj (Opposite.op (Fin 2)) :=
@@ -178,6 +191,18 @@ expected = {
     "GLCFoundations.fieldMapping_isZero_homology",
     "GLCFoundations.fieldMappingClass",
     "GLCFoundations.fieldMappingClass_ne_zero",
+    "GLCFoundations.evalFreeMap",
+    "GLCFoundations.evalFreeMap_closed",
+    "GLCFoundations.freeMapCycleEquiv",
+    "GLCFoundations.freeMap_homotopy_iff",
+    "GLCFoundations.freeMapShort",
+    "GLCFoundations.freeMapClass",
+    "GLCFoundations.freeMapClass_surjective",
+    "GLCFoundations.freeMapClass_eq_iff",
+    "GLCFoundations.freeMapHomologyIso",
+    "GLCFoundations.freeHomotopyEquiv",
+    "GLCFoundations.freeHomotopyEquiv_map",
+    "GLCFoundations.freeHomotopyLinearEquiv",
 }
 seen = {}
 for line in open(sys.argv[1]):
