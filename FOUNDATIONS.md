@@ -256,7 +256,18 @@ frames alone leaves every covector unchanged. The regression refines
 one rational frame to two and checks that the unit covector evaluates
 to +1 even in the frame with transition −1.
 
-The cover and its frames are inputs. General torsor descent remains open.
+[GLC1TorusRestriction.lean](GLC1TorusRestriction.lean) treats a base
+arrow `g` from `Y` to `X` on the same site. A `FramedCover.ChartLift`
+chooses for each chart of `Y` a map into a chart of `X` over `g`.
+Chartwise restriction gives a semilinear map of matching families
+over `O(X) → O(Y)`. By `glue_restrict`, gluing the restricted family
+gives the restriction of the original global section. The map is
+independent of the lifts, composes contravariantly and recovers
+`changeCover` over the identity. The audit checks both choices of
+source frame and projection of the coefficient (2, 3) to 3.
+
+The covers, frames and chart lifts are inputs. General torsor descent
+remains open.
 
 The following geometric steps remain open.
 

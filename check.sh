@@ -9,6 +9,7 @@ import GLC1Torus
 import GLC1TorusDescent
 import GLC1TorusAssociated
 import GLC1TorusComparison
+import GLC1TorusRestriction
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -295,6 +296,19 @@ set_option warningAsError true
 #print axioms GLC1.Torus.FramedCover.changeCover_refine
 #print axioms GLC1.Torus.FramedCover.reframe
 #print axioms GLC1.Torus.FramedCover.changeCover_reframe
+#print axioms GLC1.Torus.FramedCover.ChartLift
+#print axioms GLC1.Torus.FramedCover.ChartLift.identity
+#print axioms GLC1.Torus.FramedCover.ChartLift.comp
+#print axioms GLC1.Torus.FramedCover.ChartLift.local_eq
+#print axioms GLC1.Torus.FramedCover.ChartLift.family
+#print axioms GLC1.Torus.FramedCover.ChartLift.family_eq
+#print axioms GLC1.Torus.FramedCover.ChartLift.restrict
+#print axioms GLC1.Torus.FramedCover.ChartLift.restrict_apply
+#print axioms GLC1.Torus.FramedCover.ChartLift.glue_restrict
+#print axioms GLC1.Torus.FramedCover.ChartLift.restrict_independent
+#print axioms GLC1.Torus.FramedCover.ChartLift.restrict_over_id
+#print axioms GLC1.Torus.FramedCover.ChartLift.restrict_identity
+#print axioms GLC1.Torus.FramedCover.ChartLift.restrict_comp
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -900,6 +914,75 @@ example :
   simp [LinearEquiv.piRing_symm_apply]
 
 end TorusAssociatedSmoke
+
+namespace TorusRestrictionSmoke
+open GLC1.Torus Opposite
+
+-- A two-object site with a genuine change of scalars.
+def rings : Bool → CommRingCat.{0}ᵒᵖ
+  | true => op (CommRingCat.of (ℚ × ℚ))
+  | false => op (CommRingCat.of ℚ)
+
+abbrev Site := InducedCategory _ rings
+abbrev X : Site := true
+abbrev Y : Site := false
+
+def g : Y ⟶ X := (CommRingCat.ofHom (RingHom.snd ℚ ℚ)).op
+
+abbrev O : Sheaf (⊥ : GrothendieckTopology Site) CommRingCat.{0} :=
+  ⟨(inducedFunctor rings).leftOp, Presheaf.isSheaf_bot _⟩
+
+-- The trivial rank-one torsor, with restriction on units.
+def units : Siteᵒᵖ ⥤ Type where
+  obj V := (O.val.obj V)ˣ
+  map f := Units.map (O.val.map f).hom.toMonoidHom
+  map_id V := by funext p; apply Units.ext; rfl
+  map_comp f h := by funext p; apply Units.ext; rfl
+
+def T : TorusAction O Unit where
+  P := ⟨units, Presheaf.isSheaf_bot _⟩
+  act {V} (p : (O.val.obj (op V))ˣ) a := p * a ()
+  one {V} (p : (O.val.obj (op V))ˣ) := mul_one p
+  mul {V} (p : (O.val.obj (op V))ˣ) a b := mul_assoc p (a ()) (b ())
+  res f p a := map_mul (Units.map (O.val.map f.op).hom.toMonoidHom) _ _
+  unique {V} (p q : (O.val.obj (op V))ˣ) :=
+    ⟨fun _ => p⁻¹ * q, mul_inv_cancel_left p q, fun a ha => by
+      funext i
+      change p * a () = q at ha
+      cases i
+      rw [← ha, inv_mul_cancel_left]⟩
+
+def cover (V : Site) {I : Type} (i : I) (p : I → (O.val.obj (op V))ˣ) : FramedCover T V where
+  I := I
+  U _ := V
+  f _ := 𝟙 V
+  covers := by
+    have h := Sieve.ofArrows_mk (fun _ : I => V) (fun _ => 𝟙 V) i
+    rw [Sieve.id_mem_iff_eq_top.mp h]
+    exact GrothendieckTopology.top_mem _ _
+  frame := p
+
+def D := cover X false (fun b => if b then -1 else 1)
+def E := cover Y () (fun _ => 1)
+
+def liftChart (b : Bool) : FramedCover.ChartLift D E g where
+  index _ := b
+  arrow _ := g
+  comm _ := (Category.comp_id g).trans (Category.id_comp g).symm
+
+-- Both lifts give the same semilinear map even though the frames differ.
+example : (liftChart false).restrict = (liftChart true).restrict :=
+  (liftChart false).restrict_independent _
+
+-- Gluing after chartwise restriction sends (2, 3) to the second coefficient.
+example :
+    let s : (coordinateSheaf O Unit).val.obj (op X) := fun _ => ((2, 3) : ℚ × ℚ)
+    E.sectionEquiv.symm ((liftChart true).restrict (D.sectionEquiv s)) = (fun _ => (3 : ℚ)) := by
+  intro s
+  rw [(liftChart true).glue_restrict, D.sectionEquiv.symm_apply_apply]
+  rfl
+
+end TorusRestrictionSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -1658,6 +1741,19 @@ expected = {
     "GLC1.Torus.FramedCover.changeCover_refine",
     "GLC1.Torus.FramedCover.reframe",
     "GLC1.Torus.FramedCover.changeCover_reframe",
+    "GLC1.Torus.FramedCover.ChartLift",
+    "GLC1.Torus.FramedCover.ChartLift.identity",
+    "GLC1.Torus.FramedCover.ChartLift.comp",
+    "GLC1.Torus.FramedCover.ChartLift.local_eq",
+    "GLC1.Torus.FramedCover.ChartLift.family",
+    "GLC1.Torus.FramedCover.ChartLift.family_eq",
+    "GLC1.Torus.FramedCover.ChartLift.restrict",
+    "GLC1.Torus.FramedCover.ChartLift.restrict_apply",
+    "GLC1.Torus.FramedCover.ChartLift.glue_restrict",
+    "GLC1.Torus.FramedCover.ChartLift.restrict_independent",
+    "GLC1.Torus.FramedCover.ChartLift.restrict_over_id",
+    "GLC1.Torus.FramedCover.ChartLift.restrict_identity",
+    "GLC1.Torus.FramedCover.ChartLift.restrict_comp",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

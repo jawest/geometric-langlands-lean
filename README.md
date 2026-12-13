@@ -202,8 +202,10 @@ On a specified trivializing cover, matching covectors therefore glue
 uniquely in the free coordinate sheaf.
 [The linear comparison](GLC1TorusComparison.lean) preserves this
 section across framed covers and computes each refined covector by
-restriction. The geometric bundle comparison and identification of the
-spectral categories remain open.
+restriction. [Restriction along a base arrow](GLC1TorusRestriction.lean)
+commutes with gluing and is independent of the chosen chart lifts.
+The geometric bundle comparison and identification of the spectral
+categories remain open.
 
 [The affine operator test](GLCAffineOperator.lean) reuses Mathlib's
 étale base change for Kähler differentials to extend derivations uniquely
