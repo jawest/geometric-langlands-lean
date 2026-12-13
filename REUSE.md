@@ -163,8 +163,10 @@ source-checked, not built on this repository's pin.
    mixed-scalar tensor interchange, tensor unit, and the existing linear
    map descent. [The finite-projectivity criterion](GLCAffineFiniteProjective.lean)
    expresses a contraction using Mathlib's linear maps of finite products
-   and `Module.Projective.of_split`. Comparison of pullback sheaves and
-   line-bundle descent remain open.
+   and `Module.Projective.of_split`. [Contraction reflection](GLCFaithfulContraction.lean)
+   combines this with base change of pairings and faithfulness on
+   linear maps. Comparison of pullback sheaves and line-bundle
+   descent remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).

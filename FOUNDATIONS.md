@@ -367,8 +367,11 @@ No dependency or toolchain upgrade is required for the former.
    pairings of two specified base modules descend, and faithful flatness
    reflects invertibility. [Coevaluation contraction](GLCAffineFiniteProjective.lean)
    factors through a finite free module; an identity contraction makes
-   its target finite projective. Pullback of quasi-coherent sheaves and
-   descent of rank-one local freeness remain separate.
+   its target finite projective. [Faithfully flat reflection](GLCFaithfulContraction.lean)
+   commutes contraction with base change and identifies the inverse
+   image of 1 in a compatible perfect pairing. The identity contraction
+   upstairs gives finite projectivity downstairs. Pullback of
+   quasi-coherent sheaves and rank-one local freeness remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

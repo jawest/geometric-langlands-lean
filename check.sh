@@ -56,9 +56,18 @@ import GLCAffineOverlapSwap
 import GLCAffineCechTransition
 import GLCAffinePairing
 import GLCAffineFiniteProjective
+import GLCFaithfulContraction
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCFaithfulContraction.extendCoevaluation
+#print axioms GLCFaithfulContraction.extendCoevaluation_tmul
+#print axioms GLCFaithfulContraction.pairing_extendCoevaluation
+#print axioms GLCFaithfulContraction.contract_extend
+#print axioms GLCFaithfulContraction.contract_eq_id_iff_extend
+#print axioms GLCFaithfulContraction.finite_projective_of_extend_contract_eq_id
+#print axioms GLCFaithfulContraction.extend_descended_coevaluation
+#print axioms GLCFaithfulContraction.finite_projective_of_perfect_pairing
 #print axioms GLCAffineFiniteProjective.contract
 #print axioms GLCAffineFiniteProjective.contract_tmul
 #print axioms GLCAffineFiniteProjective.exists_sum_tmul
@@ -1164,6 +1173,28 @@ example : contract ℚ V V coordinatePairing (((1, 1) : V) ⊗ₜ[ℚ] ((1, 0) :
   have h' := congrArg Prod.snd (LinearMap.congr_fun h ((0, 1) : V))
   norm_num [contract_tmul, coordinatePairing, TensorProduct.lid_tmul, smul_eq_mul] at h'
 
+open GLCFaithfulContraction GLCAffinePairing in
+-- The transported two-term tensor contracts a nonconstant polynomial
+-- vector without changing either coordinate.
+example :
+    let B := MvPolynomial Unit ℚ
+    let x : B := MvPolynomial.X ()
+    let u := x ⊗ₜ[ℚ] ((2, -3) : V)
+    contract B (B ⊗[ℚ] V) (B ⊗[ℚ] V)
+      (extendPairing ℚ B V V coordinatePairing)
+      (extendCoevaluation ℚ B V V shearedCoevaluation) u = u := by
+  dsimp only
+  rw [contract_extend, sheared_contraction, GLCAmitsurHom.extend_tmul, LinearMap.id_apply]
+
+open GLCFaithfulContraction in
+example :
+    let B := MvPolynomial Unit ℚ
+    contract ℚ V V coordinatePairing shearedCoevaluation = LinearMap.id ↔
+    contract B (B ⊗[ℚ] V) (B ⊗[ℚ] V)
+      (GLCAffinePairing.extendPairing ℚ B V V coordinatePairing)
+      (extendCoevaluation ℚ B V V shearedCoevaluation) = LinearMap.id :=
+  contract_eq_id_iff_extend ℚ _ V V coordinatePairing shearedCoevaluation
+
 end CoevaluationSmoke
 
 section PairingSmoke
@@ -1692,6 +1723,14 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCFaithfulContraction.extendCoevaluation",
+    "GLCFaithfulContraction.extendCoevaluation_tmul",
+    "GLCFaithfulContraction.pairing_extendCoevaluation",
+    "GLCFaithfulContraction.contract_extend",
+    "GLCFaithfulContraction.contract_eq_id_iff_extend",
+    "GLCFaithfulContraction.finite_projective_of_extend_contract_eq_id",
+    "GLCFaithfulContraction.extend_descended_coevaluation",
+    "GLCFaithfulContraction.finite_projective_of_perfect_pairing",
     "GLCAffineFiniteProjective.contract",
     "GLCAffineFiniteProjective.contract_tmul",
     "GLCAffineFiniteProjective.exists_sum_tmul",
