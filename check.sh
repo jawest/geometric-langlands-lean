@@ -17,6 +17,7 @@ import GLCDetection
 import GLC1CompactExtension
 import GLCMappingSimplicialTests
 import GLCMappingMoore
+import GLCMappingHZero
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -391,6 +392,17 @@ set_option warningAsError true
 #print axioms GLCFoundations.Moore.vertexClass
 #print axioms GLCFoundations.Moore.vertexClass_surjective
 #print axioms GLCFoundations.Moore.vertexClass_eq_iff
+#print axioms GLCFoundations.Moore.vertexIso
+#print axioms GLCFoundations.Moore.vertexIso_naturality
+#print axioms GLCFoundations.Moore.vertexClass_naturality
+#print axioms GLCFoundations.Moore.vertexClass_eq_iff_d
+#print axioms GLCFoundations.mappingModule
+#print axioms GLCFoundations.vertexHomEquiv
+#print axioms GLCFoundations.vertexHomEquiv_naturality
+#print axioms GLCFoundations.vertexClass_eq_iff_homotopy
+#print axioms GLCFoundations.normalizedHomotopyEquiv
+#print axioms GLCFoundations.normalizedHomotopyEquiv_vertex
+#print axioms GLCFoundations.normalizedHomotopyEquiv_naturality
 #print axioms GLCFoundations.Moore.basedEdges
 #print axioms GLCFoundations.Moore.edgeClass
 #print axioms GLCFoundations.Moore.edgeClass_surjective
@@ -673,6 +685,34 @@ example :
   exact one_ne_zero hs
 
 end MooreSmoke
+
+section MappingHZeroSmoke
+open GLCFoundations GLCFoundations.Moore
+
+local notation "U" => unitComplex ℚ
+local notation "Q" => HomotopyCategory.quotient (ModuleCat ℚ) (ComplexShape.up ℤ)
+
+-- The identity vertex of ℚ[0] gives the identity in the homotopy category
+-- and is detected by its action on cohomology.
+example :
+    let z := vertexClass (mappingModule ℚ U U) ((vertexHomEquiv ℚ U U).symm (𝟙 U))
+    normalizedHomotopyEquiv ℚ U U z = 𝟙 ((Q).obj U) ∧ z ≠ 0 := by
+  intro z
+  have hz : normalizedHomotopyEquiv ℚ U U z = (Q).map (𝟙 U) := by
+    unfold z
+    rw [normalizedHomotopyEquiv_vertex, LinearEquiv.apply_symm_apply]
+  refine ⟨hz.trans ((Q).map_id U), ?_⟩
+  intro h
+  have hq : (Q).map (𝟙 U) = (Q).map (0 : U ⟶ U) := by
+    rw [← hz, h, map_zero, Functor.map_zero]
+  have he := (HomotopyCategory.homotopyOfEq _ _ hq).homologyMap_eq 0
+  rw [HomologicalComplex.homologyMap_id, HomologicalComplex.homologyMap_zero] at he
+  let e : (U).homology 0 ≅ ModuleCat.of ℚ ℚ :=
+    HomologicalComplex.singleObjHomologySelfIso _ 0 (ModuleCat.of ℚ ℚ)
+  have h1 : e.inv.hom 1 = 0 := congrArg (fun f => ModuleCat.Hom.hom f (e.inv.hom 1)) he
+  exact one_ne_zero (e.symm.toLinearEquiv.injective (h1.trans (map_zero e.symm.toLinearEquiv).symm))
+
+end MappingHZeroSmoke
 
 section AffineStalkSmoke
 open GLCAffineLineStalk ModuleCat AlgebraicGeometry
@@ -1683,6 +1723,17 @@ expected = {
     "GLCFoundations.Moore.vertexClass",
     "GLCFoundations.Moore.vertexClass_surjective",
     "GLCFoundations.Moore.vertexClass_eq_iff",
+    "GLCFoundations.Moore.vertexIso",
+    "GLCFoundations.Moore.vertexIso_naturality",
+    "GLCFoundations.Moore.vertexClass_naturality",
+    "GLCFoundations.Moore.vertexClass_eq_iff_d",
+    "GLCFoundations.mappingModule",
+    "GLCFoundations.vertexHomEquiv",
+    "GLCFoundations.vertexHomEquiv_naturality",
+    "GLCFoundations.vertexClass_eq_iff_homotopy",
+    "GLCFoundations.normalizedHomotopyEquiv",
+    "GLCFoundations.normalizedHomotopyEquiv_vertex",
+    "GLCFoundations.normalizedHomotopyEquiv_naturality",
     "GLCFoundations.Moore.basedEdges",
     "GLCFoundations.Moore.edgeClass",
     "GLCFoundations.Moore.edgeClass_surjective",

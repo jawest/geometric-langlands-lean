@@ -133,6 +133,81 @@ theorem vertexClass_eq_iff (x y : X _⦋0⦌) :
     (X.δ 0).hom e = vertices X ((vertices X).symm x) - vertices X ((vertices X).symm y)) ↔ _
   simp only [LinearEquiv.apply_symm_apply, Fin.forall_fin_one, Fin.succ_zero_eq_one]
 
+/-- In degree zero the normalized complex contains all vertices. -/
+def vertexIso : (Abelian.DoldKan.N.obj X).X 0 ≅ X _⦋0⦌ :=
+  asIso (⊤ : Subobject (X _⦋0⦌)).arrow
+
+theorem vertexIso_naturality {Y : SimplicialObject (ModuleCat.{u} k)} (f : X ⟶ Y) :
+    (Abelian.DoldKan.N.map f).f 0 ≫ (vertexIso Y).hom =
+      (vertexIso X).hom ≫ f.app (Opposite.op (SimplexCategory.mk 0)) := by
+  exact Subobject.factorThru_arrow (objX Y 0) ((objX X 0).arrow ≫ f.app _)
+    (Subobject.top_factors _)
+
+private theorem vertexClass_iCycles (a : (chains X).cycles 0) :
+    vertexClass X ((vertexIso X).hom.hom (((chains X).iCycles 0).hom a)) =
+      ((chains X).homologyπ 0).hom a := by
+  let e := (chains X).cyclesIsoSc' 1 0 0 (ChainComplex.prev ℕ 0)
+    ChainComplex.next_nat_zero ≪≫ (short X 0).moduleCatCyclesIso
+  have hi : e.hom ≫ ModuleCat.ofHom (cycles X 0).subtype = (chains X).iCycles 0 := by
+    dsimp only [e, Iso.trans_hom, cycles]
+    rw [Category.assoc, ShortComplex.moduleCatCyclesIso_hom_subtype]
+    exact (chains X).cyclesIsoSc'_hom_iCycles 1 0 0 (ChainComplex.prev ℕ 0)
+      ChainComplex.next_nat_zero
+  have hp : (chains X).homologyπ 0 ≫ (comparison X 0).hom =
+      e.hom ≫ (short X 0).moduleCatHomologyπ := by
+    dsimp only [e, comparison, Iso.trans_hom]
+    rw [← Category.assoc, HomologicalComplex.π_homologyIsoSc'_hom,
+      Category.assoc, ShortComplex.π_moduleCatCyclesIso_hom, Category.assoc]
+    rfl
+  have hv : vertices X (e.hom.hom a) =
+      (vertexIso X).hom.hom (((chains X).iCycles 0).hom a) := by
+    rw [← hi]
+    rfl
+  rw [← hv]
+  change project X 0 ((vertices X).symm (vertices X _)) = _
+  rw [LinearEquiv.symm_apply_apply]
+  apply (comparison X 0).toLinearEquiv.injective
+  change ((e.hom ≫ (short X 0).moduleCatHomologyπ ≫
+    (comparison X 0).inv ≫ (comparison X 0).hom).hom a) =
+      ((chains X).homologyπ 0 ≫ (comparison X 0).hom).hom a
+  rw [Iso.inv_hom_id, Category.comp_id, hp]
+
+/-- The explicit vertex class commutes with maps of simplicial modules. -/
+theorem vertexClass_naturality {Y : SimplicialObject (ModuleCat.{u} k)} (f : X ⟶ Y)
+    (x : X _⦋0⦌) :
+    (HomologicalComplex.homologyMap (Abelian.DoldKan.N.map f) 0).hom (vertexClass X x) =
+      vertexClass Y ((f.app (Opposite.op (SimplexCategory.mk 0))).hom x) := by
+  let e := (chains X).iCyclesIso 0 0 ChainComplex.next_nat_zero
+    ((chains X).shape 0 0 (by decide)) ≪≫ vertexIso X
+  obtain ⟨a, rfl⟩ := e.toLinearEquiv.surjective x
+  let g := Abelian.DoldKan.N.map f
+  change (HomologicalComplex.homologyMap g 0).hom
+    (vertexClass X ((vertexIso X).hom.hom (((chains X).iCycles 0).hom a))) =
+      vertexClass Y (((chains X).iCycles 0 ≫ (vertexIso X).hom ≫ f.app _).hom a)
+  rw [vertexClass_iCycles, ← vertexIso_naturality, ← Category.assoc,
+    ← HomologicalComplex.cyclesMap_i, Category.assoc]
+  change ((chains X).homologyπ 0 ≫ HomologicalComplex.homologyMap g 0).hom a =
+    vertexClass Y ((vertexIso Y).hom.hom (((chains Y).iCycles 0).hom
+      ((HomologicalComplex.cyclesMap g 0).hom a)))
+  rw [HomologicalComplex.homologyπ_naturality, vertexClass_iCycles]
+  rfl
+
+theorem vertexClass_eq_iff_d (x y : (Abelian.DoldKan.N.obj X).X 0) :
+    vertexClass X ((vertexIso X).hom.hom x) = vertexClass X ((vertexIso X).hom.hom y) ↔
+      ∃ a : (Abelian.DoldKan.N.obj X).X 1,
+        ((Abelian.DoldKan.N.obj X).d 1 0).hom a = x - y := by
+  rw [vertexClass_eq_iff]
+  constructor
+  · rintro ⟨t, ht, he⟩
+    obtain ⟨a, rfl⟩ := lift_simplex X 0 t (Fin.forall_fin_one.mpr ht)
+    refine ⟨a, inc_injective X 0 ?_⟩
+    rw [first_face X 0, map_sub]
+    exact he
+  · rintro ⟨a, ha⟩
+    refine ⟨(inc X 1).hom a, higher_face X 0 a 0, ?_⟩
+    rw [← first_face X 0, ha, map_sub]
+    rfl
+
 /-- Edges with both endpoints equal to the zero vertex. -/
 def basedEdges : Submodule k (X _⦋1⦌) :=
   LinearMap.ker (X.δ (0 : Fin 2)).hom ⊓ LinearMap.ker (X.δ (1 : Fin 2)).hom

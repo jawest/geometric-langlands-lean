@@ -288,7 +288,13 @@ No dependency or toolchain upgrade is required for the former.
    edge joins them. Edges based at zero agree in H₁ exactly when they
    are faces 0 and 1 of a triangle with face 2 zero. The field example
    realizes the original witness by a based edge with no such triangle
-   to zero. These are algebraic comparisons. The identification with
+   to zero. [The degree-zero comparison](GLCMappingHZero.lean) identifies
+   vertices with chain maps and normalized H₀ with morphisms in Mathlib's
+   homotopy category. The comparison takes a vertex class to its chain
+   map modulo chain homotopy and commutes with precomposition and
+   postcomposition by chain maps. The regression detects the identity
+   class of ℚ in degree zero by its action on cohomology.
+   These are algebraic comparisons. The identification with
    simplicial-set homotopy groups, coherent composition, a nerve comparison
    and a stable Ind universal property remain open.
 2. **Start automorphic geometry in parallel, with the affine case.**
