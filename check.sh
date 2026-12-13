@@ -579,6 +579,11 @@ set_option warningAsError true
 #print axioms GLCFoundations.precomposeArrow
 #print axioms GLCFoundations.linearHomSourceConeNatIso
 #print axioms GLCFoundations.linearHomSourceConeTarget_signed_test
+#print axioms GLCFoundations.precompose_mixed_square
+#print axioms GLCFoundations.precomposeArrowProd
+#print axioms GLCFoundations.linearHomSourceConeIso_naturality_mixed
+#print axioms GLCFoundations.linearHomSourceConeProdNatIso
+#print axioms GLCFoundations.linearHomSourceConeMixed_signed_test
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -1298,6 +1303,29 @@ example :
   rw [h]
   exact ⟨rfl, rfl⟩
 
+-- In degree −2 the mixed action gives (−1, −1) on the graded line.
+-- The source square alone gives (1, 1), and the target alone gives (−1, 1).
+example :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let a : Cochain W W (-3) := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of ℚ ℚ))
+    let b : Cochain W W (-2) := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of ℚ ℚ))
+    let z := mappingCone.descCochain (𝟙 W) a b rfl
+    let X := (Opposite.op (Arrow.mk (𝟙 W)), W)
+    let Y := (Opposite.op (Arrow.mk (-𝟙 W)), W)
+    let s := Arrow.homMk' (f := -𝟙 W) (g := 𝟙 W) (-𝟙 W) (𝟙 W) rfl
+    let f : X ⟶ Y := (s.op, -𝟙 W)
+    let e := linearHomSourceConeProdNatIso (A := ModuleCat ℚ) ℚ
+    let T := precomposeArrowProd (A := ModuleCat ℚ) ℚ ⋙ cochainConeFunctor (ModuleCat ℚ) ⋙
+      CategoryTheory.shiftFunctor _ (-1 : ℤ)
+    let ψ := precompose (R := ℚ) (G := W) (-𝟙 W)
+    let out := moduleConeCoords ℚ ψ (-3) (((e.hom.app X ≫ T.map f).f (-2)).hom z)
+    (out.1.v 0 (-2) rfl).hom (Rat.ofInt 1) = Rat.ofInt (-1) ∧
+      (out.2.v 0 (-3) rfl).hom (Rat.ofInt 1) = Rat.ofInt (-1) := by
+  intro W a b z X Y s f e T ψ out
+  have h : out = (-b, -a) := (linearHomSourceConeMixed_signed_test ℚ W W a b).2
+  rw [h]
+  exact ⟨rfl, rfl⟩
+
 end ConeSmoke
 
 open GLCFoundations in
@@ -1910,6 +1938,11 @@ expected = {
     "GLCFoundations.precomposeArrow",
     "GLCFoundations.linearHomSourceConeNatIso",
     "GLCFoundations.linearHomSourceConeTarget_signed_test",
+    "GLCFoundations.precompose_mixed_square",
+    "GLCFoundations.precomposeArrowProd",
+    "GLCFoundations.linearHomSourceConeIso_naturality_mixed",
+    "GLCFoundations.linearHomSourceConeProdNatIso",
+    "GLCFoundations.linearHomSourceConeMixed_signed_test",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

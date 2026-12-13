@@ -1,4 +1,5 @@
 import GLCDgMappingCone
+import Mathlib.CategoryTheory.Functor.Currying
 
 /-!
 # Mapping out of an ambient cone
@@ -8,8 +9,8 @@ Restrict a cochain of degree `n = m + 1` along the two inclusions of
 The comparison sends it to `(b, (-1)^m a)` in `Cone(φ*)^m`, where
 `φ*` is precomposition. The sign makes this a chain isomorphism
 to the cone shifted by −1, before passing to cohomology.
-It is natural in `K` and, with binary biproducts, contravariantly
-natural in strictly commuting squares of source arrows.
+It is natural in `K`. With binary biproducts the comparison is natural
+on the product of the opposite arrow category and the target category.
 -/
 
 open CategoryTheory CochainComplex CochainComplex.HomComplex
@@ -318,5 +319,108 @@ theorem linearHomSourceConeTarget_signed_test (k : Type u) [Field k] [CharZero k
     rw [Cochain.neg_v] at h0
     have bad : -(1 : k) = 1 := congrArg (fun f => f.hom (1 : k)) h0
     exact one_ne_zero (CharZero.neg_eq_self_iff.mp bad)
+
+section Mixed
+
+variable {F' G' L : CochainComplex A ℤ}
+variable (φ₁ : F ⟶ G) (φ₂ : F' ⟶ G') (a : F ⟶ F') (b : G ⟶ G')
+  (h : φ₁ ≫ b = a ≫ φ₂) (g : K ⟶ L)
+
+include h in
+/-- Vary the source arrow and the target simultaneously. The two sides of
+the induced square precompose by `b` and `a`, then postcompose by `g`. -/
+theorem precompose_mixed_square :
+    precompose (R := R) (G := K) φ₂ ≫ (precompose a ≫ postcompose g) =
+      (precompose b ≫ postcompose g) ≫ precompose φ₁ := by
+  rw [← Category.assoc, precompose_square R K φ₁ φ₂ a b h, Category.assoc,
+    precompose_postcompose φ₁ g, Category.assoc]
+
+private def mappingFromArrowEnd
+    (side : Arrow (CochainComplex A ℤ) ⥤ CochainComplex A ℤ) :=
+  side.op.prod (𝟭 (CochainComplex A ℤ)) ⋙ uncurry.obj (mappingBifunctor R)
+
+/-- The precomposition arrow is functorial on pairs of an opposite
+source arrow and a target complex. -/
+def precomposeArrowProd :
+    (Arrow (CochainComplex A ℤ))ᵒᵖ × CochainComplex A ℤ ⥤
+      Arrow (CochainComplex (ModuleCat.{v} R) ℤ) where
+  obj X := Arrow.mk (precompose (R := R) (G := X.2) X.1.unop.hom)
+  map s := Arrow.homMk' (precompose s.1.unop.right ≫ postcompose s.2)
+    (precompose s.1.unop.left ≫ postcompose s.2)
+    (precompose_mixed_square R _ _ _ _ _ (Arrow.w s.1.unop).symm s.2).symm
+  map_id X := Arrow.hom_ext _ _
+    ((mappingFromArrowEnd R Arrow.rightFunc).map_id X)
+    ((mappingFromArrowEnd R Arrow.leftFunc).map_id X)
+  map_comp s t := Arrow.hom_ext _ _
+    ((mappingFromArrowEnd R Arrow.rightFunc).map_comp s t)
+    ((mappingFromArrowEnd R Arrow.leftFunc).map_comp s t)
+
+variable [Limits.HasBinaryBiproducts A]
+
+/-- Mixed naturality as a single shifted map of cones of precomposition. -/
+theorem linearHomSourceConeIso_naturality_mixed :
+    (precompose (R := R) (mappingCone.map φ₁ φ₂ a b h) ≫ postcompose g) ≫
+        (linearHomSourceConeIso R L φ₁).hom =
+      (linearHomSourceConeIso R K φ₂).hom ≫
+        (CategoryTheory.shiftFunctor _ (-1 : ℤ)).map
+          (mappingCone.map (precompose φ₂) (precompose φ₁)
+            (precompose b ≫ postcompose g) (precompose a ≫ postcompose g)
+            (precompose_mixed_square R K φ₁ φ₂ a b h g)) := by
+  rw [Category.assoc, linearHomSourceConeIso_naturality_target, ← Category.assoc,
+    linearHomSourceConeIso_naturality_source, Category.assoc, ← Functor.map_comp,
+    ← mappingCone.map_comp]
+
+/-- The signed cone comparison, natural in both the source arrow
+(contravariantly) and the target complex (covariantly). -/
+noncomputable def linearHomSourceConeProdNatIso :
+    (cochainConeFunctor A).op.prod (𝟭 (CochainComplex A ℤ)) ⋙
+        uncurry.obj (mappingBifunctor R) ≅
+      precomposeArrowProd (A := A) R ⋙ cochainConeFunctor (ModuleCat.{v} R) ⋙
+        CategoryTheory.shiftFunctor _ (-1 : ℤ) :=
+  NatIso.ofComponents (fun X => linearHomSourceConeIso R X.2 X.1.unop.hom) (by
+    intro X Y s
+    exact linearHomSourceConeIso_naturality_mixed R X.2 Y.1.unop.hom X.1.unop.hom
+      s.1.unop.left s.1.unop.right (Arrow.w s.1.unop).symm s.2)
+
+/-- The source square from `-𝟙` to `𝟙` with sides `(-𝟙, 𝟙)`, together
+with target map `-𝟙`, takes the signed coordinates `(b, -a)` to `(-b, -a)`
+in degree −2. The two negations on the left restriction cancel. -/
+theorem linearHomSourceConeMixed_signed_test (W : CochainComplex A ℤ)
+    (α : Cochain W K (-3)) (β : Cochain W K (-2)) :
+    let z := mappingCone.descCochain (𝟙 W) α β rfl
+    let h : (-𝟙 W) ≫ 𝟙 W = (-𝟙 W) ≫ 𝟙 W := rfl
+    let ψ := precompose (R := R) (G := K) (𝟙 W)
+    let ψ' := precompose (R := R) (G := K) (-𝟙 W)
+    let y := ((linearHomSourceConeIso R K (𝟙 W)).hom.f (-2)).hom z
+    let t := mappingCone.map ψ ψ' (precompose (𝟙 W) ≫ postcompose (-𝟙 K))
+      (precompose (-𝟙 W) ≫ postcompose (-𝟙 K))
+      (precompose_mixed_square R K (-𝟙 W) (𝟙 W) (-𝟙 W) (𝟙 W) h (-𝟙 K))
+    let y' := ((t⟦(-1 : ℤ)⟧').f (-2)).hom y
+    moduleConeCoords R ψ (-3) y = (β, -α) ∧ moduleConeCoords R ψ' (-3) y' = (-β, -α) := by
+  intro z h ψ ψ' y t y'
+  have hz : linearHomSourceConeCoords R K (𝟙 W) (-3) z = (β, -α) := by
+    change ((Cochain.ofHom (mappingCone.inr (𝟙 W))).comp z (zero_add _),
+      (-3 : ℤ).negOnePow • (mappingCone.inl (𝟙 W)).comp z rfl) = (β, -α)
+    simp only [z, mappingCone.inl_descCochain, mappingCone.inr_descCochain,
+      Int.negOnePow_odd (-3) ⟨-2, rfl⟩, Units.neg_smul, one_smul]
+  refine ⟨(linearHomSourceConeIso_apply R K (𝟙 W) (-2) z).trans hz, ?_⟩
+  let s := mappingCone.map (-𝟙 W) (𝟙 W) (-𝟙 W) (𝟙 W) h
+  let w := (Cochain.ofHom s).comp z (zero_add _)
+  let w' := w.comp (Cochain.ofHom (-𝟙 K)) (add_zero _)
+  have e := congrArg (fun f => (f.f (-2)).hom z)
+    (linearHomSourceConeIso_naturality_mixed R K (-𝟙 W) (𝟙 W) (-𝟙 W) (𝟙 W) h (-𝟙 K))
+  change ((linearHomSourceConeIso R K (-𝟙 W)).hom.f (-2)).hom w' = y' at e
+  rw [← e]
+  have hw : linearHomSourceConeCoords R K (-𝟙 W) (-3) w = (β, α) := by
+    have hs := linearHomSourceConeCoords_map R K (-𝟙 W) (𝟙 W) (-𝟙 W) (𝟙 W) h (-3) (by exact z)
+    rw [hz] at hs
+    simpa only [Cochain.ofHom_neg, Cochain.neg_comp, Cochain.id_comp, neg_neg] using hs
+  have hw' := linearHomSourceConeCoords_postcompose R K (-𝟙 W) (-𝟙 K) (-3) (by exact w)
+  rw [hw] at hw'
+  apply (linearHomSourceConeIso_apply R K (-𝟙 W) (-2) w').trans
+  change linearHomSourceConeCoords R K (-𝟙 W) (-3) w' = (-β, -α)
+  simpa only [w', Cochain.ofHom_neg, Cochain.comp_neg, Cochain.comp_id] using hw'
+
+end Mixed
 
 end GLCFoundations

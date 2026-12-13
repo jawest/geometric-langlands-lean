@@ -139,6 +139,13 @@ DG or geometric hypotheses of either part.
    the shifted cone map of the square between the precomposition maps.
    On a graded line in degree −2, `g = −𝟙` sends `(b, −a)` to `(−b, a)`
    with both coordinates nonzero.
+   With binary biproducts, the two actions give a natural isomorphism on
+   `Arrow(C)ᵒᵖ × C` for the category `C` of cochain complexes. A square
+   with sides `a` and `b`, together with a target map `g`, induces a
+   single shifted cone map. Its two sides precompose by `b` and `a`,
+   respectively, then postcompose by `g`. In degree −2 the square from
+   `−𝟙` to `𝟙` with sides `(−𝟙, 𝟙)` and target map `−𝟙` takes
+   `(β, −α)` to `(−β, −α)`.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy

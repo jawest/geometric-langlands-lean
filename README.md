@@ -187,10 +187,10 @@ degrees −2 and −1 check the differential sign and the action of a
 nonidentity square.
 [Mapping out of a cone](GLCDgSourceCone.lean) identifies the full
 linear Hom complex with the cone of precomposition shifted by −1.
-The comparison reverses commuting squares of source arrows and is a
-natural isomorphism in the target complex. Rational tests in degree −2
-check the differential sign and the action of the negative identity
-on both projections.
+With binary biproducts, the comparison is a natural isomorphism on
+the product of the opposite arrow category and the target category.
+Rational tests in degree −2 check the differential sign and both
+projections when the source square and target map vary together.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a
