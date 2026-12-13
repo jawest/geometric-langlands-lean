@@ -32,6 +32,7 @@ import GLCDgHZero
 import GLCDgStrictCone
 import GLCDgMappingCone
 import GLCDgSourceCone
+import GLCDgConeContractibility
 import GLCFieldDgLocalization
 import GLCDgMappingInvariance
 import GLCDgMappingShift
@@ -718,6 +719,13 @@ set_option warningAsError true
 #print axioms GLCFoundations.linearHomSourceCone_exactAt_iff
 #print axioms GLCFoundations.precompose_quasiIso_iff_linearHomSourceCone_acyclic
 #print axioms GLCFoundations.linearHomSourceCone_not_exactAt_of_precompose_zero
+#print axioms GLCFoundations.linearHomIdClass
+#print axioms GLCFoundations.linearHomIdClass_eq_zero_iff
+#print axioms GLCFoundations.linearHom_acyclic_of_contraction
+#print axioms GLCFoundations.precompose_cone_quasiIso_iff_idClass_eq_zero
+#print axioms GLCFoundations.forall_precompose_quasiIso_iff_cone_contractible
+#print axioms GLCFoundations.forall_precompose_quasiIso_iff_precompose_cone
+#print axioms GLCFoundations.linearHomIdClass_eq_zero_iff_hZero
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -1813,6 +1821,38 @@ example :
   letI : QuasiIso (-𝟙 U) := (quasiIso_iff _).mpr (fun _ => inferInstance)
   exact precompose_field_quasiIso K (-𝟙 U)
 
+-- The degree −1 field class obstructs contracting the cone of the zero map.
+example :
+    let U := unitComplex ℚ
+    let f : U ⟶ U := 0
+    let C := mappingCone f
+    ¬ Nonempty (Homotopy (𝟙 C) 0) ∧ linearHomIdClass ℚ C ≠ 0 := by
+  intro U f C
+  let K := singleAt (ModuleCat.of ℚ ℚ) (-1)
+  have hn : ¬ Nonempty (Homotopy (𝟙 C) 0) := by
+    intro hc
+    have h := (forall_precompose_quasiIso_iff_cone_contractible ℚ f).mpr hc K
+    exact linearHomSourceCone_not_exactAt_of_precompose_zero ℚ K f
+      (precompose_zero ℚ) 0 (fieldMappingClass ℚ) (fieldMappingClass_ne_zero ℚ)
+      ((precompose_quasiIso_iff_linearHomSourceCone_acyclic ℚ K f).mp h 0)
+  exact ⟨hn, fun h => hn ((linearHomIdClass_eq_zero_iff ℚ C).mp h)⟩
+
+-- Test only at the cone of −𝟙 and recover both contractibility and equality in H⁰.
+example :
+    let U := unitComplex ℚ
+    let C := mappingCone (-𝟙 U)
+    Nonempty (Homotopy (𝟙 C) 0) ∧
+      (cochainDgModel ℚ).hZeroClass (cochainCycleOfHom ℚ (𝟙 C)) =
+        (cochainDgModel ℚ).hZeroClass (cochainCycleOfHom ℚ (0 : C ⟶ C)) := by
+  intro U C
+  letI : IsIso (-𝟙 U) := ⟨⟨-𝟙 U, by simp⟩⟩
+  letI : QuasiIso (-𝟙 U) := (quasiIso_iff _).mpr (fun _ => inferInstance)
+  have h := precompose_field_quasiIso C (-𝟙 U)
+  exact ⟨(forall_precompose_quasiIso_iff_cone_contractible ℚ (-𝟙 U)).mp
+      ((forall_precompose_quasiIso_iff_precompose_cone ℚ (-𝟙 U)).mpr h),
+    (linearHomIdClass_eq_zero_iff_hZero ℚ C).mp
+      ((precompose_cone_quasiIso_iff_idClass_eq_zero ℚ (-𝟙 U)).mp h)⟩
+
 end ConeSmoke
 
 open GLCFoundations in
@@ -2551,6 +2591,13 @@ expected = {
     "GLCFoundations.linearHomSourceCone_exactAt_iff",
     "GLCFoundations.precompose_quasiIso_iff_linearHomSourceCone_acyclic",
     "GLCFoundations.linearHomSourceCone_not_exactAt_of_precompose_zero",
+    "GLCFoundations.linearHomIdClass",
+    "GLCFoundations.linearHomIdClass_eq_zero_iff",
+    "GLCFoundations.linearHom_acyclic_of_contraction",
+    "GLCFoundations.precompose_cone_quasiIso_iff_idClass_eq_zero",
+    "GLCFoundations.forall_precompose_quasiIso_iff_cone_contractible",
+    "GLCFoundations.forall_precompose_quasiIso_iff_precompose_cone",
+    "GLCFoundations.linearHomIdClass_eq_zero_iff_hZero",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

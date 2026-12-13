@@ -155,6 +155,16 @@ DG or geometric hypotheses of either part.
    the zero endomorphism of the degree-zero line and target the line
    in degree −1, the nonzero mapping class in degree −1 obstructs
    exactness in degree 0. The negative identity gives an acyclic result.
+   [The identity class test](GLCDgConeContractibility.lean) reduces the
+   condition for all targets to the single target `C = Cone(φ)`, under
+   the same hypotheses. Exactness of `Hom(C,C)` in degree zero kills
+   the class of `𝟙 C`. This is equivalent to a chain homotopy from
+   `𝟙 C` to zero. Conversely, signed precomposition with a contraction
+   contracts every `Hom(C,K)`. For commutative scalars the identity
+   class vanishes precisely when the identity and zero arrows agree
+   in the dg model's H⁰ category. Over ℚ the cone of the zero
+   endomorphism of the degree-zero line has nonzero identity class,
+   and the cone of the negative identity is contractible.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy

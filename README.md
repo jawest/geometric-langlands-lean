@@ -195,6 +195,10 @@ For a fixed target `K`, precomposition by `φ` on the full mapping
 complexes is a quasi-isomorphism if and only if `Hom(Cone(φ),K)` is
 acyclic. This criterion only needs a homotopy cofiber for `φ` in the
 given linear preadditive category.
+[Testing at the cone itself](GLCDgConeContractibility.lean) suffices
+to decide the condition for all targets. It holds exactly when the
+identity class in `H⁰ Hom(Cone(φ), Cone(φ))` vanishes, equivalently
+when the cone is chain contractible.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a
