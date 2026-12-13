@@ -11,6 +11,7 @@ import GLC1TorusAssociated
 import GLC1TorusComparison
 import GLC1TorusRestriction
 import GLC1TorusHorizontal
+import GLC1TorusPunctured
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -398,6 +399,18 @@ set_option warningAsError true
 #print axioms GLC1.Torus.AffineLine.horizontalEval
 #print axioms GLC1.Torus.AffineLine.eval_zero_iff
 #print axioms GLC1.Torus.AffineLine.chevalley_at_iff
+#print axioms GLC1.Torus.PuncturedLine.polynomial_injective
+#print axioms GLC1.Torus.PuncturedLine.numerator_eq
+#print axioms GLC1.Torus.PuncturedLine.evalAt
+#print axioms GLC1.Torus.PuncturedLine.evalAt_polynomial
+#print axioms GLC1.Torus.PuncturedLine.evalAt_invX
+#print axioms GLC1.Torus.PuncturedLine.coordinateDerivative
+#print axioms GLC1.Torus.PuncturedLine.eq_monomial
+#print axioms GLC1.Torus.PuncturedLine.deriv_eq_zero_iff
+#print axioms GLC1.Torus.PuncturedLine.horizontal_iff_constant
+#print axioms GLC1.Torus.PuncturedLine.horizontalEval
+#print axioms GLC1.Torus.PuncturedLine.eval_zero_iff
+#print axioms GLC1.Torus.PuncturedLine.chevalley_at_iff
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1168,6 +1181,39 @@ example (a : ℚ) :
     fun hz => h (by rw [hz]; exact map_zero _)⟩
 
 end TorusHorizontalSmoke
+
+section TorusPuncturedSmoke
+open GLC1.Torus.PuncturedLine GLCAffineOperator Polynomial
+
+local notation "uX" => IsLocalization.Away.invSelf (S := AwayX ℚ) (X : ℚ[X])
+
+-- The inverse coordinate really lies outside the polynomial image.
+example : uX ∉ Set.range (algebraMap ℚ[X] (AwayX ℚ)) := by
+  rintro ⟨p, hp⟩
+  have h : X * p = 1 := by
+    apply polynomial_injective
+    rw [map_mul, hp, IsLocalization.Away.mul_invSelf, map_one]
+  have hc := coeff_X_mul_zero p
+  rw [h, coeff_one_zero] at hc
+  exact one_ne_zero hc
+
+-- The inverse coordinate has nonzero derivative. Subtracting 1 gives
+-- a section vanishing at 1 that fails the horizontal test.
+example :
+    derivAwayX ℚ uX ≠ 0 ∧ evalAt 1 one_ne_zero (uX - 1) = 0 ∧
+      derivAwayX ℚ (uX - 1) ≠ 0 := by
+  have h : derivAwayX ℚ uX ≠ 0 := by
+    intro hz
+    have he := congrArg (evalAt (1 : ℚ) one_ne_zero) hz
+    simp [derivAwayX_apply_invX, evalAt_invX] at he
+  exact ⟨h, by simp [evalAt_invX], by simpa using h⟩
+
+-- A horizontal tuple over the localized ring is determined at 2.
+example (s : Bool → AwayX ℚ) (hs : coordinateDerivative ℚ Bool s = 0) :
+    (fun i => evalAt (2 : ℚ) (by decide) (s i)) = 0 ↔ s = 0 :=
+  eval_zero_iff _ _ s hs
+
+end TorusPuncturedSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -2274,6 +2320,18 @@ expected = {
     "GLC1.Torus.AffineLine.horizontalEval",
     "GLC1.Torus.AffineLine.eval_zero_iff",
     "GLC1.Torus.AffineLine.chevalley_at_iff",
+    "GLC1.Torus.PuncturedLine.polynomial_injective",
+    "GLC1.Torus.PuncturedLine.numerator_eq",
+    "GLC1.Torus.PuncturedLine.evalAt",
+    "GLC1.Torus.PuncturedLine.evalAt_polynomial",
+    "GLC1.Torus.PuncturedLine.evalAt_invX",
+    "GLC1.Torus.PuncturedLine.coordinateDerivative",
+    "GLC1.Torus.PuncturedLine.eq_monomial",
+    "GLC1.Torus.PuncturedLine.deriv_eq_zero_iff",
+    "GLC1.Torus.PuncturedLine.horizontal_iff_constant",
+    "GLC1.Torus.PuncturedLine.horizontalEval",
+    "GLC1.Torus.PuncturedLine.eval_zero_iff",
+    "GLC1.Torus.PuncturedLine.chevalley_at_iff",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

@@ -307,6 +307,18 @@ The audit checks the unit covector at 2 and the need for horizontality.
 The nonzero section with coefficient `X − a` passes the test at `a`
 but has derivative 1.
 
+[GLC1TorusPunctured.lean](GLC1TorusPunctured.lean) extends the
+single-point argument to the punctured line `D(X)`. For every element
+of `Localization.Away X`, write it as `p/X^n`. If `derivAwayX` vanishes,
+the Leibniz rule gives `X p′ = n p`. Comparing coefficients in
+characteristic zero forces `p = c X^n`, so the section is constant.
+For free coadjoint coordinates, evaluation at any nonzero
+`k`-rational point is a linear equivalence from the kernel of the
+coordinatewise derivation to the fiber. Thus the Chevalley test there
+detects zero among horizontal covectors. The audit proves that
+`X⁻¹` is outside the polynomial image and has nonzero derivative.
+In particular `X⁻¹ − 1` vanishes at 1 without being horizontal.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.
@@ -316,7 +328,7 @@ The following geometric steps remain open.
   Realize the geometric torsor on the relevant site, identify its
   associated coadjoint bundle with the sheaf above, and construct the
   induced connection and its horizontal sections. Extending the
-  single-point test beyond the affine-line model requires a
+  single-point test beyond these two examples requires a
   horizontality and connectedness argument on the curve.
 * Construct singular support and identify the zero-support subcategory of
   IndCoh with the image of QCoh

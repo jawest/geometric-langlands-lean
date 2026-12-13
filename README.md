@@ -216,6 +216,9 @@ commutes with gluing and is independent of the chosen chart lifts.
 the constant horizontal sections over a characteristic-zero field.
 The torus zero-fiber test at one rational point therefore detects
 vanishing of a horizontal polynomial covector.
+[On the punctured line](GLC1TorusPunctured.lean) the same test works
+at any nonzero rational point for horizontal covectors with entries in
+the localization `k[X, X⁻¹]`.
 The geometric bundle comparison and identification of the spectral
 categories remain open.
 
