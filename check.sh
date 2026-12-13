@@ -693,6 +693,11 @@ set_option warningAsError true
 #print axioms GLCFoundations.linearHomSourceConeIso_naturality_mixed
 #print axioms GLCFoundations.linearHomSourceConeProdNatIso
 #print axioms GLCFoundations.linearHomSourceConeMixed_signed_test
+#print axioms GLCFoundations.quasiIso_iff_mappingCone_acyclic
+#print axioms GLCFoundations.linearHomSourceConeHomologyIso
+#print axioms GLCFoundations.linearHomSourceCone_exactAt_iff
+#print axioms GLCFoundations.precompose_quasiIso_iff_linearHomSourceCone_acyclic
+#print axioms GLCFoundations.linearHomSourceCone_not_exactAt_of_precompose_zero
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -1702,6 +1707,30 @@ example :
   rw [h]
   exact ⟨rfl, rfl⟩
 
+-- For the zero endomorphism of the field in degree zero, its degree −1
+-- mapping class obstructs exactness in degree 0 after mapping out of the cone.
+example :
+    let U := unitComplex ℚ
+    let K := singleAt (ModuleCat.of ℚ ℚ) (-1)
+    let f : U ⟶ U := 0
+    ¬ (linearHomComplex ℚ (mappingCone f) K).ExactAt 0 ∧
+      ¬ QuasiIso (precompose (R := ℚ) (G := K) f) := by
+  intro U K f
+  have h := linearHomSourceCone_not_exactAt_of_precompose_zero ℚ K f
+    (precompose_zero ℚ) 0 (fieldMappingClass ℚ) (fieldMappingClass_ne_zero ℚ)
+  exact ⟨h, fun hf => h ((precompose_quasiIso_iff_linearHomSourceCone_acyclic ℚ K f).mp hf 0)⟩
+
+-- The negative identity gives an acyclic mapping complex with the same target.
+example :
+    let U := unitComplex ℚ
+    let K := singleAt (ModuleCat.of ℚ ℚ) (-1)
+    (linearHomComplex ℚ (mappingCone (-𝟙 U)) K).Acyclic := by
+  intro U K
+  apply (precompose_quasiIso_iff_linearHomSourceCone_acyclic ℚ K (-𝟙 U)).mp
+  letI : IsIso (-𝟙 U) := ⟨⟨-𝟙 U, by simp⟩⟩
+  letI : QuasiIso (-𝟙 U) := (quasiIso_iff _).mpr (fun _ => inferInstance)
+  exact precompose_field_quasiIso K (-𝟙 U)
+
 end ConeSmoke
 
 open GLCFoundations in
@@ -2417,6 +2446,11 @@ expected = {
     "GLCFoundations.linearHomSourceConeIso_naturality_mixed",
     "GLCFoundations.linearHomSourceConeProdNatIso",
     "GLCFoundations.linearHomSourceConeMixed_signed_test",
+    "GLCFoundations.quasiIso_iff_mappingCone_acyclic",
+    "GLCFoundations.linearHomSourceConeHomologyIso",
+    "GLCFoundations.linearHomSourceCone_exactAt_iff",
+    "GLCFoundations.precompose_quasiIso_iff_linearHomSourceCone_acyclic",
+    "GLCFoundations.linearHomSourceCone_not_exactAt_of_precompose_zero",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

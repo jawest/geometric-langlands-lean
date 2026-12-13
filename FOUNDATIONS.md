@@ -146,6 +146,15 @@ DG or geometric hypotheses of either part.
    respectively, then postcompose by `g`. In degree −2 the square from
    `−𝟙` to `𝟙` with sides `(−𝟙, 𝟙)` and target map `−𝟙` takes
    `(β, −α)` to `(−β, −α)`.
+   For any fixed target `K`, precomposition `φ* : Hom(G,K) → Hom(F,K)`
+   is a quasi-isomorphism exactly when `Hom(Cone(φ),K)` is acyclic.
+   This requires a preadditive category linear over a ring and a
+   homotopy cofiber for `φ`. The abelian cone criterion applies in the
+   category of modules. The signed comparison identifies degree `n`
+   cohomology with degree `n−1` cohomology of `Cone(φ*)`. Over ℚ, for
+   the zero endomorphism of the degree-zero line and target the line
+   in degree −1, the nonzero mapping class in degree −1 obstructs
+   exactness in degree 0. The negative identity gives an acyclic result.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy

@@ -191,6 +191,10 @@ With binary biproducts, the comparison is a natural isomorphism on
 the product of the opposite arrow category and the target category.
 Rational tests in degree −2 check the differential sign and both
 projections when the source square and target map vary together.
+For a fixed target `K`, precomposition by `φ` on the full mapping
+complexes is a quasi-isomorphism if and only if `Hom(Cone(φ),K)` is
+acyclic. This criterion only needs a homotopy cofiber for `φ` in the
+given linear preadditive category.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

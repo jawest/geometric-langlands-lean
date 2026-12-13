@@ -11,6 +11,8 @@ The comparison sends it to `(b, (-1)^m a)` in `Cone(φ*)^m`, where
 to the cone shifted by −1, before passing to cohomology.
 It is natural in `K`. With binary biproducts the comparison is natural
 on the product of the opposite arrow category and the target category.
+For fixed `K`, acyclicity of this Hom complex detects whether `φ*` is a
+quasi-isomorphism. The abelian cone criterion is applied in modules.
 -/
 
 open CategoryTheory CochainComplex CochainComplex.HomComplex
@@ -422,5 +424,62 @@ theorem linearHomSourceConeMixed_signed_test (W : CochainComplex A ℤ)
   simpa only [w', Cochain.ofHom_neg, Cochain.comp_neg, Cochain.comp_id] using hw'
 
 end Mixed
+
+section Detection
+
+/-- In an abelian category, membership in the quasi-isomorphisms is
+detected by the third object of Mathlib's distinguished cone triangle. -/
+theorem quasiIso_iff_mappingCone_acyclic {B : Type*} [Category B] [Abelian B]
+    {M N : CochainComplex B ℤ} (f : M ⟶ N) :
+    QuasiIso f ↔ (mappingCone f).Acyclic := by
+  rw [← HomologicalComplex.mem_quasiIso_iff,
+    ← HomotopyCategory.quotient_map_mem_quasiIso_iff,
+    HomotopyCategory.quasiIso_eq_subcategoryAcyclic_W,
+    acyclic_iff, ← HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_exactAt]
+  exact (HomotopyCategory.subcategoryAcyclic B).mem_W_iff_of_distinguished
+    (mappingCone.triangleh f) (HomotopyCategory.mappingCone_triangleh_distinguished f)
+
+/-- The signed source-cone comparison identifies degree `n` cohomology
+with degree `n−1` cohomology of the cone of precomposition. -/
+noncomputable def linearHomSourceConeHomologyIso (n : ℤ) :
+    (linearHomComplex R (mappingCone φ) K).homology n ≅ (mappingCone P).homology (n - 1) :=
+  (homologyFunctor (ModuleCat.{v} R) (ComplexShape.up ℤ) n).mapIso
+      (linearHomSourceConeIso R K φ) ≪≫
+    ((homologyFunctor (ModuleCat.{v} R) (ComplexShape.up ℤ) 0).shiftIso
+      (-1 : ℤ) n (n - 1) (by omega)).app (mappingCone P)
+
+/-- Exactness in the two mapping complexes differs by one degree. -/
+theorem linearHomSourceCone_exactAt_iff (n : ℤ) :
+    (linearHomComplex R (mappingCone φ) K).ExactAt n ↔ (mappingCone P).ExactAt (n - 1) := by
+  rw [exactAt_iff_isZero_homology, exactAt_iff_isZero_homology]
+  exact (linearHomSourceConeHomologyIso R K φ n).isZero_iff
+
+/-- For a fixed target, precomposition is a quasi-isomorphism exactly when
+the full linear complex of maps out of the source cone is acyclic. -/
+theorem precompose_quasiIso_iff_linearHomSourceCone_acyclic :
+    QuasiIso P ↔ (linearHomComplex R (mappingCone φ) K).Acyclic := by
+  rw [quasiIso_iff_mappingCone_acyclic]
+  constructor
+  · exact fun h n => (linearHomSourceCone_exactAt_iff R K φ n).mpr (h _)
+  · intro h m
+    simpa using (linearHomSourceCone_exactAt_iff R K φ (m + 1)).mp (h _)
+
+/-- If precomposition vanishes, a nonzero class of maps from `F` survives
+one degree higher on the source cone. The right inclusion into the cone
+of the zero map has a chain retraction. -/
+theorem linearHomSourceCone_not_exactAt_of_precompose_zero (h : P = 0) (n : ℤ)
+    (x : (linearHomComplex R F K).homology (n - 1)) (hx : x ≠ 0) :
+    ¬ (linearHomComplex R (mappingCone φ) K).ExactAt n := by
+  rw [linearHomSourceCone_exactAt_iff, exactAt_iff_isZero_homology]
+  intro hz
+  let p := mappingCone.desc P 0 (𝟙 (linearHomComplex R F K))
+    (by rw [Category.comp_id, h, Cochain.ofHom_zero, δ_zero])
+  have hp : mappingCone.inr P ≫ p = 𝟙 _ := mappingCone.inr_desc _ _ _ _
+  have e : homologyMap (mappingCone.inr P) (n - 1) ≫ homologyMap p (n - 1) = 𝟙 _ := by
+    rw [← homologyMap_comp, hp, homologyMap_id]
+  rw [hz.eq_of_tgt (homologyMap (mappingCone.inr P) (n - 1)) 0, Limits.zero_comp] at e
+  exact hx (congrArg (fun f => f.hom x) e.symm)
+
+end Detection
 
 end GLCFoundations
