@@ -370,8 +370,10 @@ No dependency or toolchain upgrade is required for the former.
    its target finite projective. [Faithfully flat reflection](GLCFaithfulContraction.lean)
    commutes contraction with base change and identifies the inverse
    image of 1 in a compatible perfect pairing. The identity contraction
-   upstairs gives finite projectivity downstairs. Pullback of
-   quasi-coherent sheaves and rank-one local freeness remain separate.
+   upstairs gives finite projectivity downstairs. The [rank-one chart calculation](GLCRankOneContraction.lean)
+   proves the identity on a free rank-one scalar extension from the
+   chart and pairing, without assuming it. Pullback of quasi-coherent
+   sheaves and the rank of all fibers remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

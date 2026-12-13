@@ -57,9 +57,14 @@ import GLCAffineCechTransition
 import GLCAffinePairing
 import GLCAffineFiniteProjective
 import GLCFaithfulContraction
+import GLCRankOneContraction
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneContraction.contract_apply_of_generator
+#print axioms GLCRankOneContraction.contract_apply_of_chart
+#print axioms GLCRankOneContraction.contract_inverse_one
+#print axioms GLCRankOneContraction.finite_projective_of_rankOne_chart
 #print axioms GLCFaithfulContraction.extendCoevaluation
 #print axioms GLCFaithfulContraction.extendCoevaluation_tmul
 #print axioms GLCFaithfulContraction.pairing_extendCoevaluation
@@ -1141,6 +1146,31 @@ example :
   rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
 
 
+section RankOneContractionSmoke
+open TensorProduct GLCAffineFiniteProjective GLCRankOneContraction
+
+private noncomputable def scaledPairing : (ℚ ⊗[ℚ] ℚ) ≃ₗ[ℚ] ℚ :=
+  (TensorProduct.lid ℚ ℚ).trans (LinearEquiv.smulOfNeZero ℚ ℚ (-2) (by norm_num))
+
+-- The coevaluation must divide by -2; the bare unit tensor does not work.
+private theorem scaled_inverse_one :
+    scaledPairing.symm 1 = ((-1 / 2 : ℚ) ⊗ₜ[ℚ] (1 : ℚ)) := by
+  apply scaledPairing.injective
+  rw [LinearEquiv.apply_symm_apply]
+  norm_num [scaledPairing, LinearEquiv.trans_apply, TensorProduct.lid_tmul, smul_eq_mul]
+
+example : contract ℚ ℚ ℚ scaledPairing.toLinearMap
+    ((-1 / 2 : ℚ) ⊗ₜ[ℚ] (1 : ℚ)) = LinearMap.id := by
+  rw [← scaled_inverse_one]
+  exact contract_inverse_one ℚ ℚ ℚ (LinearEquiv.refl ℚ ℚ) scaledPairing
+
+example : contract ℚ ℚ ℚ scaledPairing.toLinearMap
+    ((1 : ℚ) ⊗ₜ[ℚ] (1 : ℚ)) (3 : ℚ) = -6 := by
+  rw [contract_tmul]
+  norm_num [scaledPairing, LinearEquiv.trans_apply, TensorProduct.lid_tmul, smul_eq_mul]
+
+end RankOneContractionSmoke
+
 section CoevaluationSmoke
 open TensorProduct GLCAffineFiniteProjective
 local notation "V" => ℚ × ℚ
@@ -1723,6 +1753,10 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneContraction.contract_apply_of_generator",
+    "GLCRankOneContraction.contract_apply_of_chart",
+    "GLCRankOneContraction.contract_inverse_one",
+    "GLCRankOneContraction.finite_projective_of_rankOne_chart",
     "GLCFaithfulContraction.extendCoevaluation",
     "GLCFaithfulContraction.extendCoevaluation_tmul",
     "GLCFaithfulContraction.pairing_extendCoevaluation",
