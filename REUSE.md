@@ -156,8 +156,10 @@ source-checked, not built on this repository's pin.
    uses the pinned right-algebra and tensor lift APIs, with a type
    synonym distinguishing the two B-actions. [Factor swap](GLCAffineOverlapSwap.lean)
    lifts the tensor-ring swap using `TensorProduct.congr` and checks
-   semilinearity for the actual overlap-ring actions. Comparison of pullback
-   sheaves and line-bundle descent remain open.
+   semilinearity for the actual overlap-ring actions. The
+   [linear Čech transition](GLCAffineCechTransition.lean) composes this
+   with the right extension and involutive coaction transition.
+   Comparison of pullback sheaves and line-bundle descent remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).

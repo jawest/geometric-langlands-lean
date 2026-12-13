@@ -53,9 +53,18 @@ import GLCAmitsurOverlapRing
 import GLCAffineOverlapScheme
 import GLCAffineOverlapModule
 import GLCAffineOverlapSwap
+import GLCAffineCechTransition
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineCechTransition.LeftExtension
+#print axioms GLCAffineCechTransition.leftTmul
+#print axioms GLCAffineCechTransition.leftEquiv
+#print axioms GLCAffineCechTransition.cechTransition
+#print axioms GLCAffineCechTransition.cechTransition_apply
+#print axioms GLCAffineCechTransition.leftEquiv_tmul
+#print axioms GLCAffineCechTransition.cechTransition_unit
+#print axioms GLCAffineCechTransition.cechTransition_diagonal_tmul
 #print axioms GLCAffineOverlapSwap.ringSwap
 #print axioms GLCAffineOverlapSwap.ringSwap_tmul
 #print axioms GLCAffineOverlapSwap.extensionSwap
@@ -1243,6 +1252,18 @@ private theorem polynomialTransition (b c : P) :
   rw [GLCAmitsurOverlap.rightScalar_tmul]
   simp [smul_eq_mul]
 
+open GLCAffineCechTransition GLCAffineOverlapModule in
+-- The double swap preserves the ring coordinates, but moves the module coefficient.
+example :
+    let x : P := MvPolynomial.X ()
+    let z : P ⊗[ℚ] P := x ⊗ₜ[ℚ] (x ^ 2)
+    cechTransition ℚ P P polynomialCoaction (leftTmul ℚ P P z (x ^ 3)) =
+      (show RightRing ℚ P from (x * x ^ 3) ⊗ₜ[ℚ] (1 : P)) ⊗ₜ[P] (x ^ 2) := by
+  dsimp only
+  apply (rightEquiv ℚ P P).injective
+  rw [cechTransition_apply, LinearEquiv.apply_symm_apply, leftEquiv_tmul, polynomialTransition,
+    rightEquiv_tmul, one_smul, smul_eq_mul]
+
 -- Three different polynomial inputs check the order of all factors.
 example :
     let x : P := MvPolynomial.X ()
@@ -1588,6 +1609,14 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineCechTransition.LeftExtension",
+    "GLCAffineCechTransition.leftTmul",
+    "GLCAffineCechTransition.leftEquiv",
+    "GLCAffineCechTransition.cechTransition",
+    "GLCAffineCechTransition.cechTransition_apply",
+    "GLCAffineCechTransition.leftEquiv_tmul",
+    "GLCAffineCechTransition.cechTransition_unit",
+    "GLCAffineCechTransition.cechTransition_diagonal_tmul",
     "GLCAffineOverlapSwap.ringSwap",
     "GLCAffineOverlapSwap.ringSwap_tmul",
     "GLCAffineOverlapSwap.extensionSwap",

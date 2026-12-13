@@ -358,9 +358,12 @@ No dependency or toolchain upgrade is required for the former.
    identifies the extension along the second projection with the
    overlap module, linearly over the overlap ring. [Factor swap](GLCAffineOverlapSwap.lean)
    relates the two actual scalar extensions by a semilinear equivalence
-   over the swap of overlap rings. The descent datum's linear Čech
-   transition, pullback of quasi-coherent sheaves, and rank-one descent
-   remain separate.
+   over the swap of overlap rings. The [linear Čech transition](GLCAffineCechTransition.lean)
+   cancels that swap against the coaction's swap, giving a linear
+   isomorphism of the actual scalar extensions over the same ring.
+   The unit recovers the coaction; its diagonal formula recovers the
+   multiplication action. Pullback of quasi-coherent sheaves and
+   rank-one descent remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
