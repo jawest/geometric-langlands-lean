@@ -167,7 +167,9 @@ source-checked, not built on this repository's pin.
    combines this with base change of pairings and faithfulness on
    linear maps. The [rank-one contraction](GLCRankOneContraction.lean)
    uses Mathlib's tensor balancing and linear maps to reduce the
-   check to scalar multiplication. Comparison of pullback sheaves
+   check to scalar multiplication. [Rank-one fibers](GLCRankOneFiber.lean)
+   reuses Mathlib's rank of a tensor product and the residue field
+   of the localization at a prime. Comparison of pullback sheaves
    and full line-bundle descent remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is

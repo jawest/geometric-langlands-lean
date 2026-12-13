@@ -58,9 +58,17 @@ import GLCAffinePairing
 import GLCAffineFiniteProjective
 import GLCFaithfulContraction
 import GLCRankOneContraction
+import GLCRankOneFiber
+import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneFiber.extendPairingEquiv
+#print axioms GLCRankOneFiber.extendPairingEquiv_toLinearMap
+#print axioms GLCRankOneFiber.field_finranks
+#print axioms GLCRankOneFiber.descendPairingEquiv
+#print axioms GLCRankOneFiber.field_finranks_of_compatible
+#print axioms GLCRankOneFiber.residue_finranks_of_compatible
 #print axioms GLCRankOneContraction.contract_apply_of_generator
 #print axioms GLCRankOneContraction.contract_apply_of_chart
 #print axioms GLCRankOneContraction.contract_inverse_one
@@ -1146,6 +1154,36 @@ example :
   rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
 
 
+section RankOneFiberSmoke
+open TensorProduct GLCAffinePairing GLCRankOneFiber
+
+local notation "A" => Polynomial ℚ
+
+private noncomputable def origin : Ideal A := Ideal.span ({Polynomial.X} : Set A)
+
+private instance : origin.IsPrime :=
+  (Ideal.span_singleton_prime Polynomial.X_ne_zero).mpr Polynomial.prime_X
+
+local notation "κ" => IsLocalRing.ResidueField (Localization.AtPrime origin)
+local notation "B" => MvPolynomial Unit A
+
+-- This is the closed point X=0, not the generic point.
+example : algebraMap A κ Polynomial.X = 0 := by
+  rw [IsScalarTower.algebraMap_apply A (Localization.AtPrime origin) κ,
+    IsLocalRing.ResidueField.algebraMap_eq, IsLocalRing.residue_eq_zero_iff]
+  change Polynomial.X ∈ Ideal.comap (algebraMap A (Localization.AtPrime origin))
+    (IsLocalRing.maximalIdeal (Localization.AtPrime origin))
+  rw [Localization.AtPrime.comap_maximalIdeal (I := origin)]
+  exact Ideal.subset_span (by simp)
+
+example : Module.finrank κ (κ ⊗[A] A) = 1 ∧ Module.finrank κ (κ ⊗[A] A) = 1 :=
+  residue_finranks_of_compatible A A A B origin
+    (extendPairing A B A A (TensorProduct.lid A A).toLinearMap)
+    (compatible_extendPairing A B A A (TensorProduct.lid A A).toLinearMap)
+    ((extendPairingEquiv A A A B (TensorProduct.lid A A)).bijective)
+
+end RankOneFiberSmoke
+
 section RankOneContractionSmoke
 open TensorProduct GLCAffineFiniteProjective GLCRankOneContraction
 
@@ -1753,6 +1791,12 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneFiber.extendPairingEquiv",
+    "GLCRankOneFiber.extendPairingEquiv_toLinearMap",
+    "GLCRankOneFiber.field_finranks",
+    "GLCRankOneFiber.descendPairingEquiv",
+    "GLCRankOneFiber.field_finranks_of_compatible",
+    "GLCRankOneFiber.residue_finranks_of_compatible",
     "GLCRankOneContraction.contract_apply_of_generator",
     "GLCRankOneContraction.contract_apply_of_chart",
     "GLCRankOneContraction.contract_inverse_one",
