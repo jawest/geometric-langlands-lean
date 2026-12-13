@@ -300,8 +300,12 @@ No dependency or toolchain upgrade is required for the former.
    recovers the coaction by inserting the unit and proves the two
    constructions inverse on a fixed module. The [overlap-ring module](GLCAmitsurOverlapRing.lean)
    identifies the transition as semilinear for the swap on `B ⊗ₐ B`.
-   Comparison with scheme pullbacks and descent of rank-one local
-   freeness remain separate.
+   The [affine scheme square](GLCAffineOverlapScheme.lean) identifies
+   the overlap with the actual fiber product of spectra. Its two
+   projection ring maps give exactly the two scalar actions, and
+   the ring swap and multiplication give the geometric exchange
+   and diagonal. Pullback of quasi-coherent sheaves and descent
+   of rank-one local freeness remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

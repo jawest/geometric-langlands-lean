@@ -46,9 +46,24 @@ import GLCAmitsurOverlap
 import GLCAmitsurTriple
 import GLCAmitsurOverlapConverse
 import GLCAmitsurOverlapRing
+import GLCAffineOverlapScheme
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineOverlapScheme.cover
+#print axioms GLCAffineOverlapScheme.first
+#print axioms GLCAffineOverlapScheme.second
+#print axioms GLCAffineOverlapScheme.isPullback
+#print axioms GLCAffineOverlapScheme.overlapIso
+#print axioms GLCAffineOverlapScheme.overlapIso_inv_fst
+#print axioms GLCAffineOverlapScheme.overlapIso_inv_snd
+#print axioms GLCAffineOverlapScheme.swap
+#print axioms GLCAffineOverlapScheme.swap_first
+#print axioms GLCAffineOverlapScheme.swap_second
+#print axioms GLCAffineOverlapScheme.diagonal
+#print axioms GLCAffineOverlapScheme.diagonal_compare
+#print axioms GLCAffineOverlapScheme.action_first
+#print axioms GLCAffineOverlapScheme.action_second
 #print axioms GLCAmitsurOverlapRing.action
 #print axioms GLCAmitsurOverlapRing.overlapModule
 #print axioms GLCAmitsurOverlapRing.action_tmul_tmul
@@ -802,7 +817,7 @@ example (c : ℚ) :
     (sub_eq_zero.mp (GLCAmitsur.delta_algebraMap ℚ (MvPolynomial Unit ℚ) c))
 
 -- The two images of the polynomial coordinate are distinct.
-example : (1 : MvPolynomial Unit ℚ) ⊗ₜ[ℚ] (MvPolynomial.X () : MvPolynomial Unit ℚ) ≠
+private theorem polynomial_faces_ne : (1 : MvPolynomial Unit ℚ) ⊗ₜ[ℚ] (MvPolynomial.X () : MvPolynomial Unit ℚ) ≠
     (MvPolynomial.X () : MvPolynomial Unit ℚ) ⊗ₜ[ℚ] (1 : MvPolynomial Unit ℚ) := by
   intro h
   obtain ⟨a, ha, _⟩ := (GLCAmitsur.equalizer ℚ (MvPolynomial Unit ℚ) (MvPolynomial.X ())).mp h
@@ -811,6 +826,14 @@ example : (1 : MvPolynomial Unit ℚ) ⊗ₜ[ℚ] (MvPolynomial.X () : MvPolynom
     MvPolynomial.coeff (Finsupp.single () 1) (MvPolynomial.X () : MvPolynomial Unit ℚ) at hc
   rw [MvPolynomial.coeff_X, MvPolynomial.coeff_C, if_neg ((Finsupp.single_ne_zero.mpr (one_ne_zero : (1 : ℕ) ≠ 0)).symm)] at hc
   exact zero_ne_one hc
+
+-- The two actual scheme projections are distinguished by the coordinate.
+open GLCAffineOverlapScheme in
+example : first ℚ (MvPolynomial Unit ℚ) ≠ second ℚ (MvPolynomial Unit ℚ) := by
+  intro h
+  have e := AlgebraicGeometry.Spec.map_injective h
+  apply polynomial_faces_ne
+  exact (congrArg (fun f => CommRingCat.Hom.hom f (MvPolynomial.X ())) e).symm
 
 end AmitsurSmoke
 
@@ -1257,6 +1280,20 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineOverlapScheme.cover",
+    "GLCAffineOverlapScheme.first",
+    "GLCAffineOverlapScheme.second",
+    "GLCAffineOverlapScheme.isPullback",
+    "GLCAffineOverlapScheme.overlapIso",
+    "GLCAffineOverlapScheme.overlapIso_inv_fst",
+    "GLCAffineOverlapScheme.overlapIso_inv_snd",
+    "GLCAffineOverlapScheme.swap",
+    "GLCAffineOverlapScheme.swap_first",
+    "GLCAffineOverlapScheme.swap_second",
+    "GLCAffineOverlapScheme.diagonal",
+    "GLCAffineOverlapScheme.diagonal_compare",
+    "GLCAffineOverlapScheme.action_first",
+    "GLCAffineOverlapScheme.action_second",
     "GLCAmitsurOverlapRing.action",
     "GLCAmitsurOverlapRing.overlapModule",
     "GLCAmitsurOverlapRing.action_tmul_tmul",
