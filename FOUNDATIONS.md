@@ -384,8 +384,11 @@ No dependency or toolchain upgrade is required for the former.
    chart and pairing, without assuming it. [Rank-one fibers](GLCRankOneFiber.lean)
    extends the descended perfect pairing to each field-valued point,
    including actual prime residue fields. Each factor has dimension
-   one there. Pullback of quasi-coherent sheaves and local freeness
-   on neighborhoods remain separate.
+   one there. [Principal-open charts](GLCRankOneOpen.lean) use a finite
+   pure-tensor presentation of the inverse image of 1 to cover all primes
+   and trivialize the specified base module after each localization.
+   Constructing the pairing from arbitrary descent data, and comparing
+   pullback sheaves, remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

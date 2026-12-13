@@ -169,8 +169,10 @@ source-checked, not built on this repository's pin.
    uses Mathlib's tensor balancing and linear maps to reduce the
    check to scalar multiplication. [Rank-one fibers](GLCRankOneFiber.lean)
    reuses Mathlib's rank of a tensor product and the residue field
-   of the localization at a prime. Comparison of pullback sheaves
-   and full line-bundle descent remain open.
+   of the localization at a prime. [Principal-open charts](GLCRankOneOpen.lean)
+   use the unit provided by `IsLocalization.Away.algebraMap_isUnit`
+   and tensor cancellation against a linear functional. Comparison of
+   pullback sheaves and descent from arbitrary line-bundle data remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).

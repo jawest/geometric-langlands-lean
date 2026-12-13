@@ -59,10 +59,18 @@ import GLCAffineFiniteProjective
 import GLCFaithfulContraction
 import GLCRankOneContraction
 import GLCRankOneFiber
+import GLCRankOneOpen
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneOpen.chartOfUnit
+#print axioms GLCRankOneOpen.chartOfUnit_apply
+#print axioms GLCRankOneOpen.chartAway
+#print axioms GLCRankOneOpen.chartAway_tmul
+#print axioms GLCRankOneOpen.exists_coordinate_notMem
+#print axioms GLCRankOneOpen.exists_chart_cover
+#print axioms GLCRankOneOpen.exists_chart_cover_of_compatible
 #print axioms GLCRankOneFiber.extendPairingEquiv
 #print axioms GLCRankOneFiber.extendPairingEquiv_toLinearMap
 #print axioms GLCRankOneFiber.field_finranks
@@ -1159,6 +1167,26 @@ example :
   rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
 
 
+section RankOneOpenSmoke
+open TensorProduct GLCRankOneOpen
+
+local notation "R" => Polynomial ℚ
+
+-- The function defining the open is genuinely not a unit on the base.
+example : ¬IsUnit (Polynomial.X : R) := Polynomial.not_isUnit_X
+
+-- Over D(X) the chart is multiplication by the now-invertible X.
+example :
+    let f := TensorProduct.lid R R
+    let X : R := Polynomial.X
+    let C := Localization.Away (f ((1 : R) ⊗ₜ[R] X))
+    chartAway R R R f 1 X ((1 : C) ⊗ₜ[R] (1 : R)) = algebraMap R C X := by
+  dsimp only
+  rw [chartAway_tmul, one_mul, TensorProduct.lid_tmul, smul_eq_mul]
+  exact congrArg (algebraMap R _) (one_mul _)
+
+end RankOneOpenSmoke
+
 section RankOneFiberSmoke
 open TensorProduct GLCAffinePairing GLCRankOneFiber
 
@@ -1820,6 +1848,13 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneOpen.chartOfUnit",
+    "GLCRankOneOpen.chartOfUnit_apply",
+    "GLCRankOneOpen.chartAway",
+    "GLCRankOneOpen.chartAway_tmul",
+    "GLCRankOneOpen.exists_coordinate_notMem",
+    "GLCRankOneOpen.exists_chart_cover",
+    "GLCRankOneOpen.exists_chart_cover_of_compatible",
     "GLCRankOneFiber.extendPairingEquiv",
     "GLCRankOneFiber.extendPairingEquiv_toLinearMap",
     "GLCRankOneFiber.field_finranks",
