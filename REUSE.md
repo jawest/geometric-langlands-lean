@@ -159,7 +159,10 @@ source-checked, not built on this repository's pin.
    semilinearity for the actual overlap-ring actions. The
    [linear Čech transition](GLCAffineCechTransition.lean) composes this
    with the right extension and involutive coaction transition.
-   Comparison of pullback sheaves and line-bundle descent remain open.
+   [Evaluation pairing descent](GLCAffinePairing.lean) reuses Mathlib's
+   mixed-scalar tensor interchange, tensor unit, and the existing linear
+   map descent. Comparison of pullback sheaves and line-bundle descent
+   remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).

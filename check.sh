@@ -54,9 +54,24 @@ import GLCAffineOverlapScheme
 import GLCAffineOverlapModule
 import GLCAffineOverlapSwap
 import GLCAffineCechTransition
+import GLCAffinePairing
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffinePairing.tensorCompare
+#print axioms GLCAffinePairing.tensorCompare_tmul
+#print axioms GLCAffinePairing.tensorCompare_symm_tmul
+#print axioms GLCAffinePairing.extendPairing
+#print axioms GLCAffinePairing.extendPairing_tmul
+#print axioms GLCAffinePairing.bijective_extendPairing_iff
+#print axioms GLCAffinePairing.normalize
+#print axioms GLCAffinePairing.Compatible
+#print axioms GLCAffinePairing.normalize_extendPairing
+#print axioms GLCAffinePairing.compatible_extendPairing
+#print axioms GLCAffinePairing.descendPairing
+#print axioms GLCAffinePairing.extend_descendPairing
+#print axioms GLCAffinePairing.descend_extendPairing
+#print axioms GLCAffinePairing.bijective_descendPairing_iff
 #print axioms GLCAffineCechTransition.LeftExtension
 #print axioms GLCAffineCechTransition.leftTmul
 #print axioms GLCAffineCechTransition.leftEquiv
@@ -1111,6 +1126,34 @@ example :
   rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
 
 
+section PairingSmoke
+open GLCAffinePairing
+
+local notation "B" => MvPolynomial Unit ℚ
+local notation "V" => ℚ × ℚ
+
+private noncomputable def mixedPairing : V ⊗[ℚ] V →ₗ[ℚ] ℚ :=
+  (TensorProduct.lid ℚ ℚ).toLinearMap.comp
+    (TensorProduct.map (LinearMap.fst ℚ ℚ ℚ) (LinearMap.snd ℚ ℚ ℚ))
+
+-- Unlike the swapped input, the evaluation is 2 * (-7), scaled by X * X².
+example :
+    let x : B := MvPolynomial.X ()
+    extendPairing ℚ B V V mixedPairing
+      ((x ⊗ₜ[ℚ] ((2, -3) : V)) ⊗ₜ[B] ((x ^ 2) ⊗ₜ[ℚ] ((5, -7) : V))) =
+        (x * x ^ 2) * algebraMap ℚ B (-14 : ℚ) := by
+  dsimp only
+  rw [extendPairing_tmul]
+  congr 2
+  norm_num [mixedPairing, TensorProduct.lid_tmul, smul_eq_mul]
+
+-- The unit pairing remains an isomorphism after polynomial scalar extension.
+example : Function.Bijective
+    (extendPairing ℚ B ℚ ℚ (TensorProduct.lid ℚ ℚ).toLinearMap) :=
+  (bijective_extendPairing_iff ℚ B ℚ ℚ _).mpr (TensorProduct.lid ℚ ℚ).bijective
+
+end PairingSmoke
+
 end AmitsurSmoke
 
 section AmitsurModuleSmoke
@@ -1609,6 +1652,20 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffinePairing.tensorCompare",
+    "GLCAffinePairing.tensorCompare_tmul",
+    "GLCAffinePairing.tensorCompare_symm_tmul",
+    "GLCAffinePairing.extendPairing",
+    "GLCAffinePairing.extendPairing_tmul",
+    "GLCAffinePairing.bijective_extendPairing_iff",
+    "GLCAffinePairing.normalize",
+    "GLCAffinePairing.Compatible",
+    "GLCAffinePairing.normalize_extendPairing",
+    "GLCAffinePairing.compatible_extendPairing",
+    "GLCAffinePairing.descendPairing",
+    "GLCAffinePairing.extend_descendPairing",
+    "GLCAffinePairing.descend_extendPairing",
+    "GLCAffinePairing.bijective_descendPairing_iff",
     "GLCAffineCechTransition.LeftExtension",
     "GLCAffineCechTransition.leftTmul",
     "GLCAffineCechTransition.leftEquiv",

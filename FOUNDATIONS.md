@@ -362,8 +362,11 @@ No dependency or toolchain upgrade is required for the former.
    cancels that swap against the coaction's swap, giving a linear
    isomorphism of the actual scalar extensions over the same ring.
    The unit recovers the coaction; its diagonal formula recovers the
-   multiplication action. Pullback of quasi-coherent sheaves and
-   rank-one descent remain separate.
+   multiplication action. [Evaluation pairings](GLCAffinePairing.lean)
+   extend across the actual tensor and unit comparisons. Compatible
+   pairings of two specified base modules descend, and faithful flatness
+   reflects invertibility. Pullback of quasi-coherent sheaves and
+   descent of rank-one local freeness remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
