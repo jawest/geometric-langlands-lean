@@ -55,9 +55,15 @@ import GLCAffineOverlapModule
 import GLCAffineOverlapSwap
 import GLCAffineCechTransition
 import GLCAffinePairing
+import GLCAffineFiniteProjective
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineFiniteProjective.contract
+#print axioms GLCAffineFiniteProjective.contract_tmul
+#print axioms GLCAffineFiniteProjective.exists_sum_tmul
+#print axioms GLCAffineFiniteProjective.exists_finite_factorization
+#print axioms GLCAffineFiniteProjective.finite_projective_of_contract_eq_id
 #print axioms GLCAffinePairing.tensorCompare
 #print axioms GLCAffinePairing.tensorCompare_tmul
 #print axioms GLCAffinePairing.tensorCompare_symm_tmul
@@ -1126,6 +1132,40 @@ example :
   rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
 
 
+section CoevaluationSmoke
+open TensorProduct GLCAffineFiniteProjective
+local notation "V" => ℚ × ℚ
+
+private noncomputable def coordinatePairing : V ⊗[ℚ] V →ₗ[ℚ] ℚ :=
+  (TensorProduct.lid ℚ ℚ).toLinearMap.comp
+    (TensorProduct.map (LinearMap.fst ℚ ℚ ℚ) (LinearMap.fst ℚ ℚ ℚ) +
+      TensorProduct.map (LinearMap.snd ℚ ℚ ℚ) (LinearMap.snd ℚ ℚ ℚ))
+
+-- The two factors are different, and both terms are needed for the identity.
+private noncomputable def shearedCoevaluation : V ⊗[ℚ] V :=
+  ((1, 1) : V) ⊗ₜ[ℚ] ((1, 0) : V) + ((0, 1) : V) ⊗ₜ[ℚ] ((-1, 1) : V)
+
+private theorem sheared_contraction :
+    contract ℚ V V coordinatePairing shearedCoevaluation = LinearMap.id := by
+  apply LinearMap.ext
+  rintro ⟨x, y⟩
+  simp only [shearedCoevaluation, map_add, LinearMap.add_apply, contract_tmul,
+    coordinatePairing, LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.fst_apply,
+    LinearMap.snd_apply, LinearEquiv.coe_coe, TensorProduct.lid_tmul, Prod.smul_mk, Prod.mk_add_mk,
+    LinearMap.id_apply, smul_eq_mul]
+  apply Prod.ext <;> dsimp <;> ring
+
+example : Module.Finite ℚ V ∧ Module.Projective ℚ V :=
+  finite_projective_of_contract_eq_id ℚ V V coordinatePairing shearedCoevaluation sheared_contraction
+
+example : contract ℚ V V coordinatePairing (((1, 1) : V) ⊗ₜ[ℚ] ((1, 0) : V)) ≠
+    LinearMap.id := by
+  intro h
+  have h' := congrArg Prod.snd (LinearMap.congr_fun h ((0, 1) : V))
+  norm_num [contract_tmul, coordinatePairing, TensorProduct.lid_tmul, smul_eq_mul] at h'
+
+end CoevaluationSmoke
+
 section PairingSmoke
 open GLCAffinePairing
 
@@ -1652,6 +1692,11 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineFiniteProjective.contract",
+    "GLCAffineFiniteProjective.contract_tmul",
+    "GLCAffineFiniteProjective.exists_sum_tmul",
+    "GLCAffineFiniteProjective.exists_finite_factorization",
+    "GLCAffineFiniteProjective.finite_projective_of_contract_eq_id",
     "GLCAffinePairing.tensorCompare",
     "GLCAffinePairing.tensorCompare_tmul",
     "GLCAffinePairing.tensorCompare_symm_tmul",

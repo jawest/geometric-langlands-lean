@@ -365,7 +365,9 @@ No dependency or toolchain upgrade is required for the former.
    multiplication action. [Evaluation pairings](GLCAffinePairing.lean)
    extend across the actual tensor and unit comparisons. Compatible
    pairings of two specified base modules descend, and faithful flatness
-   reflects invertibility. Pullback of quasi-coherent sheaves and
+   reflects invertibility. [Coevaluation contraction](GLCAffineFiniteProjective.lean)
+   factors through a finite free module; an identity contraction makes
+   its target finite projective. Pullback of quasi-coherent sheaves and
    descent of rank-one local freeness remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
