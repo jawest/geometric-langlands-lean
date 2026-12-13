@@ -8,6 +8,8 @@ Restrict a cochain of degree `n = m + 1` along the two inclusions of
 The comparison sends it to `(b, (-1)^m a)` in `Cone(φ*)^m`, where
 `φ*` is precomposition. The sign makes this a chain isomorphism
 to the cone shifted by −1, before passing to cohomology.
+It is natural in `K` and, with binary biproducts, contravariantly
+natural in strictly commuting squares of source arrows.
 -/
 
 open CategoryTheory CochainComplex CochainComplex.HomComplex
@@ -205,5 +207,116 @@ theorem linearHomSourceCone_signed_test (k : Type u) [Field k] [CharZero k] :
   rw [Cochain.neg_v] at h0
   have bad : -(1 : k) = 1 := congrArg (fun f => f.hom (1 : k)) h0
   exact one_ne_zero (CharZero.neg_eq_self_iff.mp bad)
+
+section Target
+
+variable {L : CochainComplex A ℤ} (g : K ⟶ L)
+
+/-- Postcomposition acts on both restrictions, preserving the sign in degree `m`. -/
+theorem linearHomSourceConeCoords_postcompose (m : ℤ)
+    (z : Cochain (mappingCone φ) K (m + 1)) :
+    linearHomSourceConeCoords R L φ m (z.comp (Cochain.ofHom g) (add_zero _)) =
+      ((linearHomSourceConeCoords R K φ m z).1.comp (Cochain.ofHom g) (add_zero _),
+       (linearHomSourceConeCoords R K φ m z).2.comp (Cochain.ofHom g) (add_zero _)) := by
+  apply Prod.ext
+  · exact (Cochain.comp_assoc_of_third_is_zero_cochain (Cochain.ofHom (mappingCone.inr φ))
+      z (Cochain.ofHom g) (zero_add _)).symm
+  · change m.negOnePow • (mappingCone.inl φ).comp (z.comp (Cochain.ofHom g) (add_zero _))
+        (show -1 + (m + 1) = m by omega) =
+      (m.negOnePow • (mappingCone.inl φ).comp z (show -1 + (m + 1) = m by omega)).comp
+        (Cochain.ofHom g) (add_zero _)
+    rw [Cochain.units_smul_comp, Cochain.comp_assoc_of_third_is_zero_cochain]
+
+local notation "Q" => precompose (R := R) (G := L) φ
+local notation "Tmap" => mappingCone.map P Q (postcompose g) (postcompose g)
+  (precompose_postcompose φ g)
+
+private theorem sourceConeEquiv_postcompose (m n : ℤ) (e : m + 1 = n)
+    (z : Cochain (mappingCone φ) K n) :
+    (sourceConeEquiv R L φ m n e).symm (z.comp (Cochain.ofHom g) (add_zero _)) =
+      ((Tmap).f m).hom ((sourceConeEquiv R K φ m n e).symm z) := by
+  subst n
+  apply (moduleConeCoords R Q m).injective
+  have hm (y : (mappingCone P).X m) :
+      moduleConeCoords R Q m (((Tmap).f m).hom y) =
+        (((postcompose (R := R) (F := G) g).f (m + 1)).hom (moduleConeCoords R P m y).1,
+         ((postcompose (R := R) (F := F) g).f m).hom (moduleConeCoords R P m y).2) := by
+    apply Prod.ext
+    · exact congrArg (fun f => f.hom y) (coneMap_fst P Q _ _ (precompose_postcompose φ g) m)
+    · exact congrArg (fun f => f.hom y) (coneMap_snd P Q _ _ (precompose_postcompose φ g) m)
+  rw [hm]
+  simp only [sourceConeEquiv, LinearEquiv.symm_trans_apply, LinearEquiv.apply_symm_apply]
+  exact linearHomSourceConeCoords_postcompose R K φ g m z
+
+/-- The comparison intertwines postcomposition and the shifted map of cones. -/
+theorem linearHomSourceConeIso_naturality_target :
+    postcompose (R := R) g ≫ (linearHomSourceConeIso R L φ).hom =
+      (linearHomSourceConeIso R K φ).hom ≫
+        (CategoryTheory.shiftFunctor _ (-1 : ℤ)).map Tmap := by
+  ext1 n
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  exact sourceConeEquiv_postcompose R K φ g (n + -1) n (by omega)
+
+end Target
+
+/-- For fixed `φ`, varying the target gives an arrow of mapping complexes
+at each object and a square of postcomposition maps at each morphism. -/
+def precomposeArrow :
+    CochainComplex A ℤ ⥤ Arrow (CochainComplex (ModuleCat.{v} R) ℤ) where
+  obj K := Arrow.mk (precompose (R := R) (G := K) φ)
+  map g := Arrow.homMk' (postcompose g) (postcompose g) (precompose_postcompose φ g).symm
+  map_id _ := Arrow.hom_ext _ _ postcompose_id postcompose_id
+  map_comp g g' := Arrow.hom_ext _ _ (postcompose_comp g g') (postcompose_comp g g')
+
+/-- The signed comparison as a natural isomorphism in the target complex. -/
+noncomputable def linearHomSourceConeNatIso :
+    mappingInTarget R (mappingCone φ) ≅
+      precomposeArrow R φ ⋙ cochainConeFunctor (ModuleCat.{v} R) ⋙
+        CategoryTheory.shiftFunctor _ (-1 : ℤ) :=
+  NatIso.ofComponents (fun K => linearHomSourceConeIso R K φ)
+    (fun g => linearHomSourceConeIso_naturality_target R _ φ g)
+
+/-- Postcompose by `-𝟙` on a graded line. In degree −2 the induced map
+of shifted cones sends `(b, -a)` to `(-b, a)`, changing both projections. -/
+theorem linearHomSourceConeTarget_signed_test (k : Type u) [Field k] [CharZero k] :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of k k)
+    let a : Cochain W W (-3) := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of k k))
+    let b : Cochain W W (-2) := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of k k))
+    let z := mappingCone.descCochain (𝟙 W) a b rfl
+    let ψ := precompose (R := k) (G := W) (𝟙 W)
+    let y := ((linearHomSourceConeIso k W (𝟙 W)).hom.f (-2)).hom z
+    let t := mappingCone.map ψ ψ (postcompose (-𝟙 W)) (postcompose (-𝟙 W))
+      (precompose_postcompose (𝟙 W) (-𝟙 W))
+    let y' := ((t⟦(-1 : ℤ)⟧').f (-2)).hom y
+    let coords := fun x : (mappingCone ψ).X (-3) => moduleConeCoords k ψ (-3) x
+    coords y = (b, -a) ∧ coords y' = (-b, a) ∧
+      (coords y').1 ≠ (coords y).1 ∧ (coords y').2 ≠ (coords y).2 := by
+  intro W a b z ψ y t y' coords
+  have h : coords y = (b, -a) := by
+    have e := linearHomSourceConeIso_apply k W (𝟙 W) (-2) z
+    change coords y = ((Cochain.ofHom (mappingCone.inr (𝟙 W))).comp z (zero_add _),
+      (-3 : ℤ).negOnePow • (mappingCone.inl (𝟙 W)).comp z rfl) at e
+    simpa only [z, mappingCone.inl_descCochain, mappingCone.inr_descCochain,
+      Int.negOnePow_odd (-3) ⟨-2, rfl⟩, Units.neg_smul, one_smul] using e
+  have h' : coords y' = (-b, a) := by
+    have e := congrArg (fun f => (f.f (-2)).hom z)
+      (linearHomSourceConeIso_naturality_target k W (𝟙 W) (-𝟙 W))
+    change ((linearHomSourceConeIso k W (𝟙 W)).hom.f (-2)).hom
+      (z.comp (Cochain.ofHom (-𝟙 W)) (add_zero _)) = y' at e
+    rw [Cochain.ofHom_neg, Cochain.comp_neg, Cochain.comp_id, map_neg] at e
+    change -y = y' at e
+    rw [← e, show coords (-y) = -coords y from map_neg (moduleConeCoords k ψ (-3)) y,
+      h, Prod.neg_mk, neg_neg]
+  rw [h, h']
+  refine ⟨rfl, rfl, fun he => ?_, fun he => ?_⟩
+  · have h0 := Cochain.congr_v (show -b = b from he) 0 (-2) rfl
+    rw [Cochain.neg_v] at h0
+    have bad : -(1 : k) = 1 := congrArg (fun f => f.hom (1 : k)) h0
+    exact one_ne_zero (CharZero.neg_eq_self_iff.mp bad)
+  · have h0 := Cochain.congr_v (show -a = a from he.symm) 0 (-3) rfl
+    rw [Cochain.neg_v] at h0
+    have bad : -(1 : k) = 1 := congrArg (fun f => f.hom (1 : k)) h0
+    exact one_ne_zero (CharZero.neg_eq_self_iff.mp bad)
 
 end GLCFoundations

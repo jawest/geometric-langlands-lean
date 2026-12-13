@@ -545,6 +545,11 @@ set_option warningAsError true
 #print axioms GLCFoundations.precompose_square
 #print axioms GLCFoundations.linearHomSourceConeIso_naturality_source
 #print axioms GLCFoundations.linearHomSourceCone_signed_test
+#print axioms GLCFoundations.linearHomSourceConeCoords_postcompose
+#print axioms GLCFoundations.linearHomSourceConeIso_naturality_target
+#print axioms GLCFoundations.precomposeArrow
+#print axioms GLCFoundations.linearHomSourceConeNatIso
+#print axioms GLCFoundations.linearHomSourceConeTarget_signed_test
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -1191,6 +1196,24 @@ example :
   rw [he, Cochain.neg_v]
   rfl
 
+-- The bundled comparison and its target functor act on both signed coordinates.
+example :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let a : Cochain W W (-3) := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of ℚ ℚ))
+    let b : Cochain W W (-2) := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of ℚ ℚ))
+    let z := mappingCone.descCochain (𝟙 W) a b rfl
+    let ψ := precompose (R := ℚ) (G := W) (𝟙 W)
+    let y := (((linearHomSourceConeNatIso ℚ (𝟙 W)).hom.app W).f (-2)).hom z
+    let T := precomposeArrow ℚ (𝟙 W) ⋙ cochainConeFunctor (ModuleCat ℚ) ⋙
+      CategoryTheory.shiftFunctor _ (-1 : ℤ)
+    let out := moduleConeCoords ℚ ψ (-3) (((T.map (-𝟙 W)).f (-2)).hom y)
+    (out.1.v 0 (-2) rfl).hom (Rat.ofInt 1) = Rat.ofInt (-1) ∧
+      (out.2.v 0 (-3) rfl).hom (Rat.ofInt 1) = Rat.ofInt 1 := by
+  intro W a b z ψ y T out
+  have h : out = (-b, a) := (linearHomSourceConeTarget_signed_test ℚ).2.1
+  rw [h]
+  exact ⟨rfl, rfl⟩
+
 end ConeSmoke
 
 open GLCFoundations in
@@ -1771,6 +1794,11 @@ expected = {
     "GLCFoundations.precompose_square",
     "GLCFoundations.linearHomSourceConeIso_naturality_source",
     "GLCFoundations.linearHomSourceCone_signed_test",
+    "GLCFoundations.linearHomSourceConeCoords_postcompose",
+    "GLCFoundations.linearHomSourceConeIso_naturality_target",
+    "GLCFoundations.precomposeArrow",
+    "GLCFoundations.linearHomSourceConeNatIso",
+    "GLCFoundations.linearHomSourceConeTarget_signed_test",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

@@ -134,6 +134,11 @@ DG or geometric hypotheses of either part.
    strictly commuting squares act contravariantly by their right and
    left sides in that order. For the identity cone on a graded line,
    a differential from degree −3 to −2 detects the sign over ℚ.
+   For fixed `φ`, this comparison is a natural isomorphism in `K`.
+   A map `g : K ⟶ L` acts by postcomposition on both coordinates via
+   the shifted cone map of the square between the precomposition maps.
+   On a graded line in degree −2, `g = −𝟙` sends `(b, −a)` to `(−b, a)`
+   with both coordinates nonzero.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy
