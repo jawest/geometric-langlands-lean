@@ -278,6 +278,25 @@ source frame and projection of the coefficient (2, 3) to 3.
 The covers, frames and chart lifts are inputs. General torsor descent
 remains open.
 
+[GLC1TorusHorizontal.lean](GLC1TorusHorizontal.lean) checks the
+single-point argument on the affine line over a characteristic-zero
+field `k`. In the free coadjoint coordinates the trivial connection
+applies the universal Kähler differential to each polynomial. It
+satisfies the Leibniz rule. Contracting with the coordinate vector
+field recovers the polynomial derivative and agrees with
+[the operator on D(X)](GLCAffineOperator.lean) on polynomial inputs.
+`horizontal_iff_derivative` proves that the connection vanishes exactly
+when every coordinate has zero polynomial derivative.
+In characteristic zero these are exactly the constant tuples, so
+`horizontalEval` identifies them linearly with the fiber at any
+`k`-rational point. For a split torus of finite rank,
+`chevalley_at_iff` applies the invariant-polynomial test to the
+evaluated covector and detects global vanishing under this
+horizontality hypothesis.
+The audit checks the unit covector at 2 and the need for horizontality.
+The nonzero section with coefficient `X − a` passes the test at `a`
+but has derivative 1.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.
@@ -286,8 +305,9 @@ The following geometric steps remain open.
   ([Corollary 10.4.7](https://arxiv.org/pdf/1201.6343v4#page=97)).
   Realize the geometric torsor on the relevant site, identify its
   associated coadjoint bundle with the sheaf above, and construct the
-  induced connection and its horizontal sections. The single-point
-  test needs an additional argument from horizontality and connectedness.
+  induced connection and its horizontal sections. Extending the
+  single-point test beyond the affine-line model requires a
+  horizontality and connectedness argument on the curve.
 * Construct singular support and identify the zero-support subcategory of
   IndCoh with the image of QCoh
   ([Corollary 8.2.8](https://arxiv.org/pdf/1201.6343v4#page=78)).

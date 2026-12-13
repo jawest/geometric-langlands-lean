@@ -208,6 +208,10 @@ uniquely in the free coordinate sheaf.
 section across framed covers and computes each refined covector by
 restriction. [Restriction along a base arrow](GLC1TorusRestriction.lean)
 commutes with gluing and is independent of the chosen chart lifts.
+[The affine-line connection](GLC1TorusHorizontal.lean) has exactly
+the constant horizontal sections over a characteristic-zero field.
+The torus zero-fiber test at one rational point therefore detects
+vanishing of a horizontal polynomial covector.
 The geometric bundle comparison and identification of the spectral
 categories remain open.
 

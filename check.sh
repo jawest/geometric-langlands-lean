@@ -10,6 +10,7 @@ import GLC1TorusDescent
 import GLC1TorusAssociated
 import GLC1TorusComparison
 import GLC1TorusRestriction
+import GLC1TorusHorizontal
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -385,6 +386,17 @@ set_option warningAsError true
 #print axioms GLC1.Torus.FramedCover.ChartLift.restrict_over_id
 #print axioms GLC1.Torus.FramedCover.ChartLift.restrict_identity
 #print axioms GLC1.Torus.FramedCover.ChartLift.restrict_comp
+#print axioms GLC1.Torus.AffineLine.connection
+#print axioms GLC1.Torus.AffineLine.connection_apply
+#print axioms GLC1.Torus.AffineLine.connection_leibniz
+#print axioms GLC1.Torus.AffineLine.contract_connection
+#print axioms GLC1.Torus.AffineLine.contract_connection_away
+#print axioms GLC1.Torus.AffineLine.connection_constant
+#print axioms GLC1.Torus.AffineLine.horizontal_iff_derivative
+#print axioms GLC1.Torus.AffineLine.horizontal_iff_constant
+#print axioms GLC1.Torus.AffineLine.horizontalEval
+#print axioms GLC1.Torus.AffineLine.eval_zero_iff
+#print axioms GLC1.Torus.AffineLine.chevalley_at_iff
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1106,6 +1118,48 @@ example :
   rfl
 
 end TorusRestrictionSmoke
+
+section TorusHorizontalSmoke
+open GLC1.Torus GLC1.Torus.AffineLine Polynomial
+
+-- The constant unit covector is horizontal and fails the zero-fiber test at 2.
+example :
+    let e := LinearEquiv.piRing ℚ[X] ℚ[X] Unit ℚ[X]
+    let A := e.symm (fun _ => 1)
+    ¬ InChevalleyZeroFiber ℚ (baseChangeCovector (aeval (2 : ℚ)) A) := by
+  intro e A
+  have hc : (fun i => A (Pi.single i 1)) = (fun _ => 1) := e.apply_symm_apply _
+  have h : connection ℚ Unit (fun i => A (Pi.single i 1)) = 0 := by
+    rw [hc]
+    simpa using connection_constant (fun _ : Unit => (1 : ℚ))
+  rw [chevalley_at_iff _ A h]
+  intro hz
+  have := congrFun hc ()
+  simp [hz] at this
+
+-- X − a passes the same test at a, yet its derivative is 1.
+example (a : ℚ) :
+    let e := LinearEquiv.piRing ℚ[X] ℚ[X] Unit ℚ[X]
+    let A := e.symm (fun _ => X - C a)
+    baseChangeCovector (aeval a) A = 0 ∧
+      InChevalleyZeroFiber ℚ (baseChangeCovector (aeval a) A) ∧
+      connection ℚ Unit (fun i => A (Pi.single i 1)) ≠ 0 ∧ A ≠ 0 := by
+  intro e A
+  have hc : (fun i => A (Pi.single i 1)) = (fun _ => X - C a) := e.apply_symm_apply _
+  have h : connection ℚ Unit (fun i => A (Pi.single i 1)) ≠ 0 := by
+    rw [hc]
+    intro hz
+    have hd := (horizontal_iff_derivative _).mp hz ()
+    simp at hd
+  have hev : baseChangeCovector (aeval a) A = 0 := by
+    apply (LinearEquiv.piRing ℚ ℚ Unit ℚ).injective
+    funext i
+    have hi : A (Pi.single i 1) = X - C a := congrFun hc i
+    simp [baseChangeCovector_single, hi]
+  exact ⟨hev, (chevalley_eq_zero_iff ℚ _).mpr hev, h,
+    fun hz => h (by rw [hz]; exact map_zero _)⟩
+
+end TorusHorizontalSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -2169,6 +2223,17 @@ expected = {
     "GLC1.Torus.FramedCover.ChartLift.restrict_over_id",
     "GLC1.Torus.FramedCover.ChartLift.restrict_identity",
     "GLC1.Torus.FramedCover.ChartLift.restrict_comp",
+    "GLC1.Torus.AffineLine.connection",
+    "GLC1.Torus.AffineLine.connection_apply",
+    "GLC1.Torus.AffineLine.connection_leibniz",
+    "GLC1.Torus.AffineLine.contract_connection",
+    "GLC1.Torus.AffineLine.contract_connection_away",
+    "GLC1.Torus.AffineLine.connection_constant",
+    "GLC1.Torus.AffineLine.horizontal_iff_derivative",
+    "GLC1.Torus.AffineLine.horizontal_iff_constant",
+    "GLC1.Torus.AffineLine.horizontalEval",
+    "GLC1.Torus.AffineLine.eval_zero_iff",
+    "GLC1.Torus.AffineLine.chevalley_at_iff",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",
