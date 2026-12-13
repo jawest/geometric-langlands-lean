@@ -154,7 +154,9 @@ source-checked, not built on this repository's pin.
    comparison. This identifies the geometric overlap and its two
    projections. [Right scalar extension](GLCAffineOverlapModule.lean)
    uses the pinned right-algebra and tensor lift APIs, with a type
-   synonym distinguishing the two B-actions. Comparison of pullback
+   synonym distinguishing the two B-actions. [Factor swap](GLCAffineOverlapSwap.lean)
+   lifts the tensor-ring swap using `TensorProduct.congr` and checks
+   semilinearity for the actual overlap-ring actions. Comparison of pullback
    sheaves and line-bundle descent remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is

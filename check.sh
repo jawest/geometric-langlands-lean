@@ -52,9 +52,15 @@ import GLCAmitsurOverlapConverse
 import GLCAmitsurOverlapRing
 import GLCAffineOverlapScheme
 import GLCAffineOverlapModule
+import GLCAffineOverlapSwap
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineOverlapSwap.ringSwap
+#print axioms GLCAffineOverlapSwap.ringSwap_tmul
+#print axioms GLCAffineOverlapSwap.extensionSwap
+#print axioms GLCAffineOverlapSwap.extensionSwap_tmul
+#print axioms GLCAffineOverlapSwap.extensionSwap_symm_tmul
 #print axioms GLCAffineOverlapModule.RightRing
 #print axioms GLCAffineOverlapModule.rightRing_algebraMap
 #print axioms GLCAffineOverlapModule.RightModule
@@ -1073,6 +1079,29 @@ example :
       (show RightModule ℚ P P from x ⊗ₜ[ℚ] (x ^ 2 * (3 : P))) :=
   rightEquiv_tmul ℚ _ _ _ _ _
 
+open GLCAffineOverlapSwap GLCAffineOverlapModule in
+-- The action on the first factor on the left becomes action on the second on the right.
+example :
+    let B := MvPolynomial Unit ℚ
+    let x : B := MvPolynomial.X ()
+    let z : B ⊗[ℚ] B := x ⊗ₜ[ℚ] (1 : B)
+    let y : B ⊗[ℚ] B := (1 : B) ⊗ₜ[ℚ] (x ^ 2)
+    extensionSwap ℚ B B (z • (y ⊗ₜ[B] (3 : B))) =
+      (show RightRing ℚ B from (x ^ 2) ⊗ₜ[ℚ] x) ⊗ₜ[B] (3 : B) := by
+  dsimp only
+  let B := MvPolynomial Unit ℚ
+  let x : B := MvPolynomial.X ()
+  let z : B ⊗[ℚ] B := x ⊗ₜ[ℚ] (1 : B)
+  let y : B ⊗[ℚ] B := (1 : B) ⊗ₜ[ℚ] (x ^ 2)
+  change extensionSwap ℚ B B (z • (y ⊗ₜ[B] (3 : B))) = _
+  have h : ((z * y) ⊗ₜ[B] (3 : B) : (B ⊗[ℚ] B) ⊗[B] B) =
+      z • (y ⊗ₜ[B] (3 : B)) := TensorProduct.smul_tmul' z y (3 : B)
+  have hz : z * y = x ⊗ₜ[ℚ] (x ^ 2) := by
+    dsimp only [z, y]
+    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
+  rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
+
+
 end AmitsurSmoke
 
 section AmitsurModuleSmoke
@@ -1559,6 +1588,11 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineOverlapSwap.ringSwap",
+    "GLCAffineOverlapSwap.ringSwap_tmul",
+    "GLCAffineOverlapSwap.extensionSwap",
+    "GLCAffineOverlapSwap.extensionSwap_tmul",
+    "GLCAffineOverlapSwap.extensionSwap_symm_tmul",
     "GLCAffineOverlapModule.RightRing",
     "GLCAffineOverlapModule.rightRing_algebraMap",
     "GLCAffineOverlapModule.RightModule",
