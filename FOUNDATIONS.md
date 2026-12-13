@@ -354,8 +354,10 @@ No dependency or toolchain upgrade is required for the former.
    the overlap with the actual fiber product of spectra. Its two
    projection ring maps give exactly the two scalar actions, and
    the ring swap and multiplication give the geometric exchange
-   and diagonal. Pullback of quasi-coherent sheaves and descent
-   of rank-one local freeness remain separate.
+   and diagonal. [Right scalar extension](GLCAffineOverlapModule.lean)
+   identifies the extension along the second projection with the
+   overlap module, linearly over the overlap ring. The other projection,
+   pullback of quasi-coherent sheaves, and rank-one descent remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

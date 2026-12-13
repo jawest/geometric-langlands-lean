@@ -51,9 +51,18 @@ import GLCAmitsurTriple
 import GLCAmitsurOverlapConverse
 import GLCAmitsurOverlapRing
 import GLCAffineOverlapScheme
+import GLCAffineOverlapModule
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineOverlapModule.RightRing
+#print axioms GLCAffineOverlapModule.rightRing_algebraMap
+#print axioms GLCAffineOverlapModule.RightModule
+#print axioms GLCAffineOverlapModule.rightMap
+#print axioms GLCAffineOverlapModule.rightMap_tmul
+#print axioms GLCAffineOverlapModule.rightEquiv
+#print axioms GLCAffineOverlapModule.rightEquiv_tmul
+#print axioms GLCAffineOverlapModule.rightEquiv_symm_tmul
 #print axioms GLCAffineOverlapScheme.cover
 #print axioms GLCAffineOverlapScheme.first
 #print axioms GLCAffineOverlapScheme.second
@@ -1055,6 +1064,15 @@ example : first ℚ (MvPolynomial Unit ℚ) ≠ second ℚ (MvPolynomial Unit �
   apply polynomial_faces_ne
   exact (congrArg (fun f => CommRingCat.Hom.hom f (MvPolynomial.X ())) e).symm
 
+open GLCAffineOverlapModule in
+example :
+    let P := MvPolynomial Unit ℚ
+    let x : P := MvPolynomial.X ()
+    let z : RightRing ℚ P := x ⊗ₜ[ℚ] (x ^ 2)
+    rightEquiv ℚ P P (z ⊗ₜ[P] (3 : P)) =
+      (show RightModule ℚ P P from x ⊗ₜ[ℚ] (x ^ 2 * (3 : P))) :=
+  rightEquiv_tmul ℚ _ _ _ _ _
+
 end AmitsurSmoke
 
 section AmitsurModuleSmoke
@@ -1541,6 +1559,14 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineOverlapModule.RightRing",
+    "GLCAffineOverlapModule.rightRing_algebraMap",
+    "GLCAffineOverlapModule.RightModule",
+    "GLCAffineOverlapModule.rightMap",
+    "GLCAffineOverlapModule.rightMap_tmul",
+    "GLCAffineOverlapModule.rightEquiv",
+    "GLCAffineOverlapModule.rightEquiv_tmul",
+    "GLCAffineOverlapModule.rightEquiv_symm_tmul",
     "GLCAffineOverlapScheme.cover",
     "GLCAffineOverlapScheme.first",
     "GLCAffineOverlapScheme.second",
