@@ -199,8 +199,11 @@ detects zero for a given module-sheaf section from the tests in
 trivializing charts. [The coadjoint calculation](GLC1TorusAssociated.lean)
 shows that changes of split torus frame act trivially on covectors.
 On a specified trivializing cover, matching covectors therefore glue
-uniquely in the free coordinate sheaf. The geometric bundle comparison
-and identification of the spectral categories remain open.
+uniquely in the free coordinate sheaf.
+[The linear comparison](GLC1TorusComparison.lean) preserves this
+section across framed covers and computes each refined covector by
+restriction. The geometric bundle comparison and identification of the
+spectral categories remain open.
 
 [The affine operator test](GLCAffineOperator.lean) reuses Mathlib's
 étale base change for Kähler differentials to extend derivations uniquely

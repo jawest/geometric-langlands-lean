@@ -8,6 +8,7 @@ cat > "$tmp/Audit.lean" <<'LEAN'
 import GLC1Torus
 import GLC1TorusDescent
 import GLC1TorusAssociated
+import GLC1TorusComparison
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -277,6 +278,22 @@ set_option warningAsError true
 #print axioms GLC1.Torus.TorusAction.Matches
 #print axioms GLC1.Torus.TorusAction.matches_iff
 #print axioms GLC1.Torus.TorusAction.matches_iff_existsUnique
+#print axioms GLC1.Torus.FramedCover
+#print axioms GLC1.Torus.FramedCover.chart
+#print axioms GLC1.Torus.FramedCover.toCharts
+#print axioms GLC1.Torus.FramedCover.toCharts_injective
+#print axioms GLC1.Torus.FramedCover.matches_iff_mem_range
+#print axioms GLC1.Torus.FramedCover.matching
+#print axioms GLC1.Torus.FramedCover.sectionEquiv
+#print axioms GLC1.Torus.FramedCover.sectionEquiv_apply
+#print axioms GLC1.Torus.FramedCover.changeCover
+#print axioms GLC1.Torus.FramedCover.changeCover_sectionEquiv
+#print axioms GLC1.Torus.FramedCover.glue_changeCover
+#print axioms GLC1.Torus.FramedCover.changeCover_self
+#print axioms GLC1.Torus.FramedCover.changeCover_trans
+#print axioms GLC1.Torus.FramedCover.changeCover_refine
+#print axioms GLC1.Torus.FramedCover.reframe
+#print axioms GLC1.Torus.FramedCover.changeCover_reframe
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -809,6 +826,33 @@ example (A : Bool → (Unit → ℚ) →ₗ[ℚ] ℚ) :
       · rfl
       · exact h
     · exact fun v hv => e.eq_symm_apply.mpr (hv false)
+
+def pointCover {I : Type} (i : I) (q : I → T.P.val.obj (op point)) : FramedCover T point where
+  I := I
+  U _ := point
+  f _ := 𝟙 point
+  covers := by
+    have h := Sieve.ofArrows_mk (fun _ : I => point) (fun _ => 𝟙 point) i
+    rw [Sieve.id_mem_iff_eq_top.mp h]
+    exact GrothendieckTopology.top_mem _ _
+  frame := q
+
+-- Refine the +1 frame to both the +1 and −1 frames of the same point.
+def single := pointCover () (fun _ => p false)
+def pair := pointCover false p
+
+-- The unit covector still evaluates to +1 in the second frame.
+example :
+    let A := single.sectionEquiv (fun _ => (1 : ℚ))
+    let B : (Unit → ℚ) →ₗ[ℚ] ℚ := (single.changeCover pair A).val true
+    B (fun _ => 1) = 1 := by
+  intro A B
+  unfold B
+  rw [single.changeCover_refine pair A () true (𝟙 point) (Category.id_comp _)]
+  unfold A
+  rw [single.sectionEquiv_apply, coadjointFrame_restrict]
+  change (LinearEquiv.piRing ℚ ℚ Unit ℚ).symm (fun _ => 1) (fun _ => 1) = 1
+  simp [LinearEquiv.piRing_symm_apply]
 
 end TorusAssociatedSmoke
 
@@ -1530,6 +1574,22 @@ expected = {
     "GLC1.Torus.TorusAction.Matches",
     "GLC1.Torus.TorusAction.matches_iff",
     "GLC1.Torus.TorusAction.matches_iff_existsUnique",
+    "GLC1.Torus.FramedCover",
+    "GLC1.Torus.FramedCover.chart",
+    "GLC1.Torus.FramedCover.toCharts",
+    "GLC1.Torus.FramedCover.toCharts_injective",
+    "GLC1.Torus.FramedCover.matches_iff_mem_range",
+    "GLC1.Torus.FramedCover.matching",
+    "GLC1.Torus.FramedCover.sectionEquiv",
+    "GLC1.Torus.FramedCover.sectionEquiv_apply",
+    "GLC1.Torus.FramedCover.changeCover",
+    "GLC1.Torus.FramedCover.changeCover_sectionEquiv",
+    "GLC1.Torus.FramedCover.glue_changeCover",
+    "GLC1.Torus.FramedCover.changeCover_self",
+    "GLC1.Torus.FramedCover.changeCover_trans",
+    "GLC1.Torus.FramedCover.changeCover_refine",
+    "GLC1.Torus.FramedCover.reframe",
+    "GLC1.Torus.FramedCover.changeCover_reframe",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

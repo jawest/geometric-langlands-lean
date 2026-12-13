@@ -235,6 +235,20 @@ with the linear dual of the tangent coordinates.
 `TorusAction.matches_iff_existsUnique` proves that the coadjoint overlap
 rule holds exactly when the family comes from a unique section of
 `O^ι`. The audit checks two rational frames with transition −1.
+
+[GLC1TorusComparison.lean](GLC1TorusComparison.lean) makes gluing
+linear over `O(X)` for a fixed object `X` of the site. Scalars act on
+each local covector through restriction to its chart. For a framed
+cover `D`, `D.matching` is the submodule defined by the coadjoint
+overlap equations, and `D.sectionEquiv` identifies it with the global
+coordinate sections. The linear comparison `D.changeCover E` preserves
+the glued section and respects identities and composition. Whenever a
+chart of `E` factors through a chart of `D`, `changeCover_refine`
+computes the new covector by restriction along that arrow. Changing
+frames alone leaves every covector unchanged. The regression refines
+one rational frame to two and checks that the unit covector evaluates
+to +1 even in the frame with transition −1.
+
 The cover and its frames are inputs. General torsor descent remains open.
 
 The following geometric steps remain open.
