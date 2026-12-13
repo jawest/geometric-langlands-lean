@@ -19,6 +19,7 @@ import GLC1CompactExtension
 import GLCMappingSimplicialTests
 import GLCMappingMoore
 import GLCMappingHZero
+import GLCMappingHZeroCategory
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -417,6 +418,33 @@ set_option warningAsError true
 #print axioms GLCFoundations.normalizedHomotopyEquiv
 #print axioms GLCFoundations.normalizedHomotopyEquiv_vertex
 #print axioms GLCFoundations.normalizedHomotopyEquiv_naturality
+#print axioms GLCFoundations.normalizedHom
+#print axioms GLCFoundations.mappingClass
+#print axioms GLCFoundations.mappingClass_vertex
+#print axioms GLCFoundations.normalizedHomotopyEquiv_mappingClass
+#print axioms GLCFoundations.normalizedId
+#print axioms GLCFoundations.normalizedComp
+#print axioms GLCFoundations.normalizedHomotopyEquiv_id
+#print axioms GLCFoundations.normalizedHomotopyEquiv_comp
+#print axioms GLCFoundations.normalizedComp_mappingClass
+#print axioms GLCFoundations.normalizedComp_vertex
+#print axioms GLCFoundations.mappingClass_comp_congr
+#print axioms GLCFoundations.normalizedId_comp
+#print axioms GLCFoundations.normalizedComp_id
+#print axioms GLCFoundations.normalizedComp_assoc
+#print axioms GLCFoundations.normalizedComp_action
+#print axioms GLCFoundations.MappingHZero
+#print axioms GLCFoundations.MappingHZero.category
+#print axioms GLCFoundations.MappingHZero.preadditive
+#print axioms GLCFoundations.MappingHZero.linear
+#print axioms GLCFoundations.MappingHZero.comparison
+#print axioms GLCFoundations.MappingHZero.comparison_additive
+#print axioms GLCFoundations.MappingHZero.comparison_linear
+#print axioms GLCFoundations.MappingHZero.comparison_full
+#print axioms GLCFoundations.MappingHZero.comparison_faithful
+#print axioms GLCFoundations.MappingHZero.comparison_essSurj
+#print axioms GLCFoundations.MappingHZero.comparison_isEquivalence
+#print axioms GLCFoundations.MappingHZero.equivalence
 #print axioms GLCFoundations.Moore.basedEdges
 #print axioms GLCFoundations.Moore.edgeClass
 #print axioms GLCFoundations.Moore.edgeClass_surjective
@@ -713,7 +741,7 @@ local notation "Q" => HomotopyCategory.quotient (ModuleCat ℚ) (ComplexShape.up
 
 -- The identity vertex of ℚ[0] gives the identity in the homotopy category
 -- and is detected by its action on cohomology.
-example :
+private theorem identityVertexSmoke :
     let z := vertexClass (mappingModule ℚ U U) ((vertexHomEquiv ℚ U U).symm (𝟙 U))
     normalizedHomotopyEquiv ℚ U U z = 𝟙 ((Q).obj U) ∧ z ≠ 0 := by
   intro z
@@ -730,6 +758,21 @@ example :
     HomologicalComplex.singleObjHomologySelfIso _ 0 (ModuleCat.of ℚ ℚ)
   have h1 : e.inv.hom 1 = 0 := congrArg (fun f => ModuleCat.Hom.hom f (e.inv.hom 1)) he
   exact one_ne_zero (e.symm.toLinearEquiv.injective (h1.trans (map_zero e.symm.toLinearEquiv).symm))
+
+open CategoryTheory.Limits
+
+-- Compose the first inclusion of ℚ[0] into ℚ[0] ⊞ ℚ[0] with each projection.
+example :
+    let i := mappingClass ℚ U (U ⊞ U) biprod.inl
+    let p := mappingClass ℚ (U ⊞ U) U biprod.fst
+    let q := mappingClass ℚ (U ⊞ U) U biprod.snd
+    normalizedComp ℚ U (U ⊞ U) U i p = normalizedId ℚ U ∧
+      normalizedComp ℚ U (U ⊞ U) U i q = 0 ∧
+      normalizedComp ℚ U (U ⊞ U) U i p ≠ normalizedComp ℚ U (U ⊞ U) U i q := by
+  dsimp only
+  rw [normalizedComp_mappingClass, normalizedComp_mappingClass, biprod.inl_fst, biprod.inl_snd,
+    map_zero]
+  exact ⟨rfl, rfl, identityVertexSmoke.2⟩
 
 end MappingHZeroSmoke
 
@@ -1858,6 +1901,33 @@ expected = {
     "GLCFoundations.normalizedHomotopyEquiv",
     "GLCFoundations.normalizedHomotopyEquiv_vertex",
     "GLCFoundations.normalizedHomotopyEquiv_naturality",
+    "GLCFoundations.normalizedHom",
+    "GLCFoundations.mappingClass",
+    "GLCFoundations.mappingClass_vertex",
+    "GLCFoundations.normalizedHomotopyEquiv_mappingClass",
+    "GLCFoundations.normalizedId",
+    "GLCFoundations.normalizedComp",
+    "GLCFoundations.normalizedHomotopyEquiv_id",
+    "GLCFoundations.normalizedHomotopyEquiv_comp",
+    "GLCFoundations.normalizedComp_mappingClass",
+    "GLCFoundations.normalizedComp_vertex",
+    "GLCFoundations.mappingClass_comp_congr",
+    "GLCFoundations.normalizedId_comp",
+    "GLCFoundations.normalizedComp_id",
+    "GLCFoundations.normalizedComp_assoc",
+    "GLCFoundations.normalizedComp_action",
+    "GLCFoundations.MappingHZero",
+    "GLCFoundations.MappingHZero.category",
+    "GLCFoundations.MappingHZero.preadditive",
+    "GLCFoundations.MappingHZero.linear",
+    "GLCFoundations.MappingHZero.comparison",
+    "GLCFoundations.MappingHZero.comparison_additive",
+    "GLCFoundations.MappingHZero.comparison_linear",
+    "GLCFoundations.MappingHZero.comparison_full",
+    "GLCFoundations.MappingHZero.comparison_faithful",
+    "GLCFoundations.MappingHZero.comparison_essSurj",
+    "GLCFoundations.MappingHZero.comparison_isEquivalence",
+    "GLCFoundations.MappingHZero.equivalence",
     "GLCFoundations.Moore.basedEdges",
     "GLCFoundations.Moore.edgeClass",
     "GLCFoundations.Moore.edgeClass_surjective",

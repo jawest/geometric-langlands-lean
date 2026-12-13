@@ -312,6 +312,13 @@ No dependency or toolchain upgrade is required for the former.
    map modulo chain homotopy and commutes with precomposition and
    postcomposition by chain maps. The regression detects the identity
    class of ℚ in degree zero by its action on cohomology.
+   [The normalized H₀ category](GLCMappingHZeroCategory.lean) uses these
+   homology modules as its morphisms. Composition is bilinear and takes
+   any two vertex representatives to the class of their composite chain
+   map. The comparison gives a linear functor and an equivalence with the
+   homotopy category. Over ℚ the regression composes the first inclusion
+   into a binary sum with each projection and distinguishes the identity
+   class from zero.
    These are algebraic comparisons. The identification with
    simplicial-set homotopy groups, coherent composition, a nerve comparison
    and a stable Ind universal property remain open.
