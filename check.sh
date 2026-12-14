@@ -105,6 +105,7 @@ import GLCAffinePullbackNatural
 import GLCSchemeModuleComposition
 import GLCAffinePullbackTower
 import GLCAffinePullbackCoherence
+import GLCAffineReuse
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -198,6 +199,17 @@ set_option warningAsError true
 #print axioms GLCAffinePullbackCoherence.topApply
 #print axioms GLCAffinePullbackCoherence.top_iter
 #print axioms GLCAffinePullbackCoherence.iterated_pull_transpose
+#print axioms GLCAffineReuse.evalGlobal
+#print axioms GLCAffineReuse.evalGlobal_naturality
+#print axioms GLCAffineReuse.hom_ext_of_globalMap
+#print axioms GLCAffineReuse.epi_of_globalMap_surjective
+#print axioms GLCAffineReuse.epi_evalGlobal_tilde
+#print axioms GLCAffineReuse.localized_of_square
+#print axioms GLCAffineReuse.localized_iff_of_square
+#print axioms GLCAffineReuse.moduleOn
+#print axioms GLCAffineReuse.restrictOn
+#print axioms GLCAffineReuse.isoOn
+#print axioms GLCAffineReuse.localizes_basicOpen_iff
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1946,6 +1958,45 @@ example :
   · exact Polynomial.not_isUnit_X
 
 end RankOneHomSmoke
+
+section AffineReuseSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeHomEquiv GLCAffineTildeFunctor GLCAffineReuse
+private abbrev MRES := ModuleCat.of ℤ (ZMod 3)
+private noncomputable def negRES : tilde MRES ⟶ tilde MRES :=
+  (sheafIso (LinearEquiv.neg (R := ℤ) (M := ZMod 3))).hom
+
+-- The actual counit is epi for this nonfree associated sheaf, so its
+-- global-section maps detect equality of the sheaf morphisms.
+example (f : tilde MRES ⟶ tilde MRES) (h : globalMap f = globalMap negRES) :
+    f = negRES := by
+  letI := epi_evalGlobal_tilde MRES
+  exact hom_ext_of_globalMap f negRES h
+
+-- Change the source basis by -1; the negative localization map is still a localization.
+example :
+    let S := Submonoid.powers (Polynomial.X : Polynomial ℚ)
+    let a := LocalizedModule.mkLinearMap S (Polynomial ℚ)
+    IsLocalizedModule S (-a) := by
+  let S := Submonoid.powers (Polynomial.X : Polynomial ℚ)
+  let a := LocalizedModule.mkLinearMap S (Polynomial ℚ)
+  change IsLocalizedModule S (-a)
+  apply localized_of_square S a (-a) (LinearEquiv.neg (R := Polynomial ℚ) (M := Polynomial ℚ))
+    (LinearEquiv.refl (Polynomial ℚ) _)
+  apply LinearMap.ext
+  intro x
+  change a x = -a (-x)
+  rw [map_neg, neg_neg]
+
+-- The statement applies to actual restrictions to D(2) with a nonidentity sheaf isomorphism.
+example :
+    let G := tilde (ModuleCat.of ℚ ℚ)
+    let i : PrimeSpectrum.basicOpen (2 : ℚ) ⟶ (⊤ : (Spec (CommRingCat.of ℚ)).Opens) :=
+      homOfLE le_top
+    IsLocalizedModule (Submonoid.powers (2 : ℚ)) (restrictOn G i) ↔
+      IsLocalizedModule (Submonoid.powers (2 : ℚ)) (restrictOn G i) :=
+  localizes_basicOpen_iff (sheafIso (LinearEquiv.neg (R := ℚ) (M := ℚ))) (2 : ℚ)
+end AffineReuseSmoke
 
 section AffinePullbackCoherenceSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
@@ -3721,6 +3772,17 @@ expected = {
     "GLCAffinePullbackCoherence.topApply",
     "GLCAffinePullbackCoherence.top_iter",
     "GLCAffinePullbackCoherence.iterated_pull_transpose",
+    "GLCAffineReuse.evalGlobal",
+    "GLCAffineReuse.evalGlobal_naturality",
+    "GLCAffineReuse.hom_ext_of_globalMap",
+    "GLCAffineReuse.epi_of_globalMap_surjective",
+    "GLCAffineReuse.epi_evalGlobal_tilde",
+    "GLCAffineReuse.localized_of_square",
+    "GLCAffineReuse.localized_iff_of_square",
+    "GLCAffineReuse.moduleOn",
+    "GLCAffineReuse.restrictOn",
+    "GLCAffineReuse.isoOn",
+    "GLCAffineReuse.localizes_basicOpen_iff",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

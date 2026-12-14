@@ -276,6 +276,14 @@ source-checked, not built on this repository's pin.
    [The iterated transpose](GLCAffinePullbackCoherence.lean) uses
    the pinned composition of adjunctions and records how the two fraction
    maps and the tensor cancellation act in order.
+   [OpenAI Math affine reuse](GLCAffineReuse.lean) ports the cancellation
+   argument of [GlobalSectionsDetectMaps](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/Affine/GlobalSectionsDetectMaps.lean)
+   and the localization transport of [ModuleSquares](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/Localized/ModuleSquares.lean).
+   The former uses the explicit epi counit from our actual affine Hom
+   equivalence; the latter is applied to actual restriction on D(r).
+   The upstream quasi-coherence API is not available at our Mathlib pin,
+   so this imports no new dependency. [Apache-2.0 terms](licenses/openai-math-Apache-2.0.txt)
+   are retained for the port.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

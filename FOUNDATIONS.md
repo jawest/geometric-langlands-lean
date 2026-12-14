@@ -641,6 +641,11 @@ No dependency or toolchain upgrade is required for the former.
    [The iterated transpose](GLCAffinePullbackCoherence.lean) is now
    computed for the actual iterated pullback followed by tensor
    cancellation. Equality with the direct transpose remains to be checked.
+   [The OpenAI Math port](GLCAffineReuse.lean) detects maps on global
+   sections whenever the affine evaluation counit is epi, proves this
+   hypothesis for associated module sheaves, and transports principal-open
+   localization across actual sheaf isomorphisms. It does not assert the
+   localization property for every affine quasi-coherent sheaf yet.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
