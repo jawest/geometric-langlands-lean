@@ -651,6 +651,10 @@ No dependency or toolchain upgrade is required for the former.
    linear transition. On fractions it applies that map to the numerator.
    This supplies the transition on the double overlap; we have not yet
    checked its sheaf-level cocycle on the triple overlap.
+   [The triple overlap](GLCAffineTripleOverlap.lean) is identified with the
+   actual iterated fiber product. Its three pair projections are given by
+   insertion of the unit in the missing tensor slot, and their component
+   identities are checked as scheme morphisms.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

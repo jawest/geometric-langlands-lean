@@ -287,6 +287,9 @@ source-checked, not built on this repository's pin.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) applies
    the actual affine pullback isomorphism to both projections and reuses
    tilde functoriality to lift the checked linear transition.
+   [The triple overlap](GLCAffineTripleOverlap.lean) builds its three
+   face maps from Mathlib's tensor algebra maps and reuses the
+   pushout-to-pullback result for `Spec`.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

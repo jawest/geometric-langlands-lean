@@ -107,6 +107,7 @@ import GLCAffinePullbackTower
 import GLCAffinePullbackCoherence
 import GLCAffineReuse
 import GLCAffineCechSheaf
+import GLCAffineTripleOverlap
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -216,6 +217,24 @@ set_option warningAsError true
 #print axioms GLCAffineCechSheaf.cechSheafIso
 #print axioms GLCAffineCechSheaf.cechSheafIso_conjugate
 #print axioms GLCAffineCechSheaf.cechSheafIso_fraction
+#print axioms GLCAffineTripleOverlap.ring₁₂
+#print axioms GLCAffineTripleOverlap.ring₁₃
+#print axioms GLCAffineTripleOverlap.ring₂₃
+#print axioms GLCAffineTripleOverlap.ring₁₂_tmul
+#print axioms GLCAffineTripleOverlap.ring₁₃_tmul
+#print axioms GLCAffineTripleOverlap.ring₂₃_tmul
+#print axioms GLCAffineTripleOverlap.pair₁₂
+#print axioms GLCAffineTripleOverlap.pair₁₃
+#print axioms GLCAffineTripleOverlap.pair₂₃
+#print axioms GLCAffineTripleOverlap.point₃
+#print axioms GLCAffineTripleOverlap.pair₁₃_first
+#print axioms GLCAffineTripleOverlap.pair₂₃_first
+#print axioms GLCAffineTripleOverlap.pair₁₃_second
+#print axioms GLCAffineTripleOverlap.pair₂₃_second
+#print axioms GLCAffineTripleOverlap.triple_isPullback
+#print axioms GLCAffineTripleOverlap.tripleIso
+#print axioms GLCAffineTripleOverlap.tripleIso_hom_fst
+#print axioms GLCAffineTripleOverlap.tripleIso_hom_snd
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3149,6 +3168,30 @@ example :
 
 end AmitsurIsoSmoke
 
+section AffineTripleOverlapSmoke
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
+open GLCAffineOverlapScheme GLCAffineTripleOverlap
+local notation "BR" => Polynomial ℚ
+
+-- Distinct nonconstant entries check the slot of the unit in each of the three maps.
+example :
+    let x : BR := Polynomial.X
+    ring₁₂ ℚ BR (x ⊗ₜ[ℚ] (x ^ 2)) = (x ⊗ₜ[ℚ] (x ^ 2)) ⊗ₜ[ℚ] (1 : BR) ∧
+    ring₁₃ ℚ BR (x ⊗ₜ[ℚ] (x ^ 2)) = (x ⊗ₜ[ℚ] (1 : BR)) ⊗ₜ[ℚ] (x ^ 2) ∧
+    ring₂₃ ℚ BR (x ⊗ₜ[ℚ] (x ^ 2)) = ((1 : BR) ⊗ₜ[ℚ] x) ⊗ₜ[ℚ] (x ^ 2) := by
+  intro x
+  exact ⟨ring₁₂_tmul ℚ BR x (x^2), ring₁₃_tmul ℚ BR x (x^2), ring₂₃_tmul ℚ BR x (x^2)⟩
+
+-- The third projection is the same from the two overlapping pairs and
+-- from the categorical fiber product.
+example :
+    pair₁₃ ℚ BR ≫ second ℚ BR = (tripleIso ℚ BR).hom ≫ pullback.snd _ _ ∧
+    pair₂₃ ℚ BR ≫ second ℚ BR = (tripleIso ℚ BR).hom ≫ pullback.snd _ _ := by
+  rw [tripleIso_hom_snd]
+  exact ⟨pair₁₃_second ℚ BR, pair₂₃_second ℚ BR⟩
+
+end AffineTripleOverlapSmoke
+
 section AmitsurCoactionSmoke
 open TensorProduct
 local notation "P" => MvPolynomial Unit ℚ
@@ -3817,6 +3860,24 @@ expected = {
     "GLCAffineCechSheaf.cechSheafIso",
     "GLCAffineCechSheaf.cechSheafIso_conjugate",
     "GLCAffineCechSheaf.cechSheafIso_fraction",
+    "GLCAffineTripleOverlap.ring₁₂",
+    "GLCAffineTripleOverlap.ring₁₃",
+    "GLCAffineTripleOverlap.ring₂₃",
+    "GLCAffineTripleOverlap.ring₁₂_tmul",
+    "GLCAffineTripleOverlap.ring₁₃_tmul",
+    "GLCAffineTripleOverlap.ring₂₃_tmul",
+    "GLCAffineTripleOverlap.pair₁₂",
+    "GLCAffineTripleOverlap.pair₁₃",
+    "GLCAffineTripleOverlap.pair₂₃",
+    "GLCAffineTripleOverlap.point₃",
+    "GLCAffineTripleOverlap.pair₁₃_first",
+    "GLCAffineTripleOverlap.pair₂₃_first",
+    "GLCAffineTripleOverlap.pair₁₃_second",
+    "GLCAffineTripleOverlap.pair₂₃_second",
+    "GLCAffineTripleOverlap.triple_isPullback",
+    "GLCAffineTripleOverlap.tripleIso",
+    "GLCAffineTripleOverlap.tripleIso_hom_fst",
+    "GLCAffineTripleOverlap.tripleIso_hom_snd",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
