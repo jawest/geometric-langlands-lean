@@ -628,12 +628,16 @@ No dependency or toolchain upgrade is required for the former.
    affine Hom comparisons and the tensor and sheaf adjunctions. This is
    an ordinary sheaf-of-modules result, not a derived or stack statement.
    [Naturality](GLCAffinePullbackNatural.lean) upgrades the comparison
-   to a natural isomorphism on the entire module category. Compatibility
-   with composition of changes of base ring is a separate coherence step.
+   to a natural isomorphism on the entire module category.
    [Scheme-module composition](GLCSchemeModuleComposition.lean) compares
    direct and iterated pushforward on the same sections and constructs
    the adjoint comparison for pullback, with its transpose formula.
    This supplies the scheme side of the affine composition diagram.
+   [Scalar towers](GLCAffinePullbackTower.lean) identify iterated
+   tensor extension with direct extension, naturally in the module.
+   They also identify the composite affine scheme map and transport
+   the scheme pullback comparison along that equality. Agreement of the
+   resulting sheaf morphisms is the next coherence step.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

@@ -268,6 +268,11 @@ source-checked, not built on this repository's pin.
    uses the pinned pushforward definitions, transport of an adjunction
    on the right, and uniqueness of left adjoints. A section with distinct
    rational coordinates on the inverse image of D(2) is unchanged.
+   [Scalar towers](GLCAffinePullbackTower.lean) use pinned tensor
+   cancellation as a natural isomorphism for the actual tensor functors,
+   and transport the scheme composition comparison along the equality
+   of spectrum maps. Regression tests a module with torsion over the
+   tower ℤ → ℚ → ℚ × ℚ.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

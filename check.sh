@@ -103,6 +103,7 @@ import GLCAffinePushGlobal
 import GLCAffinePullbackHom
 import GLCAffinePullbackNatural
 import GLCSchemeModuleComposition
+import GLCAffinePullbackTower
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -184,6 +185,15 @@ set_option warningAsError true
 #print axioms GLCSchemeModuleComposition.schemeAdj
 #print axioms GLCSchemeModuleComposition.pullCompIso
 #print axioms GLCSchemeModuleComposition.pullCompIso_homEquiv
+#print axioms GLCAffinePullbackTower.pullAlong
+#print axioms GLCAffinePullbackTower.pushAlong
+#print axioms GLCAffinePullbackTower.pullAlong_transpose
+#print axioms GLCAffinePullbackTower.pushAlong_top
+#print axioms GLCAffinePullbackTower.specTower
+#print axioms GLCAffinePullbackTower.cancelTensor
+#print axioms GLCAffinePullbackTower.cancelTensor_tmul
+#print axioms GLCAffinePullbackTower.cancelTensor_natural
+#print axioms GLCAffinePullbackTower.cancelTensorNatIso
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1933,6 +1943,36 @@ example :
 
 end RankOneHomSmoke
 
+section AffinePullbackTowerSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat TensorProduct
+open GLCSchemeModulePullback GLCSchemeModuleComposition GLCAffineTildeFunctor
+open GLCAffineTildeBaseChangeMap GLCAffinePullbackNatural GLCAffinePullbackTower
+private abbrev MPT := ModuleCat.of ℤ (ℤ × ZMod 3)
+local notation "fPT" => Spec.map (CommRingCat.ofHom (algebraMap ℤ ℚ))
+local notation "gPT" => Spec.map (CommRingCat.ofHom (algebraMap ℚ (ℚ × ℚ)))
+
+-- Scalar cancellation sees both coordinates and the nontrivial intermediate scalar.
+example :
+    cancelTensor (S := ℚ) (T := ℚ × ℚ) MPT
+      (((2, 3) : ℚ × ℚ) ⊗ₜ[ℚ] ((1/2 : ℚ) ⊗ₜ[ℤ] ((7, 1) : MPT))) =
+      ((1, 3/2) : ℚ × ℚ) ⊗ₜ[ℤ] ((7, 1) : MPT) := by
+  rw [cancelTensor_tmul]
+  have h : (1/2 : ℚ) • ((2, 3) : ℚ × ℚ) = ((1, 3/2) : ℚ × ℚ) := by
+    ext <;> norm_num
+  rw [h]
+
+private noncomputable def twicePT : MPT ⟶ MPT :=
+  ModuleCat.ofHom (X := MPT) (Y := MPT) ((2 : ℤ) • LinearMap.id)
+
+example :
+    (tensorFunctor ℚ (ℚ × ℚ)).map ((tensorFunctor ℤ ℚ).map twicePT) ≫
+        (cancelTensor (S := ℚ) (T := ℚ × ℚ) MPT).toModuleIso.hom =
+      (cancelTensor (S := ℚ) (T := ℚ × ℚ) MPT).toModuleIso.hom ≫
+        (tensorFunctor ℤ (ℚ × ℚ)).map twicePT :=
+  cancelTensor_natural (S := ℚ) (T := ℚ × ℚ) twicePT
+
+end AffinePullbackTowerSmoke
+
 section SchemeModuleCompositionSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 open GLCSchemeModulePullback GLCSchemeModuleComposition
@@ -3642,6 +3682,15 @@ expected = {
     "GLCSchemeModuleComposition.schemeAdj",
     "GLCSchemeModuleComposition.pullCompIso",
     "GLCSchemeModuleComposition.pullCompIso_homEquiv",
+    "GLCAffinePullbackTower.pullAlong",
+    "GLCAffinePullbackTower.pushAlong",
+    "GLCAffinePullbackTower.pullAlong_transpose",
+    "GLCAffinePullbackTower.pushAlong_top",
+    "GLCAffinePullbackTower.specTower",
+    "GLCAffinePullbackTower.cancelTensor",
+    "GLCAffinePullbackTower.cancelTensor_tmul",
+    "GLCAffinePullbackTower.cancelTensor_natural",
+    "GLCAffinePullbackTower.cancelTensorNatIso",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
