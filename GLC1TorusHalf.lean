@@ -1,0 +1,75 @@
+import GLC1TorusResidue
+
+/-!
+# Inverting the half-residue connection on the punctured line over ℚ
+
+In the frame dX/X the eigenvalue on X^(i-n) is 1/2 − (n − i).
+Divide on the finite support of a numerator after clearing denominators.
+-/
+
+set_option warningAsError true
+
+open GLCAffineOperator Polynomial
+
+namespace GLC1.Torus.PuncturedLine
+
+noncomputable section
+
+local notation "S₀" => AwayX ℚ
+local notation "x₀" => algebraMap ℚ[X] (AwayX ℚ) (X : ℚ[X])
+local notation "u₀" => IsLocalization.Away.invSelf (S := AwayX ℚ) (X : ℚ[X])
+local notation "∇" => residueConnection (1 / 2 : ℚ)
+
+/-- Coefficient of a one-form relative to dX/X. -/
+def logCoeff : Ω[S₀⁄ℚ] →ₗ[ℚ] S₀ :=
+  (LinearMap.mulLeft ℚ x₀).comp ((kaehlerEquiv ℚ).toLinearMap.restrictScalars ℚ)
+
+/-- The monomial criterion at residue n − i gives the derivative term. -/
+theorem half_monomial (i n : ℕ) :
+    logCoeff (∇ (x₀ ^ i * u₀ ^ n)) =
+      (1 / 2 - ((n : ℚ) - i)) • (x₀ ^ i * u₀ ^ n) := by
+  let m := x₀ ^ i * u₀ ^ n
+  have h := (residue_zero_iff_euler ((n : ℚ) - i) m).mp
+    ((residue_monomial_iff _ i n).mpr (by rw [add_comm, sub_add_cancel]))
+  change x₀ * kaehlerEquiv ℚ (∇ m) = _
+  rw [residueConnection_apply, map_add, kaehlerEquiv_D, map_smul, map_smul,
+    kaehlerEquiv_D, derivAwayX_apply_X, smul_eq_mul, smul_eq_mul, mul_one, mul_add,
+    mul_left_comm x₀ m, mul_left_comm x₀, IsLocalization.Away.mul_invSelf, mul_one,
+    eq_neg_of_add_eq_zero_left h, add_comm, ← sub_eq_add_neg, ← mul_sub, ← map_sub,
+    mul_comm, Algebra.smul_def]
+
+/-- A primitive for a form whose logarithmic coefficient is p/X^n. -/
+def halfPrimitive (p : ℚ[X]) (n : ℕ) : S₀ :=
+  ∑ i ∈ p.support, (p.coeff i / (1 / 2 - ((n : ℚ) - i))) • (x₀ ^ i * u₀ ^ n)
+
+theorem halfPrimitive_spec (p : ℚ[X]) (n : ℕ) :
+    logCoeff (∇ (halfPrimitive p n)) = algebraMap ℚ[X] S₀ p * u₀ ^ n := by
+  unfold halfPrimitive
+  rw [map_sum, map_sum]
+  conv_rhs => rw [p.as_sum_support_C_mul_X_pow, map_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  have h : 1 / 2 - ((n : ℚ) - i) ≠ 0 := by
+    apply sub_ne_zero.mpr
+    have hn := (ker_residue_eq_bot_iff _).mp ker_residue_half ((n : ℤ) - i)
+    rw [Int.cast_sub, Int.cast_natCast, Int.cast_natCast] at hn
+    exact Ne.symm hn
+  rw [map_smul, map_smul, half_monomial, smul_smul, div_mul_cancel₀ _ h,
+    Algebra.smul_def, map_mul, map_pow, mul_assoc, IsScalarTower.algebraMap_apply ℚ ℚ[X] S₀]
+  rfl
+
+/-- Every Laurent one-form has a unique Laurent primitive for this connection. -/
+theorem half_bijective : Function.Bijective ∇ := by
+  refine ⟨LinearMap.ker_eq_bot.mp ker_residue_half, ?_⟩
+  intro ω
+  obtain ⟨n, p, hp⟩ := IsLocalization.Away.surj (X : ℚ[X]) (logCoeff ω)
+  refine ⟨halfPrimitive p n, ?_⟩
+  apply (kaehlerEquiv ℚ).injective
+  apply (IsLocalization.Away.algebraMap_isUnit (S := S₀) (X : ℚ[X])).mul_right_inj.mp
+  change logCoeff (∇ (halfPrimitive p n)) = logCoeff ω
+  rw [halfPrimitive_spec, ← hp, mul_assoc, ← mul_pow, IsLocalization.Away.mul_invSelf,
+    one_pow, mul_one]
+
+end
+
+end GLC1.Torus.PuncturedLine

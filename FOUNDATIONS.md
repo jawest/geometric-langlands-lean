@@ -385,6 +385,13 @@ In particular `ker_residue_half` proves vanishing for `r = 1/2` over
 `ℚ`. The audit contrasts the residues 1 and 1/2 on `X⁻¹` and checks
 that `1 + X⁻¹` is horizontal for no rational residue.
 
+[GLC1TorusHalf.lean](GLC1TorusHalf.lean) proves that the connection
+of residue 1/2 over ℚ is bijective onto relative one-forms. Writing
+the form as `(p/X^n) dX/X`, `halfPrimitive` divides each coefficient
+in the finite support of `p` by `i − n + 1/2` at numerator degree `i`.
+No such weight vanishes. The audit checks the primitive `−2 X⁻¹`
+for `X⁻¹ dX/X`.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.

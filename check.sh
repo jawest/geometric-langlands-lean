@@ -15,6 +15,7 @@ import GLC1TorusPunctured
 import GLC1TorusDifferentials
 import GLC1TorusLogarithmic
 import GLC1TorusResidue
+import GLC1TorusHalf
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -641,6 +642,11 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.residue_monomial_iff
 #print axioms GLC1.Torus.PuncturedLine.ker_residue_eq_bot_iff
 #print axioms GLC1.Torus.PuncturedLine.ker_residue_half
+#print axioms GLC1.Torus.PuncturedLine.logCoeff
+#print axioms GLC1.Torus.PuncturedLine.half_monomial
+#print axioms GLC1.Torus.PuncturedLine.halfPrimitive
+#print axioms GLC1.Torus.PuncturedLine.halfPrimitive_spec
+#print axioms GLC1.Torus.PuncturedLine.half_bijective
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1709,6 +1715,22 @@ example (r : ℚ) : residueConnection r (1 + uX) ≠ 0 := by
   norm_num [h₀] at h₁
 
 end TorusResidueSmoke
+
+section TorusHalfSmoke
+open GLC1.Torus.PuncturedLine GLCAffineOperator Polynomial
+
+-- Exponent −1 has weight −1/2. A primitive for X⁻¹ dX/X is −2 X⁻¹.
+example :
+    let u := IsLocalization.Away.invSelf (S := AwayX ℚ) (X : ℚ[X])
+    logCoeff (residueConnection (1 / 2 : ℚ) ((-2 : ℚ) • u)) = u := by
+  intro u
+  have h := half_monomial 0 1
+  simp only [pow_zero, pow_one, one_mul] at h
+  unfold u
+  rw [map_smul, map_smul, h, smul_smul]
+  norm_num
+
+end TorusHalfSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -3614,6 +3636,11 @@ expected = {
     "GLC1.Torus.PuncturedLine.residue_monomial_iff",
     "GLC1.Torus.PuncturedLine.ker_residue_eq_bot_iff",
     "GLC1.Torus.PuncturedLine.ker_residue_half",
+    "GLC1.Torus.PuncturedLine.logCoeff",
+    "GLC1.Torus.PuncturedLine.half_monomial",
+    "GLC1.Torus.PuncturedLine.halfPrimitive",
+    "GLC1.Torus.PuncturedLine.halfPrimitive_spec",
+    "GLC1.Torus.PuncturedLine.half_bijective",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",
