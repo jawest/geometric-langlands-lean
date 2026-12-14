@@ -451,6 +451,14 @@ No dependency or toolchain upgrade is required for the former.
    send a scalar-one edge to scalar six by acting by two and three,
    and exhibit a bounding triangle after postcomposition by the nonzero
    inclusion into the cone of the identity.
+   [Graded composition](GLCMappingProduct.lean) gives a bilinear product
+   Hₘ(F,G) × Hₙ(E,F) → Hₘ₊ₙ(E,G). It uses the shifted comparison in
+   positive degrees and the vertex comparison followed by the inverse
+   zero-shift isomorphism in degree zero. The product is associative,
+   has the identity vertex classes as units and recovers both actions
+   when either degree is zero. The rational regression chooses based
+   edges for two successive shifts of ℚ[0] and proves their classes
+   have nonzero product in H₂.
    These are algebraic comparisons. The identification with
    simplicial-set homotopy groups, coherent composition, a nerve comparison
    and a stable Ind universal property remain open.

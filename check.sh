@@ -27,6 +27,7 @@ import GLCMappingHZero
 import GLCMappingHZeroCategory
 import GLCMappingHOne
 import GLCMappingActions
+import GLCMappingProduct
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -797,6 +798,7 @@ set_option warningAsError true
 #print axioms GLCFoundations.basedEdgeShiftedHom_naturality
 #print axioms GLCFoundations.homotopyShiftClass
 #print axioms GLCFoundations.homotopyShiftClass_map
+#print axioms GLCFoundations.homotopyShiftClassLinear
 #print axioms GLCFoundations.mappingHomology
 #print axioms GLCFoundations.normalizedPre
 #print axioms GLCFoundations.normalizedPost
@@ -824,6 +826,20 @@ set_option warningAsError true
 #print axioms GLCFoundations.normalizedActions_zero
 #print axioms GLCFoundations.normalizedActions_edgeClass
 #print axioms GLCFoundations.normalizedActions_edge_null
+#print axioms GLCFoundations.gradedHomEquiv
+#print axioms GLCFoundations.gradedHomEquiv_succ
+#print axioms GLCFoundations.gradedHomEquiv_mappingClass
+#print axioms GLCFoundations.normalizedProductOfEq
+#print axioms GLCFoundations.normalizedProduct
+#print axioms GLCFoundations.gradedHomEquiv_product_map
+#print axioms GLCFoundations.normalizedProduct_ne_zero_iff
+#print axioms GLCFoundations.exists_basedEdges_product_ne_zero
+#print axioms GLCFoundations.normalizedProduct_assoc
+#print axioms GLCFoundations.normalizedProduct_zero_zero
+#print axioms GLCFoundations.normalizedProduct_zero_right
+#print axioms GLCFoundations.normalizedProduct_zero_left
+#print axioms GLCFoundations.normalizedProduct_id
+#print axioms GLCFoundations.normalizedId_product
 #print axioms GLCFoundations.fieldMappingSimplices
 #print axioms GLCFoundations.fieldMapping_vertex_boundary
 #print axioms GLCFoundations.fieldMappingEdgeScalar
@@ -1272,6 +1288,29 @@ example :
   exact ⟨e, he, normalizedActions_edge_null ℚ (𝟙 U) hb e⟩
 
 end MappingActionsSmoke
+
+section MappingProductSmoke
+open GLCFoundations GLCFoundations.Moore
+
+local notation "U" => unitComplex ℚ
+local notation "V" => (U)⟦(1 : ℤ)⟧
+local notation "W" => (V)⟦(1 : ℤ)⟧
+
+-- Based edges realizing the two inverse shift cancellations have nonzero
+-- product in H₂ of the mapping module from ℚ[0] to its double shift.
+example :
+    ∃ (e : basedEdges (mappingModule ℚ U V)) (d : basedEdges (mappingModule ℚ V W)),
+      normalizedProduct ℚ 1 1 U V W (edgeClass (mappingModule ℚ V W) d)
+        (edgeClass (mappingModule ℚ U V) e) ≠ 0 := by
+  refine exists_basedEdges_product_ne_zero ℚ U V W
+    (shiftShiftNeg U (1 : ℤ)).symm (shiftShiftNeg V (1 : ℤ)).symm ?_
+  intro hid
+  apply identityVertexSmoke.2
+  apply (normalizedHomotopyEquiv ℚ U U).injective
+  rw [map_zero]
+  exact identityVertexSmoke.1.trans hid
+
+end MappingProductSmoke
 
 section AffineStalkSmoke
 open GLCAffineLineStalk ModuleCat AlgebraicGeometry
@@ -3728,6 +3767,7 @@ expected = {
     "GLCFoundations.basedEdgeShiftedHom_naturality",
     "GLCFoundations.homotopyShiftClass",
     "GLCFoundations.homotopyShiftClass_map",
+    "GLCFoundations.homotopyShiftClassLinear",
     "GLCFoundations.mappingHomology",
     "GLCFoundations.normalizedPre",
     "GLCFoundations.normalizedPost",
@@ -3755,6 +3795,20 @@ expected = {
     "GLCFoundations.normalizedActions_zero",
     "GLCFoundations.normalizedActions_edgeClass",
     "GLCFoundations.normalizedActions_edge_null",
+    "GLCFoundations.gradedHomEquiv",
+    "GLCFoundations.gradedHomEquiv_succ",
+    "GLCFoundations.gradedHomEquiv_mappingClass",
+    "GLCFoundations.normalizedProductOfEq",
+    "GLCFoundations.normalizedProduct",
+    "GLCFoundations.gradedHomEquiv_product_map",
+    "GLCFoundations.normalizedProduct_ne_zero_iff",
+    "GLCFoundations.exists_basedEdges_product_ne_zero",
+    "GLCFoundations.normalizedProduct_assoc",
+    "GLCFoundations.normalizedProduct_zero_zero",
+    "GLCFoundations.normalizedProduct_zero_right",
+    "GLCFoundations.normalizedProduct_zero_left",
+    "GLCFoundations.normalizedProduct_id",
+    "GLCFoundations.normalizedId_product",
     "GLCFoundations.fieldMappingSimplices",
     "GLCFoundations.fieldMapping_vertex_boundary",
     "GLCFoundations.fieldMappingEdgeScalar",

@@ -47,7 +47,8 @@ private theorem homotopyShiftClass_comp (i : ℤ) (x : (KQ).obj F ⟶ (KQ).obj G
   rw [← (KQ).map_comp, homotopyShiftClass_map, homotopyShiftClass_map, homotopyShiftClass_map,
     Functor.map_comp, Functor.map_comp]
 
-private def homotopyShiftClassLinear (i : ℤ) (G H : CochainComplex A ℤ) :
+/-- Linear transport of a homotopy class along a shift. -/
+def homotopyShiftClassLinear (i : ℤ) (G H : CochainComplex A ℤ) :
     ((KQ).obj G ⟶ (KQ).obj H) →ₗ[k] ((KQ).obj (G⟦i⟧) ⟶ (KQ).obj (H⟦i⟧)) where
   toFun := homotopyShiftClass i
   map_add' x y := by
