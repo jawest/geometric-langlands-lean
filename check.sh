@@ -66,10 +66,19 @@ import GLCRankOneFiber
 import GLCRankOneOpen
 import GLCRankOneInvariantPairing
 import GLCRankOneUnitCocycle
+import GLCRankOneFrameChange
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneFrameChange.Compatible
+#print axioms GLCRankOneFrameChange.invariantMap
+#print axioms GLCRankOneFrameChange.invariantMap_val
+#print axioms GLCRankOneFrameChange.compatible_inverse
+#print axioms GLCRankOneFrameChange.invariantEquiv
+#print axioms GLCRankOneFrameChange.invariantEquiv_val
+#print axioms GLCRankOneFrameChange.invariantEquiv_symm_val
+#print axioms GLCRankOneFrameChange.recover_invariantMap
 #print axioms GLCRankOneUnitCocycle.collapse
 #print axioms GLCRankOneUnitCocycle.collapse_tmul
 #print axioms GLCRankOneUnitCocycle.collapse_face12
@@ -1423,6 +1432,38 @@ example : (datum ℚ B (frameCocycle unequalFrame)).rho (unequalFrame : B) =
     ((↑unequalFrame⁻¹ : B) ⊗ₜ[ℚ] (unequalFrame : B)) = _
   rw [Algebra.TensorProduct.tmul_mul_tmul, Units.mul_inv, one_mul]
 
+open GLCRankOneFrameChange
+
+private theorem unequalCompatible :
+    Compatible ℚ B (frameCocycle 1) (frameCocycle unequalFrame) (unequalFrame : B) := by
+  change ((unequalFrame : B) ⊗ₜ[ℚ] (1 : B)) *
+    ((↑unequalFrame⁻¹ : B) ⊗ₜ[ℚ] (unequalFrame : B)) =
+    ((1 : B) ⊗ₜ[ℚ] (unequalFrame : B)) * (1 : C)
+  rw [Algebra.TensorProduct.tmul_mul_tmul, Units.mul_inv, one_mul, mul_one]
+
+private noncomputable def trivialGenerator :
+    GLCAmitsurCoaction.invariants ℚ B B (datum ℚ B (frameCocycle 1)) :=
+  ⟨1, by
+    change (datum ℚ B (frameCocycle 1)).rho 1 = (1 : B) ⊗ₜ[ℚ] (1 : B)
+    rw [datum_rho_one]
+    rfl⟩
+
+-- An actual map on the invariant submodules sends 1 to the two unequal coordinates.
+example : (invariantEquiv ℚ B (frameCocycle 1) (frameCocycle unequalFrame)
+    unequalFrame unequalCompatible trivialGenerator).val = ((2, 3) : B) := by
+  rw [invariantEquiv_val]
+  change (1 : B) * (unequalFrame : B) = _
+  rw [one_mul]
+  rfl
+
+example :
+    let e := invariantEquiv ℚ B (frameCocycle 1) (frameCocycle unequalFrame)
+      unequalFrame unequalCompatible
+    (e.symm (e trivialGenerator)).val = (1 : B) := by
+  dsimp only
+  rw [LinearEquiv.symm_apply_apply]
+  rfl
+
 end UnitCocycleSmoke
 
 section InvariantPairingSmoke
@@ -2249,6 +2290,14 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneFrameChange.Compatible",
+    "GLCRankOneFrameChange.invariantMap",
+    "GLCRankOneFrameChange.invariantMap_val",
+    "GLCRankOneFrameChange.compatible_inverse",
+    "GLCRankOneFrameChange.invariantEquiv",
+    "GLCRankOneFrameChange.invariantEquiv_val",
+    "GLCRankOneFrameChange.invariantEquiv_symm_val",
+    "GLCRankOneFrameChange.recover_invariantMap",
     "GLCRankOneUnitCocycle.collapse",
     "GLCRankOneUnitCocycle.collapse_tmul",
     "GLCRankOneUnitCocycle.collapse_face12",

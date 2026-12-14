@@ -454,7 +454,11 @@ No dependency or toolchain upgrade is required for the former.
    a faithfully flat base. The converse recovers the normalized cocycle from
    the coaction and derives invertibility by collapsing the first and
    third positions of the triple overlap. The two constructions are inverse
-   on the fixed free module. Comparison of pullback sheaves remains separate.
+   on the fixed free module. [Frame changes](GLCRankOneFrameChange.lean)
+   send invariant sections to invariant sections by multiplication by a
+   compatible scalar. When it is a unit the map is an isomorphism, and
+   after scalar extension it agrees with multiplication in the chosen
+   coordinates. Comparison of pullback sheaves remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

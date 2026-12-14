@@ -178,7 +178,10 @@ source-checked, not built on this repository's pin.
    tensor-product algebra maps and multiplication to construct the rank-one
    coaction, then reuse the inverse-coaction chart theorem. The converse
    reuses the tensor-product universal property to collapse the triple
-   overlap and obtains the inverse via Mathlib’s factor swap. This starts
+   overlap and obtains the inverse via Mathlib’s factor swap.
+   [Frame changes](GLCRankOneFrameChange.lean) reuse the effective
+   recovery isomorphism to compare the actual multiplication maps after
+   descent and extension. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are
