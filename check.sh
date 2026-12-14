@@ -71,10 +71,22 @@ import GLCRankOneGauge
 import GLCRankOneHom
 import GLCRankOneIso
 import GLCRankOneFramedObject
+import GLCRankOneTensor
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneTensor.product
+#print axioms GLCRankOneTensor.product_coeff
+#print axioms GLCRankOneTensor.invariantProduct
+#print axioms GLCRankOneTensor.invariantProduct_val
+#print axioms GLCRankOneTensor.tensorMap
+#print axioms GLCRankOneTensor.tensorMap_tmul
+#print axioms GLCRankOneTensor.upstairs
+#print axioms GLCRankOneTensor.recover_tensorMap
+#print axioms GLCRankOneTensor.tensorMap_bijective
+#print axioms GLCRankOneTensor.tensorIso
+#print axioms GLCRankOneTensor.tensorIso_tmul
 #print axioms GLCRankOneFramedObject.framedDatum
 #print axioms GLCRankOneFramedObject.framedCocycle
 #print axioms GLCRankOneFramedObject.framedCocycle_datum
@@ -1613,6 +1625,20 @@ example : mixedPoint ((framedCocycle ℚ B ℚ twistedBaseFrame).coeff : C) = 3 
   rw [mixedPoint, Algebra.TensorProduct.lift_tmul]
   norm_num
 
+open GLCRankOneTensor in
+-- The isomorphism of actual base modules multiplies two unequal invariant generators.
+example :
+    let U := reframe ℚ B (frameCocycle 1) unequalFrame
+    let V := reframe ℚ B (frameCocycle 1) secondFrame
+    (tensorIso ℚ B U V
+      (reframeIso ℚ B (frameCocycle 1) unequalFrame trivialGenerator ⊗ₜ[ℚ]
+        reframeIso ℚ B (frameCocycle 1) secondFrame trivialGenerator)).val = ((10, 6) : B) := by
+  dsimp only
+  rw [tensorIso_tmul, invariantProduct_val, reframeIso_val, reframeIso_val]
+  change (((1 : B) * (2, 3)) * ((1 : B) * (5, 2))) = _
+  rw [one_mul, one_mul]
+  ext <;> norm_num
+
 end UnitCocycleSmoke
 
 section InvariantPairingSmoke
@@ -2439,6 +2465,17 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneTensor.product",
+    "GLCRankOneTensor.product_coeff",
+    "GLCRankOneTensor.invariantProduct",
+    "GLCRankOneTensor.invariantProduct_val",
+    "GLCRankOneTensor.tensorMap",
+    "GLCRankOneTensor.tensorMap_tmul",
+    "GLCRankOneTensor.upstairs",
+    "GLCRankOneTensor.recover_tensorMap",
+    "GLCRankOneTensor.tensorMap_bijective",
+    "GLCRankOneTensor.tensorIso",
+    "GLCRankOneTensor.tensorIso_tmul",
     "GLCRankOneFramedObject.framedDatum",
     "GLCRankOneFramedObject.framedCocycle",
     "GLCRankOneFramedObject.framedCocycle_datum",

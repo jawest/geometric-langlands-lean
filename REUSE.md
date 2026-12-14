@@ -190,7 +190,9 @@ source-checked, not built on this repository's pin.
    use the scalar of the actual inverse map for the inverse unit and the
    unit frame-action formula to identify the gauge orbit. [Framed objects](GLCRankOneFramedObject.lean)
    reuse canonical Amitsur recovery and the coaction/cocycle equivalence
-   to obtain an actual cocycle from a chosen frame. This starts
+   to obtain an actual cocycle from a chosen frame. [Tensor products](GLCRankOneTensor.lean)
+   reuse the tensor comparison for extension of scalars and the faithful
+   reflection of bijectivity to obtain an actual tensor isomorphism. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are
