@@ -832,6 +832,7 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.residuePrimitive
 #print axioms GLC1.Torus.PuncturedLine.residuePrimitive_spec
 #print axioms GLC1.Torus.PuncturedLine.residue_bijective_of_nonintegral
+#print axioms GLC1.Torus.PuncturedLine.residue_bijective_iff
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -4628,6 +4629,7 @@ expected = {
     "GLC1.Torus.PuncturedLine.residuePrimitive",
     "GLC1.Torus.PuncturedLine.residuePrimitive_spec",
     "GLC1.Torus.PuncturedLine.residue_bijective_of_nonintegral",
+    "GLC1.Torus.PuncturedLine.residue_bijective_iff",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

@@ -90,6 +90,12 @@ theorem residue_bijective_of_nonintegral (r : ℚ) (hr : ∀ z : ℤ, (z : ℚ) 
   rw [Int.cast_sub, Int.cast_natCast, Int.cast_natCast] at hn
   exact Ne.symm hn
 
+/-- The Laurent connection is bijective precisely at nonintegral residue. -/
+theorem residue_bijective_iff (r : ℚ) :
+    Function.Bijective (residueConnection r) ↔ ∀ z : ℤ, (z : ℚ) ≠ r :=
+  ⟨fun h => (ker_residue_eq_bot_iff r).mp (LinearMap.ker_eq_bot.mpr h.1),
+    residue_bijective_of_nonintegral r⟩
+
 theorem half_bijective : Function.Bijective ∇ :=
   residue_bijective_of_nonintegral (1 / 2) ((ker_residue_eq_bot_iff _).mp ker_residue_half)
 
