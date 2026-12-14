@@ -179,6 +179,23 @@ def vertexHomEquiv (F G : CochainComplex A ℤ) :
     rw [vertexMap_ofHom]
     exact hx
 
+/-- A map of full Hom complexes acts on vertices by its degree-zero component
+when its truncation agrees with the normalized simplicial map. -/
+theorem vertexHomEquiv_of_chainMap
+    (g : linearHomComplex k F G ⟶ linearHomComplex k E H)
+    (f : mappingModule k F G ⟶ mappingModule k E H)
+    (h : Abelian.DoldKan.N.map f ≫ ((simplicialMappingNormalization k).app
+        (Opposite.op E, H)).hom =
+      ((simplicialMappingNormalization k).app (Opposite.op F, G)).hom ≫
+        HomologicalComplex.truncLE'Map g embeddingDownNat)
+    (x : (mappingModule k F G) _⦋0⦌) :
+    Cochain.ofHom (vertexHomEquiv k E H ((f.app (Opposite.op (SimplexCategory.mk 0))).hom x)) =
+      (g.f 0).hom (Cochain.ofHom (vertexHomEquiv k F G x)) := by
+  have q := vertexCochain_natural (normalization k F G) (normalization k E H) f g h
+  change Cochain.ofHom (vertexMap k E H _) = (g.f 0).hom (Cochain.ofHom (vertexMap k F G x))
+  rw [vertexMap_ofHom, vertexMap_ofHom]
+  exact congrArg (fun a => ModuleCat.Hom.hom a x) q
+
 theorem vertexHomEquiv_naturality (a : E ⟶ F) (b : G ⟶ H) (x : (mappingModule k F G) _⦋0⦌) :
     vertexHomEquiv k E H ((((simplicialMapping k).map (a.op, b)).app
       (Opposite.op (SimplexCategory.mk 0))).hom x) =

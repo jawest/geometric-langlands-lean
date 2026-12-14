@@ -744,6 +744,7 @@ set_option warningAsError true
 #print axioms GLCFoundations.mappingModule
 #print axioms GLCFoundations.vertexHomEquiv
 #print axioms GLCFoundations.vertexHomEquiv_naturality
+#print axioms GLCFoundations.vertexHomEquiv_of_chainMap
 #print axioms GLCFoundations.vertexClass_eq_iff_homotopy
 #print axioms GLCFoundations.normalizedHomotopyEquiv
 #print axioms GLCFoundations.normalizedHomotopyEquiv_vertex
@@ -1024,6 +1025,10 @@ set_option warningAsError true
 #print axioms GLCFoundations.linearHomHZeroEquiv_precompose
 #print axioms GLCFoundations.sourceConeBoundary
 #print axioms GLCFoundations.sourceConeHomotopy_exact
+#print axioms GLCFoundations.linearHomHZeroEquiv_map
+#print axioms GLCFoundations.sourceConeBoundary_naturality
+#print axioms GLCFoundations.sourceConeBoundary_triangle
+#print axioms GLCFoundations.sourceConeBoundary_triangleh
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -2892,31 +2897,45 @@ example :
       ← Category.comp_id ((mappingCone.inr (𝟙 W)).f 0), h0, comp_zero, zero_comp]
   exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun f => f.hom (1 : ℚ)) hz)
 
--- For the zero map on the degree-zero rational line the identity
--- has a nonzero boundary which restricts to zero on the right summand.
+-- On the rational line the boundary of the identity differs from
+-- the standard triangle arrow. Acting by −𝟙 reverses the sign.
 open CategoryTheory.Limits in
 example :
     let U := unitComplex ℚ
     let f : U ⟶ U := 0
     let Q := HomotopyCategory.quotient (ModuleCat ℚ) (ComplexShape.up ℤ)
     let z := sourceConeBoundary ℚ U f (Q.map (𝟙 U))
-    z ≠ 0 ∧ Q.map (mappingCone.inr f) ≫ z = 0 := by
-  intro U f Q z
+    let d := Q.map (mappingCone.triangle f).mor₃
+    z ≠ 0 ∧ Q.map (mappingCone.inr f) ≫ z = 0 ∧ z = -d ∧ z ≠ d ∧
+      z ≫ homotopyShiftClass 1 (Q.map (-𝟙 U)) = d := by
+  intro U f Q z d
   obtain ⟨h₁, h₂, _⟩ := sourceConeHomotopy_exact ℚ U f
-  refine ⟨?_, (h₂ z).mpr ⟨Q.map (𝟙 U), rfl⟩⟩
-  intro hz
-  obtain ⟨y, hy⟩ := (h₁ (Q.map (𝟙 U))).mp hz
-  change Q.map (0 : U ⟶ U) ≫ y = Q.map (𝟙 U) at hy
-  rw [Q.map_zero, zero_comp] at hy
-  have hc := HomotopyCategory.homotopyOfEq (𝟙 U) (0 : U ⟶ U)
-    (hy.symm.trans (Q.map_zero _ _).symm)
-  have h := hc.homologyMap_eq 0
-  rw [HomologicalComplex.homologyMap_id, HomologicalComplex.homologyMap_zero] at h
-  let e : U.homology 0 ≅ ModuleCat.of ℚ ℚ :=
-    HomologicalComplex.singleObjHomologySelfIso _ 0 (ModuleCat.of ℚ ℚ)
-  have he : 𝟙 (ModuleCat.of ℚ ℚ) = 0 := by
-    rw [← e.inv_hom_id, ← Category.id_comp e.hom, h, zero_comp, comp_zero]
-  exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun g => g.hom (1 : ℚ)) he)
+  have hn : z ≠ 0 := by
+    intro hz
+    obtain ⟨y, hy⟩ := (h₁ (Q.map (𝟙 U))).mp hz
+    change Q.map (0 : U ⟶ U) ≫ y = Q.map (𝟙 U) at hy
+    rw [Q.map_zero, zero_comp] at hy
+    have hc := HomotopyCategory.homotopyOfEq (𝟙 U) (0 : U ⟶ U)
+      (hy.symm.trans (Q.map_zero _ _).symm)
+    have h := hc.homologyMap_eq 0
+    rw [HomologicalComplex.homologyMap_id, HomologicalComplex.homologyMap_zero] at h
+    let e : U.homology 0 ≅ ModuleCat.of ℚ ℚ :=
+      HomologicalComplex.singleObjHomologySelfIso _ 0 (ModuleCat.of ℚ ℚ)
+    have he : 𝟙 (ModuleCat.of ℚ ℚ) = 0 := by
+      rw [← e.inv_hom_id, ← Category.id_comp e.hom, h, zero_comp, comp_zero]
+    exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun g => g.hom (1 : ℚ)) he)
+  have hs : z = -d := by
+    have h := sourceConeBoundary_triangle ℚ U f (Q.map (𝟙 U))
+    rw [homotopyShiftClass_map, (CategoryTheory.shiftFunctor _ (1 : ℤ)).map_id U,
+      Q.map_id (U⟦(1 : ℤ)⟧)] at h
+    exact h.trans (congrArg Neg.neg (Category.comp_id d))
+  refine ⟨hn, (h₂ z).mpr ⟨Q.map (𝟙 U), rfl⟩, hs, ?_, ?_⟩
+  · intro he
+    exact hn ((neg_eq_self ℚ _).mp (by rw [he]; exact hs.symm.trans he))
+  · have h := sourceConeBoundary_naturality ℚ U f (Q.map (𝟙 U)) (Q.map (-𝟙 U))
+    rw [← h, ← Q.map_comp, Category.id_comp, Q.map_neg, map_neg]
+    change -z = d
+    rw [hs, neg_neg]
 
 end ConeSmoke
 
@@ -3656,6 +3675,7 @@ expected = {
     "GLCFoundations.mappingModule",
     "GLCFoundations.vertexHomEquiv",
     "GLCFoundations.vertexHomEquiv_naturality",
+    "GLCFoundations.vertexHomEquiv_of_chainMap",
     "GLCFoundations.vertexClass_eq_iff_homotopy",
     "GLCFoundations.normalizedHomotopyEquiv",
     "GLCFoundations.normalizedHomotopyEquiv_vertex",
@@ -3936,6 +3956,10 @@ expected = {
     "GLCFoundations.linearHomHZeroEquiv_precompose",
     "GLCFoundations.sourceConeBoundary",
     "GLCFoundations.sourceConeHomotopy_exact",
+    "GLCFoundations.linearHomHZeroEquiv_map",
+    "GLCFoundations.sourceConeBoundary_naturality",
+    "GLCFoundations.sourceConeBoundary_triangle",
+    "GLCFoundations.sourceConeBoundary_triangleh",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

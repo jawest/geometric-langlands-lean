@@ -1,5 +1,5 @@
 import GLCDgSourceCone
-import GLCMappingHOne
+import GLCMappingActions
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor
 
@@ -10,6 +10,8 @@ For a fixed target K, take degree-zero homology of the cone triangle
 of precomposition and its first two rotations. Signed source coordinates
 identify the middle term with maps out of the source cone into K[1].
 Replacing K by any shift gives consecutive terms in every degree.
+The boundary is natural in the target. With binary biproducts it is
+minus the standard triangle map followed by the shifted input.
 -/
 
 open CategoryTheory CategoryTheory.Pretriangulated HomologicalComplex
@@ -195,5 +197,168 @@ theorem sourceConeHomotopy_exact :
       (negShiftedClasses k K G) h₂ (boundary_apply k K φ) (restriction_apply k K φ)
   · exact transferExact (coneClasses k K φ) (negShiftedClasses k K G)
       (shiftedClasses k K F) h₃ (restriction_apply k K φ) (rotation_apply k K φ)
+
+section Boundary
+
+section Representatives
+
+variable {E H : CochainComplex A ℤ} (g : linearHomComplex k F G ⟶ linearHomComplex k E H)
+
+private theorem normalization_square :
+    ∃ f : mappingModule k F G ⟶ mappingModule k E H,
+      Abelian.DoldKan.N.map f ≫ ((simplicialMappingNormalization k).app
+        (Opposite.op E, H)).hom =
+      ((simplicialMappingNormalization k).app (Opposite.op F, G)).hom ≫
+        truncLE'Map g embeddingDownNat := by
+  let D := Abelian.DoldKan.equivalence (A := ModuleCat.{u} k)
+  let u := (simplicialMappingNormalization k).app (Opposite.op F, G)
+  let v := (simplicialMappingNormalization k).app (Opposite.op E, H)
+  obtain ⟨f, hf⟩ := D.functor.map_surjective (X := mappingModule k F G)
+    (Y := mappingModule k E H) (u.hom ≫ truncLE'Map g embeddingDownNat ≫ v.inv)
+  refine ⟨f, ?_⟩
+  change D.functor.map f ≫ v.hom = u.hom ≫ truncLE'Map g embeddingDownNat
+  rw [hf, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+
+private theorem comparison_square (f : mappingModule k F G ⟶ mappingModule k E H)
+    (h : Abelian.DoldKan.N.map f ≫ ((simplicialMappingNormalization k).app
+        (Opposite.op E, H)).hom =
+      ((simplicialMappingNormalization k).app (Opposite.op F, G)).hom ≫
+        truncLE'Map g embeddingDownNat) :
+    homologyMap (Abelian.DoldKan.N.map f) 0 ≫ (simplicialMappingHomologyIso k E H 0).hom =
+      (simplicialMappingHomologyIso k F G 0).hom ≫ homologyMap g 0 := by
+  let u := (simplicialMappingNormalization k).app (Opposite.op F, G)
+  let v := (simplicialMappingNormalization k).app (Opposite.op E, H)
+  change homologyMap (Abelian.DoldKan.N.map f) 0 ≫ homologyMap v.hom 0 ≫
+      (goodTruncationHomologyIso (linearHomComplex k E H) 0).hom =
+    (homologyMap u.hom 0 ≫ (goodTruncationHomologyIso (linearHomComplex k F G) 0).hom) ≫ _
+  rw [← Category.assoc, ← homologyMap_comp, h, homologyMap_comp, Category.assoc,
+    goodTruncationHomologyIso_naturality, Category.assoc]
+  rfl
+
+private theorem normalized_map (f : mappingModule k F G ⟶ mappingModule k E H)
+    (h : Abelian.DoldKan.N.map f ≫ ((simplicialMappingNormalization k).app
+        (Opposite.op E, H)).hom =
+      ((simplicialMappingNormalization k).app (Opposite.op F, G)).hom ≫
+        truncLE'Map g embeddingDownNat)
+    (a : F ⟶ G) (b : E ⟶ H)
+    (hab : (g.f 0).hom (Cochain.ofHom a) = Cochain.ofHom b) :
+    normalizedHomotopyEquiv k E H ((homologyMap (Abelian.DoldKan.N.map f) 0).hom
+      ((normalizedHomotopyEquiv k F G).symm ((Q).map a))) = (Q).map b := by
+  obtain ⟨x, rfl⟩ := (vertexHomEquiv k F G).surjective a
+  have hb := Cochain.ofHom_injective ((vertexHomEquiv_of_chainMap k g f h x).trans hab)
+  rw [← normalizedHomotopyEquiv_vertex, LinearEquiv.symm_apply_apply,
+    Moore.vertexClass_naturality, normalizedHomotopyEquiv_vertex, hb]
+
+private theorem transport_square {X X' Y Y' : ModuleCat.{u} k}
+    (u : X ≅ X') (v : Y ≅ Y') (p : X ⟶ Y) (q : X' ⟶ Y')
+    (h : p ≫ v.hom = u.hom ≫ q) (x : X) :
+    v.symm.toLinearEquiv (q.hom (u.symm.toLinearEquiv.symm x)) = p.hom x := by
+  have e : u.hom ≫ q ≫ v.inv = p := by
+    rw [← Category.assoc, ← h, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  exact congrArg (fun m => m.hom x) e
+
+/-- On H⁰ a chain map between full mapping complexes sends the class of
+a representative to the class of its degree-zero image. -/
+theorem linearHomHZeroEquiv_map (a : F ⟶ G) (b : E ⟶ H)
+    (hab : (g.f 0).hom (Cochain.ofHom a) = Cochain.ofHom b) :
+    linearHomHZeroEquiv k H E ((homologyMap g 0).hom
+      ((linearHomHZeroEquiv k G F).symm ((Q).map a))) = (Q).map b := by
+  obtain ⟨f, h⟩ := normalization_square k g
+  have q := transport_square k (simplicialMappingHomologyIso k F G 0)
+    (simplicialMappingHomologyIso k E H 0) (homologyMap (Abelian.DoldKan.N.map f) 0)
+    (homologyMap g 0) (comparison_square k g f h) ((normalizedHomotopyEquiv k F G).symm ((Q).map a))
+  exact (congrArg (normalizedHomotopyEquiv k E H) q).trans (normalized_map k g f h a b hab)
+
+end Representatives
+
+/-- The positive first projection to the suspended source. -/
+private def coneProjection : mappingCone φ ⟶ F⟦(1 : ℤ)⟧ :=
+  Cocycle.homOf ((mappingCone.fst φ).rightShift 1 0 (zero_add 1))
+
+private def coneBoundaryChain :
+    linearHomComplex k F K ⟶ linearHomComplex k (mappingCone φ) (K⟦(1 : ℤ)⟧) :=
+  mappingCone.inr P ≫ (linearHomSourceConeSuspIso k K φ).inv ≫
+    (linearHomTargetShiftIso k (mappingCone φ) K 1).hom
+
+private theorem coneBoundaryChain_apply (a : F ⟶ K) :
+    ((coneBoundaryChain k K φ).f 0).hom (Cochain.ofHom a) =
+      Cochain.ofHom (coneProjection φ ≫ a⟦(1 : ℤ)⟧') := by
+  have hc : moduleConeCoords k P 0 (((mappingCone.inr P).f 0).hom (Cochain.ofHom a)) =
+      (0, Cochain.ofHom a) := by
+    apply (moduleConeCoords k P 0).symm.injective
+    rw [LinearEquiv.symm_apply_apply]
+    change _ = ((mappingCone.inl P).v 1 0 (by decide)).hom 0 +
+      ((mappingCone.inr P).f 0).hom (Cochain.ofHom a)
+    rw [map_zero, zero_add]
+  change ((linearHomSourceConeCoords k K φ 0).symm
+    (moduleConeCoords k P 0 (((mappingCone.inr P).f 0).hom (Cochain.ofHom a)))).rightShift
+      1 0 rfl = _
+  rw [hc]
+  change (mappingCone.descCochain φ ((0 : ℤ).negOnePow • Cochain.ofHom a)
+    (0 : Cochain G K 1) rfl).rightShift 1 0 rfl = _
+  rw [Int.negOnePow_zero, one_smul, mappingCone.descCochain, Cochain.comp_zero, add_zero]
+  apply Cochain.ext₀
+  intro p
+  rw [Cochain.rightShift_v _ 1 0 rfl p p (add_zero p) (p + 1) rfl,
+    Cochain.comp_v _ _ _ p (p + 1) (p + 1) rfl (add_zero _), Cochain.ofHom_v, Cochain.ofHom_v,
+    HomologicalComplex.comp_f]
+  change _ = ((mappingCone.fst φ).1.rightShift 1 0 (zero_add 1)).v p p (add_zero p) ≫ a.f (p + 1)
+  rw [Cochain.rightShift_v _ 1 0 _ p p (add_zero p) (p + 1) rfl]
+  simp only [shiftFunctorObjXIso, XIsoOfEq_rfl, Iso.refl_inv, Category.comp_id]
+
+private theorem coneProjection_eq [Limits.HasBinaryBiproducts A] (ψ : F ⟶ G) :
+    coneProjection ψ = -(mappingCone.triangle ψ).mor₃ := by
+  ext1 i
+  change ((mappingCone.fst ψ).1.rightShift 1 0 (zero_add 1)).v i i (add_zero i) =
+    -((-(mappingCone.fst ψ).1).rightShift 1 0 (zero_add 1)).v i i (add_zero i)
+  rw [Cochain.rightShift_neg, Cochain.neg_v, neg_neg]
+
+private theorem boundary_projection (x : (Q).obj F ⟶ (Q).obj K) :
+    sourceConeBoundary k K φ x = (Q).map (coneProjection φ) ≫ homotopyShiftClass 1 x := by
+  obtain ⟨a, rfl⟩ := (Q).map_surjective x
+  rw [homotopyShiftClass_map, ← (Q).map_comp]
+  have h := linearHomHZeroEquiv_map k (coneBoundaryChain k K φ) a
+    (coneProjection φ ≫ a⟦(1 : ℤ)⟧') (coneBoundaryChain_apply k K φ a)
+  rw [coneBoundaryChain, homologyMap_comp, homologyMap_comp] at h
+  exact h
+
+/-- The connecting map commutes with every target morphism in the
+homotopy category. On its codomain the target morphism is suspended. -/
+theorem sourceConeBoundary_naturality {L : CochainComplex A ℤ}
+    (x : (Q).obj F ⟶ (Q).obj K) (y : (Q).obj K ⟶ (Q).obj L) :
+    sourceConeBoundary k L φ (x ≫ y) =
+      sourceConeBoundary k K φ x ≫ homotopyShiftClass 1 y := by
+  rw [boundary_projection, boundary_projection, Category.assoc]
+  unfold homotopyShiftClass
+  rw [Functor.map_comp, Category.assoc, Category.assoc, Category.assoc,
+    Iso.inv_hom_id_app_assoc]
+
+section Standard
+
+variable [Limits.HasBinaryBiproducts A] (ψ : F ⟶ G)
+
+/-- The signed boundary is minus the standard cone connecting map
+followed by the suspension of the input class. -/
+theorem sourceConeBoundary_triangle (x : (Q).obj F ⟶ (Q).obj K) :
+    sourceConeBoundary k K ψ x =
+      -((Q).map (mappingCone.triangle ψ).mor₃ ≫ homotopyShiftClass 1 x) := by
+  rw [boundary_projection, coneProjection_eq, Functor.map_neg, Preadditive.neg_comp]
+
+/-- The same comparison with the third arrow of the distinguished triangle,
+using the shift comparison of the homotopy quotient on the target. -/
+theorem sourceConeBoundary_triangleh (x : (Q).obj F ⟶ (Q).obj K) :
+    sourceConeBoundary k K ψ x ≫ ((Q).commShiftIso (1 : ℤ)).hom.app K =
+      -((mappingCone.triangleh ψ).mor₃ ≫ x⟦(1 : ℤ)⟧') := by
+  rw [sourceConeBoundary_triangle, Preadditive.neg_comp, homotopyShiftClass,
+    Category.assoc, Category.assoc, Category.assoc, Iso.inv_hom_id_app]
+  simp only [Functor.comp_obj, Category.comp_id]
+  change _ = -(((Q).map (mappingCone.triangle ψ).mor₃ ≫
+    ((Q).commShiftIso (1 : ℤ)).hom.app F) ≫ x⟦(1 : ℤ)⟧')
+  rw [Category.assoc]
+  rfl
+
+end Standard
+
+end Boundary
 
 end GLCFoundations

@@ -183,9 +183,16 @@ DG or geometric hypotheses of either part.
    Mathlib's third triangle map becomes minus restriction along the cone
    inclusion. The next rotation also negates its last arrow, so changing
    the sign of the identification at `[G,K[1]]` gives ordinary
-   precomposition on both sides. For the zero endomorphism of the
-   rational line in degree zero, the identity has nonzero boundary
-   and that boundary restricts to zero.
+   precomposition on both sides.
+   The boundary satisfies `∂(x ≫ y) = ∂(x) ≫ y[1]` for every homotopy
+   class of target maps `y`. On chain maps the cone comparison gives the
+   positive first projection followed by the shifted representative.
+   With binary biproducts, Mathlib's third triangle arrow `δ` is the
+   negative projection, hence `∂(x) = −(δ ≫ x[1])` after identifying
+   the quotient of a shift with the shift of the quotient. For the zero
+   endomorphism of the rational line in degree zero, the identity has
+   nonzero boundary distinct from `δ`. It restricts to zero on the right
+   summand, and postcomposition by the shifted negative identity gives `δ`.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy

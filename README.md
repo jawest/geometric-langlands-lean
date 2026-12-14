@@ -208,6 +208,8 @@ test gives an inverse chain map and both inverse homotopies.
 `[G,K] → [F,K] → [Cone(φ),K[1]] → [G,K[1]] → [F,K[1]]`.
 Here brackets denote maps modulo chain homotopy. The construction uses
 the signed cone over a field and permits any shift of `K`.
+The boundary is natural in the target. With binary biproducts it sends
+`x` to `−(δ ≫ x[1])`, where `δ` is Mathlib's third cone triangle arrow.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a
