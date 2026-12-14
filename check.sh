@@ -12,6 +12,7 @@ import GLC1TorusComparison
 import GLC1TorusRestriction
 import GLC1TorusHorizontal
 import GLC1TorusPunctured
+import GLC1TorusDifferentials
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -524,6 +525,19 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.horizontalEval
 #print axioms GLC1.Torus.PuncturedLine.eval_zero_iff
 #print axioms GLC1.Torus.PuncturedLine.chevalley_at_iff
+#print axioms GLC1.Torus.PuncturedLine.derivation_ext
+#print axioms GLC1.Torus.PuncturedLine.kaehlerEquiv
+#print axioms GLC1.Torus.PuncturedLine.kaehlerEquiv_D
+#print axioms GLC1.Torus.PuncturedLine.kaehlerEquiv_symm
+#print axioms GLC1.Torus.PuncturedLine.existsUnique_smul_dX
+#print axioms GLC1.Torus.PuncturedLine.span_dX
+#print axioms GLC1.Torus.PuncturedLine.D_eq_smul_dX
+#print axioms GLC1.Torus.PuncturedLine.D_eq_zero_iff
+#print axioms GLC1.Torus.PuncturedLine.D_invX
+#print axioms GLC1.Torus.PuncturedLine.connection
+#print axioms GLC1.Torus.PuncturedLine.connection_zero_iff
+#print axioms GLC1.Torus.PuncturedLine.D_zero_iff_constant
+#print axioms GLC1.Torus.PuncturedLine.chevalley_of_connection_eq_zero
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1387,6 +1401,28 @@ example :
 example (s : Bool → AwayX ℚ) (hs : coordinateDerivative ℚ Bool s = 0) :
     (fun i => evalAt (2 : ℚ) (by decide) (s i)) = 0 ↔ s = 0 :=
   eval_zero_iff _ _ s hs
+
+-- X − X⁻¹ vanishes at 1, but its differential has coefficient 2 there.
+open KaehlerDifferential in
+example :
+    let x := algebraMap ℚ[X] (AwayX ℚ) X
+    let f := x - uX
+    let d := D ℚ (AwayX ℚ)
+    evalAt 1 one_ne_zero f = 0 ∧ d f = (1 + uX ^ 2) • d x ∧
+      evalAt 1 one_ne_zero (kaehlerEquiv ℚ (d f)) = 2 ∧ d f ≠ 0 := by
+  intro x f d
+  have hf : d f = (1 + uX ^ 2) • d x := by
+    have hu : d uX = -(uX ^ 2) • d x := D_invX ℚ
+    rw [show f = x - uX from rfl, map_sub, hu, neg_smul, sub_neg_eq_add, add_smul, one_smul]
+  have he : evalAt 1 one_ne_zero (kaehlerEquiv ℚ (d f)) = 2 := by
+    rw [hf, map_smul]
+    have hx : kaehlerEquiv ℚ (d x) = 1 :=
+      (kaehlerEquiv_D x).trans (derivAwayX_apply_X ℚ)
+    simp [hx, evalAt_invX, one_add_one_eq_two]
+  refine ⟨by simp [f, x, evalAt_polynomial, evalAt_invX], hf, he, ?_⟩
+  intro hz
+  rw [hz, map_zero, map_zero] at he
+  exact (by decide : (0 : ℚ) ≠ 2) he
 
 end TorusPuncturedSmoke
 
@@ -2943,6 +2979,19 @@ expected = {
     "GLC1.Torus.PuncturedLine.horizontalEval",
     "GLC1.Torus.PuncturedLine.eval_zero_iff",
     "GLC1.Torus.PuncturedLine.chevalley_at_iff",
+    "GLC1.Torus.PuncturedLine.derivation_ext",
+    "GLC1.Torus.PuncturedLine.kaehlerEquiv",
+    "GLC1.Torus.PuncturedLine.kaehlerEquiv_D",
+    "GLC1.Torus.PuncturedLine.kaehlerEquiv_symm",
+    "GLC1.Torus.PuncturedLine.existsUnique_smul_dX",
+    "GLC1.Torus.PuncturedLine.span_dX",
+    "GLC1.Torus.PuncturedLine.D_eq_smul_dX",
+    "GLC1.Torus.PuncturedLine.D_eq_zero_iff",
+    "GLC1.Torus.PuncturedLine.D_invX",
+    "GLC1.Torus.PuncturedLine.connection",
+    "GLC1.Torus.PuncturedLine.connection_zero_iff",
+    "GLC1.Torus.PuncturedLine.D_zero_iff_constant",
+    "GLC1.Torus.PuncturedLine.chevalley_of_connection_eq_zero",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

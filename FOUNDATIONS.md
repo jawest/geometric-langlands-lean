@@ -327,6 +327,19 @@ detects zero among horizontal covectors. The audit proves that
 `X⁻¹` is outside the polynomial image and has nonzero derivative.
 In particular `X⁻¹ − 1` vanishes at 1 without being horizontal.
 
+[GLC1TorusDifferentials.lean](GLC1TorusDifferentials.lean) compares
+this coordinate test with the full relative Kähler differential.
+For any commutative ring `k` and `S = k[X, X⁻¹]`, a derivation into
+an `S`-module is determined by its value on `X`. Clearing denominators
+reduces this assertion to the polynomial case. Hence contraction with
+`derivAwayX` gives an `S`-linear equivalence from `Ω[S⁄k]` to `S`,
+with inverse `a ↦ a • dX`. In particular `ds = 0` exactly when
+`derivAwayX k s = 0`. Over a characteristic-zero field this transfers
+the single-point Chevalley test to the trivial connection on the
+punctured line. The inverse Leibniz rule gives `d(X⁻¹) = −X⁻² dX`.
+The audit checks that `X − X⁻¹` vanishes at 1 while the coefficient
+of its differential there is 2.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.

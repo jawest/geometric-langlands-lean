@@ -222,6 +222,10 @@ vanishing of a horizontal polynomial covector.
 [On the punctured line](GLC1TorusPunctured.lean) the same test works
 at any nonzero rational point for horizontal covectors with entries in
 the localization `k[X, X⁻¹]`.
+[The Kähler differential comparison](GLC1TorusDifferentials.lean)
+proves that every relative one-form there is a unique multiple of
+`dX`. The localized coordinate derivative gives this coefficient for
+each exact form.
 The geometric bundle comparison and identification of the spectral
 categories remain open.
 
