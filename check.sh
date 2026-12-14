@@ -100,6 +100,7 @@ import GLCAffineTildeQuotientSMul
 import GLCAffineTildeFromGlobal
 import GLCAffineTildeHomEquiv
 import GLCAffinePushGlobal
+import GLCAffinePullbackHom
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -162,6 +163,14 @@ set_option warningAsError true
 #print axioms GLCAffinePushGlobal.pushGlobal
 #print axioms GLCAffinePushGlobal.pushGlobal_apply
 #print axioms GLCAffinePushGlobal.pushGlobal_natural
+#print axioms GLCAffinePullbackHom.pushGlobalHom
+#print axioms GLCAffinePullbackHom.pushGlobalHom_apply
+#print axioms GLCAffinePullbackHom.tensorHom
+#print axioms GLCAffinePullbackHom.tensorHom_apply
+#print axioms GLCAffinePullbackHom.compareHom
+#print axioms GLCAffinePullbackHom.toPush_numerator
+#print axioms GLCAffinePullbackHom.compareHom_apply
+#print axioms GLCAffinePullbackHom.pullToTensor_isIso
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1911,6 +1920,24 @@ example :
 
 end RankOneHomSmoke
 
+section AffinePullbackHomSmoke
+open CategoryTheory Opposite AlgebraicGeometry ModuleCat
+open GLCAffinePullbackHom GLCAffineTildeBaseChangeMap
+private abbrev MPBH := ModuleCat.of ℤ (ZMod 2)
+private noncomputable abbrev TPBH := GLCAffineLocalizedBaseChange.Over (S := ZMod 2) MPBH
+
+-- The Hom comparison recognizes the canonical map even for a torsion module.
+example :
+    (compareHom MPBH (tilde TPBH)).symm
+        (pullToTensor (S := ZMod 2) MPBH) = 𝟙 _ := by
+  apply (compareHom MPBH (tilde TPBH)).injective
+  rw [Equiv.apply_symm_apply, compareHom_apply, Category.comp_id]
+
+-- This is not an instance derived from a global rank-one frame.
+example : IsIso (pullToTensor (S := ZMod 2) MPBH) := pullToTensor_isIso MPBH
+
+end AffinePullbackHomSmoke
+
 section AffinePushGlobalSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
 open GLCAffineTildeLocalQuotient GLCAffinePushGlobal
@@ -3531,6 +3558,14 @@ expected = {
     "GLCAffinePushGlobal.pushGlobal",
     "GLCAffinePushGlobal.pushGlobal_apply",
     "GLCAffinePushGlobal.pushGlobal_natural",
+    "GLCAffinePullbackHom.pushGlobalHom",
+    "GLCAffinePullbackHom.pushGlobalHom_apply",
+    "GLCAffinePullbackHom.tensorHom",
+    "GLCAffinePullbackHom.tensorHom_apply",
+    "GLCAffinePullbackHom.compareHom",
+    "GLCAffinePullbackHom.toPush_numerator",
+    "GLCAffinePullbackHom.compareHom_apply",
+    "GLCAffinePullbackHom.pullToTensor_isIso",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

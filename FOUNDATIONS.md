@@ -596,15 +596,15 @@ No dependency or toolchain upgrade is required for the former.
    sheaf, and the adjunction gives a morphism out of actual pullback.
    [Agreement with the framed comparison](GLCAffineTildeBaseChangeAgreement.lean)
    identifies this canonical morphism with the earlier isomorphism when
-   a global rank-one frame exists. It is not yet proved to be an
-   isomorphism for arbitrary modules. [The algebraic stalk tensor comparison](GLCAffineStalkTensor.lean)
+   a global rank-one frame exists. The general proof below does not use
+   this frame. [The algebraic stalk tensor comparison](GLCAffineStalkTensor.lean)
    identifies extension along the local-ring map with the localized tensor
    module and recovers the pointwise map on the canonical pure tensors.
    Identifying this algebraic module with the stalk of the actual ringed
    pullback remains a separate step. [Affine mapping uniqueness](GLCAffineTildeHomUnique.lean)
    proves that maps from an arbitrary associated module sheaf to any
-   module sheaf agree if they agree on global numerators. Existence in
-   this mapping property and arbitrary pullback invertibility remain open.
+   module sheaf agree if they agree on global numerators. Existence is
+   constructed by local quotients and gluing below.
    [Local quotient sections](GLCAffineTildeLocalQuotient.lean) construct the
    image of a single affine fraction in an arbitrary target module sheaf.
    The section satisfies the division equation and commutes with restriction.
@@ -622,8 +622,11 @@ No dependency or toolchain upgrade is required for the former.
    gives the [affine Hom equivalence](GLCAffineTildeHomEquiv.lean), natural
    in the module and in any target module sheaf. [Affine pushforward](GLCAffinePushGlobal.lean)
    identifies actual global sections with restriction of scalars, naturally
-   in the target, without a quasi-coherence hypothesis. The arbitrary
-   affine pullback comparison remains to be proved invertible.
+   in the target, without a quasi-coherence hypothesis. The [canonical
+   affine pullback comparison](GLCAffinePullbackHom.lean) is invertible
+   for every module: precomposition with it is the composite of the
+   affine Hom comparisons and the tensor and sheaf adjunctions. This is
+   an ordinary sheaf-of-modules result, not a derived or stack statement.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

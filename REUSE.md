@@ -255,6 +255,11 @@ source-checked, not built on this repository's pin.
    [Affine pushforward on global sections](GLCAffinePushGlobal.lean) uses
    the pinned pushforward's unchanged section type on the whole space and
    the structure-sheaf map on constants to identify its scalar action.
+   [Canonical affine pullback](GLCAffinePullbackHom.lean) uses pinned
+   `AlgebraTensorModule.curry` and `lift` for the given algebra instance:
+   the tensor mapping property evaluates at `1 ⊗ m`, and the transpose
+   of the canonical comparison has exactly this global numerator.
+   The resulting Hom bijection proves invertibility without a frame.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
