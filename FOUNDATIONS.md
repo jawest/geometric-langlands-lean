@@ -605,6 +605,10 @@ No dependency or toolchain upgrade is required for the former.
    proves that maps from an arbitrary associated module sheaf to any
    module sheaf agree if they agree on global numerators. Existence in
    this mapping property and arbitrary pullback invertibility remain open.
+   [Local quotient sections](GLCAffineTildeLocalQuotient.lean) construct the
+   image of a single affine fraction in an arbitrary target module sheaf.
+   The section satisfies the division equation and commutes with restriction.
+   Agreement for different presentations and sheaf gluing remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

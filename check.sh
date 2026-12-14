@@ -92,6 +92,7 @@ import GLCAffineTildeBaseChangeMap
 import GLCAffineTildeBaseChangeAgreement
 import GLCAffineStalkTensor
 import GLCAffineTildeHomUnique
+import GLCAffineTildeLocalQuotient
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
@@ -105,6 +106,18 @@ set_option warningAsError true
 #print axioms GLCAffineStalkTensor.stalkTensor_one
 #print axioms GLCAffineTildeHomUnique.numerator
 #print axioms GLCAffineTildeHomUnique.hom_ext_of_numerator
+#print axioms GLCAffineTildeLocalQuotient.globalRingMap
+#print axioms GLCAffineTildeLocalQuotient.Global
+#print axioms GLCAffineTildeLocalQuotient.localNumerator
+#print axioms GLCAffineTildeLocalQuotient.localNumerator_res
+#print axioms GLCAffineTildeLocalQuotient.restrict_scalar
+#print axioms GLCAffineTildeLocalQuotient.localNumerator_smul
+#print axioms GLCAffineTildeLocalQuotient.scalar_isUnit
+#print axioms GLCAffineTildeLocalQuotient.quotient
+#print axioms GLCAffineTildeLocalQuotient.scalar_quotient
+#print axioms GLCAffineTildeLocalQuotient.quotient_eq_iff
+#print axioms GLCAffineTildeLocalQuotient.quotient_res
+#print axioms GLCAffineTildeLocalQuotient.quotient_smul
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1854,6 +1867,32 @@ example :
 
 end RankOneHomSmoke
 
+section AffineLocalQuotientSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient
+local notation "XZ" => Spec (CommRingCat.of ℤ)
+private abbrev GZ := SheafOfModules.unit (XZ).ringCatSheaf
+
+private noncomputable def constZ : ModuleCat.of ℤ ℤ ⟶ Global GZ :=
+  ModuleCat.semilinearMapAddEquiv (globalRingMap ℤ) (ModuleCat.of ℤ ℤ)
+    (GZ.val.obj (op ⊤))
+    { toFun := fun n => StructureSheaf.toOpen ℤ ⊤ n
+      map_add' := fun n m => map_add (StructureSheaf.toOpen ℤ ⊤).hom n m
+      map_smul' := fun n m => map_mul (StructureSheaf.toOpen ℤ ⊤).hom n m }
+
+/-- The quotient of 1 by the nonunit 2 on D(2) is the actual structure-sheaf fraction. -/
+example :
+    quotient (G := GZ) constZ (PrimeSpectrum.basicOpen (2 : ℤ)) 1 2 le_rfl =
+      StructureSheaf.const ℤ 1 2 (PrimeSpectrum.basicOpen (2 : ℤ)) (fun _ => id) := by
+  apply (quotient_eq_iff (G := GZ) constZ _ _ _ le_rfl _).2
+  change (Spec.structureSheaf ℤ).val.map (homOfLE le_top).op
+      (StructureSheaf.toOpen ℤ ⊤ 1) =
+    (StructureSheaf.toOpen ℤ (PrimeSpectrum.basicOpen (2 : ℤ)) 2) *
+      StructureSheaf.const ℤ 1 2 (PrimeSpectrum.basicOpen (2 : ℤ)) (fun _ => id)
+  rw [map_one, map_one, StructureSheaf.toOpen_eq_const, StructureSheaf.const_mul_rev]
+
+end AffineLocalQuotientSmoke
+
 section AffineTildeHomUniqueSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat
 open GLCAffineTildeHomUnique GLCAffineTildeFunctor
@@ -3174,6 +3213,18 @@ expected = {
     "GLCAffineStalkTensor.stalkTensor_one",
     "GLCAffineTildeHomUnique.numerator",
     "GLCAffineTildeHomUnique.hom_ext_of_numerator",
+    "GLCAffineTildeLocalQuotient.globalRingMap",
+    "GLCAffineTildeLocalQuotient.Global",
+    "GLCAffineTildeLocalQuotient.localNumerator",
+    "GLCAffineTildeLocalQuotient.localNumerator_res",
+    "GLCAffineTildeLocalQuotient.restrict_scalar",
+    "GLCAffineTildeLocalQuotient.localNumerator_smul",
+    "GLCAffineTildeLocalQuotient.scalar_isUnit",
+    "GLCAffineTildeLocalQuotient.quotient",
+    "GLCAffineTildeLocalQuotient.scalar_quotient",
+    "GLCAffineTildeLocalQuotient.quotient_eq_iff",
+    "GLCAffineTildeLocalQuotient.quotient_res",
+    "GLCAffineTildeLocalQuotient.quotient_smul",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

@@ -231,6 +231,9 @@ source-checked, not built on this repository's pin.
    direction of [Stacks Tag 01I7](https://stacks.math.columbia.edu/tag/01I7).
    It reuses Mathlib's local fraction presentations, units on basic
    opens, and unique gluing for the underlying additive sheaf.
+   [Local quotient sections](GLCAffineTildeLocalQuotient.lean) reuse the
+   actual structure-sheaf units and semilinear module-sheaf restrictions
+   to divide a global numerator on every open inside a basic open.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
