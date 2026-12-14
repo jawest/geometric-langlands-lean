@@ -293,6 +293,9 @@ source-checked, not built on this repository's pin.
    [The triple-overlap sheaf transitions](GLCAffineTripleSheaf.lean)
    reuse `pullAlong` to transport endpoints and recover the original
    transition pulled back along each relevant face.
+   [The endpoint scalar models](GLCAffineTripleScalar.lean) reuse the
+   affine comparison for the three explicit algebra structures on copies
+   of the triple tensor ring.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

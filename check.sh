@@ -109,6 +109,7 @@ import GLCAffineReuse
 import GLCAffineCechSheaf
 import GLCAffineTripleOverlap
 import GLCAffineTripleSheaf
+import GLCAffineTripleScalar
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -245,6 +246,17 @@ set_option warningAsError true
 #print axioms GLCAffineTripleSheaf.viaMiddle_hom
 #print axioms GLCAffineTripleSheaf.transition₁₃_conjugate
 #print axioms GLCAffineTripleSheaf.transition₂₃_conjugate
+#print axioms GLCAffineTripleScalar.Slot
+#print axioms GLCAffineTripleScalar.insertion
+#print axioms GLCAffineTripleScalar.insertion_first
+#print axioms GLCAffineTripleScalar.insertion_second
+#print axioms GLCAffineTripleScalar.insertion_third
+#print axioms GLCAffineTripleScalar.SlotRing
+#print axioms GLCAffineTripleScalar.slot_algebraMap
+#print axioms GLCAffineTripleScalar.endpoint
+#print axioms GLCAffineTripleScalar.endpoint_eq_spec
+#print axioms GLCAffineTripleScalar.endpointIso
+#print axioms GLCAffineTripleScalar.endpoint_numerator
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3189,6 +3201,36 @@ example :
 
 end AmitsurIsoSmoke
 
+section AffineTripleScalarSmoke
+open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
+open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
+open GLCAffineTripleScalar GLCAffineTildeBaseChangeMap GLCAffineTildeHomUnique
+local notation "BS" => Polynomial ℚ
+local notation "RS" => SlotRing ℚ BS Slot.second
+private noncomputable abbrev MPS := ModuleCat.of BS (BS × BS)
+private noncomputable abbrev MTS := GLCAffineLocalizedBaseChange.Over (S := RS) MPS
+
+-- Scalar extension is by the middle insertion, not either outer one.
+example :
+    let x : BS := Polynomial.X
+    (algebraMap BS RS x : (BS ⊗[ℚ] BS) ⊗[ℚ] BS) =
+      ((1 : BS) ⊗ₜ[ℚ] x) ⊗ₜ[ℚ] (1 : BS) :=
+  by
+  intro x
+  exact (slot_algebraMap ℚ BS Slot.second x).trans (insertion_second ℚ BS x)
+
+-- The endpoint compared is the actual composite projection.
+example :
+    Nonempty ((pull (pair₁₂ ℚ BS ≫ second ℚ BS)).obj (tilde MPS) ≅ tilde MTS) :=
+  ⟨endpointIso ℚ BS MPS Slot.second⟩
+
+-- The actual section map reads a nonconstant, two-coordinate numerator.
+example :
+    (toPush (S := RS) MPS).val.app (op ⊤) (numerator MPS ⊤ (Polynomial.X, 2)) =
+      numerator MTS ⊤ ((1 : RS) ⊗ₜ[BS] ((Polynomial.X, 2) : MPS)) :=
+  endpoint_numerator ℚ BS MPS Slot.second (Polynomial.X, 2)
+end AffineTripleScalarSmoke
+
 section AffineTripleOverlapSmoke
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 open GLCAffineOverlapScheme GLCAffineTripleOverlap
@@ -3930,6 +3972,17 @@ expected = {
     "GLCAffineTripleSheaf.viaMiddle_hom",
     "GLCAffineTripleSheaf.transition₁₃_conjugate",
     "GLCAffineTripleSheaf.transition₂₃_conjugate",
+    "GLCAffineTripleScalar.Slot",
+    "GLCAffineTripleScalar.insertion",
+    "GLCAffineTripleScalar.insertion_first",
+    "GLCAffineTripleScalar.insertion_second",
+    "GLCAffineTripleScalar.insertion_third",
+    "GLCAffineTripleScalar.SlotRing",
+    "GLCAffineTripleScalar.slot_algebraMap",
+    "GLCAffineTripleScalar.endpoint",
+    "GLCAffineTripleScalar.endpoint_eq_spec",
+    "GLCAffineTripleScalar.endpointIso",
+    "GLCAffineTripleScalar.endpoint_numerator",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

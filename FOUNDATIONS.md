@@ -659,6 +659,10 @@ No dependency or toolchain upgrade is required for the former.
    identify the endpoints of all three pullbacks using those identities.
    The direct route and the route through the middle sheaf now lie in the
    same Hom set. Their equality, the sheaf cocycle law, remains open.
+   [The triple-overlap scalar models](GLCAffineTripleScalar.lean)
+   identify each of those endpoint pullbacks with its corresponding tensor
+   extension. The three copies of the triple ring have the same underlying
+   ring and keep the three algebra structures distinct.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
