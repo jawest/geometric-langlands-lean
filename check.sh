@@ -104,6 +104,7 @@ import GLCAffinePullbackHom
 import GLCAffinePullbackNatural
 import GLCSchemeModuleComposition
 import GLCAffinePullbackTower
+import GLCAffinePullbackCoherence
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -194,6 +195,9 @@ set_option warningAsError true
 #print axioms GLCAffinePullbackTower.cancelTensor_tmul
 #print axioms GLCAffinePullbackTower.cancelTensor_natural
 #print axioms GLCAffinePullbackTower.cancelTensorNatIso
+#print axioms GLCAffinePullbackCoherence.topApply
+#print axioms GLCAffinePullbackCoherence.top_iter
+#print axioms GLCAffinePullbackCoherence.iterated_pull_transpose
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1943,6 +1947,29 @@ example :
 
 end RankOneHomSmoke
 
+section AffinePullbackCoherenceSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCSchemeModulePullback GLCSchemeModuleComposition GLCAffineTildeFunctor
+open GLCAffineTildeBaseChangeMap GLCAffinePullbackTower GLCAffinePullbackCoherence
+private abbrev MPC := ModuleCat.of ℤ (ℤ × ZMod 3)
+local notation "fPC" => Spec.map (CommRingCat.ofHom (algebraMap ℤ ℚ))
+local notation "gPC" => Spec.map (CommRingCat.ofHom (algebraMap ℚ (ℚ × ℚ)))
+local notation "NPC" => GLCAffineLocalizedBaseChange.Over (S := ℚ) MPC
+local notation "TPC" => GLCAffineLocalizedBaseChange.Over (S := ℚ × ℚ) MPC
+
+-- The transpose includes both actual fraction maps, not just their source and target.
+example :
+    ((schemeAdj fPC).comp (schemeAdj gPC)).homEquiv (tilde MPC) (tilde TPC)
+      ((pull gPC).map (pullToTensor (S := ℚ) MPC) ≫
+        (pullToTensor (S := ℚ × ℚ) NPC ≫
+          (sheafIso (cancelTensor (S := ℚ) (T := ℚ × ℚ) MPC)).hom)) =
+    toPush (S := ℚ) MPC ≫ (push fPC).map
+      (toPush (S := ℚ × ℚ) NPC ≫
+        (push gPC).map (sheafIso (cancelTensor (S := ℚ) (T := ℚ × ℚ) MPC)).hom) :=
+  iterated_pull_transpose (S := ℚ) (T := ℚ × ℚ) MPC
+
+end AffinePullbackCoherenceSmoke
+
 section AffinePullbackTowerSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCSchemeModuleComposition GLCAffineTildeFunctor
@@ -3691,6 +3718,9 @@ expected = {
     "GLCAffinePullbackTower.cancelTensor_tmul",
     "GLCAffinePullbackTower.cancelTensor_natural",
     "GLCAffinePullbackTower.cancelTensorNatIso",
+    "GLCAffinePullbackCoherence.topApply",
+    "GLCAffinePullbackCoherence.top_iter",
+    "GLCAffinePullbackCoherence.iterated_pull_transpose",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

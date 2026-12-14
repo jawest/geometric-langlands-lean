@@ -273,6 +273,9 @@ source-checked, not built on this repository's pin.
    and transport the scheme composition comparison along the equality
    of spectrum maps. Regression tests a module with torsion over the
    tower ℤ → ℚ → ℚ × ℚ.
+   [The iterated transpose](GLCAffinePullbackCoherence.lean) uses
+   the pinned composition of adjunctions and records how the two fraction
+   maps and the tensor cancellation act in order.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

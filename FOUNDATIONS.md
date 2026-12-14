@@ -638,6 +638,9 @@ No dependency or toolchain upgrade is required for the former.
    They also identify the composite affine scheme map and transport
    the scheme pullback comparison along that equality. Agreement of the
    resulting sheaf morphisms is the next coherence step.
+   [The iterated transpose](GLCAffinePullbackCoherence.lean) is now
+   computed for the actual iterated pullback followed by tensor
+   cancellation. Equality with the direct transpose remains to be checked.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
