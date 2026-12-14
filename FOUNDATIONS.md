@@ -464,7 +464,9 @@ No dependency or toolchain upgrade is required for the former.
    invariant sections. [Maps of invariant modules](GLCRankOneHom.lean)
    identify every base-linear map with its unique compatible scalar in
    the two fixed frames over a faithfully flat cover, including nonunits.
-   Comparison of pullback sheaves remains separate.
+   [Isomorphisms](GLCRankOneIso.lean) correspond precisely to compatible
+   units, and gauge-equivalent cocycles are exactly those with isomorphic
+   invariant modules. Comparison of pullback sheaves remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

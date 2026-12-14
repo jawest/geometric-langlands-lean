@@ -69,10 +69,19 @@ import GLCRankOneUnitCocycle
 import GLCRankOneFrameChange
 import GLCRankOneGauge
 import GLCRankOneHom
+import GLCRankOneIso
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneIso.scalar_id
+#print axioms GLCRankOneIso.framedMap_comp
+#print axioms GLCRankOneIso.scalar_comp
+#print axioms GLCRankOneIso.unitOfIso
+#print axioms GLCRankOneIso.unitOfIso_val
+#print axioms GLCRankOneIso.isoEquiv
+#print axioms GLCRankOneIso.reframe_eq_of_compatible
+#print axioms GLCRankOneIso.nonempty_iso_iff_reframe
 #print axioms GLCRankOneHom.framedMap
 #print axioms GLCRankOneHom.framedMap_recover
 #print axioms GLCRankOneHom.framedMap_invariant
@@ -1560,6 +1569,15 @@ example :
   rw [one_mul]
   ext <;> norm_num
 
+open GLCRankOneIso GLCRankOneGauge in
+-- Reading off an isomorphism from the unequal frame recovers both unit coordinates.
+example :
+    unitOfIso ℚ B (frameCocycle 1) (reframe ℚ B (frameCocycle 1) unequalFrame)
+      (reframeIso ℚ B (frameCocycle 1) unequalFrame) = unequalFrame := by
+  apply Units.ext
+  rw [unitOfIso_val]
+  exact GLCRankOneHom.scalar_invariantMap ℚ B _ _ _ (reframe_compatible ℚ B _ _)
+
 end UnitCocycleSmoke
 
 section InvariantPairingSmoke
@@ -2386,6 +2404,14 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneIso.scalar_id",
+    "GLCRankOneIso.framedMap_comp",
+    "GLCRankOneIso.scalar_comp",
+    "GLCRankOneIso.unitOfIso",
+    "GLCRankOneIso.unitOfIso_val",
+    "GLCRankOneIso.isoEquiv",
+    "GLCRankOneIso.reframe_eq_of_compatible",
+    "GLCRankOneIso.nonempty_iso_iff_reframe",
     "GLCRankOneHom.framedMap",
     "GLCRankOneHom.framedMap_recover",
     "GLCRankOneHom.framedMap_invariant",

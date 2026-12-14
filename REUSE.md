@@ -186,7 +186,9 @@ source-checked, not built on this repository's pin.
    to compute the coboundary and its composition on actual sections.
    [Maps in fixed frames](GLCRankOneHom.lean) reuses effective recovery
    and Mathlib’s base extension on linear maps to classify actual maps
-   of invariant modules by compatible scalars. This starts
+   of invariant modules by compatible scalars. [Isomorphisms](GLCRankOneIso.lean)
+   use the scalar of the actual inverse map for the inverse unit and the
+   unit frame-action formula to identify the gauge orbit. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are
