@@ -544,6 +544,11 @@ No dependency or toolchain upgrade is required for the former.
    transition between two chosen affine frames with multiplication by the
    coordinate of the first frame’s generator in the second, before and after
    pullback. The product-ring regression swaps the two coordinates of a unit.
+   [Framed affine base change](GLCAffineFramedBaseChange.lean) identifies
+   actual pullback of the tilde sheaf with tilde of the tensor extension
+   for a globally free rank-one module. The isomorphism is independent
+   of the chosen global frame, and the fraction formula sees the actual
+   extended tensor. This does not prove base change for arbitrary modules.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

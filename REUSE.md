@@ -212,6 +212,9 @@ source-checked, not built on this repository's pin.
    [Changes of frame](GLCSchemeFrameChange.lean) reuse global sections
    evaluated at the unit to compare the two actual sheaf isomorphisms,
    then use the scalar transport theorem after pullback.
+   [Framed affine base change](GLCAffineFramedBaseChange.lean) uses
+   Mathlib’s algebra tensor congruence and right unitor to extend a
+   frame and proves independence using the existing frame-change lemmas.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

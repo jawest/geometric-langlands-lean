@@ -83,10 +83,19 @@ import GLCAffineTildeUnit
 import GLCSchemeModulePullback
 import GLCSchemeModuleScalar
 import GLCSchemeFrameChange
+import GLCAffineFramedBaseChange
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineFramedBaseChange.tensorFrame
+#print axioms GLCAffineFramedBaseChange.tensorFrame_tmul
+#print axioms GLCAffineFramedBaseChange.tensorFrame_symm_one
+#print axioms GLCAffineFramedBaseChange.transition_tensorFrame
+#print axioms GLCAffineFramedBaseChange.baseChange
+#print axioms GLCAffineFramedBaseChange.baseChange_hom_frame
+#print axioms GLCAffineFramedBaseChange.baseChange_independent
+#print axioms GLCAffineFramedBaseChange.baseChange_inv_fraction
 #print axioms GLCSchemeFrameChange.transition
 #print axioms GLCSchemeFrameChange.frame_onGlobal
 #print axioms GLCSchemeFrameChange.frameIso_transition
@@ -1709,6 +1718,34 @@ example :
 
 end RankOneHomSmoke
 
+section AffineFramedBaseChangeSmoke
+open Opposite AlgebraicGeometry ModuleCat TensorProduct
+open GLCSchemeModulePullback GLCAffineFramedBaseChange
+
+local notation "S" => Polynomial ℚ
+local notation "A" => ModuleCat.of ℚ ℚ
+local notation "T" => ModuleCat.of S (S ⊗[ℚ] ℚ)
+
+-- Over Q → Q[X], the tensor fraction (2⊗3)/X has coordinate −6/X
+-- in the pulled negative frame, via the actual comparison.
+example :
+    let f := Spec.map (CommRingCat.ofHom (algebraMap ℚ S))
+    let e : A ≃ₗ[ℚ] A := LinearEquiv.neg ℚ
+    let x : S := Polynomial.X
+    let U := PrimeSpectrum.basicOpen x
+    let h : ∀ p ∈ U, x ∈ (p : PrimeSpectrum.Top S).asIdeal.primeCompl := fun _ hx => hx
+    ((baseChange e).inv ≫ (pullFrame e f).hom).val.app (op U)
+      (Tilde.const T ((2 : S) ⊗ₜ[ℚ] (3 : ℚ)) x U h) =
+      StructureSheaf.const S (-6 : S) x U h := by
+  dsimp only
+  rw [baseChange_inv_fraction]
+  congr 1
+  change algebraMap ℚ S (-3 : ℚ) * 2 = (-6 : S)
+  have h := congrArg (algebraMap ℚ S) (show (-3 : ℚ) * 2 = -6 by norm_num)
+  simpa using h
+
+end AffineFramedBaseChangeSmoke
+
 section SchemeFrameChangeSmoke
 open Opposite AlgebraicGeometry ModuleCat GLCSchemeModulePullback
 
@@ -2870,6 +2907,14 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineFramedBaseChange.tensorFrame",
+    "GLCAffineFramedBaseChange.tensorFrame_tmul",
+    "GLCAffineFramedBaseChange.tensorFrame_symm_one",
+    "GLCAffineFramedBaseChange.transition_tensorFrame",
+    "GLCAffineFramedBaseChange.baseChange",
+    "GLCAffineFramedBaseChange.baseChange_hom_frame",
+    "GLCAffineFramedBaseChange.baseChange_independent",
+    "GLCAffineFramedBaseChange.baseChange_inv_fraction",
     "GLCSchemeFrameChange.transition",
     "GLCSchemeFrameChange.frame_onGlobal",
     "GLCSchemeFrameChange.frameIso_transition",
