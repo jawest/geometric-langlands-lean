@@ -601,7 +601,10 @@ No dependency or toolchain upgrade is required for the former.
    identifies extension along the local-ring map with the localized tensor
    module and recovers the pointwise map on the canonical pure tensors.
    Identifying this algebraic module with the stalk of the actual ringed
-   pullback remains a separate step.
+   pullback remains a separate step. [Affine mapping uniqueness](GLCAffineTildeHomUnique.lean)
+   proves that maps from an arbitrary associated module sheaf to any
+   module sheaf agree if they agree on global numerators. Existence in
+   this mapping property and arbitrary pullback invertibility remain open.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

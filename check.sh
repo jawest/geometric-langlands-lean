@@ -91,6 +91,7 @@ import GLCAffineLocalizedBaseChange
 import GLCAffineTildeBaseChangeMap
 import GLCAffineTildeBaseChangeAgreement
 import GLCAffineStalkTensor
+import GLCAffineTildeHomUnique
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
@@ -102,6 +103,8 @@ set_option warningAsError true
 #print axioms GLCAffineStalkTensor.stalkTensor
 #print axioms GLCAffineStalkTensor.stalkTensor_numerator
 #print axioms GLCAffineStalkTensor.stalkTensor_one
+#print axioms GLCAffineTildeHomUnique.numerator
+#print axioms GLCAffineTildeHomUnique.hom_ext_of_numerator
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1851,6 +1854,26 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeHomUniqueSmoke
+open CategoryTheory Opposite AlgebraicGeometry ModuleCat
+open GLCAffineTildeHomUnique GLCAffineTildeFunctor
+
+-- The square of the actual coordinate swap is the identity, checked by global numerators.
+example :
+    let V := ModuleCat.of ℚ (ℚ × ℚ)
+    let e : V ≃ₗ[ℚ] V := LinearEquiv.prodComm ℚ ℚ ℚ
+    (sheafIso e).hom ≫ (sheafIso e).hom = 𝟙 (tilde V) := by
+  dsimp only
+  apply hom_ext_of_numerator
+  intro m
+  simp only [SheafOfModules.comp_val, PresheafOfModules.comp_app,
+    SheafOfModules.id_val, PresheafOfModules.id_app, ModuleCat.comp_apply, ModuleCat.id_apply]
+  unfold numerator
+  rw [sheafIso_const, sheafIso_const]
+  rfl
+
+end AffineTildeHomUniqueSmoke
+
 section AffineStalkTensorSmoke
 open AlgebraicGeometry ModuleCat TensorProduct GLCAffineLocalizedBaseChange GLCAffineStalkTensor
 local notation "V" => ModuleCat.of ℤ (ℤ × ℤ)
@@ -3149,6 +3172,8 @@ expected = {
     "GLCAffineStalkTensor.stalkTensor",
     "GLCAffineStalkTensor.stalkTensor_numerator",
     "GLCAffineStalkTensor.stalkTensor_one",
+    "GLCAffineTildeHomUnique.numerator",
+    "GLCAffineTildeHomUnique.hom_ext_of_numerator",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

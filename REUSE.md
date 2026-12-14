@@ -227,6 +227,10 @@ source-checked, not built on this repository's pin.
    [The algebraic stalk tensor comparison](GLCAffineStalkTensor.lean)
    uses Mathlib’s localized-module/tensor equivalence and tensor base-change
    associativity to identify the two algebraic modules over the local ring.
+   [Affine mapping uniqueness](GLCAffineTildeHomUnique.lean) is the injective
+   direction of [Stacks Tag 01I7](https://stacks.math.columbia.edu/tag/01I7).
+   It reuses Mathlib's local fraction presentations, units on basic
+   opens, and unique gluing for the underlying additive sheaf.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
