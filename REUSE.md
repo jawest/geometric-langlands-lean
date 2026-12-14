@@ -206,7 +206,10 @@ source-checked, not built on this repository's pin.
    sheaf rather than another tilde sheaf. [Pullback of the unit](GLCSchemeModulePullback.lean)
    uses Mathlib’s actual sheaf pushforward and its pullback adjunction
    and the representation of global
-   sections by the structure-sheaf module. This starts
+   sections by the structure-sheaf module. [Scalar transport](GLCSchemeModuleScalar.lean)
+   uses naturality of that adjunction and Mathlib’s natural affine
+   global-sections isomorphism to transport the actual endomorphisms.
+   This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are

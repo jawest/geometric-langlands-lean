@@ -81,10 +81,17 @@ import GLCAffineTildeSheafMap
 import GLCAffineTildeFunctor
 import GLCAffineTildeUnit
 import GLCSchemeModulePullback
+import GLCSchemeModuleScalar
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCSchemeModuleScalar.scalar
+#print axioms GLCSchemeModuleScalar.scalar_app
+#print axioms GLCSchemeModuleScalar.scalar_atOne
+#print axioms GLCSchemeModuleScalar.toPushUnit_scalar
+#print axioms GLCSchemeModuleScalar.pullUnitIso_scalar
+#print axioms GLCSchemeModuleScalar.pullUnitIso_specScalar
 #print axioms GLCSchemeModulePullback.ringMap
 #print axioms GLCSchemeModulePullback.push_isRightAdjoint
 #print axioms GLCSchemeModulePullback.toPushUnit
@@ -1695,6 +1702,28 @@ example :
 
 end RankOneHomSmoke
 
+section SchemeModuleScalarSmoke
+open Opposite AlgebraicGeometry GLCSchemeModulePullback GLCSchemeModuleScalar
+
+local notation "R" => Polynomial ℚ
+
+-- Conjugating the pullback of multiplication by X gives X², evaluated on 1.
+example :
+    let g : CommRingCat.of R ⟶ CommRingCat.of R :=
+      CommRingCat.ofHom (Polynomial.compRingHom ((Polynomial.X : R) ^ 2))
+    let f := Spec.map g
+    let i := pullUnitIso f
+    let r := (Scheme.ΓSpecIso (CommRingCat.of R)).inv (Polynomial.X : R)
+    (Scheme.ΓSpecIso (CommRingCat.of R)).hom
+      ((i.inv ≫ (pull f).map (GLCSchemeModuleScalar.scalar r) ≫ i.hom).val.app
+        (op (⊤ : (Spec (CommRingCat.of R)).Opens)) (1 : Γ(Spec (CommRingCat.of R), ⊤))) = (Polynomial.X : R) ^ 2 := by
+  dsimp only
+  rw [GLCSchemeModuleScalar.pullUnitIso_specScalar, Iso.inv_hom_id_assoc,
+    GLCSchemeModuleScalar.scalar_atOne]
+  simp [Polynomial.compRingHom]
+
+end SchemeModuleScalarSmoke
+
 section SchemeModulePullbackSmoke
 open Opposite AlgebraicGeometry
 
@@ -2809,6 +2838,12 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCSchemeModuleScalar.scalar",
+    "GLCSchemeModuleScalar.scalar_app",
+    "GLCSchemeModuleScalar.scalar_atOne",
+    "GLCSchemeModuleScalar.toPushUnit_scalar",
+    "GLCSchemeModuleScalar.pullUnitIso_scalar",
+    "GLCSchemeModuleScalar.pullUnitIso_specScalar",
     "GLCSchemeModulePullback.ringMap",
     "GLCSchemeModulePullback.push_isRightAdjoint",
     "GLCSchemeModulePullback.toPushUnit",

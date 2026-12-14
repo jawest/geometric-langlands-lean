@@ -536,7 +536,10 @@ No dependency or toolchain upgrade is required for the former.
    free rank-one sheaf with the free rank-one sheaf, with the expected
    structure-sheaf map as its adjoint transpose. This gives base change
    of sheaves with chosen free rank-one frames, not arbitrary tilde
-   pullback or derived descent.
+   pullback or derived descent. [Scalar transport](GLCSchemeModuleScalar.lean)
+   proves this comparison intertwines multiplication by a global section
+   with multiplication by its pullback. On spectra this is precisely
+   transport along the given ring homomorphism, including nonunits.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
