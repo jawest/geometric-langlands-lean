@@ -89,10 +89,14 @@ import GLCSchemeFrameChange
 import GLCAffineFramedBaseChange
 import GLCAffineLocalizedBaseChange
 import GLCAffineTildeBaseChangeMap
+import GLCAffineTildeBaseChangeAgreement
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
+#print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
+#print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
 #print axioms GLCAffineTildeBaseChangeMap.onSections
 #print axioms GLCAffineTildeBaseChangeMap.onSectionsLinear
 #print axioms GLCAffineTildeBaseChangeMap.toPush
@@ -1839,6 +1843,19 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeBaseChangeAgreementSmoke
+open AlgebraicGeometry ModuleCat TensorProduct GLCSchemeModulePullback
+open GLCAffineTildeBaseChangeMap GLCAffineTildeBaseChangeAgreement
+
+local notation "Pol" => Polynomial ℚ
+local notation "A" => ModuleCat.of ℚ ℚ
+
+-- The canonical map is invertible for the negative frame over Q → Q[X].
+example : IsIso (pullToTensor (S := Pol) A) :=
+  pullToTensor_isIso_of_frame (LinearEquiv.neg ℚ : A ≃ₗ[ℚ] A)
+
+end AffineTildeBaseChangeAgreementSmoke
+
 section AffineTildeBaseChangeMapSmoke
 open Opposite AlgebraicGeometry ModuleCat TensorProduct GLCSchemeModulePullback
 open GLCAffineTildeBaseChangeMap
@@ -3095,6 +3112,9 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineTildeBaseChangeAgreement.toPush_frame",
+    "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
+    "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
     "GLCAffineTildeBaseChangeMap.onSections",
     "GLCAffineTildeBaseChangeMap.onSectionsLinear",
     "GLCAffineTildeBaseChangeMap.toPush",

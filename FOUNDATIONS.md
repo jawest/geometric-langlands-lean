@@ -594,7 +594,10 @@ No dependency or toolchain upgrade is required for the former.
    preserves local charts on inverse-image opens and commutes with
    restriction. Semilinearity makes it a map into the actual pushforward
    sheaf, and the adjunction gives a morphism out of actual pullback.
-   It is not yet proved to be an isomorphism for arbitrary modules.
+   [Agreement with the framed comparison](GLCAffineTildeBaseChangeAgreement.lean)
+   identifies this canonical morphism with the earlier isomorphism when
+   a global rank-one frame exists. It is not yet proved to be an
+   isomorphism for arbitrary modules.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

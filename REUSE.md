@@ -221,6 +221,9 @@ source-checked, not built on this repository's pin.
    [The sheaf comparison morphism](GLCAffineTildeBaseChangeMap.lean)
    preserves the existing local fraction presentations and uses the
    actual scheme adjunction to define the map out of pullback.
+   [Rank-one agreement](GLCAffineTildeBaseChangeAgreement.lean) checks
+   compatibility by evaluating on the global frame generator and applying
+   the naturality of the actual adjunction.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
