@@ -260,6 +260,10 @@ source-checked, not built on this repository's pin.
    the tensor mapping property evaluates at `1 ⊗ m`, and the transpose
    of the canonical comparison has exactly this global numerator.
    The resulting Hom bijection proves invertibility without a frame.
+   [The natural isomorphism](GLCAffinePullbackNatural.lean) uses pinned
+   `AlgebraTensorModule.map` and checks the naturality square by evaluating
+   its transpose on every global numerator. The base and module maps
+   in the regression are both nonidentity.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

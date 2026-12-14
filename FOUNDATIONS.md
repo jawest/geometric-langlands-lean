@@ -627,6 +627,9 @@ No dependency or toolchain upgrade is required for the former.
    for every module: precomposition with it is the composite of the
    affine Hom comparisons and the tensor and sheaf adjunctions. This is
    an ordinary sheaf-of-modules result, not a derived or stack statement.
+   [Naturality](GLCAffinePullbackNatural.lean) upgrades the comparison
+   to a natural isomorphism on the entire module category. Compatibility
+   with composition of changes of base ring is a separate coherence step.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

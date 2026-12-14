@@ -101,6 +101,7 @@ import GLCAffineTildeFromGlobal
 import GLCAffineTildeHomEquiv
 import GLCAffinePushGlobal
 import GLCAffinePullbackHom
+import GLCAffinePullbackNatural
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -171,6 +172,12 @@ set_option warningAsError true
 #print axioms GLCAffinePullbackHom.toPush_numerator
 #print axioms GLCAffinePullbackHom.compareHom_apply
 #print axioms GLCAffinePullbackHom.pullToTensor_isIso
+#print axioms GLCAffinePullbackNatural.tensorFunctor
+#print axioms GLCAffinePullbackNatural.tensorFunctor_tmul
+#print axioms GLCAffinePullbackNatural.toPush_natural
+#print axioms GLCAffinePullbackNatural.pullToTensor_natural
+#print axioms GLCAffinePullbackNatural.pullToTensorNatIso
+#print axioms GLCAffinePullbackNatural.pullToTensorNatIso_hom_app
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1920,6 +1927,40 @@ example :
 
 end RankOneHomSmoke
 
+section AffinePullbackNaturalSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat TensorProduct
+open GLCSchemeModulePullback GLCAffineTildeFunctor GLCAffineTildeBaseChangeMap
+open GLCAffineTildeHomUnique GLCAffinePullbackHom GLCAffinePullbackNatural
+private abbrev APN := ZMod 3
+private abbrev MPN := ModuleCat.of ℤ APN
+private noncomputable def bPN : MPN ⟶ MPN :=
+  ModuleCat.ofHom (X := MPN) (Y := MPN) ((2 : ℤ) • LinearMap.id)
+local notation "UPN" => (⊤ : TopologicalSpace.Opens (PrimeSpectrum.Top ℤ))
+local notation "VPN" => (⊤ : TopologicalSpace.Opens (PrimeSpectrum.Top APN))
+local notation "TPN" => GLCAffineLocalizedBaseChange.Over (S := APN) MPN
+
+-- Both base and module maps are nonidentity: Z → Z/3 and 1 ↦ 2.
+example :
+    ((tildeFunctor ℤ).map bPN ≫ toPush (S := APN) MPN).val.app
+        (op UPN) (numerator MPN UPN 1) =
+      numerator TPN VPN ((1 : APN) ⊗ₜ[ℤ] (2 : MPN)) := by
+  rw [toPush_natural bPN]
+  change ((tildeFunctor APN).map ((tensorFunctor ℤ APN).map bPN)).val.app (op VPN)
+    ((toPush (S := APN) MPN).val.app (op UPN) (numerator MPN UPN 1)) = _
+  rw [toPush_numerator]
+  change GLCAffineTildeMap.onSections ((tensorFunctor ℤ APN).map bPN).hom VPN
+    (Tilde.const TPN ((1 : APN) ⊗ₜ[ℤ] (1 : MPN)) 1 VPN _) = _
+  have hb : bPN (1 : MPN) = (2 : MPN) := by
+    change (2 : ℤ) • (1 : APN) = (2 : APN)
+    norm_num [zsmul_eq_mul]
+  exact (GLCAffineTildeMap.onSections_const ((tensorFunctor ℤ APN).map bPN).hom
+    VPN ((1 : APN) ⊗ₜ[ℤ] (1 : MPN)) 1 (fun _ _ => Submonoid.one_mem _)).trans
+      (congrArg (numerator TPN VPN)
+        ((tensorFunctor_tmul bPN (1 : APN) (1 : MPN)).trans
+          (congrArg (fun x : MPN => (1 : APN) ⊗ₜ[ℤ] x) hb)))
+
+end AffinePullbackNaturalSmoke
+
 section AffinePullbackHomSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat
 open GLCAffinePullbackHom GLCAffineTildeBaseChangeMap
@@ -3566,6 +3607,12 @@ expected = {
     "GLCAffinePullbackHom.toPush_numerator",
     "GLCAffinePullbackHom.compareHom_apply",
     "GLCAffinePullbackHom.pullToTensor_isIso",
+    "GLCAffinePullbackNatural.tensorFunctor",
+    "GLCAffinePullbackNatural.tensorFunctor_tmul",
+    "GLCAffinePullbackNatural.toPush_natural",
+    "GLCAffinePullbackNatural.pullToTensor_natural",
+    "GLCAffinePullbackNatural.pullToTensorNatIso",
+    "GLCAffinePullbackNatural.pullToTensorNatIso_hom_app",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
