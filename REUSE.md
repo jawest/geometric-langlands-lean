@@ -197,7 +197,9 @@ source-checked, not built on this repository's pin.
    associated presheaf and localization of linear maps directly.
    [Structure-sheaf maps](GLCAffineTildeSheafMap.lean) reuse Mathlib’s
    sectionwise structure-sheaf action and fraction formula for localized
-   module scalars, giving actual morphisms in the scheme’s module category. This starts
+   module scalars, giving actual morphisms in the scheme’s module category.
+   [Functoriality](GLCAffineTildeFunctor.lean) uses Mathlib’s localization
+   identity/composition lemmas and the universal property of stalks. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are

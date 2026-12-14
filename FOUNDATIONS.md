@@ -523,7 +523,10 @@ No dependency or toolchain upgrade is required for the former.
    modules; on sections they preserve local denominators and on germs
    they localize the module map. [Structure-sheaf linearity](GLCAffineTildeSheafMap.lean)
    upgrades these maps to actual morphisms of sheaves of modules on
-   the affine scheme. Comparison of pullback sheaves remains separate.
+   the affine scheme. The [affine tilde functor](GLCAffineTildeFunctor.lean)
+   preserves identity and composition, takes a linear frame to an actual
+   sheaf isomorphism, and compares the underlying map on whole stalks to
+   localization. Comparison of pullback sheaves remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

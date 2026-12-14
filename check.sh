@@ -78,10 +78,17 @@ import GLCRankOneFramedObject
 import GLCRankOneTensor
 import GLCAffineTildeMap
 import GLCAffineTildeSheafMap
+import GLCAffineTildeFunctor
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineTildeFunctor.atPoint_id
+#print axioms GLCAffineTildeFunctor.atPoint_comp
+#print axioms GLCAffineTildeFunctor.tildeFunctor
+#print axioms GLCAffineTildeFunctor.sheafIso
+#print axioms GLCAffineTildeFunctor.sheafIso_const
+#print axioms GLCAffineTildeFunctor.stalkIso_natural
 #print axioms GLCAffineTildeSheafMap.atPoint_mk
 #print axioms GLCAffineTildeSheafMap.atPoint_local_smul
 #print axioms GLCAffineTildeSheafMap.onSheafSections
@@ -1664,6 +1671,26 @@ example :
 
 end RankOneHomSmoke
 
+section TildeFunctorSmoke
+open Opposite AlgebraicGeometry ModuleCat GLCAffineTildeFunctor
+
+local notation "R" => Polynomial ℚ
+local notation "L" => ModuleCat.of R R
+local notation "X" => (Polynomial.X : R)
+
+-- The actual sheaf isomorphism for the negated frame carries a fraction
+-- with a nonunit denominator to the fraction with its numerator negated.
+example :
+    let U := PrimeSpectrum.basicOpen X
+    let h : ∀ x ∈ U, X ∈ (x : PrimeSpectrum.Top R).asIdeal.primeCompl := fun _ hx => hx
+    (sheafIso (LinearEquiv.neg R : L ≃ₗ[R] L)).hom.val.app (op U)
+      (Tilde.const L (1 : R) X U h) = Tilde.const L (-1 : R) X U h := by
+  dsimp only
+  rw [sheafIso_const]
+  rfl
+
+end TildeFunctorSmoke
+
 section TildeSheafMapSmoke
 open Opposite AlgebraicGeometry ModuleCat GLCAffineTildeSheafMap
 
@@ -2710,6 +2737,12 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineTildeFunctor.atPoint_id",
+    "GLCAffineTildeFunctor.atPoint_comp",
+    "GLCAffineTildeFunctor.tildeFunctor",
+    "GLCAffineTildeFunctor.sheafIso",
+    "GLCAffineTildeFunctor.sheafIso_const",
+    "GLCAffineTildeFunctor.stalkIso_natural",
     "GLCAffineTildeSheafMap.atPoint_mk",
     "GLCAffineTildeSheafMap.atPoint_local_smul",
     "GLCAffineTildeSheafMap.onSheafSections",
