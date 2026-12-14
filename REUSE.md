@@ -183,7 +183,10 @@ source-checked, not built on this repository's pin.
    recovery isomorphism to compare the actual multiplication maps after
    descent and extension. [Unit frame changes](GLCRankOneGauge.lean)
    reuse Mathlib’s unit maps and the previous invariant module isomorphism
-   to compute the coboundary and its composition on actual sections. This starts
+   to compute the coboundary and its composition on actual sections.
+   [Maps in fixed frames](GLCRankOneHom.lean) reuses effective recovery
+   and Mathlib’s base extension on linear maps to classify actual maps
+   of invariant modules by compatible scalars. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are

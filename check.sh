@@ -68,10 +68,21 @@ import GLCRankOneInvariantPairing
 import GLCRankOneUnitCocycle
 import GLCRankOneFrameChange
 import GLCRankOneGauge
+import GLCRankOneHom
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneHom.framedMap
+#print axioms GLCRankOneHom.framedMap_recover
+#print axioms GLCRankOneHom.framedMap_invariant
+#print axioms GLCRankOneHom.scalar
+#print axioms GLCRankOneHom.framedMap_scalar
+#print axioms GLCRankOneHom.framedMap_intertwines
+#print axioms GLCRankOneHom.scalar_compatible
+#print axioms GLCRankOneHom.invariantMap_scalar
+#print axioms GLCRankOneHom.scalar_invariantMap
+#print axioms GLCRankOneHom.homEquiv
 #print axioms GLCRankOneGauge.coboundary
 #print axioms GLCRankOneGauge.coboundary_val
 #print axioms GLCRankOneGauge.coboundary_one
@@ -1399,6 +1410,52 @@ example :
   rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
 
 
+section RankOneHomSmoke
+open TensorProduct GLCRankOneUnitCocycle GLCRankOneFrameChange GLCRankOneHom
+
+local notation "R" => Polynomial ℚ
+local notation "X" => (Polynomial.X : R)
+
+private noncomputable def polynomialTrivial : Cocycle R R where
+  coeff := 1
+  normalized := by simp only [Units.val_one, map_one]
+  cocycle := by
+    change face12 R R 1 * face23 R R 1 = face13 R R 1
+    change face12 R R ((1 : R) ⊗ₜ[R] (1 : R)) *
+      face23 R R ((1 : R) ⊗ₜ[R] (1 : R)) = face13 R R ((1 : R) ⊗ₜ[R] (1 : R))
+    rw [face12_tmul, face23_tmul, face13_tmul]
+    change (1 : R ⊗[R] (R ⊗[R] R)) * 1 = 1
+    exact mul_one (1 : R ⊗[R] (R ⊗[R] R))
+
+local notation "I" => GLCAmitsurCoaction.invariants R R R (datum R R polynomialTrivial)
+
+private theorem polynomialCompatible :
+    Compatible R R polynomialTrivial polynomialTrivial X := by
+  change (X ⊗ₜ[R] (1 : R)) * 1 = ((1 : R) ⊗ₜ[R] X) * 1
+  rw [mul_one, mul_one]
+  simpa only [smul_eq_mul, mul_one] using
+    (TensorProduct.smul_tmul X (1 : R) (1 : R))
+
+private noncomputable def polynomialXMap : I →ₗ[R] I :=
+  X • LinearMap.id
+
+-- Recover the coefficient of a separately defined noninvertible linear map.
+example :
+    (homEquiv R R polynomialTrivial polynomialTrivial polynomialXMap).val = X ∧ ¬IsUnit X := by
+  have h : polynomialXMap =
+      invariantMap R R polynomialTrivial polynomialTrivial X polynomialCompatible := by
+    apply LinearMap.ext
+    intro m
+    apply Subtype.ext
+    change X * m.val = m.val * X
+    exact mul_comm _ _
+  constructor
+  · change scalar R R polynomialTrivial polynomialTrivial polynomialXMap = X
+    rw [h, scalar_invariantMap]
+  · exact Polynomial.not_isUnit_X
+
+end RankOneHomSmoke
+
 section UnitCocycleSmoke
 open TensorProduct GLCRankOneUnitCocycle
 
@@ -2329,6 +2386,16 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneHom.framedMap",
+    "GLCRankOneHom.framedMap_recover",
+    "GLCRankOneHom.framedMap_invariant",
+    "GLCRankOneHom.scalar",
+    "GLCRankOneHom.framedMap_scalar",
+    "GLCRankOneHom.framedMap_intertwines",
+    "GLCRankOneHom.scalar_compatible",
+    "GLCRankOneHom.invariantMap_scalar",
+    "GLCRankOneHom.scalar_invariantMap",
+    "GLCRankOneHom.homEquiv",
     "GLCRankOneGauge.coboundary",
     "GLCRankOneGauge.coboundary_val",
     "GLCRankOneGauge.coboundary_one",

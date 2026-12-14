@@ -461,7 +461,10 @@ No dependency or toolchain upgrade is required for the former.
    coordinates. [Unit changes of frame](GLCRankOneGauge.lean) construct the
    new cocycle by multiplying by the coboundary; identity, inverse, and
    composition hold on the cocycles, with composition checked also on
-   invariant sections. Comparison of pullback sheaves remains separate.
+   invariant sections. [Maps of invariant modules](GLCRankOneHom.lean)
+   identify every base-linear map with its unique compatible scalar in
+   the two fixed frames over a faithfully flat cover, including nonunits.
+   Comparison of pullback sheaves remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
