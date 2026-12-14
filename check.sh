@@ -1947,6 +1947,10 @@ example : Function.Bijective (residueConnection (3 / 2 : ℚ)) := by
     norm_num
   exact ((ker_residue_eq_bot_iff _).mp ker_residue_half (z - 1)) h
 
+example : ¬ Function.Bijective (residueConnection (-2 : ℚ)) := by
+  intro h
+  exact (residue_bijective_iff _).mp h (-2) (by norm_num)
+
 end TorusHalfSmoke
 
 section AmitsurSmoke
