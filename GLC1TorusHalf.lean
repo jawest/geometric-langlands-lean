@@ -24,19 +24,24 @@ local notation "∇" => residueConnection (1 / 2 : ℚ)
 def logCoeff : Ω[S₀⁄ℚ] →ₗ[ℚ] S₀ :=
   (LinearMap.mulLeft ℚ x₀).comp ((kaehlerEquiv ℚ).toLinearMap.restrictScalars ℚ)
 
-/-- The monomial criterion at residue n − i gives the derivative term. -/
-theorem half_monomial (i n : ℕ) :
-    logCoeff (∇ (x₀ ^ i * u₀ ^ n)) =
-      (1 / 2 - ((n : ℚ) - i)) • (x₀ ^ i * u₀ ^ n) := by
+/-- The logarithmic coefficient at residue r has weight r + i − n on X^(i-n). -/
+theorem residue_logCoeff_monomial (r : ℚ) (i n : ℕ) :
+    logCoeff (residueConnection r (x₀ ^ i * u₀ ^ n)) =
+      (r - ((n : ℚ) - i)) • (x₀ ^ i * u₀ ^ n) := by
   let m := x₀ ^ i * u₀ ^ n
   have h := (residue_zero_iff_euler ((n : ℚ) - i) m).mp
     ((residue_monomial_iff _ i n).mpr (by rw [add_comm, sub_add_cancel]))
-  change x₀ * kaehlerEquiv ℚ (∇ m) = _
+  change x₀ * kaehlerEquiv ℚ (residueConnection r m) = _
   rw [residueConnection_apply, map_add, kaehlerEquiv_D, map_smul, map_smul,
     kaehlerEquiv_D, derivAwayX_apply_X, smul_eq_mul, smul_eq_mul, mul_one, mul_add,
     mul_left_comm x₀ m, mul_left_comm x₀, IsLocalization.Away.mul_invSelf, mul_one,
     eq_neg_of_add_eq_zero_left h, add_comm, ← sub_eq_add_neg, ← mul_sub, ← map_sub,
     mul_comm, Algebra.smul_def]
+
+theorem half_monomial (i n : ℕ) :
+    logCoeff (∇ (x₀ ^ i * u₀ ^ n)) =
+      (1 / 2 - ((n : ℚ) - i)) • (x₀ ^ i * u₀ ^ n) :=
+  residue_logCoeff_monomial (1 / 2) i n
 
 /-- A primitive for a form whose logarithmic coefficient is p/X^n. -/
 def halfPrimitive (p : ℚ[X]) (n : ℕ) : S₀ :=

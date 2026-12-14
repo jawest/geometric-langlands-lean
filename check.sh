@@ -802,6 +802,7 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.halfPrimitive
 #print axioms GLC1.Torus.PuncturedLine.halfPrimitive_spec
 #print axioms GLC1.Torus.PuncturedLine.half_bijective
+#print axioms GLC1.Torus.PuncturedLine.residue_logCoeff_monomial
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1886,6 +1887,15 @@ example :
   unfold u
   rw [map_smul, map_smul, h, smul_smul]
   norm_num
+
+-- A different residue, −3/2, and a positive exponent give the weight −1/2.
+example :
+    let x := algebraMap ℚ[X] (AwayX ℚ) (X : ℚ[X])
+    logCoeff (residueConnection (-3 / 2 : ℚ) x) = (-1 / 2 : ℚ) • x := by
+  intro x
+  have h := residue_logCoeff_monomial (-3 / 2 : ℚ) 1 0
+  norm_num at h ⊢
+  exact h
 
 end TorusHalfSmoke
 
@@ -4477,6 +4487,7 @@ expected = {
     "GLC1.Torus.PuncturedLine.halfPrimitive",
     "GLC1.Torus.PuncturedLine.halfPrimitive_spec",
     "GLC1.Torus.PuncturedLine.half_bijective",
+    "GLC1.Torus.PuncturedLine.residue_logCoeff_monomial",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",
