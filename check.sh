@@ -13,6 +13,7 @@ import GLC1TorusRestriction
 import GLC1TorusHorizontal
 import GLC1TorusPunctured
 import GLC1TorusDifferentials
+import GLC1TorusLogarithmic
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -539,6 +540,18 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.connection_zero_iff
 #print axioms GLC1.Torus.PuncturedLine.D_zero_iff_constant
 #print axioms GLC1.Torus.PuncturedLine.chevalley_of_connection_eq_zero
+#print axioms GLC1.Torus.PuncturedLine.logConnection
+#print axioms GLC1.Torus.PuncturedLine.logConnection_apply
+#print axioms GLC1.Torus.PuncturedLine.logConnection_leibniz
+#print axioms GLC1.Torus.PuncturedLine.D_X_mul
+#print axioms GLC1.Torus.PuncturedLine.logConnection_zero_iff
+#print axioms GLC1.Torus.PuncturedLine.logConnection_invX
+#print axioms GLC1.Torus.PuncturedLine.logConnection_constant_iff
+#print axioms GLC1.Torus.PuncturedLine.logHorizontal_iff
+#print axioms GLC1.Torus.PuncturedLine.ker_logConnection
+#print axioms GLC1.Torus.PuncturedLine.logHorizontalEval
+#print axioms GLC1.Torus.PuncturedLine.logHorizontalEval_apply
+#print axioms GLC1.Torus.PuncturedLine.logHorizontalEval_symm
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1508,6 +1521,29 @@ example :
   exact (by decide : (0 : ℚ) ≠ 2) he
 
 end TorusPuncturedSmoke
+
+section TorusLogarithmicSmoke
+open GLC1.Torus.PuncturedLine GLCAffineOperator Polynomial
+
+local notation "uX" => IsLocalization.Away.invSelf (S := AwayX ℚ) (X : ℚ[X])
+
+-- Every nonzero constant fails the horizontal test, while X⁻¹ passes it.
+example (c : ℚ) (hc : c ≠ 0) :
+    logConnection ℚ (algebraMap ℚ (AwayX ℚ) c) ≠ 0 ∧ logConnection ℚ uX = 0 :=
+  ⟨fun h => hc ((logConnection_constant_iff c).mp h), logConnection_invX ℚ⟩
+
+-- At 2 the horizontal frame evaluates to 1/2, and value 3 extends to 6/X.
+example :
+    let e := logHorizontalEval (2 : ℚ) (by decide)
+    e ⟨uX, logConnection_invX ℚ⟩ = (2 : ℚ)⁻¹ ∧
+      (e.symm 3).val = (6 : ℚ) • uX := by
+  intro e
+  constructor
+  · exact evalAt_invX 2 (by decide)
+  · unfold e
+    rw [logHorizontalEval_symm, show (2 : ℚ) * 3 = 6 by norm_num]
+
+end TorusLogarithmicSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -3075,6 +3111,18 @@ expected = {
     "GLC1.Torus.PuncturedLine.connection_zero_iff",
     "GLC1.Torus.PuncturedLine.D_zero_iff_constant",
     "GLC1.Torus.PuncturedLine.chevalley_of_connection_eq_zero",
+    "GLC1.Torus.PuncturedLine.logConnection",
+    "GLC1.Torus.PuncturedLine.logConnection_apply",
+    "GLC1.Torus.PuncturedLine.logConnection_leibniz",
+    "GLC1.Torus.PuncturedLine.D_X_mul",
+    "GLC1.Torus.PuncturedLine.logConnection_zero_iff",
+    "GLC1.Torus.PuncturedLine.logConnection_invX",
+    "GLC1.Torus.PuncturedLine.logConnection_constant_iff",
+    "GLC1.Torus.PuncturedLine.logHorizontal_iff",
+    "GLC1.Torus.PuncturedLine.ker_logConnection",
+    "GLC1.Torus.PuncturedLine.logHorizontalEval",
+    "GLC1.Torus.PuncturedLine.logHorizontalEval_apply",
+    "GLC1.Torus.PuncturedLine.logHorizontalEval_symm",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

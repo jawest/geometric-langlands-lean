@@ -340,6 +340,18 @@ punctured line. The inverse Leibniz rule gives `d(X⁻¹) = −X⁻² dX`.
 The audit checks that `X − X⁻¹` vanishes at 1 while the coefficient
 of its differential there is 2.
 
+[GLC1TorusLogarithmic.lean](GLC1TorusLogarithmic.lean) checks a
+separate rank-one example on `D(X)`. In the standard frame the
+connection is `∇s = ds + s X⁻¹ dX`. It satisfies the Leibniz rule and
+`d(Xs) = X ∇s`. Since `X` is a unit, multiplication by `X` identifies
+this connection with the trivial one. Over a characteristic-zero
+field `k`, the horizontal subspace is exactly the `k`-span of `X⁻¹`.
+Evaluation at a nonzero point `a` is a linear equivalence with inverse
+`b ↦ ab/X`. The audit rejects every nonzero rational constant, checks
+that `X⁻¹` is horizontal and verifies that the value 3 at 2 extends
+to `6/X`. This calculation uses a chosen connection form on the free
+line and makes no assertion about general connections.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.

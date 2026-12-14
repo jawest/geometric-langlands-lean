@@ -226,6 +226,9 @@ the localization `k[X, X⁻¹]`.
 proves that every relative one-form there is a unique multiple of
 `dX`. The localized coordinate derivative gives this coefficient for
 each exact form.
+[The rank-one logarithmic example](GLC1TorusLogarithmic.lean)
+uses the connection form `dX/X`. Its horizontal sections are precisely
+`c/X` for scalars `c` in the characteristic-zero base field.
 The geometric bundle comparison and identification of the spectral
 categories remain open.
 
