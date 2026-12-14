@@ -224,6 +224,9 @@ source-checked, not built on this repository's pin.
    [Rank-one agreement](GLCAffineTildeBaseChangeAgreement.lean) checks
    compatibility by evaluating on the global frame generator and applying
    the naturality of the actual adjunction.
+   [The algebraic stalk tensor comparison](GLCAffineStalkTensor.lean)
+   uses Mathlib’s localized-module/tensor equivalence and tensor base-change
+   associativity to identify the two algebraic modules over the local ring.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

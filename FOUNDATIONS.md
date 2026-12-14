@@ -597,7 +597,11 @@ No dependency or toolchain upgrade is required for the former.
    [Agreement with the framed comparison](GLCAffineTildeBaseChangeAgreement.lean)
    identifies this canonical morphism with the earlier isomorphism when
    a global rank-one frame exists. It is not yet proved to be an
-   isomorphism for arbitrary modules.
+   isomorphism for arbitrary modules. [The algebraic stalk tensor comparison](GLCAffineStalkTensor.lean)
+   identifies extension along the local-ring map with the localized tensor
+   module and recovers the pointwise map on the canonical pure tensors.
+   Identifying this algebraic module with the stalk of the actual ringed
+   pullback remains a separate step.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

@@ -90,10 +90,18 @@ import GLCAffineFramedBaseChange
 import GLCAffineLocalizedBaseChange
 import GLCAffineTildeBaseChangeMap
 import GLCAffineTildeBaseChangeAgreement
+import GLCAffineStalkTensor
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineStalkTensor.tensorAtPrime
+#print axioms GLCAffineStalkTensor.tensorAtPrime_tmul
+#print axioms GLCAffineStalkTensor.StalkSource
+#print axioms GLCAffineStalkTensor.unitTensor
+#print axioms GLCAffineStalkTensor.stalkTensor
+#print axioms GLCAffineStalkTensor.stalkTensor_numerator
+#print axioms GLCAffineStalkTensor.stalkTensor_one
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1843,6 +1851,28 @@ example :
 
 end RankOneHomSmoke
 
+section AffineStalkTensorSmoke
+open AlgebraicGeometry ModuleCat TensorProduct GLCAffineLocalizedBaseChange GLCAffineStalkTensor
+local notation "V" => ModuleCat.of ℤ (ℤ × ℤ)
+
+-- The algebraic comparison for the localized two-coordinate module.
+example :
+    let p : PrimeSpectrum ℚ := ⟨⊥, Ideal.bot_prime⟩
+    letI : p.asIdeal.IsPrime := p.isPrime
+    let d : (Base (R := ℤ) p).asIdeal.primeCompl := ⟨2, by
+      change (algebraMap ℤ ℚ (2 : ℤ)) ∉ (⊥ : Ideal ℚ)
+      norm_num⟩
+    let d' : p.asIdeal.primeCompl := ⟨2, by
+      change (2 : ℚ) ∉ (⊥ : Ideal ℚ)
+      norm_num⟩
+    stalkTensor V p (unitTensor V p (LocalizedModule.mk ((3, -1) : ℤ × ℤ) d)) =
+      LocalizedModule.mk ((1 : ℚ) ⊗ₜ[ℤ] ((3, -1) : ℤ × ℤ)) d' := by
+  dsimp only
+  rw [stalkTensor_one, atPrime_fraction]
+  congr 1
+
+end AffineStalkTensorSmoke
+
 section AffineTildeBaseChangeAgreementSmoke
 open AlgebraicGeometry ModuleCat TensorProduct GLCSchemeModulePullback
 open GLCAffineTildeBaseChangeMap GLCAffineTildeBaseChangeAgreement
@@ -3112,6 +3142,13 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineStalkTensor.tensorAtPrime",
+    "GLCAffineStalkTensor.tensorAtPrime_tmul",
+    "GLCAffineStalkTensor.StalkSource",
+    "GLCAffineStalkTensor.unitTensor",
+    "GLCAffineStalkTensor.stalkTensor",
+    "GLCAffineStalkTensor.stalkTensor_numerator",
+    "GLCAffineStalkTensor.stalkTensor_one",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
