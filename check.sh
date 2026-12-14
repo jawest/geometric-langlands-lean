@@ -70,6 +70,20 @@ import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneUnitCocycle.collapse
+#print axioms GLCRankOneUnitCocycle.collapse_tmul
+#print axioms GLCRankOneUnitCocycle.collapse_face12
+#print axioms GLCRankOneUnitCocycle.collapse_face23
+#print axioms GLCRankOneUnitCocycle.collapse_face13
+#print axioms GLCRankOneUnitCocycle.coefficient_normalized
+#print axioms GLCRankOneUnitCocycle.coefficient_cocycle
+#print axioms GLCRankOneUnitCocycle.coefficient_mul_swap
+#print axioms GLCRankOneUnitCocycle.ofDatum
+#print axioms GLCRankOneUnitCocycle.ofDatum_coefficient
+#print axioms GLCRankOneUnitCocycle.ofDatum_inverse_coefficient
+#print axioms GLCRankOneUnitCocycle.datum_ofDatum
+#print axioms GLCRankOneUnitCocycle.ofDatum_datum
+#print axioms GLCRankOneUnitCocycle.cocycleEquivDatum
 #print axioms GLCRankOneUnitCocycle.face12
 #print axioms GLCRankOneUnitCocycle.face13
 #print axioms GLCRankOneUnitCocycle.face23
@@ -1475,6 +1489,20 @@ example : ¬∃ a : ℚ, algebraMap ℚ B a = (twistGenerator chartUnit).val := 
   change a = 3 at h₂
   linarith
 
+-- Start from the independently defined twisted coaction, not from datum.
+open GLCRankOneUnitCocycle in
+example : mixedPoint ↑((ofDatum ℚ B (twist chartUnit)).coeff⁻¹) = 2 / 3 := by
+  rw [ofDatum_inverse_coefficient]
+  change mixedPoint (Algebra.TensorProduct.comm ℚ B B (twistMap chartUnit 1)) = _
+  rw [twistMap_apply, one_mul, Algebra.TensorProduct.comm_tmul]
+  change mixedPoint (((2, 3) : B) ⊗ₜ[ℚ] ((1 / 2, 1 / 3) : B)) = _
+  rw [mixedPoint, Algebra.TensorProduct.lift_tmul]
+  norm_num
+
+open GLCRankOneUnitCocycle in
+example : datum ℚ B (ofDatum ℚ B (twist chartUnit)) = twist chartUnit :=
+  datum_ofDatum ℚ B _
+
 end InvariantPairingSmoke
 
 section RankOneOpenSmoke
@@ -2221,6 +2249,20 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneUnitCocycle.collapse",
+    "GLCRankOneUnitCocycle.collapse_tmul",
+    "GLCRankOneUnitCocycle.collapse_face12",
+    "GLCRankOneUnitCocycle.collapse_face23",
+    "GLCRankOneUnitCocycle.collapse_face13",
+    "GLCRankOneUnitCocycle.coefficient_normalized",
+    "GLCRankOneUnitCocycle.coefficient_cocycle",
+    "GLCRankOneUnitCocycle.coefficient_mul_swap",
+    "GLCRankOneUnitCocycle.ofDatum",
+    "GLCRankOneUnitCocycle.ofDatum_coefficient",
+    "GLCRankOneUnitCocycle.ofDatum_inverse_coefficient",
+    "GLCRankOneUnitCocycle.datum_ofDatum",
+    "GLCRankOneUnitCocycle.ofDatum_datum",
+    "GLCRankOneUnitCocycle.cocycleEquivDatum",
     "GLCRankOneUnitCocycle.face12",
     "GLCRankOneUnitCocycle.face13",
     "GLCRankOneUnitCocycle.face23",

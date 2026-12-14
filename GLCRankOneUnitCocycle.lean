@@ -5,7 +5,9 @@ import GLCRankOneInvariantPairing
 
 The three faces are algebra maps on tensor-product rings. A normalized
 unit cocycle gives a coaction on the free rank-one module over the cover.
-This does not compare quasi-coherent pullback sheaves.
+Conversely, every coaction on that fixed free module has an invertible
+coefficient and recovers a normalized cocycle. This does not compare
+quasi-coherent pullback sheaves.
 -/
 
 open TensorProduct
@@ -124,6 +126,100 @@ theorem invariant_chart_cover [Module.FaithfullyFlat A B] :
   apply GLCRankOneInvariantPairing.invariant_chart_cover A B
     (datum A B U) (datum A B (inverse A B U))
   simpa only [datum_rho_one] using Units.mul_inv U.coeff
+
+/-- Collapse the outer two positions, retaining the middle position. -/
+def collapse : T →ₐ[A] C :=
+  Algebra.TensorProduct.lift Algebra.TensorProduct.includeLeft
+    (Algebra.TensorProduct.lift Algebra.TensorProduct.includeRight
+      Algebra.TensorProduct.includeLeft (fun _ _ => mul_comm _ _))
+    (fun _ _ => mul_comm _ _)
+
+@[simp] theorem collapse_tmul (a b c : B) :
+    collapse A B (a ⊗ₜ[A] (b ⊗ₜ[A] c)) = (a * c) ⊗ₜ[A] b := by
+  simp only [collapse, Algebra.TensorProduct.lift_tmul,
+    Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply,
+    Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
+
+@[simp] theorem collapse_face12 (x : C) : collapse A B (face12 A B x) = x := by
+  induction x using TensorProduct.induction_on with
+  | zero => simp
+  | add x y hx hy => simp [hx, hy]
+  | tmul b c => simp
+
+@[simp] theorem collapse_face23 (x : C) :
+    collapse A B (face23 A B x) = Algebra.TensorProduct.comm A B B x := by
+  induction x using TensorProduct.induction_on with
+  | zero => simp
+  | add x y hx hy => simp [hx, hy]
+  | tmul b c => simp
+
+@[simp] theorem collapse_face13 (x : C) :
+    collapse A B (face13 A B x) =
+      (Algebra.TensorProduct.includeLeft : B →ₐ[A] C) (diagonal A B x) := by
+  induction x using TensorProduct.induction_on with
+  | zero => simp
+  | add x y hx hy => simp [hx, hy, TensorProduct.add_tmul]
+  | tmul b c => simp
+
+variable (D : Datum A B B)
+
+private theorem rho_coefficient : rho A B (D.rho 1) = D.rho := by
+  apply LinearMap.ext
+  intro b
+  exact (rho_apply A B (D.rho 1) b).trans
+    (GLCRankOneInvariantPairing.rho_mul_coefficient A B D b).symm
+
+theorem coefficient_normalized : diagonal A B (D.rho 1) = 1 := by
+  rw [← counit_eq_diagonal, D.counit_rho]
+
+theorem coefficient_cocycle :
+    face12 A B (D.rho 1) * face23 A B (D.rho 1) = face13 A B (D.rho 1) := by
+  rw [← tensor_rho, ← tensor_unit, rho_coefficient, D.coassoc]
+
+/-- Invertibility is forced by the coaction axioms: the inverse is factor swap. -/
+theorem coefficient_mul_swap :
+    D.rho 1 * Algebra.TensorProduct.comm A B B (D.rho 1) = 1 := by
+  have h := congrArg (collapse A B) (coefficient_cocycle A B D)
+  simpa only [map_mul, collapse_face12, collapse_face23, collapse_face13,
+    coefficient_normalized, map_one] using h
+
+def ofDatum : Cocycle A B where
+  coeff := ⟨D.rho 1, Algebra.TensorProduct.comm A B B (D.rho 1),
+    coefficient_mul_swap A B D, by rw [mul_comm, coefficient_mul_swap]⟩
+  normalized := coefficient_normalized A B D
+  cocycle := coefficient_cocycle A B D
+
+@[simp] theorem ofDatum_coefficient : ((ofDatum A B D).coeff : C) = D.rho 1 := rfl
+
+@[simp] theorem ofDatum_inverse_coefficient :
+    ↑((ofDatum A B D).coeff⁻¹) = Algebra.TensorProduct.comm A B B (D.rho 1) := rfl
+
+private theorem datum_ext {D₁ D₂ : Datum A B B} (h : D₁.rho = D₂.rho) : D₁ = D₂ := by
+  cases D₁
+  cases D₂
+  cases h
+  rfl
+
+@[simp] theorem datum_ofDatum : datum A B (ofDatum A B D) = D :=
+  datum_ext A B (rho_coefficient A B D)
+
+@[simp] theorem ofDatum_datum : ofDatum A B (datum A B U) = U := by
+  cases U with
+  | mk c h k =>
+    have hc : (ofDatum A B (datum A B ⟨c, h, k⟩)).coeff = c := by
+      apply Units.ext
+      rw [ofDatum_coefficient, datum_rho_one]
+    generalize ofDatum A B (datum A B ⟨c, h, k⟩) = V at hc ⊢
+    cases V
+    cases hc
+    rfl
+
+/-- Equivalence for a fixed frame, not a classification up to change of frame. -/
+def cocycleEquivDatum : Cocycle A B ≃ Datum A B B where
+  toFun := datum A B
+  invFun := ofDatum A B
+  left_inv := ofDatum_datum A B
+  right_inv := datum_ofDatum A B
 
 end
 end GLCRankOneUnitCocycle

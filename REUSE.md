@@ -176,7 +176,9 @@ source-checked, not built on this repository's pin.
    Amitsur descent and both effective module recovery isomorphisms.
    [Affine unit cocycles](GLCRankOneUnitCocycle.lean) reuse Mathlib
    tensor-product algebra maps and multiplication to construct the rank-one
-   coaction, then reuse the inverse-coaction chart theorem. This starts
+   coaction, then reuse the inverse-coaction chart theorem. The converse
+   reuses the tensor-product universal property to collapse the triple
+   overlap and obtains the inverse via Mathlib’s factor swap. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are
