@@ -106,6 +106,7 @@ import GLCSchemeModuleComposition
 import GLCAffinePullbackTower
 import GLCAffinePullbackCoherence
 import GLCAffineReuse
+import GLCAffineCechSheaf
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -210,6 +211,11 @@ set_option warningAsError true
 #print axioms GLCAffineReuse.restrictOn
 #print axioms GLCAffineReuse.isoOn
 #print axioms GLCAffineReuse.localizes_basicOpen_iff
+#print axioms GLCAffineCechSheaf.firstPullIso
+#print axioms GLCAffineCechSheaf.secondPullIso
+#print axioms GLCAffineCechSheaf.cechSheafIso
+#print axioms GLCAffineCechSheaf.cechSheafIso_conjugate
+#print axioms GLCAffineCechSheaf.cechSheafIso_fraction
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3205,6 +3211,29 @@ example :
   rw [cechTransition_apply, LinearEquiv.apply_symm_apply, leftEquiv_tmul, polynomialTransition,
     rightEquiv_tmul, one_smul, smul_eq_mul]
 
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+  GLCAffineCechSheaf GLCAffineCechTransition GLCAffineOverlapModule in
+-- On the actual projection pullbacks, check the same nonconstant coordinate move
+-- as in the linear test, now in the numerator of a section of the overlap sheaf.
+example :
+    let x : P := MvPolynomial.X ()
+    let U : Opens (PrimeSpectrum.Top (RightRing ℚ P)) := ⊤
+    let M := ModuleCat.of P P
+    let z := leftTmul ℚ P P (x ⊗ₜ[ℚ] (x ^ 2)) (x ^ 3)
+    let e := (firstPullIso ℚ P M).inv ≫ (cechSheafIso ℚ P M polynomialCoaction).hom ≫
+      (secondPullIso ℚ P M).hom
+    e.val.app (op U) (Tilde.const (ModuleCat.of (RightRing ℚ P) (LeftExtension ℚ P P))
+        z 1 U (fun _ _ => Submonoid.one_mem _)) =
+      Tilde.const (ModuleCat.of (RightRing ℚ P) (RightRing ℚ P ⊗[P] P))
+        ((show RightRing ℚ P from (x * x ^ 3) ⊗ₜ[ℚ] (1 : P)) ⊗ₜ[P] (x ^ 2))
+        1 U (fun _ _ => Submonoid.one_mem _) := by
+  dsimp only
+  rw [cechSheafIso_fraction]
+  congr 1
+  apply (rightEquiv ℚ P P).injective
+  rw [cechTransition_apply, LinearEquiv.apply_symm_apply, leftEquiv_tmul, polynomialTransition,
+    rightEquiv_tmul, one_smul, smul_eq_mul]
+
 -- Three different polynomial inputs check the order of all factors.
 example :
     let x : P := MvPolynomial.X ()
@@ -3783,6 +3812,11 @@ expected = {
     "GLCAffineReuse.restrictOn",
     "GLCAffineReuse.isoOn",
     "GLCAffineReuse.localizes_basicOpen_iff",
+    "GLCAffineCechSheaf.firstPullIso",
+    "GLCAffineCechSheaf.secondPullIso",
+    "GLCAffineCechSheaf.cechSheafIso",
+    "GLCAffineCechSheaf.cechSheafIso_conjugate",
+    "GLCAffineCechSheaf.cechSheafIso_fraction",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

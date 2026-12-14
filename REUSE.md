@@ -284,6 +284,9 @@ source-checked, not built on this repository's pin.
    The upstream quasi-coherence API is not available at our Mathlib pin,
    so this imports no new dependency. [Apache-2.0 terms](licenses/openai-math-Apache-2.0.txt)
    are retained for the port.
+   [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) applies
+   the actual affine pullback isomorphism to both projections and reuses
+   tilde functoriality to lift the checked linear transition.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

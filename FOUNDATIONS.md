@@ -646,6 +646,11 @@ No dependency or toolchain upgrade is required for the former.
    hypothesis for associated module sheaves, and transports principal-open
    localization across actual sheaf isomorphisms. It does not assert the
    localization property for every affine quasi-coherent sheaf yet.
+   [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
+   the two actual projection pullbacks by transporting the existing
+   linear transition. On fractions it applies that map to the numerator.
+   This supplies the transition on the double overlap; we have not yet
+   checked its sheaf-level cocycle on the triple overlap.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
