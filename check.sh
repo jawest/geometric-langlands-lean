@@ -95,6 +95,7 @@ import GLCAffineTildeHomUnique
 import GLCAffineTildeLocalQuotient
 import GLCAffineTildeQuotientOverlap
 import GLCAffineTildeQuotientGluing
+import GLCAffineTildeQuotientAdd
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -133,6 +134,11 @@ set_option warningAsError true
 #print axioms GLCAffineTildeQuotientGluing.onSections_chart
 #print axioms GLCAffineTildeQuotientGluing.onSections_const
 #print axioms GLCAffineTildeQuotientGluing.onSections_res
+#print axioms GLCAffineTildeQuotientAdd.denom_mul
+#print axioms GLCAffineTildeQuotientAdd.const_add
+#print axioms GLCAffineTildeQuotientAdd.localNumerator_add
+#print axioms GLCAffineTildeQuotientAdd.quotient_add
+#print axioms GLCAffineTildeQuotientAdd.onSections_add
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1882,6 +1888,42 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeAddSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffineTildeQuotientGluing GLCAffineTildeQuotientAdd
+local notation "XAD" => Spec (CommRingCat.of ℤ)
+private abbrev GAD := SheafOfModules.unit (XAD).ringCatSheaf
+private noncomputable def constAD : ModuleCat.of ℤ ℤ ⟶ Global GAD :=
+  ModuleCat.semilinearMapAddEquiv (globalRingMap ℤ) (ModuleCat.of ℤ ℤ)
+    (GAD.val.obj (op ⊤))
+    { toFun := fun n => StructureSheaf.toOpen ℤ ⊤ n
+      map_add' := fun n m => map_add (StructureSheaf.toOpen ℤ ⊤).hom n m
+      map_smul' := fun n m => map_mul (StructureSheaf.toOpen ℤ ⊤).hom n m }
+
+-- On the open where both denominators are units, the glued image of 1/2 + 1/3 is 5/6.
+example :
+    let U := PrimeSpectrum.basicOpen (2 : ℤ) ⊓ PrimeSpectrum.basicOpen (3 : ℤ)
+    let M := ModuleCat.of ℤ ℤ
+    let hd : U ≤ PrimeSpectrum.basicOpen (2 : ℤ) := inf_le_left
+    let he : U ≤ PrimeSpectrum.basicOpen (3 : ℤ) := inf_le_right
+    onSections (G := GAD) constAD
+      (Tilde.const M 1 2 U (fun _ h => hd h) + Tilde.const M 1 3 U (fun _ h => he h)) =
+      StructureSheaf.const ℤ 5 6 U (fun _ h => denom_mul hd he h) := by
+  dsimp only
+  rw [onSections_add, onSections_const, onSections_const, ← quotient_add]
+  apply (quotient_eq_iff (G := GAD) constAD _ _ _ _ _).2
+  change (Spec.structureSheaf ℤ).val.map (homOfLE le_top).op
+      (StructureSheaf.toOpen ℤ ⊤ 5) =
+    (StructureSheaf.toOpen ℤ _ 6) * StructureSheaf.const ℤ 5 6
+      (PrimeSpectrum.basicOpen (2 : ℤ) ⊓ PrimeSpectrum.basicOpen (3 : ℤ))
+      (fun _ h => denom_mul inf_le_left inf_le_right h)
+  change StructureSheaf.toOpen ℤ (PrimeSpectrum.basicOpen (2 : ℤ) ⊓ PrimeSpectrum.basicOpen (3 : ℤ)) 5 = _
+  rw [StructureSheaf.toOpen_eq_const, StructureSheaf.toOpen_eq_const, StructureSheaf.const_mul]
+  apply StructureSheaf.const_ext
+  decide
+
+end AffineTildeAddSmoke
+
 section AffineTildeGluingSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
 open GLCAffineTildeLocalQuotient GLCAffineTildeQuotientGluing
@@ -3316,6 +3358,11 @@ expected = {
     "GLCAffineTildeQuotientGluing.onSections_chart",
     "GLCAffineTildeQuotientGluing.onSections_const",
     "GLCAffineTildeQuotientGluing.onSections_res",
+    "GLCAffineTildeQuotientAdd.denom_mul",
+    "GLCAffineTildeQuotientAdd.const_add",
+    "GLCAffineTildeQuotientAdd.localNumerator_add",
+    "GLCAffineTildeQuotientAdd.quotient_add",
+    "GLCAffineTildeQuotientAdd.onSections_add",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

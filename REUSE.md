@@ -240,6 +240,9 @@ source-checked, not built on this repository's pin.
    [Gluing local quotients](GLCAffineTildeQuotientGluing.lean) indexes
    by all presentations of a section and applies Mathlib's unique
    gluing theorem to the underlying additive sheaf.
+   [Additivity of gluing](GLCAffineTildeQuotientAdd.lean) uses
+   Mathlib's `LocalizedModule.mk_add_mk` and the scalar equations of
+   the two target quotient images on a simultaneous chart.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
