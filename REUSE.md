@@ -194,7 +194,10 @@ source-checked, not built on this repository's pin.
    reuse the tensor comparison for extension of scalars and the faithful
    reflection of bijectivity to obtain an actual tensor isomorphism.
    [Tilde maps](GLCAffineTildeMap.lean) use the pinned Mathlib
-   associated presheaf and localization of linear maps directly. This starts
+   associated presheaf and localization of linear maps directly.
+   [Structure-sheaf maps](GLCAffineTildeSheafMap.lean) reuse Mathlib’s
+   sectionwise structure-sheaf action and fraction formula for localized
+   module scalars, giving actual morphisms in the scheme’s module category. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are

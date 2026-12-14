@@ -77,10 +77,16 @@ import GLCRankOneIso
 import GLCRankOneFramedObject
 import GLCRankOneTensor
 import GLCAffineTildeMap
+import GLCAffineTildeSheafMap
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineTildeSheafMap.atPoint_mk
+#print axioms GLCAffineTildeSheafMap.atPoint_local_smul
+#print axioms GLCAffineTildeSheafMap.onSheafSections
+#print axioms GLCAffineTildeSheafMap.sheafMap
+#print axioms GLCAffineTildeSheafMap.sheafMap_app
 #print axioms GLCAffineTildeMap.atPoint
 #print axioms GLCAffineTildeMap.onSections
 #print axioms GLCAffineTildeMap.onSections_apply
@@ -1658,6 +1664,26 @@ example :
 
 end RankOneHomSmoke
 
+section TildeSheafMapSmoke
+open Opposite AlgebraicGeometry ModuleCat GLCAffineTildeSheafMap
+
+local notation "R" => Polynomial ℚ
+local notation "L" => ModuleCat.of R R
+local notation "X" => (Polynomial.X : R)
+
+-- The actual O-module morphism sends 1/X to -1/X on D(X).
+example :
+    let U := PrimeSpectrum.basicOpen X
+    let h : ∀ x ∈ U, X ∈ (x : PrimeSpectrum.Top R).asIdeal.primeCompl :=
+      fun _ hx => hx
+    (sheafMap (-(LinearMap.id : L →ₗ[R] L))).val.app (op U) (Tilde.const L (1 : R) X U h) =
+      Tilde.const L (-1 : R) X U h := by
+  dsimp only
+  rw [sheafMap_app, GLCAffineTildeMap.onSections_const]
+  rfl
+
+end TildeSheafMapSmoke
+
 section TildeMapSmoke
 open Opposite AlgebraicGeometry ModuleCat GLCAffineTildeMap
 
@@ -2684,6 +2710,11 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineTildeSheafMap.atPoint_mk",
+    "GLCAffineTildeSheafMap.atPoint_local_smul",
+    "GLCAffineTildeSheafMap.onSheafSections",
+    "GLCAffineTildeSheafMap.sheafMap",
+    "GLCAffineTildeSheafMap.sheafMap_app",
     "GLCAffineTildeMap.atPoint",
     "GLCAffineTildeMap.onSections",
     "GLCAffineTildeMap.onSections_apply",
