@@ -246,6 +246,10 @@ source-checked, not built on this repository's pin.
    [Structure-sheaf linearity](GLCAffineTildeQuotientSMul.lean) uses
    Mathlib's local presentations of structure-sheaf sections and
    `LocalizedModule.mk'_smul_mk` for the pointwise scalar action.
+   [The induced morphism](GLCAffineTildeFromGlobal.lean) uses actual
+   `SheafOfModules` homs with their varying-ring linear components,
+   recovers the prescribed map on global numerators, and applies to
+   any target module sheaf.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

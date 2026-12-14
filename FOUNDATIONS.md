@@ -616,8 +616,11 @@ No dependency or toolchain upgrade is required for the former.
    follows by adding fractions on intersections of charts and using
    sheaf separatedness. [Structure-sheaf linearity](GLCAffineTildeQuotientSMul.lean)
    compares a scalar fraction and a source fraction on simultaneous charts.
-   The linear and restriction formulas are now available; bundling the
-   morphism and checking its global numerator formula remain separate.
+   [Existence of the sheaf morphism](GLCAffineTildeFromGlobal.lean) packages
+   the linear and restriction formulas and checks that the result recovers
+   the specified map on global numerators. Together with uniqueness this
+   gives existence and uniqueness; the natural Hom equivalence and
+   arbitrary affine pullback comparison are not yet packaged.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

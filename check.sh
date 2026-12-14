@@ -97,6 +97,7 @@ import GLCAffineTildeQuotientOverlap
 import GLCAffineTildeQuotientGluing
 import GLCAffineTildeQuotientAdd
 import GLCAffineTildeQuotientSMul
+import GLCAffineTildeFromGlobal
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -144,6 +145,9 @@ set_option warningAsError true
 #print axioms GLCAffineTildeQuotientSMul.const_smul
 #print axioms GLCAffineTildeQuotientSMul.quotient_smul_fraction
 #print axioms GLCAffineTildeQuotientSMul.onSections_smul
+#print axioms GLCAffineTildeFromGlobal.fromGlobal
+#print axioms GLCAffineTildeFromGlobal.fromGlobal_fraction
+#print axioms GLCAffineTildeFromGlobal.fromGlobal_numerator
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1893,6 +1897,48 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeFromGlobalSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffineTildeFromGlobal
+local notation "XFG" => Spec (CommRingCat.of ℤ)
+private abbrev GFG := SheafOfModules.unit (XFG).ringCatSheaf
+private noncomputable def twiceFG : ModuleCat.of ℤ ℤ ⟶ Global GFG :=
+  ModuleCat.semilinearMapAddEquiv (globalRingMap ℤ) (ModuleCat.of ℤ ℤ)
+    (GFG.val.obj (op ⊤))
+    { toFun := fun n => StructureSheaf.toOpen ℤ ⊤ (2 * n)
+      map_add' := fun n m => by rw [mul_add, map_add]
+      map_smul' := fun n m => by
+        change StructureSheaf.toOpen ℤ ⊤ (2 * (n * m)) =
+          StructureSheaf.toOpen ℤ ⊤ n * StructureSheaf.toOpen ℤ ⊤ (2 * m)
+        rw [← map_mul]
+        congr 1
+        exact (mul_left_comm 2 n m) }
+
+-- The actual morphism induced by doubling sends the global numerator 3 to 6.
+example :
+    (fromGlobal (G := GFG) twiceFG).val.app (op (⊤ : (XFG).Opens))
+      (GLCAffineTildeHomUnique.numerator (ModuleCat.of ℤ ℤ) ⊤ 3) =
+        StructureSheaf.toOpen ℤ ⊤ 6 := by
+  rw [fromGlobal_numerator]
+  rfl
+
+-- It sends 3/2 to 3 on the basic open where 2 is invertible.
+example :
+    let U := PrimeSpectrum.basicOpen (2 : ℤ)
+    (fromGlobal (G := GFG) twiceFG).val.app (op U)
+      (Tilde.const (ModuleCat.of ℤ ℤ) 3 2 U (fun _ h => h)) =
+        StructureSheaf.toOpen ℤ U 3 := by
+  dsimp only
+  rw [fromGlobal_fraction (G := GFG) twiceFG _ _ _ le_rfl]
+  apply (quotient_eq_iff (G := GFG) twiceFG _ _ _ le_rfl _).2
+  change StructureSheaf.toOpen ℤ (PrimeSpectrum.basicOpen (2 : ℤ)) 6 =
+    StructureSheaf.toOpen ℤ (PrimeSpectrum.basicOpen (2 : ℤ)) 2 *
+      StructureSheaf.toOpen ℤ (PrimeSpectrum.basicOpen (2 : ℤ)) 3
+  rw [← map_mul]
+  rfl
+
+end AffineTildeFromGlobalSmoke
+
 section AffineTildeSMulSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
 open GLCAffineTildeLocalQuotient GLCAffineTildeQuotientGluing GLCAffineTildeQuotientAdd
@@ -3407,6 +3453,9 @@ expected = {
     "GLCAffineTildeQuotientSMul.const_smul",
     "GLCAffineTildeQuotientSMul.quotient_smul_fraction",
     "GLCAffineTildeQuotientSMul.onSections_smul",
+    "GLCAffineTildeFromGlobal.fromGlobal",
+    "GLCAffineTildeFromGlobal.fromGlobal_fraction",
+    "GLCAffineTildeFromGlobal.fromGlobal_numerator",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
