@@ -98,6 +98,7 @@ import GLCAffineTildeQuotientGluing
 import GLCAffineTildeQuotientAdd
 import GLCAffineTildeQuotientSMul
 import GLCAffineTildeFromGlobal
+import GLCAffineTildeHomEquiv
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -148,6 +149,14 @@ set_option warningAsError true
 #print axioms GLCAffineTildeFromGlobal.fromGlobal
 #print axioms GLCAffineTildeFromGlobal.fromGlobal_fraction
 #print axioms GLCAffineTildeFromGlobal.fromGlobal_numerator
+#print axioms GLCAffineTildeHomEquiv.numeratorMap
+#print axioms GLCAffineTildeHomEquiv.globalMap
+#print axioms GLCAffineTildeHomEquiv.evaluate
+#print axioms GLCAffineTildeHomEquiv.evaluate_apply
+#print axioms GLCAffineTildeHomEquiv.homEquiv
+#print axioms GLCAffineTildeHomEquiv.homEquiv_naturality
+#print axioms GLCAffineTildeHomEquiv.homEquiv_apply
+#print axioms GLCAffineTildeHomEquiv.homEquiv_naturality_source
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1897,6 +1906,35 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeHomEquivSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffineTildeHomEquiv GLCSchemeModuleScalar
+local notation "XHE" => Spec (CommRingCat.of ℤ)
+private abbrev GHE := SheafOfModules.unit (XHE).ringCatSheaf
+private noncomputable def constHE : ModuleCat.of ℤ ℤ ⟶ Global GHE :=
+  ModuleCat.semilinearMapAddEquiv (globalRingMap ℤ) (ModuleCat.of ℤ ℤ)
+    (GHE.val.obj (op ⊤))
+    { toFun := fun n => StructureSheaf.toOpen ℤ ⊤ n
+      map_add' := fun n m => map_add (StructureSheaf.toOpen ℤ ⊤).hom n m
+      map_smul' := fun n m => map_mul (StructureSheaf.toOpen ℤ ⊤).hom n m }
+
+-- A nonidentity target morphism acts on global numerators through the equivalence.
+example :
+    let E := homEquiv (ModuleCat.of ℤ ℤ) GHE
+    let g := scalar (Z := XHE) (StructureSheaf.toOpen ℤ ⊤ 2)
+    E (E.symm constHE ≫ g) 3 = StructureSheaf.toOpen ℤ ⊤ 6 := by
+  dsimp only
+  rw [homEquiv_naturality, Equiv.apply_symm_apply]
+  change (scalar (Z := XHE) (StructureSheaf.toOpen ℤ ⊤ 2)).val.app
+    (op (⊤ : (XHE).Opens)) (StructureSheaf.toOpen ℤ ⊤ 3) = _
+  rw [scalar_app]
+  change (StructureSheaf.toOpen ℤ ⊤ 3) * (StructureSheaf.toOpen ℤ ⊤ 2) =
+    StructureSheaf.toOpen ℤ ⊤ 6
+  rw [← map_mul]
+  rfl
+
+end AffineTildeHomEquivSmoke
+
 section AffineTildeFromGlobalSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
 open GLCAffineTildeLocalQuotient GLCAffineTildeFromGlobal
@@ -3456,6 +3494,14 @@ expected = {
     "GLCAffineTildeFromGlobal.fromGlobal",
     "GLCAffineTildeFromGlobal.fromGlobal_fraction",
     "GLCAffineTildeFromGlobal.fromGlobal_numerator",
+    "GLCAffineTildeHomEquiv.numeratorMap",
+    "GLCAffineTildeHomEquiv.globalMap",
+    "GLCAffineTildeHomEquiv.evaluate",
+    "GLCAffineTildeHomEquiv.evaluate_apply",
+    "GLCAffineTildeHomEquiv.homEquiv",
+    "GLCAffineTildeHomEquiv.homEquiv_naturality",
+    "GLCAffineTildeHomEquiv.homEquiv_apply",
+    "GLCAffineTildeHomEquiv.homEquiv_naturality_source",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

@@ -619,8 +619,9 @@ No dependency or toolchain upgrade is required for the former.
    [Existence of the sheaf morphism](GLCAffineTildeFromGlobal.lean) packages
    the linear and restriction formulas and checks that the result recovers
    the specified map on global numerators. Together with uniqueness this
-   gives existence and uniqueness; the natural Hom equivalence and
-   arbitrary affine pullback comparison are not yet packaged.
+   gives the [affine Hom equivalence](GLCAffineTildeHomEquiv.lean), natural
+   in the module and in any target module sheaf. The arbitrary affine
+   pullback comparison remains to be proved invertible.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

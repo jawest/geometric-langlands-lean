@@ -249,7 +249,9 @@ source-checked, not built on this repository's pin.
    [The induced morphism](GLCAffineTildeFromGlobal.lean) uses actual
    `SheafOfModules` homs with their varying-ring linear components,
    recovers the prescribed map on global numerators, and applies to
-   any target module sheaf.
+   any target module sheaf. The [affine Hom equivalence](GLCAffineTildeHomEquiv.lean)
+   uses actual global sections restricted along the constant map and
+   records naturality in source and target.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
