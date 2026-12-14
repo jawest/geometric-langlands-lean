@@ -608,7 +608,10 @@ No dependency or toolchain upgrade is required for the former.
    [Local quotient sections](GLCAffineTildeLocalQuotient.lean) construct the
    image of a single affine fraction in an arbitrary target module sheaf.
    The section satisfies the division equation and commutes with restriction.
-   Agreement for different presentations and sheaf gluing remain separate.
+   [Overlap independence](GLCAffineTildeQuotientOverlap.lean) proves that
+   equal fractions, even if they agree only after multiplying by additional
+   local denominators, have equal quotient images. Gluing these images into
+   a morphism on arbitrary sections remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

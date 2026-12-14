@@ -234,6 +234,9 @@ source-checked, not built on this repository's pin.
    [Local quotient sections](GLCAffineTildeLocalQuotient.lean) reuse the
    actual structure-sheaf units and semilinear module-sheaf restrictions
    to divide a global numerator on every open inside a basic open.
+   [Overlap independence](GLCAffineTildeQuotientOverlap.lean) uses
+   Mathlib's `LocalizedModule.mk_eq` to refine by an extra basic open
+   and sheaf separatedness to recover equality on the whole overlap.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

@@ -93,6 +93,8 @@ import GLCAffineTildeBaseChangeAgreement
 import GLCAffineStalkTensor
 import GLCAffineTildeHomUnique
 import GLCAffineTildeLocalQuotient
+import GLCAffineTildeQuotientOverlap
+import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
@@ -118,6 +120,9 @@ set_option warningAsError true
 #print axioms GLCAffineTildeLocalQuotient.quotient_eq_iff
 #print axioms GLCAffineTildeLocalQuotient.quotient_res
 #print axioms GLCAffineTildeLocalQuotient.quotient_smul
+#print axioms GLCAffineTildeQuotientOverlap.quotient_eq_of_cross
+#print axioms GLCAffineTildeQuotientOverlap.quotient_eq_of_fibers
+#print axioms GLCAffineTildeQuotientOverlap.quotient_eq_of_const
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1867,6 +1872,37 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeOverlapSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffineTildeQuotientOverlap
+local notation "XOT" => Spec (CommRingCat.of ℤ)
+local notation "MOT" => ModuleCat.of ℤ (ℤ × ZMod 2)
+
+-- The two numerators are different globally, but 2 kills their difference.
+example : ((3, 1) : ℤ × ZMod 2) ≠ (3, 0) := by
+  intro h
+  have e := congrArg Prod.snd h
+  exact one_ne_zero e
+
+example {G : (XOT).Modules} (a : MOT ⟶ Global G) :
+    let U := PrimeSpectrum.basicOpen (2 : ℤ)
+    let hd : U ≤ PrimeSpectrum.basicOpen (1 : ℤ) := fun p _ => Submonoid.one_mem p.asIdeal.primeCompl
+    quotient (G := G) a U (3, 1) 1 hd = quotient (G := G) a U (3, 0) 1 hd := by
+  dsimp only
+  apply quotient_eq_of_fibers
+  intro p
+  apply LocalizedModule.mk_eq.mpr
+  refine ⟨⟨2, p.2⟩, ?_⟩
+  change (2 : ℤ) • (1 : ℤ) • ((3, 1) : ℤ × ZMod 2) =
+    (2 : ℤ) • (1 : ℤ) • ((3, 0) : ℤ × ZMod 2)
+  simp only [one_smul]
+  ext
+  · rfl
+  · change (2 : ℤ) • (1 : ZMod 2) = (2 : ℤ) • (0 : ZMod 2)
+    decide
+
+end AffineTildeOverlapSmoke
+
 section AffineLocalQuotientSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
 open GLCAffineTildeLocalQuotient
@@ -3225,6 +3261,9 @@ expected = {
     "GLCAffineTildeLocalQuotient.quotient_eq_iff",
     "GLCAffineTildeLocalQuotient.quotient_res",
     "GLCAffineTildeLocalQuotient.quotient_smul",
+    "GLCAffineTildeQuotientOverlap.quotient_eq_of_cross",
+    "GLCAffineTildeQuotientOverlap.quotient_eq_of_fibers",
+    "GLCAffineTildeQuotientOverlap.quotient_eq_of_const",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
