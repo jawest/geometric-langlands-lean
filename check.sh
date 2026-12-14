@@ -14,6 +14,7 @@ import GLC1TorusHorizontal
 import GLC1TorusPunctured
 import GLC1TorusDifferentials
 import GLC1TorusLogarithmic
+import GLC1TorusResidue
 import GLC1LeftOrbit
 import GLCEndpoint
 import GLC1CompactLift
@@ -628,6 +629,17 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.logHorizontalEval
 #print axioms GLC1.Torus.PuncturedLine.logHorizontalEval_apply
 #print axioms GLC1.Torus.PuncturedLine.logHorizontalEval_symm
+#print axioms GLC1.Torus.PuncturedLine.residueConnection
+#print axioms GLC1.Torus.PuncturedLine.residueConnection_apply
+#print axioms GLC1.Torus.PuncturedLine.residueConnection_leibniz
+#print axioms GLC1.Torus.PuncturedLine.residueConnection_one
+#print axioms GLC1.Torus.PuncturedLine.residue_zero_iff_euler
+#print axioms GLC1.Torus.PuncturedLine.residue_zero_iff_numerator
+#print axioms GLC1.Torus.PuncturedLine.residue_zero_iff_coeff
+#print axioms GLC1.Torus.PuncturedLine.ker_residue_of_nonintegral
+#print axioms GLC1.Torus.PuncturedLine.residue_monomial_iff
+#print axioms GLC1.Torus.PuncturedLine.ker_residue_eq_bot_iff
+#print axioms GLC1.Torus.PuncturedLine.ker_residue_half
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1626,6 +1638,33 @@ example :
     rw [logHorizontalEval_symm, show (2 : ℚ) * 3 = 6 by norm_num]
 
 end TorusLogarithmicSmoke
+
+section TorusResidueSmoke
+open GLC1.Torus.PuncturedLine GLCAffineOperator Polynomial
+
+local notation "uX" => IsLocalization.Away.invSelf (S := AwayX ℚ) (X : ℚ[X])
+
+-- The same inverse coordinate is horizontal at residue 1 but not at 1/2.
+example : residueConnection (1 : ℚ) uX = 0 ∧ residueConnection (1 / 2 : ℚ) uX ≠ 0 := by
+  constructor
+  · rw [residueConnection_one, logConnection_invX]
+  · intro h
+    have hz := LinearMap.ker_eq_bot'.mp ker_residue_half uX h
+    have he := congrArg (evalAt (1 : ℚ) one_ne_zero) hz
+    simp [evalAt_invX] at he
+
+-- The two Laurent exponents in (X + 1)/X impose incompatible residues.
+example (r : ℚ) : residueConnection r (1 + uX) ≠ 0 := by
+  have hp : (1 + uX) * algebraMap ℚ[X] (AwayX ℚ) X ^ 1 =
+      algebraMap ℚ[X] (AwayX ℚ) (X + 1) := by
+    rw [pow_one, add_mul, one_mul, mul_comm uX, IsLocalization.Away.mul_invSelf, map_add, map_one]
+  intro h
+  have hc := (residue_zero_iff_coeff r _ 1 _ hp).mp h
+  have h₀ : r = 1 := by simpa using hc 0 (by simp)
+  have h₁ := hc 1 (by simp [coeff_one])
+  norm_num [h₀] at h₁
+
+end TorusResidueSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -3506,6 +3545,17 @@ expected = {
     "GLC1.Torus.PuncturedLine.logHorizontalEval",
     "GLC1.Torus.PuncturedLine.logHorizontalEval_apply",
     "GLC1.Torus.PuncturedLine.logHorizontalEval_symm",
+    "GLC1.Torus.PuncturedLine.residueConnection",
+    "GLC1.Torus.PuncturedLine.residueConnection_apply",
+    "GLC1.Torus.PuncturedLine.residueConnection_leibniz",
+    "GLC1.Torus.PuncturedLine.residueConnection_one",
+    "GLC1.Torus.PuncturedLine.residue_zero_iff_euler",
+    "GLC1.Torus.PuncturedLine.residue_zero_iff_numerator",
+    "GLC1.Torus.PuncturedLine.residue_zero_iff_coeff",
+    "GLC1.Torus.PuncturedLine.ker_residue_of_nonintegral",
+    "GLC1.Torus.PuncturedLine.residue_monomial_iff",
+    "GLC1.Torus.PuncturedLine.ker_residue_eq_bot_iff",
+    "GLC1.Torus.PuncturedLine.ker_residue_half",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

@@ -235,6 +235,10 @@ each exact form.
 [The rank-one logarithmic example](GLC1TorusLogarithmic.lean)
 uses the connection form `dX/X`. Its horizontal sections are precisely
 `c/X` for scalars `c` in the characteristic-zero base field.
+[The Laurent coefficient test](GLC1TorusResidue.lean) treats the form
+`r dX/X` for any scalar residue. A nonzero horizontal section exists
+exactly for integral residues. In particular the horizontal space at
+residue 1/2 over ℚ is zero.
 The geometric bundle comparison and identification of the spectral
 categories remain open.
 

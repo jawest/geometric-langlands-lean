@@ -365,6 +365,19 @@ that `X⁻¹` is horizontal and verifies that the value 3 at 2 extends
 to `6/X`. This calculation uses a chosen connection form on the free
 line and makes no assertion about general connections.
 
+[GLC1TorusResidue.lean](GLC1TorusResidue.lean) varies the scalar
+residue `r` in the connection `ds + r s dX/X` on the same free line.
+Contraction with `derivAwayX` reduces horizontality to `X s′ + r s = 0`.
+For any representative `s = p/X^n`, this gives `X p′ + r p = n p`.
+The equivalence `residue_zero_iff_coeff` says that each nonzero
+coefficient of `p` at degree `i` must satisfy `i + r = n` in the base
+field, and that this condition suffices. In characteristic zero the
+only possible Laurent exponent is therefore `−r`. The kernel is zero
+exactly when the residue lies outside the image of the integers.
+In particular `ker_residue_half` proves vanishing for `r = 1/2` over
+`ℚ`. The audit contrasts the residues 1 and 1/2 on `X⁻¹` and checks
+that `1 + X⁻¹` is horizontal for no rational residue.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.
