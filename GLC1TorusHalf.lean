@@ -43,25 +43,34 @@ theorem half_monomial (i n : ℕ) :
       (1 / 2 - ((n : ℚ) - i)) • (x₀ ^ i * u₀ ^ n) :=
   residue_logCoeff_monomial (1 / 2) i n
 
-/-- A primitive for a form whose logarithmic coefficient is p/X^n. -/
-def halfPrimitive (p : ℚ[X]) (n : ℕ) : S₀ :=
-  ∑ i ∈ p.support, (p.coeff i / (1 / 2 - ((n : ℚ) - i))) • (x₀ ^ i * u₀ ^ n)
+/-- Divide the coefficients of p/X^n by their logarithmic weights on the support. -/
+def residuePrimitive (r : ℚ) (p : ℚ[X]) (n : ℕ) : S₀ :=
+  ∑ i ∈ p.support, (p.coeff i / (r - ((n : ℚ) - i))) • (x₀ ^ i * u₀ ^ n)
 
-theorem halfPrimitive_spec (p : ℚ[X]) (n : ℕ) :
-    logCoeff (∇ (halfPrimitive p n)) = algebraMap ℚ[X] S₀ p * u₀ ^ n := by
-  unfold halfPrimitive
+theorem residuePrimitive_spec (r : ℚ) (p : ℚ[X]) (n : ℕ)
+    (h : ∀ i ∈ p.support, r - ((n : ℚ) - i) ≠ 0) :
+    logCoeff (residueConnection r (residuePrimitive r p n)) = algebraMap ℚ[X] S₀ p * u₀ ^ n := by
+  unfold residuePrimitive
   rw [map_sum, map_sum]
   conv_rhs => rw [p.as_sum_support_C_mul_X_pow, map_sum, Finset.sum_mul]
   apply Finset.sum_congr rfl
-  intro i _
-  have h : 1 / 2 - ((n : ℚ) - i) ≠ 0 := by
-    apply sub_ne_zero.mpr
-    have hn := (ker_residue_eq_bot_iff _).mp ker_residue_half ((n : ℤ) - i)
-    rw [Int.cast_sub, Int.cast_natCast, Int.cast_natCast] at hn
-    exact Ne.symm hn
-  rw [map_smul, map_smul, half_monomial, smul_smul, div_mul_cancel₀ _ h,
+  intro i hi
+  rw [map_smul, map_smul, residue_logCoeff_monomial, smul_smul, div_mul_cancel₀ _ (h i hi),
     Algebra.smul_def, map_mul, map_pow, mul_assoc, IsScalarTower.algebraMap_apply ℚ ℚ[X] S₀]
   rfl
+
+/-- A primitive for a form whose logarithmic coefficient is p/X^n. -/
+def halfPrimitive (p : ℚ[X]) (n : ℕ) : S₀ :=
+  residuePrimitive (1 / 2) p n
+
+theorem halfPrimitive_spec (p : ℚ[X]) (n : ℕ) :
+    logCoeff (∇ (halfPrimitive p n)) = algebraMap ℚ[X] S₀ p * u₀ ^ n := by
+  apply residuePrimitive_spec
+  intro i _
+  apply sub_ne_zero.mpr
+  have hn := (ker_residue_eq_bot_iff _).mp ker_residue_half ((n : ℤ) - i)
+  rw [Int.cast_sub, Int.cast_natCast, Int.cast_natCast] at hn
+  exact Ne.symm hn
 
 /-- Every Laurent one-form has a unique Laurent primitive for this connection. -/
 theorem half_bijective : Function.Bijective ∇ := by

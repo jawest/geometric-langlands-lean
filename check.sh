@@ -815,6 +815,8 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.halfPrimitive_spec
 #print axioms GLC1.Torus.PuncturedLine.half_bijective
 #print axioms GLC1.Torus.PuncturedLine.residue_logCoeff_monomial
+#print axioms GLC1.Torus.PuncturedLine.residuePrimitive
+#print axioms GLC1.Torus.PuncturedLine.residuePrimitive_spec
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1908,6 +1910,17 @@ example :
   have h := residue_logCoeff_monomial (-3 / 2 : ℚ) 1 0
   norm_num at h ⊢
   exact h
+
+-- Residue zero has a resonant constant term, but the support of X avoids it.
+example :
+    logCoeff (residueConnection (0 : ℚ) (residuePrimitive 0 (X : ℚ[X]) 0)) =
+      algebraMap ℚ[X] (AwayX ℚ) (X : ℚ[X]) := by
+  have h : ∀ i ∈ (X : ℚ[X]).support, (0 : ℚ) - ((0 : ℚ) - i) ≠ 0 := by
+    intro i hi
+    have hi' : i = 1 := by simpa only [support_X (R := ℚ) one_ne_zero, Finset.mem_singleton] using hi
+    subst i
+    norm_num
+  simpa only [pow_zero, mul_one] using residuePrimitive_spec 0 (X : ℚ[X]) 0 h
 
 end TorusHalfSmoke
 
@@ -4541,6 +4554,8 @@ expected = {
     "GLC1.Torus.PuncturedLine.halfPrimitive_spec",
     "GLC1.Torus.PuncturedLine.half_bijective",
     "GLC1.Torus.PuncturedLine.residue_logCoeff_monomial",
+    "GLC1.Torus.PuncturedLine.residuePrimitive",
+    "GLC1.Torus.PuncturedLine.residuePrimitive_spec",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",
