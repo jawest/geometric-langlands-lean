@@ -65,10 +65,25 @@ import GLCRankOneContraction
 import GLCRankOneFiber
 import GLCRankOneOpen
 import GLCRankOneInvariantPairing
+import GLCRankOneUnitCocycle
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneUnitCocycle.face12
+#print axioms GLCRankOneUnitCocycle.face13
+#print axioms GLCRankOneUnitCocycle.face23
+#print axioms GLCRankOneUnitCocycle.diagonal
+#print axioms GLCRankOneUnitCocycle.face12_tmul
+#print axioms GLCRankOneUnitCocycle.face13_tmul
+#print axioms GLCRankOneUnitCocycle.face23_tmul
+#print axioms GLCRankOneUnitCocycle.diagonal_tmul
+#print axioms GLCRankOneUnitCocycle.Cocycle
+#print axioms GLCRankOneUnitCocycle.datum
+#print axioms GLCRankOneUnitCocycle.datum_rho
+#print axioms GLCRankOneUnitCocycle.datum_rho_one
+#print axioms GLCRankOneUnitCocycle.inverse
+#print axioms GLCRankOneUnitCocycle.invariant_chart_cover
 #print axioms GLCRankOneInvariantPairing.rho_mul_coefficient
 #print axioms GLCRankOneInvariantPairing.product_equalizes
 #print axioms GLCRankOneInvariantPairing.existsUnique_product
@@ -1346,6 +1361,56 @@ example :
   rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
 
 
+section UnitCocycleSmoke
+open TensorProduct GLCRankOneUnitCocycle
+
+local notation "B" => ℚ × ℚ
+local notation "C" => (B ⊗[ℚ] B)
+
+private def unequalFrame : Bˣ :=
+  ⟨(2, 3), (1 / 2, 1 / 3), by ext <;> norm_num, by ext <;> norm_num⟩
+
+private noncomputable def frameCocycle (w : Bˣ) : Cocycle ℚ B where
+  coeff :=
+    ⟨(↑w⁻¹ : B) ⊗ₜ[ℚ] (w : B), (w : B) ⊗ₜ[ℚ] (↑w⁻¹ : B),
+      by rw [Algebra.TensorProduct.tmul_mul_tmul, Units.inv_mul, Units.mul_inv]; rfl,
+      by rw [Algebra.TensorProduct.tmul_mul_tmul, Units.mul_inv, Units.inv_mul]; rfl⟩
+  normalized := by
+    change diagonal ℚ B ((↑w⁻¹ : B) ⊗ₜ[ℚ] (w : B)) = 1
+    rw [diagonal_tmul, Units.inv_mul]
+  cocycle := by
+    change face12 ℚ B ((↑w⁻¹ : B) ⊗ₜ[ℚ] (w : B)) *
+      face23 ℚ B ((↑w⁻¹ : B) ⊗ₜ[ℚ] (w : B)) =
+      face13 ℚ B ((↑w⁻¹ : B) ⊗ₜ[ℚ] (w : B))
+    rw [face12_tmul, face23_tmul, face13_tmul, Algebra.TensorProduct.tmul_mul_tmul,
+      Algebra.TensorProduct.tmul_mul_tmul, mul_one, Units.mul_inv, one_mul]
+
+private noncomputable def mixedPoint : C →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) (AlgHom.snd ℚ ℚ ℚ)
+    (fun _ _ => mul_comm _ _)
+
+-- A mixed overlap point sees 3/2, not 1 or the inverse transition 2/3.
+example : mixedPoint ((datum ℚ B (frameCocycle unequalFrame)).rho 1) = 3 / 2 := by
+  rw [datum_rho_one]
+  change mixedPoint (((1 / 2, 1 / 3) : B) ⊗ₜ[ℚ] ((2, 3) : B)) = _
+  rw [mixedPoint, Algebra.TensorProduct.lift_tmul]
+  norm_num
+
+example : mixedPoint ((datum ℚ B (inverse ℚ B (frameCocycle unequalFrame))).rho 1) = 2 / 3 := by
+  rw [datum_rho_one]
+  change mixedPoint (((2, 3) : B) ⊗ₜ[ℚ] ((1 / 2, 1 / 3) : B)) = _
+  rw [mixedPoint, Algebra.TensorProduct.lift_tmul]
+  norm_num
+
+example : (datum ℚ B (frameCocycle unequalFrame)).rho (unequalFrame : B) =
+    (1 : B) ⊗ₜ[ℚ] (unequalFrame : B) := by
+  rw [datum_rho]
+  change ((unequalFrame : B) ⊗ₜ[ℚ] (1 : B)) *
+    ((↑unequalFrame⁻¹ : B) ⊗ₜ[ℚ] (unequalFrame : B)) = _
+  rw [Algebra.TensorProduct.tmul_mul_tmul, Units.mul_inv, one_mul]
+
+end UnitCocycleSmoke
+
 section InvariantPairingSmoke
 open TensorProduct GLCRankOneInvariantPairing
 
@@ -2156,6 +2221,20 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneUnitCocycle.face12",
+    "GLCRankOneUnitCocycle.face13",
+    "GLCRankOneUnitCocycle.face23",
+    "GLCRankOneUnitCocycle.diagonal",
+    "GLCRankOneUnitCocycle.face12_tmul",
+    "GLCRankOneUnitCocycle.face13_tmul",
+    "GLCRankOneUnitCocycle.face23_tmul",
+    "GLCRankOneUnitCocycle.diagonal_tmul",
+    "GLCRankOneUnitCocycle.Cocycle",
+    "GLCRankOneUnitCocycle.datum",
+    "GLCRankOneUnitCocycle.datum_rho",
+    "GLCRankOneUnitCocycle.datum_rho_one",
+    "GLCRankOneUnitCocycle.inverse",
+    "GLCRankOneUnitCocycle.invariant_chart_cover",
     "GLCRankOneInvariantPairing.rho_mul_coefficient",
     "GLCRankOneInvariantPairing.product_equalizes",
     "GLCRankOneInvariantPairing.existsUnique_product",

@@ -447,8 +447,11 @@ No dependency or toolchain upgrade is required for the former.
    [Inverse rank-one coactions](GLCRankOneInvariantPairing.lean)
    produce the required compatible multiplication pairing on their
    recovered extensions and hence a chart cover of the invariant
-   module. Conversion from general unit Čech cocycles to these
-   coactions, and comparison of pullback sheaves, remain separate.
+   module. [Affine unit Čech cocycles](GLCRankOneUnitCocycle.lean)
+   construct these coactions from a normalized unit on the actual overlap
+   ring, using the three triple-overlap ring maps. The inverse cocycle
+   gives the paired coaction and thus a principal-open chart cover over
+   a faithfully flat base. Comparison of pullback sheaves remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

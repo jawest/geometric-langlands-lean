@@ -174,7 +174,11 @@ source-checked, not built on this repository's pin.
    and tensor cancellation against a linear functional. The
    [invariant pairing](GLCRankOneInvariantPairing.lean) reuses scalar
    Amitsur descent and both effective module recovery isomorphisms.
-   General unit Čech cocycles and pullback sheaf comparisons remain open.
+   [Affine unit cocycles](GLCRankOneUnitCocycle.lean) reuse Mathlib
+   tensor-product algebra maps and multiplication to construct the rank-one
+   coaction, then reuse the inverse-coaction chart theorem. This starts
+   from a chosen rank-one frame over a faithfully flat affine cover, not
+   arbitrary pullback sheaf comparisons.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).
