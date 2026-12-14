@@ -105,6 +105,7 @@ import GLCAffinePullbackNatural
 import GLCSchemeModuleComposition
 import GLCAffinePullbackTower
 import GLCAffinePullbackCoherence
+import GLCAffinePullbackTowerPaths
 import GLCAffineReuse
 import GLCAffineCechSheaf
 import GLCAffineTripleOverlap
@@ -204,6 +205,10 @@ set_option warningAsError true
 #print axioms GLCAffinePullbackCoherence.topApply
 #print axioms GLCAffinePullbackCoherence.top_iter
 #print axioms GLCAffinePullbackCoherence.iterated_pull_transpose
+#print axioms GLCAffinePullbackTowerPaths.direct_numerator
+#print axioms GLCAffinePullbackTowerPaths.iterated_numerator
+#print axioms GLCAffinePullbackTowerPaths.transposes_equal
+#print axioms GLCAffinePullbackTowerPaths.tower_path
 #print axioms GLCAffineReuse.evalGlobal
 #print axioms GLCAffineReuse.evalGlobal_naturality
 #print axioms GLCAffineReuse.hom_ext_of_globalMap
@@ -2119,6 +2124,15 @@ example :
         (push gPC).map (sheafIso (cancelTensor (S := ℚ) (T := ℚ × ℚ) MPC)).hom) :=
   iterated_pull_transpose (S := ℚ) (T := ℚ × ℚ) MPC
 
+-- Direct and iterated canonical pullback agree for ℤ → ℚ → ℚ × ℚ.
+example :
+    (pull gPC).map (pullToTensor (S := ℚ) MPC) ≫
+        (pullToTensor (S := ℚ × ℚ) NPC ≫
+          (sheafIso (cancelTensor (S := ℚ) (T := ℚ × ℚ) MPC)).hom) =
+    (GLCAffinePullbackTower.pullAlong (specTower (R := ℤ) (S := ℚ) (T := ℚ × ℚ))).hom.app
+        (tilde MPC) ≫ pullToTensor (S := ℚ × ℚ) MPC :=
+  @GLCAffinePullbackTowerPaths.tower_path ℤ ℚ (ℚ × ℚ) _ _ _ _ _ _ _ MPC
+
 end AffinePullbackCoherenceSmoke
 
 section AffinePullbackTowerSmoke
@@ -4005,6 +4019,10 @@ expected = {
     "GLCAffinePullbackCoherence.topApply",
     "GLCAffinePullbackCoherence.top_iter",
     "GLCAffinePullbackCoherence.iterated_pull_transpose",
+    "GLCAffinePullbackTowerPaths.direct_numerator",
+    "GLCAffinePullbackTowerPaths.iterated_numerator",
+    "GLCAffinePullbackTowerPaths.transposes_equal",
+    "GLCAffinePullbackTowerPaths.tower_path",
     "GLCAffineReuse.evalGlobal",
     "GLCAffineReuse.evalGlobal_naturality",
     "GLCAffineReuse.hom_ext_of_globalMap",
