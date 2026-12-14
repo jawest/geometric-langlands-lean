@@ -188,7 +188,9 @@ source-checked, not built on this repository's pin.
    and Mathlib’s base extension on linear maps to classify actual maps
    of invariant modules by compatible scalars. [Isomorphisms](GLCRankOneIso.lean)
    use the scalar of the actual inverse map for the inverse unit and the
-   unit frame-action formula to identify the gauge orbit. This starts
+   unit frame-action formula to identify the gauge orbit. [Framed objects](GLCRankOneFramedObject.lean)
+   reuse canonical Amitsur recovery and the coaction/cocycle equivalence
+   to obtain an actual cocycle from a chosen frame. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are

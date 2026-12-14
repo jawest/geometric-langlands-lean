@@ -466,7 +466,11 @@ No dependency or toolchain upgrade is required for the former.
    the two fixed frames over a faithfully flat cover, including nonunits.
    [Isomorphisms](GLCRankOneIso.lean) correspond precisely to compatible
    units, and gauge-equivalent cocycles are exactly those with isomorphic
-   invariant modules. Comparison of pullback sheaves remains separate.
+   invariant modules. [Framed object recovery](GLCRankOneFramedObject.lean)
+   transports the canonical coaction of any base module with a chosen
+   frame over the affine cover. Its cocycle recovers the original module
+   and reproduces the chosen frame after extension. Comparison of pullback
+   sheaves remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

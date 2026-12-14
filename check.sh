@@ -70,10 +70,20 @@ import GLCRankOneFrameChange
 import GLCRankOneGauge
 import GLCRankOneHom
 import GLCRankOneIso
+import GLCRankOneFramedObject
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneFramedObject.framedDatum
+#print axioms GLCRankOneFramedObject.framedCocycle
+#print axioms GLCRankOneFramedObject.framedCocycle_datum
+#print axioms GLCRankOneFramedObject.framedCocycle_rho_tmul
+#print axioms GLCRankOneFramedObject.frame_preserves
+#print axioms GLCRankOneFramedObject.inverseFrame_preserves
+#print axioms GLCRankOneFramedObject.baseRecovery
+#print axioms GLCRankOneFramedObject.baseRecovery_val
+#print axioms GLCRankOneFramedObject.recover_baseRecovery
 #print axioms GLCRankOneIso.scalar_id
 #print axioms GLCRankOneIso.framedMap_comp
 #print axioms GLCRankOneIso.scalar_comp
@@ -1578,6 +1588,31 @@ example :
   rw [unitOfIso_val]
   exact GLCRankOneHom.scalar_invariantMap ℚ B _ _ _ (reframe_compatible ℚ B _ _)
 
+open GLCRankOneFramedObject
+
+private noncomputable def twistedBaseFrame : (B ⊗[ℚ] ℚ) ≃ₗ[B] B :=
+  (AlgebraTensorModule.rid ℚ B B).trans (LinearEquiv.smulOfUnit unequalFrame)
+
+private theorem twistedBaseFrame_one :
+    twistedBaseFrame ((1 : B) ⊗ₜ[ℚ] (1 : ℚ)) = (unequalFrame : B) := by
+  change (unequalFrame : B) * ((1 : ℚ) • (1 : B)) = _
+  rw [one_smul, mul_one]
+
+example : (baseRecovery ℚ B ℚ twistedBaseFrame 1).val = ((2, 3) : B) := by
+  rw [baseRecovery_val, twistedBaseFrame_one]
+  rfl
+
+-- The cocycle comes from a base module and its chosen frame, not from a
+-- pre-specified transition. Evaluation at the mixed point detects the twist.
+example : mixedPoint ((framedCocycle ℚ B ℚ twistedBaseFrame).coeff : C) = 3 / 2 := by
+  have h : twistedBaseFrame ((↑unequalFrame⁻¹ : B) ⊗ₜ[ℚ] (1 : ℚ)) = 1 := by
+    change (unequalFrame : B) * ((1 : ℚ) • (↑unequalFrame⁻¹ : B)) = 1
+    rw [one_smul, Units.mul_inv]
+  rw [← datum_rho_one, ← h, framedCocycle_rho_tmul, twistedBaseFrame_one]
+  change mixedPoint (((1 / 2, 1 / 3) : B) ⊗ₜ[ℚ] ((2, 3) : B)) = _
+  rw [mixedPoint, Algebra.TensorProduct.lift_tmul]
+  norm_num
+
 end UnitCocycleSmoke
 
 section InvariantPairingSmoke
@@ -2404,6 +2439,15 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneFramedObject.framedDatum",
+    "GLCRankOneFramedObject.framedCocycle",
+    "GLCRankOneFramedObject.framedCocycle_datum",
+    "GLCRankOneFramedObject.framedCocycle_rho_tmul",
+    "GLCRankOneFramedObject.frame_preserves",
+    "GLCRankOneFramedObject.inverseFrame_preserves",
+    "GLCRankOneFramedObject.baseRecovery",
+    "GLCRankOneFramedObject.baseRecovery_val",
+    "GLCRankOneFramedObject.recover_baseRecovery",
     "GLCRankOneIso.scalar_id",
     "GLCRankOneIso.framedMap_comp",
     "GLCRankOneIso.scalar_comp",
