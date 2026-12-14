@@ -84,10 +84,18 @@ import GLCSchemeModulePullback
 import GLCSchemeModuleScalar
 import GLCSchemeFrameChange
 import GLCAffineFramedBaseChange
+import GLCAffineLocalizedBaseChange
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineLocalizedBaseChange.numerator
+#print axioms GLCAffineLocalizedBaseChange.denom
+#print axioms GLCAffineLocalizedBaseChange.atPrime
+#print axioms GLCAffineLocalizedBaseChange.atPrime_numerator
+#print axioms GLCAffineLocalizedBaseChange.atPrime_fraction
+#print axioms GLCAffineLocalizedBaseChange.localScalars
+#print axioms GLCAffineLocalizedBaseChange.atPrime_local_smul
 #print axioms GLCAffineFramedBaseChange.tensorFrame
 #print axioms GLCAffineFramedBaseChange.tensorFrame_tmul
 #print axioms GLCAffineFramedBaseChange.tensorFrame_symm_one
@@ -1718,6 +1726,29 @@ example :
 
 end RankOneHomSmoke
 
+section AffineLocalizedBaseChangeSmoke
+open AlgebraicGeometry ModuleCat TensorProduct GLCAffineLocalizedBaseChange
+
+local notation "V" => ModuleCat.of ℤ (ℤ × ℤ)
+
+-- Two independent coordinates and a nonunit denominator downstairs.
+example :
+    let p : PrimeSpectrum ℚ := ⟨⊥, Ideal.bot_prime⟩
+    letI : p.asIdeal.IsPrime := p.isPrime
+    let d : (Base (R := ℤ) p).asIdeal.primeCompl := ⟨2, by
+      change (algebraMap ℤ ℚ (2 : ℤ)) ∉ (⊥ : Ideal ℚ)
+      norm_num⟩
+    let d' : p.asIdeal.primeCompl := ⟨2, by
+      change (2 : ℚ) ∉ (⊥ : Ideal ℚ)
+      norm_num⟩
+    atPrime V p (LocalizedModule.mk ((3, -1) : ℤ × ℤ) d) =
+      LocalizedModule.mk ((1 : ℚ) ⊗ₜ[ℤ] ((3, -1) : ℤ × ℤ)) d' := by
+  dsimp only
+  rw [atPrime_fraction]
+  congr 1
+
+end AffineLocalizedBaseChangeSmoke
+
 section AffineFramedBaseChangeSmoke
 open Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineFramedBaseChange
@@ -2907,6 +2938,13 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineLocalizedBaseChange.numerator",
+    "GLCAffineLocalizedBaseChange.denom",
+    "GLCAffineLocalizedBaseChange.atPrime",
+    "GLCAffineLocalizedBaseChange.atPrime_numerator",
+    "GLCAffineLocalizedBaseChange.atPrime_fraction",
+    "GLCAffineLocalizedBaseChange.localScalars",
+    "GLCAffineLocalizedBaseChange.atPrime_local_smul",
     "GLCAffineFramedBaseChange.tensorFrame",
     "GLCAffineFramedBaseChange.tensorFrame_tmul",
     "GLCAffineFramedBaseChange.tensorFrame_symm_one",

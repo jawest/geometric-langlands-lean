@@ -548,7 +548,13 @@ No dependency or toolchain upgrade is required for the former.
    actual pullback of the tilde sheaf with tilde of the tensor extension
    for a globally free rank-one module. The isomorphism is independent
    of the chosen global frame, and the fraction formula sees the actual
-   extended tensor. This does not prove base change for arbitrary modules.
+   extended tensor. For arbitrary modules, the [prime-localized comparison](GLCAffineLocalizedBaseChange.lean)
+   maps from the localization at the contracted prime to the localized
+   tensor extension. It maps the numerator to the pure tensor with 1 and
+   the denominator to its image, and is semilinear over the map of local
+   rings. The arbitrary sheaf comparison still
+   requires gluing these pointwise maps and proving the adjoint comparison
+   is an isomorphism.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

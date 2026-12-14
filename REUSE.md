@@ -215,6 +215,9 @@ source-checked, not built on this repository's pin.
    [Framed affine base change](GLCAffineFramedBaseChange.lean) uses
    Mathlib’s algebra tensor congruence and right unitor to extend a
    frame and proves independence using the existing frame-change lemmas.
+   [Prime-localized base change](GLCAffineLocalizedBaseChange.lean) uses
+   Mathlib's universal property of localized modules and the invertibility
+   of the images of denominators; it needs no frame hypothesis.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
