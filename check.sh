@@ -72,10 +72,19 @@ import GLCRankOneHom
 import GLCRankOneIso
 import GLCRankOneFramedObject
 import GLCRankOneTensor
+import GLCAffineTildeMap
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineTildeMap.atPoint
+#print axioms GLCAffineTildeMap.onSections
+#print axioms GLCAffineTildeMap.onSections_apply
+#print axioms GLCAffineTildeMap.onSections_res
+#print axioms GLCAffineTildeMap.tildeMap
+#print axioms GLCAffineTildeMap.onSections_toOpen
+#print axioms GLCAffineTildeMap.onSections_const
+#print axioms GLCAffineTildeMap.tildeMap_germ
 #print axioms GLCRankOneTensor.product
 #print axioms GLCRankOneTensor.product_coeff
 #print axioms GLCRankOneTensor.invariantProduct
@@ -1487,6 +1496,28 @@ example :
 
 end RankOneHomSmoke
 
+section TildeMapSmoke
+open Opposite AlgebraicGeometry ModuleCat GLCAffineTildeMap
+
+local notation "R" => Polynomial ℚ
+local notation "L" => ModuleCat.of R R
+local notation "X" => (Polynomial.X : R)
+
+-- Negation preserves the actual denominator X in sections over D(X).
+example :
+    let U := PrimeSpectrum.basicOpen X
+    let h : ∀ x ∈ U, X ∈ (x : PrimeSpectrum.Top R).asIdeal.primeCompl :=
+      fun _ hx => hx
+    onSections (-(LinearMap.id : L →ₗ[R] L)) U (Tilde.const L (1 : R) X U h) =
+      Tilde.const L (-1 : R) X U h := by
+  dsimp only
+  rw [onSections_const]
+  rfl
+
+example : ¬IsUnit X := Polynomial.not_isUnit_X
+
+end TildeMapSmoke
+
 section UnitCocycleSmoke
 open TensorProduct GLCRankOneUnitCocycle
 
@@ -2465,6 +2496,14 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineTildeMap.atPoint",
+    "GLCAffineTildeMap.onSections",
+    "GLCAffineTildeMap.onSections_apply",
+    "GLCAffineTildeMap.onSections_res",
+    "GLCAffineTildeMap.tildeMap",
+    "GLCAffineTildeMap.onSections_toOpen",
+    "GLCAffineTildeMap.onSections_const",
+    "GLCAffineTildeMap.tildeMap_germ",
     "GLCRankOneTensor.product",
     "GLCRankOneTensor.product_coeff",
     "GLCRankOneTensor.invariantProduct",

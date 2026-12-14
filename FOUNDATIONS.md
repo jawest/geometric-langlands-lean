@@ -472,8 +472,11 @@ No dependency or toolchain upgrade is required for the former.
    and reproduces the chosen frame after extension. [Tensor products](GLCRankOneTensor.lean)
    identify the tensor product of two invariant modules with the invariants
    of the product cocycle. The comparison is multiplication in the given
-   frames after faithfully flat extension. Comparison of pullback sheaves
-   remains separate.
+   frames after faithfully flat extension. [Tilde maps](GLCAffineTildeMap.lean)
+   give actual morphisms of the associated Mathlib presheaves of base-ring
+   modules; on sections they preserve local denominators and on germs
+   they localize the module map. Comparison of pullback sheaves remains
+   separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

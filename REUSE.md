@@ -192,7 +192,9 @@ source-checked, not built on this repository's pin.
    reuse canonical Amitsur recovery and the coaction/cocycle equivalence
    to obtain an actual cocycle from a chosen frame. [Tensor products](GLCRankOneTensor.lean)
    reuse the tensor comparison for extension of scalars and the faithful
-   reflection of bijectivity to obtain an actual tensor isomorphism. This starts
+   reflection of bijectivity to obtain an actual tensor isomorphism.
+   [Tilde maps](GLCAffineTildeMap.lean) use the pinned Mathlib
+   associated presheaf and localization of linear maps directly. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are
