@@ -540,6 +540,10 @@ No dependency or toolchain upgrade is required for the former.
    proves this comparison intertwines multiplication by a global section
    with multiplication by its pullback. On spectra this is precisely
    transport along the given ring homomorphism, including nonunits.
+   [Frame-change compatibility](GLCSchemeFrameChange.lean) identifies the
+   transition between two chosen affine frames with multiplication by the
+   coordinate of the first frame’s generator in the second, before and after
+   pullback. The product-ring regression swaps the two coordinates of a unit.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

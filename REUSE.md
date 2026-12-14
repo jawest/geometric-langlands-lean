@@ -209,6 +209,9 @@ source-checked, not built on this repository's pin.
    sections by the structure-sheaf module. [Scalar transport](GLCSchemeModuleScalar.lean)
    uses naturality of that adjunction and Mathlib’s natural affine
    global-sections isomorphism to transport the actual endomorphisms.
+   [Changes of frame](GLCSchemeFrameChange.lean) reuse global sections
+   evaluated at the unit to compare the two actual sheaf isomorphisms,
+   then use the scalar transport theorem after pullback.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

@@ -82,10 +82,17 @@ import GLCAffineTildeFunctor
 import GLCAffineTildeUnit
 import GLCSchemeModulePullback
 import GLCSchemeModuleScalar
+import GLCSchemeFrameChange
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCSchemeFrameChange.transition
+#print axioms GLCSchemeFrameChange.frame_onGlobal
+#print axioms GLCSchemeFrameChange.frameIso_transition
+#print axioms GLCSchemeFrameChange.frameIso_change
+#print axioms GLCSchemeFrameChange.pullFrame_change
+#print axioms GLCSchemeFrameChange.pullFrame_transition
 #print axioms GLCSchemeModuleScalar.scalar
 #print axioms GLCSchemeModuleScalar.scalar_app
 #print axioms GLCSchemeModuleScalar.scalar_atOne
@@ -1702,6 +1709,31 @@ example :
 
 end RankOneHomSmoke
 
+section SchemeFrameChangeSmoke
+open Opposite AlgebraicGeometry ModuleCat GLCSchemeModulePullback
+
+local notation "R" => ℚ × ℚ
+local notation "A" => ModuleCat.of R R
+local notation "B" => CommRingCat.of R
+
+-- The actual transition between pulled frames sends 1 to the swapped unit (3,2).
+example :
+    let u : Rˣ := ⟨(2, 3), (1 / 2, 1 / 3), by ext <;> norm_num, by ext <;> norm_num⟩
+    let e₁ : A ≃ₗ[R] A := LinearEquiv.refl R R
+    let e₂ : A ≃ₗ[R] A := LinearEquiv.smulOfUnit u
+    let g : B ⟶ B := CommRingCat.ofHom ((RingEquiv.prodComm : R ≃+* R).toRingHom)
+    let f := Spec.map g
+    (Scheme.ΓSpecIso B).hom
+      (((pullFrame e₁ f).inv ≫ (pullFrame e₂ f).hom).val.app
+        (op (⊤ : (Spec B).Opens)) (1 : Γ(Spec B, ⊤))) = (3, 2) := by
+  dsimp only
+  rw [GLCSchemeFrameChange.pullFrame_transition, GLCSchemeModuleScalar.scalar_atOne]
+  refine (CategoryTheory.congr_fun (Scheme.ΓSpecIso B).inv_hom_id _).trans ?_
+  change ((3 : ℚ) * 1, (2 : ℚ) * 1) = (3, 2)
+  simp
+
+end SchemeFrameChangeSmoke
+
 section SchemeModuleScalarSmoke
 open Opposite AlgebraicGeometry GLCSchemeModulePullback GLCSchemeModuleScalar
 
@@ -2838,6 +2870,12 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCSchemeFrameChange.transition",
+    "GLCSchemeFrameChange.frame_onGlobal",
+    "GLCSchemeFrameChange.frameIso_transition",
+    "GLCSchemeFrameChange.frameIso_change",
+    "GLCSchemeFrameChange.pullFrame_change",
+    "GLCSchemeFrameChange.pullFrame_transition",
     "GLCSchemeModuleScalar.scalar",
     "GLCSchemeModuleScalar.scalar_app",
     "GLCSchemeModuleScalar.scalar_atOne",
