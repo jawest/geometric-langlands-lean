@@ -296,6 +296,9 @@ source-checked, not built on this repository's pin.
    [The endpoint scalar models](GLCAffineTripleScalar.lean) reuse the
    affine comparison for the three explicit algebra structures on copies
    of the triple tensor ring.
+   [The first triple-overlap scalar tower](GLCAffineTripleFirstTower.lean)
+   specializes the pinned tensor cancellation and the scheme adjunction
+   comparison to the actual algebra inclusions of the 12 face.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

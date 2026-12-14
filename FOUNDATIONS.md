@@ -663,6 +663,11 @@ No dependency or toolchain upgrade is required for the former.
    identify each of those endpoint pullbacks with its corresponding tensor
    extension. The three copies of the triple ring have the same underlying
    ring and keep the three algebra structures distinct.
+   [The first route through the 12 face](GLCAffineTripleFirstTower.lean)
+   fixes the actual algebra tower and tensor cancellation, checks the
+   iterated transpose formula, and names the direct transpose with the
+   same source and target. It evaluates the iterated route on every global
+   numerator. Equality with the direct transpose remains to be shown.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

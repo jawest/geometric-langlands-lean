@@ -110,6 +110,7 @@ import GLCAffineCechSheaf
 import GLCAffineTripleOverlap
 import GLCAffineTripleSheaf
 import GLCAffineTripleScalar
+import GLCAffineTripleFirstTower
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -257,6 +258,19 @@ set_option warningAsError true
 #print axioms GLCAffineTripleScalar.endpoint_eq_spec
 #print axioms GLCAffineTripleScalar.endpointIso
 #print axioms GLCAffineTripleScalar.endpoint_numerator
+#print axioms GLCAffineTripleFirstTower.face₁₂Algebra
+#print axioms GLCAffineTripleFirstTower.firstTower
+#print axioms GLCAffineTripleFirstTower.face₁₂_algebraMap
+#print axioms GLCAffineTripleFirstTower.face₁₂_eq_spec
+#print axioms GLCAffineTripleFirstTower.first_eq_spec
+#print axioms GLCAffineTripleFirstTower.firstPullAlong
+#print axioms GLCAffineTripleFirstTower.cancel_first_numerator
+#print axioms GLCAffineTripleFirstTower.cancel_first_sheaf_numerator
+#print axioms GLCAffineTripleFirstTower.viaFacePush
+#print axioms GLCAffineTripleFirstTower.viaFacePull
+#print axioms GLCAffineTripleFirstTower.viaFacePull_transpose
+#print axioms GLCAffineTripleFirstTower.directFacePush
+#print axioms GLCAffineTripleFirstTower.viaFacePush_numerator
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3224,6 +3238,40 @@ example :
 
 end AmitsurIsoSmoke
 
+section AffineTripleFirstTowerSmoke
+open Opposite AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineTripleFirstTower GLCAffineTripleScalar GLCAffineTildeHomUnique GLCAffinePullbackCoherence
+local notation "BC" => Polynomial ℚ
+local notation "CC" => (BC ⊗[ℚ] BC)
+local notation "TC" => SlotRing ℚ BC Slot.first
+private noncomputable abbrev MPFirstTowerRegression := ModuleCat.of BC (BC × BC)
+private noncomputable abbrev MCC := GLCAffineLocalizedBaseChange.Over (S := CC) MPFirstTowerRegression
+private noncomputable abbrev MTC := GLCAffineLocalizedBaseChange.Over (S := TC) MPFirstTowerRegression
+
+-- The actual tilde morphism for cancellation acts on both entries of this numerator.
+example :
+    topApply (GLCAffineTildeFunctor.sheafIso
+        (GLCAffinePullbackTower.cancelTensor (S := CC) (T := TC) MPFirstTowerRegression)).hom
+      (numerator (GLCAffineLocalizedBaseChange.Over (S := TC) MCC) ⊤
+        ((1 : TC) ⊗ₜ[CC] ((1 : CC) ⊗ₜ[BC] ((Polynomial.X, Polynomial.X^2) : MPFirstTowerRegression)))) =
+      numerator MTC ⊤ ((1 : TC) ⊗ₜ[BC] ((Polynomial.X, Polynomial.X^2) : MPFirstTowerRegression)) :=
+  cancel_first_sheaf_numerator ℚ BC MPFirstTowerRegression (Polynomial.X, Polynomial.X^2)
+
+-- The iterated actual section maps give the same explicit tensor numerator.
+example :
+    topApply (viaFacePush ℚ BC MPFirstTowerRegression) (numerator MPFirstTowerRegression ⊤ (Polynomial.X, Polynomial.X^2)) =
+      numerator MTC ⊤ ((1 : TC) ⊗ₜ[BC] ((Polynomial.X, Polynomial.X^2) : MPFirstTowerRegression)) :=
+  viaFacePush_numerator ℚ BC MPFirstTowerRegression (Polynomial.X, Polynomial.X^2)
+
+-- Cancelling the inner tensor uses the first-slot algebra map, not another slot.
+example :
+    GLCAffinePullbackTower.cancelTensor (S := CC) (T := TC) MPFirstTowerRegression
+        ((1 : TC) ⊗ₜ[CC] ((1 : CC) ⊗ₜ[BC] ((Polynomial.X, Polynomial.X^2) : MPFirstTowerRegression))) =
+      (1 : TC) ⊗ₜ[BC] ((Polynomial.X, Polynomial.X^2) : MPFirstTowerRegression) :=
+  cancel_first_numerator ℚ BC MPFirstTowerRegression (Polynomial.X, Polynomial.X^2)
+
+end AffineTripleFirstTowerSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4006,6 +4054,19 @@ expected = {
     "GLCAffineTripleScalar.endpoint_eq_spec",
     "GLCAffineTripleScalar.endpointIso",
     "GLCAffineTripleScalar.endpoint_numerator",
+    "GLCAffineTripleFirstTower.face₁₂Algebra",
+    "GLCAffineTripleFirstTower.firstTower",
+    "GLCAffineTripleFirstTower.face₁₂_algebraMap",
+    "GLCAffineTripleFirstTower.face₁₂_eq_spec",
+    "GLCAffineTripleFirstTower.first_eq_spec",
+    "GLCAffineTripleFirstTower.firstPullAlong",
+    "GLCAffineTripleFirstTower.cancel_first_numerator",
+    "GLCAffineTripleFirstTower.cancel_first_sheaf_numerator",
+    "GLCAffineTripleFirstTower.viaFacePush",
+    "GLCAffineTripleFirstTower.viaFacePull",
+    "GLCAffineTripleFirstTower.viaFacePull_transpose",
+    "GLCAffineTripleFirstTower.directFacePush",
+    "GLCAffineTripleFirstTower.viaFacePush_numerator",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
