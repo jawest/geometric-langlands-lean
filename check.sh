@@ -22,6 +22,7 @@ import GLCMappingSimplicialTests
 import GLCMappingMoore
 import GLCMappingHZero
 import GLCMappingHZeroCategory
+import GLCMappingHOne
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -552,6 +553,19 @@ set_option warningAsError true
 #print axioms GLCFoundations.Moore.edgeClass_eq_iff
 #print axioms GLCFoundations.Moore.vertexClass_eq_iff_edge
 #print axioms GLCFoundations.Moore.edgeClass_eq_iff_triangle
+#print axioms GLCFoundations.Moore.mapBasedEdge
+#print axioms GLCFoundations.Moore.edgeClass_naturality
+#print axioms GLCFoundations.goodTruncationHomologyIso_naturality
+#print axioms GLCFoundations.linearHomTargetShiftIso_naturality_target
+#print axioms GLCFoundations.simplicialMappingHomologyIso_naturality
+#print axioms GLCFoundations.normalizedShiftIso
+#print axioms GLCFoundations.normalizedShiftIso_naturality
+#print axioms GLCFoundations.normalizedShiftedHomEquiv
+#print axioms GLCFoundations.normalizedShiftedHomEquiv_naturality
+#print axioms GLCFoundations.basedEdgeShiftedHom
+#print axioms GLCFoundations.basedEdgeShiftedHom_surjective
+#print axioms GLCFoundations.basedEdgeShiftedHom_eq_iff
+#print axioms GLCFoundations.basedEdgeShiftedHom_naturality
 #print axioms GLCFoundations.fieldMappingSimplices
 #print axioms GLCFoundations.fieldMapping_vertex_boundary
 #print axioms GLCFoundations.fieldMappingEdgeScalar
@@ -888,6 +902,47 @@ example :
   exact ⟨rfl, rfl, identityVertexSmoke.2⟩
 
 end MappingHZeroSmoke
+
+section MappingHOneSmoke
+open GLCFoundations GLCFoundations.Moore Simplicial
+
+local notation "U" => unitComplex ℚ
+local notation "V" => singleAt (ModuleCat.of ℚ ℚ) (-1)
+local notation "X" => mappingModule ℚ U V
+
+-- Doubling the source acts nontrivially on an actual degree-one simplex.
+-- No Moore triangle relates the resulting edge to its original representative.
+example :
+    ∃ e : basedEdges X, fieldMappingEdgeScalar ℚ e = 1 ∧
+      let d := mapBasedEdge X ((simplicialMapping ℚ).map ((𝟙 U + 𝟙 U).op, 𝟙 V)) e
+      normalizedShiftedHomEquiv ℚ U V 1 (edgeClass X d) =
+        normalizedShiftedHomEquiv ℚ U V 1 (edgeClass X e) +
+        normalizedShiftedHomEquiv ℚ U V 1 (edgeClass X e) ∧
+      ¬ ∃ t : (X) _⦋2⦌, ((X).δ (0 : Fin 3)).hom t = d.val ∧ ((X).δ (1 : Fin 3)).hom t = e.val ∧
+        ((X).δ (2 : Fin 3)).hom t = 0 := by
+  obtain ⟨e, he⟩ := fieldMappingEdgeScalar_surjective ℚ 1
+  refine ⟨e, he, ?_⟩
+  intro d
+  have hd : normalizedShiftedHomEquiv ℚ U V 1 (edgeClass X d) =
+      normalizedShiftedHomEquiv ℚ U V 1 (edgeClass X e) +
+      normalizedShiftedHomEquiv ℚ U V 1 (edgeClass X e) := by
+    unfold d
+    rw [basedEdgeShiftedHom_naturality, Functor.map_add, CategoryTheory.Functor.map_id,
+      CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
+      Category.comp_id, Preadditive.add_comp, Category.id_comp]
+  refine ⟨hd, ?_⟩
+  intro ht
+  have h := congrArg (normalizedShiftedHomEquiv ℚ U V 1) ((edgeClass_eq_iff_triangle X d e).mpr ht)
+  rw [hd, add_eq_left] at h
+  have hz : edgeClass X e = 0 := by
+    apply (normalizedShiftedHomEquiv ℚ U V 1).injective
+    rw [map_zero]
+    exact h
+  change (normalizedFieldMappingH1Iso ℚ).hom.hom (edgeClass X e) = 1 at he
+  rw [hz, map_zero] at he
+  exact zero_ne_one he
+
+end MappingHOneSmoke
 
 section AffineStalkSmoke
 open GLCAffineLineStalk ModuleCat AlgebraicGeometry
@@ -2469,6 +2524,19 @@ expected = {
     "GLCFoundations.Moore.edgeClass_eq_iff",
     "GLCFoundations.Moore.vertexClass_eq_iff_edge",
     "GLCFoundations.Moore.edgeClass_eq_iff_triangle",
+    "GLCFoundations.Moore.mapBasedEdge",
+    "GLCFoundations.Moore.edgeClass_naturality",
+    "GLCFoundations.goodTruncationHomologyIso_naturality",
+    "GLCFoundations.linearHomTargetShiftIso_naturality_target",
+    "GLCFoundations.simplicialMappingHomologyIso_naturality",
+    "GLCFoundations.normalizedShiftIso",
+    "GLCFoundations.normalizedShiftIso_naturality",
+    "GLCFoundations.normalizedShiftedHomEquiv",
+    "GLCFoundations.normalizedShiftedHomEquiv_naturality",
+    "GLCFoundations.basedEdgeShiftedHom",
+    "GLCFoundations.basedEdgeShiftedHom_surjective",
+    "GLCFoundations.basedEdgeShiftedHom_eq_iff",
+    "GLCFoundations.basedEdgeShiftedHom_naturality",
     "GLCFoundations.fieldMappingSimplices",
     "GLCFoundations.fieldMapping_vertex_boundary",
     "GLCFoundations.fieldMappingEdgeScalar",

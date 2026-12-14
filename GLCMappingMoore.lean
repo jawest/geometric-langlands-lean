@@ -143,34 +143,42 @@ theorem vertexIso_naturality {Y : SimplicialObject (ModuleCat.{u} k)} (f : X ⟶
   exact Subobject.factorThru_arrow (objX Y 0) ((objX X 0).arrow ≫ f.app _)
     (Subobject.top_factors _)
 
+private def cycleIso (n : ℕ) :
+    (chains X).cycles n ≅ ModuleCat.of k (cycles X n) :=
+  (chains X).cyclesIsoSc' (n + 1) n n.pred (ChainComplex.prev ℕ n)
+    (by cases n with
+        | zero => exact ChainComplex.next_nat_zero
+        | succ i => exact ChainComplex.next_nat_succ i) ≪≫
+    (short X n).moduleCatCyclesIso
+
+private theorem cycleIso_val (n : ℕ) (a : (chains X).cycles n) :
+    ((cycleIso X n).hom.hom a).val = ((chains X).iCycles n).hom a := by
+  have hi : (cycleIso X n).hom ≫ ModuleCat.ofHom (cycles X n).subtype =
+      (chains X).iCycles n := by
+    dsimp only [cycleIso, Iso.trans_hom, cycles]
+    rw [Category.assoc, ShortComplex.moduleCatCyclesIso_hom_subtype]
+    apply HomologicalComplex.cyclesIsoSc'_hom_iCycles
+  exact congrArg (fun f => ModuleCat.Hom.hom f a) hi
+
+private theorem project_cycleIso (n : ℕ) (a : (chains X).cycles n) :
+    project X n ((cycleIso X n).hom.hom a) = ((chains X).homologyπ n).hom a := by
+  have hp : (chains X).homologyπ n ≫ (comparison X n).hom =
+      (cycleIso X n).hom ≫ (short X n).moduleCatHomologyπ := by
+    dsimp only [cycleIso, comparison, Iso.trans_hom]
+    rw [← Category.assoc, HomologicalComplex.π_homologyIsoSc'_hom,
+      Category.assoc, ShortComplex.π_moduleCatCyclesIso_hom, Category.assoc]
+  apply (comparison X n).toLinearEquiv.injective
+  change (((cycleIso X n).hom ≫ (short X n).moduleCatHomologyπ ≫
+    (comparison X n).inv ≫ (comparison X n).hom).hom a) =
+      ((chains X).homologyπ n ≫ (comparison X n).hom).hom a
+  rw [Iso.inv_hom_id, Category.comp_id, hp]
+
 private theorem vertexClass_iCycles (a : (chains X).cycles 0) :
     vertexClass X ((vertexIso X).hom.hom (((chains X).iCycles 0).hom a)) =
       ((chains X).homologyπ 0).hom a := by
-  let e := (chains X).cyclesIsoSc' 1 0 0 (ChainComplex.prev ℕ 0)
-    ChainComplex.next_nat_zero ≪≫ (short X 0).moduleCatCyclesIso
-  have hi : e.hom ≫ ModuleCat.ofHom (cycles X 0).subtype = (chains X).iCycles 0 := by
-    dsimp only [e, Iso.trans_hom, cycles]
-    rw [Category.assoc, ShortComplex.moduleCatCyclesIso_hom_subtype]
-    exact (chains X).cyclesIsoSc'_hom_iCycles 1 0 0 (ChainComplex.prev ℕ 0)
-      ChainComplex.next_nat_zero
-  have hp : (chains X).homologyπ 0 ≫ (comparison X 0).hom =
-      e.hom ≫ (short X 0).moduleCatHomologyπ := by
-    dsimp only [e, comparison, Iso.trans_hom]
-    rw [← Category.assoc, HomologicalComplex.π_homologyIsoSc'_hom,
-      Category.assoc, ShortComplex.π_moduleCatCyclesIso_hom, Category.assoc]
-    rfl
-  have hv : vertices X (e.hom.hom a) =
-      (vertexIso X).hom.hom (((chains X).iCycles 0).hom a) := by
-    rw [← hi]
-    rfl
-  rw [← hv]
-  change project X 0 ((vertices X).symm (vertices X _)) = _
-  rw [LinearEquiv.symm_apply_apply]
-  apply (comparison X 0).toLinearEquiv.injective
-  change ((e.hom ≫ (short X 0).moduleCatHomologyπ ≫
-    (comparison X 0).inv ≫ (comparison X 0).hom).hom a) =
-      ((chains X).homologyπ 0 ≫ (comparison X 0).hom).hom a
-  rw [Iso.inv_hom_id, Category.comp_id, hp]
+  rw [← cycleIso_val]
+  change project X 0 ((vertices X).symm (vertices X ((cycleIso X 0).hom.hom a))) = _
+  rw [LinearEquiv.symm_apply_apply, project_cycleIso]
 
 /-- The explicit vertex class commutes with maps of simplicial modules. -/
 theorem vertexClass_naturality {Y : SimplicialObject (ModuleCat.{u} k)} (f : X ⟶ Y)
@@ -239,6 +247,49 @@ def edgeClass : basedEdges X →ₗ[k] (Abelian.DoldKan.N.obj X).homology 1 :=
 
 theorem edgeClass_surjective : Function.Surjective (edgeClass X) :=
   (project_surjective X 1).comp (edges X).symm.surjective
+
+/-- A simplicial map acts on based edges by its actual degree-one component. -/
+def mapBasedEdge {Y : SimplicialObject (ModuleCat.{u} k)} (f : X ⟶ Y) :
+    basedEdges X →ₗ[k] basedEdges Y := by
+  let m := (f.app (Opposite.op (SimplexCategory.mk 1))).hom.comp (basedEdges X).subtype
+  refine m.codRestrict (basedEdges Y) (fun x => ?_)
+  have h (i : Fin 2) (hi : (X.δ i).hom x.val = 0) : (Y.δ i).hom (m x) = 0 := by
+    change (f.app _ ≫ Y.δ i).hom x.val = 0
+    rw [← SimplicialObject.δ_naturality]
+    change (f.app _).hom ((X.δ i).hom x.val) = 0
+    rw [hi, map_zero]
+  exact ⟨h 0 x.property.1, h 1 x.property.2⟩
+
+/-- Passing to normalized H₁ commutes with mapping an actual based edge. -/
+theorem edgeClass_naturality {Y : SimplicialObject (ModuleCat.{u} k)} (f : X ⟶ Y)
+    (x : basedEdges X) :
+    (HomologicalComplex.homologyMap (Abelian.DoldKan.N.map f) 1).hom (edgeClass X x) =
+      edgeClass Y (mapBasedEdge X f x) := by
+  let g := Abelian.DoldKan.N.map f
+  have hi : g.f 1 ≫ inc Y 1 = inc X 1 ≫ f.app (Opposite.op (SimplexCategory.mk 1)) := by
+    change (NormalizedMooreComplex.map f).f 1 ≫ _ = _
+    rw [NormalizedMooreComplex.map_f, Subobject.factorThru_arrow]
+  obtain ⟨x, rfl⟩ := (edges X).surjective x
+  obtain ⟨a, rfl⟩ := (cycleIso X 1).toLinearEquiv.surjective x
+  let b := (HomologicalComplex.cyclesMap g 1).hom a
+  have hm : mapBasedEdge X f (edges X ((cycleIso X 1).hom.hom a)) =
+      edges Y ((cycleIso Y 1).hom.hom b) := by
+    apply Subtype.ext
+    change (inc X 1 ≫ f.app _).hom ((cycleIso X 1).hom.hom a).val =
+      (inc Y 1).hom ((cycleIso Y 1).hom.hom b).val
+    rw [cycleIso_val, cycleIso_val, ← hi]
+    change ((chains X).iCycles 1 ≫ g.f 1 ≫ inc Y 1).hom a =
+      (HomologicalComplex.cyclesMap g 1 ≫ (chains Y).iCycles 1 ≫ inc Y 1).hom a
+    rw [HomologicalComplex.cyclesMap_i_assoc]
+  change (HomologicalComplex.homologyMap g 1).hom
+    (edgeClass X (edges X ((cycleIso X 1).hom.hom a))) =
+      edgeClass Y (mapBasedEdge X f (edges X ((cycleIso X 1).hom.hom a)))
+  rw [hm]
+  simp only [edgeClass, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    LinearEquiv.symm_apply_apply]
+  rw [project_cycleIso X 1 a, project_cycleIso Y 1 b]
+  exact congrArg (fun m => ModuleCat.Hom.hom m a)
+    (HomologicalComplex.homologyπ_naturality g 1)
 
 /-- The difference of two based edges is a Moore boundary precisely when
 it is the zeroth face of a triangle whose other two faces vanish. -/

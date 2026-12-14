@@ -370,6 +370,13 @@ No dependency or toolchain upgrade is required for the former.
    homotopy category. Over ℚ the regression composes the first inclusion
    into a binary sum with each projection and distinguishes the identity
    class from zero.
+   [The shifted comparison](GLCMappingHOne.lean) identifies normalized
+   Hₙ with chain maps from F to G⟦−n⟧ modulo homotopy, naturally in
+   both arguments. In degree one every such class has a based edge
+   representative. Two representatives agree exactly when a triangle
+   has them as faces 0 and 1 and zero as face 2. In the example over ℚ,
+   doubling the source doubles the class of the scalar-one edge, so
+   no such triangle connects it to its image.
    These are algebraic comparisons. The identification with
    simplicial-set homotopy groups, coherent composition, a nerve comparison
    and a stable Ind universal property remain open.
