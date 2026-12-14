@@ -264,6 +264,10 @@ source-checked, not built on this repository's pin.
    `AlgebraTensorModule.map` and checks the naturality square by evaluating
    its transpose on every global numerator. The base and module maps
    in the regression are both nonidentity.
+   [Composition of scheme-module functors](GLCSchemeModuleComposition.lean)
+   uses the pinned pushforward definitions, transport of an adjunction
+   on the right, and uniqueness of left adjoints. A section with distinct
+   rational coordinates on the inverse image of D(2) is unchanged.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

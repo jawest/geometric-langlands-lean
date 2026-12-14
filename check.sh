@@ -102,6 +102,7 @@ import GLCAffineTildeHomEquiv
 import GLCAffinePushGlobal
 import GLCAffinePullbackHom
 import GLCAffinePullbackNatural
+import GLCSchemeModuleComposition
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -178,6 +179,11 @@ set_option warningAsError true
 #print axioms GLCAffinePullbackNatural.pullToTensor_natural
 #print axioms GLCAffinePullbackNatural.pullToTensorNatIso
 #print axioms GLCAffinePullbackNatural.pullToTensorNatIso_hom_app
+#print axioms GLCSchemeModuleComposition.pushCompIso
+#print axioms GLCSchemeModuleComposition.pushCompIso_app
+#print axioms GLCSchemeModuleComposition.schemeAdj
+#print axioms GLCSchemeModuleComposition.pullCompIso
+#print axioms GLCSchemeModuleComposition.pullCompIso_homEquiv
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1927,6 +1933,24 @@ example :
 
 end RankOneHomSmoke
 
+section SchemeModuleCompositionSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
+open GLCSchemeModulePullback GLCSchemeModuleComposition
+local notation "gSC" => Spec.map (CommRingCat.ofHom (algebraMap ℚ (ℚ × ℚ)))
+local notation "fSC" => Spec.map (CommRingCat.ofHom (algebraMap ℤ ℚ))
+local notation "USC" => PrimeSpectrum.basicOpen (2 : ℤ)
+private noncomputable abbrev MSC :=
+  SheafOfModules.unit (Spec (CommRingCat.of (ℚ × ℚ))).ringCatSheaf
+
+-- Nonidentity base morphisms and a section with distinct, nonzero coordinates on D(2).
+example :
+    let x : ((push (gSC ≫ fSC)).obj MSC).val.obj (op USC) :=
+      StructureSheaf.toOpen (ℚ × ℚ) ((gSC ≫ fSC) ⁻¹ᵁ USC) (1/2, 2/3)
+    ((pushCompIso gSC fSC).hom.app MSC).val.app (op USC) x =
+      StructureSheaf.toOpen (ℚ × ℚ) (gSC ⁻¹ᵁ (fSC ⁻¹ᵁ USC)) (1/2, 2/3) :=
+  pushCompIso_app gSC fSC MSC USC _
+end SchemeModuleCompositionSmoke
+
 section AffinePullbackNaturalSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTildeFunctor GLCAffineTildeBaseChangeMap
@@ -3613,6 +3637,11 @@ expected = {
     "GLCAffinePullbackNatural.pullToTensor_natural",
     "GLCAffinePullbackNatural.pullToTensorNatIso",
     "GLCAffinePullbackNatural.pullToTensorNatIso_hom_app",
+    "GLCSchemeModuleComposition.pushCompIso",
+    "GLCSchemeModuleComposition.pushCompIso_app",
+    "GLCSchemeModuleComposition.schemeAdj",
+    "GLCSchemeModuleComposition.pullCompIso",
+    "GLCSchemeModuleComposition.pullCompIso_homEquiv",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

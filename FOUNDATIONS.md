@@ -630,6 +630,10 @@ No dependency or toolchain upgrade is required for the former.
    [Naturality](GLCAffinePullbackNatural.lean) upgrades the comparison
    to a natural isomorphism on the entire module category. Compatibility
    with composition of changes of base ring is a separate coherence step.
+   [Scheme-module composition](GLCSchemeModuleComposition.lean) compares
+   direct and iterated pushforward on the same sections and constructs
+   the adjoint comparison for pullback, with its transpose formula.
+   This supplies the scheme side of the affine composition diagram.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
