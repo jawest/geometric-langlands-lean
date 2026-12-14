@@ -24,6 +24,7 @@ import GLCMappingMoore
 import GLCMappingHZero
 import GLCMappingHZeroCategory
 import GLCMappingHOne
+import GLCMappingActions
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -692,6 +693,35 @@ set_option warningAsError true
 #print axioms GLCFoundations.basedEdgeShiftedHom_surjective
 #print axioms GLCFoundations.basedEdgeShiftedHom_eq_iff
 #print axioms GLCFoundations.basedEdgeShiftedHom_naturality
+#print axioms GLCFoundations.homotopyShiftClass
+#print axioms GLCFoundations.homotopyShiftClass_map
+#print axioms GLCFoundations.mappingHomology
+#print axioms GLCFoundations.normalizedPre
+#print axioms GLCFoundations.normalizedPost
+#print axioms GLCFoundations.normalizedShiftedHomEquiv_pre
+#print axioms GLCFoundations.normalizedShiftedHomEquiv_post
+#print axioms GLCFoundations.normalizedPre_id
+#print axioms GLCFoundations.normalizedPost_id
+#print axioms GLCFoundations.normalizedPre_comp
+#print axioms GLCFoundations.normalizedPost_comp
+#print axioms GLCFoundations.normalizedPre_post
+#print axioms GLCFoundations.normalizedActions_map
+#print axioms GLCFoundations.mappingClass_homotopy
+#print axioms GLCFoundations.normalizedActionMap
+#print axioms GLCFoundations.normalizedActions_homotopy
+#print axioms GLCFoundations.normalizedActions_null_source
+#print axioms GLCFoundations.normalizedActions_null_target
+#print axioms GLCFoundations.normalizedActionsLinear
+#print axioms GLCFoundations.normalizedActions
+#print axioms GLCFoundations.normalizedActions_apply
+#print axioms GLCFoundations.normalizedActions_mappingClass
+#print axioms GLCFoundations.normalizedActions_id
+#print axioms GLCFoundations.normalizedActions_comp
+#print axioms GLCFoundations.normalizedHomologyBifunctor
+#print axioms GLCFoundations.mappingClass_surjective
+#print axioms GLCFoundations.normalizedActions_zero
+#print axioms GLCFoundations.normalizedActions_edgeClass
+#print axioms GLCFoundations.normalizedActions_edge_null
 #print axioms GLCFoundations.fieldMappingSimplices
 #print axioms GLCFoundations.fieldMapping_vertex_boundary
 #print axioms GLCFoundations.fieldMappingEdgeScalar
@@ -1077,6 +1107,59 @@ example :
   exact zero_ne_one he
 
 end MappingHOneSmoke
+
+section MappingActionsSmoke
+open GLCFoundations GLCFoundations.Moore Simplicial
+
+local notation "U" => unitComplex ℚ
+local notation "V" => singleAt (ModuleCat.of ℚ ℚ) (-1)
+local notation "X" => mappingModule ℚ U V
+
+-- Both arguments vary. The map on actual edges multiplies the scalar by 2 · 3.
+example :
+    ∃ e : basedEdges X, fieldMappingEdgeScalar ℚ e = 1 ∧
+      fieldMappingEdgeScalar ℚ (mapBasedEdge X (Y := X)
+        ((simplicialMapping ℚ).map (((2 : ℚ) • 𝟙 U).op, (3 : ℚ) • 𝟙 V)) e) = 6 := by
+  obtain ⟨e, he⟩ := fieldMappingEdgeScalar_surjective ℚ 1
+  refine ⟨e, he, ?_⟩
+  change (normalizedFieldMappingH1Iso ℚ).hom.hom (edgeClass X (mapBasedEdge X (Y := X)
+    ((simplicialMapping ℚ).map (((2 : ℚ) • 𝟙 U).op, (3 : ℚ) • 𝟙 V)) e)) = 6
+  change (normalizedFieldMappingH1Iso ℚ).hom.hom (edgeClass X e) = 1 at he
+  rw [normalizedActions_edgeClass, normalizedActions_apply]
+  simp only [map_smul, LinearMap.smul_apply]
+  rw [show mappingClass ℚ U U (𝟙 U) = normalizedId ℚ U from rfl,
+    show mappingClass ℚ V V (𝟙 V) = normalizedId ℚ V from rfl,
+    normalizedPre_id, normalizedPost_id, he]
+  norm_num
+
+open CochainComplex
+local notation "T" => mappingCone (𝟙 V)
+
+-- Postcomposing a scalar-one edge with the inclusion into Cone(id) gives
+-- a boundary. The contraction supplies the nullhomotopy of the inclusion.
+example :
+    mappingCone.inr (𝟙 V) ≠ 0 ∧
+    ∃ e : basedEdges X, fieldMappingEdgeScalar ℚ e = 1 ∧
+      ∃ t : (mappingModule ℚ U T) _⦋2⦌,
+        ((mappingModule ℚ U T).δ (0 : Fin 3)).hom t =
+          (mapBasedEdge X (Y := mappingModule ℚ U T)
+            ((simplicialMapping ℚ).map ((𝟙 U).op, mappingCone.inr (𝟙 V))) e).val ∧
+        ((mappingModule ℚ U T).δ (1 : Fin 3)).hom t = 0 ∧
+        ((mappingModule ℚ U T).δ (2 : Fin 3)).hom t = 0 := by
+  constructor
+  · intro h
+    have hz : 𝟙 ((V).X (-1)) = 0 := by
+      rw [← mappingCone.inr_f_snd_v (𝟙 V) (-1), h, HomologicalComplex.zero_f, Limits.zero_comp]
+    exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun f => f.hom (1 : ℚ)) hz)
+  obtain ⟨e, he⟩ := fieldMappingEdgeScalar_surjective ℚ 1
+  obtain ⟨h⟩ := (cone_contractible_iff_isIso_quotient_map (𝟙 V)).mpr (by
+    rw [CategoryTheory.Functor.map_id]
+    infer_instance)
+  have hb : Homotopy (mappingCone.inr (𝟙 V)) 0 := by
+    simpa only [Category.comp_id, Limits.comp_zero] using h.compLeft (mappingCone.inr (𝟙 V))
+  exact ⟨e, he, normalizedActions_edge_null ℚ (𝟙 U) hb e⟩
+
+end MappingActionsSmoke
 
 section AffineStalkSmoke
 open GLCAffineLineStalk ModuleCat AlgebraicGeometry
@@ -3142,6 +3225,35 @@ expected = {
     "GLCFoundations.basedEdgeShiftedHom_surjective",
     "GLCFoundations.basedEdgeShiftedHom_eq_iff",
     "GLCFoundations.basedEdgeShiftedHom_naturality",
+    "GLCFoundations.homotopyShiftClass",
+    "GLCFoundations.homotopyShiftClass_map",
+    "GLCFoundations.mappingHomology",
+    "GLCFoundations.normalizedPre",
+    "GLCFoundations.normalizedPost",
+    "GLCFoundations.normalizedShiftedHomEquiv_pre",
+    "GLCFoundations.normalizedShiftedHomEquiv_post",
+    "GLCFoundations.normalizedPre_id",
+    "GLCFoundations.normalizedPost_id",
+    "GLCFoundations.normalizedPre_comp",
+    "GLCFoundations.normalizedPost_comp",
+    "GLCFoundations.normalizedPre_post",
+    "GLCFoundations.normalizedActions_map",
+    "GLCFoundations.mappingClass_homotopy",
+    "GLCFoundations.normalizedActionMap",
+    "GLCFoundations.normalizedActions_homotopy",
+    "GLCFoundations.normalizedActions_null_source",
+    "GLCFoundations.normalizedActions_null_target",
+    "GLCFoundations.normalizedActionsLinear",
+    "GLCFoundations.normalizedActions",
+    "GLCFoundations.normalizedActions_apply",
+    "GLCFoundations.normalizedActions_mappingClass",
+    "GLCFoundations.normalizedActions_id",
+    "GLCFoundations.normalizedActions_comp",
+    "GLCFoundations.normalizedHomologyBifunctor",
+    "GLCFoundations.mappingClass_surjective",
+    "GLCFoundations.normalizedActions_zero",
+    "GLCFoundations.normalizedActions_edgeClass",
+    "GLCFoundations.normalizedActions_edge_null",
     "GLCFoundations.fieldMappingSimplices",
     "GLCFoundations.fieldMapping_vertex_boundary",
     "GLCFoundations.fieldMappingEdgeScalar",

@@ -398,6 +398,14 @@ No dependency or toolchain upgrade is required for the former.
    has them as faces 0 and 1 and zero as face 2. In the example over ℚ,
    doubling the source doubles the class of the scalar-one edge, so
    no such triangle connects it to its image.
+   [The degree-zero actions](GLCMappingActions.lean) make every Hₙ a
+   bifunctor on the ordinary H⁰ category. The bilinear source and target
+   actions commute and recover the maps induced on normalized homology
+   by actual simplicial maps. Homotopic representatives act identically,
+   and nullhomotopic representatives act by zero. The rational regressions
+   send a scalar-one edge to scalar six by acting by two and three,
+   and exhibit a bounding triangle after postcomposition by the nonzero
+   inclusion into the cone of the identity.
    These are algebraic comparisons. The identification with
    simplicial-set homotopy groups, coherent composition, a nerve comparison
    and a stable Ind universal property remain open.
