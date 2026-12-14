@@ -108,6 +108,7 @@ import GLCAffinePullbackCoherence
 import GLCAffineReuse
 import GLCAffineCechSheaf
 import GLCAffineTripleOverlap
+import GLCAffineTripleSheaf
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -235,6 +236,15 @@ set_option warningAsError true
 #print axioms GLCAffineTripleOverlap.tripleIso
 #print axioms GLCAffineTripleOverlap.tripleIso_hom_fst
 #print axioms GLCAffineTripleOverlap.tripleIso_hom_snd
+#print axioms GLCAffineTripleSheaf.transportPair
+#print axioms GLCAffineTripleSheaf.transportPair_conjugate
+#print axioms GLCAffineTripleSheaf.transition₁₂
+#print axioms GLCAffineTripleSheaf.transition₁₃
+#print axioms GLCAffineTripleSheaf.transition₂₃
+#print axioms GLCAffineTripleSheaf.viaMiddle
+#print axioms GLCAffineTripleSheaf.viaMiddle_hom
+#print axioms GLCAffineTripleSheaf.transition₁₃_conjugate
+#print axioms GLCAffineTripleSheaf.transition₂₃_conjugate
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3278,6 +3288,21 @@ example :
   rw [cechTransition_apply, LinearEquiv.apply_symm_apply, leftEquiv_tmul, polynomialTransition,
     rightEquiv_tmul, one_smul, smul_eq_mul]
 
+open CategoryTheory ModuleCat GLCAffineTripleSheaf GLCAffineTripleOverlap
+  GLCAffinePullbackTower GLCAffineCechSheaf GLCSchemeModulePullback in
+-- The nonconstant polynomial Čech datum gives these actual maps on the same
+-- triple scheme; the face map on coordinates two and three is not an identity.
+example :
+    let M := ModuleCat.of P P
+    (viaMiddle ℚ P M polynomialCoaction).hom =
+      (transition₁₂ ℚ P M polynomialCoaction).hom ≫ (transition₂₃ ℚ P M polynomialCoaction).hom ∧
+    ((pullAlong (pair₂₃_first ℚ P)).app (tilde M)).hom ≫
+        (transition₂₃ ℚ P M polynomialCoaction).hom ≫
+        ((pullAlong (pair₂₃_second ℚ P)).app (tilde M)).inv =
+      (pull (pair₂₃ ℚ P)).map (cechSheafIso ℚ P M polynomialCoaction).hom := by
+  intro M
+  exact ⟨viaMiddle_hom ℚ P M polynomialCoaction, transition₂₃_conjugate ℚ P M polynomialCoaction⟩
+
 -- Three different polynomial inputs check the order of all factors.
 example :
     let x : P := MvPolynomial.X ()
@@ -3886,6 +3911,15 @@ expected = {
     "GLCAffineTripleOverlap.tripleIso",
     "GLCAffineTripleOverlap.tripleIso_hom_fst",
     "GLCAffineTripleOverlap.tripleIso_hom_snd",
+    "GLCAffineTripleSheaf.transportPair",
+    "GLCAffineTripleSheaf.transportPair_conjugate",
+    "GLCAffineTripleSheaf.transition₁₂",
+    "GLCAffineTripleSheaf.transition₁₃",
+    "GLCAffineTripleSheaf.transition₂₃",
+    "GLCAffineTripleSheaf.viaMiddle",
+    "GLCAffineTripleSheaf.viaMiddle_hom",
+    "GLCAffineTripleSheaf.transition₁₃_conjugate",
+    "GLCAffineTripleSheaf.transition₂₃_conjugate",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

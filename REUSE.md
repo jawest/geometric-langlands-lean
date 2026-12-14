@@ -290,6 +290,9 @@ source-checked, not built on this repository's pin.
    [The triple overlap](GLCAffineTripleOverlap.lean) builds its three
    face maps from Mathlib's tensor algebra maps and reuses the
    pushout-to-pullback result for `Spec`.
+   [The triple-overlap sheaf transitions](GLCAffineTripleSheaf.lean)
+   reuse `pullAlong` to transport endpoints and recover the original
+   transition pulled back along each relevant face.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

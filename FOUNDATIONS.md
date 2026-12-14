@@ -655,6 +655,10 @@ No dependency or toolchain upgrade is required for the former.
    actual iterated fiber product. Its three pair projections are given by
    insertion of the unit in the missing tensor slot, and their component
    identities are checked as scheme morphisms.
+   [The triple-overlap sheaf transitions](GLCAffineTripleSheaf.lean)
+   identify the endpoints of all three pullbacks using those identities.
+   The direct route and the route through the middle sheaf now lie in the
+   same Hom set. Their equality, the sheaf cocycle law, remains open.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
