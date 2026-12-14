@@ -79,10 +79,21 @@ import GLCRankOneTensor
 import GLCAffineTildeMap
 import GLCAffineTildeSheafMap
 import GLCAffineTildeFunctor
+import GLCAffineTildeUnit
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineTildeUnit.atPrime
+#print axioms GLCAffineTildeUnit.atPrime_numerator
+#print axioms GLCAffineTildeUnit.atPrime_chart
+#print axioms GLCAffineTildeUnit.atPrime_fraction
+#print axioms GLCAffineTildeUnit.atPrime_local_smul
+#print axioms GLCAffineTildeUnit.sections
+#print axioms GLCAffineTildeUnit.sheafIso
+#print axioms GLCAffineTildeUnit.sheafIso_fraction
+#print axioms GLCAffineTildeUnit.frameIso
+#print axioms GLCAffineTildeUnit.frameIso_fraction
 #print axioms GLCAffineTildeFunctor.atPoint_id
 #print axioms GLCAffineTildeFunctor.atPoint_comp
 #print axioms GLCAffineTildeFunctor.tildeFunctor
@@ -1671,6 +1682,25 @@ example :
 
 end RankOneHomSmoke
 
+section TildeUnitSmoke
+open Opposite AlgebraicGeometry ModuleCat
+
+local notation "R" => Polynomial ℚ
+local notation "L" => ModuleCat.of R R
+local notation "X" => (Polynomial.X : R)
+
+-- A nontrivial frame changes the numerator on D(X) in the actual structure sheaf.
+example :
+    let U := PrimeSpectrum.basicOpen X
+    let h : ∀ x ∈ U, X ∈ (x : PrimeSpectrum.Top R).asIdeal.primeCompl := fun _ hx => hx
+    (GLCAffineTildeUnit.frameIso (LinearEquiv.neg R : L ≃ₗ[R] L)).hom.val.app (op U)
+      (Tilde.const L (1 : R) X U h) = StructureSheaf.const R (-1 : R) X U h := by
+  dsimp only
+  rw [GLCAffineTildeUnit.frameIso_fraction]
+  rfl
+
+end TildeUnitSmoke
+
 section TildeFunctorSmoke
 open Opposite AlgebraicGeometry ModuleCat GLCAffineTildeFunctor
 
@@ -2737,6 +2767,16 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineTildeUnit.atPrime",
+    "GLCAffineTildeUnit.atPrime_numerator",
+    "GLCAffineTildeUnit.atPrime_chart",
+    "GLCAffineTildeUnit.atPrime_fraction",
+    "GLCAffineTildeUnit.atPrime_local_smul",
+    "GLCAffineTildeUnit.sections",
+    "GLCAffineTildeUnit.sheafIso",
+    "GLCAffineTildeUnit.sheafIso_fraction",
+    "GLCAffineTildeUnit.frameIso",
+    "GLCAffineTildeUnit.frameIso_fraction",
     "GLCAffineTildeFunctor.atPoint_id",
     "GLCAffineTildeFunctor.atPoint_comp",
     "GLCAffineTildeFunctor.tildeFunctor",

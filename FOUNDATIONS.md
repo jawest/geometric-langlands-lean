@@ -526,7 +526,11 @@ No dependency or toolchain upgrade is required for the former.
    the affine scheme. The [affine tilde functor](GLCAffineTildeFunctor.lean)
    preserves identity and composition, takes a linear frame to an actual
    sheaf isomorphism, and compares the underlying map on whole stalks to
-   localization. Comparison of pullback sheaves remains separate.
+   localization. [The affine tilde unit](GLCAffineTildeUnit.lean) identifies
+   the tilde of the regular module with the actual structure-sheaf module:
+   the two local fraction predicates agree and the comparison is linear on
+   every open. A chosen frame therefore gives a genuine trivialization of
+   the associated sheaf. Comparison of pullback sheaves remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
