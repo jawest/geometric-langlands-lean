@@ -67,10 +67,25 @@ import GLCRankOneOpen
 import GLCRankOneInvariantPairing
 import GLCRankOneUnitCocycle
 import GLCRankOneFrameChange
+import GLCRankOneGauge
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneGauge.coboundary
+#print axioms GLCRankOneGauge.coboundary_val
+#print axioms GLCRankOneGauge.coboundary_one
+#print axioms GLCRankOneGauge.coboundary_mul
+#print axioms GLCRankOneGauge.coboundary_cocycle
+#print axioms GLCRankOneGauge.reframe
+#print axioms GLCRankOneGauge.reframe_coeff
+#print axioms GLCRankOneGauge.reframe_one
+#print axioms GLCRankOneGauge.reframe_mul
+#print axioms GLCRankOneGauge.reframe_inverse
+#print axioms GLCRankOneGauge.reframe_compatible
+#print axioms GLCRankOneGauge.reframeIso
+#print axioms GLCRankOneGauge.reframeIso_val
+#print axioms GLCRankOneGauge.reframeIso_mul_val
 #print axioms GLCRankOneFrameChange.Compatible
 #print axioms GLCRankOneFrameChange.invariantMap
 #print axioms GLCRankOneFrameChange.invariantMap_val
@@ -1464,6 +1479,30 @@ example :
   rw [LinearEquiv.symm_apply_apply]
   rfl
 
+open GLCRankOneGauge
+
+private def secondFrame : Bˣ :=
+  ⟨(5, 2), (1 / 5, 1 / 2), by ext <;> norm_num, by ext <;> norm_num⟩
+
+-- Two unequal frame changes give ratio 6/10 at the mixed overlap point.
+example :
+    mixedPoint ((reframe ℚ B (reframe ℚ B (frameCocycle 1) unequalFrame) secondFrame).coeff :
+      C) = 3 / 5 := by
+  rw [← reframe_mul, reframe_coeff]
+  change mixedPoint ((((1 / 5, 1 / 2) : B) * ((1 / 2, 1 / 3) : B)) ⊗ₜ[ℚ]
+    (((2, 3) : B) * ((5, 2) : B)) * (1 : C)) = _
+  rw [mul_one, mixedPoint, Algebra.TensorProduct.lift_tmul]
+  norm_num
+
+-- The sequentially changed invariant generator is (10, 6), not a base scalar.
+example :
+    (reframeIso ℚ B (reframe ℚ B (frameCocycle 1) unequalFrame) secondFrame
+      (reframeIso ℚ B (frameCocycle 1) unequalFrame trivialGenerator)).val = ((10, 6) : B) := by
+  rw [reframeIso_mul_val, reframeIso_val]
+  change (1 : B) * (((2, 3) : B) * ((5, 2) : B)) = _
+  rw [one_mul]
+  ext <;> norm_num
+
 end UnitCocycleSmoke
 
 section InvariantPairingSmoke
@@ -2290,6 +2329,20 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneGauge.coboundary",
+    "GLCRankOneGauge.coboundary_val",
+    "GLCRankOneGauge.coboundary_one",
+    "GLCRankOneGauge.coboundary_mul",
+    "GLCRankOneGauge.coboundary_cocycle",
+    "GLCRankOneGauge.reframe",
+    "GLCRankOneGauge.reframe_coeff",
+    "GLCRankOneGauge.reframe_one",
+    "GLCRankOneGauge.reframe_mul",
+    "GLCRankOneGauge.reframe_inverse",
+    "GLCRankOneGauge.reframe_compatible",
+    "GLCRankOneGauge.reframeIso",
+    "GLCRankOneGauge.reframeIso_val",
+    "GLCRankOneGauge.reframeIso_mul_val",
     "GLCRankOneFrameChange.Compatible",
     "GLCRankOneFrameChange.invariantMap",
     "GLCRankOneFrameChange.invariantMap_val",

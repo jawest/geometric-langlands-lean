@@ -181,7 +181,9 @@ source-checked, not built on this repository's pin.
    overlap and obtains the inverse via Mathlib’s factor swap.
    [Frame changes](GLCRankOneFrameChange.lean) reuse the effective
    recovery isomorphism to compare the actual multiplication maps after
-   descent and extension. This starts
+   descent and extension. [Unit frame changes](GLCRankOneGauge.lean)
+   reuse Mathlib’s unit maps and the previous invariant module isomorphism
+   to compute the coboundary and its composition on actual sections. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are

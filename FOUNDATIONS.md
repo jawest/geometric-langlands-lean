@@ -458,7 +458,10 @@ No dependency or toolchain upgrade is required for the former.
    send invariant sections to invariant sections by multiplication by a
    compatible scalar. When it is a unit the map is an isomorphism, and
    after scalar extension it agrees with multiplication in the chosen
-   coordinates. Comparison of pullback sheaves remains separate.
+   coordinates. [Unit changes of frame](GLCRankOneGauge.lean) construct the
+   new cocycle by multiplying by the coboundary; identity, inverse, and
+   composition hold on the cocycles, with composition checked also on
+   invariant sections. Comparison of pullback sheaves remains separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
