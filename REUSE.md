@@ -252,6 +252,9 @@ source-checked, not built on this repository's pin.
    any target module sheaf. The [affine Hom equivalence](GLCAffineTildeHomEquiv.lean)
    uses actual global sections restricted along the constant map and
    records naturality in source and target.
+   [Affine pushforward on global sections](GLCAffinePushGlobal.lean) uses
+   the pinned pushforward's unchanged section type on the whole space and
+   the structure-sheaf map on constants to identify its scalar action.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

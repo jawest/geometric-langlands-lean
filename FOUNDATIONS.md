@@ -620,8 +620,10 @@ No dependency or toolchain upgrade is required for the former.
    the linear and restriction formulas and checks that the result recovers
    the specified map on global numerators. Together with uniqueness this
    gives the [affine Hom equivalence](GLCAffineTildeHomEquiv.lean), natural
-   in the module and in any target module sheaf. The arbitrary affine
-   pullback comparison remains to be proved invertible.
+   in the module and in any target module sheaf. [Affine pushforward](GLCAffinePushGlobal.lean)
+   identifies actual global sections with restriction of scalars, naturally
+   in the target, without a quasi-coherence hypothesis. The arbitrary
+   affine pullback comparison remains to be proved invertible.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

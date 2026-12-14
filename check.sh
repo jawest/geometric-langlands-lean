@@ -99,6 +99,7 @@ import GLCAffineTildeQuotientAdd
 import GLCAffineTildeQuotientSMul
 import GLCAffineTildeFromGlobal
 import GLCAffineTildeHomEquiv
+import GLCAffinePushGlobal
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -157,6 +158,10 @@ set_option warningAsError true
 #print axioms GLCAffineTildeHomEquiv.homEquiv_naturality
 #print axioms GLCAffineTildeHomEquiv.homEquiv_apply
 #print axioms GLCAffineTildeHomEquiv.homEquiv_naturality_source
+#print axioms GLCAffinePushGlobal.app_top_const
+#print axioms GLCAffinePushGlobal.pushGlobal
+#print axioms GLCAffinePushGlobal.pushGlobal_apply
+#print axioms GLCAffinePushGlobal.pushGlobal_natural
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1906,6 +1911,26 @@ example :
 
 end RankOneHomSmoke
 
+section AffinePushGlobalSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffinePushGlobal
+local notation "FPG" => Spec.map (CommRingCat.ofHom (algebraMap ℤ ℚ))
+local notation "SPG" => Spec (CommRingCat.of ℚ)
+private abbrev GPG := SheafOfModules.unit (SPG).ringCatSheaf
+
+-- Nonidentity base ring: pushforward keeps the upstairs section 1/2.
+example :
+    let x : Global ((GLCSchemeModulePullback.push FPG).obj GPG) :=
+      StructureSheaf.toOpen ℚ ⊤ (1/2)
+    pushGlobal GPG x = StructureSheaf.toOpen ℚ ⊤ (1/2) := rfl
+
+-- On the structure ring, the actual map sends integer 2 to rational 2.
+example :
+    (FPG).app ⊤ (globalRingMap ℤ 2) = globalRingMap ℚ (2 : ℚ) := by
+  exact app_top_const (R := ℤ) (S := ℚ) 2
+
+end AffinePushGlobalSmoke
+
 section AffineTildeHomEquivSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
 open GLCAffineTildeLocalQuotient GLCAffineTildeHomEquiv GLCSchemeModuleScalar
@@ -3502,6 +3527,10 @@ expected = {
     "GLCAffineTildeHomEquiv.homEquiv_naturality",
     "GLCAffineTildeHomEquiv.homEquiv_apply",
     "GLCAffineTildeHomEquiv.homEquiv_naturality_source",
+    "GLCAffinePushGlobal.app_top_const",
+    "GLCAffinePushGlobal.pushGlobal",
+    "GLCAffinePushGlobal.pushGlobal_apply",
+    "GLCAffinePushGlobal.pushGlobal_natural",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
