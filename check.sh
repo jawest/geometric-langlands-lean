@@ -817,6 +817,7 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.residue_logCoeff_monomial
 #print axioms GLC1.Torus.PuncturedLine.residuePrimitive
 #print axioms GLC1.Torus.PuncturedLine.residuePrimitive_spec
+#print axioms GLC1.Torus.PuncturedLine.residue_bijective_of_nonintegral
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -1921,6 +1922,15 @@ example :
     subst i
     norm_num
   simpa only [pow_zero, mul_one] using residuePrimitive_spec 0 (X : ℚ[X]) 0 h
+
+-- The entire connection, not just its monomial coefficient, is bijective at 3/2.
+example : Function.Bijective (residueConnection (3 / 2 : ℚ)) := by
+  apply residue_bijective_of_nonintegral
+  intro z hz
+  have h : ((z - 1 : ℤ) : ℚ) = 1 / 2 := by
+    rw [Int.cast_sub, Int.cast_one, hz]
+    norm_num
+  exact ((ker_residue_eq_bot_iff _).mp ker_residue_half (z - 1)) h
 
 end TorusHalfSmoke
 
@@ -4556,6 +4566,7 @@ expected = {
     "GLC1.Torus.PuncturedLine.residue_logCoeff_monomial",
     "GLC1.Torus.PuncturedLine.residuePrimitive",
     "GLC1.Torus.PuncturedLine.residuePrimitive_spec",
+    "GLC1.Torus.PuncturedLine.residue_bijective_of_nonintegral",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",

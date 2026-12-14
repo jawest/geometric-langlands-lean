@@ -72,17 +72,26 @@ theorem halfPrimitive_spec (p : ℚ[X]) (n : ℕ) :
   rw [Int.cast_sub, Int.cast_natCast, Int.cast_natCast] at hn
   exact Ne.symm hn
 
-/-- Every Laurent one-form has a unique Laurent primitive for this connection. -/
-theorem half_bijective : Function.Bijective ∇ := by
-  refine ⟨LinearMap.ker_eq_bot.mp ker_residue_half, ?_⟩
+/-- Every Laurent one-form has a unique Laurent primitive at nonintegral residue. -/
+theorem residue_bijective_of_nonintegral (r : ℚ) (hr : ∀ z : ℤ, (z : ℚ) ≠ r) :
+    Function.Bijective (residueConnection r) := by
+  refine ⟨LinearMap.ker_eq_bot.mp ((ker_residue_eq_bot_iff r).mpr hr), ?_⟩
   intro ω
   obtain ⟨n, p, hp⟩ := IsLocalization.Away.surj (X : ℚ[X]) (logCoeff ω)
-  refine ⟨halfPrimitive p n, ?_⟩
+  refine ⟨residuePrimitive r p n, ?_⟩
   apply (kaehlerEquiv ℚ).injective
   apply (IsLocalization.Away.algebraMap_isUnit (S := S₀) (X : ℚ[X])).mul_right_inj.mp
-  change logCoeff (∇ (halfPrimitive p n)) = logCoeff ω
-  rw [halfPrimitive_spec, ← hp, mul_assoc, ← mul_pow, IsLocalization.Away.mul_invSelf,
+  change logCoeff (residueConnection r (residuePrimitive r p n)) = logCoeff ω
+  rw [residuePrimitive_spec, ← hp, mul_assoc, ← mul_pow, IsLocalization.Away.mul_invSelf,
     one_pow, mul_one]
+  intro i _
+  apply sub_ne_zero.mpr
+  have hn := hr ((n : ℤ) - i)
+  rw [Int.cast_sub, Int.cast_natCast, Int.cast_natCast] at hn
+  exact Ne.symm hn
+
+theorem half_bijective : Function.Bijective ∇ :=
+  residue_bijective_of_nonintegral (1 / 2) ((ker_residue_eq_bot_iff _).mp ker_residue_half)
 
 end
 
