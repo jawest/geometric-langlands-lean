@@ -94,6 +94,7 @@ import GLCAffineStalkTensor
 import GLCAffineTildeHomUnique
 import GLCAffineTildeLocalQuotient
 import GLCAffineTildeQuotientOverlap
+import GLCAffineTildeQuotientGluing
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -123,6 +124,15 @@ set_option warningAsError true
 #print axioms GLCAffineTildeQuotientOverlap.quotient_eq_of_cross
 #print axioms GLCAffineTildeQuotientOverlap.quotient_eq_of_fibers
 #print axioms GLCAffineTildeQuotientOverlap.quotient_eq_of_const
+#print axioms GLCAffineTildeQuotientGluing.Chart
+#print axioms GLCAffineTildeQuotientGluing.chart_cover
+#print axioms GLCAffineTildeQuotientGluing.Chart.shrink
+#print axioms GLCAffineTildeQuotientGluing.Chart.lift
+#print axioms GLCAffineTildeQuotientGluing.existsUnique_onCharts
+#print axioms GLCAffineTildeQuotientGluing.onSections
+#print axioms GLCAffineTildeQuotientGluing.onSections_chart
+#print axioms GLCAffineTildeQuotientGluing.onSections_const
+#print axioms GLCAffineTildeQuotientGluing.onSections_res
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1872,6 +1882,39 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeGluingSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffineTildeQuotientGluing
+local notation "XGL" => Spec (CommRingCat.of ℤ)
+private abbrev GGL := SheafOfModules.unit (XGL).ringCatSheaf
+
+private noncomputable def constGL : ModuleCat.of ℤ ℤ ⟶ Global GGL :=
+  ModuleCat.semilinearMapAddEquiv (globalRingMap ℤ) (ModuleCat.of ℤ ℤ)
+    (GGL.val.obj (op ⊤))
+    { toFun := fun n => StructureSheaf.toOpen ℤ ⊤ n
+      map_add' := fun n m => map_add (StructureSheaf.toOpen ℤ ⊤).hom n m
+      map_smul' := fun n m => map_mul (StructureSheaf.toOpen ℤ ⊤).hom n m }
+
+-- The glued image of 1/2 on D(2) restricts to the structure-sheaf fraction on D(2) ∩ D(3).
+example :
+    let U := PrimeSpectrum.basicOpen (2 : ℤ)
+    let V := U ⊓ PrimeSpectrum.basicOpen (3 : ℤ)
+    let i : V ⟶ U := homOfLE inf_le_left
+    (GGL.val.map i.op) (onSections (G := GGL) constGL
+      (Tilde.const (ModuleCat.of ℤ ℤ) 1 2 U (fun _ h => h))) =
+      StructureSheaf.const ℤ 1 2 V (fun _ h => h.1) := by
+  dsimp only
+  rw [onSections_res, Tilde.res_const, onSections_const]
+  all_goals try exact inf_le_left
+  apply (quotient_eq_iff (G := GGL) constGL _ _ _ _ _).2
+  change (Spec.structureSheaf ℤ).val.map (homOfLE le_top).op
+      (StructureSheaf.toOpen ℤ ⊤ 1) =
+    (StructureSheaf.toOpen ℤ _ 2) * StructureSheaf.const ℤ 1 2
+      (PrimeSpectrum.basicOpen (2 : ℤ) ⊓ PrimeSpectrum.basicOpen (3 : ℤ)) (fun _ h => h.1)
+  rw [map_one, map_one, StructureSheaf.toOpen_eq_const, StructureSheaf.const_mul_rev]
+
+end AffineTildeGluingSmoke
+
 section AffineTildeOverlapSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
 open GLCAffineTildeLocalQuotient GLCAffineTildeQuotientOverlap
@@ -3264,6 +3307,15 @@ expected = {
     "GLCAffineTildeQuotientOverlap.quotient_eq_of_cross",
     "GLCAffineTildeQuotientOverlap.quotient_eq_of_fibers",
     "GLCAffineTildeQuotientOverlap.quotient_eq_of_const",
+    "GLCAffineTildeQuotientGluing.Chart",
+    "GLCAffineTildeQuotientGluing.chart_cover",
+    "GLCAffineTildeQuotientGluing.Chart.shrink",
+    "GLCAffineTildeQuotientGluing.Chart.lift",
+    "GLCAffineTildeQuotientGluing.existsUnique_onCharts",
+    "GLCAffineTildeQuotientGluing.onSections",
+    "GLCAffineTildeQuotientGluing.onSections_chart",
+    "GLCAffineTildeQuotientGluing.onSections_const",
+    "GLCAffineTildeQuotientGluing.onSections_res",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

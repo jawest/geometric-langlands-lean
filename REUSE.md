@@ -237,6 +237,9 @@ source-checked, not built on this repository's pin.
    [Overlap independence](GLCAffineTildeQuotientOverlap.lean) uses
    Mathlib's `LocalizedModule.mk_eq` to refine by an extra basic open
    and sheaf separatedness to recover equality on the whole overlap.
+   [Gluing local quotients](GLCAffineTildeQuotientGluing.lean) indexes
+   by all presentations of a section and applies Mathlib's unique
+   gluing theorem to the underlying additive sheaf.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

@@ -610,8 +610,10 @@ No dependency or toolchain upgrade is required for the former.
    The section satisfies the division equation and commutes with restriction.
    [Overlap independence](GLCAffineTildeQuotientOverlap.lean) proves that
    equal fractions, even if they agree only after multiplying by additional
-   local denominators, have equal quotient images. Gluing these images into
-   a morphism on arbitrary sections remains separate.
+   local denominators, have equal quotient images. [Gluing local quotients](GLCAffineTildeQuotientGluing.lean)
+   assigns a target section to every source section, evaluates on any
+   fraction chart, and commutes with restriction. Additivity and
+   structure-sheaf linearity are still needed to bundle the morphism.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
