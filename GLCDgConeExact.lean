@@ -373,6 +373,15 @@ theorem sourceConeBoundary_naturality_source {F' G' : CochainComplex A ℤ}
     ← Category.assoc, ← (Q).map_comp, ← (Q).map_comp, ← (Q).map_comp, hc,
     Category.assoc, (CategoryTheory.shiftFunctor _ (1 : ℤ)).map_comp a f]
 
+/-- The connecting map is natural in a source square and a target map simultaneously. -/
+theorem sourceConeBoundary_naturality_mixed {F' G' L : CochainComplex A ℤ}
+    (ψ' : F' ⟶ G') (a : F ⟶ F') (b : G ⟶ G') (h : ψ ≫ b = a ≫ ψ')
+    (x : (Q).obj F' ⟶ (Q).obj K) (y : (Q).obj K ⟶ (Q).obj L) :
+    sourceConeBoundary k L ψ ((Q).map a ≫ x ≫ y) =
+      (Q).map (mappingCone.map ψ ψ' a b h) ≫
+        (sourceConeBoundary k K ψ' x ≫ homotopyShiftClass 1 y) := by
+  rw [sourceConeBoundary_naturality_source, sourceConeBoundary_naturality]
+
 end Standard
 
 end Boundary

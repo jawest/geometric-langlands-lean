@@ -1197,6 +1197,7 @@ set_option warningAsError true
 #print axioms GLCFoundations.sourceConeBoundary_triangle
 #print axioms GLCFoundations.sourceConeBoundary_triangleh
 #print axioms GLCFoundations.sourceConeBoundary_naturality_source
+#print axioms GLCFoundations.sourceConeBoundary_naturality_mixed
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -3633,7 +3634,9 @@ example :
     let h : f ≫ 𝟙 U = (-𝟙 U) ≫ f := by simp [f]
     z ≠ 0 ∧ Q.map (mappingCone.inr f) ≫ z = 0 ∧ z = -d ∧ z ≠ d ∧
       z ≫ homotopyShiftClass 1 (Q.map (-𝟙 U)) = d ∧
-      Q.map (mappingCone.map f f (-𝟙 U) (𝟙 U) h) ≫ z = d := by
+      Q.map (mappingCone.map f f (-𝟙 U) (𝟙 U) h) ≫ z = d ∧
+      Q.map (mappingCone.map f f (-𝟙 U) (𝟙 U) h) ≫
+        (z ≫ homotopyShiftClass 1 (Q.map (-𝟙 U))) = z := by
   intro U f Q z d comm
   obtain ⟨h₁, h₂, _⟩ := sourceConeHomotopy_exact ℚ U f
   have hn : z ≠ 0 := by
@@ -3655,7 +3658,7 @@ example :
     rw [homotopyShiftClass_map, (CategoryTheory.shiftFunctor _ (1 : ℤ)).map_id U,
       Q.map_id (U⟦(1 : ℤ)⟧)] at h
     exact h.trans (congrArg Neg.neg (Category.comp_id d))
-  refine ⟨hn, (h₂ z).mpr ⟨Q.map (𝟙 U), rfl⟩, hs, ?_, ?_, ?_⟩
+  refine ⟨hn, (h₂ z).mpr ⟨Q.map (𝟙 U), rfl⟩, hs, ?_, ?_, ?_, ?_⟩
   · intro he
     exact hn ((neg_eq_self ℚ _).mp (by rw [he]; exact hs.symm.trans he))
   · have h := sourceConeBoundary_naturality ℚ U f (Q.map (𝟙 U)) (Q.map (-𝟙 U))
@@ -3666,6 +3669,11 @@ example :
     rw [← h, ← Q.map_comp, Category.comp_id, Q.map_neg, map_neg]
     change -z = d
     rw [hs, neg_neg]
+
+  · have h := sourceConeBoundary_naturality_mixed ℚ U f f (-𝟙 U) (𝟙 U) comm
+      (Q.map (𝟙 U)) (Q.map (-𝟙 U))
+    rw [← h, ← Q.map_comp, ← Q.map_comp]
+    simp [z]
 
 end ConeSmoke
 
@@ -4836,6 +4844,7 @@ expected = {
     "GLCFoundations.sourceConeBoundary_triangle",
     "GLCFoundations.sourceConeBoundary_triangleh",
     "GLCFoundations.sourceConeBoundary_naturality_source",
+    "GLCFoundations.sourceConeBoundary_naturality_mixed",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",
