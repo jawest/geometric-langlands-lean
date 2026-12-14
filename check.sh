@@ -753,6 +753,14 @@ set_option warningAsError true
 #print axioms GLCFoundations.forall_precompose_quasiIso_iff_cone_contractible
 #print axioms GLCFoundations.forall_precompose_quasiIso_iff_precompose_cone
 #print axioms GLCFoundations.linearHomIdClass_eq_zero_iff_hZero
+#print axioms GLCFoundations.homotopyEquivOfIsIsoQuotientMap
+#print axioms GLCFoundations.isIso_quotient_map_iff_homotopyEquivalences
+#print axioms GLCFoundations.biprod_inl_homotopyEquivalence_of_contraction
+#print axioms GLCFoundations.cone_contractible_iff_isIso_quotient_map
+#print axioms GLCFoundations.precompose_cone_quasiIso_iff_isIso_quotient_map
+#print axioms GLCFoundations.homotopyEquivOfPrecomposeConeQuasiIso
+#print axioms GLCFoundations.homotopyEquivOfPrecomposeConeQuasiIso_hom
+#print axioms GLCFoundations.forall_precompose_quasiIso_iff_homotopyEquivalences
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -1954,6 +1962,37 @@ example :
     (linearHomIdClass_eq_zero_iff_hZero ℚ C).mp
       ((precompose_cone_quasiIso_iff_idClass_eq_zero ℚ (-𝟙 U)).mp h)⟩
 
+-- Adding the nonzero contractible complex Cone(𝟙 W) changes the strict
+-- complex. The first inclusion nevertheless passes the single-target test.
+open CategoryTheory.Limits in
+example :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let T := mappingCone (𝟙 W)
+    let i : W ⟶ W ⊞ T := biprod.inl
+    ¬ IsIso i ∧
+      IsIso ((HomotopyCategory.quotient _ _).map i) ∧
+      QuasiIso (precompose (R := ℚ) (G := mappingCone i) i) ∧
+      ∃ r : W ⊞ T ⟶ W, Nonempty (Homotopy (i ≫ r) (𝟙 W)) ∧
+        Nonempty (Homotopy (r ≫ i) (𝟙 (W ⊞ T))) := by
+  intro W T i
+  have he := biprod_inl_homotopyEquivalence_of_contraction W T
+    (mappingCone.homotopyToZeroOfId W)
+  have hi := (isIso_quotient_map_iff_homotopyEquivalences i).mpr he
+  have ht := (precompose_cone_quasiIso_iff_isIso_quotient_map ℚ i).mpr hi
+  let e := homotopyEquivOfPrecomposeConeQuasiIso ℚ i ht
+  refine ⟨?_, hi, ht, e.inv, ⟨e.homotopyHomInvId⟩, ⟨e.homotopyInvHomId⟩⟩
+  intro h
+  have hs : (biprod.snd : W ⊞ T ⟶ T) = 0 := by
+    rw [← cancel_epi i, comp_zero]
+    exact biprod.inl_snd
+  have hid : 𝟙 T = 0 := by
+    rw [← biprod.inr_snd (X := W) (Y := T), hs, comp_zero]
+  have hz : 𝟙 (W.X 0) = 0 := by
+    have h0 : 𝟙 (T.X 0) = 0 := congrArg (fun f => f.f 0) hid
+    rw [← mappingCone.inr_f_snd_v (𝟙 W) 0,
+      ← Category.comp_id ((mappingCone.inr (𝟙 W)).f 0), h0, comp_zero, zero_comp]
+  exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun f => f.hom (1 : ℚ)) hz)
+
 end ConeSmoke
 
 open GLCFoundations in
@@ -2724,6 +2763,14 @@ expected = {
     "GLCFoundations.forall_precompose_quasiIso_iff_cone_contractible",
     "GLCFoundations.forall_precompose_quasiIso_iff_precompose_cone",
     "GLCFoundations.linearHomIdClass_eq_zero_iff_hZero",
+    "GLCFoundations.homotopyEquivOfIsIsoQuotientMap",
+    "GLCFoundations.isIso_quotient_map_iff_homotopyEquivalences",
+    "GLCFoundations.biprod_inl_homotopyEquivalence_of_contraction",
+    "GLCFoundations.cone_contractible_iff_isIso_quotient_map",
+    "GLCFoundations.precompose_cone_quasiIso_iff_isIso_quotient_map",
+    "GLCFoundations.homotopyEquivOfPrecomposeConeQuasiIso",
+    "GLCFoundations.homotopyEquivOfPrecomposeConeQuasiIso_hom",
+    "GLCFoundations.forall_precompose_quasiIso_iff_homotopyEquivalences",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

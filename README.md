@@ -199,6 +199,9 @@ given linear preadditive category.
 to decide the condition for all targets. It holds exactly when the
 identity class in `H⁰ Hom(Cone(φ), Cone(φ))` vanishes, equivalently
 when the cone is chain contractible.
+With a zero object and binary biproducts, the test detects exactly
+the maps invertible in the ordinary homotopy category. A successful
+test gives an inverse chain map and both inverse homotopies.
 
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a

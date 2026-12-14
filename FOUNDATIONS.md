@@ -165,6 +165,14 @@ DG or geometric hypotheses of either part.
    in the dg model's H⁰ category. Over ℚ the cone of the zero
    endomorphism of the degree-zero line has nonzero identity class,
    and the cone of the negative identity is contractible.
+   If the ambient category has a zero object and binary biproducts,
+   the distinguished cone triangle identifies this test with invertibility
+   of `φ` in Mathlib's homotopy category. Choosing a chain representative
+   of the inverse gives a `HomotopyEquiv` with forward map exactly `φ`
+   and both inverse homotopies. The regression takes the graded rational
+   line `W` with zero differential. The inclusion `W ⟶ W ⊞ Cone(𝟙 W)`
+   passes the cone test and has a homotopy inverse. Its nonzero second
+   summand prevents it from being a strict isomorphism.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy
