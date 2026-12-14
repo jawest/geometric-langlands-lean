@@ -64,10 +64,18 @@ import GLCFaithfulContraction
 import GLCRankOneContraction
 import GLCRankOneFiber
 import GLCRankOneOpen
+import GLCRankOneInvariantPairing
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCRankOneInvariantPairing.rho_mul_coefficient
+#print axioms GLCRankOneInvariantPairing.product_equalizes
+#print axioms GLCRankOneInvariantPairing.existsUnique_product
+#print axioms GLCRankOneInvariantPairing.multiplicationPairing
+#print axioms GLCRankOneInvariantPairing.multiplicationPairing_tmul
+#print axioms GLCRankOneInvariantPairing.multiplicationPairing_compatible
+#print axioms GLCRankOneInvariantPairing.invariant_chart_cover
 #print axioms GLCRankOneOpen.chartOfUnit
 #print axioms GLCRankOneOpen.chartOfUnit_apply
 #print axioms GLCRankOneOpen.chartAway
@@ -1338,6 +1346,72 @@ example :
   rw [← h, hz, extensionSwap_tmul, ringSwap_tmul]
 
 
+section InvariantPairingSmoke
+open TensorProduct GLCRankOneInvariantPairing
+
+local notation "B" => ℚ × ℚ
+
+private def chartUnit : Bˣ :=
+  ⟨(2, 3), (1 / 2, 1 / 3), by ext <;> norm_num, by ext <;> norm_num⟩
+
+private noncomputable def twistMap (w : Bˣ) : B →ₗ[B] B ⊗[ℚ] B where
+  toFun b := (b * (↑w⁻¹ : B)) ⊗ₜ[ℚ] (w : B)
+  map_add' := by
+    intro b c
+    rw [add_mul, TensorProduct.add_tmul]
+  map_smul' := by
+    intro b c
+    change (((b * c) * (↑w⁻¹ : B)) ⊗ₜ[ℚ] (w : B)) =
+      b • ((c * (↑w⁻¹ : B)) ⊗ₜ[ℚ] (w : B))
+    exact (congrArg (fun z : B => z ⊗ₜ[ℚ] (w : B)) (mul_assoc b c (↑w⁻¹ : B))).trans
+      (TensorProduct.smul_tmul' b (c * (↑w⁻¹ : B)) (w : B))
+
+private theorem twistMap_apply (w : Bˣ) (b : B) :
+    twistMap w b = (b * (↑w⁻¹ : B)) ⊗ₜ[ℚ] (w : B) := rfl
+
+private noncomputable def twist (w : Bˣ) : GLCAmitsurCoaction.Datum ℚ B B where
+  rho := twistMap w
+  counit_rho b := by
+    rw [twistMap_apply, GLCAmitsurCoaction.counit_tmul, smul_eq_mul, mul_assoc, Units.inv_mul, mul_one]
+  coassoc b := by
+    simp only [twistMap_apply, AlgebraTensorModule.lTensor_tmul, LinearMap.restrictScalars_apply,
+      GLCAmitsurModule.unit_apply, Units.mul_inv]
+
+private theorem twists_inverse (w : Bˣ) :
+    (twist w).rho 1 * (twist w⁻¹).rho 1 = (1 : B ⊗[ℚ] B) := by
+  change (((1 : B) * (↑w⁻¹ : B)) ⊗ₜ[ℚ] (w : B)) *
+    (((1 : B) * (↑(w⁻¹)⁻¹ : B)) ⊗ₜ[ℚ] (↑w⁻¹ : B)) = _
+  rw [one_mul, one_mul, inv_inv, Algebra.TensorProduct.tmul_mul_tmul, Units.inv_mul, Units.mul_inv]
+  rfl
+
+private noncomputable def twistGenerator (w : Bˣ) :
+    GLCAmitsurCoaction.invariants ℚ B B (twist w) :=
+  ⟨w, by
+    change (((w : B) * (↑w⁻¹ : B)) ⊗ₜ[ℚ] (w : B)) = (1 : B) ⊗ₜ[ℚ] (w : B)
+    rw [Units.mul_inv]⟩
+
+-- Each invariant generator has unequal coordinates, but their product descends to 1.
+example :
+    ∃! a : ℚ, algebraMap ℚ B a =
+      (twistGenerator chartUnit).val * (twistGenerator chartUnit⁻¹).val :=
+  existsUnique_product ℚ B (twist chartUnit) (twist chartUnit⁻¹) (twists_inverse chartUnit)
+    (twistGenerator chartUnit) (twistGenerator chartUnit⁻¹)
+
+example :
+    (twistGenerator chartUnit).val * (twistGenerator chartUnit⁻¹).val = (1 : B) :=
+  Units.mul_inv chartUnit
+
+
+example : ¬∃ a : ℚ, algebraMap ℚ B a = (twistGenerator chartUnit).val := by
+  rintro ⟨a, ha⟩
+  have h₁ := congrArg Prod.fst ha
+  have h₂ := congrArg Prod.snd ha
+  change a = 2 at h₁
+  change a = 3 at h₂
+  linarith
+
+end InvariantPairingSmoke
+
 section RankOneOpenSmoke
 open TensorProduct GLCRankOneOpen
 
@@ -2082,6 +2156,13 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCRankOneInvariantPairing.rho_mul_coefficient",
+    "GLCRankOneInvariantPairing.product_equalizes",
+    "GLCRankOneInvariantPairing.existsUnique_product",
+    "GLCRankOneInvariantPairing.multiplicationPairing",
+    "GLCRankOneInvariantPairing.multiplicationPairing_tmul",
+    "GLCRankOneInvariantPairing.multiplicationPairing_compatible",
+    "GLCRankOneInvariantPairing.invariant_chart_cover",
     "GLCRankOneOpen.chartOfUnit",
     "GLCRankOneOpen.chartOfUnit_apply",
     "GLCRankOneOpen.chartAway",

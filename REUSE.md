@@ -171,8 +171,10 @@ source-checked, not built on this repository's pin.
    reuses Mathlib's rank of a tensor product and the residue field
    of the localization at a prime. [Principal-open charts](GLCRankOneOpen.lean)
    use the unit provided by `IsLocalization.Away.algebraMap_isUnit`
-   and tensor cancellation against a linear functional. Comparison of
-   pullback sheaves and descent from arbitrary line-bundle data remain open.
+   and tensor cancellation against a linear functional. The
+   [invariant pairing](GLCRankOneInvariantPairing.lean) reuses scalar
+   Amitsur descent and both effective module recovery isomorphisms.
+   General unit Čech cocycles and pullback sheaf comparisons remain open.
    The upstream lemmas are
    not themselves stack-level or derived descent. The external pin is
    Lean 4.34.0-rc2 (Apache-2.0).
