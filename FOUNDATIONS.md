@@ -552,9 +552,11 @@ No dependency or toolchain upgrade is required for the former.
    maps from the localization at the contracted prime to the localized
    tensor extension. It maps the numerator to the pure tensor with 1 and
    the denominator to its image, and is semilinear over the map of local
-   rings. The arbitrary sheaf comparison still
-   requires gluing these pointwise maps and proving the adjoint comparison
-   is an isomorphism.
+   rings. [The affine comparison morphism](GLCAffineTildeBaseChangeMap.lean)
+   preserves local charts on inverse-image opens and commutes with
+   restriction. Semilinearity makes it a map into the actual pushforward
+   sheaf, and the adjunction gives a morphism out of actual pullback.
+   It is not yet proved to be an isomorphism for arbitrary modules.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

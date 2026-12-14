@@ -218,6 +218,9 @@ source-checked, not built on this repository's pin.
    [Prime-localized base change](GLCAffineLocalizedBaseChange.lean) uses
    Mathlib's universal property of localized modules and the invertibility
    of the images of denominators; it needs no frame hypothesis.
+   [The sheaf comparison morphism](GLCAffineTildeBaseChangeMap.lean)
+   preserves the existing local fraction presentations and uses the
+   actual scheme adjunction to define the map out of pullback.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

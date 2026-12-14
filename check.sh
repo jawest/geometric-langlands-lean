@@ -85,10 +85,17 @@ import GLCSchemeModuleScalar
 import GLCSchemeFrameChange
 import GLCAffineFramedBaseChange
 import GLCAffineLocalizedBaseChange
+import GLCAffineTildeBaseChangeMap
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCAffineTildeBaseChangeMap.onSections
+#print axioms GLCAffineTildeBaseChangeMap.onSectionsLinear
+#print axioms GLCAffineTildeBaseChangeMap.toPush
+#print axioms GLCAffineTildeBaseChangeMap.toPush_fraction
+#print axioms GLCAffineTildeBaseChangeMap.pullToTensor
+#print axioms GLCAffineTildeBaseChangeMap.pullToTensor_transpose
 #print axioms GLCAffineLocalizedBaseChange.numerator
 #print axioms GLCAffineLocalizedBaseChange.denom
 #print axioms GLCAffineLocalizedBaseChange.atPrime
@@ -1726,6 +1733,29 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeBaseChangeMapSmoke
+open Opposite AlgebraicGeometry ModuleCat TensorProduct GLCSchemeModulePullback
+open GLCAffineTildeBaseChangeMap
+
+local notation "V" => ModuleCat.of ℤ (ℤ × ℤ)
+
+-- On D(2), the transpose preserves the actual two-coordinate fraction.
+example :
+    let f := Spec.map (CommRingCat.ofHom (algebraMap ℤ ℚ))
+    let U := PrimeSpectrum.basicOpen (2 : ℤ)
+    let h : ∀ p ∈ U, (2 : ℤ) ∈ (p : PrimeSpectrum.Top ℤ).asIdeal.primeCompl := fun _ hp => hp
+    let h' : ∀ p ∈ f ⁻¹ᵁ U, (2 : ℚ) ∈ (p : PrimeSpectrum.Top ℚ).asIdeal.primeCompl :=
+      fun _ hp => hp
+    ((SheafOfModules.pullbackPushforwardAdjunction (ringMap f)).homEquiv _ _
+      (pullToTensor V)).val.app (op U) (Tilde.const V (3, -1) 2 U h) =
+      Tilde.const (GLCAffineLocalizedBaseChange.Over (S := ℚ) V)
+        ((1 : ℚ) ⊗ₜ[ℤ] ((3, -1) : ℤ × ℤ)) 2 (f ⁻¹ᵁ U) h' := by
+  dsimp only
+  rw [pullToTensor_transpose]
+  exact toPush_fraction V _ _ _ _
+
+end AffineTildeBaseChangeMapSmoke
+
 section AffineLocalizedBaseChangeSmoke
 open AlgebraicGeometry ModuleCat TensorProduct GLCAffineLocalizedBaseChange
 
@@ -2938,6 +2968,12 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineTildeBaseChangeMap.onSections",
+    "GLCAffineTildeBaseChangeMap.onSectionsLinear",
+    "GLCAffineTildeBaseChangeMap.toPush",
+    "GLCAffineTildeBaseChangeMap.toPush_fraction",
+    "GLCAffineTildeBaseChangeMap.pullToTensor",
+    "GLCAffineTildeBaseChangeMap.pullToTensor_transpose",
     "GLCAffineLocalizedBaseChange.numerator",
     "GLCAffineLocalizedBaseChange.denom",
     "GLCAffineLocalizedBaseChange.atPrime",
