@@ -203,6 +203,12 @@ With a zero object and binary biproducts, the test detects exactly
 the maps invertible in the ordinary homotopy category. A successful
 test gives an inverse chain map and both inverse homotopies.
 
+[The exact sequence of homotopy classes](GLCDgConeExact.lean) for
+`φ : F ⟶ G` and a fixed target `K` is exact at the three interior terms of
+`[G,K] → [F,K] → [Cone(φ),K[1]] → [G,K[1]] → [F,K[1]]`.
+Here brackets denote maps modulo chain homotopy. The construction uses
+the signed cone over a field and permits any shift of `K`.
+
 [The split-torus calculation](GLC1Torus.lean) proves that invariant
 polynomials detect the zero covector in split coordinates over a
 commutative test algebra. [The covering test](GLC1TorusDescent.lean)

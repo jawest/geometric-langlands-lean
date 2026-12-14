@@ -173,6 +173,19 @@ DG or geometric hypotheses of either part.
    line `W` with zero differential. The inclusion `W ⟶ W ⊞ Cone(𝟙 W)`
    passes the cone test and has a homotopy inverse. Its nonzero second
    summand prevents it from being a strict isomorphism.
+   [The exact segment](GLCDgConeExact.lean) works in a preadditive
+   category linear over a field, with a homotopy cofiber for `φ : F ⟶ G`.
+   For any target `K`, it proves exactness at the three interior terms of
+   `[G,K] → [F,K] → [Cone(φ),K[1]] → [G,K[1]] → [F,K[1]]` in the
+   ordinary homotopy category. Taking `K` to be a shift gives adjacent
+   degrees. The boundary comes from inclusion into `Cone(φ*)` on H⁰,
+   using the signed identification `Hom(Cone(φ),K)[1] ≅ Cone(φ*)`.
+   Mathlib's third triangle map becomes minus restriction along the cone
+   inclusion. The next rotation also negates its last arrow, so changing
+   the sign of the identification at `[G,K[1]]` gives ordinary
+   precomposition on both sides. For the zero endomorphism of the
+   rational line in degree zero, the identity has nonzero boundary
+   and that boundary restricts to zero.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy

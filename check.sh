@@ -38,6 +38,7 @@ import GLCDgStrictCone
 import GLCDgMappingCone
 import GLCDgSourceCone
 import GLCDgConeContractibility
+import GLCDgConeExact
 import GLCFieldDgLocalization
 import GLCDgMappingInvariance
 import GLCDgMappingShift
@@ -930,6 +931,12 @@ set_option warningAsError true
 #print axioms GLCFoundations.homotopyEquivOfPrecomposeConeQuasiIso
 #print axioms GLCFoundations.homotopyEquivOfPrecomposeConeQuasiIso_hom
 #print axioms GLCFoundations.forall_precompose_quasiIso_iff_homotopyEquivalences
+#print axioms GLCFoundations.linearHomSourceConeSuspIso
+#print axioms GLCFoundations.linearHomSourceConeSuspIso_triangle
+#print axioms GLCFoundations.linearHomHZeroEquiv
+#print axioms GLCFoundations.linearHomHZeroEquiv_precompose
+#print axioms GLCFoundations.sourceConeBoundary
+#print axioms GLCFoundations.sourceConeHomotopy_exact
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -2562,6 +2569,32 @@ example :
       ← Category.comp_id ((mappingCone.inr (𝟙 W)).f 0), h0, comp_zero, zero_comp]
   exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun f => f.hom (1 : ℚ)) hz)
 
+-- For the zero map on the degree-zero rational line the identity
+-- has a nonzero boundary which restricts to zero on the right summand.
+open CategoryTheory.Limits in
+example :
+    let U := unitComplex ℚ
+    let f : U ⟶ U := 0
+    let Q := HomotopyCategory.quotient (ModuleCat ℚ) (ComplexShape.up ℤ)
+    let z := sourceConeBoundary ℚ U f (Q.map (𝟙 U))
+    z ≠ 0 ∧ Q.map (mappingCone.inr f) ≫ z = 0 := by
+  intro U f Q z
+  obtain ⟨h₁, h₂, _⟩ := sourceConeHomotopy_exact ℚ U f
+  refine ⟨?_, (h₂ z).mpr ⟨Q.map (𝟙 U), rfl⟩⟩
+  intro hz
+  obtain ⟨y, hy⟩ := (h₁ (Q.map (𝟙 U))).mp hz
+  change Q.map (0 : U ⟶ U) ≫ y = Q.map (𝟙 U) at hy
+  rw [Q.map_zero, zero_comp] at hy
+  have hc := HomotopyCategory.homotopyOfEq (𝟙 U) (0 : U ⟶ U)
+    (hy.symm.trans (Q.map_zero _ _).symm)
+  have h := hc.homologyMap_eq 0
+  rw [HomologicalComplex.homologyMap_id, HomologicalComplex.homologyMap_zero] at h
+  let e : U.homology 0 ≅ ModuleCat.of ℚ ℚ :=
+    HomologicalComplex.singleObjHomologySelfIso _ 0 (ModuleCat.of ℚ ℚ)
+  have he : 𝟙 (ModuleCat.of ℚ ℚ) = 0 := by
+    rw [← e.inv_hom_id, ← Category.id_comp e.hom, h, zero_comp, comp_zero]
+  exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun g => g.hom (1 : ℚ)) he)
+
 end ConeSmoke
 
 open GLCFoundations in
@@ -3497,6 +3530,12 @@ expected = {
     "GLCFoundations.homotopyEquivOfPrecomposeConeQuasiIso",
     "GLCFoundations.homotopyEquivOfPrecomposeConeQuasiIso_hom",
     "GLCFoundations.forall_precompose_quasiIso_iff_homotopyEquivalences",
+    "GLCFoundations.linearHomSourceConeSuspIso",
+    "GLCFoundations.linearHomSourceConeSuspIso_triangle",
+    "GLCFoundations.linearHomHZeroEquiv",
+    "GLCFoundations.linearHomHZeroEquiv_precompose",
+    "GLCFoundations.sourceConeBoundary",
+    "GLCFoundations.sourceConeHomotopy_exact",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

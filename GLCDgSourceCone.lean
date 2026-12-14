@@ -109,6 +109,38 @@ theorem linearHomSourceConeIso_apply (n : ℤ) (z : Cochain (mappingCone φ) K n
         m.negOnePow • (mappingCone.inl φ).comp z (by dsimp [m]; omega)) :=
   sourceConeEquiv_apply R K φ _ n (by omega) z
 
+/-- The same signed coordinates with the suspension on the source. This
+places the unshifted cone of precomposition in its standard triangle. -/
+noncomputable def linearHomSourceConeSuspIso :
+    (linearHomComplex R (mappingCone φ) K)⟦(1 : ℤ)⟧ ≅ mappingCone P :=
+  (HomologicalComplex.Hom.isoOfComponents
+    (C₁ := mappingCone P) (C₂ := (linearHomComplex R (mappingCone φ) K)⟦(1 : ℤ)⟧)
+    (fun m => (sourceConeEquiv R K φ m (m + 1) rfl).toModuleIso) (by
+      rintro m _ rfl
+      apply ModuleCat.hom_ext
+      apply LinearMap.ext
+      intro z
+      change (1 : ℤ).negOnePow • δ (m + 1) (m + 1 + 1)
+          (sourceConeEquiv R K φ m (m + 1) rfl z) =
+        sourceConeEquiv R K φ (m + 1) (m + 1 + 1) rfl (((mappingCone P).d m (m + 1)).hom z)
+      rw [sourceConeEquiv_comm R K φ m (m + 1) (m + 1) (m + 1 + 1) rfl rfl rfl rfl,
+        Int.negOnePow_neg, Int.negOnePow_one, Units.neg_smul, one_smul, Units.neg_smul, one_smul, map_neg, neg_neg])).symm
+
+/-- Mathlib's third triangle map uses minus the first projection.
+In signed coordinates this becomes minus restriction along the cone inclusion. -/
+theorem linearHomSourceConeSuspIso_triangle :
+    (linearHomSourceConeSuspIso R K φ).hom ≫ (mappingCone.triangle P).mor₃ =
+      -(precompose (R := R) (G := K) (mappingCone.inr φ))⟦(1 : ℤ)⟧' := by
+  ext1 n
+  have hf : (mappingCone.triangle P).mor₃.f n = -((mappingCone.fst P).1.v n (n + 1) rfl) := by
+    apply mappingCone.ext_from P (n + 1) n rfl <;> simp [CochainComplex.shiftFunctorObjXIso]
+  rw [HomologicalComplex.comp_f, HomologicalComplex.neg_f_apply, hf, Preadditive.comp_neg]
+  congr 1
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  intro z
+  exact congrArg Prod.fst (sourceConeEquiv_apply R K φ n (n + 1) rfl z)
+
 section Source
 
 variable [Limits.HasBinaryBiproducts A] {F' G' : CochainComplex A ℤ}
