@@ -96,6 +96,7 @@ import GLCAffineTildeLocalQuotient
 import GLCAffineTildeQuotientOverlap
 import GLCAffineTildeQuotientGluing
 import GLCAffineTildeQuotientAdd
+import GLCAffineTildeQuotientSMul
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -139,6 +140,10 @@ set_option warningAsError true
 #print axioms GLCAffineTildeQuotientAdd.localNumerator_add
 #print axioms GLCAffineTildeQuotientAdd.quotient_add
 #print axioms GLCAffineTildeQuotientAdd.onSections_add
+#print axioms GLCAffineTildeQuotientSMul.sectionFraction
+#print axioms GLCAffineTildeQuotientSMul.const_smul
+#print axioms GLCAffineTildeQuotientSMul.quotient_smul_fraction
+#print axioms GLCAffineTildeQuotientSMul.onSections_smul
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -1888,6 +1893,41 @@ example :
 
 end RankOneHomSmoke
 
+section AffineTildeSMulSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffineTildeQuotientGluing GLCAffineTildeQuotientAdd
+open GLCAffineTildeQuotientSMul
+local notation "XSM" => Spec (CommRingCat.of ℤ)
+private abbrev GSM := SheafOfModules.unit (XSM).ringCatSheaf
+private noncomputable def constSM : ModuleCat.of ℤ ℤ ⟶ Global GSM :=
+  ModuleCat.semilinearMapAddEquiv (globalRingMap ℤ) (ModuleCat.of ℤ ℤ)
+    (GSM.val.obj (op ⊤))
+    { toFun := fun n => StructureSheaf.toOpen ℤ ⊤ n
+      map_add' := fun n m => map_add (StructureSheaf.toOpen ℤ ⊤).hom n m
+      map_smul' := fun n m => map_mul (StructureSheaf.toOpen ℤ ⊤).hom n m }
+
+-- Multiplication by the actual scalar section 2/3 sends 3/5 to 2/5.
+example :
+    let U := PrimeSpectrum.basicOpen (3 : ℤ) ⊓ PrimeSpectrum.basicOpen (5 : ℤ)
+    let he : U ≤ PrimeSpectrum.basicOpen (3 : ℤ) := inf_le_left
+    let hd : U ≤ PrimeSpectrum.basicOpen (5 : ℤ) := inf_le_right
+    onSections (G := GSM) constSM (StructureSheaf.const ℤ 2 3 U (fun _ h => he h) •
+      sectionFraction U (M := ModuleCat.of ℤ ℤ) 3 5 hd) =
+      StructureSheaf.const ℤ 2 5 U (fun _ h => hd h) := by
+  dsimp only
+  rw [onSections_smul]
+  unfold sectionFraction
+  rw [onSections_const, ← quotient_smul_fraction]
+  apply (quotient_eq_iff (G := GSM) constSM _ _ _ _ _).2
+  change StructureSheaf.toOpen ℤ (PrimeSpectrum.basicOpen (3 : ℤ) ⊓ PrimeSpectrum.basicOpen (5 : ℤ)) 6 =
+    StructureSheaf.toOpen ℤ _ 15 * StructureSheaf.const ℤ 2 5
+      (PrimeSpectrum.basicOpen (3 : ℤ) ⊓ PrimeSpectrum.basicOpen (5 : ℤ)) (fun _ h => h.2)
+  rw [StructureSheaf.toOpen_eq_const, StructureSheaf.toOpen_eq_const, StructureSheaf.const_mul]
+  apply StructureSheaf.const_ext
+  decide
+
+end AffineTildeSMulSmoke
+
 section AffineTildeAddSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
 open GLCAffineTildeLocalQuotient GLCAffineTildeQuotientGluing GLCAffineTildeQuotientAdd
@@ -3363,6 +3403,10 @@ expected = {
     "GLCAffineTildeQuotientAdd.localNumerator_add",
     "GLCAffineTildeQuotientAdd.quotient_add",
     "GLCAffineTildeQuotientAdd.onSections_add",
+    "GLCAffineTildeQuotientSMul.sectionFraction",
+    "GLCAffineTildeQuotientSMul.const_smul",
+    "GLCAffineTildeQuotientSMul.quotient_smul_fraction",
+    "GLCAffineTildeQuotientSMul.onSections_smul",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",

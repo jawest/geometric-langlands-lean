@@ -243,6 +243,9 @@ source-checked, not built on this repository's pin.
    [Additivity of gluing](GLCAffineTildeQuotientAdd.lean) uses
    Mathlib's `LocalizedModule.mk_add_mk` and the scalar equations of
    the two target quotient images on a simultaneous chart.
+   [Structure-sheaf linearity](GLCAffineTildeQuotientSMul.lean) uses
+   Mathlib's local presentations of structure-sheaf sections and
+   `LocalizedModule.mk'_smul_mk` for the pointwise scalar action.
    This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.

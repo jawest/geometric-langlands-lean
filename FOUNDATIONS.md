@@ -614,8 +614,10 @@ No dependency or toolchain upgrade is required for the former.
    assigns a target section to every source section, evaluates on any
    fraction chart, and commutes with restriction. [Additivity](GLCAffineTildeQuotientAdd.lean)
    follows by adding fractions on intersections of charts and using
-   sheaf separatedness. Structure-sheaf linearity is still needed to
-   bundle the morphism.
+   sheaf separatedness. [Structure-sheaf linearity](GLCAffineTildeQuotientSMul.lean)
+   compares a scalar fraction and a source fraction on simultaneous charts.
+   The linear and restriction formulas are now available; bundling the
+   morphism and checking its global numerator formula remain separate.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
