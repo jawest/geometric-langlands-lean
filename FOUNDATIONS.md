@@ -184,6 +184,9 @@ DG or geometric hypotheses of either part.
    inclusion. The next rotation also negates its last arrow, so changing
    the sign of the identification at `[G,K[1]]` gives ordinary
    precomposition on both sides.
+   A commuting square `φ ≫ b = a ≫ ψ` induces a canonical cone map `c`
+   when binary biproducts exist. The boundary is contravariantly natural
+   in that square, so `∂φ(a ≫ x) = c ≫ ∂ψ(x)` on homotopy classes.
    The boundary satisfies `∂(x ≫ y) = ∂(x) ≫ y[1]` for every homotopy
    class of target maps `y`. On chain maps the cone comparison gives the
    positive first projection followed by the shifted representative.

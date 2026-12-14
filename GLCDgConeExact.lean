@@ -357,6 +357,22 @@ theorem sourceConeBoundary_triangleh (x : (Q).obj F ⟶ (Q).obj K) :
   rw [Category.assoc]
   rfl
 
+/-- A strict square from ψ to ψ' acts contravariantly on the boundary.
+The source side acts on the input, and the canonical cone map on the output. -/
+theorem sourceConeBoundary_naturality_source {F' G' : CochainComplex A ℤ}
+    (ψ' : F' ⟶ G') (a : F ⟶ F') (b : G ⟶ G') (h : ψ ≫ b = a ≫ ψ')
+    (x : (Q).obj F' ⟶ (Q).obj K) :
+    sourceConeBoundary k K ψ ((Q).map a ≫ x) =
+      (Q).map (mappingCone.map ψ ψ' a b h) ≫ sourceConeBoundary k K ψ' x := by
+  have hc : mappingCone.map ψ ψ' a b h ≫ (mappingCone.triangle ψ').mor₃ =
+      (mappingCone.triangle ψ).mor₃ ≫ a⟦(1 : ℤ)⟧' :=
+    (mappingCone.triangleMap ψ ψ' a b h).comm₃.symm
+  obtain ⟨f, rfl⟩ := (Q).map_surjective x
+  rw [sourceConeBoundary_triangle, sourceConeBoundary_triangle, ← (Q).map_comp,
+    homotopyShiftClass_map, homotopyShiftClass_map, Preadditive.comp_neg,
+    ← Category.assoc, ← (Q).map_comp, ← (Q).map_comp, ← (Q).map_comp, hc,
+    Category.assoc, (CategoryTheory.shiftFunctor _ (1 : ℤ)).map_comp a f]
+
 end Standard
 
 end Boundary
