@@ -530,7 +530,13 @@ No dependency or toolchain upgrade is required for the former.
    the tilde of the regular module with the actual structure-sheaf module:
    the two local fraction predicates agree and the comparison is linear on
    every open. A chosen frame therefore gives a genuine trivialization of
-   the associated sheaf. Comparison of pullback sheaves remains separate.
+   the associated sheaf. [Pushforward and pullback of the unit](GLCSchemeModulePullback.lean)
+   use the actual ring map of a scheme morphism. Mathlib’s pullback
+   adjunction identifies the pullback of the
+   free rank-one sheaf with the free rank-one sheaf, with the expected
+   structure-sheaf map as its adjoint transpose. This gives base change
+   of sheaves with chosen free rank-one frames, not arbitrary tilde
+   pullback or derived descent.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

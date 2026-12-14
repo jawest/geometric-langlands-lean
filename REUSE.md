@@ -203,7 +203,10 @@ source-checked, not built on this repository's pin.
    [The affine tilde unit](GLCAffineTildeUnit.lean) reuses Mathlib’s
    localization universal property and local fraction presentations on
    both sides, producing a trivialization with target the actual structure
-   sheaf rather than another tilde sheaf. This starts
+   sheaf rather than another tilde sheaf. [Pullback of the unit](GLCSchemeModulePullback.lean)
+   uses Mathlib’s actual sheaf pushforward and its pullback adjunction
+   and the representation of global
+   sections by the structure-sheaf module. This starts
    from a chosen rank-one frame over a faithfully flat affine cover, not
    arbitrary pullback sheaf comparisons.
    The upstream lemmas are

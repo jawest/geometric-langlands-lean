@@ -80,10 +80,23 @@ import GLCAffineTildeMap
 import GLCAffineTildeSheafMap
 import GLCAffineTildeFunctor
 import GLCAffineTildeUnit
+import GLCSchemeModulePullback
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCSchemeModulePullback.ringMap
+#print axioms GLCSchemeModulePullback.push_isRightAdjoint
+#print axioms GLCSchemeModulePullback.toPushUnit
+#print axioms GLCSchemeModulePullback.toPushUnit_app
+#print axioms GLCSchemeModulePullback.toPushUnit_specFraction
+#print axioms GLCSchemeModulePullback.sectionsTop
+#print axioms GLCSchemeModulePullback.pushTop
+#print axioms GLCSchemeModulePullback.unitAdjointEquiv
+#print axioms GLCSchemeModulePullback.unitAdjointEquiv_comp
+#print axioms GLCSchemeModulePullback.pullUnitIso
+#print axioms GLCSchemeModulePullback.pullUnitIso_transpose
+#print axioms GLCSchemeModulePullback.pullFrame
 #print axioms GLCAffineTildeUnit.atPrime
 #print axioms GLCAffineTildeUnit.atPrime_numerator
 #print axioms GLCAffineTildeUnit.atPrime_chart
@@ -1682,6 +1695,35 @@ example :
 
 end RankOneHomSmoke
 
+section SchemeModulePullbackSmoke
+open Opposite AlgebraicGeometry
+
+local notation "R" => Polynomial ℚ
+local notation "x" => (Polynomial.X : R)
+
+-- The actual structure-sheaf map for X ↦ X² sends the fraction 1/X to 1/X².
+example :
+    let g : CommRingCat.of R ⟶ CommRingCat.of R :=
+      CommRingCat.ofHom (Polynomial.compRingHom (x ^ 2))
+    let U := PrimeSpectrum.basicOpen x
+    let V := Spec.map g ⁻¹ᵁ U
+    let h : ∀ p ∈ U, x ∈ (p : PrimeSpectrum.Top R).asIdeal.primeCompl := fun _ hx => hx
+    let hV : ∀ p ∈ V, x ^ 2 ∈ (p : PrimeSpectrum.Top R).asIdeal.primeCompl := by
+      intro p hp
+      have hx := h (PrimeSpectrum.comap g.hom p) hp
+      change g.hom x ∉ p.asIdeal at hx
+      change x ^ 2 ∉ p.asIdeal
+      simpa [g, Polynomial.compRingHom] using hx
+    ((SheafOfModules.pullbackPushforwardAdjunction
+      (GLCSchemeModulePullback.ringMap (Spec.map g))).homEquiv _ _
+        (GLCSchemeModulePullback.pullUnitIso (Spec.map g)).hom).val.app (op U)
+      (StructureSheaf.const R 1 x U h) = StructureSheaf.const R 1 (x ^ 2) V hV := by
+  dsimp only
+  rw [GLCSchemeModulePullback.pullUnitIso_transpose, GLCSchemeModulePullback.toPushUnit_specFraction]
+  simp [Polynomial.compRingHom]
+
+end SchemeModulePullbackSmoke
+
 section TildeUnitSmoke
 open Opposite AlgebraicGeometry ModuleCat
 
@@ -2767,6 +2809,18 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCSchemeModulePullback.ringMap",
+    "GLCSchemeModulePullback.push_isRightAdjoint",
+    "GLCSchemeModulePullback.toPushUnit",
+    "GLCSchemeModulePullback.toPushUnit_app",
+    "GLCSchemeModulePullback.toPushUnit_specFraction",
+    "GLCSchemeModulePullback.sectionsTop",
+    "GLCSchemeModulePullback.pushTop",
+    "GLCSchemeModulePullback.unitAdjointEquiv",
+    "GLCSchemeModulePullback.unitAdjointEquiv_comp",
+    "GLCSchemeModulePullback.pullUnitIso",
+    "GLCSchemeModulePullback.pullUnitIso_transpose",
+    "GLCSchemeModulePullback.pullFrame",
     "GLCAffineTildeUnit.atPrime",
     "GLCAffineTildeUnit.atPrime_numerator",
     "GLCAffineTildeUnit.atPrime_chart",
