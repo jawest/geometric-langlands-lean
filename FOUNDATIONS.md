@@ -440,6 +440,59 @@ No dependency or toolchain upgrade is required for the former.
    composite to the linear Hom bifunctor. Normalization recovers its good
    truncation naturally in both arguments. The [bounded field test](GLCMappingSimplicialTests.lean)
    carries the degree −1 witness into normalized H₁.
+   [Alexander–Whitney cuts](GLCAlexanderWhitney.lean) use Mathlib’s
+   `SimplexCategory.subinterval` to split [n] into [0,p] and [p,n].
+   For p + q = n, `alternating_faces` compares the alternating sum over
+   all faces of [n+1] with the two boundary sums from the adjacent cuts.
+   It holds for any weight on pairs of simplex maps valued in an abelian
+   group. The back boundary has the extra sign (−1)ᵖ, so the two terms
+   deleting the shared vertex cancel. The tetrahedron test computes
+   front and back sums of 3 and −2.
+   [Normalized tensor components](GLCAlexanderWhitneyTensor.lean) give
+   linear maps `N_n(X ⊗ Y) → N_p(X) ⊗ N_q(Y)` for p + q = n, natural in both
+   simplicial modules over a commutative ring. The source uses the
+   pointwise tensor product. A shared degeneracy repeats a vertex in
+   at least one of the two intervals. Projecting the factors kills that
+   term, and Mathlib’s decomposition of the complementary projection
+   gives factorization through the normalized source. In bidegree (1,1),
+   projecting s₁x ⊗ s₀y and then cutting recovers x ⊗ y for normalized
+   edges. The audit uses rational edges 2 and 3 and obtains 6 under
+   multiplication.
+   [Tensor differential compatibility](GLCAlexanderWhitneyDifferential.lean)
+   holds componentwise. For p + q = n, taking the boundary in degree n + 1
+   and then cutting at p gives the sum of the front differential on the
+   (p + 1,q) cut and (−1)ᵖ times the back differential on the (p,q + 1)
+   cut. The proof starts with the alternating face complexes, projects
+   both targets and restricts the source to normalized Moore chains.
+   The audit uses the identity differential from degree 1 to degree 0
+   over ℚ. On the mixed tensor of 2 and 3 the front term vanishes and the
+   (1,0) component evaluates to −6.
+   [The Alexander–Whitney chain map](GLCAlexanderWhitneyTotal.lean)
+   assembles these components in Mathlib’s `HomologicalComplex.tensorObj`.
+   In degree n it sums over `i : Fin (n + 1)`, sending each cut to the
+   summand of bidegree (i,n − i). In positive degrees both differentials
+   each give a sum over the cuts of degree n − 1 after dropping a zero
+   endpoint term. Projection onto any summand recovers the corresponding
+   normalized cut, and the chain map is natural in both simplicial modules.
+   The audit recovers −6 after applying the total tensor differential
+   to the assembled map.
+   [Associativity](GLCAlexanderWhitneyAssociativity.lean) holds for these
+   chain maps. For p + q + r = n, the two orders of cutting select the
+   intervals [0,p], [p,p + q] and [p + q,n]. Factorization removes the
+   intermediate projection onto normalized chains. Mathlib’s associator
+   on complexes sends each nested summand to its other parenthesization.
+   Reindexing the two finite sums gives equality after applying the
+   pointwise and total tensor associators. The audit projects an iterated
+   map in degree 3 to (1,1,1), recovers 2 ⊗ (3 ⊗ 5) over ℚ and obtains
+   30 under multiplication.
+   [Both unit laws](GLCAlexanderWhitneyUnit.lean) hold for the same
+   normalized chain map. The constant simplicial tensor unit normalizes
+   to the ground ring in degree zero because all its positive-degree
+   simplices are degenerate. Mathlib’s left and right tensor unitors
+   read off the (0,n) and (n,0) coordinates. With the unit identification,
+   the two composites agree with normalization of the corresponding
+   pointwise unitors. The audit tensors a rational normalized edge of
+   value 3 with the constant simplex 2 on each side and obtains 6 both ways.
    [The Moore calculation](GLCMappingMoore.lean) describes classes using
    the actual simplicial faces. Vertices agree in H₀ exactly when an
    edge joins them. Edges based at zero agree in H₁ exactly when they

@@ -23,6 +23,13 @@ import GLCUnit
 import GLCDetection
 import GLC1CompactExtension
 import GLCMappingSimplicialTests
+import GLCAlexanderWhitney
+import GLCAlexanderWhitneyTensor
+import GLCAlexanderWhitneyDifferential
+import GLCAlexanderWhitneyTotal
+import GLCAlexanderWhitneyAssociativity
+import GLCAlexanderWhitneyUnit
+import Mathlib.Algebra.Homology.Double
 import GLCMappingMoore
 import GLCMappingHZero
 import GLCMappingHZeroCategory
@@ -1194,6 +1201,96 @@ set_option warningAsError true
 #print axioms GLCFoundations.mappingChains
 #print axioms GLCFoundations.simplicialMapping
 #print axioms GLCFoundations.simplicialMappingNormalization
+#print axioms GLCFoundations.AlexanderWhitney.front
+#print axioms GLCFoundations.AlexanderWhitney.back
+#print axioms GLCFoundations.AlexanderWhitney.shared_vertex
+#print axioms GLCFoundations.AlexanderWhitney.triangle_cut
+#print axioms GLCFoundations.AlexanderWhitney.left
+#print axioms GLCFoundations.AlexanderWhitney.right
+#print axioms GLCFoundations.AlexanderWhitney.leftIndex
+#print axioms GLCFoundations.AlexanderWhitney.rightIndex
+#print axioms GLCFoundations.AlexanderWhitney.front_left
+#print axioms GLCFoundations.AlexanderWhitney.back_left
+#print axioms GLCFoundations.AlexanderWhitney.front_right
+#print axioms GLCFoundations.AlexanderWhitney.back_right
+#print axioms GLCFoundations.AlexanderWhitney.front_cut
+#print axioms GLCFoundations.AlexanderWhitney.back_cut
+#print axioms GLCFoundations.AlexanderWhitney.split_sum
+#print axioms GLCFoundations.AlexanderWhitney.cut_cancel
+#print axioms GLCFoundations.AlexanderWhitney.alternating_faces
+#print axioms GLCFoundations.AlexanderWhitney.cut_nonmono
+#print axioms GLCFoundations.AlexanderWhitney.pointwise
+#print axioms GLCFoundations.AlexanderWhitney.pointwiseMap
+#print axioms GLCFoundations.AlexanderWhitney.chains
+#print axioms GLCFoundations.AlexanderWhitney.project
+#print axioms GLCFoundations.AlexanderWhitney.includeN
+#print axioms GLCFoundations.AlexanderWhitney.project_includeN
+#print axioms GLCFoundations.AlexanderWhitney.includeN_project
+#print axioms GLCFoundations.AlexanderWhitney.project_naturality
+#print axioms GLCFoundations.AlexanderWhitney.project_degenerate
+#print axioms GLCFoundations.AlexanderWhitney.projectedCut
+#print axioms GLCFoundations.AlexanderWhitney.projectedCut_naturality
+#print axioms GLCFoundations.AlexanderWhitney.projectedCut_degenerate
+#print axioms GLCFoundations.AlexanderWhitney.normalizedCut
+#print axioms GLCFoundations.AlexanderWhitney.factorization
+#print axioms GLCFoundations.AlexanderWhitney.normalizedCut_naturality
+#print axioms GLCFoundations.AlexanderWhitney.normalizedPair
+#print axioms GLCFoundations.AlexanderWhitney.normalizedCut_pair
+#print axioms GLCFoundations.AlexanderWhitney.normalizedCut_mixed
+#print axioms GLCFoundations.AlexanderWhitney.alternatingCut
+#print axioms GLCFoundations.AlexanderWhitney.alternatingCut_d
+#print axioms GLCFoundations.AlexanderWhitney.alternatingCut_project
+#print axioms GLCFoundations.AlexanderWhitney.project_d
+#print axioms GLCFoundations.AlexanderWhitney.includeN_d
+#print axioms GLCFoundations.AlexanderWhitney.projectedCut_d
+#print axioms GLCFoundations.AlexanderWhitney.normalizedCut_d
+#print axioms GLCFoundations.AlexanderWhitney.normalizedCut_mixed_boundary
+#print axioms GLCFoundations.AlexanderWhitney.sumCuts
+#print axioms GLCFoundations.AlexanderWhitney.sumCuts_left
+#print axioms GLCFoundations.AlexanderWhitney.sumCuts_right
+#print axioms GLCFoundations.AlexanderWhitney.totalTensor
+#print axioms GLCFoundations.AlexanderWhitney.summand
+#print axioms GLCFoundations.AlexanderWhitney.coordinate
+#print axioms GLCFoundations.AlexanderWhitney.summand_coordinate
+#print axioms GLCFoundations.AlexanderWhitney.summand_coordinate_ne
+#print axioms GLCFoundations.AlexanderWhitney.degreeMap
+#print axioms GLCFoundations.AlexanderWhitney.degreeMap_coordinate
+#print axioms GLCFoundations.AlexanderWhitney.degreeMap_comm
+#print axioms GLCFoundations.AlexanderWhitney.chainMap
+#print axioms GLCFoundations.AlexanderWhitney.chainMap_coordinate
+#print axioms GLCFoundations.AlexanderWhitney.totalTensorMap
+#print axioms GLCFoundations.AlexanderWhitney.summand_naturality
+#print axioms GLCFoundations.AlexanderWhitney.chainMap_naturality
+#print axioms GLCFoundations.AlexanderWhitney.triple_intervals
+#print axioms GLCFoundations.AlexanderWhitney.pointwiseAssoc
+#print axioms GLCFoundations.AlexanderWhitney.normalizedCut_assoc
+#print axioms GLCFoundations.AlexanderWhitney.totalAssoc
+#print axioms GLCFoundations.AlexanderWhitney.summand_assoc
+#print axioms GLCFoundations.AlexanderWhitney.sumCuts_zero
+#print axioms GLCFoundations.AlexanderWhitney.sumCuts_add
+#print axioms GLCFoundations.AlexanderWhitney.sumCuts_assoc
+#print axioms GLCFoundations.AlexanderWhitney.chainMap_assoc
+#print axioms GLCFoundations.AlexanderWhitney.edgeTriangle
+#print axioms GLCFoundations.AlexanderWhitney.normalizedCut_edgeTriangle
+#print axioms GLCFoundations.AlexanderWhitney.coordinate_naturality
+#print axioms GLCFoundations.AlexanderWhitney.chainMap_triple_coordinate
+#print axioms GLCFoundations.AlexanderWhitney.pointwiseUnit
+#print axioms GLCFoundations.AlexanderWhitney.totalUnit
+#print axioms GLCFoundations.AlexanderWhitney.unitZero
+#print axioms GLCFoundations.AlexanderWhitney.unit_isZero_succ
+#print axioms GLCFoundations.AlexanderWhitney.unitIso
+#print axioms GLCFoundations.AlexanderWhitney.project_unitZero
+#print axioms GLCFoundations.AlexanderWhitney.pointwiseLeft
+#print axioms GLCFoundations.AlexanderWhitney.pointwiseRight
+#print axioms GLCFoundations.AlexanderWhitney.totalLeft
+#print axioms GLCFoundations.AlexanderWhitney.totalRight
+#print axioms GLCFoundations.AlexanderWhitney.totalLeft_f
+#print axioms GLCFoundations.AlexanderWhitney.totalRight_f
+#print axioms GLCFoundations.AlexanderWhitney.chainMap_leftUnit
+#print axioms GLCFoundations.AlexanderWhitney.chainMap_rightUnit
+#print axioms GLCFoundations.AlexanderWhitney.map_normalizedPair
+#print axioms GLCFoundations.AlexanderWhitney.leftUnit_pair
+#print axioms GLCFoundations.AlexanderWhitney.rightUnit_pair
 #print axioms GLCFoundations.simplicialMappingHomologyIso
 #print axioms GLCFoundations.boundedFieldComplex
 #print axioms GLCFoundations.boundedFieldSimplicialMapping
@@ -1794,6 +1891,205 @@ example :
   exact ⟨e, he, normalizedActions_edge_null ℚ (𝟙 U) hb e⟩
 
 end MappingActionsSmoke
+
+section AlexanderWhitneySmoke
+open Simplicial SimplexCategory GLCFoundations.AlexanderWhitney
+
+-- Weight a pair of edges of the tetrahedron by the product of their
+-- terminal vertex numbers. The two extra cut terms have weights +3 and −3.
+example :
+    let h : 1 + 1 = 2 := rfl
+    let w := fun a b : ⦋1⦌ ⟶ ⦋3⦌ =>
+      ((a.toOrderHom 1).val : ℤ) * (b.toOrderHom 1).val
+    let L := ∑ i : Fin 3, (-1 : ℤ) ^ i.val • w (δ i ≫ front (left h)) (back (left h))
+    let R := ∑ j : Fin 3, (-1 : ℤ) ^ (1 + j.val) • w (front (right h)) (δ j ≫ back (right h))
+    L = 3 ∧ R = -2 ∧
+      (∑ i : Fin 4, (-1 : ℤ) ^ i.val • w (front h ≫ δ i) (back h ≫ δ i)) = 1 := by
+  intro h w L R
+  have hl : L = 3 := by
+    unfold L
+    rw [Fin.sum_univ_three]
+    rfl
+  have hr : R = -2 := by
+    unfold R
+    rw [Fin.sum_univ_three]
+    rfl
+  refine ⟨hl, hr, (alternating_faces h w).trans ?_⟩
+  change L + R = 1
+  rw [hl, hr]
+  rfl
+
+end AlexanderWhitneySmoke
+
+section AlexanderWhitneyTensorSmoke
+open GLCFoundations.AlexanderWhitney
+
+-- The normalized (1,1) cut of a pair of oppositely degenerate triangles
+-- recovers 2 ⊗ 3. Evaluation by multiplication gives 6.
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let K := (HomologicalComplex.single (ModuleCat ℚ) (ComplexShape.down ℕ) 1).obj V
+    let X := Abelian.DoldKan.Γ.obj K
+    let e : (chains X).X 1 ≅ V :=
+      (HomologicalComplex.eval _ (ComplexShape.down ℕ) 1).mapIso
+        ((Abelian.DoldKan.equivalence (A := ModuleCat ℚ)).counitIso.app K) ≪≫
+        HomologicalComplex.singleObjXSelf (ComplexShape.down ℕ) 1 V
+    let x := e.inv.hom (2 : ℚ)
+    let y := e.inv.hom (3 : ℚ)
+    let t := normalizedPair X X
+      (((X).σ 1).hom ((includeN X 1).hom x))
+      (((X).σ 0).hom ((includeN X 1).hom y))
+    t ≠ 0 ∧
+      TensorProduct.lid ℚ ℚ (TensorProduct.map e.hom.hom e.hom.hom
+        ((normalizedCut X X (show 1 + 1 = 2 from rfl)).hom t)) = 6 := by
+  intro V K X e x y t
+  have value : TensorProduct.lid ℚ ℚ (TensorProduct.map e.hom.hom e.hom.hom
+      ((normalizedCut X X (show 1 + 1 = 2 from rfl)).hom t)) = 6 := by
+    have he (a : ℚ) : e.hom.hom (e.inv.hom a) = a := e.toLinearEquiv.apply_symm_apply a
+    unfold t x y
+    rw [normalizedCut_mixed, TensorProduct.map_tmul, he, he, TensorProduct.lid_tmul, smul_eq_mul]
+    norm_num
+  refine ⟨?_, value⟩
+  intro hz
+  rw [hz, map_zero, map_zero, map_zero] at value
+  norm_num at value
+
+end AlexanderWhitneyTensorSmoke
+
+section AlexanderWhitneyDifferentialSmoke
+open GLCFoundations.AlexanderWhitney
+open scoped TensorProduct
+
+-- Use the rational disk with differential 1 in degrees 1 → 0. The
+-- boundary of the mixed tensor evaluates to −6 in bidegree (1,0),
+-- both before assembly and via the actual total tensor differential.
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let h : (ComplexShape.down ℕ).Rel 1 0 := by decide
+    let K := HomologicalComplex.double (𝟙 V) h
+    let X := Abelian.DoldKan.Γ.obj K
+    let e : chains X ≅ K := (Abelian.DoldKan.equivalence (A := ModuleCat ℚ)).counitIso.app K
+    let e₁ : (chains X).X 1 ≅ V :=
+      (HomologicalComplex.eval _ (ComplexShape.down ℕ) 1).mapIso e ≪≫
+        HomologicalComplex.doubleXIso₀ (𝟙 V) h
+    let e₀ : (chains X).X 0 ≅ V :=
+      (HomologicalComplex.eval _ (ComplexShape.down ℕ) 0).mapIso e ≪≫
+        HomologicalComplex.doubleXIso₁ (𝟙 V) h (by decide)
+    let x := e₁.inv.hom (2 : ℚ)
+    let y := e₁.inv.hom (3 : ℚ)
+    let t := normalizedPair X X
+      ((X.σ 1).hom ((includeN X 1).hom x))
+      ((X.σ 0).hom ((includeN X 1).hom y))
+    let value := fun z : (chains X).X 1 ⊗[ℚ] (chains X).X 0 =>
+      TensorProduct.lid ℚ ℚ (TensorProduct.map e₁.hom.hom e₀.hom.hom z)
+    value (((chains (pointwise X X)).d 2 1 ≫
+      normalizedCut X X (show 1 + 0 = 1 from rfl)).hom t) = (-6 : ℚ) ∧
+    value (((chainMap X X).f 2 ≫ (totalTensor (chains X) (chains X)).d 2 1 ≫
+      coordinate (chains X) (chains X) (show 1 + 0 = 1 from rfl)).hom t) = (-6 : ℚ) := by
+  intro V h K X e e₁ e₀ x y t value
+  rw [← Category.assoc, (chainMap X X).comm, Category.assoc, chainMap_coordinate, and_self]
+  unfold value
+  have hd : (chains X).d 1 0 ≫ e₀.hom = e₁.hom := by
+    change (chains X).d 1 0 ≫ e.hom.f 0 ≫
+      (HomologicalComplex.doubleXIso₁ (𝟙 V) h (by decide)).hom =
+      e.hom.f 1 ≫ (HomologicalComplex.doubleXIso₀ (𝟙 V) h).hom
+    have hk : K.d 1 0 = _ := HomologicalComplex.double_d (𝟙 V) h (by decide)
+    rw [← e.hom.comm_assoc, hk, Category.id_comp, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+  have hx : e₁.hom.hom x = (2 : ℚ) := e₁.toLinearEquiv.apply_symm_apply _
+  have hy : e₀.hom.hom (((chains X).d 1 0).hom y) = (3 : ℚ) :=
+    (congrArg (fun f => ModuleCat.Hom.hom f y) hd).trans (e₁.toLinearEquiv.apply_symm_apply _)
+  unfold t
+  rw [normalizedCut_mixed_boundary, map_neg, TensorProduct.map_tmul, hx, hy, map_neg,
+    TensorProduct.lid_tmul, smul_eq_mul]
+  norm_num
+
+end AlexanderWhitneyDifferentialSmoke
+
+section AlexanderWhitneyAssociativitySmoke
+open GLCFoundations.AlexanderWhitney AlgebraicTopology MonoidalCategory
+open scoped TensorProduct
+
+-- Rebracket the input, iterate the left cuts, then rebracket the total
+-- tensor. The (1,1,1) projection must recover 2 ⊗ (3 ⊗ 5).
+set_option maxHeartbeats 700000 in
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let K := (HomologicalComplex.single (ModuleCat ℚ) (ComplexShape.down ℕ) 1).obj V
+    let X := Abelian.DoldKan.Γ.obj K
+    let e : (chains X).X 1 ≅ V :=
+      (HomologicalComplex.eval _ (ComplexShape.down ℕ) 1).mapIso
+        ((Abelian.DoldKan.equivalence (A := ModuleCat ℚ)).counitIso.app K) ≪≫
+        HomologicalComplex.singleObjXSelf (ComplexShape.down ℕ) 1 V
+    let x := e.inv.hom (2 : ℚ)
+    let y := e.inv.hom (3 : ℚ)
+    let z := e.inv.hom (5 : ℚ)
+    let t := normalizedPair X X ((X.σ 1).hom ((includeN X 1).hom y))
+      ((X.σ 0).hom ((includeN X 1).hom z))
+    let a := edgeTriangle X (pointwise X X) x t
+    let iter := (normalizedMooreComplex _).map (pointwiseAssoc X X X).inv ≫
+      chainMap (pointwise X X) X ≫ totalTensorMap (chainMap X X) (𝟙 (chains X)) ≫
+        (totalAssoc (chains X) (chains X) (chains X)).hom
+    let v := (iter.f 3 ≫
+      coordinate (chains X) (totalTensor (chains X) (chains X)) (show 1 + 2 = 3 from rfl) ≫
+      (𝟙 ((chains X).X 1) ⊗ coordinate (chains X) (chains X) (show 1 + 1 = 2 from rfl))).hom a
+    v = x ⊗ₜ[ℚ] (y ⊗ₜ[ℚ] z) ∧
+      TensorProduct.lid ℚ ℚ (TensorProduct.map e.hom.hom
+        ((TensorProduct.lid ℚ ℚ).toLinearMap.comp (TensorProduct.map e.hom.hom e.hom.hom)) v)
+        = 30 := by
+  intro V K X e x y z t a iter v
+  have hv : v = x ⊗ₜ[ℚ] (y ⊗ₜ[ℚ] z) := by
+    unfold v iter a
+    rw [chainMap_assoc, ← Category.assoc ((normalizedMooreComplex _).map _),
+      ← Functor.map_comp, Iso.inv_hom_id,
+      (normalizedMooreComplex _).map_id, Category.id_comp, chainMap_triple_coordinate]
+    rw [ModuleCat.hom_comp, LinearMap.comp_apply, normalizedCut_edgeTriangle]
+    change x ⊗ₜ[ℚ] (normalizedCut X X (show 1 + 1 = 2 from rfl)).hom t = _
+    unfold t
+    rw [normalizedCut_mixed]
+  refine ⟨hv, ?_⟩
+  have he (b : ℚ) : e.hom.hom (e.inv.hom b) = b := e.toLinearEquiv.apply_symm_apply b
+  rw [hv]
+  unfold x y z
+  simp only [TensorProduct.map_tmul, LinearMap.comp_apply, LinearEquiv.coe_coe, he,
+    TensorProduct.lid_tmul, smul_eq_mul]
+  rw [he 3, he 5]
+  norm_num
+
+end AlexanderWhitneyAssociativitySmoke
+
+section AlexanderWhitneyUnitSmoke
+open GLCFoundations.AlexanderWhitney AlgebraicTopology Simplicial
+open scoped TensorProduct
+
+-- Tensor a normalized edge of value 3 on either side with the constant
+-- simplex of value 2. Both actual chain unitor composites must give 6.
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let K := (HomologicalComplex.single (ModuleCat ℚ) (ComplexShape.down ℕ) 1).obj V
+    let X := Abelian.DoldKan.Γ.obj K
+    let e : (chains X).X 1 ≅ V :=
+      (HomologicalComplex.eval _ (ComplexShape.down ℕ) 1).mapIso
+        ((Abelian.DoldKan.equivalence (A := ModuleCat ℚ)).counitIso.app K) ≪≫
+        HomologicalComplex.singleObjXSelf (ComplexShape.down ℕ) 1 V
+    let x := e.inv.hom (3 : ℚ)
+    let y := (includeN X 1).hom x
+    let u : (pointwiseUnit ℚ) _⦋1⦌ := (2 : ℚ)
+    let l := chainMap (pointwiseUnit ℚ) X ≫ totalTensorMap (unitIso ℚ).hom (𝟙 (chains X)) ≫
+      (totalLeft (chains X)).hom
+    let r := chainMap X (pointwiseUnit ℚ) ≫ totalTensorMap (𝟙 (chains X)) (unitIso ℚ).hom ≫
+      (totalRight (chains X)).hom
+    e.hom.hom ((l.f 1).hom (normalizedPair (pointwiseUnit ℚ) X u y)) = 6 ∧
+      e.hom.hom ((r.f 1).hom (normalizedPair X (pointwiseUnit ℚ) y u)) = 6 := by
+  intro V K X e x y u l r
+  have he : e.hom.hom x = (3 : ℚ) := e.toLinearEquiv.apply_symm_apply _
+  have hy : (project X 1).hom y = x :=
+    congrArg (fun f => ModuleCat.Hom.hom f x) (includeN_project X 1)
+  unfold l r u
+  rw [chainMap_leftUnit, chainMap_rightUnit, leftUnit_pair, rightUnit_pair, hy,
+    map_smul, he, smul_eq_mul]
+  norm_num
+
+end AlexanderWhitneyUnitSmoke
 
 section MappingProductSmoke
 open GLCFoundations GLCFoundations.Moore
@@ -5963,6 +6259,96 @@ expected = {
     "GLCFoundations.mappingChains",
     "GLCFoundations.simplicialMapping",
     "GLCFoundations.simplicialMappingNormalization",
+    "GLCFoundations.AlexanderWhitney.front",
+    "GLCFoundations.AlexanderWhitney.back",
+    "GLCFoundations.AlexanderWhitney.shared_vertex",
+    "GLCFoundations.AlexanderWhitney.triangle_cut",
+    "GLCFoundations.AlexanderWhitney.left",
+    "GLCFoundations.AlexanderWhitney.right",
+    "GLCFoundations.AlexanderWhitney.leftIndex",
+    "GLCFoundations.AlexanderWhitney.rightIndex",
+    "GLCFoundations.AlexanderWhitney.front_left",
+    "GLCFoundations.AlexanderWhitney.back_left",
+    "GLCFoundations.AlexanderWhitney.front_right",
+    "GLCFoundations.AlexanderWhitney.back_right",
+    "GLCFoundations.AlexanderWhitney.front_cut",
+    "GLCFoundations.AlexanderWhitney.back_cut",
+    "GLCFoundations.AlexanderWhitney.split_sum",
+    "GLCFoundations.AlexanderWhitney.cut_cancel",
+    "GLCFoundations.AlexanderWhitney.alternating_faces",
+    "GLCFoundations.AlexanderWhitney.cut_nonmono",
+    "GLCFoundations.AlexanderWhitney.pointwise",
+    "GLCFoundations.AlexanderWhitney.pointwiseMap",
+    "GLCFoundations.AlexanderWhitney.chains",
+    "GLCFoundations.AlexanderWhitney.project",
+    "GLCFoundations.AlexanderWhitney.includeN",
+    "GLCFoundations.AlexanderWhitney.project_includeN",
+    "GLCFoundations.AlexanderWhitney.includeN_project",
+    "GLCFoundations.AlexanderWhitney.project_naturality",
+    "GLCFoundations.AlexanderWhitney.project_degenerate",
+    "GLCFoundations.AlexanderWhitney.projectedCut",
+    "GLCFoundations.AlexanderWhitney.projectedCut_naturality",
+    "GLCFoundations.AlexanderWhitney.projectedCut_degenerate",
+    "GLCFoundations.AlexanderWhitney.normalizedCut",
+    "GLCFoundations.AlexanderWhitney.factorization",
+    "GLCFoundations.AlexanderWhitney.normalizedCut_naturality",
+    "GLCFoundations.AlexanderWhitney.normalizedPair",
+    "GLCFoundations.AlexanderWhitney.normalizedCut_pair",
+    "GLCFoundations.AlexanderWhitney.normalizedCut_mixed",
+    "GLCFoundations.AlexanderWhitney.alternatingCut",
+    "GLCFoundations.AlexanderWhitney.alternatingCut_d",
+    "GLCFoundations.AlexanderWhitney.alternatingCut_project",
+    "GLCFoundations.AlexanderWhitney.project_d",
+    "GLCFoundations.AlexanderWhitney.includeN_d",
+    "GLCFoundations.AlexanderWhitney.projectedCut_d",
+    "GLCFoundations.AlexanderWhitney.normalizedCut_d",
+    "GLCFoundations.AlexanderWhitney.normalizedCut_mixed_boundary",
+    "GLCFoundations.AlexanderWhitney.sumCuts",
+    "GLCFoundations.AlexanderWhitney.sumCuts_left",
+    "GLCFoundations.AlexanderWhitney.sumCuts_right",
+    "GLCFoundations.AlexanderWhitney.totalTensor",
+    "GLCFoundations.AlexanderWhitney.summand",
+    "GLCFoundations.AlexanderWhitney.coordinate",
+    "GLCFoundations.AlexanderWhitney.summand_coordinate",
+    "GLCFoundations.AlexanderWhitney.summand_coordinate_ne",
+    "GLCFoundations.AlexanderWhitney.degreeMap",
+    "GLCFoundations.AlexanderWhitney.degreeMap_coordinate",
+    "GLCFoundations.AlexanderWhitney.degreeMap_comm",
+    "GLCFoundations.AlexanderWhitney.chainMap",
+    "GLCFoundations.AlexanderWhitney.chainMap_coordinate",
+    "GLCFoundations.AlexanderWhitney.totalTensorMap",
+    "GLCFoundations.AlexanderWhitney.summand_naturality",
+    "GLCFoundations.AlexanderWhitney.chainMap_naturality",
+    "GLCFoundations.AlexanderWhitney.triple_intervals",
+    "GLCFoundations.AlexanderWhitney.pointwiseAssoc",
+    "GLCFoundations.AlexanderWhitney.normalizedCut_assoc",
+    "GLCFoundations.AlexanderWhitney.totalAssoc",
+    "GLCFoundations.AlexanderWhitney.summand_assoc",
+    "GLCFoundations.AlexanderWhitney.sumCuts_zero",
+    "GLCFoundations.AlexanderWhitney.sumCuts_add",
+    "GLCFoundations.AlexanderWhitney.sumCuts_assoc",
+    "GLCFoundations.AlexanderWhitney.chainMap_assoc",
+    "GLCFoundations.AlexanderWhitney.edgeTriangle",
+    "GLCFoundations.AlexanderWhitney.normalizedCut_edgeTriangle",
+    "GLCFoundations.AlexanderWhitney.coordinate_naturality",
+    "GLCFoundations.AlexanderWhitney.chainMap_triple_coordinate",
+    "GLCFoundations.AlexanderWhitney.pointwiseUnit",
+    "GLCFoundations.AlexanderWhitney.totalUnit",
+    "GLCFoundations.AlexanderWhitney.unitZero",
+    "GLCFoundations.AlexanderWhitney.unit_isZero_succ",
+    "GLCFoundations.AlexanderWhitney.unitIso",
+    "GLCFoundations.AlexanderWhitney.project_unitZero",
+    "GLCFoundations.AlexanderWhitney.pointwiseLeft",
+    "GLCFoundations.AlexanderWhitney.pointwiseRight",
+    "GLCFoundations.AlexanderWhitney.totalLeft",
+    "GLCFoundations.AlexanderWhitney.totalRight",
+    "GLCFoundations.AlexanderWhitney.totalLeft_f",
+    "GLCFoundations.AlexanderWhitney.totalRight_f",
+    "GLCFoundations.AlexanderWhitney.chainMap_leftUnit",
+    "GLCFoundations.AlexanderWhitney.chainMap_rightUnit",
+    "GLCFoundations.AlexanderWhitney.map_normalizedPair",
+    "GLCFoundations.AlexanderWhitney.leftUnit_pair",
+    "GLCFoundations.AlexanderWhitney.rightUnit_pair",
     "GLCFoundations.simplicialMappingHomologyIso",
     "GLCFoundations.boundedFieldComplex",
     "GLCFoundations.boundedFieldSimplicialMapping",
