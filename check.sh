@@ -1509,6 +1509,9 @@ set_option warningAsError true
 #print axioms GLCFoundations.sourceConeBoundary_triangleh
 #print axioms GLCFoundations.sourceConeBoundary_naturality_source
 #print axioms GLCFoundations.sourceConeBoundary_naturality_mixed
+#print axioms GLCFoundations.shiftedSourceBoundary
+#print axioms GLCFoundations.shiftedSourceBoundary_shift
+#print axioms GLCFoundations.shiftedSourceCone_exact
 #print axioms GLCFoundations.DgModel.CyclesZero
 #print axioms GLCFoundations.DgModel.BoundaryRel
 #print axioms GLCFoundations.DgModel.boundarySetoid
@@ -4576,6 +4579,8 @@ example :
 -- On the rational line the boundary of the identity differs from
 -- the standard triangle arrow. Acting by −𝟙 reverses the sign.
 -- The square with left side −𝟙 and right side 𝟙 also reverses it.
+-- Moving the shift to the source preserves the sign. The preceding
+-- exactness at [U,U] lifts the identity to a retraction of the inclusion.
 open CategoryTheory.Limits in
 example :
     let U := unitComplex ℚ
@@ -4588,7 +4593,9 @@ example :
       z ≫ homotopyShiftClass 1 (Q.map (-𝟙 U)) = d ∧
       Q.map (mappingCone.map f f (-𝟙 U) (𝟙 U) h) ≫ z = d ∧
       Q.map (mappingCone.map f f (-𝟙 U) (𝟙 U) h) ≫
-        (z ≫ homotopyShiftClass 1 (Q.map (-𝟙 U))) = z := by
+        (z ≫ homotopyShiftClass 1 (Q.map (-𝟙 U))) = z ∧
+      shiftedSourceBoundary ℚ (U⟦(1 : ℤ)⟧) f (𝟙 (Q.obj (U⟦(1 : ℤ)⟧))) = z ∧
+      ∃ r : Q.obj (mappingCone f) ⟶ Q.obj U, Q.map (mappingCone.inr f) ≫ r = 𝟙 (Q.obj U) := by
   intro U f Q z d comm
   obtain ⟨h₁, h₂, _⟩ := sourceConeHomotopy_exact ℚ U f
   have hn : z ≠ 0 := by
@@ -4610,7 +4617,7 @@ example :
     rw [homotopyShiftClass_map, (CategoryTheory.shiftFunctor _ (1 : ℤ)).map_id U,
       Q.map_id (U⟦(1 : ℤ)⟧)] at h
     exact h.trans (congrArg Neg.neg (Category.comp_id d))
-  refine ⟨hn, (h₂ z).mpr ⟨Q.map (𝟙 U), rfl⟩, hs, ?_, ?_, ?_, ?_⟩
+  refine ⟨hn, (h₂ z).mpr ⟨Q.map (𝟙 U), rfl⟩, hs, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro he
     exact hn ((neg_eq_self ℚ _).mp (by rw [he]; exact hs.symm.trans he))
   · have h := sourceConeBoundary_naturality ℚ U f (Q.map (𝟙 U)) (Q.map (-𝟙 U))
@@ -4626,6 +4633,13 @@ example :
       (Q.map (𝟙 U)) (Q.map (-𝟙 U))
     rw [← h, ← Q.map_comp, ← Q.map_comp]
     simp [z]
+  · have h := shiftedSourceBoundary_shift ℚ U f (Q.map (𝟙 U))
+    rw [homotopyShiftClass_map, (CategoryTheory.shiftFunctor _ (1 : ℤ)).map_id U,
+      Q.map_id (U⟦(1 : ℤ)⟧)] at h
+    exact h
+  · apply ((shiftedSourceCone_exact ℚ U f).2.2 (𝟙 (Q.obj U))).mp
+    change Q.map (0 : U ⟶ U) ≫ 𝟙 _ = 0
+    rw [Q.map_zero, zero_comp]
 
 end ConeSmoke
 
@@ -6081,6 +6095,9 @@ expected = {
     "GLCFoundations.sourceConeBoundary_triangleh",
     "GLCFoundations.sourceConeBoundary_naturality_source",
     "GLCFoundations.sourceConeBoundary_naturality_mixed",
+    "GLCFoundations.shiftedSourceBoundary",
+    "GLCFoundations.shiftedSourceBoundary_shift",
+    "GLCFoundations.shiftedSourceCone_exact",
     "GLCFoundations.DgModel.CyclesZero",
     "GLCFoundations.DgModel.BoundaryRel",
     "GLCFoundations.DgModel.boundarySetoid",

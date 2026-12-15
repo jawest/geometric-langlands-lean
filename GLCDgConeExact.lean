@@ -382,6 +382,85 @@ theorem sourceConeBoundary_naturality_mixed {F' G' L : CochainComplex A ℤ}
         (sourceConeBoundary k K ψ' x ≫ homotopyShiftClass 1 y) := by
   rw [sourceConeBoundary_naturality_source, sourceConeBoundary_naturality]
 
+section FixedTarget
+
+/-- Simultaneously shifting source and target is a linear equivalence
+on homotopy classes, since the shift on the quotient is fully faithful. -/
+private def shiftClasses (X Y : CochainComplex A ℤ) :
+    ((Q).obj X ⟶ (Q).obj Y) ≃ₗ[k] ((Q).obj (X⟦(1 : ℤ)⟧) ⟶ (Q).obj (Y⟦(1 : ℤ)⟧)) := by
+  let S := CategoryTheory.shiftFunctor (HomotopyCategory A (up ℤ)) (1 : ℤ)
+  let e := (Q).commShiftIso (1 : ℤ)
+  have hs : Function.Bijective (fun x : (Q).obj X ⟶ (Q).obj Y => S.map x) :=
+    ⟨S.map_injective, S.map_surjective⟩
+  exact LinearEquiv.ofBijective (homotopyShiftClassLinear k 1 X Y)
+    ((Iso.homCongr (e.app X).symm (e.app Y).symm).bijective.comp hs)
+
+private def cancelTarget (X : CochainComplex A ℤ) :
+    ((Q).obj X ⟶ (Q).obj ((K⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧)) ≃ₗ[k] ((Q).obj X ⟶ (Q).obj K) :=
+  Linear.homCongr k (Iso.refl _)
+    ((Q).mapIso ((shiftFunctorCompIsoId _ (-1 : ℤ) 1 (neg_add_cancel _)).app K))
+
+omit [Limits.HasBinaryBiproducts A] in
+private theorem cancelTarget_pre {X Y : CochainComplex A ℤ} (a : (Q).obj X ⟶ (Q).obj Y)
+    (x : (Q).obj Y ⟶ (Q).obj ((K⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧)) :
+    cancelTarget k K X (a ≫ x) = a ≫ cancelTarget k K Y x := by
+  simp only [cancelTarget, Linear.homCongr_apply, Iso.refl_inv, Category.id_comp, Category.assoc]
+
+private def shiftToSource (X : CochainComplex A ℤ) :
+    ((Q).obj X ⟶ (Q).obj (K⟦(-1 : ℤ)⟧)) ≃ₗ[k] ((Q).obj (X⟦(1 : ℤ)⟧) ⟶ (Q).obj K) :=
+  (shiftClasses k X (K⟦(-1 : ℤ)⟧)).trans (cancelTarget k K (X⟦(1 : ℤ)⟧))
+
+omit [Limits.HasBinaryBiproducts A] in
+private theorem shiftToSource_pre (x : (Q).obj G ⟶ (Q).obj (K⟦(-1 : ℤ)⟧)) :
+    shiftToSource k K F ((Q).map ψ ≫ x) =
+      (Q).map (ψ⟦(1 : ℤ)⟧') ≫ shiftToSource k K G x := by
+  obtain ⟨f, rfl⟩ := (Q).map_surjective x
+  change cancelTarget k K _ (homotopyShiftClass 1 ((Q).map ψ ≫ (Q).map f)) =
+    _ ≫ cancelTarget k K _ (homotopyShiftClass 1 ((Q).map f))
+  rw [← (Q).map_comp, homotopyShiftClass_map, homotopyShiftClass_map,
+    Functor.map_comp, Functor.map_comp, cancelTarget_pre]
+
+/-- For a fixed target the incoming boundary is precomposition by the
+negative of Mathlib's third triangle arrow. -/
+def shiftedSourceBoundary :
+    ((Q).obj (F⟦(1 : ℤ)⟧) ⟶ (Q).obj K) →ₗ[k] ((Q).obj (mappingCone ψ) ⟶ (Q).obj K) :=
+  Linear.leftComp k ((Q).obj K) (-((Q).map (mappingCone.triangle ψ).mor₃))
+
+/-- Moving the suspension to the source recovers the original signed boundary. -/
+theorem shiftedSourceBoundary_shift (x : (Q).obj F ⟶ (Q).obj K) :
+    shiftedSourceBoundary k (K⟦(1 : ℤ)⟧) ψ (homotopyShiftClass 1 x) =
+      sourceConeBoundary k K ψ x := by
+  rw [sourceConeBoundary_triangle, ← Preadditive.neg_comp]
+  rfl
+
+private theorem cancelTarget_boundary (x : (Q).obj F ⟶ (Q).obj (K⟦(-1 : ℤ)⟧)) :
+    cancelTarget k K _ (sourceConeBoundary k (K⟦(-1 : ℤ)⟧) ψ x) =
+      shiftedSourceBoundary k K ψ (shiftToSource k K F x) := by
+  rw [sourceConeBoundary_triangle, ← Preadditive.neg_comp, cancelTarget_pre]
+  rfl
+
+/-- With target K held fixed, the preceding exact segment is
+[G[1],K] → [F[1],K] → [Cone ψ,K] → [G,K] → [F,K]. -/
+theorem shiftedSourceCone_exact :
+    Function.Exact (fun x : (Q).obj (G⟦(1 : ℤ)⟧) ⟶ (Q).obj K => (Q).map (ψ⟦(1 : ℤ)⟧') ≫ x)
+      (shiftedSourceBoundary k K ψ) ∧
+    Function.Exact (shiftedSourceBoundary k K ψ)
+      (fun x => (Q).map (mappingCone.inr ψ) ≫ x) ∧
+    Function.Exact (fun x : (Q).obj (mappingCone ψ) ⟶ (Q).obj K =>
+      (Q).map (mappingCone.inr ψ) ≫ x) (fun x => (Q).map ψ ≫ x) := by
+  obtain ⟨h₁, h₂, h₃⟩ := sourceConeHomotopy_exact k (K⟦(-1 : ℤ)⟧) ψ
+  refine ⟨?_, ?_, ?_⟩
+  · exact transferExact (shiftToSource k K G) (shiftToSource k K F)
+      (cancelTarget k K (mappingCone ψ)) h₁ (shiftToSource_pre k K ψ) (cancelTarget_boundary k K ψ)
+  · exact transferExact (shiftToSource k K F) (cancelTarget k K (mappingCone ψ))
+      (cancelTarget k K G) h₂ (cancelTarget_boundary k K ψ)
+      (cancelTarget_pre k K ((Q).map (mappingCone.inr ψ)))
+  · exact transferExact (cancelTarget k K (mappingCone ψ)) (cancelTarget k K G)
+      (cancelTarget k K F) h₃ (cancelTarget_pre k K ((Q).map (mappingCone.inr ψ)))
+      (cancelTarget_pre k K ((Q).map ψ))
+
+end FixedTarget
+
 end Standard
 
 end Boundary

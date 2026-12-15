@@ -196,6 +196,14 @@ DG or geometric hypotheses of either part.
    endomorphism of the rational line in degree zero, the identity has
    nonzero boundary distinct from `δ`. It restricts to zero on the right
    summand, and postcomposition by the shifted negative identity gives `δ`.
+   With the target held fixed, the preceding segment
+   `[G[1],K] → [F[1],K] → [Cone(φ),K] → [G,K] → [F,K]` is exact at
+   all three interior terms. The proof applies the original sequence
+   to `K[−1]` and transports the maps along the linear shift equivalence.
+   The incoming boundary acts by precomposition with `−δ`. On the
+   rational line the shifted identity gives the same nonzero signed
+   class as above. Exactness at the unshifted identity gives a retraction
+   of the right cone inclusion for the zero map.
    [GLCDgHZero.lean](GLCDgHZero.lean) forms H⁰ by quotienting closed
    degree-zero arrows by boundaries, checks the two-sided congruence
    using signed Leibniz, and proves compatibility with chain-homotopy
