@@ -118,6 +118,7 @@ import GLCAffineTripleFace23
 import GLCAffineTransportedTransition
 import GLCAffineCechFace12Model
 import GLCAffineCechOtherFaceModels
+import GLCAffineCechAlignmentTools
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -348,6 +349,8 @@ set_option warningAsError true
 #print axioms GLCAffineCechFace23Model.rightModel
 #print axioms GLCAffineCechFace23Model.transition23_model
 #print axioms GLCAffineCechFace23Model.transition23_conjugate
+#print axioms GLCAffineCechAlignmentTools.change_models
+#print axioms GLCAffineCechAlignmentTools.cocycle_iff_model
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3538,6 +3541,25 @@ example [Module ℚ MFace23Model] [IsScalarTower ℚ BFM MFace23Model]
   transition23_conjugate ℚ BFM MFace23Model D
 end CechFace23ScalarModelSmoke
 
+section CechAlignmentToolsSmoke
+open CategoryTheory ModuleCat GLCAffineCechAlignmentTools
+private abbrev MAlignmentRegression := ModuleCat.of ℚ (ℚ × ℚ)
+private noncomputable abbrev negAlignmentRegression : MAlignmentRegression ≅ MAlignmentRegression :=
+  (LinearEquiv.neg (R := ℚ) (M := MAlignmentRegression)).toModuleIso
+
+-- Two nonidentity model maps compose to the identity.
+example : negAlignmentRegression ≪≫ negAlignmentRegression = Iso.refl MAlignmentRegression := by
+  let x := Iso.refl MAlignmentRegression
+  let n := negAlignmentRegression
+  have hn : n.hom ≫ x.hom = x.hom ≫ n.hom := by simp [x]
+  refine (cocycle_iff_model x x x n n x n.hom n.hom x.hom hn hn rfl).2 ?_
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  intro z
+  change -(-z) = z
+  exact neg_neg z
+end CechAlignmentToolsSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4403,6 +4425,8 @@ expected = {
     "GLCAffineCechFace23Model.rightModel",
     "GLCAffineCechFace23Model.transition23_model",
     "GLCAffineCechFace23Model.transition23_conjugate",
+    "GLCAffineCechAlignmentTools.change_models",
+    "GLCAffineCechAlignmentTools.cocycle_iff_model",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
