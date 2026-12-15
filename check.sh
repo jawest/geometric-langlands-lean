@@ -119,6 +119,7 @@ import GLCAffineTransportedTransition
 import GLCAffineCechFace12Model
 import GLCAffineCechOtherFaceModels
 import GLCAffineCechAlignmentTools
+import GLCAmitsurCechGenerators
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -351,6 +352,11 @@ set_option warningAsError true
 #print axioms GLCAffineCechFace23Model.transition23_conjugate
 #print axioms GLCAffineCechAlignmentTools.change_models
 #print axioms GLCAffineCechAlignmentTools.cocycle_iff_model
+#print axioms GLCAmitsurCechGenerators.insertMiddle
+#print axioms GLCAmitsurCechGenerators.insertMiddle_tmul
+#print axioms GLCAmitsurCechGenerators.inner_insertMiddle
+#print axioms GLCAmitsurCechGenerators.inner_insertMiddle_rho
+#print axioms GLCAmitsurCechGenerators.cech_unit_generator_two_routes
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3560,6 +3566,22 @@ example : negAlignmentRegression ≪≫ negAlignmentRegression = Iso.refl MAlign
   exact neg_neg z
 end CechAlignmentToolsSmoke
 
+section AmitsurCechGeneratorsSmoke
+open TensorProduct GLCAffineOverlapModule GLCAffineCechTransition GLCAmitsurCechGenerators
+local notation "PCG" => (ℚ ⊗[ℤ] (ℤ × ℤ))
+local notation "DCG" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
+
+-- A coefficient 2 and two distinct module coordinates survive the two-step route.
+example :
+    GLCAmitsurTriple.inner ℤ ℚ PCG DCG
+      (insertMiddle ℤ ℚ PCG (rightEquiv ℤ ℚ PCG
+        (cechTransition ℤ ℚ PCG DCG
+          (leftTmul ℤ ℚ PCG 1 ((2 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ)))))) =
+    (2 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))) := by
+  rw [cech_unit_generator_two_routes, cechTransition_unit,
+    GLCAmitsurEffective.canonical_tmul, insertMiddle_tmul]
+end AmitsurCechGeneratorsSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4427,6 +4449,11 @@ expected = {
     "GLCAffineCechFace23Model.transition23_conjugate",
     "GLCAffineCechAlignmentTools.change_models",
     "GLCAffineCechAlignmentTools.cocycle_iff_model",
+    "GLCAmitsurCechGenerators.insertMiddle",
+    "GLCAmitsurCechGenerators.insertMiddle_tmul",
+    "GLCAmitsurCechGenerators.inner_insertMiddle",
+    "GLCAmitsurCechGenerators.inner_insertMiddle_rho",
+    "GLCAmitsurCechGenerators.cech_unit_generator_two_routes",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
