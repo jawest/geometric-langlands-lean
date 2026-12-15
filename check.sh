@@ -117,6 +117,7 @@ import GLCAffineTripleFace13
 import GLCAffineTripleFace23
 import GLCAffineTransportedTransition
 import GLCAffineCechFace12Model
+import GLCAffineCechOtherFaceModels
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -333,6 +334,20 @@ set_option warningAsError true
 #print axioms GLCAffineCechFace12Model.rightModel
 #print axioms GLCAffineCechFace12Model.transition12_model
 #print axioms GLCAffineCechFace12Model.transition12_conjugate
+#print axioms GLCAffineCechFace13Model.face13Algebra
+#print axioms GLCAffineCechFace13Model.face13Extension
+#print axioms GLCAffineCechFace13Model.pair13_eq_spec
+#print axioms GLCAffineCechFace13Model.leftModel
+#print axioms GLCAffineCechFace13Model.rightModel
+#print axioms GLCAffineCechFace13Model.transition13_model
+#print axioms GLCAffineCechFace13Model.transition13_conjugate
+#print axioms GLCAffineCechFace23Model.face23Algebra
+#print axioms GLCAffineCechFace23Model.face23Extension
+#print axioms GLCAffineCechFace23Model.pair23_eq_spec
+#print axioms GLCAffineCechFace23Model.leftModel
+#print axioms GLCAffineCechFace23Model.rightModel
+#print axioms GLCAffineCechFace23Model.transition23_model
+#print axioms GLCAffineCechFace23Model.transition23_conjugate
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3487,6 +3502,42 @@ example [Module ℚ MFace12Model] [IsScalarTower ℚ BFM MFace12Model]
   transition12_conjugate ℚ BFM MFace12Model D
 end CechFace12ScalarModelSmoke
 
+section CechFace13ScalarModelSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineCechFace13Model GLCAffineTripleSheaf GLCAffineTildeFunctor
+local notation "BFM" => Polynomial ℚ
+local notation "TFM" => (BFM ⊗[ℚ] BFM) ⊗[ℚ] BFM
+private noncomputable abbrev MFace13Model := ModuleCat.of BFM (BFM × BFM)
+
+-- An actual Čech transition on the polynomial cover agrees with the extended
+-- linear transition, for any coaction on the rank-two module.
+example [Module ℚ MFace13Model] [IsScalarTower ℚ BFM MFace13Model]
+    (D : GLCAmitsurCoaction.Datum ℚ BFM MFace13Model) :
+    (leftModel ℚ BFM MFace13Model).inv ≫ (transition₁₃ ℚ BFM MFace13Model D).hom ≫
+      (rightModel ℚ BFM MFace13Model).hom =
+    (tildeFunctor TFM).map ((face13Extension ℚ BFM).map
+      (GLCAffineCechTransition.cechTransition ℚ BFM MFace13Model D).toModuleIso.hom) :=
+  transition13_conjugate ℚ BFM MFace13Model D
+end CechFace13ScalarModelSmoke
+
+section CechFace23ScalarModelSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineCechFace23Model GLCAffineTripleSheaf GLCAffineTildeFunctor
+local notation "BFM" => Polynomial ℚ
+local notation "TFM" => (BFM ⊗[ℚ] BFM) ⊗[ℚ] BFM
+private noncomputable abbrev MFace23Model := ModuleCat.of BFM (BFM × BFM)
+
+-- An actual Čech transition on the polynomial cover agrees with the extended
+-- linear transition, for any coaction on the rank-two module.
+example [Module ℚ MFace23Model] [IsScalarTower ℚ BFM MFace23Model]
+    (D : GLCAmitsurCoaction.Datum ℚ BFM MFace23Model) :
+    (leftModel ℚ BFM MFace23Model).inv ≫ (transition₂₃ ℚ BFM MFace23Model D).hom ≫
+      (rightModel ℚ BFM MFace23Model).hom =
+    (tildeFunctor TFM).map ((face23Extension ℚ BFM).map
+      (GLCAffineCechTransition.cechTransition ℚ BFM MFace23Model D).toModuleIso.hom) :=
+  transition23_conjugate ℚ BFM MFace23Model D
+end CechFace23ScalarModelSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4338,6 +4389,20 @@ expected = {
     "GLCAffineCechFace12Model.rightModel",
     "GLCAffineCechFace12Model.transition12_model",
     "GLCAffineCechFace12Model.transition12_conjugate",
+    "GLCAffineCechFace13Model.face13Algebra",
+    "GLCAffineCechFace13Model.face13Extension",
+    "GLCAffineCechFace13Model.pair13_eq_spec",
+    "GLCAffineCechFace13Model.leftModel",
+    "GLCAffineCechFace13Model.rightModel",
+    "GLCAffineCechFace13Model.transition13_model",
+    "GLCAffineCechFace13Model.transition13_conjugate",
+    "GLCAffineCechFace23Model.face23Algebra",
+    "GLCAffineCechFace23Model.face23Extension",
+    "GLCAffineCechFace23Model.pair23_eq_spec",
+    "GLCAffineCechFace23Model.leftModel",
+    "GLCAffineCechFace23Model.rightModel",
+    "GLCAffineCechFace23Model.transition23_model",
+    "GLCAffineCechFace23Model.transition23_conjugate",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
