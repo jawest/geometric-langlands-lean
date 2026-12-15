@@ -451,8 +451,6 @@ No dependency or toolchain upgrade is required for the former.
    product to the total tensor of normalized Moore chains. The audit
    takes the (1,1) boundary for a map from the rational identity disk
    followed by the degree −1 witness. The signed term evaluates to −1.
-   This is a chain map. Composition on simplicial mapping modules and
-   its coherence remain open.
    [Alexander–Whitney cuts](GLCAlexanderWhitney.lean) use Mathlib’s
    `SimplexCategory.subinterval` to split [n] into [0,p] and [p,n].
    For p + q = n, `alternating_faces` compares the alternating sum over
@@ -523,9 +521,21 @@ No dependency or toolchain upgrade is required for the former.
    the corresponding cut followed by the two normalization comparisons.
    The audit uses two copies of the mapping module from ℚ in degree 0
    to ℚ in degree −1. The (1,1) coordinate on a mixed two-simplex
-   recovers 2 ⊗ 3, which evaluates to 6. The target still involves
-   K ⊗ L. Composition of mapping modules and simplicial enrichment remain
-   open.
+   recovers 2 ⊗ 3, which evaluates to 6.
+   [Simplicial composition](GLCMappingSimplicialComp.lean) follows the
+   tensorator by Γ of the chain product. For complexes in a linear
+   category over a field, this gives a morphism of simplicial modules
+   Map(F,G) ⊗ Map(E,F) → Map(E,G). For each split p + q = n,
+   take the front p-simplex of the later map and the back q-simplex of
+   the earlier map. Project each to its normalized cochain and compose.
+   The sum of these products is the top normalized cochain of the
+   composite. On vertices this gives ordinary chain-map composition
+   under `vertexHomEquiv`. For the identity chain map, the constant
+   simplices contribute only the endpoint cut. The two resulting unit
+   laws hold as equalities of simplicial morphisms. For ℚ in consecutive
+   degrees 0, −1 and −2, the audit composes two oppositely degenerate
+   edges. Only the (1,1) cut survives, and the degree −2 cochain sends
+   the generator to 1.
    [The Moore calculation](GLCMappingMoore.lean) describes classes using
    the actual simplicial faces. Vertices agree in H₀ exactly when an
    edge joins them. Edges based at zero agree in H₁ exactly when they
@@ -576,8 +586,9 @@ No dependency or toolchain upgrade is required for the former.
    a chain map to its homotopy class and the graded version at zero
    inserts the inverse zero-shift isomorphism.
    These are algebraic comparisons. The identification with
-   simplicial-set homotopy groups, coherent composition, a nerve comparison
-   and a stable Ind universal property remain open.
+   simplicial-set homotopy groups, associativity of the simplicial
+   composition, a nerve comparison and a stable Ind universal property
+   remain open.
 2. **Start automorphic geometry in parallel, with the affine case.**
    Compare the intrinsic operator algebra and principal-open localization
    in AlgebraicAnalysis against the needed local input to D-modules.

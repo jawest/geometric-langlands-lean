@@ -47,6 +47,7 @@ import GLCCoproductCompactness
 import GLCFieldCompactPerfect
 import GLCDgComplexes
 import GLCMappingChainsComp
+import GLCMappingSimplicialComp
 import GLCDgHZero
 import GLCDgStrictCone
 import GLCDgMappingCone
@@ -1610,6 +1611,23 @@ set_option warningAsError true
 #print axioms GLCFoundations.mappingChainIso
 #print axioms GLCFoundations.normalizedMappingComp
 #print axioms GLCFoundations.normalizedMappingComp_compare
+#print axioms GLCFoundations.simplicialComp
+#print axioms GLCFoundations.simplicialComp_normalized
+#print axioms GLCFoundations.simplexRead
+#print axioms GLCFoundations.composeSimplex
+#print axioms GLCFoundations.composeSimplex_read
+#print axioms GLCFoundations.simplexRead_vertex
+#print axioms GLCFoundations.composeSimplex_vertex
+#print axioms GLCFoundations.simplexRead_degenerate
+#print axioms GLCFoundations.composeSimplex_mixed
+#print axioms GLCFoundations.cochainEdge
+#print axioms GLCFoundations.simplexRead_cochainEdge
+#print axioms GLCFoundations.identitySimplex
+#print axioms GLCFoundations.identitySimplex_map
+#print axioms GLCFoundations.simplexRead_ext
+#print axioms GLCFoundations.simplicialId
+#print axioms GLCFoundations.simplicialComp_leftId
+#print axioms GLCFoundations.simplicialComp_rightId
 #print axioms GLCFoundations.dgCochainComp_ofHom
 #print axioms GLCFoundations.splitFieldDgModel
 #print axioms GLCFoundations.splitFieldDgInclusion
@@ -2250,6 +2268,40 @@ example :
   rfl
 
 end MappingChainsCompSmoke
+
+section MappingSimplicialCompSmoke
+open GLCFoundations CochainComplex.HomComplex ComplexShape
+
+-- Two cochains between consecutive shifts of ℚ. Compose their actual
+-- degeneracies, then evaluate the normalized two-simplex on the generator.
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let E := singleAt V 0
+    let F := singleAt V (-1)
+    let G := singleAt V (-2)
+    let g : Cochain F G (-1) := Cochain.mk fun i j _ =>
+      if hi : i = -1 then
+        if hj : j = -2 then
+          (HomologicalComplex.singleObjXIsoOfEq (up ℤ) (-1) V i hi).hom ≫
+            (HomologicalComplex.singleObjXIsoOfEq (up ℤ) (-2) V j hj).inv
+        else 0
+      else 0
+    let t := composeSimplex ℚ E F G
+      (((mappingModule ℚ F G).σ 1).hom (cochainEdge ℚ F G g))
+      (((mappingModule ℚ E F).σ 0).hom (cochainEdge ℚ E F (witness V)))
+    let v : Cochain E G (-2) := (simplexRead ℚ E G 2).hom t
+    ((HomologicalComplex.singleObjXIsoOfEq (up ℤ) 0 V 0 rfl).inv ≫
+      v.v 0 (-2) (by decide) ≫
+      (HomologicalComplex.singleObjXIsoOfEq (up ℤ) (-2) V (-2) rfl).hom).hom (1 : ℚ) = 1 := by
+  intro V E F G g t v
+  unfold v t
+  rw [composeSimplex_mixed, simplexRead_cochainEdge, simplexRead_cochainEdge,
+    Cochain.comp_v (witness V) g _ 0 (-1) (-2) (by decide) (by decide)]
+  simp only [g, witness, Cochain.mk_v, dite_true, Category.assoc, Iso.inv_hom_id_assoc,
+    Iso.inv_hom_id, Category.comp_id]
+  rfl
+
+end MappingSimplicialCompSmoke
 
 section MappingProductSmoke
 open GLCFoundations GLCFoundations.Moore
@@ -6825,6 +6877,23 @@ expected = {
     "GLCFoundations.mappingChainIso",
     "GLCFoundations.normalizedMappingComp",
     "GLCFoundations.normalizedMappingComp_compare",
+    "GLCFoundations.simplicialComp",
+    "GLCFoundations.simplicialComp_normalized",
+    "GLCFoundations.simplexRead",
+    "GLCFoundations.composeSimplex",
+    "GLCFoundations.composeSimplex_read",
+    "GLCFoundations.simplexRead_vertex",
+    "GLCFoundations.composeSimplex_vertex",
+    "GLCFoundations.simplexRead_degenerate",
+    "GLCFoundations.composeSimplex_mixed",
+    "GLCFoundations.cochainEdge",
+    "GLCFoundations.simplexRead_cochainEdge",
+    "GLCFoundations.identitySimplex",
+    "GLCFoundations.identitySimplex_map",
+    "GLCFoundations.simplexRead_ext",
+    "GLCFoundations.simplicialId",
+    "GLCFoundations.simplicialComp_leftId",
+    "GLCFoundations.simplicialComp_rightId",
     "GLCFoundations.dgCochainComp_ofHom",
     "GLCFoundations.splitFieldDgModel",
     "GLCFoundations.splitFieldDgInclusion",
