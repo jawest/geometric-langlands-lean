@@ -1,5 +1,5 @@
 import GLCAffineTripleScalar
-import GLCAffinePullbackCoherence
+import GLCAffinePullbackTowerPaths
 
 /-! The scalar tower along the first leg of the 12 face of the affine triple overlap. -/
 
@@ -99,6 +99,25 @@ theorem viaFacePush_numerator (p : P) :
     · exact toPush_numerator (S := C) P p
     · exact toPush_numerator (S := TR) MC y
   · exact cancel_first_sheaf_numerator A B P p
+
+
+/-- The canonical pullback of the first endpoint along face 12 agrees with
+the two-step comparison followed by cancellation. -/
+theorem firstFacePullbackComparison :
+    (pull gMap).map (pullToTensor (S := C) P) ≫
+        (pullToTensor (S := TR) MC ≫ (sheafIso CANCEL).hom) =
+      (GLCAffinePullbackTower.pullAlong (specTower (R := B) (S := C) (T := TR))).hom.app
+          (tilde P) ≫ pullToTensor (S := TR) P :=
+  @GLCAffinePullbackTowerPaths.tower_path B C TR _ _ _ _
+    (face₁₂Algebra A B) _ (firstTower A B) P
+
+/-- In the named first-face pullback route, the two-step comparison is direct. -/
+theorem firstFaceViaPull_eq :
+    viaFacePull A B P =
+      (GLCAffinePullbackTower.pullAlong (specTower (R := B) (S := C) (T := TR))).hom.app
+          (tilde P) ≫ pullToTensor (S := TR) P := by
+  unfold viaFacePull
+  exact firstFacePullbackComparison A B P
 
 end
 end GLCAffineTripleFirstTower

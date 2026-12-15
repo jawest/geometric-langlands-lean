@@ -276,6 +276,8 @@ set_option warningAsError true
 #print axioms GLCAffineTripleFirstTower.viaFacePull_transpose
 #print axioms GLCAffineTripleFirstTower.directFacePush
 #print axioms GLCAffineTripleFirstTower.viaFacePush_numerator
+#print axioms GLCAffineTripleFirstTower.firstFaceViaPull_eq
+#print axioms GLCAffineTripleFirstTower.firstFacePullbackComparison
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3258,7 +3260,8 @@ example :
 end AmitsurIsoSmoke
 
 section AffineTripleFirstTowerSmoke
-open Opposite AlgebraicGeometry ModuleCat TensorProduct
+open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineTildeFunctor GLCAffineTildeBaseChangeMap GLCAffinePullbackHom
 open GLCAffineTripleFirstTower GLCAffineTripleScalar GLCAffineTildeHomUnique GLCAffinePullbackCoherence
 local notation "BC" => Polynomial ℚ
 local notation "CC" => (BC ⊗[ℚ] BC)
@@ -3288,6 +3291,15 @@ example :
         ((1 : TC) ⊗ₜ[CC] ((1 : CC) ⊗ₜ[BC] ((Polynomial.X, Polynomial.X^2) : MPFirstTowerRegression))) =
       (1 : TC) ⊗ₜ[BC] ((Polynomial.X, Polynomial.X^2) : MPFirstTowerRegression) :=
   cancel_first_numerator ℚ BC MPFirstTowerRegression (Polynomial.X, Polynomial.X^2)
+
+
+-- Compare the actual pullback paths for the polynomial-algebra first face.
+example :
+    viaFacePull ℚ BC MPFirstTowerRegression =
+      (GLCAffinePullbackTower.pullAlong (GLCAffinePullbackTower.specTower
+        (R := BC) (S := CC) (T := TC))).hom.app (tilde MPFirstTowerRegression) ≫
+      pullToTensor (S := TC) MPFirstTowerRegression :=
+  firstFaceViaPull_eq ℚ BC MPFirstTowerRegression
 
 end AffineTripleFirstTowerSmoke
 
@@ -4090,6 +4102,8 @@ expected = {
     "GLCAffineTripleFirstTower.viaFacePull_transpose",
     "GLCAffineTripleFirstTower.directFacePush",
     "GLCAffineTripleFirstTower.viaFacePush_numerator",
+    "GLCAffineTripleFirstTower.firstFaceViaPull_eq",
+    "GLCAffineTripleFirstTower.firstFacePullbackComparison",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
