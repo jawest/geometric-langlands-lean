@@ -30,6 +30,7 @@ import GLCAlexanderWhitneyTotal
 import GLCAlexanderWhitneyAssociativity
 import GLCAlexanderWhitneyUnit
 import GLCAlexanderWhitneyOplax
+import GLCAlexanderWhitneyGamma
 import Mathlib.Algebra.Homology.Double
 import GLCMappingMoore
 import GLCMappingHZero
@@ -1299,6 +1300,22 @@ set_option warningAsError true
 #print axioms GLCFoundations.AlexanderWhitney.normalization_η_isIso
 #print axioms GLCFoundations.AlexanderWhitney.normalization_δ
 #print axioms GLCFoundations.AlexanderWhitney.normalization_δ_coordinate
+#print axioms GLCFoundations.AlexanderWhitney.normalizationAdjunction
+#print axioms GLCFoundations.AlexanderWhitney.gammaLax
+#print axioms GLCFoundations.AlexanderWhitney.adjunctionMonoidal
+#print axioms GLCFoundations.AlexanderWhitney.gammaUnit_normalized
+#print axioms GLCFoundations.AlexanderWhitney.gammaTensorator
+#print axioms GLCFoundations.AlexanderWhitney.gammaTensorator_mate
+#print axioms GLCFoundations.AlexanderWhitney.gammaTensorator_normalized
+#print axioms GLCFoundations.AlexanderWhitney.gammaTensorator_naturality
+#print axioms GLCFoundations.AlexanderWhitney.gammaTensorator_coordinate
+#print axioms GLCFoundations.AlexanderWhitney.gammaEdge
+#print axioms GLCFoundations.AlexanderWhitney.gammaEdge_counit
+#print axioms GLCFoundations.AlexanderWhitney.gammaMixed
+#print axioms GLCFoundations.AlexanderWhitney.gammaTensorator_mixed
+#print axioms GLCFoundations.AlexanderWhitney.mappingTensorator
+#print axioms GLCFoundations.AlexanderWhitney.mappingTensorator_naturality
+#print axioms GLCFoundations.AlexanderWhitney.mappingTensorator_coordinate
 #print axioms GLCFoundations.simplicialMappingHomologyIso
 #print axioms GLCFoundations.boundedFieldComplex
 #print axioms GLCFoundations.boundedFieldSimplicialMapping
@@ -2116,6 +2133,46 @@ example :
   norm_num
 
 end AlexanderWhitneyUnitSmoke
+
+section AlexanderWhitneyGammaSmoke
+open GLCFoundations GLCFoundations.AlexanderWhitney AlgebraicTopology ComplexShape
+
+noncomputable example (R : Type) [CommRing R] :
+    (Abelian.DoldKan.Γ (A := ModuleCat.{0} R)).LaxMonoidal := inferInstance
+
+example (R : Type) [CommRing R] : (normalizationAdjunction R).IsMonoidal := inferInstance
+
+-- For two copies of the actual mapping module from ℚ in degree 0 to ℚ
+-- in degree −1, normalize the lax tensorator on a mixed two-simplex.
+-- Its (1,1) coordinate recovers 2 ⊗ 3 and evaluates to 6.
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let Y := singleAt V (-1)
+    let P := (Opposite.op (unitComplex ℚ), Y)
+    let K := (mappingChains ℚ).obj P
+    let e : K.X 1 ≅ V := by
+      refine
+        (linearHomComplex ℚ (unitComplex ℚ) Y).truncLE'XIso embeddingDownNat
+          (i := 1) (i' := -1) rfl
+          (embeddingDownNat.not_boundaryLE_prev (by decide : (down ℕ).Rel 1 0)) ≪≫
+        (HomologicalComplex.eval _ (up ℤ) (-1)).mapIso (evalUnitIso ℚ Y) ≪≫
+        ?_
+      exact HomologicalComplex.singleObjXSelf (up ℤ) (-1) V
+    let x := e.inv.hom (2 : ℚ)
+    let y := e.inv.hom (3 : ℚ)
+    let t := gammaMixed K K x y
+    TensorProduct.lid ℚ ℚ (TensorProduct.map e.hom.hom e.hom.hom
+      ((((normalizedMooreComplex _).map (mappingTensorator ℚ P P) ≫
+        (normalizationAdjunction ℚ).counit.app (totalTensor K K)).f 2 ≫
+          coordinate K K (show 1 + 1 = 2 from rfl)).hom t)) = 6 := by
+  intro V Y P K e x y t
+  have he (b : ℚ) : e.hom.hom (e.inv.hom b) = b := e.toLinearEquiv.apply_symm_apply b
+  unfold mappingTensorator t x y
+  erw [gammaTensorator_mixed K K]
+  rw [TensorProduct.map_tmul, he, he, TensorProduct.lid_tmul, smul_eq_mul]
+  norm_num
+
+end AlexanderWhitneyGammaSmoke
 
 section MappingProductSmoke
 open GLCFoundations GLCFoundations.Moore
@@ -6382,6 +6439,22 @@ expected = {
     "GLCFoundations.AlexanderWhitney.normalization_η_isIso",
     "GLCFoundations.AlexanderWhitney.normalization_δ",
     "GLCFoundations.AlexanderWhitney.normalization_δ_coordinate",
+    "GLCFoundations.AlexanderWhitney.normalizationAdjunction",
+    "GLCFoundations.AlexanderWhitney.gammaLax",
+    "GLCFoundations.AlexanderWhitney.adjunctionMonoidal",
+    "GLCFoundations.AlexanderWhitney.gammaUnit_normalized",
+    "GLCFoundations.AlexanderWhitney.gammaTensorator",
+    "GLCFoundations.AlexanderWhitney.gammaTensorator_mate",
+    "GLCFoundations.AlexanderWhitney.gammaTensorator_normalized",
+    "GLCFoundations.AlexanderWhitney.gammaTensorator_naturality",
+    "GLCFoundations.AlexanderWhitney.gammaTensorator_coordinate",
+    "GLCFoundations.AlexanderWhitney.gammaEdge",
+    "GLCFoundations.AlexanderWhitney.gammaEdge_counit",
+    "GLCFoundations.AlexanderWhitney.gammaMixed",
+    "GLCFoundations.AlexanderWhitney.gammaTensorator_mixed",
+    "GLCFoundations.AlexanderWhitney.mappingTensorator",
+    "GLCFoundations.AlexanderWhitney.mappingTensorator_naturality",
+    "GLCFoundations.AlexanderWhitney.mappingTensorator_coordinate",
     "GLCFoundations.simplicialMappingHomologyIso",
     "GLCFoundations.boundedFieldComplex",
     "GLCFoundations.boundedFieldSimplicialMapping",

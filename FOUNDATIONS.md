@@ -500,8 +500,19 @@ No dependency or toolchain upgrade is required for the former.
    The counit η sends N(𝟙) isomorphically to 𝟙. The cotensorator δ sends
    N(X ⊗ Y) to N(X) ⊗ N(Y) by the Alexander–Whitney chain map. The audit
    projects δ in degree 2 to (1,1) and recovers 6 in the rational test.
-   This construction does not establish an inverse to δ or simplicial
-   enrichment.
+   [Lax monoidal inverse Dold–Kan](GLCAlexanderWhitneyGamma.lean)
+   uses Mathlib’s `Adjunction.rightAdjointLaxMonoidal` for N ⊣ Γ.
+   Its tensorator Γ K ⊗ Γ L → Γ(K ⊗ L) is adjoint to the Alexander–Whitney
+   chain map followed by the two Dold–Kan counits. The same scope enables
+   this instance. For K and L given by good truncations of linear Hom
+   complexes, the tensorator is natural in both pairs of complexes.
+   After normalization and the target counit, each coordinate recovers
+   the corresponding cut followed by the two normalization comparisons.
+   The audit uses two copies of the mapping module from ℚ in degree 0
+   to ℚ in degree −1. The (1,1) coordinate on a mixed two-simplex
+   recovers 2 ⊗ 3, which evaluates to 6. The target still involves
+   K ⊗ L. Composition of mapping modules and simplicial enrichment remain
+   open.
    [The Moore calculation](GLCMappingMoore.lean) describes classes using
    the actual simplicial faces. Vertices agree in H₀ exactly when an
    edge joins them. Edges based at zero agree in H₁ exactly when they
