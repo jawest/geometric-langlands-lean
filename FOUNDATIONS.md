@@ -662,7 +662,9 @@ No dependency or toolchain upgrade is required for the former.
    unique object of the thickened point identifies nerve vertices
    with objects. The inverse uses the identity on the constant object.
    Thus the vertices of `mappingNerve` are precisely the complexes.
-   Proving that this nerve is a quasicategory remains open.
+   [The full inner horn proof](GLCNerveAssembly.lean) shows that
+   `mappingNerve` is a quasicategory. The argument below works for every
+   locally Kan simplicial category on this Mathlib pin.
    [The normalized H₀ category](GLCMappingHZeroCategory.lean) uses these
    homology modules as its morphisms. Composition is bilinear and takes
    any two vertex representatives to the class of their composite chain
@@ -729,10 +731,55 @@ No dependency or toolchain upgrade is required for the former.
    representative. The audit checks that on the cone of a rational
    identity map, the distinct identity and zero edges bound such a
    triangle and have the same class.
-   Higher inner horn fillers for locally
-   Kan simplicial categories, the identification with simplicial-set
-   homotopy groups, a comparison with dg localization and a stable Ind
-   universal property remain open.
+   [Both inner three-horns](GLCInnerThree.lean) admit fillers in the
+   coherent nerve of any locally Kan simplicial category. In particular
+   `mappingNerve_innerThree` extends actual maps out of Λ[3,1] and Λ[3,2].
+   In the [thickened square](GLCThickSquare.lean) each path from 0 to 3
+   records which of vertices 1 and 2 it contains. The two orders of
+   adding these vertices divide the square into triangles. The given
+   faces fix three sides, two by composition with the adjacent arrows.
+   [Two Kan lifts](GLCKanSquare.lean) in the Hom from 0 to 3 supply the
+   common diagonal and the missing side. [The tetrahedron](GLCTetrahedron.lean)
+   checks enriched composition on the four strictly increasing triples
+   and recovers the prescribed triangles on all flags. The audit uses
+   the rational identity cone with identity consecutive arrows and zero
+   two-step diagonals, applying contraction in opposite directions.
+   [The coherent corner](GLCCoherentCorner.lean) handles the extension
+   problem in the long Hom in every finite dimension. Paths between
+   two vertices of a thickening form a cube on the interior vertices.
+   For a missing inner vertex k, `Corner.cover` identifies the union of
+   the upper faces and all lower faces except k with the images of
+   enriched composition and the retained coface maps. Given compatible
+   maps on these faces, `Corner.fill` extends them to the entire long Hom
+   whenever their common target is Kan.
+   [The flag pairing](GLCCubeFlags.lean) selects a simplex whose
+   intersection with the existing domain is an ordinary horn. Each
+   [Kan lift](GLCCubeKan.lean) therefore enlarges the domain, and the
+   finite number of flag supports suffices for the full cube, including
+   every degenerate simplex. The audit distinguishes two missing faces
+   of the three-cube in the thickening of [4] and checks that extension
+   preserves a based edge of scalar 1 in the rational mapping example.
+   [Extraction from an inner horn](GLCNerveExtraction.lean) evaluates
+   a flag of paths on an ordinal retraction fixing that flag and
+   missing a vertex other than k. Two choices give the same value by
+   naturality after retracting onto their common fixed vertices.
+   Every proper interval misses an outer vertex, so this determines
+   its entire simplicial Hom map.
+   [The corner prescriptions](GLCNervePrescriptions.lean) use these
+   maps to compose at each internal vertex and read the remaining
+   cofaces directly. Splitting a common flag at two internal vertices
+   reduces agreement of two composition faces to enriched associativity.
+   [Assembly](GLCNerveAssembly.lean) uses `Corner.fill` for the Hom from
+   the first object to the last, checks the enriched functor equations
+   and recovers each retained face as an equality of enriched functors.
+   Thus `simplicialNerve_quasicategory` proves Mathlib’s
+   `SSet.Quasicategory` condition in all dimensions. Its specialization
+   `mappingNerve_quasicategory` applies to the linear cochain model.
+   The audit checks a four-horn in which the missing face of every
+   filler contains a triangle with identity short edges and distinct
+   zero long edge on a contractible rational complex.
+   Identifying simplicial-set homotopy groups, comparing with dg
+   localization and proving a stable Ind universal property remain open.
 2. **Start automorphic geometry in parallel, with the affine case.**
    Compare the intrinsic operator algebra and principal-open localization
    in AlgebraicAnalysis against the needed local input to D-modules.

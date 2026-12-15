@@ -309,7 +309,8 @@ private theorem replace_id (i : T.{u}) :
     eId SSet i ≫ replace a u i i = eId SSet (a.obj i) := by
   rw [replace_other a u (by rintro rfl; exact fun h => nomatch h), a.map_id]
 
-private theorem loop_eq (i : T.{u}) (n : SimplexCategoryᵒᵖ) (x : (sHom i i).obj n) :
+private theorem loop_eq {J : Type u} [LinearOrder J] (i : SimplicialThickening J)
+    (n : SimplexCategoryᵒᵖ) (x : (sHom i i).obj n) :
     x = (eId SSet i).app n PUnit.unit := by
   refine CategoryTheory.Functor.ext (fun l => ?_) (fun _ _ _ => Subsingleton.elim _ _)
   apply SimplicialThickening.hom_ext
@@ -322,8 +323,43 @@ private theorem loop_eq (i : T.{u}) (n : SimplexCategoryᵒᵖ) (x : (sHom i i).
     subst j
     exact (x.obj l).left
 
-private theorem path_order {i j : T.{u}} {n : SimplexCategoryᵒᵖ} (x : (sHom i j).obj n) :
+private theorem path_order {J : Type u} [LinearOrder J] {i j : SimplicialThickening J}
+    {n : SimplexCategoryᵒᵖ} (x : (sHom i j).obj n) :
     i ≤ j := SimplicialThickening.Path.le (x.obj 0)
+
+/-- For a map on the Hom spaces of a thickened linear order preserving
+identities, only triples of strictly increasing indices need checking. -/
+theorem comp_of_strict {J : Type u} [LinearOrder J] (D : SimplicialThickening J → C)
+    (m : ∀ i j, sHom i j ⟶ sHom (D i) (D j))
+    (mid : ∀ i, eId SSet i ≫ m i i = eId SSet (D i))
+    (i j k : SimplicialThickening J) (n : SimplexCategoryᵒᵖ)
+    (x : (sHom i j).obj n) (y : (sHom j k).obj n)
+    (strictly : i < j → j < k →
+      (m i k).app n ((sHomComp i j k).app n (x,y)) =
+        (sHomComp _ _ _).app n ((m i j).app n x, (m j k).app n y)) :
+    (m i k).app n ((sHomComp i j k).app n (x,y)) =
+      (sHomComp _ _ _).app n ((m i j).app n x, (m j k).app n y) := by
+  by_cases h : i = j
+  · subst j
+    rw [loop_eq i n x]
+    have hl : (sHomComp i i k).app n ((eId SSet i).app n PUnit.unit, y) = y :=
+      congrFun (NatTrans.congr_app (e_id_comp SSet i k) n) y
+    have hr : (m i i).app n ((eId SSet i).app n PUnit.unit) =
+        (eId SSet (D i)).app n PUnit.unit :=
+      congrFun (NatTrans.congr_app (mid i) n) PUnit.unit
+    rw [hl, hr]
+    exact (congrFun (NatTrans.congr_app (e_id_comp SSet (D i) (D k)) n) _).symm
+  by_cases h' : j = k
+  · subst k
+    rw [loop_eq j n y]
+    have hl : (sHomComp i j j).app n (x, (eId SSet j).app n PUnit.unit) = x :=
+      congrFun (NatTrans.congr_app (e_comp_id SSet i j) n) x
+    have hr : (m j j).app n ((eId SSet j).app n PUnit.unit) =
+        (eId SSet (D j)).app n PUnit.unit :=
+      congrFun (NatTrans.congr_app (mid j) n) PUnit.unit
+    rw [hl, hr]
+    exact (congrFun (NatTrans.congr_app (e_comp_id SSet (D i) (D j)) n) _).symm
+  exact strictly (lt_of_le_of_ne (path_order x) h) (lt_of_le_of_ne (path_order y) h')
 
 private theorem replace_comp (i j k : T.{u}) (n : SimplexCategoryᵒᵖ)
     (x : (sHom i j).obj n) (y : (sHom j k).obj n)
@@ -333,29 +369,9 @@ private theorem replace_comp (i j k : T.{u}) (n : SimplexCategoryᵒᵖ)
         (a.map (pt 0) (pt 2)).app m ((sHomComp _ _ _).app m (v, w))) :
     (replace a u i k).app n ((sHomComp i j k).app n (x,y)) =
       (sHomComp _ _ _).app n ((replace a u i j).app n x, (replace a u j k).app n y) := by
-  by_cases h : i = j
-  · subst j
-    rw [loop_eq i n x]
-    have hl : (sHomComp i i k).app n ((eId SSet i).app n PUnit.unit, y) = y :=
-      congrFun (NatTrans.congr_app (e_id_comp SSet i k) n) y
-    have hr : (replace a u i i).app n ((eId SSet i).app n PUnit.unit) =
-        (eId SSet (a.obj i)).app n PUnit.unit :=
-      congrFun (NatTrans.congr_app (replace_id a u i) n) PUnit.unit
-    rw [hl, hr]
-    exact (congrFun (NatTrans.congr_app (e_id_comp SSet (a.obj i) (a.obj k)) n) _).symm
-  by_cases h' : j = k
-  · subst k
-    rw [loop_eq j n y]
-    have hl : (sHomComp i j j).app n (x, (eId SSet j).app n PUnit.unit) = x :=
-      congrFun (NatTrans.congr_app (e_comp_id SSet i j) n) x
-    have hr : (replace a u j j).app n ((eId SSet j).app n PUnit.unit) =
-        (eId SSet (a.obj j)).app n PUnit.unit :=
-      congrFun (NatTrans.congr_app (replace_id a u j) n) PUnit.unit
-    rw [hl, hr]
-    exact (congrFun (NatTrans.congr_app (e_comp_id SSet (a.obj i) (a.obj j)) n) _).symm
+  apply comp_of_strict a.obj (replace a u) (replace_id a u)
+  intro h₁ h₂
   have hs : i = pt 0 ∧ j = pt 1 ∧ k = pt 2 := by
-    have h₁ := lt_of_le_of_ne (path_order x) h
-    have h₂ := lt_of_le_of_ne (path_order y) h'
     obtain ⟨i⟩ := i
     obtain ⟨j⟩ := j
     obtain ⟨k⟩ := k
@@ -552,3 +568,126 @@ def mappingHoEquivalence : SSet.hoFunctor.obj (mappingNerve (A := A) k) ≌
   (mappingHo k).asEquivalence
 
 end GLCFoundations
+
+namespace GLCFoundations.CoherentNerve
+
+variable {C : Type v} [Category.{u} C] [SimplicialCategory C]
+
+private theorem smallFlag {i j : Fin 3} (h : j.val ≤ i.val + 1)
+    {n : SimplexCategoryᵒᵖ} (x y : (sHom (pt.{u} i) (pt j)).obj n) : x = y := by
+  refine CategoryTheory.Functor.ext (fun l => ?_) (fun _ _ _ => Subsingleton.elim _ _)
+  apply SimplicialThickening.hom_ext
+  rintro ⟨k⟩
+  have step (a b : pt.{u} i ⟶ pt j) (hk : ULift.up k ∈ a.I) : ULift.up k ∈ b.I := by
+    have h₁ : i ≤ k := a.left_le _ hk
+    have h₂ : k ≤ j := a.le_right _ hk
+    rcases show k = i ∨ k = j by omega with rfl | rfl
+    · exact b.left
+    · exact b.right
+  exact ⟨step _ _, step _ _⟩
+
+open scoped Classical
+
+private theorem flag_cut {n : SimplexCategoryᵒᵖ} (z : (sHom (pt.{u} 0) (pt 2)).obj n) :
+    (sHom (pt 0) (pt 2)).map (cut z).op (ComposableArrows.mk₁ refinePath) = z := by
+  refine CategoryTheory.Functor.ext (fun l => ?_) (fun _ _ _ => Subsingleton.elim _ _)
+  change (ComposableArrows.mk₁ refinePath).obj
+    (if ULift.up (1 : Fin 3) ∈ (z.obj l).I then 1 else 0) = _
+  split
+  next h =>
+    change (p01 ≫ p12) = z.obj l
+    apply SimplicialThickening.hom_ext
+    rintro ⟨k⟩
+    fin_cases k
+    · exact iff_of_true (Or.inl p01.left) (z.obj l).left
+    · exact iff_of_true (Or.inl p01.right) h
+    · exact iff_of_true (Or.inr p12.right) (z.obj l).right
+  next h =>
+    change p02 = z.obj l
+    apply SimplicialThickening.hom_ext
+    rintro ⟨k⟩
+    fin_cases k
+    · exact iff_of_true p02.left (z.obj l).left
+    · refine iff_of_false ?_ h
+      rintro ⟨⟨j⟩, _, e⟩
+      fin_cases j <;> contradiction
+    · exact iff_of_true p02.right (z.obj l).right
+
+variable (t : (SimplicialNerve C) _⦋2⦌)
+
+private theorem recoverLong (n : SimplexCategoryᵒᵖ) (z : (sHom (pt.{u} 0) (pt 2)).obj n) :
+    (across (trianglePath t)).app n z = (t.map (pt 0) (pt 2)).app n z := by
+  have h := congrFun ((t.map (pt 0) (pt 2)).naturality (cut z).op)
+    (ComposableArrows.mk₁ refinePath)
+  exact h.symm.trans (congrArg ((t.map (pt 0) (pt 2)).app n) (flag_cut z))
+
+private theorem recoverShort (i : Fin 3) (n : SimplexCategoryᵒᵖ) :
+    (eHomEquiv SSet (arrow ((SimplicialNerve C).δ i t))).app n PUnit.unit =
+      (t.map _ _).app n ((eHomEquiv SSet (sides i)).app n PUnit.unit) := by
+  have h : eHomEquiv SSet (arrow ((SimplicialNerve C).δ i t)) =
+      eHomEquiv SSet (sides i) ≫ t.map _ _ := by
+    apply (SSet.unitHomEquiv _).injective
+    exact side t i
+  rw [h]
+  rfl
+
+private theorem recoverLoop (i : T.{u}) (n : SimplexCategoryᵒᵖ) (x : (sHom i i).obj n) :
+    (eId SSet (t.obj i)).app n PUnit.unit = (t.map i i).app n x := by
+  rw [loop_eq i n x]
+  exact (congrFun (NatTrans.congr_app (t.map_id i) n) PUnit.unit).symm
+
+/-- The two short arrows and the mapping-space edge recover the entire
+coherent triangle, including its action on flags in every dimension. -/
+theorem reconstruct :
+    withPath (short01 t) (short12 t) (trianglePath t) (trianglePath_tgt t) = t := by
+  refine EnrichedFunctor.ext _ ?_ ?_
+  · rintro ⟨i⟩
+    fin_cases i <;> rfl
+  · rintro ⟨i⟩ ⟨j⟩
+    fin_cases i <;> fin_cases j <;> rw [eqToHom_refl, Category.comp_id] <;>
+      apply NatTrans.ext <;> funext n x
+    · change (eHomEquiv SSet (𝟙 (t.obj (pt 0)))).app n PUnit.unit = _
+      rw [eHomEquiv_id]
+      exact recoverLoop t (pt 0) n x
+    · exact (recoverShort t 2 n).trans (congrArg ((t.map (pt 0) (pt 1)).app n)
+        (smallFlag (i := 0) (j := 1) (by decide) _ _))
+    · exact recoverLong t n x
+    · exact False.elim ((by decide : ¬ (1 : Fin 3) ≤ 0) (path_order (J := ULift.{u} (Fin 3)) x))
+    · change (eHomEquiv SSet (𝟙 (t.obj (pt 1)))).app n PUnit.unit = _
+      rw [eHomEquiv_id]
+      exact recoverLoop t (pt 1) n x
+    · exact (recoverShort t 0 n).trans (congrArg ((t.map (pt 1) (pt 2)).app n)
+        (smallFlag (i := 1) (j := 2) (by decide) _ _))
+    · exact False.elim ((by decide : ¬ (2 : Fin 3) ≤ 0) (path_order (J := ULift.{u} (Fin 3)) x))
+    · exact False.elim ((by decide : ¬ (2 : Fin 3) ≤ 1) (path_order (J := ULift.{u} (Fin 3)) x))
+    · change (eHomEquiv SSet (𝟙 (t.obj (pt 2)))).app n PUnit.unit = _
+      rw [eHomEquiv_id]
+      exact recoverLoop t (pt 2) n x
+
+end GLCFoundations.CoherentNerve
+
+namespace GLCFoundations.CoherentNerve
+
+/-- The direct path followed by the path through the middle vertex. -/
+abbrev intervalFlag : (sHom (pt.{u} 0) (pt 2)) _⦋1⦌ := ComposableArrows.mk₁ refinePath
+
+theorem intervalFlag_mem (k : Fin 3) (l : Fin 2) :
+    ULift.up k ∈ (intervalFlag.{u}.obj l).I ↔ k = 0 ∨ k = 2 ∨ k = 1 ∧ l = 1 := by
+  fin_cases l
+  · change ULift.up k ∈ p02.{u}.I ↔ _
+    constructor
+    · rintro ⟨⟨j⟩, _, hj⟩
+      fin_cases j
+      · exact .inl (congrArg ULift.down hj.symm)
+      · exact .inr (.inl (congrArg ULift.down hj.symm))
+    · rintro (rfl|rfl|⟨_, h⟩)
+      · exact p02.left
+      · exact p02.right
+      · contradiction
+  · change ULift.up k ∈ (p01.{u} ≫ p12).I ↔ _
+    fin_cases k
+    · exact iff_of_true (Or.inl p01.left) (.inl rfl)
+    · exact iff_of_true (Or.inl p01.right) (.inr (.inr ⟨rfl,rfl⟩))
+    · exact iff_of_true (Or.inr p12.right) (.inr (.inl rfl))
+
+end GLCFoundations.CoherentNerve
