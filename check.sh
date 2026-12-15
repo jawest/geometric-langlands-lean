@@ -46,6 +46,7 @@ import GLCFieldBasisCoproduct
 import GLCCoproductCompactness
 import GLCFieldCompactPerfect
 import GLCDgComplexes
+import GLCMappingChainsComp
 import GLCDgHZero
 import GLCDgStrictCone
 import GLCDgMappingCone
@@ -1588,6 +1589,27 @@ set_option warningAsError true
 #print axioms GLCFoundations.DgModel.restrictInclusion_map_isIso
 #print axioms GLCFoundations.dgCochainComp
 #print axioms GLCFoundations.cochainDgModel
+#print axioms GLCFoundations.TruncatedHom.atSucc
+#print axioms GLCFoundations.TruncatedHom.read
+#print axioms GLCFoundations.TruncatedHom.read_mono
+#print axioms GLCFoundations.TruncatedHom.read_closed
+#print axioms GLCFoundations.TruncatedHom.read_d
+#print axioms GLCFoundations.TruncatedHom.obj
+#print axioms GLCFoundations.TruncatedHom.component
+#print axioms GLCFoundations.TruncatedHom.degree
+#print axioms GLCFoundations.TruncatedHom.summand_degree
+#print axioms GLCFoundations.TruncatedHom.degree_tmul
+#print axioms GLCFoundations.TruncatedHom.degree_comm
+#print axioms GLCFoundations.TruncatedHom.comp
+#print axioms GLCFoundations.mappingChainObj
+#print axioms GLCFoundations.mappingChainsComp
+#print axioms GLCFoundations.mappingChainsComp_tmul
+#print axioms GLCFoundations.mappingOne
+#print axioms GLCFoundations.read_mappingOne
+#print axioms GLCFoundations.mappingChainsComp_boundary
+#print axioms GLCFoundations.mappingChainIso
+#print axioms GLCFoundations.normalizedMappingComp
+#print axioms GLCFoundations.normalizedMappingComp_compare
 #print axioms GLCFoundations.dgCochainComp_ofHom
 #print axioms GLCFoundations.splitFieldDgModel
 #print axioms GLCFoundations.splitFieldDgInclusion
@@ -2173,6 +2195,61 @@ example :
   norm_num
 
 end AlexanderWhitneyGammaSmoke
+
+section MappingChainsCompSmoke
+open GLCFoundations GLCFoundations.AlexanderWhitney CochainComplex.HomComplex ComplexShape
+open scoped TensorProduct
+
+-- E is the identity disk in degrees 0 and 1. The earlier arrow f sends
+-- E¹ to ℚ in degree 0. The later arrow g is the closed degree −1 witness.
+-- The (1,1) tensor boundary therefore evaluates to −1 on the generator.
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let h : (up ℤ).Rel 0 1 := by decide
+    let E := HomologicalComplex.double (𝟙 V) h
+    let F := singleAt V 0
+    let G := singleAt V (-1)
+    let e₀ := HomologicalComplex.doubleXIso₀ (𝟙 V) h
+    let e₁ := HomologicalComplex.doubleXIso₁ (𝟙 V) h (by decide)
+    let s := HomologicalComplex.singleObjXSelf (up ℤ) 0 V
+    let t := HomologicalComplex.singleObjXSelf (up ℤ) (-1) V
+    let f : Cochain E F (-1) := Cochain.mk fun i j _ =>
+      if hi : i = 1 then
+        if hj : j = 0 then eqToHom (congrArg E.X hi) ≫ e₁.hom ≫ s.inv ≫
+          eqToHom (congrArg F.X hj.symm)
+        else 0
+      else 0
+    let g := witness V
+    let K := mappingChainObj ℚ F G
+    let L := mappingChainObj ℚ E F
+    let lift := totalTensorMap (mappingChainIso ℚ F G).inv (mappingChainIso ℚ E F).inv
+    let prod := lift ≫ normalizedMappingComp ℚ E F G ≫ (mappingChainIso ℚ E G).hom
+    let v : Cochain E G (-1) :=
+      (summand K L (show 1 + 1 = 2 from rfl) ≫ (totalTensor K L).d 2 1 ≫
+        prod.f 1 ≫ TruncatedHom.read (linearHomComplex ℚ E G) 1).hom
+          (mappingOne ℚ F G g ⊗ₜ[ℚ] mappingOne ℚ E F f)
+    (e₀.inv ≫ v.v 0 (-1) (by decide) ≫ t.hom).hom (1 : ℚ) = -1 := by
+  intro V h E F G e₀ e₁ s t f g K L lift prod v
+  unfold v prod lift K L
+  rw [normalizedMappingComp_compare]
+  erw [mappingChainsComp_boundary ℚ E F G g f]
+  rw [δ_v _ _ (by decide) _ 0 (-1) _ (-2) 1 (by decide) (by decide),
+    Cochain.comp_v f g _ 1 0 (-1) (by decide) (by decide)]
+  have hg : g.v 0 (-1) (by decide) = s.hom ≫ t.inv := by
+    simp only [g, witness, Cochain.mk_v, dite_true]
+    rfl
+  have hf : f.v 1 0 (by decide) = e₁.hom ≫ s.inv := by
+    simp only [f, Cochain.mk_v, dite_true, eqToHom_refl, Category.id_comp, Category.comp_id]
+  have hd : E.d 0 1 = e₀.hom ≫ 𝟙 V ≫ e₁.inv :=
+    HomologicalComplex.double_d (𝟙 V) h (by decide)
+  have hz : G.d (-2) (-1) = 0 := HomologicalComplex.single_obj_d _ _ _ _ _
+  rw [hg, hf, hd, hz, Limits.comp_zero, zero_add, Int.negOnePow_neg, Int.negOnePow_one,
+    Units.neg_smul, one_smul]
+  simp only [Preadditive.neg_comp, Preadditive.comp_neg, Category.assoc,
+    Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.id_comp, Category.comp_id]
+  rfl
+
+end MappingChainsCompSmoke
 
 section MappingProductSmoke
 open GLCFoundations GLCFoundations.Moore
@@ -6727,6 +6804,27 @@ expected = {
     "GLCFoundations.DgModel.restrictInclusion_map_isIso",
     "GLCFoundations.dgCochainComp",
     "GLCFoundations.cochainDgModel",
+    "GLCFoundations.TruncatedHom.atSucc",
+    "GLCFoundations.TruncatedHom.read",
+    "GLCFoundations.TruncatedHom.read_mono",
+    "GLCFoundations.TruncatedHom.read_closed",
+    "GLCFoundations.TruncatedHom.read_d",
+    "GLCFoundations.TruncatedHom.obj",
+    "GLCFoundations.TruncatedHom.component",
+    "GLCFoundations.TruncatedHom.degree",
+    "GLCFoundations.TruncatedHom.summand_degree",
+    "GLCFoundations.TruncatedHom.degree_tmul",
+    "GLCFoundations.TruncatedHom.degree_comm",
+    "GLCFoundations.TruncatedHom.comp",
+    "GLCFoundations.mappingChainObj",
+    "GLCFoundations.mappingChainsComp",
+    "GLCFoundations.mappingChainsComp_tmul",
+    "GLCFoundations.mappingOne",
+    "GLCFoundations.read_mappingOne",
+    "GLCFoundations.mappingChainsComp_boundary",
+    "GLCFoundations.mappingChainIso",
+    "GLCFoundations.normalizedMappingComp",
+    "GLCFoundations.normalizedMappingComp_compare",
     "GLCFoundations.dgCochainComp_ofHom",
     "GLCFoundations.splitFieldDgModel",
     "GLCFoundations.splitFieldDgInclusion",

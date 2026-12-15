@@ -440,6 +440,19 @@ No dependency or toolchain upgrade is required for the former.
    composite to the linear Hom bifunctor. Normalization recovers its good
    truncation naturally in both arguments. The [bounded field test](GLCMappingSimplicialTests.lean)
    carries the degree −1 witness into normalized H₁.
+   [Chain-level composition](GLCMappingChainsComp.lean) takes the total
+   tensor of two good-truncated Hom complexes to the good truncation
+   of the composite Hom complex. Write M(E,F) for the chains of maps
+   from E to F. The map M(F,G) ⊗ M(E,F) → M(E,G) sends g ⊗ f to g ∘ f.
+   For g of chain degree p the boundary of the composite is
+   dg ∘ f + (−1)ᵖ g ∘ df. In degree zero the Leibniz rule gives the
+   required lift to cycles, and a degree-zero factor contributes no
+   outgoing differential. The normalization isomorphisms transport this
+   product to the total tensor of normalized Moore chains. The audit
+   takes the (1,1) boundary for a map from the rational identity disk
+   followed by the degree −1 witness. The signed term evaluates to −1.
+   This is a chain map. Composition on simplicial mapping modules and
+   its coherence remain open.
    [Alexander–Whitney cuts](GLCAlexanderWhitney.lean) use Mathlib’s
    `SimplexCategory.subinterval` to split [n] into [0,p] and [p,n].
    For p + q = n, `alternating_faces` compares the alternating sum over
