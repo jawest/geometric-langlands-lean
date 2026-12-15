@@ -113,6 +113,7 @@ import GLCAffineTripleSheaf
 import GLCAffineTripleScalar
 import GLCAffineTripleFirstTower
 import GLCAffineTripleSecondTower
+import GLCAffineTripleFace13
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -288,6 +289,21 @@ set_option warningAsError true
 #print axioms GLCAffineTripleSecondTower.face_eq_spec
 #print axioms GLCAffineTripleSecondTower.right_algebraMap
 #print axioms GLCAffineTripleSecondTower.secondFacePullbackComparison
+#print axioms GLCAffineTripleFace13.Leg.slot
+#print axioms GLCAffineTripleFace13.FaceRing
+#print axioms GLCAffineTripleFace13.TripleRing
+#print axioms GLCAffineTripleFace13.insertionAtFace
+#print axioms GLCAffineTripleFace13.faceCommRing
+#print axioms GLCAffineTripleFace13.tripleCommRing
+#print axioms GLCAffineTripleFace13.legAlgebra
+#print axioms GLCAffineTripleFace13.faceAlgebra
+#print axioms GLCAffineTripleFace13.endpointAlgebra
+#print axioms GLCAffineTripleFace13.scalarTower
+#print axioms GLCAffineTripleFace13.projection
+#print axioms GLCAffineTripleFace13.projection_eq_spec
+#print axioms GLCAffineTripleFace13.face_eq_spec
+#print axioms GLCAffineTripleFace13.endpoint_eq_spec
+#print axioms GLCAffineTripleFace13.face13PullbackComparison
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3340,6 +3356,34 @@ example :
   secondFacePullbackComparison ℚ BSF MSFSecondFace
 end AffineTripleSecondTowerSmoke
 
+section AffineTripleFace13Smoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineTripleFace13 GLCAffinePullbackTower
+open GLCSchemeModulePullback GLCAffineTildeFunctor GLCAffineTildeBaseChangeMap GLCAffinePullbackHom
+local notation "BFT" => Polynomial ℚ
+local notation "CFT" i => FaceRing ℚ BFT i
+local notation "TFT" i => TripleRing ℚ BFT i
+private noncomputable abbrev MFTFace13 := ModuleCat.of BFT (BFT × BFT)
+local notation "MCFT" i => GLCAffineLocalizedBaseChange.Over (S := CFT i) MFTFace13
+local notation "fFT" i => Spec.map (CommRingCat.ofHom (algebraMap BFT (CFT i)))
+local notation "gFT" i => Spec.map (CommRingCat.ofHom (algebraMap (CFT i) (TFT i)))
+
+-- The right leg reaches the third tensor slot, not the second.
+example : (algebraMap BFT (TFT Leg.right) (Polynomial.X : BFT) :
+    (BFT ⊗[ℚ] BFT) ⊗[ℚ] BFT) =
+    (1 : BFT ⊗[ℚ] BFT) ⊗ₜ[ℚ] (Polynomial.X : BFT) := rfl
+
+-- Over the polynomial ring, both chosen projection maps have the checked comparison.
+example (i : Leg) :
+    (pull (gFT i)).map (pullToTensor (S := CFT i) MFTFace13) ≫
+      (pullToTensor (S := TFT i) (MCFT i) ≫
+        (sheafIso (cancelTensor (S := CFT i) (T := TFT i) MFTFace13)).hom) =
+    (GLCAffinePullbackTower.pullAlong
+      (specTower (R := BFT) (S := CFT i) (T := TFT i))).hom.app
+        (tilde MFTFace13) ≫ pullToTensor (S := TFT i) MFTFace13 :=
+  face13PullbackComparison ℚ BFT i MFTFace13
+end AffineTripleFace13Smoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4150,6 +4194,21 @@ expected = {
     "GLCAffineTripleSecondTower.face_eq_spec",
     "GLCAffineTripleSecondTower.right_algebraMap",
     "GLCAffineTripleSecondTower.secondFacePullbackComparison",
+    "GLCAffineTripleFace13.Leg.slot",
+    "GLCAffineTripleFace13.FaceRing",
+    "GLCAffineTripleFace13.TripleRing",
+    "GLCAffineTripleFace13.insertionAtFace",
+    "GLCAffineTripleFace13.faceCommRing",
+    "GLCAffineTripleFace13.tripleCommRing",
+    "GLCAffineTripleFace13.legAlgebra",
+    "GLCAffineTripleFace13.faceAlgebra",
+    "GLCAffineTripleFace13.endpointAlgebra",
+    "GLCAffineTripleFace13.scalarTower",
+    "GLCAffineTripleFace13.projection",
+    "GLCAffineTripleFace13.projection_eq_spec",
+    "GLCAffineTripleFace13.face_eq_spec",
+    "GLCAffineTripleFace13.endpoint_eq_spec",
+    "GLCAffineTripleFace13.face13PullbackComparison",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
