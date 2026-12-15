@@ -536,6 +536,19 @@ No dependency or toolchain upgrade is required for the former.
    degrees 0, −1 and −2, the audit composes two oppositely degenerate
    edges. Only the (1,1) cut survives, and the degree −2 cochain sends
    the generator to 1.
+   [Associativity and enrichment](GLCMappingSimplicialAssoc.lean) compare
+   the two chain products on every triple of degrees using the tensor
+   associator and cochain associativity. Naturality and associativity
+   of the lax tensorator then give the associativity diagram for the
+   simplicial morphisms. For complexes in a linear category over a
+   field k, `mappingEnrichment` packages the given Hom objects and
+   identities as a Mathlib `EnrichedCategory` over simplicial k-modules.
+   Mathlib lists the earlier arrow first, so the bundled composition
+   swaps the two simplicial factors before applying `simplicialComp`.
+   The audit starts with three degree −1 cochains between consecutive
+   shifts of ℚ. It composes their degenerate three-simplices, changes
+   the bracketing and evaluates the (1,2) and (1,1) cuts. The resulting
+   degree −3 cochain sends the generator to 1.
    [The Moore calculation](GLCMappingMoore.lean) describes classes using
    the actual simplicial faces. Vertices agree in H₀ exactly when an
    edge joins them. Edges based at zero agree in H₁ exactly when they
@@ -586,9 +599,8 @@ No dependency or toolchain upgrade is required for the former.
    a chain map to its homotopy class and the graded version at zero
    inserts the inverse zero-shift isomorphism.
    These are algebraic comparisons. The identification with
-   simplicial-set homotopy groups, associativity of the simplicial
-   composition, a nerve comparison and a stable Ind universal property
-   remain open.
+   simplicial-set homotopy groups, a nerve comparison and a stable
+   Ind universal property remain open.
 2. **Start automorphic geometry in parallel, with the affine case.**
    Compare the intrinsic operator algebra and principal-open localization
    in AlgebraicAnalysis against the needed local input to D-modules.

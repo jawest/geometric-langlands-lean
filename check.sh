@@ -48,6 +48,7 @@ import GLCFieldCompactPerfect
 import GLCDgComplexes
 import GLCMappingChainsComp
 import GLCMappingSimplicialComp
+import GLCMappingSimplicialAssoc
 import GLCDgHZero
 import GLCDgStrictCone
 import GLCDgMappingCone
@@ -1628,6 +1629,15 @@ set_option warningAsError true
 #print axioms GLCFoundations.simplicialId
 #print axioms GLCFoundations.simplicialComp_leftId
 #print axioms GLCFoundations.simplicialComp_rightId
+#print axioms GLCFoundations.mappingChainsComp_assoc
+#print axioms GLCFoundations.simplicialComp_assoc
+#print axioms GLCFoundations.composeSimplex_assoc
+#print axioms GLCFoundations.mappingEnrichment
+#print axioms GLCFoundations.mappingEnrichment_hom
+#print axioms GLCFoundations.mappingEnrichment_id
+#print axioms GLCFoundations.mappingEnrichment_comp
+#print axioms GLCFoundations.composeSimplex_σ
+#print axioms GLCFoundations.composeSimplex_edgeTriangle
 #print axioms GLCFoundations.dgCochainComp_ofHom
 #print axioms GLCFoundations.splitFieldDgModel
 #print axioms GLCFoundations.splitFieldDgInclusion
@@ -2302,6 +2312,49 @@ example :
   rfl
 
 end MappingSimplicialCompSmoke
+
+section MappingSimplicialAssocSmoke
+open GLCFoundations CochainComplex.HomComplex ComplexShape
+
+-- Three degree −1 maps between consecutive shifts of ℚ. Start with
+-- the left bracketing, then use associativity and the (1,2) and (1,1)
+-- cuts to read the normalized degree-three coefficient.
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let E := singleAt V 0
+    let F := singleAt V (-1)
+    let G := singleAt V (-2)
+    let H := singleAt V (-3)
+    let a (p q : ℤ) : Cochain (singleAt V p) (singleAt V q) (-1) :=
+      Cochain.mk fun i j _ =>
+        if hi : i = p then
+          if hj : j = q then
+            (HomologicalComplex.singleObjXIsoOfEq (up ℤ) p V i hi).hom ≫
+              (HomologicalComplex.singleObjXIsoOfEq (up ℤ) q V j hj).inv
+          else 0
+        else 0
+    let f := cochainEdge ℚ E F (a 0 (-1))
+    let g := cochainEdge ℚ F G (a (-1) (-2))
+    let h := cochainEdge ℚ G H (a (-2) (-3))
+    let x := ((mappingModule ℚ E F).σ 0).hom (((mappingModule ℚ E F).σ 0).hom f)
+    let y := ((mappingModule ℚ F G).σ 0).hom (((mappingModule ℚ F G).σ 1).hom g)
+    let z := ((mappingModule ℚ G H).σ 2).hom (((mappingModule ℚ G H).σ 1).hom h)
+    let t := composeSimplex ℚ E F H (composeSimplex ℚ F G H z y) x
+    let v : Cochain E H (-3) := (simplexRead ℚ E H 3).hom t
+    ((HomologicalComplex.singleObjXIsoOfEq (up ℤ) 0 V 0 rfl).inv ≫
+      v.v 0 (-3) (by decide) ≫
+      (HomologicalComplex.singleObjXIsoOfEq (up ℤ) (-3) V (-3) rfl).hom).hom (1 : ℚ) = 1 := by
+  intro V E F G H a f g h x y z t v
+  unfold v t x y z f g h
+  rw [composeSimplex_assoc, composeSimplex_σ, composeSimplex_edgeTriangle,
+    composeSimplex_mixed, simplexRead_cochainEdge, simplexRead_cochainEdge, simplexRead_cochainEdge]
+  erw [Cochain.comp_v _ (a (-2) (-3)) _ 0 (-2) (-3) (by decide) (by decide),
+    Cochain.comp_v (a 0 (-1)) (a (-1) (-2)) _ 0 (-1) (-2) (by decide) (by decide)]
+  simp only [a, Cochain.mk_v, dite_true, Category.assoc, Iso.inv_hom_id_assoc,
+    Iso.inv_hom_id, Category.comp_id]
+  rfl
+
+end MappingSimplicialAssocSmoke
 
 section MappingProductSmoke
 open GLCFoundations GLCFoundations.Moore
@@ -6894,6 +6947,15 @@ expected = {
     "GLCFoundations.simplicialId",
     "GLCFoundations.simplicialComp_leftId",
     "GLCFoundations.simplicialComp_rightId",
+    "GLCFoundations.mappingChainsComp_assoc",
+    "GLCFoundations.simplicialComp_assoc",
+    "GLCFoundations.composeSimplex_assoc",
+    "GLCFoundations.mappingEnrichment",
+    "GLCFoundations.mappingEnrichment_hom",
+    "GLCFoundations.mappingEnrichment_id",
+    "GLCFoundations.mappingEnrichment_comp",
+    "GLCFoundations.composeSimplex_σ",
+    "GLCFoundations.composeSimplex_edgeTriangle",
     "GLCFoundations.dgCochainComp_ofHom",
     "GLCFoundations.splitFieldDgModel",
     "GLCFoundations.splitFieldDgInclusion",
