@@ -560,6 +560,35 @@ No dependency or toolchain upgrade is required for the former.
    map modulo chain homotopy and commutes with precomposition and
    postcomposition by chain maps. The regression detects the identity
    class of ℚ in degree zero by its action on cohomology.
+   [Kan fillers](GLCMappingKan.lean) prove Mathlib’s `SSet.KanComplex`
+   for the underlying simplicial set of every simplicial module over a
+   commutative ring. In particular, `mappingModule_kan` applies to the
+   inverse Dold–Kan mapping modules over a field. Given a horn missing
+   face k, start at zero. For i below k add sᵢ(xᵢ − dᵢy) in increasing
+   order, then for i above k add sᵢ₋₁(xᵢ − dᵢy) in decreasing order.
+   For each previously matched index j, collapsing the repeated pair
+   sends face j into itself. Horn compatibility then makes the
+   correction vanish on that face. The Yoneda
+   equivalence turns the resulting simplex into a map from Δ[n+1]
+   whose restriction equals the given horn map. For the rational mapping
+   module from degree 0 to degree −1 the audit fills Λ[2,0] with based
+   edges of scalars 1 and 2 on faces 1 and 2. Face 0 has scalar −1.
+   [Change of base to simplicial sets](GLCMappingSSet.lean) gives the
+   degreewise forgetful functor its lax monoidal structure. The tensor
+   comparison sends (x,y) to x ⊗ y and the unit picks 1. Mathlib’s
+   `TransportEnrichment` then gives the same mapping spaces with
+   cartesian composition. Each is Kan by the horn calculation.
+   The chain-map equivalence on vertices respects identities and
+   composition, giving `mappingSimplicialCategory` on the ordinary
+   category of cochain complexes. The audit applies `sHomComp` to
+   oppositely degenerate rational edges scaled by 2 and 3 and reads
+   the coefficient 6 on the normalized two-simplex.
+   The simplicial set `mappingNerve` is Mathlib’s `SimplicialNerve`
+   of this category. For any simplicial category, evaluation at the
+   unique object of the thickened point identifies nerve vertices
+   with objects. The inverse uses the identity on the constant object.
+   Thus the vertices of `mappingNerve` are precisely the complexes.
+   Proving that this nerve is a quasicategory remains open.
    [The normalized H₀ category](GLCMappingHZeroCategory.lean) uses these
    homology modules as its morphisms. Composition is bilinear and takes
    any two vertex representatives to the class of their composite chain
@@ -598,9 +627,38 @@ No dependency or toolchain upgrade is required for the former.
    category by the identity on normalized classes. The comparison sends
    a chain map to its homotopy class and the graded version at zero
    inserts the inverse zero-shift isomorphism.
-   These are algebraic comparisons. The identification with
-   simplicial-set homotopy groups, a nerve comparison and a stable
-   Ind universal property remain open.
+   [The inner two-horn construction](GLCInnerHorn.lean) uses only Mathlib’s simplicial
+   category and simplicial set APIs. For any simplicial category C,
+   `CoherentNerve.comparison` maps its ordinary nerve to its homotopy
+   coherent nerve. An ordinary diagram assigns the same composite to
+   every path with fixed endpoints. Every coherent edge comes from an
+   ordinary arrow because the thickened interval has a unique path
+   between ordered endpoints. For a map from Λ[2,1], naturality
+   identifies the common vertex of the two specified edges. The
+   comparison sends the corresponding composable pair to a triangle
+   with constant homotopy. Yoneda gives a map from Δ[2], and horn
+   extensionality verifies that its restriction is the original map.
+   The audit distinguishes the composite path through vertex 1 from
+   the direct path in the thickening of {0,1,2}. This construction
+   requires no Kan assumption.
+   [The homotopy category comparison](GLCMappingHo.lean) proves
+   `mappingHoEquivalence` from Mathlib’s `SSet.hoFunctor.obj (mappingNerve k)`
+   to the ordinary homotopy category of cochain complexes in a
+   k-linear preadditive category. On an edge it takes the corresponding
+   chain map to its homotopy class. The inclusion of the direct path
+   into the path through vertex 1 of a thickened triangle gives an
+   edge from the long side to the composite of the short sides.
+   Conversely, `CoherentNerve.withPath` builds a triangle by recording
+   when a flag of paths begins to contain vertex 1. Taking the second
+   short side to be the identity realizes the Moore edge criterion as
+   a relation in the nerve. Every path class admits a single-edge
+   representative. The audit checks that on the cone of a rational
+   identity map, the distinct identity and zero edges bound such a
+   triangle and have the same class.
+   Higher inner horn fillers for locally
+   Kan simplicial categories, the identification with simplicial-set
+   homotopy groups, a comparison with dg localization and a stable Ind
+   universal property remain open.
 2. **Start automorphic geometry in parallel, with the affine case.**
    Compare the intrinsic operator algebra and principal-open localization
    in AlgebraicAnalysis against the needed local input to D-modules.

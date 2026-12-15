@@ -34,11 +34,14 @@ import GLCAlexanderWhitneyGamma
 import Mathlib.Algebra.Homology.Double
 import GLCMappingMoore
 import GLCMappingHZero
+import GLCMappingKan
 import GLCMappingHZeroCategory
 import GLCMappingHOne
 import GLCMappingActions
 import GLCMappingProduct
 import GLCMappingGraded
+import GLCInnerHorn
+import GLCMappingHo
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -49,6 +52,7 @@ import GLCDgComplexes
 import GLCMappingChainsComp
 import GLCMappingSimplicialComp
 import GLCMappingSimplicialAssoc
+import GLCMappingSSet
 import GLCDgHZero
 import GLCDgStrictCone
 import GLCDgMappingCone
@@ -1636,12 +1640,87 @@ set_option warningAsError true
 #print axioms GLCFoundations.MappingGraded.comparison_map
 #print axioms GLCFoundations.MappingGraded.comparison_mappingClass
 #print axioms GLCFoundations.MappingGraded.comparison_shift_zero
+#print axioms GLCFoundations.CoherentNerve.strict
+#print axioms GLCFoundations.CoherentNerve.comparison
+#print axioms GLCFoundations.CoherentNerve.edge
+#print axioms GLCFoundations.CoherentNerve.triangle
+#print axioms GLCFoundations.CoherentNerve.triangle_faces
+#print axioms GLCFoundations.CoherentNerve.edgePoint
+#print axioms GLCFoundations.CoherentNerve.arrow
+#print axioms GLCFoundations.CoherentNerve.arrow_edge
+#print axioms GLCFoundations.CoherentNerve.edge_arrow
+#print axioms GLCFoundations.CoherentNerve.join
+#print axioms GLCFoundations.CoherentNerve.join_faces
+#print axioms GLCFoundations.CoherentNerve.join_edges
+#print axioms GLCFoundations.CoherentNerve.firstEdge
+#print axioms GLCFoundations.CoherentNerve.secondEdge
+#print axioms GLCFoundations.CoherentNerve.sharedVertex
+#print axioms GLCFoundations.CoherentNerve.fill
+#print axioms GLCFoundations.CoherentNerve.fill_restrict
+#print axioms GLCFoundations.CoherentNerve.fill_longEdge
+#print axioms GLCFoundations.CoherentNerve.innerTwo
+#print axioms GLCFoundations.CoherentNerve.edge_injective
+#print axioms GLCFoundations.CoherentNerve.hornOf
+#print axioms GLCFoundations.CoherentNerve.hornOf_edges
+#print axioms GLCFoundations.CoherentNerve.fill_hornOf
+#print axioms GLCFoundations.CoherentNerve.trianglePath
+#print axioms GLCFoundations.CoherentNerve.short01
+#print axioms GLCFoundations.CoherentNerve.short12
+#print axioms GLCFoundations.CoherentNerve.long02
+#print axioms GLCFoundations.CoherentNerve.trianglePath_src
+#print axioms GLCFoundations.CoherentNerve.trianglePath_tgt
+#print axioms GLCFoundations.CoherentNerve.trunc
+#print axioms GLCFoundations.CoherentNerve.Vert
+#print axioms GLCFoundations.CoherentNerve.readObj
+#print axioms GLCFoundations.CoherentNerve.read
+#print axioms GLCFoundations.CoherentNerve.read_id
+#print axioms GLCFoundations.CoherentNerve.read01
+#print axioms GLCFoundations.CoherentNerve.read12
+#print axioms GLCFoundations.CoherentNerve.read02
+#print axioms GLCFoundations.CoherentNerve.relation
+#print axioms GLCFoundations.CoherentNerve.lift
+#print axioms GLCFoundations.CoherentNerve.quotient
+#print axioms GLCFoundations.CoherentNerve.vertex
+#print axioms GLCFoundations.CoherentNerve.qedge
+#print axioms GLCFoundations.CoherentNerve.read_qedge
+#print axioms GLCFoundations.CoherentNerve.obj
+#print axioms GLCFoundations.CoherentNerve.gen
+#print axioms GLCFoundations.CoherentNerve.lift_gen
+#print axioms GLCFoundations.homotopy_iff_mappingEdge
+#print axioms GLCFoundations.mappingHo
+#print axioms GLCFoundations.mappingHo_gen
+#print axioms GLCFoundations.CoherentNerve.withPath
+#print axioms GLCFoundations.CoherentNerve.withPath_faces
+#print axioms GLCFoundations.CoherentNerve.gen_id
+#print axioms GLCFoundations.CoherentNerve.gen_triangle
+#print axioms GLCFoundations.CoherentNerve.gen_comp
+#print axioms GLCFoundations.CoherentNerve.gen_eq
+#print axioms GLCFoundations.CoherentNerve.gen_surjective
+#print axioms GLCFoundations.CoherentNerve.obj_surjective
+#print axioms GLCFoundations.mappingGen_eq_iff
+#print axioms GLCFoundations.mappingHo_full
+#print axioms GLCFoundations.mappingHo_faithful
+#print axioms GLCFoundations.mappingHo_essSurj
+#print axioms GLCFoundations.mappingHo_isEquivalence
+#print axioms GLCFoundations.mappingHoEquivalence
 #print axioms GLCFoundations.fieldMappingSimplices
 #print axioms GLCFoundations.fieldMapping_vertex_boundary
 #print axioms GLCFoundations.fieldMappingEdgeScalar
 #print axioms GLCFoundations.fieldMappingEdgeScalar_surjective
 #print axioms GLCFoundations.fieldMappingEdgeScalar_eq_iff
 #print axioms GLCFoundations.fieldMapping_exists_nonboundary_edge
+#print axioms GLCFoundations.SimplicialModule.underlying
+#print axioms GLCFoundations.SimplicialModule.Compatible
+#print axioms GLCFoundations.SimplicialModule.fill
+#print axioms GLCFoundations.SimplicialModule.fill_face
+#print axioms GLCFoundations.SimplicialModule.hornFaces
+#print axioms GLCFoundations.SimplicialModule.hornFaces_compatible
+#print axioms GLCFoundations.SimplicialModule.extension
+#print axioms GLCFoundations.SimplicialModule.extension_restrict
+#print axioms GLCFoundations.SimplicialModule.kan
+#print axioms GLCFoundations.SimplicialModule.hornFaces_restrict
+#print axioms GLCFoundations.SimplicialModule.outerZeroFace
+#print axioms GLCFoundations.mappingModule_kan
 #print axioms GLCFoundations.diskMappingSimplices
 #print axioms GLCFoundations.diskMapping_normalization_isZero
 #print axioms GLCFoundations.evalFreeMap
@@ -1808,6 +1887,27 @@ set_option warningAsError true
 #print axioms GLCFoundations.mappingEnrichment_comp
 #print axioms GLCFoundations.composeSimplex_σ
 #print axioms GLCFoundations.composeSimplex_edgeTriangle
+#print axioms GLCFoundations.SimplicialModule.forgetToSSet
+#print axioms GLCFoundations.SimplicialModule.tensorPair
+#print axioms GLCFoundations.SimplicialModule.scalarOne
+#print axioms GLCFoundations.SimplicialModule.forgetToSSetLax
+#print axioms GLCFoundations.SimplicialModule.forgetToSSet_tensor
+#print axioms GLCFoundations.SimplicialModule.forgetToSSet_unit
+#print axioms GLCFoundations.mappingSSetEnrichment
+#print axioms GLCFoundations.mappingSSetEnrichment_hom
+#print axioms GLCFoundations.mappingSSetEnrichment_kan
+#print axioms GLCFoundations.mappingSSetEnrichment_comp
+#print axioms GLCFoundations.mappingSSetEnrichment_id
+#print axioms GLCFoundations.mappingUnitEquiv
+#print axioms GLCFoundations.mappingUnitEquiv_vertex
+#print axioms GLCFoundations.mappingUnitEquiv_id
+#print axioms GLCFoundations.mappingUnitEquiv_comp
+#print axioms GLCFoundations.mappingSimplicialCategory
+#print axioms GLCFoundations.mappingSimplicialCategory_kan
+#print axioms GLCFoundations.mappingSimplicialCategory_vertex
+#print axioms GLCFoundations.mappingNerve
+#print axioms GLCFoundations.simplicialNerveVertices
+#print axioms GLCFoundations.mappingNerveVertices
 #print axioms GLCFoundations.dgCochainComp_ofHom
 #print axioms GLCFoundations.splitFieldDgModel
 #print axioms GLCFoundations.splitFieldDgInclusion
@@ -1999,6 +2099,53 @@ example :
   exact one_ne_zero hs
 
 end MooreSmoke
+
+section MappingKanSmoke
+open GLCFoundations GLCFoundations.Moore GLCFoundations.SimplicialModule Simplicial
+
+example : SSet.KanComplex (underlying (fieldMappingSimplices ℚ)) :=
+  mappingModule_kan ℚ _ _
+
+-- Restrict a triangle to the outer horn with edges of scalars 1 and 2.
+-- Apply the actual extension and test the sign on its missing edge.
+example :
+    let X := fieldMappingSimplices ℚ
+    ∃ (e : basedEdges X) (a : (Λ[2, 0] : SSet) ⟶ underlying X),
+      fieldMappingEdgeScalar ℚ e = 1 ∧
+      hornFaces X 0 a 1 = e.val ∧ hornFaces X 0 a 2 = e.val + e.val ∧
+      (X.δ 0).hom (SSet.yonedaEquiv (extension X 0 a)) = (-e).val ∧
+      fieldMappingEdgeScalar ℚ (-e) = -1 := by
+  intro X
+  obtain ⟨e, he⟩ := fieldMappingEdgeScalar_surjective ℚ 1
+  let t : X _⦋2⦌ := (X.σ 1).hom (e.val + e.val) - (X.σ 0).hom e.val
+  let a : (Λ[2, 0] : SSet) ⟶ underlying X := Λ[2, 0].ι ≫ SSet.yonedaEquiv.symm t
+  have h₁ : hornFaces X 0 a 1 = e.val := by
+    unfold a t
+    rw [hornFaces_restrict _ _ _ _ (by decide), map_sub]
+    have h : (X.δ 1).hom ((X.σ 1).hom (e.val + e.val)) = e.val + e.val :=
+      congrArg (fun f => ModuleCat.Hom.hom f (e.val + e.val))
+        (X.δ_comp_σ_self (i := (1 : Fin 2)))
+    have h' : (X.δ 1).hom ((X.σ 0).hom e.val) = e.val :=
+      congrArg (fun f => ModuleCat.Hom.hom f e.val) (X.δ_comp_σ_succ (i := (0 : Fin 2)))
+    rw [h, h', add_sub_cancel_right]
+  have h₂ : hornFaces X 0 a 2 = e.val + e.val := by
+    unfold a t
+    rw [hornFaces_restrict _ _ _ _ (by decide), map_sub]
+    have h : (X.δ 2).hom ((X.σ 1).hom (e.val + e.val)) = e.val + e.val :=
+      congrArg (fun f => ModuleCat.Hom.hom f (e.val + e.val))
+        (X.δ_comp_σ_succ (i := (1 : Fin 2)))
+    have h' : (X.δ 2).hom ((X.σ 0).hom e.val) = (X.σ 0).hom ((X.δ 1).hom e.val) :=
+      congrArg (fun f => ModuleCat.Hom.hom f e.val)
+        (X.δ_comp_σ_of_gt (i := (1 : Fin 2)) (j := (0 : Fin 1)) (by decide))
+    rw [h, h', show (X.δ 1).hom e.val = 0 from e.property.2, map_zero, sub_zero]
+  refine ⟨e, a, he, h₁, h₂, ?_, by rw [map_neg, he]⟩
+  rw [extension, Equiv.apply_symm_apply, outerZeroFace, h₁, h₂, map_add,
+    show (X.δ 0).hom e.val = 0 from e.property.1, zero_add (0 : X _⦋0⦌), map_zero,
+    zero_add (_ : X _⦋1⦌)]
+  change e.val - (e.val + e.val) = -e.val
+  rw [← sub_sub, sub_self, zero_sub]
+
+end MappingKanSmoke
 
 section MappingHZeroSmoke
 open GLCFoundations GLCFoundations.Moore
@@ -2526,6 +2673,55 @@ example :
 
 end MappingSimplicialAssocSmoke
 
+noncomputable section MappingSSetSmoke
+open GLCFoundations CochainComplex.HomComplex ComplexShape Simplicial
+
+local instance : SimplicialCategory (CochainComplex (ModuleCat.{0} ℚ) ℤ) :=
+  mappingSimplicialCategory ℚ
+
+example (E F : CochainComplex (ModuleCat.{0} ℚ) ℤ) :
+    SSet.KanComplex (SimplicialCategory.sHom E F) :=
+  mappingSimplicialCategory_kan ℚ E F
+
+example (E : CochainComplex (ModuleCat.{0} ℚ) ℤ) :
+    (mappingNerveVertices ℚ) ((mappingNerveVertices ℚ).symm E) = E :=
+  (mappingNerveVertices ℚ).apply_symm_apply E
+
+-- Compose two actual simplices in the cartesian product, in earlier-arrow-first
+-- order. The mixed cut of the result sends the generator to 6.
+example :
+    let V := ModuleCat.of ℚ ℚ
+    let E := singleAt V 0
+    let F := singleAt V (-1)
+    let G := singleAt V (-2)
+    let g : Cochain F G (-1) := Cochain.mk fun i j _ =>
+      if hi : i = -1 then
+        if hj : j = -2 then
+          (HomologicalComplex.singleObjXIsoOfEq (up ℤ) (-1) V i hi).hom ≫
+            (HomologicalComplex.singleObjXIsoOfEq (up ℤ) (-2) V j hj).inv
+        else 0
+      else 0
+    let x := ((mappingModule ℚ E F).σ 0).hom (cochainEdge ℚ E F ((2 : ℚ) • witness V))
+    let y := ((mappingModule ℚ F G).σ 1).hom (cochainEdge ℚ F G ((3 : ℚ) • g))
+    let t := (SimplicialCategory.sHomComp E F G).app (Opposite.op ⦋2⦌) (x, y)
+    let v : Cochain E G (-2) := (simplexRead ℚ E G 2).hom t
+    ((HomologicalComplex.singleObjXIsoOfEq (up ℤ) 0 V 0 rfl).inv ≫
+      v.v 0 (-2) (by decide) ≫
+      (HomologicalComplex.singleObjXIsoOfEq (up ℤ) (-2) V (-2) rfl).hom).hom (1 : ℚ) = 6 := by
+  intro V E F G g x y t v
+  unfold v t x y
+  erw [mappingSSetEnrichment_comp ℚ E F G]
+  rw [composeSimplex_mixed, simplexRead_cochainEdge, simplexRead_cochainEdge,
+    Cochain.smul_comp, Cochain.comp_smul, Cochain.smul_v, Cochain.smul_v,
+    Linear.smul_comp, Linear.smul_comp, Linear.comp_smul, Linear.comp_smul,
+    Cochain.comp_v (witness V) g _ 0 (-1) (-2) (by decide) (by decide)]
+  simp only [g, witness, Cochain.mk_v, dite_true, Category.assoc, Iso.inv_hom_id_assoc,
+    Iso.inv_hom_id, Category.comp_id]
+  change (2 : ℚ) * (3 * 1) = 6
+  norm_num
+
+end MappingSSetSmoke
+
 section MappingProductSmoke
 open GLCFoundations GLCFoundations.Moore
 
@@ -2578,6 +2774,77 @@ example :
   decide
 
 end MappingGradedSmoke
+
+section InnerHornSmoke
+open GLCFoundations.CoherentNerve Simplicial
+
+-- In the thickening the two paths have the same endpoints. The
+-- composite contains the intermediate vertex, the direct path omits it.
+example :
+    let C := SimplicialThickening (Fin 3)
+    let x : C := (0 : Fin 3)
+    let y : C := (1 : Fin 3)
+    let z : C := (2 : Fin 3)
+    let direct (i j : C) (h : i ≤ j) : i ⟶ j :=
+      { I := {i, j}
+        left_le := by rintro t ht; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ht
+                      rcases ht with rfl | rfl <;> first | exact le_rfl | exact h
+        le_right := by rintro t ht; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ht
+                       rcases ht with rfl | rfl <;> first | exact le_rfl | exact h }
+    let f := direct x y (by decide)
+    let g := direct y z (by decide)
+    let h := direct x z (by decide)
+    let a := hornOf f g
+    let t := SSet.yonedaEquiv (fill a)
+    Λ[2, 1].ι ≫ fill a = a ∧
+      (SimplicialNerve C).δ 1 t = edge (f ≫ g) ∧
+      (SimplicialNerve C).δ 1 t ≠ edge h := by
+  intro C x y z direct f g h a t
+  refine ⟨fill_restrict a, ?_⟩
+  unfold t a
+  rw [fill_hornOf, (triangle_faces f g).2.2]
+  refine ⟨rfl, fun e => ?_⟩
+  have p : f ≫ g = h := edge_injective e
+  have hm : y ∈ (f ≫ g).I := Or.inl f.right
+  rw [p] at hm
+  exact (by decide : (1 : Fin 3) ∉ ({0, 2} : Set (Fin 3))) hm
+
+end InnerHornSmoke
+
+section MappingHoSmoke
+open GLCFoundations GLCFoundations.CoherentNerve CochainComplex Simplicial SimplicialCategory CategoryTheory.Limits
+
+-- The cone of the identity has distinct zero and identity chain maps.
+-- An actual triangle with identity side identifies them in hoFunctor.
+example :
+    letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let T := mappingCone (𝟙 W)
+    let z : T ⟶ T := 0
+    let S := mappingNerve (A := ModuleCat.{0} ℚ) ℚ
+    edge (𝟙 T) ≠ edge z ∧
+      (∃ a : S _⦋2⦌, S.δ 2 a = edge z ∧ S.δ 0 a = edge (𝟙 T) ∧ S.δ 1 a = edge (𝟙 T)) ∧
+      gen (𝟙 T) = gen z ∧
+      (mappingHoEquivalence (A := ModuleCat.{0} ℚ) ℚ).functor.map (gen (𝟙 T)) = 0 := by
+  letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+  intro W T z S
+  have ht : Homotopy (𝟙 T) z := mappingCone.homotopyToZeroOfId W
+  obtain ⟨e, h₁, h₀⟩ := (homotopy_iff_mappingEdge ℚ (𝟙 T) z).mp ⟨ht⟩
+  have he : (sHom T T).δ 0 e = homEquiv' T T (z ≫ 𝟙 T) := by rw [Category.comp_id, h₀]
+  have hg := (mappingGen_eq_iff ℚ (𝟙 T) z).mpr ⟨ht⟩
+  refine ⟨?_, ⟨_, withPath_faces z (𝟙 T) e he (𝟙 T) h₁⟩, hg, ?_⟩
+  · intro h
+    have hid : 𝟙 T = 0 := edge_injective h
+    have hz : 𝟙 (W.X 0) = 0 := by
+      have h0 : 𝟙 (T.X 0) = 0 := congrArg (fun f => f.f 0) hid
+      rw [← mappingCone.inr_f_snd_v (𝟙 W) 0,
+        ← Category.comp_id ((mappingCone.inr (𝟙 W)).f 0), h0, comp_zero, zero_comp]
+    exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun f => f.hom (1 : ℚ)) hz)
+  · change (mappingHo (A := ModuleCat.{0} ℚ) ℚ).map (gen (𝟙 T)) = 0
+    rw [hg, mappingHo_gen]
+    exact Functor.map_zero (HomotopyCategory.quotient (ModuleCat ℚ) (ComplexShape.up ℤ)) T T
+
+end MappingHoSmoke
 
 section AffineStalkSmoke
 open GLCAffineLineStalk ModuleCat AlgebraicGeometry
@@ -7349,12 +7616,87 @@ expected = {
     "GLCFoundations.MappingGraded.comparison_map",
     "GLCFoundations.MappingGraded.comparison_mappingClass",
     "GLCFoundations.MappingGraded.comparison_shift_zero",
+    "GLCFoundations.CoherentNerve.strict",
+    "GLCFoundations.CoherentNerve.comparison",
+    "GLCFoundations.CoherentNerve.edge",
+    "GLCFoundations.CoherentNerve.triangle",
+    "GLCFoundations.CoherentNerve.triangle_faces",
+    "GLCFoundations.CoherentNerve.edgePoint",
+    "GLCFoundations.CoherentNerve.arrow",
+    "GLCFoundations.CoherentNerve.arrow_edge",
+    "GLCFoundations.CoherentNerve.edge_arrow",
+    "GLCFoundations.CoherentNerve.join",
+    "GLCFoundations.CoherentNerve.join_faces",
+    "GLCFoundations.CoherentNerve.join_edges",
+    "GLCFoundations.CoherentNerve.firstEdge",
+    "GLCFoundations.CoherentNerve.secondEdge",
+    "GLCFoundations.CoherentNerve.sharedVertex",
+    "GLCFoundations.CoherentNerve.fill",
+    "GLCFoundations.CoherentNerve.fill_restrict",
+    "GLCFoundations.CoherentNerve.fill_longEdge",
+    "GLCFoundations.CoherentNerve.innerTwo",
+    "GLCFoundations.CoherentNerve.edge_injective",
+    "GLCFoundations.CoherentNerve.hornOf",
+    "GLCFoundations.CoherentNerve.hornOf_edges",
+    "GLCFoundations.CoherentNerve.fill_hornOf",
+    "GLCFoundations.CoherentNerve.trianglePath",
+    "GLCFoundations.CoherentNerve.short01",
+    "GLCFoundations.CoherentNerve.short12",
+    "GLCFoundations.CoherentNerve.long02",
+    "GLCFoundations.CoherentNerve.trianglePath_src",
+    "GLCFoundations.CoherentNerve.trianglePath_tgt",
+    "GLCFoundations.CoherentNerve.trunc",
+    "GLCFoundations.CoherentNerve.Vert",
+    "GLCFoundations.CoherentNerve.readObj",
+    "GLCFoundations.CoherentNerve.read",
+    "GLCFoundations.CoherentNerve.read_id",
+    "GLCFoundations.CoherentNerve.read01",
+    "GLCFoundations.CoherentNerve.read12",
+    "GLCFoundations.CoherentNerve.read02",
+    "GLCFoundations.CoherentNerve.relation",
+    "GLCFoundations.CoherentNerve.lift",
+    "GLCFoundations.CoherentNerve.quotient",
+    "GLCFoundations.CoherentNerve.vertex",
+    "GLCFoundations.CoherentNerve.qedge",
+    "GLCFoundations.CoherentNerve.read_qedge",
+    "GLCFoundations.CoherentNerve.obj",
+    "GLCFoundations.CoherentNerve.gen",
+    "GLCFoundations.CoherentNerve.lift_gen",
+    "GLCFoundations.homotopy_iff_mappingEdge",
+    "GLCFoundations.mappingHo",
+    "GLCFoundations.mappingHo_gen",
+    "GLCFoundations.CoherentNerve.withPath",
+    "GLCFoundations.CoherentNerve.withPath_faces",
+    "GLCFoundations.CoherentNerve.gen_id",
+    "GLCFoundations.CoherentNerve.gen_triangle",
+    "GLCFoundations.CoherentNerve.gen_comp",
+    "GLCFoundations.CoherentNerve.gen_eq",
+    "GLCFoundations.CoherentNerve.gen_surjective",
+    "GLCFoundations.CoherentNerve.obj_surjective",
+    "GLCFoundations.mappingGen_eq_iff",
+    "GLCFoundations.mappingHo_full",
+    "GLCFoundations.mappingHo_faithful",
+    "GLCFoundations.mappingHo_essSurj",
+    "GLCFoundations.mappingHo_isEquivalence",
+    "GLCFoundations.mappingHoEquivalence",
     "GLCFoundations.fieldMappingSimplices",
     "GLCFoundations.fieldMapping_vertex_boundary",
     "GLCFoundations.fieldMappingEdgeScalar",
     "GLCFoundations.fieldMappingEdgeScalar_surjective",
     "GLCFoundations.fieldMappingEdgeScalar_eq_iff",
     "GLCFoundations.fieldMapping_exists_nonboundary_edge",
+    "GLCFoundations.SimplicialModule.underlying",
+    "GLCFoundations.SimplicialModule.Compatible",
+    "GLCFoundations.SimplicialModule.fill",
+    "GLCFoundations.SimplicialModule.fill_face",
+    "GLCFoundations.SimplicialModule.hornFaces",
+    "GLCFoundations.SimplicialModule.hornFaces_compatible",
+    "GLCFoundations.SimplicialModule.extension",
+    "GLCFoundations.SimplicialModule.extension_restrict",
+    "GLCFoundations.SimplicialModule.kan",
+    "GLCFoundations.SimplicialModule.hornFaces_restrict",
+    "GLCFoundations.SimplicialModule.outerZeroFace",
+    "GLCFoundations.mappingModule_kan",
     "GLCFoundations.diskMappingSimplices",
     "GLCFoundations.diskMapping_normalization_isZero",
     "GLCFoundations.evalFreeMap",
@@ -7521,6 +7863,27 @@ expected = {
     "GLCFoundations.mappingEnrichment_comp",
     "GLCFoundations.composeSimplex_σ",
     "GLCFoundations.composeSimplex_edgeTriangle",
+    "GLCFoundations.SimplicialModule.forgetToSSet",
+    "GLCFoundations.SimplicialModule.tensorPair",
+    "GLCFoundations.SimplicialModule.scalarOne",
+    "GLCFoundations.SimplicialModule.forgetToSSetLax",
+    "GLCFoundations.SimplicialModule.forgetToSSet_tensor",
+    "GLCFoundations.SimplicialModule.forgetToSSet_unit",
+    "GLCFoundations.mappingSSetEnrichment",
+    "GLCFoundations.mappingSSetEnrichment_hom",
+    "GLCFoundations.mappingSSetEnrichment_kan",
+    "GLCFoundations.mappingSSetEnrichment_comp",
+    "GLCFoundations.mappingSSetEnrichment_id",
+    "GLCFoundations.mappingUnitEquiv",
+    "GLCFoundations.mappingUnitEquiv_vertex",
+    "GLCFoundations.mappingUnitEquiv_id",
+    "GLCFoundations.mappingUnitEquiv_comp",
+    "GLCFoundations.mappingSimplicialCategory",
+    "GLCFoundations.mappingSimplicialCategory_kan",
+    "GLCFoundations.mappingSimplicialCategory_vertex",
+    "GLCFoundations.mappingNerve",
+    "GLCFoundations.simplicialNerveVertices",
+    "GLCFoundations.mappingNerveVertices",
     "GLCFoundations.dgCochainComp_ofHom",
     "GLCFoundations.splitFieldDgModel",
     "GLCFoundations.splitFieldDgInclusion",
