@@ -469,6 +469,14 @@ No dependency or toolchain upgrade is required for the former.
    when either degree is zero. The rational regression chooses based
    edges for two successive shifts of ℚ[0] and proves their classes
    have nonzero product in H₂.
+   [The graded category](GLCMappingGraded.lean) packages these modules and
+   products with their unit and associativity laws. An arrow of degree n
+   followed by one of degree m has degree m + n. The ordinary category
+   of homogeneous arrows remembers degrees even on zero maps. Its
+   degree-zero subcategory is linearly equivalent to the existing H₀
+   category by the identity on normalized classes. The comparison sends
+   a chain map to its homotopy class and the graded version at zero
+   inserts the inverse zero-shift isomorphism.
    These are algebraic comparisons. The identification with
    simplicial-set homotopy groups, coherent composition, a nerve comparison
    and a stable Ind universal property remain open.

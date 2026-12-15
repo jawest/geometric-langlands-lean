@@ -29,6 +29,7 @@ import GLCMappingHZeroCategory
 import GLCMappingHOne
 import GLCMappingActions
 import GLCMappingProduct
+import GLCMappingGraded
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -1273,6 +1274,34 @@ set_option warningAsError true
 #print axioms GLCFoundations.normalizedProduct_zero_left
 #print axioms GLCFoundations.normalizedProduct_id
 #print axioms GLCFoundations.normalizedId_product
+#print axioms GLCFoundations.NatGradedCategory
+#print axioms GLCFoundations.NatGradedCategory.Homogeneous
+#print axioms GLCFoundations.NatGradedCategory.DegreeZero
+#print axioms GLCFoundations.NatGradedCategory.homogeneousCategory
+#print axioms GLCFoundations.NatGradedCategory.degree
+#print axioms GLCFoundations.NatGradedCategory.degree_comp
+#print axioms GLCFoundations.NatGradedCategory.arrow
+#print axioms GLCFoundations.NatGradedCategory.degree_arrow
+#print axioms GLCFoundations.NatGradedCategory.degree_id
+#print axioms GLCFoundations.NatGradedCategory.arrow_comp
+#print axioms GLCFoundations.NatGradedCategory.zeroCategory
+#print axioms GLCFoundations.NatGradedCategory.zeroPreadditive
+#print axioms GLCFoundations.NatGradedCategory.zeroLinear
+#print axioms GLCFoundations.NatGradedCategory.inclusion
+#print axioms GLCFoundations.NatGradedCategory.inclusion_faithful
+#print axioms GLCFoundations.NatGradedCategory.in_image_iff
+#print axioms GLCFoundations.mappingGraded
+#print axioms GLCFoundations.MappingGraded.toHZero
+#print axioms GLCFoundations.MappingGraded.toHZero_additive
+#print axioms GLCFoundations.MappingGraded.toHZero_linear
+#print axioms GLCFoundations.MappingGraded.toHZero_full
+#print axioms GLCFoundations.MappingGraded.toHZero_faithful
+#print axioms GLCFoundations.MappingGraded.toHZero_essSurj
+#print axioms GLCFoundations.MappingGraded.toHZero_isEquivalence
+#print axioms GLCFoundations.MappingGraded.hZeroEquivalence
+#print axioms GLCFoundations.MappingGraded.comparison_map
+#print axioms GLCFoundations.MappingGraded.comparison_mappingClass
+#print axioms GLCFoundations.MappingGraded.comparison_shift_zero
 #print axioms GLCFoundations.fieldMappingSimplices
 #print axioms GLCFoundations.fieldMapping_vertex_boundary
 #print axioms GLCFoundations.fieldMappingEdgeScalar
@@ -1746,6 +1775,36 @@ example :
   exact identityVertexSmoke.1.trans hid
 
 end MappingProductSmoke
+
+section MappingGradedSmoke
+open GLCFoundations
+
+local notation "D" => mappingGraded ℚ (ModuleCat ℚ)
+local notation "T" => MappingGraded.toHZero ℚ (ModuleCat ℚ)
+local notation "U" => unitComplex ℚ
+
+-- The new composition and unit give the expected scalar in the old category.
+example :
+    let X : (D).DegreeZero := ⟨U⟩
+    (T).map (((2 : ℚ) • 𝟙 X) ≫ ((3 : ℚ) • 𝟙 X)) = (6 : ℚ) • 𝟙 ((T).obj X) := by
+  intro X
+  rw [Functor.map_comp, Functor.map_smul, Functor.map_smul, (T).map_id,
+    Linear.smul_comp, Category.id_comp, smul_smul]
+  norm_num
+
+-- Even zero homogeneous arrows keep their tags. Two degree-one zero maps
+-- compose to an arrow outside the degree-zero subcategory.
+example :
+    let X : (D).DegreeZero := ⟨U⟩
+    let Y := (D).inclusion.obj X
+    let z := (D).arrow Y Y 1 0
+    ¬ ∃ f : X ⟶ X, (D).inclusion.map f = z ≫ z := by
+  intro X Y z
+  rw [(D).in_image_iff, (D).degree_comp]
+  change ¬ (1 : ℕ) + 1 = 0
+  decide
+
+end MappingGradedSmoke
 
 section AffineStalkSmoke
 open GLCAffineLineStalk ModuleCat AlgebraicGeometry
@@ -5787,6 +5846,34 @@ expected = {
     "GLCFoundations.normalizedProduct_zero_left",
     "GLCFoundations.normalizedProduct_id",
     "GLCFoundations.normalizedId_product",
+    "GLCFoundations.NatGradedCategory",
+    "GLCFoundations.NatGradedCategory.Homogeneous",
+    "GLCFoundations.NatGradedCategory.DegreeZero",
+    "GLCFoundations.NatGradedCategory.homogeneousCategory",
+    "GLCFoundations.NatGradedCategory.degree",
+    "GLCFoundations.NatGradedCategory.degree_comp",
+    "GLCFoundations.NatGradedCategory.arrow",
+    "GLCFoundations.NatGradedCategory.degree_arrow",
+    "GLCFoundations.NatGradedCategory.degree_id",
+    "GLCFoundations.NatGradedCategory.arrow_comp",
+    "GLCFoundations.NatGradedCategory.zeroCategory",
+    "GLCFoundations.NatGradedCategory.zeroPreadditive",
+    "GLCFoundations.NatGradedCategory.zeroLinear",
+    "GLCFoundations.NatGradedCategory.inclusion",
+    "GLCFoundations.NatGradedCategory.inclusion_faithful",
+    "GLCFoundations.NatGradedCategory.in_image_iff",
+    "GLCFoundations.mappingGraded",
+    "GLCFoundations.MappingGraded.toHZero",
+    "GLCFoundations.MappingGraded.toHZero_additive",
+    "GLCFoundations.MappingGraded.toHZero_linear",
+    "GLCFoundations.MappingGraded.toHZero_full",
+    "GLCFoundations.MappingGraded.toHZero_faithful",
+    "GLCFoundations.MappingGraded.toHZero_essSurj",
+    "GLCFoundations.MappingGraded.toHZero_isEquivalence",
+    "GLCFoundations.MappingGraded.hZeroEquivalence",
+    "GLCFoundations.MappingGraded.comparison_map",
+    "GLCFoundations.MappingGraded.comparison_mappingClass",
+    "GLCFoundations.MappingGraded.comparison_shift_zero",
     "GLCFoundations.fieldMappingSimplices",
     "GLCFoundations.fieldMapping_vertex_boundary",
     "GLCFoundations.fieldMappingEdgeScalar",
