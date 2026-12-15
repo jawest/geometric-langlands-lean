@@ -669,16 +669,18 @@ No dependency or toolchain upgrade is required for the former.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
    the two actual projection pullbacks by transporting the existing
    linear transition. On fractions it applies that map to the numerator.
-   This supplies the transition on the double overlap; we have not yet
-   checked its sheaf-level cocycle on the triple overlap.
    [The triple overlap](GLCAffineTripleOverlap.lean) is identified with the
    actual iterated fiber product. Its three pair projections are given by
    insertion of the unit in the missing tensor slot, and their component
    identities are checked as scheme morphisms.
    [The triple-overlap sheaf transitions](GLCAffineTripleSheaf.lean)
    identify the endpoints of all three pullbacks using those identities.
-   The direct route and the route through the middle sheaf now lie in the
-   same Hom set. Their equality, the sheaf cocycle law, remains open.
+   [The associated-sheaf Čech cocycle](GLCAffineCechSheafCocycle.lean)
+   proves that the transitions on faces 12 and 23 compose to the transition
+   on face 13 as isomorphisms of sheaves. The proof uses the three shared
+   endpoint isomorphisms to reduce the equality to the normalized triangle.
+   This establishes the cocycle for a given coaction datum on the affine
+   triple overlap. Global effectiveness of sheaf descent remains separate.
    [The triple-overlap scalar models](GLCAffineTripleScalar.lean)
    identify each of those endpoint pullbacks with its corresponding tensor
    extension. The three copies of the triple ring have the same underlying

@@ -137,6 +137,7 @@ import GLCAffineCechSheafLift13
 import GLCAffineCechFirstEndpoint
 import GLCAffineCechMiddleEndpoint
 import GLCAffineCechSheafLift23
+import GLCAffineCechSheafCocycle
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -527,6 +528,7 @@ set_option warningAsError true
 #print axioms GLCAffineCechSheafLift23.rightCancel
 #print axioms GLCAffineCechSheafLift23.module_conjugate
 #print axioms GLCAffineCechSheafLift23.transition_normalized
+#print axioms GLCAffineTripleSheaf.cocycle
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -4090,6 +4092,12 @@ example :
       (SHF).mapIso (GLCAffineCechSheafLift13.leftCancel ℤ ℚ SHT) :
         (pull (endpoint ℤ ℚ .first)).obj (tilde SHT) ≅ tilde (directModule ℤ ℚ SHT .first)) :=
   GLCAffineCechFirstEndpoint.shared_first ℤ ℚ SHT
+
+-- Test the actual pullback isomorphisms on the canonical rank-two datum.
+open GLCAffineTripleSheaf
+example :
+    transition₁₂ ℤ ℚ SHT SHD ≪≫ transition₂₃ ℤ ℚ SHT SHD = transition₁₃ ℤ ℚ SHT SHD :=
+  GLCAffineTripleSheaf.cocycle ℤ ℚ SHT SHD
 end NormalizedSheafTriangleSmoke
 
 section MiddleEndpointSmoke
@@ -5193,6 +5201,7 @@ expected = {
     "GLCAffineCechSheafLift23.rightCancel",
     "GLCAffineCechSheafLift23.module_conjugate",
     "GLCAffineCechSheafLift23.transition_normalized",
+    "GLCAffineTripleSheaf.cocycle",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
