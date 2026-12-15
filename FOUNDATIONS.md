@@ -843,6 +843,19 @@ No dependency or toolchain upgrade is required for the former.
    B → C and I ↪ C. Transporting the tautological transition of this
    fiber product recovers the supplied isomorphism from the second
    pullback to the first.
+   [Compatible morphisms](GLCAffineSpecMorphisms.lean) are scheme maps
+   over Spec B whose two base changes commute with the supplied
+   transitions. This square holds exactly when the contravariant map
+   on coordinates preserves the coaction. The
+   [category of presented affine descent data](GLCAffineSpecDescent.lean)
+   uses these maps and the geometric diagonal and cocycle equations.
+   Recognition and realization are inverse up to natural isomorphism
+   without flatness. Each arrow restricts on coordinates to a map of
+   the equalizers, and the geometric recovery is natural under flatness.
+   For faithfully flat B over A this category is equivalent to the
+   opposite of the category of commutative A-algebras. The inverse
+   counit recovers the same fiber product comparison. This statement
+   is confined to the specified affine presentations.
    [Evaluation pairings](GLCAffinePairing.lean)
    extend across the actual tensor and unit comparisons. Compatible
    pairings of two specified base modules descend, and faithful flatness

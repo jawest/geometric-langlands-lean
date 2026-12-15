@@ -92,6 +92,7 @@ import GLCAffineCechAlgebraConverse
 import GLCAffineSpecRecognition
 import GLCAffineSpecBraid
 import GLCAffineSpecEffectivity
+import GLCAffineSpecDescent
 import GLCAffinePairing
 import GLCAffineFiniteProjective
 import GLCFaithfulContraction
@@ -1042,6 +1043,45 @@ set_option warningAsError true
 #print axioms GLCAffineSpecEffectivity.comparisonIso_fst
 #print axioms GLCAffineSpecEffectivity.comparisonIso_snd
 #print axioms GLCAffineSpecEffectivity.comparisonIso_induced
+#print axioms GLCAffineSpecDescent.changeBase
+#print axioms GLCAffineSpecDescent.changeBase_fst
+#print axioms GLCAffineSpecDescent.changeBase_snd
+#print axioms GLCAffineSpecDescent.changeBase_id
+#print axioms GLCAffineSpecDescent.changeBase_comp
+#print axioms GLCAffineSpecDescent.Compatible
+#print axioms GLCAffineSpecDescent.spec_over
+#print axioms GLCAffineSpecDescent.onRings
+#print axioms GLCAffineSpecDescent.spec_onRings
+#print axioms GLCAffineSpecDescent.onRings_spec
+#print axioms GLCAffineSpecDescent.second_iso
+#print axioms GLCAffineSpecDescent.second_natural
+#print axioms GLCAffineSpecDescent.second_rho
+#print axioms GLCAffineSpecDescent.compatible_iff
+#print axioms GLCAffineSpecDescent.Object.space
+#print axioms GLCAffineSpecDescent.Object.proj
+#print axioms GLCAffineSpecDescent.objectCategory
+#print axioms GLCAffineSpecDescent.ofCoact
+#print axioms GLCAffineSpecDescent.Object.coact
+#print axioms GLCAffineSpecDescent.realized_iso
+#print axioms GLCAffineSpecDescent.recognized_datum
+#print axioms GLCAffineSpecDescent.coordinatesMap
+#print axioms GLCAffineSpecDescent.spec_coordinatesMap
+#print axioms GLCAffineSpecDescent.specMap
+#print axioms GLCAffineSpecDescent.coordinatesMap_specMap
+#print axioms GLCAffineSpecDescent.realize
+#print axioms GLCAffineSpecDescent.recognize
+#print axioms GLCAffineSpecDescent.coordinateIso
+#print axioms GLCAffineSpecDescent.geometricIso
+#print axioms GLCAffineSpecDescent.specEquivalence
+#print axioms GLCAffineSpecDescent.equivalence
+#print axioms GLCAffineSpecDescent.Object.fixedRing
+#print axioms GLCAffineSpecDescent.Object.baseProj
+#print axioms GLCAffineSpecDescent.descendedMap
+#print axioms GLCAffineSpecDescent.descendedMap_apply
+#print axioms GLCAffineSpecDescent.inverse_map
+#print axioms GLCAffineSpecDescent.descended_over
+#print axioms GLCAffineSpecDescent.comparison_natural
+#print axioms GLCAffineSpecDescent.counit_comparison
 #print axioms GLCAffineOverlapSwap.ringSwap
 #print axioms GLCAffineOverlapSwap.ringSwap_tmul
 #print axioms GLCAffineOverlapSwap.extensionSwap
@@ -5858,6 +5898,38 @@ example : Spec.map (CommRingCat.ofHom ((ACE).functor.map translateX).hom.toRingH
   exact translateX_ne_id ((ACE).functor.map_injective he')
 
 example := specRecovery_naturality ((ACE).functor.map translateX)
+
+-- Transport polynomial translation as a compatible scheme arrow and
+-- recover its nontrivial action on the equalizer by descent.
+open GLCAffineSpecDescent
+
+example := comparison_natural (specMap ((ACE).functor.map translateX))
+
+example : (GLCAffineSpecDescent.equivalence ℚ ACP).functor.map translateX.op =
+    specMap ((ACE).functor.map translateX) := rfl
+
+example : (specMap ((ACE).functor.map translateX)) ≠ 𝟙 (ofCoact ((ACE).functor.obj ACR)) := by
+  intro h
+  have he := (GLCAffineSpecDescent.equivalence ℚ ACP).functor.map_injective
+    (show (GLCAffineSpecDescent.equivalence ℚ ACP).functor.map translateX.op =
+      (GLCAffineSpecDescent.equivalence ℚ ACP).functor.map (𝟙 (Opposite.op ACR)) by
+        rw [CategoryTheory.Functor.map_id]
+        exact h)
+  exact translateX_ne_id (congrArg Quiver.Hom.unop he)
+
+private noncomputable def fixedX : (ofCoact ((ACE).functor.obj ACR)).fixedRing :=
+  ⟨(1 : ACP) ⊗ₜ[ℚ] ACX, by
+    change (1 : ACP) ⊗ₜ[ℚ] ACX ∈ GLCAmitsurAlgebra.invariants ℚ ACP
+      ((ACE).functor.obj ACR).carrier (ofCoact ((ACE).functor.obj ACR)).coact.datum
+    rw [recognized_datum]
+    exact (GLCAmitsurAlgebra.baseInclusion ℚ ACP ACP ACX).property⟩
+
+example : (descendedMap (specMap ((ACE).functor.map translateX)) fixedX).val =
+    (1 : ACP) ⊗ₜ[ℚ] (ACX + 1) := by
+  change (coordinatesMap (specMap ((ACE).functor.map translateX))).hom fixedX.val = _
+  rw [coordinatesMap_specMap]
+  change (1 : ACP) ⊗ₜ[ℚ] (Polynomial.aeval (ACX + 1) : ACP →ₐ[ℚ] ACP) ACX = _
+  rw [Polynomial.aeval_X]
 end AmitsurAlgebraCategorySmoke
 
 section AmitsurCoactionSmoke
@@ -7317,6 +7389,45 @@ expected = {
     "GLCAffineSpecEffectivity.comparisonIso_fst",
     "GLCAffineSpecEffectivity.comparisonIso_snd",
     "GLCAffineSpecEffectivity.comparisonIso_induced",
+    "GLCAffineSpecDescent.changeBase",
+    "GLCAffineSpecDescent.changeBase_fst",
+    "GLCAffineSpecDescent.changeBase_snd",
+    "GLCAffineSpecDescent.changeBase_id",
+    "GLCAffineSpecDescent.changeBase_comp",
+    "GLCAffineSpecDescent.Compatible",
+    "GLCAffineSpecDescent.spec_over",
+    "GLCAffineSpecDescent.onRings",
+    "GLCAffineSpecDescent.spec_onRings",
+    "GLCAffineSpecDescent.onRings_spec",
+    "GLCAffineSpecDescent.second_iso",
+    "GLCAffineSpecDescent.second_natural",
+    "GLCAffineSpecDescent.second_rho",
+    "GLCAffineSpecDescent.compatible_iff",
+    "GLCAffineSpecDescent.Object.space",
+    "GLCAffineSpecDescent.Object.proj",
+    "GLCAffineSpecDescent.objectCategory",
+    "GLCAffineSpecDescent.ofCoact",
+    "GLCAffineSpecDescent.Object.coact",
+    "GLCAffineSpecDescent.realized_iso",
+    "GLCAffineSpecDescent.recognized_datum",
+    "GLCAffineSpecDescent.coordinatesMap",
+    "GLCAffineSpecDescent.spec_coordinatesMap",
+    "GLCAffineSpecDescent.specMap",
+    "GLCAffineSpecDescent.coordinatesMap_specMap",
+    "GLCAffineSpecDescent.realize",
+    "GLCAffineSpecDescent.recognize",
+    "GLCAffineSpecDescent.coordinateIso",
+    "GLCAffineSpecDescent.geometricIso",
+    "GLCAffineSpecDescent.specEquivalence",
+    "GLCAffineSpecDescent.equivalence",
+    "GLCAffineSpecDescent.Object.fixedRing",
+    "GLCAffineSpecDescent.Object.baseProj",
+    "GLCAffineSpecDescent.descendedMap",
+    "GLCAffineSpecDescent.descendedMap_apply",
+    "GLCAffineSpecDescent.inverse_map",
+    "GLCAffineSpecDescent.descended_over",
+    "GLCAffineSpecDescent.comparison_natural",
+    "GLCAffineSpecDescent.counit_comparison",
     "GLCAffineOverlapSwap.ringSwap",
     "GLCAffineOverlapSwap.ringSwap_tmul",
     "GLCAffineOverlapSwap.extensionSwap",
