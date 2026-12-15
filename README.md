@@ -11,6 +11,9 @@ objects extracted from the Alpöge–Anonymous–Claude Lean source, the
 Frobenius test, and what a bridge to geometric Langlands would need to
 prove. This research track is separate from the checked proof.
 
+[Approaches to try later](SHTUKA-LANGLANDS-APPROACHES.md) lists the proposed
+experiments, counterexamples to look for, and model-assisted research workflow.
+
 ## First milestone: the coarse adjoint and its vacuum normalization
 
 [GLC1Coarse.lean](GLC1Coarse.lean) formalizes the ordinary Hom-set calculation
