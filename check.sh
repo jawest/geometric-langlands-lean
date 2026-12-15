@@ -123,6 +123,7 @@ import GLCAmitsurCechGenerators
 import GLCAffineThirdTensorCoordinates
 import GLCAffineCechRightCoordinates
 import GLCAffineCechFaceGenerators
+import GLCAffineCechSheafCancellation
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -392,6 +393,11 @@ set_option warningAsError true
 #print axioms GLCAffineCechFace23Generators.leftGenerator
 #print axioms GLCAffineCechFace23Generators.extendedMap
 #print axioms GLCAffineCechFace23Generators.extendedMap_unit
+#print axioms GLCAffineCechSheafCancellation.cancel_sheaf_numerator
+#print axioms GLCAffineCechSheafCancellation.right13Cancel
+#print axioms GLCAffineCechSheafCancellation.right13Cancel_numerator
+#print axioms GLCAffineCechSheafCancellation.right23Cancel
+#print axioms GLCAffineCechSheafCancellation.right23Cancel_numerator
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3698,6 +3704,33 @@ example :
 end
 end AffineCechFaceGeneratorSmoke
 
+section CechRightSheafCancellationSmoke
+open CategoryTheory ModuleCat TensorProduct
+open GLCAffineOverlapModule GLCAffineTripleScalar GLCAffineTildeHomUnique
+open GLCAffinePullbackCoherence GLCAffineCechSheafCancellation
+local notation "SCR" => RightRing ℤ ℚ
+local notation "SCT" => SlotRing ℤ ℚ Slot.third
+private noncomputable abbrev SCP := ModuleCat.of ℚ (ℚ × ℚ)
+local notation "SCD" => GLCAffineLocalizedBaseChange.Over (S := SCT) SCP
+
+attribute [local instance] GLCAffineCechFace13Coordinates.faceAlgebra
+set_option quotPrecheck false
+local notation "SCI" =>
+  ((GLCAffineCechFace13Model.face13Extension ℤ ℚ).obj (ModuleCat.of SCR (SCR ⊗[ℚ] SCP)))
+
+private noncomputable def cst : SCT :=
+  GLCAffineThirdTensorCoordinates.thirdPure ℤ ℚ 2 3 5
+private noncomputable def csd : SCR := ((7 : ℚ) ⊗ₜ[ℤ] (11 : ℚ))
+
+set_option maxHeartbeats 600000 in
+example :
+    topApply (right13Cancel ℤ ℚ SCP).hom
+      (numerator SCI ⊤ ((cst ⊗ₜ[SCR] (csd ⊗ₜ[ℚ] ((13, 17) : SCP))) :
+        SCT ⊗[SCR] (SCR ⊗[ℚ] SCP))) =
+      numerator SCD ⊤ ((csd • cst) ⊗ₜ[ℚ] ((13, 17) : SCP)) :=
+  right13Cancel_numerator ℤ ℚ SCP cst csd (13, 17)
+end CechRightSheafCancellationSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4602,6 +4635,11 @@ expected = {
     "GLCAffineCechFace23Generators.leftGenerator",
     "GLCAffineCechFace23Generators.extendedMap",
     "GLCAffineCechFace23Generators.extendedMap_unit",
+    "GLCAffineCechSheafCancellation.cancel_sheaf_numerator",
+    "GLCAffineCechSheafCancellation.right13Cancel",
+    "GLCAffineCechSheafCancellation.right13Cancel_numerator",
+    "GLCAffineCechSheafCancellation.right23Cancel",
+    "GLCAffineCechSheafCancellation.right23Cancel_numerator",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
