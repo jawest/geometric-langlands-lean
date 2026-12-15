@@ -4,6 +4,13 @@ Early work toward formalizing the characteristic-zero, global, unramified
 construction in [Gaitsgory–Raskin, GLC I](https://arxiv.org/abs/2405.03599).
 This is **not** a Lean proof of geometric Langlands.
 
+## Exploratory track: shtukas over Spec ℤ
+
+[Definitions and comparison plan](SHTUKAS-OVER-SPEC-Z.md) records the arithmetic
+objects extracted from the Alpöge–Anonymous–Claude Lean source, the
+Frobenius test, and what a bridge to geometric Langlands would need to
+prove. This research track is separate from the checked proof.
+
 ## First milestone: the coarse adjoint and its vacuum normalization
 
 [GLC1Coarse.lean](GLC1Coarse.lean) formalizes the ordinary Hom-set calculation
