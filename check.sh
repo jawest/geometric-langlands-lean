@@ -413,6 +413,9 @@ set_option warningAsError true
 #print axioms GLCAffineCechSheafCancellation.right23Cancel_numerator
 #print axioms GLCAffineCechRightAlignment.right13_route
 #print axioms GLCAffineCechRightAlignment.right23_route
+#print axioms GLCAffineCechRightAlignment.right13_direct
+#print axioms GLCAffineCechRightAlignment.right23_direct
+#print axioms GLCAffineCechRightAlignment.shared_third
 #print axioms GLCAffineNormalizedFace13.normalized
 #print axioms GLCAffineNormalizedFace13.normalizedLinear
 #print axioms GLCAffineNormalizedFace13.normalized_eq
@@ -4137,6 +4140,23 @@ local notation "AINNERD" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
 example := transition_normalized ℤ ℚ AINNER AINNERD
 end ActualFace23Smoke
 
+section ThirdEndpointSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct GLCAffineTildeFunctor
+open GLCSchemeModulePullback GLCAffineTripleScalar GLCAffineCechLift
+-- Check the common target on a free rank-two module over a polynomial ring.
+local notation "TB" => Polynomial ℚ
+private noncomputable abbrev ThirdP := ModuleCat.of TB (TB × TB)
+local notation "TF" => tildeFunctor ((TB ⊗[ℚ] TB) ⊗[ℚ] TB)
+example :
+    (GLCAffineCechFace13Model.rightModel ℚ TB ThirdP ≪≫
+      (TF).mapIso (GLCAffineCechSheafLift13.rightCancel ℚ TB ThirdP) :
+        (pull (endpoint ℚ TB .third)).obj (tilde ThirdP) ≅ tilde (directModule ℚ TB ThirdP .third)) =
+    (GLCAffineCechFace23Model.rightModel ℚ TB ThirdP ≪≫
+      (TF).mapIso (GLCAffineCechSheafLift23.rightCancel ℚ TB ThirdP) :
+        (pull (endpoint ℚ TB .third)).obj (tilde ThirdP) ≅ tilde (directModule ℚ TB ThirdP .third)) :=
+  GLCAffineCechRightAlignment.shared_third ℚ TB ThirdP
+end ThirdEndpointSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -5059,6 +5079,9 @@ expected = {
     "GLCAffineCechSheafCancellation.right23Cancel_numerator",
     "GLCAffineCechRightAlignment.right13_route",
     "GLCAffineCechRightAlignment.right23_route",
+    "GLCAffineCechRightAlignment.right13_direct",
+    "GLCAffineCechRightAlignment.right23_direct",
+    "GLCAffineCechRightAlignment.shared_third",
     "GLCAffineNormalizedFace13.normalized",
     "GLCAffineNormalizedFace13.normalizedLinear",
     "GLCAffineNormalizedFace13.normalized_eq",

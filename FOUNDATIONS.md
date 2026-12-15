@@ -683,6 +683,9 @@ No dependency or toolchain upgrade is required for the former.
    identify each of those endpoint pullbacks with its corresponding tensor
    extension. The three copies of the triple ring have the same underlying
    ring and keep the three algebra structures distinct.
+   [The shared third endpoint](GLCAffineCechRightAlignment.lean) identifies
+   the normalized right isomorphisms of faces 13 and 23 with the same
+   direct third-slot pullback isomorphism.
    [The first route through the 12 face](GLCAffineTripleFirstTower.lean)
    fixes the actual algebra tower and tensor cancellation, checks the
    iterated transpose formula, and names the direct transpose with the
