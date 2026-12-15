@@ -110,6 +110,15 @@ import GLCAffineTildeMap
 import GLCAffineTildeSheafMap
 import GLCAffineTildeFunctor
 import GLCAffineTildeUnit
+import GLCProjectiveLineOverlap
+import GLCProjectiveLineGluing
+import GLCProjectiveLineTwist
+import GLCProjectiveLineEqualizer
+import GLCOpenModuleCriterion
+import GLCProjectiveLineCharts
+import GLCProjectiveLineMatching
+import GLCProjectiveLineSections
+import GLCProjectiveLineBase
 import GLCSchemeModulePullback
 import GLCSchemeModuleScalar
 import GLCSchemeFrameChange
@@ -629,6 +638,138 @@ set_option warningAsError true
 #print axioms GLCAffineTildeUnit.sheafIso_fraction
 #print axioms GLCAffineTildeUnit.frameIso
 #print axioms GLCAffineTildeUnit.frameIso_fraction
+#print axioms GLC1.ProjectiveLine.Overlap.Line
+#print axioms GLC1.ProjectiveLine.Overlap.frame
+#print axioms GLC1.ProjectiveLine.Overlap.frame_mul
+#print axioms GLC1.ProjectiveLine.Overlap.chart
+#print axioms GLC1.ProjectiveLine.Overlap.chart_smul
+#print axioms GLC1.ProjectiveLine.Overlap.restrict
+#print axioms GLC1.ProjectiveLine.Overlap.frame_restrict
+#print axioms GLC1.ProjectiveLine.Overlap.punctured
+#print axioms GLC1.ProjectiveLine.Overlap.scalars
+#print axioms GLC1.ProjectiveLine.Overlap.scalars_toOpen
+#print axioms GLC1.ProjectiveLine.Overlap.laurent
+#print axioms GLC1.ProjectiveLine.Overlap.laurent_smul
+#print axioms GLC1.ProjectiveLine.Overlap.laurent_restrict
+#print axioms GLC1.ProjectiveLine.Overlap.invertRing
+#print axioms GLC1.ProjectiveLine.Overlap.inversion
+#print axioms GLC1.ProjectiveLine.Overlap.pull
+#print axioms GLC1.ProjectiveLine.Overlap.pull_eq
+#print axioms GLC1.ProjectiveLine.Overlap.scalars_pull
+#print axioms GLC1.ProjectiveLine.Overlap.transition_unit
+#print axioms GLC1.ProjectiveLine.Overlap.changeFrame
+#print axioms GLC1.ProjectiveLine.Overlap.laurent_changeFrame
+#print axioms GLC1.ProjectiveLine.Overlap.changeFrame_involutive
+#print axioms GLC1.ProjectiveLine.Overlap.transition
+#print axioms GLC1.ProjectiveLine.Overlap.transition_smul
+#print axioms GLC1.ProjectiveLine.Overlap.matching_iff
+#print axioms GLC1.ProjectiveLine.TwoChart.Side
+#print axioms GLC1.ProjectiveLine.TwoChart.datum
+#print axioms GLC1.ProjectiveLine.TwoChart.overlap
+#print axioms GLC1.ProjectiveLine.TwoChart.atlas
+#print axioms GLC1.ProjectiveLine.TwoChart.model
+#print axioms GLC1.ProjectiveLine.TwoChart.chartMap
+#print axioms GLC1.ProjectiveLine.TwoChart.chartMap_open
+#print axioms GLC1.ProjectiveLine.TwoChart.cover
+#print axioms GLC1.ProjectiveLine.TwoChart.cover_map
+#print axioms GLC1.ProjectiveLine.TwoChart.chartMap_cover
+#print axioms GLC1.ProjectiveLine.TwoChart.isPullback
+#print axioms GLC1.ProjectiveLine.TwoChart.glue_condition
+#print axioms GLC1.ProjectiveLine.TwoChart.overlapIso
+#print axioms GLC1.ProjectiveLine.TwoChart.first
+#print axioms GLC1.ProjectiveLine.TwoChart.second
+#print axioms GLC1.ProjectiveLine.TwoChart.coordinates
+#print axioms GLC1.ProjectiveLine.TwoChart.first_polynomial
+#print axioms GLC1.ProjectiveLine.TwoChart.second_polynomial
+#print axioms GLC1.ProjectiveLine.Twist.numerator
+#print axioms GLC1.ProjectiveLine.Twist.trivial
+#print axioms GLC1.ProjectiveLine.Twist.trivial_numerator
+#print axioms GLC1.ProjectiveLine.Twist.projection
+#print axioms GLC1.ProjectiveLine.Twist.intersection
+#print axioms GLC1.ProjectiveLine.Twist.Datum
+#print axioms GLC1.ProjectiveLine.Twist.coeff
+#print axioms GLC1.ProjectiveLine.Twist.power
+#print axioms GLC1.ProjectiveLine.Twist.power_inv
+#print axioms GLC1.ProjectiveLine.Twist.scale
+#print axioms GLC1.ProjectiveLine.Twist.chartLine
+#print axioms GLC1.ProjectiveLine.Twist.restricted
+#print axioms GLC1.ProjectiveLine.Twist.twist
+#print axioms GLC1.ProjectiveLine.Twist.change_identity
+#print axioms GLC1.ProjectiveLine.Twist.change_diagonal
+#print axioms GLC1.ProjectiveLine.Twist.change_inverse
+#print axioms GLC1.ProjectiveLine.Twist.change_roundtrip
+#print axioms GLC1.ProjectiveLine.Twist.change_frame
+#print axioms GLC1.ProjectiveLine.Twist.reverse_frame
+#print axioms GLC1.ProjectiveLine.Twist.inFrame
+#print axioms GLC1.ProjectiveLine.Twist.change_app
+#print axioms GLC1.ProjectiveLine.Twist.change_numerator
+#print axioms GLC1.ProjectiveLine.Twist.matching_iff
+#print axioms GLC1.ProjectiveLine.Equalizer.boundary
+#print axioms GLC1.ProjectiveLine.Equalizer.boundary_top
+#print axioms GLC1.ProjectiveLine.Equalizer.inclusion
+#print axioms GLC1.ProjectiveLine.Equalizer.chartPush
+#print axioms GLC1.ProjectiveLine.Equalizer.overlapPush
+#print axioms GLC1.ProjectiveLine.Equalizer.fromZero
+#print axioms GLC1.ProjectiveLine.Equalizer.fromInfinity
+#print axioms GLC1.ProjectiveLine.Equalizer.sheaf
+#print axioms GLC1.ProjectiveLine.Equalizer.left
+#print axioms GLC1.ProjectiveLine.Equalizer.right
+#print axioms GLC1.ProjectiveLine.Equalizer.square
+#print axioms GLC1.ProjectiveLine.Equalizer.compatible
+#print axioms GLC1.ProjectiveLine.Equalizer.sections_iff
+#print axioms GLC1.ProjectiveLine.Equalizer.restriction
+#print axioms GLC1.ProjectiveLine.Equalizer.polynomial
+#print axioms GLC1.ProjectiveLine.Equalizer.fromZero_polynomial
+#print axioms GLC1.ProjectiveLine.Equalizer.fromInfinity_polynomial
+#print axioms GLC1.ProjectiveLine.Equalizer.global_iff
+#print axioms GLCOpenModuleCriterion.isIso_adjoint
+#print axioms GLC1.ProjectiveLine.Charts.projection_open
+#print axioms GLC1.ProjectiveLine.Charts.left_bijective
+#print axioms GLC1.ProjectiveLine.Charts.right_bijective
+#print axioms GLC1.ProjectiveLine.Charts.zeroIso
+#print axioms GLC1.ProjectiveLine.Charts.infinityIso
+#print axioms GLC1.ProjectiveLine.Charts.onOverlap
+#print axioms GLC1.ProjectiveLine.Charts.zero_adjoint
+#print axioms GLC1.ProjectiveLine.Charts.infinity_adjoint
+#print axioms GLC1.ProjectiveLine.Charts.zeroOverlap
+#print axioms GLC1.ProjectiveLine.Charts.infinityOverlap
+#print axioms GLC1.ProjectiveLine.Charts.transition
+#print axioms GLC1.ProjectiveLine.matching
+#print axioms GLC1.ProjectiveLine.mem_matching
+#print axioms GLC1.ProjectiveLine.matching_coeff
+#print axioms GLC1.ProjectiveLine.matching_bound
+#print axioms GLC1.ProjectiveLine.matching_ext
+#print axioms GLC1.ProjectiveLine.matching_reverse
+#print axioms GLC1.ProjectiveLine.matchingEquiv
+#print axioms GLC1.ProjectiveLine.matchingEquiv_apply
+#print axioms GLC1.ProjectiveLine.matchingEquiv_symm
+#print axioms GLC1.ProjectiveLine.matching_finrank
+#print axioms GLC1.ProjectiveLine.matching_negative
+#print axioms GLC1.ProjectiveLine.Sections.coordinate
+#print axioms GLC1.ProjectiveLine.Sections.coordinate_polynomial
+#print axioms GLC1.ProjectiveLine.Sections.pair
+#print axioms GLC1.ProjectiveLine.Sections.pair_iff
+#print axioms GLC1.ProjectiveLine.Sections.pair_mem
+#print axioms GLC1.ProjectiveLine.Sections.toMatching
+#print axioms GLC1.ProjectiveLine.Sections.unique_lift
+#print axioms GLC1.ProjectiveLine.Sections.globalEquiv
+#print axioms GLC1.ProjectiveLine.Sections.globalEquiv_symm
+#print axioms GLC1.ProjectiveLine.Sections.chartScalar
+#print axioms GLC1.ProjectiveLine.Sections.globalEquiv_smul
+#print axioms GLC1.ProjectiveLine.Sections.chartBase
+#print axioms GLC1.ProjectiveLine.Sections.base
+#print axioms GLC1.ProjectiveLine.Sections.chartMap_base
+#print axioms GLC1.ProjectiveLine.Sections.baseScalars
+#print axioms GLC1.ProjectiveLine.Sections.chartScalar_base
+#print axioms GLC1.ProjectiveLine.Sections.Global
+#print axioms GLC1.ProjectiveLine.Sections.globalModule
+#print axioms GLC1.ProjectiveLine.Sections.global_smul
+#print axioms GLC1.ProjectiveLine.Sections.globalLinearEquiv
+#print axioms GLC1.ProjectiveLine.Sections.globalDegreeEquiv
+#print axioms GLC1.ProjectiveLine.Sections.globalDegreeEquiv_apply
+#print axioms GLC1.ProjectiveLine.Sections.global_finrank
+#print axioms GLC1.ProjectiveLine.Sections.global_negative
+#print axioms GLC1.ProjectiveLine.Sections.globalDegreeEquiv_symm
 #print axioms GLCAffineTildeFunctor.atPoint_id
 #print axioms GLCAffineTildeFunctor.atPoint_comp
 #print axioms GLCAffineTildeFunctor.tildeFunctor
@@ -3303,6 +3444,169 @@ example :
   · simpa [resonantForm] using (resonantForm_obstruction 2).2
 
 end TorusHalfSmoke
+
+section ProjectiveLineOverlapSmoke
+open GLC1.ProjectiveLine.Overlap Polynomial
+open LaurentPolynomial (T)
+local notation "U₁" => punctured ℚ
+
+-- A polynomial numerator restricts and matches with the same orientation as degree two.
+example :
+    restrict U₁ ((chart ℚ[X]).symm (X ^ 2 + X)) =
+      transition ℚ 2 (restrict U₁ ((chart ℚ[X]).symm (1 + X))) := by
+  rw [matching_iff, map_add, toLaurent_X_pow, toLaurent_X, map_add, map_one, map_add, map_one,
+    toLaurent_X, LaurentPolynomial.invert_T, add_mul, one_mul, ← LaurentPolynomial.T_add]
+  norm_num
+
+-- A genuine inverse coordinate on D(X) maps to X³ under the same transition.
+example :
+    transition ℚ 2 ((laurent ℚ).symm (T (-1))) =
+      restrict U₁ ((chart ℚ[X]).symm (X ^ 3)) := by
+  apply (laurent ℚ).injective
+  change laurent ℚ (changeFrame ℚ 2 _) = _
+  rw [laurent_changeFrame, AddEquiv.apply_symm_apply, LaurentPolynomial.invert_T,
+    ← LaurentPolynomial.T_add, laurent_restrict, AddEquiv.apply_symm_apply, toLaurent_X_pow]
+  norm_num
+
+end ProjectiveLineOverlapSmoke
+
+section ProjectiveLineGluingSmoke
+open CategoryTheory CategoryTheory.Limits Polynomial GLC1.ProjectiveLine.TwoChart
+open LaurentPolynomial (T)
+
+-- Read a nonconstant polynomial on the actual intersection from the second chart.
+example :
+    coordinates ℚ ((overlapIso ℚ).hom ≫ pullback.snd _ _) (X ^ 2 + X) =
+      T (-2) + T (-1) := by
+  rw [second_polynomial, map_add, toLaurent_X_pow, toLaurent_X, map_add,
+    LaurentPolynomial.invert_T, LaurentPolynomial.invert_T]
+  norm_num
+
+-- Compare both scheme projections with the degree-two transition.
+example :
+    coordinates ℚ ((overlapIso ℚ).hom ≫ pullback.fst _ _) (X ^ 2 + X) =
+      coordinates ℚ ((overlapIso ℚ).hom ≫ pullback.snd _ _) (1 + X) * T 2 := by
+  rw [first_polynomial, second_polynomial, map_add, toLaurent_X_pow, toLaurent_X,
+    map_add, map_one, map_add, map_one, toLaurent_X, LaurentPolynomial.invert_T,
+    add_mul, one_mul, ← LaurentPolynomial.T_add]
+  norm_num
+
+end ProjectiveLineGluingSmoke
+
+section ProjectiveLineTwistSmoke
+open GLC1.ProjectiveLine.Twist GLC1.ProjectiveLine.TwoChart Polynomial Opposite
+
+-- A nonconstant numerator in the infinity chart matches X² + X at twist two.
+example :
+    numerator (projection ℚ Side.zero) (X ^ 2 + X) =
+      ((twist ℚ 2).change Side.infinity Side.zero).hom.val.app (op ⊤)
+        (numerator (projection ℚ Side.infinity) (1 + X)) := by
+  rw [GLC1.ProjectiveLine.Twist.matching_iff, map_add, toLaurent_X_pow, toLaurent_X,
+    map_add, map_one, map_add, map_one, toLaurent_X, LaurentPolynomial.invert_T,
+    add_mul, one_mul, ← LaurentPolynomial.T_add]
+  norm_num
+
+-- The reverse map really recovers the pulled-back numerator.
+example :
+    ((twist ℚ 2).change Side.zero Side.infinity).hom.val.app (op ⊤)
+      (((twist ℚ 2).change Side.infinity Side.zero).hom.val.app (op ⊤)
+        (numerator (projection ℚ Side.infinity) (1 + X))) =
+          numerator (projection ℚ Side.infinity) (1 + X) :=
+  change_roundtrip ℚ 2 Side.infinity Side.zero ⊤ _
+
+end ProjectiveLineTwistSmoke
+
+section ProjectiveLineEqualizerSmoke
+open GLC1.ProjectiveLine.Equalizer GLC1.ProjectiveLine.TwoChart Polynomial Opposite
+
+-- The two chart polynomials are the images of a unique section on the glued scheme.
+example :
+    ∃! x : (sheaf ℚ 2).val.obj (op ⊤),
+      (left ℚ 2).val.app (op ⊤) x = polynomial ℚ Side.zero (X ^ 2 + X) ∧
+      (right ℚ 2).val.app (op ⊤) x = polynomial ℚ Side.infinity (1 + X) := by
+  rw [global_iff, map_add, toLaurent_X_pow, toLaurent_X, map_add, map_one,
+    map_add, map_one, toLaurent_X, LaurentPolynomial.invert_T, add_mul, one_mul,
+    ← LaurentPolynomial.T_add]
+  norm_num
+
+end ProjectiveLineEqualizerSmoke
+
+section ProjectiveLineChartsSmoke
+open CategoryTheory Opposite Polynomial GLC1.ProjectiveLine.Charts
+open GLC1.ProjectiveLine.TwoChart GLC1.ProjectiveLine.Twist
+
+-- Read a nonconstant numerator through the two actual trivializations.
+example :
+    ((infinityOverlap ℚ 2).inv ≫ (zeroOverlap ℚ 2).hom).val.app (op ⊤)
+      (numerator (projection ℚ Side.infinity) (1 + X)) =
+      numerator (projection ℚ Side.zero) (X ^ 2 + X) := by
+  rw [GLC1.ProjectiveLine.Charts.transition]
+  symm
+  apply (GLC1.ProjectiveLine.Twist.matching_iff ℚ 2 (X ^ 2 + X) (1 + X)).mpr
+  rw [map_add, toLaurent_X_pow, toLaurent_X,
+    map_add, map_one, map_add, map_one, toLaurent_X, LaurentPolynomial.invert_T,
+    add_mul, one_mul, ← LaurentPolynomial.T_add]
+  norm_num
+
+end ProjectiveLineChartsSmoke
+
+section ProjectiveLineMatchingSmoke
+open GLC1.ProjectiveLine Polynomial
+
+-- The second chart polynomial for X² + X is 1 + X in degree two.
+private theorem matching_two : ((X : ℚ[X]) ^ 2 + X, 1 + X) ∈ matching ℚ 2 := by
+  rw [mem_matching, map_add, toLaurent_X_pow, toLaurent_X, map_add, map_one, map_add, map_one,
+    toLaurent_X, LaurentPolynomial.invert_T, add_mul, one_mul, ← LaurentPolynomial.T_add]
+  norm_num
+
+-- The inverse equivalence reconstructs the second component.
+example :
+    let p : degreeLE ℚ (2 : ℕ) := ⟨X ^ 2 + X, by
+      rw [mem_degreeLE, ← natDegree_le_iff_degree_le]
+      exact natDegree_add_le _ _ |>.trans (by simp)⟩
+    ((matchingEquiv ℚ 2).symm p).val.2 = 1 + X := by
+  intro p
+  exact congrArg (fun s : matching ℚ 2 => s.val.2)
+    (matching_ext (t := ⟨_, matching_two⟩) (s := (matchingEquiv ℚ 2).symm p) rfl)
+
+example : Module.finrank ℚ (matching ℚ 2) = 3 := matching_finrank ℚ 2
+
+example : matching ℚ (-1) = ⊥ := matching_negative ℚ (by decide)
+
+open GLC1.ProjectiveLine.Sections GLC1.ProjectiveLine.Equalizer
+open GLC1.ProjectiveLine.TwoChart Opposite
+
+-- Lift the pair and recover its second component on the actual infinity chart.
+example :
+    (right ℚ 2).val.app (op ⊤)
+        ((globalEquiv ℚ 2).symm ⟨_, matching_two⟩) = polynomial ℚ Side.infinity (1 + X) :=
+  (globalEquiv_symm ℚ 2 ⟨_, matching_two⟩).2
+
+end ProjectiveLineMatchingSmoke
+
+section ProjectiveLineBaseSmoke
+open GLC1.ProjectiveLine.Sections GLC1.ProjectiveLine.Equalizer
+open GLC1.ProjectiveLine.TwoChart Polynomial Opposite
+
+-- Lift X² + X to a nonzero global section, then read it back on the zero chart.
+example :
+    ∃ x : Global ℚ 2, x ≠ 0 ∧
+      (left ℚ 2).val.app (op ⊤) x = polynomial ℚ Side.zero (X ^ 2 + X) := by
+  let p : degreeLE ℚ (2 : ℕ) := ⟨X ^ 2 + X, by
+    rw [mem_degreeLE, ← natDegree_le_iff_degree_le]
+    exact natDegree_add_le _ _ |>.trans (by simp)⟩
+  refine ⟨(globalDegreeEquiv ℚ 2).symm p, ?_, (globalDegreeEquiv_symm ℚ 2 p).1⟩
+  intro h
+  have hp := congrArg (globalDegreeEquiv ℚ 2) h
+  rw [LinearEquiv.apply_symm_apply, map_zero] at hp
+  have he := congrArg (fun q : degreeLE ℚ 2 => q.val.eval 1) hp
+  norm_num [p] at he
+
+example : Module.finrank ℚ (Global ℚ 2) = 3 := global_finrank ℚ 2
+
+example (x : Global ℚ (-1)) : x = 0 := global_negative ℚ (by decide) x
+
+end ProjectiveLineBaseSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -6609,6 +6913,138 @@ expected = {
     "GLCAffineTildeUnit.sheafIso_fraction",
     "GLCAffineTildeUnit.frameIso",
     "GLCAffineTildeUnit.frameIso_fraction",
+    "GLC1.ProjectiveLine.Overlap.Line",
+    "GLC1.ProjectiveLine.Overlap.frame",
+    "GLC1.ProjectiveLine.Overlap.frame_mul",
+    "GLC1.ProjectiveLine.Overlap.chart",
+    "GLC1.ProjectiveLine.Overlap.chart_smul",
+    "GLC1.ProjectiveLine.Overlap.restrict",
+    "GLC1.ProjectiveLine.Overlap.frame_restrict",
+    "GLC1.ProjectiveLine.Overlap.punctured",
+    "GLC1.ProjectiveLine.Overlap.scalars",
+    "GLC1.ProjectiveLine.Overlap.scalars_toOpen",
+    "GLC1.ProjectiveLine.Overlap.laurent",
+    "GLC1.ProjectiveLine.Overlap.laurent_smul",
+    "GLC1.ProjectiveLine.Overlap.laurent_restrict",
+    "GLC1.ProjectiveLine.Overlap.invertRing",
+    "GLC1.ProjectiveLine.Overlap.inversion",
+    "GLC1.ProjectiveLine.Overlap.pull",
+    "GLC1.ProjectiveLine.Overlap.pull_eq",
+    "GLC1.ProjectiveLine.Overlap.scalars_pull",
+    "GLC1.ProjectiveLine.Overlap.transition_unit",
+    "GLC1.ProjectiveLine.Overlap.changeFrame",
+    "GLC1.ProjectiveLine.Overlap.laurent_changeFrame",
+    "GLC1.ProjectiveLine.Overlap.changeFrame_involutive",
+    "GLC1.ProjectiveLine.Overlap.transition",
+    "GLC1.ProjectiveLine.Overlap.transition_smul",
+    "GLC1.ProjectiveLine.Overlap.matching_iff",
+    "GLC1.ProjectiveLine.TwoChart.Side",
+    "GLC1.ProjectiveLine.TwoChart.datum",
+    "GLC1.ProjectiveLine.TwoChart.overlap",
+    "GLC1.ProjectiveLine.TwoChart.atlas",
+    "GLC1.ProjectiveLine.TwoChart.model",
+    "GLC1.ProjectiveLine.TwoChart.chartMap",
+    "GLC1.ProjectiveLine.TwoChart.chartMap_open",
+    "GLC1.ProjectiveLine.TwoChart.cover",
+    "GLC1.ProjectiveLine.TwoChart.cover_map",
+    "GLC1.ProjectiveLine.TwoChart.chartMap_cover",
+    "GLC1.ProjectiveLine.TwoChart.isPullback",
+    "GLC1.ProjectiveLine.TwoChart.glue_condition",
+    "GLC1.ProjectiveLine.TwoChart.overlapIso",
+    "GLC1.ProjectiveLine.TwoChart.first",
+    "GLC1.ProjectiveLine.TwoChart.second",
+    "GLC1.ProjectiveLine.TwoChart.coordinates",
+    "GLC1.ProjectiveLine.TwoChart.first_polynomial",
+    "GLC1.ProjectiveLine.TwoChart.second_polynomial",
+    "GLC1.ProjectiveLine.Twist.numerator",
+    "GLC1.ProjectiveLine.Twist.trivial",
+    "GLC1.ProjectiveLine.Twist.trivial_numerator",
+    "GLC1.ProjectiveLine.Twist.projection",
+    "GLC1.ProjectiveLine.Twist.intersection",
+    "GLC1.ProjectiveLine.Twist.Datum",
+    "GLC1.ProjectiveLine.Twist.coeff",
+    "GLC1.ProjectiveLine.Twist.power",
+    "GLC1.ProjectiveLine.Twist.power_inv",
+    "GLC1.ProjectiveLine.Twist.scale",
+    "GLC1.ProjectiveLine.Twist.chartLine",
+    "GLC1.ProjectiveLine.Twist.restricted",
+    "GLC1.ProjectiveLine.Twist.twist",
+    "GLC1.ProjectiveLine.Twist.change_identity",
+    "GLC1.ProjectiveLine.Twist.change_diagonal",
+    "GLC1.ProjectiveLine.Twist.change_inverse",
+    "GLC1.ProjectiveLine.Twist.change_roundtrip",
+    "GLC1.ProjectiveLine.Twist.change_frame",
+    "GLC1.ProjectiveLine.Twist.reverse_frame",
+    "GLC1.ProjectiveLine.Twist.inFrame",
+    "GLC1.ProjectiveLine.Twist.change_app",
+    "GLC1.ProjectiveLine.Twist.change_numerator",
+    "GLC1.ProjectiveLine.Twist.matching_iff",
+    "GLC1.ProjectiveLine.Equalizer.boundary",
+    "GLC1.ProjectiveLine.Equalizer.boundary_top",
+    "GLC1.ProjectiveLine.Equalizer.inclusion",
+    "GLC1.ProjectiveLine.Equalizer.chartPush",
+    "GLC1.ProjectiveLine.Equalizer.overlapPush",
+    "GLC1.ProjectiveLine.Equalizer.fromZero",
+    "GLC1.ProjectiveLine.Equalizer.fromInfinity",
+    "GLC1.ProjectiveLine.Equalizer.sheaf",
+    "GLC1.ProjectiveLine.Equalizer.left",
+    "GLC1.ProjectiveLine.Equalizer.right",
+    "GLC1.ProjectiveLine.Equalizer.square",
+    "GLC1.ProjectiveLine.Equalizer.compatible",
+    "GLC1.ProjectiveLine.Equalizer.sections_iff",
+    "GLC1.ProjectiveLine.Equalizer.restriction",
+    "GLC1.ProjectiveLine.Equalizer.polynomial",
+    "GLC1.ProjectiveLine.Equalizer.fromZero_polynomial",
+    "GLC1.ProjectiveLine.Equalizer.fromInfinity_polynomial",
+    "GLC1.ProjectiveLine.Equalizer.global_iff",
+    "GLCOpenModuleCriterion.isIso_adjoint",
+    "GLC1.ProjectiveLine.Charts.projection_open",
+    "GLC1.ProjectiveLine.Charts.left_bijective",
+    "GLC1.ProjectiveLine.Charts.right_bijective",
+    "GLC1.ProjectiveLine.Charts.zeroIso",
+    "GLC1.ProjectiveLine.Charts.infinityIso",
+    "GLC1.ProjectiveLine.Charts.onOverlap",
+    "GLC1.ProjectiveLine.Charts.zero_adjoint",
+    "GLC1.ProjectiveLine.Charts.infinity_adjoint",
+    "GLC1.ProjectiveLine.Charts.zeroOverlap",
+    "GLC1.ProjectiveLine.Charts.infinityOverlap",
+    "GLC1.ProjectiveLine.Charts.transition",
+    "GLC1.ProjectiveLine.matching",
+    "GLC1.ProjectiveLine.mem_matching",
+    "GLC1.ProjectiveLine.matching_coeff",
+    "GLC1.ProjectiveLine.matching_bound",
+    "GLC1.ProjectiveLine.matching_ext",
+    "GLC1.ProjectiveLine.matching_reverse",
+    "GLC1.ProjectiveLine.matchingEquiv",
+    "GLC1.ProjectiveLine.matchingEquiv_apply",
+    "GLC1.ProjectiveLine.matchingEquiv_symm",
+    "GLC1.ProjectiveLine.matching_finrank",
+    "GLC1.ProjectiveLine.matching_negative",
+    "GLC1.ProjectiveLine.Sections.coordinate",
+    "GLC1.ProjectiveLine.Sections.coordinate_polynomial",
+    "GLC1.ProjectiveLine.Sections.pair",
+    "GLC1.ProjectiveLine.Sections.pair_iff",
+    "GLC1.ProjectiveLine.Sections.pair_mem",
+    "GLC1.ProjectiveLine.Sections.toMatching",
+    "GLC1.ProjectiveLine.Sections.unique_lift",
+    "GLC1.ProjectiveLine.Sections.globalEquiv",
+    "GLC1.ProjectiveLine.Sections.globalEquiv_symm",
+    "GLC1.ProjectiveLine.Sections.chartScalar",
+    "GLC1.ProjectiveLine.Sections.globalEquiv_smul",
+    "GLC1.ProjectiveLine.Sections.chartBase",
+    "GLC1.ProjectiveLine.Sections.base",
+    "GLC1.ProjectiveLine.Sections.chartMap_base",
+    "GLC1.ProjectiveLine.Sections.baseScalars",
+    "GLC1.ProjectiveLine.Sections.chartScalar_base",
+    "GLC1.ProjectiveLine.Sections.Global",
+    "GLC1.ProjectiveLine.Sections.globalModule",
+    "GLC1.ProjectiveLine.Sections.global_smul",
+    "GLC1.ProjectiveLine.Sections.globalLinearEquiv",
+    "GLC1.ProjectiveLine.Sections.globalDegreeEquiv",
+    "GLC1.ProjectiveLine.Sections.globalDegreeEquiv_apply",
+    "GLC1.ProjectiveLine.Sections.global_finrank",
+    "GLC1.ProjectiveLine.Sections.global_negative",
+    "GLC1.ProjectiveLine.Sections.globalDegreeEquiv_symm",
     "GLCAffineTildeFunctor.atPoint_id",
     "GLCAffineTildeFunctor.atPoint_comp",
     "GLCAffineTildeFunctor.tildeFunctor",

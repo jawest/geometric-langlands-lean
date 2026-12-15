@@ -407,6 +407,80 @@ an obstruction to surjectivity without computing the full cokernel.
 The audit checks `X/X³` and the excluded form `X⁻² dX/X` at residue 2,
 as well as the primitive `−2 X⁻¹` for `X⁻¹ dX/X` at residue 1/2.
 
+[GLCProjectiveLineOverlap.lean](GLCProjectiveLineOverlap.lean) computes
+restriction of the regular module’s tilde sheaf from `Spec k[X]` to
+`D(X)` as the inclusion into the Laurent ring. The scheme automorphism
+of `D(X)` acts on functions by `X ↦ X⁻¹`. Multiplying the pulled-back
+coefficient by the unit `X^z` gives an involutive transition on sections,
+semilinear for that pullback. By `Overlap.matching_iff`, the restricted
+polynomial sections agree precisely when `p(X) = X^z q(X⁻¹)`. At exponent
+two the audit matches `X² + X` with `1 + X` and sends `X⁻¹` to `X³`.
+
+[GLCProjectiveLineGluing.lean](GLCProjectiveLineGluing.lean) uses
+Mathlib’s `Scheme.GlueData` to glue two copies of `Spec k[X]` along
+`D(X)` via that inversion. The two open immersions cover the resulting
+scheme `TwoChart.model k`. Their scheme pullback is isomorphic to
+`D(X)`, with the two projections given by inclusion and inversion
+followed by inclusion. On the intersection the audit reads `X² + X`
+from the second chart as `X⁻² + X⁻¹` and compares both projections
+with the degree-two transition.
+
+[GLCProjectiveLineTwist.lean](GLCProjectiveLineTwist.lean) gives
+module-sheaf gluing data for the integer twist on this cover. Each
+chart carries the tilde of the regular module. On their common open,
+the infinity projection already incorporates inversion. The isomorphism
+between the two pullbacks multiplies by `X^z` in the chosen frames,
+and its inverse multiplies by `X^(−z)`. The diagonal and cocycle laws
+hold as equalities of sheaf maps. For numerators pulled back by the
+adjunction unit, `Twist.matching_iff` recovers `p(X) = X^z q(X⁻¹)`.
+The audit tests the pair `X² + X` and `1 + X` and the reverse map.
+
+[GLCProjectiveLineEqualizer.lean](GLCProjectiveLineEqualizer.lean)
+constructs an actual module sheaf on `TwoChart.model k`. It takes the
+equalizer of two maps from the product of the chart pushforwards to
+the pushforward from the common open. Each map uses the corresponding
+pullback adjunction unit. The infinity branch also applies the twist
+transition. Evaluation preserves finite limits, so every matching pair
+on any open comes from a unique section. Both projections commute with
+restriction. For prescribed polynomials, `Equalizer.global_iff` tests
+this unique lifting property by the Laurent equation. The audit lifts
+`X² + X` and `1 + X` in degree two.
+
+[GLCOpenModuleCriterion.lean](GLCOpenModuleCriterion.lean) proves a
+restriction test for an open immersion `j`. If `M → j_* N` is bijective
+on sections over every open inside the image of `j`, its adjoint
+`j^* M → N` is an isomorphism. In
+[GLCProjectiveLineCharts.lean](GLCProjectiveLineCharts.lean), over an
+open in one chart the other chart meets it entirely in the overlap.
+The test gives `Charts.zeroIso` and `Charts.infinityIso` from the
+equalizer projections to the regular tilde modules. After identifying
+the two iterated pullbacks, `Charts.transition` proves that the map
+from the infinity frame to the zero frame is the specified twist.
+The audit sends the numerator `1 + X` to `X² + X` through these maps.
+
+[GLCProjectiveLineSections.lean](GLCProjectiveLineSections.lean)
+identifies the additive group of global sections with the Laurent
+matching module of [GLCProjectiveLineMatching.lean](GLCProjectiveLineMatching.lean).
+`Sections.globalEquiv_smul` computes the action of a global function
+by its two polynomial restrictions. The matching module itself is
+linearly equivalent to polynomials of degree at most `n` for a
+nonnegative twist `n`, and vanishes for negative twists.
+
+[GLCProjectiveLineBase.lean](GLCProjectiveLineBase.lean) glues the
+two chart morphisms to `Spec k` because inversion fixes constants.
+`Sections.globalModule` restricts scalars on the sheaf's global
+sections along the resulting map from `k` to global functions.
+Open `GLC1.ProjectiveLine.Sections` to use this scoped instance.
+With the sign convention `p(X) = X^z q(X⁻¹)`,
+`globalLinearEquiv` is the base-linear matching equivalence. For
+`z = n ≥ 0`, `globalDegreeEquiv` reads the polynomial of degree at
+most `n` on the zero chart. Its inverse glues `p` to
+`p.reverse * X^(n - p.natDegree)` at infinity. The global section
+space has dimension `n + 1`, and `global_negative` proves vanishing
+for every `z < 0`. The audit lifts `X² + X` to a nonzero section
+and checks vanishing at `−1`. These results concern the glued model.
+Comparison with Proj and its twisting sheaf remains open.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.
