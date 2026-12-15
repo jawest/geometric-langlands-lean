@@ -112,6 +112,7 @@ import GLCAffineReuse
 import GLCAffineCechSheaf
 import GLCAffineCechMap
 import GLCAffineCechRecovery
+import GLCAffineCechRecoverySquare
 import GLCAffineTripleOverlap
 import GLCAffineTripleSheaf
 import GLCAffineTripleScalar
@@ -265,6 +266,7 @@ set_option warningAsError true
 #print axioms GLCAffineCechRecovery.recoverIso_natural
 #print axioms GLCAffineCechRecovery.invariantTransition
 #print axioms GLCAffineCechRecovery.recoverIso_overlap
+#print axioms GLCAffineCechRecovery.recoverIso_geometric_natural
 #print axioms GLCAffineTripleOverlap.ring₁₂
 #print axioms GLCAffineTripleOverlap.ring₁₃
 #print axioms GLCAffineTripleOverlap.ring₂₃
@@ -4287,6 +4289,40 @@ example := recoverIso_natural ℚ RB (P := RP) (Q := ModuleCat.of RB (RB ⊗[ℚ
   (canonical_preserves ℚ RB (LinearMap.fst ℚ ℚ ℚ))
 end AffineRecoverySmoke
 
+section AffineRecoverySquareSmoke
+open CategoryTheory ModuleCat TensorProduct AlgebraicGeometry
+open GLCAffineCechRecovery GLCAffineCechGeometric GLCAffineCechSheaf
+open GLCSchemeModulePullback GLCAffineOverlapScheme GLCAffineTildeFunctor
+open GLCAmitsurEffective GLCAmitsurRoundTrip
+local notation "SB" => Polynomial ℚ
+private noncomputable abbrev SP := ModuleCat.of SB (SB ⊗[ℚ] (ℚ × ℚ))
+local notation "SD" => canonical ℚ SB (ℚ × ℚ)
+local notation "SI" => invariantModule ℚ SB SP SD
+
+-- Project the rank-two datum onto its second coordinate.
+example := recoverIso_geometric_natural ℚ SB (P := SP) (Q := ModuleCat.of SB (SB ⊗[ℚ] ℚ))
+  (D := SD) (D' := canonical ℚ SB ℚ)
+  (ModuleCat.ofHom (AlgebraTensorModule.lTensor SB SB (LinearMap.snd ℚ ℚ ℚ)))
+  (canonical_preserves ℚ SB (LinearMap.snd ℚ ℚ ℚ))
+
+-- For the identity the two vertical arrows are exactly the pullbacks of recovery.
+set_option maxHeartbeats 600000 in
+example :
+    (pull (first ℚ SB)).mapIso (recoverIso ℚ SB SP SD) ≪≫ cechSheafIso ℚ SB SP SD =
+      geometric ℚ SB SI ≪≫ (pull (second ℚ SB)).mapIso (recoverIso ℚ SB SP SD) := by
+  have h := recoverIso_geometric_natural ℚ SB (P := SP) (Q := SP)
+    (D := SD) (D' := SD) (𝟙 SP) (preserves_id ℚ SB SD)
+  apply Iso.ext
+  change (pull (first ℚ SB)).map ((pull (cover ℚ SB)).map ((tildeFunctor ℚ).map (𝟙 SI)) ≫
+    (recoverIso ℚ SB SP SD).hom) ≫ (cechSheafIso ℚ SB SP SD).hom =
+    (geometric ℚ SB SI).hom ≫ (pull (second ℚ SB)).map ((recoverIso ℚ SB SP SD).hom ≫
+      (tildeFunctor SB).map (𝟙 SP)) at h
+  rw [(tildeFunctor ℚ).map_id SI, (pull (cover ℚ SB)).map_id, Category.id_comp,
+    (tildeFunctor SB).map_id SP] at h
+  erw [Category.comp_id (recoverIso ℚ SB SP SD).hom] at h
+  exact h
+end AffineRecoverySquareSmoke
+
 section AmitsurCoactionSmoke
 open TensorProduct
 local notation "P" => MvPolynomial Unit ℚ
@@ -5003,6 +5039,7 @@ expected = {
     "GLCAffineCechRecovery.recoverIso_natural",
     "GLCAffineCechRecovery.invariantTransition",
     "GLCAffineCechRecovery.recoverIso_overlap",
+    "GLCAffineCechRecovery.recoverIso_geometric_natural",
     "GLCAffineTripleOverlap.ring₁₂",
     "GLCAffineTripleOverlap.ring₁₃",
     "GLCAffineTripleOverlap.ring₂₃",

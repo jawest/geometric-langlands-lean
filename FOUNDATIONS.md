@@ -677,6 +677,11 @@ No dependency or toolchain upgrade is required for the former.
    these maps commute with the sheaf transitions. In particular, recovery
    intertwines the canonical scalar-extension coaction, transported through
    the pullback comparison, with the given coaction.
+   [The recovery square](GLCAffineCechRecoverySquare.lean) identifies
+   the geometric transition of the pulled-back invariant sheaf with the
+   given Čech transition via recovery. For any map of coactions, the
+   first projection uses the induced map of invariant sheaves followed
+   by recovery, and the second uses recovery followed by the given map.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
    the two actual projection pullbacks by transporting the existing
    linear transition. On fractions it applies that map to the numerator.
