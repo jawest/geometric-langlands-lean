@@ -125,6 +125,7 @@ import GLCAffineCechRightCoordinates
 import GLCAffineCechFaceGenerators
 import GLCAffineCechSheafCancellation
 import GLCAffineCechRightAlignment
+import GLCAffineNormalizedCechSheaf
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -401,6 +402,14 @@ set_option warningAsError true
 #print axioms GLCAffineCechSheafCancellation.right23Cancel_numerator
 #print axioms GLCAffineCechRightAlignment.right13_route
 #print axioms GLCAffineCechRightAlignment.right23_route
+#print axioms GLCAffineNormalizedFace13.normalized
+#print axioms GLCAffineNormalizedFace13.normalizedLinear
+#print axioms GLCAffineNormalizedFace13.normalized_eq
+#print axioms GLCAffineNormalizedFace13.normalized_numerator
+#print axioms GLCAffineNormalizedFace23.normalized
+#print axioms GLCAffineNormalizedFace23.normalizedLinear
+#print axioms GLCAffineNormalizedFace23.normalized_eq
+#print axioms GLCAffineNormalizedFace23.normalized_numerator
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3734,6 +3743,28 @@ example :
   right13Cancel_numerator ℤ ℚ SCP cst csd (13, 17)
 end CechRightSheafCancellationSmoke
 
+section NormalizedCechSheafSmoke
+open CategoryTheory ModuleCat TensorProduct GLCAffineCechTransition
+open GLCAffineOverlapModule GLCAffineTripleScalar GLCAffineThirdTensorCoordinates
+open GLCAffinePullbackCoherence GLCAffineTildeHomUnique GLCAmitsurCechGenerators
+open GLCAffineNormalizedFace13 GLCAffineCechFace13Generators
+local notation "NTX" => SlotRing ℤ ℚ Slot.third
+local notation "NRX" => RightRing ℤ ℚ
+private noncomputable abbrev NPX := ModuleCat.of ℚ (ℚ ⊗[ℤ] (ℤ × ℤ))
+local notation "NDX" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
+local notation "NMX" => GLCAffineLocalizedBaseChange.Over (S := NTX) NPX
+local notation "NGX" => ((2 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))
+set_option quotPrecheck false
+local notation "NLX" => ((GLCAffineCechFace13Model.face13Extension ℤ ℚ).obj
+  (ModuleCat.of NRX (LeftExtension ℤ ℚ NPX)))
+
+set_option maxHeartbeats 1000000 in
+example :
+    topApply (normalized ℤ ℚ NPX NDX) (numerator NLX ⊤ (leftGenerator ℤ ℚ NPX NGX)) =
+      numerator NMX ⊤ (normalizedLinear ℤ ℚ NPX NDX (leftGenerator ℤ ℚ NPX NGX)) :=
+  normalized_numerator ℤ ℚ NPX NDX (leftGenerator ℤ ℚ NPX NGX)
+end NormalizedCechSheafSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4645,6 +4676,14 @@ expected = {
     "GLCAffineCechSheafCancellation.right23Cancel_numerator",
     "GLCAffineCechRightAlignment.right13_route",
     "GLCAffineCechRightAlignment.right23_route",
+    "GLCAffineNormalizedFace13.normalized",
+    "GLCAffineNormalizedFace13.normalizedLinear",
+    "GLCAffineNormalizedFace13.normalized_eq",
+    "GLCAffineNormalizedFace13.normalized_numerator",
+    "GLCAffineNormalizedFace23.normalized",
+    "GLCAffineNormalizedFace23.normalizedLinear",
+    "GLCAffineNormalizedFace23.normalized_eq",
+    "GLCAffineNormalizedFace23.normalized_numerator",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
