@@ -645,6 +645,12 @@ No dependency or toolchain upgrade is required for the former.
    are induced by the B-algebra structure and the invariant inclusion.
    The square for coaction-preserving algebra maps commutes in the
    contravariant direction.
+   [The recovery square](GLCAffineSpecRecoverySquare.lean) compares
+   the transition on the two pullbacks of Spec C with the canonical
+   identification for the pullback of Spec I. Pasting the pullback
+   squares and using equality of the two maps to Spec A defines this
+   identification independently of the coaction. The transition
+   preserves the map to Spec I even before imposing flatness.
    The [round-trip comparison](GLCAmitsurRoundTrip.lean)
    recovers a specified base module under faithful flatness and checks
    naturality on coaction-preserving maps. The [affine overlap transition](GLCAmitsurOverlap.lean)
@@ -673,6 +679,38 @@ No dependency or toolchain upgrade is required for the former.
    Applying Spec gives an isomorphism from the second pullback of
    Spec C to the first over Spec (B ⊗[A] B). Its coordinate projection
    comes from the coaction followed by insertion into the first slot.
+   [The algebra converse](GLCAffineCechAlgebraConverse.lean) recovers
+   a multiplicative coaction from an isomorphism of the two overlap
+   algebras. It assumes the diagonal identity and the Čech braid in
+   tensor coordinates on `B ⊗[A] (B ⊗[A] C)`. Overlap linearity gives
+   both scalar identities. Evaluation on `1 ⊗ c` gives the coaction,
+   and both constructions are inverse on a fixed algebra C without
+   flatness. This criterion starts with algebra maps in the specified
+   scalar models.
+   [Affine recognition](GLCAffineSpecRecognition.lean) recovers an
+   overlap algebra isomorphism from an isomorphism over the overlap
+   between the second and first scheme pullbacks of Spec C. The two
+   constructions are inverse. Equality of the diagonal sections under
+   this isomorphism is equivalent to the tensor counit condition.
+   [The three geometric faces](GLCAffineSpecFaces.lean) pull this
+   isomorphism back along the actual pair projections. The order on
+   schemes is 23 followed by 12, compared with 13.
+   [Tensor coordinates](GLCAffineSpecFrames.lean) and the
+   [projection equations](GLCAffineSpecRoutes.lean) compare both routes
+   on the spectrum of `B ⊗[A] (B ⊗[A] C)`.
+   [Triple recognition](GLCAffineSpecBraid.lean) proves that the geometric
+   cocycle is equivalent to the tensor braid. With the diagonal equation,
+   this gives a multiplicative coaction whose scheme transition is the
+   supplied isomorphism. The correspondence uses the specified affine
+   pullbacks of Spec C and requires no flatness.
+   [Affine effectivity](GLCAffineSpecEffectivity.lean) starts from that
+   geometric isomorphism and the diagonal and triple equations. Its
+   coordinates define an equalizer A-subalgebra I of C. If B is flat
+   over A, the canonical map from Spec C to the fiber product of Spec B
+   and Spec I over Spec A is an isomorphism. Its projections come from
+   B → C and I ↪ C. Transporting the tautological transition of this
+   fiber product recovers the supplied isomorphism from the second
+   pullback to the first.
    [Evaluation pairings](GLCAffinePairing.lean)
    extend across the actual tensor and unit comparisons. Compatible
    pairings of two specified base modules descend, and faithful flatness

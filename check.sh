@@ -83,6 +83,11 @@ import GLCAffineOverlapModule
 import GLCAffineOverlapSwap
 import GLCAffineCechTransition
 import GLCAffineCechAlgebra
+import GLCAffineSpecRecoverySquare
+import GLCAffineCechAlgebraConverse
+import GLCAffineSpecRecognition
+import GLCAffineSpecBraid
+import GLCAffineSpecEffectivity
 import GLCAffinePairing
 import GLCAffineFiniteProjective
 import GLCFaithfulContraction
@@ -800,6 +805,98 @@ set_option warningAsError true
 #print axioms GLCAffineCechAlgebra.specTransition
 #print axioms GLCAffineCechAlgebra.specTransition_fst
 #print axioms GLCAffineCechAlgebra.specTransition_snd
+#print axioms GLCAffineCechAlgebraConverse.leftInsert
+#print axioms GLCAffineCechAlgebraConverse.leftInsert_tmul
+#print axioms GLCAffineCechAlgebraConverse.rightCoordinates
+#print axioms GLCAffineCechAlgebraConverse.rightCoordinates_apply
+#print axioms GLCAffineCechAlgebraConverse.coordinates
+#print axioms GLCAffineCechAlgebraConverse.coordinates_tmul
+#print axioms GLCAffineCechAlgebraConverse.coordinates_left
+#print axioms GLCAffineCechAlgebraConverse.coordinates_right
+#print axioms GLCAffineCechAlgebraConverse.Laws
+#print axioms GLCAffineCechAlgebraConverse.overlap
+#print axioms GLCAffineCechAlgebraConverse.toDatum
+#print axioms GLCAffineCechAlgebraConverse.toDatum_rho
+#print axioms GLCAffineCechAlgebraConverse.transition_toDatum
+#print axioms GLCAffineCechAlgebraConverse.coordinates_transition
+#print axioms GLCAffineCechAlgebraConverse.transition_laws
+#print axioms GLCAffineCechAlgebraConverse.toDatum_transition
+#print axioms GLCAffineCechAlgebraConverse.datumEquiv
+#print axioms GLCAffineSpecRecognition.OverIso
+#print axioms GLCAffineSpecRecognition.affine
+#print axioms GLCAffineSpecRecognition.preimage_over
+#print axioms GLCAffineSpecRecognition.toAlgebra
+#print axioms GLCAffineSpecRecognition.toAlgebra_hom
+#print axioms GLCAffineSpecRecognition.toScheme
+#print axioms GLCAffineSpecRecognition.toScheme_hom
+#print axioms GLCAffineSpecRecognition.toScheme_toAlgebra
+#print axioms GLCAffineSpecRecognition.toAlgebra_toScheme
+#print axioms GLCAffineSpecRecognition.overlapEquiv
+#print axioms GLCAffineSpecRecognition.toAlgebra_specTransition
+#print axioms GLCAffineSpecRecognition.sectionFirst
+#print axioms GLCAffineSpecRecognition.sectionSecond
+#print axioms GLCAffineSpecRecognition.eval_insert
+#print axioms GLCAffineSpecRecognition.diagonal_apply
+#print axioms GLCAffineSpecRecognition.diagonal_iff
+#print axioms GLCAffineSpecBraid.iterated
+#print axioms GLCAffineSpecBraid.face
+#print axioms GLCAffineSpecBraid.back
+#print axioms GLCAffineSpecBraid.back_fst
+#print axioms GLCAffineSpecBraid.back_snd
+#print axioms GLCAffineSpecBraid.face_fst
+#print axioms GLCAffineSpecBraid.face_snd
+#print axioms GLCAffineSpecBraid.face12
+#print axioms GLCAffineSpecBraid.face23
+#print axioms GLCAffineSpecBraid.face13
+#print axioms GLCAffineSpecBraid.Cocycle
+#print axioms GLCAffineSpecBraid.outer
+#print axioms GLCAffineSpecBraid.inner
+#print axioms GLCAffineSpecBraid.pair_pb
+#print axioms GLCAffineSpecBraid.headB
+#print axioms GLCAffineSpecBraid.rest
+#print axioms GLCAffineSpecBraid.frame_pb
+#print axioms GLCAffineSpecBraid.fromFirst
+#print axioms GLCAffineSpecBraid.fromSecond
+#print axioms GLCAffineSpecBraid.first_outer
+#print axioms GLCAffineSpecBraid.second_outer
+#print axioms GLCAffineSpecBraid.first_inner
+#print axioms GLCAffineSpecBraid.second_inner
+#print axioms GLCAffineSpecBraid.change_pair
+#print axioms GLCAffineSpecBraid.flipSlots
+#print axioms GLCAffineSpecBraid.act
+#print axioms GLCAffineSpecBraid.flip_head
+#print axioms GLCAffineSpecBraid.flip_outer
+#print axioms GLCAffineSpecBraid.flip_inner
+#print axioms GLCAffineSpecBraid.act_head
+#print axioms GLCAffineSpecBraid.act_rest
+#print axioms GLCAffineSpecBraid.Frame
+#print axioms GLCAffineSpecBraid.flip_frame
+#print axioms GLCAffineSpecBraid.move_frame
+#print axioms GLCAffineSpecBraid.via_second
+#print axioms GLCAffineSpecBraid.direct
+#print axioms GLCAffineSpecBraid.frame_unique
+#print axioms GLCAffineSpecBraid.endpoint_unique
+#print axioms GLCAffineSpecBraid.start_tensor
+#print axioms GLCAffineSpecBraid.start_endpoint
+#print axioms GLCAffineSpecBraid.cocycle_iff_routes
+#print axioms GLCAffineSpecBraid.act_apply
+#print axioms GLCAffineSpecBraid.flip_apply
+#print axioms GLCAffineSpecBraid.cocycle_iff_braid
+#print axioms GLCAffineSpecBraid.laws_of_geometry
+#print axioms GLCAffineSpecBraid.exists_coaction
+#print axioms GLCAffineSpecBraid.specTransition_cocycle
+#print axioms GLCAffineSpecEffectivity.along
+#print axioms GLCAffineSpecEffectivity.induced
+#print axioms GLCAffineSpecEffectivity.descended
+#print axioms GLCAffineSpecEffectivity.mem_descended
+#print axioms GLCAffineSpecEffectivity.descended_eq
+#print axioms GLCAffineSpecEffectivity.induced_recovery
+#print axioms GLCAffineSpecEffectivity.effective
+#print axioms GLCAffineSpecEffectivity.comparisonHom
+#print axioms GLCAffineSpecEffectivity.comparisonIso
+#print axioms GLCAffineSpecEffectivity.comparisonIso_fst
+#print axioms GLCAffineSpecEffectivity.comparisonIso_snd
+#print axioms GLCAffineSpecEffectivity.comparisonIso_induced
 #print axioms GLCAffineOverlapSwap.ringSwap
 #print axioms GLCAffineOverlapSwap.ringSwap_tmul
 #print axioms GLCAffineOverlapSwap.extensionSwap
@@ -959,6 +1056,15 @@ set_option warningAsError true
 #print axioms GLCAffineSpecRecovery.specRecovery_snd
 #print axioms GLCAffineSpecRecovery.pullbackMap
 #print axioms GLCAffineSpecRecovery.specRecovery_naturality
+#print axioms GLCAffineSpecRecoverySquare.tautological
+#print axioms GLCAffineSpecRecoverySquare.tautological_fst
+#print axioms GLCAffineSpecRecoverySquare.tautological_snd_snd
+#print axioms GLCAffineSpecRecoverySquare.insert_invariant
+#print axioms GLCAffineSpecRecoverySquare.specTransition_invariants
+#print axioms GLCAffineSpecRecoverySquare.recoveryAlong
+#print axioms GLCAffineSpecRecoverySquare.recoveryAlong_fst
+#print axioms GLCAffineSpecRecoverySquare.recoveryAlong_snd_snd
+#print axioms GLCAffineSpecRecoverySquare.recovery_square
 #print axioms GLCAmitsurCoaction.counit
 #print axioms GLCAmitsurCoaction.counit_tmul
 #print axioms GLCAmitsurCoaction.Datum
@@ -5003,6 +5109,111 @@ example :
 
 example := specTransition_fst ℚ OB OL OD
 example := specTransition_snd ℚ OB OL OD
+
+open GLCAffineCechAlgebraConverse
+local notation "OLaws" => transition_laws ℚ OB OL OD
+
+-- Reconstruction moves the cover polynomial into the outer slot.
+example :
+    (toDatum ℚ OB OL OT OLaws).rho ((OX * (OX + 1)) ⊗ₜ[ℚ] OX) =
+      (OX * (OX + 1)) ⊗ₜ[ℚ] ((1 : OB) ⊗ₜ[ℚ] OX) := by
+  rw [toDatum_transition, GLCAmitsurAlgebra.canonical_tmul]
+
+-- Evaluation at distinct points in the two cover slots detects the exchange.
+private theorem coverMoved :
+    coordinates ℚ OB OL OT ((1 : OB) ⊗ₜ[ℚ] (OX ⊗ₜ[ℚ] (1 : OB))) ≠
+      (1 : OB) ⊗ₜ[ℚ] (OX ⊗ₜ[ℚ] (1 : OB)) := by
+  change (toDatum ℚ OB OL OT OLaws).rho (OX ⊗ₜ[ℚ] (1 : OB)) ≠ _
+  rw [toDatum_transition, GLCAmitsurAlgebra.canonical_tmul]
+  let ev : OL →ₐ[ℚ] ℚ := Algebra.TensorProduct.lift
+    (Polynomial.aeval (0 : ℚ)) (Polynomial.aeval (0 : ℚ)) (fun _ _ => Commute.all _ _)
+  let test : (OB ⊗[ℚ] OL) →ₐ[ℚ] ℚ := Algebra.TensorProduct.lift
+    (Polynomial.aeval (1 : ℚ)) ev (fun _ _ => Commute.all _ _)
+  intro h
+  have hx := congrArg test h
+  simp only [test, ev, Algebra.TensorProduct.lift_tmul, Polynomial.aeval_X, map_one,
+    one_mul, zero_mul] at hx
+  exact one_ne_zero hx
+
+open CategoryTheory GLCAffineSpecRecognition
+
+-- Recover the genuine transition from the two polynomial scheme pullbacks.
+example :
+    toAlgebra ℚ OB OL ⟨specTransition ℚ OB OL OD, specTransition_fst ℚ OB OL OD⟩
+        ((1 : OL) ⊗ₜ[OB] (OX ⊗ₜ[ℚ] (OX + 1))) =
+      (show ORR from OX ⊗ₜ[ℚ] (1 : OB)) ⊗ₜ[OB] ((1 : OB) ⊗ₜ[ℚ] (OX + 1)) := by
+  rw [toAlgebra_specTransition, onPoly]
+
+private theorem polyDiagonal :
+    sectionSecond ℚ OB OL ≫ (specTransition ℚ OB OL OD).hom = sectionFirst ℚ OB OL := by
+  apply (diagonal_iff ℚ OB OL
+    ⟨specTransition ℚ OB OL OD, specTransition_fst ℚ OB OL OD⟩).mpr
+  rw [toAlgebra_specTransition]
+  exact (transition_laws ℚ OB OL OD).diagonal
+
+open GLCAffineSpecBraid
+local notation "OE" => (Subtype.mk (specTransition ℚ OB OL OD) (specTransition_fst ℚ OB OL OD) :
+  OverIso ℚ OB OL)
+local notation "OS" => flipSlots ℚ OB OL
+local notation "OM" => act ℚ OB OL OE
+
+example : face23 ℚ OB OL OE ≪≫ face12 ℚ OB OL OE = face13 ℚ OB OL OE :=
+  specTransition_cocycle ℚ OB OL OD
+
+-- The two generators of the braid do not commute. Evaluate the lifted
+-- coordinate X at 1 in the outer slot and at 0 in the middle slot.
+set_option maxHeartbeats 1900000 in
+set_option synthInstance.maxHeartbeats 400000 in
+example : OM ≫ OS ≠ OS ≫ OM := by
+  intro h
+  rw [act, flipSlots, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp,
+    AlgebraicGeometry.Spec.map_inj, toAlgebra_specTransition] at h
+  let z := (1 : OB) ⊗ₜ[ℚ] ((1 : OB) ⊗ₜ[ℚ] (OX ⊗ₜ[ℚ] (1 : OB)))
+  have hz := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom h) z
+  let f := coordinates ℚ OB OL OT
+  let m := Algebra.TensorProduct.map (AlgHom.id ℚ OB) f
+  let u := Algebra.TensorProduct.leftComm ℚ OB OB OL
+  change m (u z) = u (m z) at hz
+  have hf : f ((1 : OB) ⊗ₜ[ℚ] (OX ⊗ₜ[ℚ] (1 : OB))) =
+      OX ⊗ₜ[ℚ] ((1 : OB) ⊗ₜ[ℚ] (1 : OB)) := by
+    change (toDatum ℚ OB OL OT OLaws).rho (OX ⊗ₜ[ℚ] (1 : OB)) = _
+    rw [toDatum_transition, GLCAmitsurAlgebra.canonical_tmul]
+  simp only [m, u, z, Algebra.TensorProduct.leftComm_tmul, Algebra.TensorProduct.map_tmul,
+    AlgHom.id_apply, hf] at hz
+  let ev : OL →ₐ[ℚ] ℚ := Algebra.TensorProduct.lift
+    (Polynomial.aeval (0 : ℚ)) (Polynomial.aeval (0 : ℚ)) (fun _ _ => Commute.all _ _)
+  let mid : (OB ⊗[ℚ] OL) →ₐ[ℚ] ℚ := Algebra.TensorProduct.lift
+    (Polynomial.aeval (0 : ℚ)) ev (fun _ _ => Commute.all _ _)
+  let test := Algebra.TensorProduct.lift
+    (Polynomial.aeval (1 : ℚ) : OB →ₐ[ℚ] ℚ) mid (fun _ _ => Commute.all _ _)
+  have hx := congrArg test hz
+  simp only [test, mid, ev, Algebra.TensorProduct.lift_tmul, Polynomial.aeval_X, map_one,
+    one_mul, zero_mul] at hx
+  exact zero_ne_one hx
+
+-- The invariant polynomial stays in the final factor on the second tower.
+open GLCAffineSpecRecoverySquare
+example :
+    rightInsert ℚ OB OL ((OD).rho ((1 : OB) ⊗ₜ[ℚ] (OX * (OX + 1)))) =
+      (1 : ORR) ⊗ₜ[OB] ((1 : OB) ⊗ₜ[ℚ] (OX * (OX + 1))) :=
+  insert_invariant ℚ OB OL OD (GLCAmitsurAlgebra.baseInclusion ℚ OB OB (OX * (OX + 1)))
+
+example := specTransition_invariants ℚ OB OL OD
+example := recovery_square ℚ OB OL OD
+
+open GLCAffineSpecEffectivity
+-- Effectivity for the given polynomial transition uses the geometric
+-- diagonal and the three actual faces. The equalizer distinguishes the slots.
+example := comparisonIso_induced ℚ OB OL OE polyDiagonal (specTransition_cocycle ℚ OB OL OD)
+
+example : ((1 : OB) ⊗ₜ[ℚ] (OX * (OX + 1))) ∈ descended ℚ OB OL OE := by
+  rw [descended_eq ℚ OB OL OE OD rfl, GLCAmitsurAlgebra.mem_invariants]
+  exact GLCAmitsurAlgebra.canonical_tmul ℚ OB OB 1 (OX * (OX + 1))
+
+example : (OX ⊗ₜ[ℚ] (1 : OB)) ∉ descended ℚ OB OL OE := by
+  intro h
+  rw [mem_descended, toAlgebra_specTransition] at h
+  exact coverMoved h
 end AffineCechAlgebraSmoke
 
 section AmitsurAlgebraRoundTripSmoke
@@ -6311,6 +6522,98 @@ expected = {
     "GLCAffineCechAlgebra.specTransition",
     "GLCAffineCechAlgebra.specTransition_fst",
     "GLCAffineCechAlgebra.specTransition_snd",
+    "GLCAffineCechAlgebraConverse.leftInsert",
+    "GLCAffineCechAlgebraConverse.leftInsert_tmul",
+    "GLCAffineCechAlgebraConverse.rightCoordinates",
+    "GLCAffineCechAlgebraConverse.rightCoordinates_apply",
+    "GLCAffineCechAlgebraConverse.coordinates",
+    "GLCAffineCechAlgebraConverse.coordinates_tmul",
+    "GLCAffineCechAlgebraConverse.coordinates_left",
+    "GLCAffineCechAlgebraConverse.coordinates_right",
+    "GLCAffineCechAlgebraConverse.Laws",
+    "GLCAffineCechAlgebraConverse.overlap",
+    "GLCAffineCechAlgebraConverse.toDatum",
+    "GLCAffineCechAlgebraConverse.toDatum_rho",
+    "GLCAffineCechAlgebraConverse.transition_toDatum",
+    "GLCAffineCechAlgebraConverse.coordinates_transition",
+    "GLCAffineCechAlgebraConverse.transition_laws",
+    "GLCAffineCechAlgebraConverse.toDatum_transition",
+    "GLCAffineCechAlgebraConverse.datumEquiv",
+    "GLCAffineSpecRecognition.OverIso",
+    "GLCAffineSpecRecognition.affine",
+    "GLCAffineSpecRecognition.preimage_over",
+    "GLCAffineSpecRecognition.toAlgebra",
+    "GLCAffineSpecRecognition.toAlgebra_hom",
+    "GLCAffineSpecRecognition.toScheme",
+    "GLCAffineSpecRecognition.toScheme_hom",
+    "GLCAffineSpecRecognition.toScheme_toAlgebra",
+    "GLCAffineSpecRecognition.toAlgebra_toScheme",
+    "GLCAffineSpecRecognition.overlapEquiv",
+    "GLCAffineSpecRecognition.toAlgebra_specTransition",
+    "GLCAffineSpecRecognition.sectionFirst",
+    "GLCAffineSpecRecognition.sectionSecond",
+    "GLCAffineSpecRecognition.eval_insert",
+    "GLCAffineSpecRecognition.diagonal_apply",
+    "GLCAffineSpecRecognition.diagonal_iff",
+    "GLCAffineSpecBraid.iterated",
+    "GLCAffineSpecBraid.face",
+    "GLCAffineSpecBraid.back",
+    "GLCAffineSpecBraid.back_fst",
+    "GLCAffineSpecBraid.back_snd",
+    "GLCAffineSpecBraid.face_fst",
+    "GLCAffineSpecBraid.face_snd",
+    "GLCAffineSpecBraid.face12",
+    "GLCAffineSpecBraid.face23",
+    "GLCAffineSpecBraid.face13",
+    "GLCAffineSpecBraid.Cocycle",
+    "GLCAffineSpecBraid.outer",
+    "GLCAffineSpecBraid.inner",
+    "GLCAffineSpecBraid.pair_pb",
+    "GLCAffineSpecBraid.headB",
+    "GLCAffineSpecBraid.rest",
+    "GLCAffineSpecBraid.frame_pb",
+    "GLCAffineSpecBraid.fromFirst",
+    "GLCAffineSpecBraid.fromSecond",
+    "GLCAffineSpecBraid.first_outer",
+    "GLCAffineSpecBraid.second_outer",
+    "GLCAffineSpecBraid.first_inner",
+    "GLCAffineSpecBraid.second_inner",
+    "GLCAffineSpecBraid.change_pair",
+    "GLCAffineSpecBraid.flipSlots",
+    "GLCAffineSpecBraid.act",
+    "GLCAffineSpecBraid.flip_head",
+    "GLCAffineSpecBraid.flip_outer",
+    "GLCAffineSpecBraid.flip_inner",
+    "GLCAffineSpecBraid.act_head",
+    "GLCAffineSpecBraid.act_rest",
+    "GLCAffineSpecBraid.Frame",
+    "GLCAffineSpecBraid.flip_frame",
+    "GLCAffineSpecBraid.move_frame",
+    "GLCAffineSpecBraid.via_second",
+    "GLCAffineSpecBraid.direct",
+    "GLCAffineSpecBraid.frame_unique",
+    "GLCAffineSpecBraid.endpoint_unique",
+    "GLCAffineSpecBraid.start_tensor",
+    "GLCAffineSpecBraid.start_endpoint",
+    "GLCAffineSpecBraid.cocycle_iff_routes",
+    "GLCAffineSpecBraid.act_apply",
+    "GLCAffineSpecBraid.flip_apply",
+    "GLCAffineSpecBraid.cocycle_iff_braid",
+    "GLCAffineSpecBraid.laws_of_geometry",
+    "GLCAffineSpecBraid.exists_coaction",
+    "GLCAffineSpecBraid.specTransition_cocycle",
+    "GLCAffineSpecEffectivity.along",
+    "GLCAffineSpecEffectivity.induced",
+    "GLCAffineSpecEffectivity.descended",
+    "GLCAffineSpecEffectivity.mem_descended",
+    "GLCAffineSpecEffectivity.descended_eq",
+    "GLCAffineSpecEffectivity.induced_recovery",
+    "GLCAffineSpecEffectivity.effective",
+    "GLCAffineSpecEffectivity.comparisonHom",
+    "GLCAffineSpecEffectivity.comparisonIso",
+    "GLCAffineSpecEffectivity.comparisonIso_fst",
+    "GLCAffineSpecEffectivity.comparisonIso_snd",
+    "GLCAffineSpecEffectivity.comparisonIso_induced",
     "GLCAffineOverlapSwap.ringSwap",
     "GLCAffineOverlapSwap.ringSwap_tmul",
     "GLCAffineOverlapSwap.extensionSwap",
@@ -6470,6 +6773,15 @@ expected = {
     "GLCAffineSpecRecovery.specRecovery_snd",
     "GLCAffineSpecRecovery.pullbackMap",
     "GLCAffineSpecRecovery.specRecovery_naturality",
+    "GLCAffineSpecRecoverySquare.tautological",
+    "GLCAffineSpecRecoverySquare.tautological_fst",
+    "GLCAffineSpecRecoverySquare.tautological_snd_snd",
+    "GLCAffineSpecRecoverySquare.insert_invariant",
+    "GLCAffineSpecRecoverySquare.specTransition_invariants",
+    "GLCAffineSpecRecoverySquare.recoveryAlong",
+    "GLCAffineSpecRecoverySquare.recoveryAlong_fst",
+    "GLCAffineSpecRecoverySquare.recoveryAlong_snd_snd",
+    "GLCAffineSpecRecoverySquare.recovery_square",
     "GLCAmitsurCoaction.counit",
     "GLCAmitsurCoaction.counit_tmul",
     "GLCAmitsurCoaction.Datum",
