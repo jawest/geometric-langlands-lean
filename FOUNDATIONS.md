@@ -666,6 +666,14 @@ No dependency or toolchain upgrade is required for the former.
    hypothesis for associated module sheaves, and transports principal-open
    localization across actual sheaf isomorphisms. It does not assert the
    localization property for every affine quasi-coherent sheaf yet.
+   [Affine recovery](GLCAffineCechRecovery.lean) identifies the pullback of
+   the sheaf of coaction invariants with the given associated sheaf when
+   the algebra is flat. In tensor coordinates it sends the numerator
+   `b ⊗ p` to `b • p` on every open. The comparison is natural for
+   coaction-preserving maps. [On the double overlap](GLCAffineCechMap.lean)
+   these maps commute with the sheaf transitions. In particular, recovery
+   intertwines the canonical scalar-extension coaction, transported through
+   the pullback comparison, with the given coaction.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
    the two actual projection pullbacks by transporting the existing
    linear transition. On fractions it applies that map to the numerator.

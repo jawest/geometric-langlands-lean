@@ -109,6 +109,8 @@ import GLCAffinePullbackCoherence
 import GLCAffinePullbackTowerPaths
 import GLCAffineReuse
 import GLCAffineCechSheaf
+import GLCAffineCechMap
+import GLCAffineCechRecovery
 import GLCAffineTripleOverlap
 import GLCAffineTripleSheaf
 import GLCAffineTripleScalar
@@ -251,6 +253,13 @@ set_option warningAsError true
 #print axioms GLCAffineCechSheaf.cechSheafIso
 #print axioms GLCAffineCechSheaf.cechSheafIso_conjugate
 #print axioms GLCAffineCechSheaf.cechSheafIso_fraction
+#print axioms GLCAffineCechSheaf.cechSheafIso_natural
+#print axioms GLCAffineCechRecovery.invariantModule
+#print axioms GLCAffineCechRecovery.recoverIso
+#print axioms GLCAffineCechRecovery.recover_numerator
+#print axioms GLCAffineCechRecovery.recoverIso_natural
+#print axioms GLCAffineCechRecovery.invariantTransition
+#print axioms GLCAffineCechRecovery.recoverIso_overlap
 #print axioms GLCAffineTripleOverlap.ring₁₂
 #print axioms GLCAffineTripleOverlap.ring₁₃
 #print axioms GLCAffineTripleOverlap.ring₂₃
@@ -4219,6 +4228,38 @@ example :
 
 end AffineTripleOverlapSmoke
 
+section AffineRecoverySmoke
+open CategoryTheory ModuleCat TensorProduct Opposite AlgebraicGeometry
+open GLCAmitsurRoundTrip GLCAmitsurEffective GLCAffineCechRecovery
+open GLCAffineTildeHomUnique GLCAffinePullbackNatural
+local notation "RB" => Polynomial ℚ
+private noncomputable abbrev RP := ModuleCat.of RB (RB ⊗[ℚ] (ℚ × ℚ))
+local notation "RD" => canonical ℚ RB (ℚ × ℚ)
+local notation "RI" => invariantModule ℚ RB RP RD
+local notation "RE" => GLCAffineLocalizedBaseChange.Over (S := RB) RI
+
+-- A nonconstant polynomial coefficient acts on a rank-two invariant generator.
+example :
+    (recoverIso ℚ RB RP RD).hom.val.app (op ⊤)
+      (((pullToTensorNatIso (R := ℚ) (S := RB)).app RI).inv.val.app (op ⊤)
+        (numerator RE ⊤ ((Polynomial.X : RB) ⊗ₜ[ℚ]
+          baseInclusion ℚ RB (ℚ × ℚ) (1, 2)))) =
+      numerator RP ⊤ ((Polynomial.X : RB) ⊗ₜ[ℚ] ((1, 2) : ℚ × ℚ)) := by
+  refine (recover_numerator ℚ RB RP RD ⊤ Polynomial.X
+    (baseInclusion ℚ RB (ℚ × ℚ) (1, 2))).trans ?_
+  apply congrArg (numerator RP ⊤)
+  change (Polynomial.X : RB) • ((1 : RB) ⊗ₜ[ℚ] ((1, 2) : ℚ × ℚ)) = _
+  rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+
+example := recoverIso_overlap ℚ RB RP RD
+
+-- Scalar extension of the first-coordinate projection is a nonidentity map of data.
+example := recoverIso_natural ℚ RB (P := RP) (Q := ModuleCat.of RB (RB ⊗[ℚ] ℚ))
+  (D := RD) (D' := canonical ℚ RB ℚ)
+  (ModuleCat.ofHom (AlgebraTensorModule.lTensor RB RB (LinearMap.fst ℚ ℚ ℚ)))
+  (canonical_preserves ℚ RB (LinearMap.fst ℚ ℚ ℚ))
+end AffineRecoverySmoke
+
 section AmitsurCoactionSmoke
 open TensorProduct
 local notation "P" => MvPolynomial Unit ℚ
@@ -4924,6 +4965,13 @@ expected = {
     "GLCAffineCechSheaf.cechSheafIso",
     "GLCAffineCechSheaf.cechSheafIso_conjugate",
     "GLCAffineCechSheaf.cechSheafIso_fraction",
+    "GLCAffineCechSheaf.cechSheafIso_natural",
+    "GLCAffineCechRecovery.invariantModule",
+    "GLCAffineCechRecovery.recoverIso",
+    "GLCAffineCechRecovery.recover_numerator",
+    "GLCAffineCechRecovery.recoverIso_natural",
+    "GLCAffineCechRecovery.invariantTransition",
+    "GLCAffineCechRecovery.recoverIso_overlap",
     "GLCAffineTripleOverlap.ring₁₂",
     "GLCAffineTripleOverlap.ring₁₃",
     "GLCAffineTripleOverlap.ring₂₃",
