@@ -133,6 +133,7 @@ import GLCAffineCechLinearTriangle
 import GLCAffineCechLift
 import GLCAffineCechSheafLift12
 import GLCAffineCechSheafLift13
+import GLCAffineCechSheafLift23
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -507,6 +508,10 @@ set_option warningAsError true
 #print axioms GLCAffineCechSheafLift13.rightCancel
 #print axioms GLCAffineCechSheafLift13.module_conjugate
 #print axioms GLCAffineCechSheafLift13.transition_normalized
+#print axioms GLCAffineCechSheafLift23.leftCancel
+#print axioms GLCAffineCechSheafLift23.rightCancel
+#print axioms GLCAffineCechSheafLift23.module_conjugate
+#print axioms GLCAffineCechSheafLift23.transition_normalized
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -4002,6 +4007,16 @@ local notation "AOUTD" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
 example := transition_normalized ℤ ℚ AOUT AOUTD
 end ActualFace13Smoke
 
+
+section ActualFace23Smoke
+open CategoryTheory ModuleCat TensorProduct GLCAffineTildeFunctor
+open GLCAffineTripleSheaf GLCAffineCechFace23Model GLCAffineCechSheafLift23
+private noncomputable abbrev AINNER := ModuleCat.of ℚ (ℚ ⊗[ℤ] (ℤ × ℤ))
+local notation "AINNERD" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
+-- Instantiate the actual transition comparison on the canonical rank-two datum.
+example := transition_normalized ℤ ℚ AINNER AINNERD
+end ActualFace23Smoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -5011,6 +5026,10 @@ expected = {
     "GLCAffineCechSheafLift13.rightCancel",
     "GLCAffineCechSheafLift13.module_conjugate",
     "GLCAffineCechSheafLift13.transition_normalized",
+    "GLCAffineCechSheafLift23.leftCancel",
+    "GLCAffineCechSheafLift23.rightCancel",
+    "GLCAffineCechSheafLift23.module_conjugate",
+    "GLCAffineCechSheafLift23.transition_normalized",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
