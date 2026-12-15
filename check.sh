@@ -120,6 +120,7 @@ import GLCAffineCechFace12Model
 import GLCAffineCechOtherFaceModels
 import GLCAffineCechAlignmentTools
 import GLCAmitsurCechGenerators
+import GLCAffineThirdTensorCoordinates
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -357,6 +358,15 @@ set_option warningAsError true
 #print axioms GLCAmitsurCechGenerators.inner_insertMiddle
 #print axioms GLCAmitsurCechGenerators.inner_insertMiddle_rho
 #print axioms GLCAmitsurCechGenerators.cech_unit_generator_two_routes
+#print axioms GLCAffineThirdTensorCoordinates.thirdBaseAlgebra
+#print axioms GLCAffineThirdTensorCoordinates.thirdBaseTower
+#print axioms GLCAffineThirdTensorCoordinates.swapOuter
+#print axioms GLCAffineThirdTensorCoordinates.thirdPure
+#print axioms GLCAffineThirdTensorCoordinates.swapOuter_tmul
+#print axioms GLCAffineThirdTensorCoordinates.thirdCoordinates
+#print axioms GLCAffineThirdTensorCoordinates.thirdCoordinates_tmul
+#print axioms GLCAffineThirdTensorCoordinates.thirdCoordinates_symm_tmul
+#print axioms GLCAffineThirdTensorCoordinates.thirdCoordinates_one_tmul
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3582,6 +3592,23 @@ example :
     GLCAmitsurEffective.canonical_tmul, insertMiddle_tmul]
 end AmitsurCechGeneratorsSmoke
 
+section ThirdTensorCoordinatesSmoke
+open TensorProduct GLCAffineThirdTensorCoordinates GLCAffineTripleScalar
+local notation "BTX" => Polynomial ℚ
+local notation "CTX" => (BTX ⊗[ℚ] BTX)
+local notation "RTX" => SlotRing ℚ BTX Slot.third
+local notation "MTX" => (BTX × BTX)
+local notation "XT" => (Polynomial.X : BTX)
+
+-- Only the third ring coefficient is absorbed into the two module coordinates.
+set_option maxHeartbeats 800000 in
+example :
+    thirdCoordinates ℚ BTX MTX (thirdPure ℚ BTX XT (XT + 1) (XT^2) ⊗ₜ[BTX]
+        ((XT, 2) : MTX)) =
+      XT ⊗ₜ[ℚ] ((XT + 1) ⊗ₜ[ℚ] (XT^2 • ((XT, 2) : MTX))) :=
+  thirdCoordinates_tmul ℚ BTX MTX XT (XT + 1) (XT^2) (XT, 2)
+end ThirdTensorCoordinatesSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4454,6 +4481,15 @@ expected = {
     "GLCAmitsurCechGenerators.inner_insertMiddle",
     "GLCAmitsurCechGenerators.inner_insertMiddle_rho",
     "GLCAmitsurCechGenerators.cech_unit_generator_two_routes",
+    "GLCAffineThirdTensorCoordinates.thirdBaseAlgebra",
+    "GLCAffineThirdTensorCoordinates.thirdBaseTower",
+    "GLCAffineThirdTensorCoordinates.swapOuter",
+    "GLCAffineThirdTensorCoordinates.thirdPure",
+    "GLCAffineThirdTensorCoordinates.swapOuter_tmul",
+    "GLCAffineThirdTensorCoordinates.thirdCoordinates",
+    "GLCAffineThirdTensorCoordinates.thirdCoordinates_tmul",
+    "GLCAffineThirdTensorCoordinates.thirdCoordinates_symm_tmul",
+    "GLCAffineThirdTensorCoordinates.thirdCoordinates_one_tmul",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
