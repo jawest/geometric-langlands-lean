@@ -127,6 +127,7 @@ import GLCAffineCechSheafCancellation
 import GLCAffineCechRightAlignment
 import GLCAffineNormalizedCechSheaf
 import GLCAffineOtherTensorCoordinates
+import GLCAffineCechMiddleCoordinates
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -433,6 +434,24 @@ set_option warningAsError true
 #print axioms GLCAffineOtherTensorCoordinates.secondCoordinates_tmul
 #print axioms GLCAffineOtherTensorCoordinates.firstCoordinates_symm_tmul
 #print axioms GLCAffineOtherTensorCoordinates.secondCoordinates_symm_tmul
+#print axioms GLCAffineCechFace12Middle.faceAlgebra
+#print axioms GLCAffineCechFace12Middle.faceTower
+#print axioms GLCAffineCechFace12Middle.coordinates
+#print axioms GLCAffineCechFace12Middle.model_carrier
+#print axioms GLCAffineCechFace12Middle.coordinates_tensor
+#print axioms GLCAffineCechFace12Middle.coordinates_tmul
+#print axioms GLCAffineCechFace12Middle.coordinates_symm_tmul
+#print axioms GLCAffineCechFace12Middle.coordinates_one
+#print axioms GLCAffineCechFace12Middle.leftGenerator
+#print axioms GLCAffineCechFace12Middle.extendedMap
+#print axioms GLCAffineCechFace12Middle.extendedMap_unit
+#print axioms GLCAffineCechFace23Middle.faceAlgebra
+#print axioms GLCAffineCechFace23Middle.faceTower
+#print axioms GLCAffineCechFace23Middle.coordinates
+#print axioms GLCAffineCechFace23Middle.model_carrier
+#print axioms GLCAffineCechFace23Middle.coordinates_tensor
+#print axioms GLCAffineCechFace23Middle.coordinates_tmul
+#print axioms GLCAffineCechFace23Middle.coordinates_symm_tmul
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3816,6 +3835,54 @@ example :
   secondCoordinates_symm_tmul ℚ BCX PCX XC (XC^2) (XC, 2)
 end OtherTensorCoordinatesSmoke
 
+section MiddleFaceCoordinatesSmoke
+open ModuleCat TensorProduct GLCAffineOverlapModule GLCAffineOtherTensorCoordinates
+local notation "BMX" => Polynomial ℚ
+local notation "RMX" => RightRing ℚ BMX
+local notation "CMX" => (BMX ⊗[ℚ] BMX)
+local notation "XM" => (Polynomial.X : BMX)
+private noncomputable abbrev PMX := ModuleCat.of BMX (BMX × BMX)
+
+section
+open GLCAffineCechFace12Middle
+attribute [local instance] GLCAffineCechFace12Middle.faceAlgebra
+set_option maxHeartbeats 900000 in
+example :
+    coordinates ℚ BMX PMX
+      (secondPure ℚ BMX XM (XM + 1) (XM^2) ⊗ₜ[RMX]
+        (((XM + 2) ⊗ₜ[ℚ] (XM + 3) : RMX) ⊗ₜ[BMX] ((XM, 2) : PMX))) =
+      ((XM + 2) * XM) ⊗ₜ[ℚ]
+        ((XM^2) ⊗ₜ[ℚ] (((XM + 3) * (XM + 1)) • ((XM, 2) : PMX))) :=
+  coordinates_tmul ℚ BMX PMX XM (XM + 1) (XM^2) (XM + 2) (XM + 3) (XM, 2)
+end
+
+section
+open GLCAffineCechFace23Middle
+attribute [local instance] GLCAffineCechFace23Middle.faceAlgebra
+set_option maxHeartbeats 900000 in
+example :
+    coordinates ℚ BMX PMX
+      (secondPure ℚ BMX XM (XM + 1) (XM^2) ⊗ₜ[CMX]
+        (((XM + 2) ⊗ₜ[ℚ] (XM + 3) : CMX) ⊗ₜ[BMX] ((XM, 2) : PMX))) =
+      XM ⊗ₜ[ℚ] (((XM + 3) * XM^2) ⊗ₜ[ℚ]
+        (((XM + 2) * (XM + 1)) • ((XM, 2) : PMX))) :=
+  coordinates_tmul ℚ BMX PMX XM (XM + 1) (XM^2) (XM + 2) (XM + 3) (XM, 2)
+end
+end MiddleFaceCoordinatesSmoke
+
+section MiddleFaceGeneratorSmoke
+open ModuleCat TensorProduct GLCAffineCechFace12Middle GLCAmitsurCechGenerators
+private noncomputable abbrev CEM := ModuleCat.of ℚ (ℚ ⊗[ℤ] (ℤ × ℤ))
+local notation "DEM" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
+local notation "GEM" => ((2 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))
+
+set_option maxHeartbeats 900000 in
+example :
+    coordinates ℤ ℚ CEM (extendedMap ℤ ℚ CEM DEM (leftGenerator ℤ ℚ CEM GEM)) =
+      (2 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))) := by
+  rw [extendedMap_unit, GLCAmitsurEffective.canonical_tmul, insertMiddle_tmul]
+end MiddleFaceGeneratorSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4757,6 +4824,24 @@ expected = {
     "GLCAffineOtherTensorCoordinates.secondCoordinates_tmul",
     "GLCAffineOtherTensorCoordinates.firstCoordinates_symm_tmul",
     "GLCAffineOtherTensorCoordinates.secondCoordinates_symm_tmul",
+    "GLCAffineCechFace12Middle.faceAlgebra",
+    "GLCAffineCechFace12Middle.faceTower",
+    "GLCAffineCechFace12Middle.coordinates",
+    "GLCAffineCechFace12Middle.model_carrier",
+    "GLCAffineCechFace12Middle.coordinates_tensor",
+    "GLCAffineCechFace12Middle.coordinates_tmul",
+    "GLCAffineCechFace12Middle.coordinates_symm_tmul",
+    "GLCAffineCechFace12Middle.coordinates_one",
+    "GLCAffineCechFace12Middle.leftGenerator",
+    "GLCAffineCechFace12Middle.extendedMap",
+    "GLCAffineCechFace12Middle.extendedMap_unit",
+    "GLCAffineCechFace23Middle.faceAlgebra",
+    "GLCAffineCechFace23Middle.faceTower",
+    "GLCAffineCechFace23Middle.coordinates",
+    "GLCAffineCechFace23Middle.model_carrier",
+    "GLCAffineCechFace23Middle.coordinates_tensor",
+    "GLCAffineCechFace23Middle.coordinates_tmul",
+    "GLCAffineCechFace23Middle.coordinates_symm_tmul",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
