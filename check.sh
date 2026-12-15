@@ -124,6 +124,7 @@ import GLCAffineThirdTensorCoordinates
 import GLCAffineCechRightCoordinates
 import GLCAffineCechFaceGenerators
 import GLCAffineCechSheafCancellation
+import GLCAffineCechRightAlignment
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -398,6 +399,8 @@ set_option warningAsError true
 #print axioms GLCAffineCechSheafCancellation.right13Cancel_numerator
 #print axioms GLCAffineCechSheafCancellation.right23Cancel
 #print axioms GLCAffineCechSheafCancellation.right23Cancel_numerator
+#print axioms GLCAffineCechRightAlignment.right13_route
+#print axioms GLCAffineCechRightAlignment.right23_route
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -4640,6 +4643,8 @@ expected = {
     "GLCAffineCechSheafCancellation.right13Cancel_numerator",
     "GLCAffineCechSheafCancellation.right23Cancel",
     "GLCAffineCechSheafCancellation.right23Cancel_numerator",
+    "GLCAffineCechRightAlignment.right13_route",
+    "GLCAffineCechRightAlignment.right23_route",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
