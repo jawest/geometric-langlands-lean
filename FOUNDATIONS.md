@@ -396,12 +396,16 @@ In particular `ker_residue_half` proves vanishing for `r = 1/2` over
 `ℚ`. The audit contrasts the residues 1 and 1/2 on `X⁻¹` and checks
 that `1 + X⁻¹` is horizontal for no rational residue.
 
-[GLC1TorusHalf.lean](GLC1TorusHalf.lean) proves that the connection
-of residue 1/2 over ℚ is bijective onto relative one-forms. Writing
-the form as `(p/X^n) dX/X`, `halfPrimitive` divides each coefficient
-in the finite support of `p` by `i − n + 1/2` at numerator degree `i`.
-No such weight vanishes. The audit checks the primitive `−2 X⁻¹`
-for `X⁻¹ dX/X`.
+[GLC1TorusHalf.lean](GLC1TorusHalf.lean) proves bijectivity over ℚ
+for nonintegral residues. For a form `(p/X^n) dX/X`, `residuePrimitive`
+divides each coefficient in the support of `p` by its nonzero weight
+`i − n + r`. At integral residue `z`, `resonantCoeff` reads exponent
+`−z` via Mathlib’s canonical equivalence from the localization to
+Laurent polynomials. It vanishes on the logarithmic coefficient of
+every image and takes value 1 on that of `X^(−z) dX/X`. This proves
+an obstruction to surjectivity without computing the full cokernel.
+The audit checks `X/X³` and the excluded form `X⁻² dX/X` at residue 2,
+as well as the primitive `−2 X⁻¹` for `X⁻¹ dX/X` at residue 1/2.
 
 The following geometric steps remain open.
 

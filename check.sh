@@ -1075,6 +1075,13 @@ set_option warningAsError true
 #print axioms GLC1.Torus.PuncturedLine.residuePrimitive_spec
 #print axioms GLC1.Torus.PuncturedLine.residue_bijective_of_nonintegral
 #print axioms GLC1.Torus.PuncturedLine.residue_bijective_iff
+#print axioms GLC1.Torus.PuncturedLine.resonantCoeff
+#print axioms GLC1.Torus.PuncturedLine.resonantCoeff_fraction
+#print axioms GLC1.Torus.PuncturedLine.resonantCoeff_monomial
+#print axioms GLC1.Torus.PuncturedLine.resonantCoeff_image
+#print axioms GLC1.Torus.PuncturedLine.resonantForm
+#print axioms GLC1.Torus.PuncturedLine.resonantCoeff_form
+#print axioms GLC1.Torus.PuncturedLine.resonantForm_obstruction
 #print axioms GLC1.coarse
 #print axioms GLC1.coarseAdjunction
 #print axioms GLC1.whittakerNormalization
@@ -2253,6 +2260,17 @@ example : Function.Bijective (residueConnection (3 / 2 : ℚ)) := by
 example : ¬ Function.Bijective (residueConnection (-2 : ℚ)) := by
   intro h
   exact (residue_bijective_iff _).mp h (-2) (by norm_num)
+
+-- At residue 2 the exponent −2 survives even in the presentation X/X³.
+example :
+    let x := algebraMap ℚ[X] (AwayX ℚ) (X : ℚ[X])
+    let u := IsLocalization.Away.invSelf (S := AwayX ℚ) (X : ℚ[X])
+    resonantCoeff 2 (x * u ^ 3) = 1 ∧
+      u ^ 2 • (u • KaehlerDifferential.D ℚ (AwayX ℚ) x) ∉
+        LinearMap.range (residueConnection (2 : ℚ)) := by
+  constructor
+  · simpa using resonantCoeff_monomial 2 1 3
+  · simpa [resonantForm] using (resonantForm_obstruction 2).2
 
 end TorusHalfSmoke
 
@@ -5665,6 +5683,13 @@ expected = {
     "GLC1.Torus.PuncturedLine.residuePrimitive_spec",
     "GLC1.Torus.PuncturedLine.residue_bijective_of_nonintegral",
     "GLC1.Torus.PuncturedLine.residue_bijective_iff",
+    "GLC1.Torus.PuncturedLine.resonantCoeff",
+    "GLC1.Torus.PuncturedLine.resonantCoeff_fraction",
+    "GLC1.Torus.PuncturedLine.resonantCoeff_monomial",
+    "GLC1.Torus.PuncturedLine.resonantCoeff_image",
+    "GLC1.Torus.PuncturedLine.resonantForm",
+    "GLC1.Torus.PuncturedLine.resonantCoeff_form",
+    "GLC1.Torus.PuncturedLine.resonantForm_obstruction",
     "GLC1.coarse", "GLC1.coarseAdjunction", "GLC1.whittakerNormalization",
     "GLC1.UnitalAction.orbitFamily", "GLC1.UnitalAction.orbitUnit_naturality",
     "GLC1.UnitalAction.coarseNormalization", "GLC1.UnitalAction.ofMonoidal",
