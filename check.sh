@@ -107,6 +107,7 @@ import GLCSchemeModuleComposition
 import GLCAffinePullbackTower
 import GLCAffinePullbackCoherence
 import GLCAffinePullbackTowerPaths
+import GLCAffineCechGeometric
 import GLCAffineReuse
 import GLCAffineCechSheaf
 import GLCAffineCechMap
@@ -237,6 +238,10 @@ set_option warningAsError true
 #print axioms GLCAffinePullbackTowerPaths.iterated_numerator
 #print axioms GLCAffinePullbackTowerPaths.transposes_equal
 #print axioms GLCAffinePullbackTowerPaths.tower_path
+#print axioms GLCAffineCechGeometric.canonical_tmul
+#print axioms GLCAffineCechGeometric.geometric
+#print axioms GLCAffineCechGeometric.transported
+#print axioms GLCAffineCechGeometric.transported_eq_geometric
 #print axioms GLCAffineReuse.evalGlobal
 #print axioms GLCAffineReuse.evalGlobal_naturality
 #print axioms GLCAffineReuse.hom_ext_of_globalMap
@@ -3923,6 +3928,28 @@ example :
 end
 end AffineCechFaceGeneratorSmoke
 
+section GeometricCechSmoke
+open CategoryTheory ModuleCat TensorProduct GLCAffineOverlapModule
+open GLCAffineCechTransition GLCAffineCechGeometric
+local notation "GB" => Polynomial ℚ
+local notation "GX" => (Polynomial.X : GB)
+private noncomputable abbrev GM := ModuleCat.of ℚ (ℚ × ℚ)
+local notation "GP" => GLCAffineLocalizedBaseChange.Over (S := GB) GM
+local notation "GR" => RightRing ℚ GB
+local notation "GD" => GLCAmitsurEffective.canonical ℚ GB GM
+
+-- X from the cover enters slot one, while the original X stays in slot two.
+example :
+    cechTransition ℚ GB GP GD
+      (leftTmul ℚ GB GP (1 ⊗ₜ[ℚ] GX) (GX ⊗ₜ[ℚ] ((1, 2) : ℚ × ℚ))) =
+      (show GR from GX ⊗ₜ[ℚ] GX) ⊗ₜ[GB] ((1 : GB) ⊗ₜ[ℚ] ((1, 2) : ℚ × ℚ)) := by
+  rw [GLCAffineCechGeometric.canonical_tmul, Algebra.TensorProduct.tmul_mul_tmul,
+    one_mul, mul_one]
+
+example : transported ℚ GB GM = geometric ℚ GB GM :=
+  transported_eq_geometric ℚ GB GM
+end GeometricCechSmoke
+
 section CechRightSheafCancellationSmoke
 open CategoryTheory ModuleCat TensorProduct
 open GLCAffineOverlapModule GLCAffineTripleScalar GLCAffineTildeHomUnique
@@ -4949,6 +4976,10 @@ expected = {
     "GLCAffinePullbackTowerPaths.iterated_numerator",
     "GLCAffinePullbackTowerPaths.transposes_equal",
     "GLCAffinePullbackTowerPaths.tower_path",
+    "GLCAffineCechGeometric.canonical_tmul",
+    "GLCAffineCechGeometric.geometric",
+    "GLCAffineCechGeometric.transported",
+    "GLCAffineCechGeometric.transported_eq_geometric",
     "GLCAffineReuse.evalGlobal",
     "GLCAffineReuse.evalGlobal_naturality",
     "GLCAffineReuse.hom_ext_of_globalMap",

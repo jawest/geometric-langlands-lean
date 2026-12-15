@@ -656,11 +656,14 @@ No dependency or toolchain upgrade is required for the former.
    [Scalar towers](GLCAffinePullbackTower.lean) identify iterated
    tensor extension with direct extension, naturally in the module.
    They also identify the composite affine scheme map and transport
-   the scheme pullback comparison along that equality. Agreement of the
-   resulting sheaf morphisms is the next coherence step.
-   [The iterated transpose](GLCAffinePullbackCoherence.lean) is now
-   computed for the actual iterated pullback followed by tensor
-   cancellation. Equality with the direct transpose remains to be checked.
+   the scheme pullback comparison along that equality.
+   [The tower comparison](GLCAffinePullbackTowerPaths.lean) identifies
+   the iterated pullback followed by tensor cancellation with the direct
+   pullback comparison. [The canonical Čech transition](GLCAffineCechGeometric.lean)
+   applies this to the two overlap algebra structures. For an associated
+   sheaf pulled back from the base, the transported scalar-extension
+   coaction agrees with the geometric isomorphism through the common
+   composite to the base. This comparison requires no flatness.
    [The OpenAI Math port](GLCAffineReuse.lean) detects maps on global
    sections whenever the affine evaluation counit is epi, proves this
    hypothesis for associated module sheaves, and transports principal-open
