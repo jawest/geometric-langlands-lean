@@ -126,6 +126,7 @@ import GLCAffineCechFaceGenerators
 import GLCAffineCechSheafCancellation
 import GLCAffineCechRightAlignment
 import GLCAffineNormalizedCechSheaf
+import GLCAffineOtherTensorCoordinates
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -410,6 +411,28 @@ set_option warningAsError true
 #print axioms GLCAffineNormalizedFace23.normalizedLinear
 #print axioms GLCAffineNormalizedFace23.normalized_eq
 #print axioms GLCAffineNormalizedFace23.normalized_numerator
+#print axioms GLCAffineOtherTensorCoordinates.firstBaseAlgebra
+#print axioms GLCAffineOtherTensorCoordinates.secondBaseAlgebra
+#print axioms GLCAffineOtherTensorCoordinates.firstBaseTower
+#print axioms GLCAffineOtherTensorCoordinates.secondBaseTower
+#print axioms GLCAffineOtherTensorCoordinates.firstPure
+#print axioms GLCAffineOtherTensorCoordinates.secondPure
+#print axioms GLCAffineOtherTensorCoordinates.rotateFirst
+#print axioms GLCAffineOtherTensorCoordinates.rotateSecond
+#print axioms GLCAffineOtherTensorCoordinates.rotateFirst_tmul
+#print axioms GLCAffineOtherTensorCoordinates.rotateSecond_tmul
+#print axioms GLCAffineOtherTensorCoordinates.linearForSlots
+#print axioms GLCAffineOtherTensorCoordinates.linearForSlots_apply
+#print axioms GLCAffineOtherTensorCoordinates.firstToThird
+#print axioms GLCAffineOtherTensorCoordinates.secondToThird
+#print axioms GLCAffineOtherTensorCoordinates.firstToThird_tmul
+#print axioms GLCAffineOtherTensorCoordinates.secondToThird_tmul
+#print axioms GLCAffineOtherTensorCoordinates.firstCoordinates
+#print axioms GLCAffineOtherTensorCoordinates.secondCoordinates
+#print axioms GLCAffineOtherTensorCoordinates.firstCoordinates_tmul
+#print axioms GLCAffineOtherTensorCoordinates.secondCoordinates_tmul
+#print axioms GLCAffineOtherTensorCoordinates.firstCoordinates_symm_tmul
+#print axioms GLCAffineOtherTensorCoordinates.secondCoordinates_symm_tmul
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3765,6 +3788,34 @@ example :
   normalized_numerator ℤ ℚ NPX NDX (leftGenerator ℤ ℚ NPX NGX)
 end NormalizedCechSheafSmoke
 
+section OtherTensorCoordinatesSmoke
+open TensorProduct GLCAffineOtherTensorCoordinates
+local notation "BCX" => Polynomial ℚ
+local notation "PCX" => (BCX × BCX)
+local notation "XC" => (Polynomial.X : BCX)
+
+-- The same three coefficients produce distinct coordinate placements.
+set_option maxHeartbeats 800000 in
+example :
+    firstCoordinates ℚ BCX PCX (firstPure ℚ BCX XC (XC + 1) (XC^2) ⊗ₜ[BCX]
+        ((XC, 2) : PCX)) =
+      (XC + 1) ⊗ₜ[ℚ] ((XC^2) ⊗ₜ[ℚ] (XC • ((XC, 2) : PCX))) :=
+  firstCoordinates_tmul ℚ BCX PCX XC (XC + 1) (XC^2) (XC, 2)
+
+set_option maxHeartbeats 800000 in
+example :
+    secondCoordinates ℚ BCX PCX (secondPure ℚ BCX XC (XC + 1) (XC^2) ⊗ₜ[BCX]
+        ((XC, 2) : PCX)) =
+      XC ⊗ₜ[ℚ] ((XC^2) ⊗ₜ[ℚ] ((XC + 1) • ((XC, 2) : PCX))) :=
+  secondCoordinates_tmul ℚ BCX PCX XC (XC + 1) (XC^2) (XC, 2)
+
+set_option maxHeartbeats 800000 in
+example :
+    (secondCoordinates ℚ BCX PCX).symm (XC ⊗ₜ[ℚ] ((XC^2) ⊗ₜ[ℚ] ((XC, 2) : PCX))) =
+      secondPure ℚ BCX XC 1 (XC^2) ⊗ₜ[BCX] ((XC, 2) : PCX) :=
+  secondCoordinates_symm_tmul ℚ BCX PCX XC (XC^2) (XC, 2)
+end OtherTensorCoordinatesSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4684,6 +4735,28 @@ expected = {
     "GLCAffineNormalizedFace23.normalizedLinear",
     "GLCAffineNormalizedFace23.normalized_eq",
     "GLCAffineNormalizedFace23.normalized_numerator",
+    "GLCAffineOtherTensorCoordinates.firstBaseAlgebra",
+    "GLCAffineOtherTensorCoordinates.secondBaseAlgebra",
+    "GLCAffineOtherTensorCoordinates.firstBaseTower",
+    "GLCAffineOtherTensorCoordinates.secondBaseTower",
+    "GLCAffineOtherTensorCoordinates.firstPure",
+    "GLCAffineOtherTensorCoordinates.secondPure",
+    "GLCAffineOtherTensorCoordinates.rotateFirst",
+    "GLCAffineOtherTensorCoordinates.rotateSecond",
+    "GLCAffineOtherTensorCoordinates.rotateFirst_tmul",
+    "GLCAffineOtherTensorCoordinates.rotateSecond_tmul",
+    "GLCAffineOtherTensorCoordinates.linearForSlots",
+    "GLCAffineOtherTensorCoordinates.linearForSlots_apply",
+    "GLCAffineOtherTensorCoordinates.firstToThird",
+    "GLCAffineOtherTensorCoordinates.secondToThird",
+    "GLCAffineOtherTensorCoordinates.firstToThird_tmul",
+    "GLCAffineOtherTensorCoordinates.secondToThird_tmul",
+    "GLCAffineOtherTensorCoordinates.firstCoordinates",
+    "GLCAffineOtherTensorCoordinates.secondCoordinates",
+    "GLCAffineOtherTensorCoordinates.firstCoordinates_tmul",
+    "GLCAffineOtherTensorCoordinates.secondCoordinates_tmul",
+    "GLCAffineOtherTensorCoordinates.firstCoordinates_symm_tmul",
+    "GLCAffineOtherTensorCoordinates.secondCoordinates_symm_tmul",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
