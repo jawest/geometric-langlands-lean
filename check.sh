@@ -115,6 +115,7 @@ import GLCAffineTripleFirstTower
 import GLCAffineTripleSecondTower
 import GLCAffineTripleFace13
 import GLCAffineTripleFace23
+import GLCAffineTransportedTransition
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -319,6 +320,8 @@ set_option warningAsError true
 #print axioms GLCAffineTripleFace23.face_eq_spec
 #print axioms GLCAffineTripleFace23.endpoint_eq_spec
 #print axioms GLCAffineTripleFace23.face23PullbackComparison
+#print axioms GLCAffineTransportedTransition.commute_of_routes
+#print axioms GLCAffineTransportedTransition.transported_transition
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3433,6 +3436,28 @@ example (i : Leg) :
   face23PullbackComparison ℚ BFT i MFTFace23
 end AffineTripleFace23Smoke
 
+section AffineTransportedTransitionSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat
+open GLCSchemeModulePullback GLCAffineTildeFunctor GLCAffinePullbackNatural
+open GLCAffineTransportedTransition
+local notation "STr" => Spec (CommRingCat.of ℚ)
+local notation "TTr" => Spec (CommRingCat.of (ℚ × ℚ))
+local notation "qTr" => Spec.map (CommRingCat.ofHom (algebraMap ℚ (ℚ × ℚ)))
+private noncomputable abbrev MTransportRegression := ModuleCat.of ℚ (ℚ × ℚ)
+local notation "MTr" => MTransportRegression
+local notation "ETr" => GLCAffineLocalizedBaseChange.Over (S := ℚ × ℚ) MTr
+
+-- Instantiate the transport result for a nonidentity rank-two linear map
+-- and the actual affine base-change comparison ℚ → ℚ × ℚ.
+private noncomputable abbrev negAffineTransportRegression {Z : Scheme}
+    (f : STr ⟶ Z) (K : Z.Modules) (α : (pull f).obj K ≅ tilde MTr) :=
+  @transported_transition TTr STr Z qTr f f (qTr ≫ f) (qTr ≫ f)
+    (ModuleCat ℚ) _ (tildeFunctor ℚ) (tensorFunctor ℚ (ℚ × ℚ) ⋙ tildeFunctor (ℚ × ℚ))
+    K MTr MTr (tilde ETr) (tilde ETr) (pullToTensorNatIso (R := ℚ) (S := ℚ × ℚ))
+    rfl rfl α α (LinearEquiv.neg (R := ℚ) (M := MTr)).toModuleIso
+
+end AffineTransportedTransitionSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4272,6 +4297,8 @@ expected = {
     "GLCAffineTripleFace23.face_eq_spec",
     "GLCAffineTripleFace23.endpoint_eq_spec",
     "GLCAffineTripleFace23.face23PullbackComparison",
+    "GLCAffineTransportedTransition.commute_of_routes",
+    "GLCAffineTransportedTransition.transported_transition",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
