@@ -690,7 +690,10 @@ No dependency or toolchain upgrade is required for the former.
    numerator. [The shared first endpoint](GLCAffineCechFirstEndpoint.lean)
    uses the scalar tower comparison to identify the normalized left
    isomorphisms of faces 12 and 13 with the same direct first-slot
-   pullback isomorphism. This compares one endpoint of the sheaf cocycle.
+   pullback isomorphism. [The middle endpoint](GLCAffineCechMiddleEndpoint.lean)
+   identifies the normalized right isomorphism of face 12 and the normalized
+   left isomorphism of face 23 with the direct second-slot isomorphism.
+   The first uses the right overlap algebra and the second uses the left.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement

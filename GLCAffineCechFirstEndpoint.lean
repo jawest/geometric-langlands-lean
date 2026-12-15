@@ -56,9 +56,10 @@ local notation "g" => Spec.map (CommRingCat.ofHom (algebraMap S T))
 variable (P : ModuleCat.{u} R)
 local notation "M" => GLCAffineLocalizedBaseChange.Over (S := S) P
 
--- Retain the module identification in firstPullIso. This lets us check the
--- cancellation in ModuleCat before passing to the associated sheaves.
-private theorem first_route
+/-- Compare an iterated endpoint with direct scalar extension. Retaining the
+module identification in `firstPullIso` lets us check the cancellation in
+`ModuleCat` before passing to the associated sheaves. -/
+theorem first_route
     {f : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of R)}
     {l : Spec (CommRingCat.of T) ⟶ Spec (CommRingCat.of R)}
     (e : f = Spec.map (CommRingCat.ofHom (algebraMap R S)))
@@ -98,7 +99,8 @@ local notation "TL" => SlotRing A B Slot.first
 local notation "TT" => (CC ⊗[A] B)
 variable (P : ModuleCat.{u} B)
 
-private theorem first_map : first A B = Spec.map (CommRingCat.ofHom (algebraMap B CC)) := by
+/-- The first projection uses the ordinary left algebra on the overlap. -/
+theorem first_map : first A B = Spec.map (CommRingCat.ofHom (algebraMap B CC)) := by
   unfold first
   congr 1
 

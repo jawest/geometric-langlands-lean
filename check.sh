@@ -135,6 +135,7 @@ import GLCAffineCechLift
 import GLCAffineCechSheafLift12
 import GLCAffineCechSheafLift13
 import GLCAffineCechFirstEndpoint
+import GLCAffineCechMiddleEndpoint
 import GLCAffineCechSheafLift23
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
@@ -513,6 +514,12 @@ set_option warningAsError true
 #print axioms GLCAffineCechFirstEndpoint.left12_direct
 #print axioms GLCAffineCechFirstEndpoint.left13_direct
 #print axioms GLCAffineCechFirstEndpoint.shared_first
+#print axioms GLCAffineCechFirstEndpoint.first_route
+#print axioms GLCAffineCechFirstEndpoint.first_map
+#print axioms GLCAffineCechMiddleEndpoint.right_route
+#print axioms GLCAffineCechMiddleEndpoint.right12_direct
+#print axioms GLCAffineCechMiddleEndpoint.left23_direct
+#print axioms GLCAffineCechMiddleEndpoint.shared_middle
 #print axioms GLCAffineCechSheafLift23.leftCancel
 #print axioms GLCAffineCechSheafLift23.rightCancel
 #print axioms GLCAffineCechSheafLift23.module_conjugate
@@ -4082,6 +4089,24 @@ example :
   GLCAffineCechFirstEndpoint.shared_first ℤ ℚ SHT
 end NormalizedSheafTriangleSmoke
 
+section MiddleEndpointSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct GLCAffineTildeFunctor
+open GLCSchemeModulePullback GLCAffineTripleScalar GLCAffineCechLift
+-- A polynomial extension keeps the two overlap embeddings distinct.
+local notation "MB" => Polynomial ℚ
+private noncomputable abbrev MP := ModuleCat.of MB MB
+local notation "MF" => tildeFunctor ((MB ⊗[ℚ] MB) ⊗[ℚ] MB)
+
+example :
+    (GLCAffineCechFace12Model.rightModel ℚ MB MP ≪≫
+      (MF).mapIso (GLCAffineCechSheafLift12.rightCancel ℚ MB MP) :
+        (pull (endpoint ℚ MB .second)).obj (tilde MP) ≅ tilde (directModule ℚ MB MP .second)) =
+    (GLCAffineCechFace23Model.leftModel ℚ MB MP ≪≫
+      (MF).mapIso (GLCAffineCechSheafLift23.leftCancel ℚ MB MP) :
+        (pull (endpoint ℚ MB .second)).obj (tilde MP) ≅ tilde (directModule ℚ MB MP .second)) :=
+  GLCAffineCechMiddleEndpoint.shared_middle ℚ MB MP
+end MiddleEndpointSmoke
+
 
 section ActualFace12Smoke
 open CategoryTheory ModuleCat TensorProduct GLCAffineTildeFunctor
@@ -5135,6 +5160,12 @@ expected = {
     "GLCAffineCechFirstEndpoint.left12_direct",
     "GLCAffineCechFirstEndpoint.left13_direct",
     "GLCAffineCechFirstEndpoint.shared_first",
+    "GLCAffineCechFirstEndpoint.first_route",
+    "GLCAffineCechFirstEndpoint.first_map",
+    "GLCAffineCechMiddleEndpoint.right_route",
+    "GLCAffineCechMiddleEndpoint.right12_direct",
+    "GLCAffineCechMiddleEndpoint.left23_direct",
+    "GLCAffineCechMiddleEndpoint.shared_middle",
     "GLCAffineCechSheafLift23.leftCancel",
     "GLCAffineCechSheafLift23.rightCancel",
     "GLCAffineCechSheafLift23.module_conjugate",
