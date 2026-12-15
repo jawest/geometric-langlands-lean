@@ -121,6 +121,7 @@ import GLCAffineCechOtherFaceModels
 import GLCAffineCechAlignmentTools
 import GLCAmitsurCechGenerators
 import GLCAffineThirdTensorCoordinates
+import GLCAffineCechRightCoordinates
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -367,6 +368,20 @@ set_option warningAsError true
 #print axioms GLCAffineThirdTensorCoordinates.thirdCoordinates_tmul
 #print axioms GLCAffineThirdTensorCoordinates.thirdCoordinates_symm_tmul
 #print axioms GLCAffineThirdTensorCoordinates.thirdCoordinates_one_tmul
+#print axioms GLCAffineCechFace13Coordinates.faceAlgebra
+#print axioms GLCAffineCechFace13Coordinates.faceTower
+#print axioms GLCAffineCechFace13Coordinates.rightCoordinates
+#print axioms GLCAffineCechFace13Coordinates.rightModel_carrier
+#print axioms GLCAffineCechFace13Coordinates.rightCoordinates_tensor
+#print axioms GLCAffineCechFace13Coordinates.rightCoordinates_tmul
+#print axioms GLCAffineCechFace13Coordinates.rightCoordinates_symm_tmul
+#print axioms GLCAffineCechFace23Coordinates.faceAlgebra
+#print axioms GLCAffineCechFace23Coordinates.faceTower
+#print axioms GLCAffineCechFace23Coordinates.rightCoordinates
+#print axioms GLCAffineCechFace23Coordinates.rightModel_carrier
+#print axioms GLCAffineCechFace23Coordinates.rightCoordinates_tensor
+#print axioms GLCAffineCechFace23Coordinates.rightCoordinates_tmul
+#print axioms GLCAffineCechFace23Coordinates.rightCoordinates_symm_tmul
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3609,6 +3624,41 @@ example :
   thirdCoordinates_tmul ℚ BTX MTX XT (XT + 1) (XT^2) (XT, 2)
 end ThirdTensorCoordinatesSmoke
 
+section AffineCechRightCoordinatesSmoke
+open ModuleCat TensorProduct GLCAffineOverlapModule GLCAffineTripleScalar
+open GLCAffineThirdTensorCoordinates
+local notation "BRX" => Polynomial ℚ
+local notation "RRX" => RightRing ℚ BRX
+local notation "XR" => (Polynomial.X : BRX)
+private noncomputable abbrev PRX := ModuleCat.of BRX (BRX × BRX)
+
+section
+open GLCAffineCechFace13Coordinates
+attribute [local instance] GLCAffineCechFace13Coordinates.faceAlgebra
+set_option maxHeartbeats 800000 in
+example :
+    rightCoordinates ℚ BRX PRX
+      (thirdPure ℚ BRX XR (XR + 1) (XR^2) ⊗ₜ[RRX]
+        (((XR + 2) ⊗ₜ[ℚ] (XR + 3) : RRX) ⊗ₜ[BRX] ((XR, 2) : PRX))) =
+      ((XR + 2) * XR) ⊗ₜ[ℚ]
+        ((XR + 1) ⊗ₜ[ℚ] (((XR + 3) * XR^2) • ((XR, 2) : PRX))) :=
+  rightCoordinates_tmul ℚ BRX PRX XR (XR + 1) (XR^2) (XR + 2) (XR + 3) (XR, 2)
+end
+
+section
+open GLCAffineCechFace23Coordinates
+attribute [local instance] GLCAffineCechFace23Coordinates.faceAlgebra
+set_option maxHeartbeats 800000 in
+example :
+    rightCoordinates ℚ BRX PRX
+      (thirdPure ℚ BRX XR (XR + 1) (XR^2) ⊗ₜ[RRX]
+        (((XR + 2) ⊗ₜ[ℚ] (XR + 3) : RRX) ⊗ₜ[BRX] ((XR, 2) : PRX))) =
+      XR ⊗ₜ[ℚ]
+        (((XR + 2) * (XR + 1)) ⊗ₜ[ℚ] (((XR + 3) * XR^2) • ((XR, 2) : PRX))) :=
+  rightCoordinates_tmul ℚ BRX PRX XR (XR + 1) (XR^2) (XR + 2) (XR + 3) (XR, 2)
+end
+end AffineCechRightCoordinatesSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4490,6 +4540,20 @@ expected = {
     "GLCAffineThirdTensorCoordinates.thirdCoordinates_tmul",
     "GLCAffineThirdTensorCoordinates.thirdCoordinates_symm_tmul",
     "GLCAffineThirdTensorCoordinates.thirdCoordinates_one_tmul",
+    "GLCAffineCechFace13Coordinates.faceAlgebra",
+    "GLCAffineCechFace13Coordinates.faceTower",
+    "GLCAffineCechFace13Coordinates.rightCoordinates",
+    "GLCAffineCechFace13Coordinates.rightModel_carrier",
+    "GLCAffineCechFace13Coordinates.rightCoordinates_tensor",
+    "GLCAffineCechFace13Coordinates.rightCoordinates_tmul",
+    "GLCAffineCechFace13Coordinates.rightCoordinates_symm_tmul",
+    "GLCAffineCechFace23Coordinates.faceAlgebra",
+    "GLCAffineCechFace23Coordinates.faceTower",
+    "GLCAffineCechFace23Coordinates.rightCoordinates",
+    "GLCAffineCechFace23Coordinates.rightModel_carrier",
+    "GLCAffineCechFace23Coordinates.rightCoordinates_tensor",
+    "GLCAffineCechFace23Coordinates.rightCoordinates_tmul",
+    "GLCAffineCechFace23Coordinates.rightCoordinates_symm_tmul",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
