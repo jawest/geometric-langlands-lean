@@ -122,6 +122,7 @@ import GLCAffineCechAlignmentTools
 import GLCAmitsurCechGenerators
 import GLCAffineThirdTensorCoordinates
 import GLCAffineCechRightCoordinates
+import GLCAffineCechFaceGenerators
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -382,6 +383,15 @@ set_option warningAsError true
 #print axioms GLCAffineCechFace23Coordinates.rightCoordinates_tensor
 #print axioms GLCAffineCechFace23Coordinates.rightCoordinates_tmul
 #print axioms GLCAffineCechFace23Coordinates.rightCoordinates_symm_tmul
+#print axioms GLCAffineCechFace13Generators.rightCoordinates_one
+#print axioms GLCAffineCechFace13Generators.leftGenerator
+#print axioms GLCAffineCechFace13Generators.extendedMap
+#print axioms GLCAffineCechFace13Generators.extendedMap_unit
+#print axioms GLCAffineCechFace13Generators.extendedMap_unit_eq_inner
+#print axioms GLCAffineCechFace23Generators.rightCoordinates_one
+#print axioms GLCAffineCechFace23Generators.leftGenerator
+#print axioms GLCAffineCechFace23Generators.extendedMap
+#print axioms GLCAffineCechFace23Generators.extendedMap_unit
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3659,6 +3669,35 @@ example :
 end
 end AffineCechRightCoordinatesSmoke
 
+section AffineCechFaceGeneratorSmoke
+open ModuleCat TensorProduct GLCAmitsurCechGenerators
+local notation "FCC" => (ℚ ⊗[ℤ] (ℤ × ℤ))
+private noncomputable abbrev FCP := ModuleCat.of ℚ FCC
+local notation "FCD" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
+local notation "FCG" => ((2 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))
+
+section
+open GLCAffineCechFace13Coordinates GLCAffineCechFace13Generators
+
+set_option maxHeartbeats 1000000 in
+example :
+    rightCoordinates ℤ ℚ FCP (extendedMap ℤ ℚ FCP FCD (leftGenerator ℤ ℚ FCP FCG)) =
+      (2 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))) := by
+  rw [extendedMap_unit, GLCAmitsurEffective.canonical_tmul, insertMiddle_tmul]
+end
+
+section
+open GLCAffineCechFace23Coordinates GLCAffineCechFace23Generators
+
+set_option maxHeartbeats 1000000 in
+example :
+    rightCoordinates ℤ ℚ FCP (extendedMap ℤ ℚ FCP FCD (leftGenerator ℤ ℚ FCP FCG)) =
+      (1 : ℚ) ⊗ₜ[ℤ] ((2 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))) := by
+  rw [extendedMap_unit, GLCAmitsurEffective.canonical_tmul]
+  rfl
+end
+end AffineCechFaceGeneratorSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4554,6 +4593,15 @@ expected = {
     "GLCAffineCechFace23Coordinates.rightCoordinates_tensor",
     "GLCAffineCechFace23Coordinates.rightCoordinates_tmul",
     "GLCAffineCechFace23Coordinates.rightCoordinates_symm_tmul",
+    "GLCAffineCechFace13Generators.rightCoordinates_one",
+    "GLCAffineCechFace13Generators.leftGenerator",
+    "GLCAffineCechFace13Generators.extendedMap",
+    "GLCAffineCechFace13Generators.extendedMap_unit",
+    "GLCAffineCechFace13Generators.extendedMap_unit_eq_inner",
+    "GLCAffineCechFace23Generators.rightCoordinates_one",
+    "GLCAffineCechFace23Generators.leftGenerator",
+    "GLCAffineCechFace23Generators.extendedMap",
+    "GLCAffineCechFace23Generators.extendedMap_unit",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
