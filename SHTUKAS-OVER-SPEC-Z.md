@@ -1,7 +1,7 @@
 # Research track: arithmetic shtukas and Langlands
 
-**Status:** definition and comparison notes, not Lean declarations or inputs to
-the checked de Rham proof. Our target is to test whether the numerical
+These research notes and the separately checked finite-field example in
+item 6 are independent of the de Rham proof. Our target is to test whether the numerical
 arithmetic construction can replace a specific dependency of geometric
 Langlands with a shorter categorical argument. An arithmetic Langlands
 correspondence is a distinct, longer-range target.
@@ -119,7 +119,14 @@ one module. The latter notation does not require an invertible matrix.
    Proposition 5.4 identifies the test with being spanned over the
    geometric field by prime-field vectors. For example over
    𝔽₄ take θ² + θ + 1 = 0 and S spanned by (1,θ). The row (θ,1)
-   gives dimension 0 on S; its twist (θ²,1) gives dimension 1.
+   gives dimension 0 on S and its twist (θ²,1) gives dimension 1.
+
+   [ArithmeticShtukaF4.lean](ArithmeticShtukaF4.lean) checks this example
+   over 𝔽₂[X]/(X² + X + 1). In `ArithmeticShtuka.F4.image_dimensions`,
+   the two dimensions are the finranks of the actual images of the same
+   line under the two row matrices. This calculation concerns one
+   finite-field line and leaves the general descent criterion open in Lean.
+   Run `lake build ArithmeticShtukaF4` separately from the geometric targets.
 
 ## Proposed comparison and an early stop test
 

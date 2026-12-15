@@ -441,3 +441,7 @@ name = "GLCAffineCechSheafLift13"
 
 [[lean_lib]]
 name = "GLCAffineCechSheafLift23"
+
+# Standalone arithmetic experiment, outside the geometric default targets.
+[[lean_lib]]
+name = "ArithmeticShtukaF4"
