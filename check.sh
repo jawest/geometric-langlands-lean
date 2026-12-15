@@ -112,6 +112,7 @@ import GLCAffineTripleOverlap
 import GLCAffineTripleSheaf
 import GLCAffineTripleScalar
 import GLCAffineTripleFirstTower
+import GLCAffineTripleSecondTower
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -278,6 +279,15 @@ set_option warningAsError true
 #print axioms GLCAffineTripleFirstTower.viaFacePush_numerator
 #print axioms GLCAffineTripleFirstTower.firstFaceViaPull_eq
 #print axioms GLCAffineTripleFirstTower.firstFacePullbackComparison
+#print axioms GLCAffineTripleSecondTower.SecondFaceRing
+#print axioms GLCAffineTripleSecondTower.faceRing
+#print axioms GLCAffineTripleSecondTower.rightAlgebra
+#print axioms GLCAffineTripleSecondTower.faceAlgebra
+#print axioms GLCAffineTripleSecondTower.secondTower
+#print axioms GLCAffineTripleSecondTower.second_eq_spec
+#print axioms GLCAffineTripleSecondTower.face_eq_spec
+#print axioms GLCAffineTripleSecondTower.right_algebraMap
+#print axioms GLCAffineTripleSecondTower.secondFacePullbackComparison
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3303,6 +3313,33 @@ example :
 
 end AffineTripleFirstTowerSmoke
 
+section AffineTripleSecondTowerSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineTripleSecondTower GLCAffineTripleScalar GLCAffinePullbackTower
+open GLCSchemeModulePullback GLCAffineTildeFunctor GLCAffineTildeBaseChangeMap GLCAffinePullbackHom
+local notation "BSF" => Polynomial ℚ
+local notation "CSF" => SecondFaceRing ℚ BSF
+local notation "TSF" => SlotRing ℚ BSF Slot.second
+private noncomputable abbrev MSFSecondFace := ModuleCat.of BSF (BSF × BSF)
+local notation "MCSF" => GLCAffineLocalizedBaseChange.Over (S := CSF) MSFSecondFace
+local notation "fSF" => Spec.map (CommRingCat.ofHom (algebraMap BSF CSF))
+local notation "gSF" => Spec.map (CommRingCat.ofHom (algebraMap CSF TSF))
+
+-- The scalar acts through X in the right factor, not the left factor.
+example : (algebraMap BSF CSF (Polynomial.X : BSF) : BSF ⊗[ℚ] BSF) =
+    (1 : BSF) ⊗ₜ[ℚ] (Polynomial.X : BSF) :=
+  right_algebraMap ℚ BSF Polynomial.X
+
+-- Check the named comparison on the polynomial ring and a rank-two module.
+example :
+    (pull gSF).map (pullToTensor (S := CSF) MSFSecondFace) ≫
+        (pullToTensor (S := TSF) MCSF ≫
+          (sheafIso (cancelTensor (S := CSF) (T := TSF) MSFSecondFace)).hom) =
+      (GLCAffinePullbackTower.pullAlong (specTower (R := BSF) (S := CSF) (T := TSF))).hom.app
+          (tilde MSFSecondFace) ≫ pullToTensor (S := TSF) MSFSecondFace :=
+  secondFacePullbackComparison ℚ BSF MSFSecondFace
+end AffineTripleSecondTowerSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4104,6 +4141,15 @@ expected = {
     "GLCAffineTripleFirstTower.viaFacePush_numerator",
     "GLCAffineTripleFirstTower.firstFaceViaPull_eq",
     "GLCAffineTripleFirstTower.firstFacePullbackComparison",
+    "GLCAffineTripleSecondTower.SecondFaceRing",
+    "GLCAffineTripleSecondTower.faceRing",
+    "GLCAffineTripleSecondTower.rightAlgebra",
+    "GLCAffineTripleSecondTower.faceAlgebra",
+    "GLCAffineTripleSecondTower.secondTower",
+    "GLCAffineTripleSecondTower.second_eq_spec",
+    "GLCAffineTripleSecondTower.face_eq_spec",
+    "GLCAffineTripleSecondTower.right_algebraMap",
+    "GLCAffineTripleSecondTower.secondFacePullbackComparison",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
