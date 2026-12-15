@@ -619,7 +619,33 @@ No dependency or toolchain upgrade is required for the former.
    with the equalizer of two maps after tensoring, before flatness.
    [Flat reconstruction](GLCAmitsurEffective.lean) then identifies
    the original module with the scalar extension of its invariant
-   module, compatibly with the coaction. The [round-trip comparison](GLCAmitsurRoundTrip.lean)
+   module, compatibly with the coaction.
+   [Commutative algebra recovery](GLCAmitsurAlgebra.lean) uses a supplied
+   B-algebra coaction on C satisfying the counit and coassociativity laws
+   for a tower A → B → C. Its invariant A-subalgebra I equalizes the
+   coaction and the right inclusion. When B is flat over A, the canonical
+   map `B ⊗[A] I → C` sending `b ⊗ i` to `algebraMap B C b * i` is a
+   B-algebra equivalence intertwining the two coactions.
+   [The algebra round trip](GLCAmitsurAlgebraRoundTrip.lean) identifies
+   each commutative A-algebra R with the canonical invariants of
+   `B ⊗[A] R` via `r ↦ 1 ⊗ r` when B is faithfully flat over A.
+   This equivalence is natural in A-algebra maps. Extending it to B
+   and then applying recovery gives the identity B-algebra map.
+   [The category of multiplicative coactions](GLCAmitsurAlgebraCategory.lean)
+   has commutative B-algebras equipped with these coactions as objects
+   and coaction-preserving B-algebra homomorphisms as maps. Extension
+   and invariants are functors for any A → B. Flatness gives a natural
+   recovery isomorphism. Under faithful flatness, the algebra round trip
+   supplies the triangle identity for an equivalence with commutative
+   A-algebras. This comparison concerns supplied scalar-extension
+   coactions only.
+   [Affine scheme recovery](GLCAffineSpecRecovery.lean) identifies
+   Spec C with the fiber product of Spec B and Spec I over Spec A
+   for the supplied coaction under flatness of B over A. Its projections
+   are induced by the B-algebra structure and the invariant inclusion.
+   The square for coaction-preserving algebra maps commutes in the
+   contravariant direction.
+   The [round-trip comparison](GLCAmitsurRoundTrip.lean)
    recovers a specified base module under faithful flatness and checks
    naturality on coaction-preserving maps. The [affine overlap transition](GLCAmitsurOverlap.lean)
    is involutive and exchanges the two scalar actions on the overlap.
@@ -640,8 +666,14 @@ No dependency or toolchain upgrade is required for the former.
    over the swap of overlap rings. The [linear Čech transition](GLCAffineCechTransition.lean)
    cancels that swap against the coaction's swap, giving a linear
    isomorphism of the actual scalar extensions over the same ring.
-   The unit recovers the coaction; its diagonal formula recovers the
-   multiplication action. [Evaluation pairings](GLCAffinePairing.lean)
+   Its unit recovers the coaction and its diagonal formula recovers
+   the multiplication action. For a supplied multiplicative coaction,
+   [the algebra transition](GLCAffineCechAlgebra.lean) upgrades this
+   same map to an isomorphism of overlap algebras without flatness.
+   Applying Spec gives an isomorphism from the second pullback of
+   Spec C to the first over Spec (B ⊗[A] B). Its coordinate projection
+   comes from the coaction followed by insertion into the first slot.
+   [Evaluation pairings](GLCAffinePairing.lean)
    extend across the actual tensor and unit comparisons. Compatible
    pairings of two specified base modules descend, and faithful flatness
    reflects invertibility. [Coevaluation contraction](GLCAffineFiniteProjective.lean)

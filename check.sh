@@ -69,6 +69,10 @@ import GLCAmitsurHom
 import GLCAmitsurIso
 import GLCAmitsurCoaction
 import GLCAmitsurEffective
+import GLCAmitsurAlgebra
+import GLCAmitsurAlgebraRoundTrip
+import GLCAmitsurAlgebraCategory
+import GLCAffineSpecRecovery
 import GLCAmitsurRoundTrip
 import GLCAmitsurOverlap
 import GLCAmitsurTriple
@@ -78,6 +82,7 @@ import GLCAffineOverlapScheme
 import GLCAffineOverlapModule
 import GLCAffineOverlapSwap
 import GLCAffineCechTransition
+import GLCAffineCechAlgebra
 import GLCAffinePairing
 import GLCAffineFiniteProjective
 import GLCFaithfulContraction
@@ -781,6 +786,20 @@ set_option warningAsError true
 #print axioms GLCAffineCechTransition.leftEquiv_tmul
 #print axioms GLCAffineCechTransition.cechTransition_unit
 #print axioms GLCAffineCechTransition.cechTransition_diagonal_tmul
+#print axioms GLCAffineCechAlgebra.rightInsert
+#print axioms GLCAffineCechAlgebra.rightInsert_tmul
+#print axioms GLCAffineCechAlgebra.rightInsert_apply
+#print axioms GLCAffineCechAlgebra.overlapAlgebra
+#print axioms GLCAffineCechAlgebra.linear
+#print axioms GLCAffineCechAlgebra.linear_tmul
+#print axioms GLCAffineCechAlgebra.transition
+#print axioms GLCAffineCechAlgebra.transition_apply
+#print axioms GLCAffineCechAlgebra.transition_tmul
+#print axioms GLCAffineCechAlgebra.linear_one
+#print axioms GLCAffineCechAlgebra.linear_mul
+#print axioms GLCAffineCechAlgebra.specTransition
+#print axioms GLCAffineCechAlgebra.specTransition_fst
+#print axioms GLCAffineCechAlgebra.specTransition_snd
 #print axioms GLCAffineOverlapSwap.ringSwap
 #print axioms GLCAffineOverlapSwap.ringSwap_tmul
 #print axioms GLCAffineOverlapSwap.extensionSwap
@@ -895,6 +914,51 @@ set_option warningAsError true
 #print axioms GLCAmitsurEffective.recover
 #print axioms GLCAmitsurEffective.recover_tmul
 #print axioms GLCAmitsurEffective.recover_compatible
+#print axioms GLCAmitsurAlgebra.Datum.rho
+#print axioms GLCAmitsurAlgebra.Datum.counit_rho
+#print axioms GLCAmitsurAlgebra.Datum.coassoc
+#print axioms GLCAmitsurAlgebra.canonical
+#print axioms GLCAmitsurAlgebra.canonical_tmul
+#print axioms GLCAmitsurAlgebra.linearDatum
+#print axioms GLCAmitsurAlgebra.invariants
+#print axioms GLCAmitsurAlgebra.mem_invariants
+#print axioms GLCAmitsurAlgebra.invariants_toSubmodule
+#print axioms GLCAmitsurAlgebra.recoverHom
+#print axioms GLCAmitsurAlgebra.recoverHom_tmul
+#print axioms GLCAmitsurAlgebra.recoverHom_apply
+#print axioms GLCAmitsurAlgebra.recover
+#print axioms GLCAmitsurAlgebra.recover_tmul
+#print axioms GLCAmitsurAlgebra.recover_compatible
+#print axioms GLCAmitsurAlgebra.baseInclusion
+#print axioms GLCAmitsurAlgebra.baseInclusion_val
+#print axioms GLCAmitsurAlgebra.baseEquiv
+#print axioms GLCAmitsurAlgebra.baseEquiv_val
+#print axioms GLCAmitsurAlgebra.baseEquiv_symm_spec
+#print axioms GLCAmitsurAlgebra.roundTrip
+#print axioms GLCAmitsurAlgebra.mapCanonicalInvariants
+#print axioms GLCAmitsurAlgebra.mapCanonicalInvariants_val
+#print axioms GLCAmitsurAlgebra.baseEquiv_natural
+#print axioms GLCAmitsurAlgebraCategory.Base.of
+#print axioms GLCAmitsurAlgebraCategory.baseCategory
+#print axioms GLCAmitsurAlgebraCategory.Coact.datum
+#print axioms GLCAmitsurAlgebraCategory.Coact.linear
+#print axioms GLCAmitsurAlgebraCategory.Hom.hom
+#print axioms GLCAmitsurAlgebraCategory.Hom.comm
+#print axioms GLCAmitsurAlgebraCategory.coactCategory
+#print axioms GLCAmitsurAlgebraCategory.hom_ext
+#print axioms GLCAmitsurAlgebraCategory.restrict
+#print axioms GLCAmitsurAlgebraCategory.extend
+#print axioms GLCAmitsurAlgebraCategory.fixed
+#print axioms GLCAmitsurAlgebraCategory.unitAt
+#print axioms GLCAmitsurAlgebraCategory.unitIso
+#print axioms GLCAmitsurAlgebraCategory.counitAt
+#print axioms GLCAmitsurAlgebraCategory.counitIso
+#print axioms GLCAmitsurAlgebraCategory.equivalence
+#print axioms GLCAffineSpecRecovery.specRecovery
+#print axioms GLCAffineSpecRecovery.specRecovery_fst
+#print axioms GLCAffineSpecRecovery.specRecovery_snd
+#print axioms GLCAffineSpecRecovery.pullbackMap
+#print axioms GLCAffineSpecRecovery.specRecovery_naturality
 #print axioms GLCAmitsurCoaction.counit
 #print axioms GLCAmitsurCoaction.counit_tmul
 #print axioms GLCAmitsurCoaction.Datum
@@ -4884,6 +4948,136 @@ example :
   exact h
 end AffineRecoverySquareSmoke
 
+section AmitsurAlgebraSmoke
+set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 500000
+open TensorProduct GLCAmitsurAlgebra
+local notation "AB" => Polynomial ℚ
+local notation "AC" => (AB ⊗[ℚ] AB)
+local notation "AD" => canonical ℚ AB AB
+local notation "AX" => (Polynomial.X : AB)
+
+-- The second polynomial variable is invariant, while the first is a cover coefficient.
+private noncomputable def invariantPoly (p : AB) : invariants ℚ AB AC AD :=
+  ⟨(1 : AB) ⊗ₜ[ℚ] p, by rfl⟩
+
+private theorem recover_poly (b p : AB) :
+    recover ℚ AB AC AD (b ⊗ₜ[ℚ] invariantPoly p) = b ⊗ₜ[ℚ] p := by
+  rw [recover_tmul]
+  change (b ⊗ₜ[ℚ] (1 : AB)) * ((1 : AB) ⊗ₜ[ℚ] p) = _
+  rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
+
+example :
+    recover ℚ AB AC AD ((AX ⊗ₜ[ℚ] invariantPoly (AX + 1)) *
+      ((AX + 2) ⊗ₜ[ℚ] invariantPoly AX)) =
+      (AX * (AX + 2)) ⊗ₜ[ℚ] ((AX + 1) * AX) := by
+  rw [map_mul, recover_poly, recover_poly, Algebra.TensorProduct.tmul_mul_tmul]
+
+example := recover_compatible ℚ AB AC AD
+end AmitsurAlgebraSmoke
+
+section AffineCechAlgebraSmoke
+open TensorProduct GLCAffineOverlapModule GLCAffineCechAlgebra
+set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 600000
+local notation "OB" => Polynomial ℚ
+local notation "OX" => (Polynomial.X : OB)
+local notation "OL" => (OB ⊗[ℚ] OB)
+local notation "ORR" => RightRing ℚ OB
+local notation "OD" => GLCAmitsurAlgebra.canonical ℚ OB OB
+local notation "OT" => GLCAffineCechAlgebra.transition ℚ OB OL OD
+
+private theorem onPoly (b c : OB) :
+    OT ((1 : OL) ⊗ₜ[OB] (b ⊗ₜ[ℚ] c)) =
+      (show ORR from b ⊗ₜ[ℚ] (1 : OB)) ⊗ₜ[OB] ((1 : OB) ⊗ₜ[ℚ] c) := by
+  rw [transition_tmul, map_one, one_mul, GLCAmitsurAlgebra.canonical_tmul, rightInsert_tmul]
+
+-- Multiply before transition. The cover and invariant coordinates give different products.
+example :
+    OT (((1 : OL) ⊗ₜ[OB] (OX ⊗ₜ[ℚ] (OX + 2))) *
+        ((1 : OL) ⊗ₜ[OB] ((OX + 1) ⊗ₜ[ℚ] OX))) =
+      (show ORR from (OX * (OX + 1)) ⊗ₜ[ℚ] (1 : OB)) ⊗ₜ[OB]
+        ((1 : OB) ⊗ₜ[ℚ] ((OX + 2) * OX)) := by
+  rw [map_mul, onPoly, onPoly, Algebra.TensorProduct.tmul_mul_tmul,
+    Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
+
+example := specTransition_fst ℚ OB OL OD
+example := specTransition_snd ℚ OB OL OD
+end AffineCechAlgebraSmoke
+
+section AmitsurAlgebraRoundTripSmoke
+open TensorProduct GLCAmitsurAlgebra
+set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 500000
+local notation "ARP" => Polynomial ℚ
+local notation "ARX" => (Polynomial.X : ARP)
+local notation "ARE" => baseEquiv ℚ ARP ARP
+
+-- Multiply in the invariant algebra, add the unit and extract the base polynomial.
+example : (ARE).symm ((ARE) ARX * (ARE) (ARX + 2) + 1) = ARX * (ARX + 2) + 1 := by
+  rw [map_add, map_mul, map_one, AlgEquiv.symm_apply_apply, AlgEquiv.symm_apply_apply]
+
+-- Substitution X ↦ X² + X acts in the base slot of the tensor.
+example :
+    (mapCanonicalInvariants ℚ ARP (Polynomial.aeval (ARX ^ 2 + ARX) : ARP →ₐ[ℚ] ARP)
+      ((ARE) ARX)).val = (1 : ARP) ⊗ₜ[ℚ] (ARX ^ 2 + ARX) := by
+  have h := AlgHom.congr_fun (baseEquiv_natural ℚ ARP
+    (Polynomial.aeval (ARX ^ 2 + ARX) : ARP →ₐ[ℚ] ARP)) ARX
+  rw [AlgHom.comp_apply, AlgHom.comp_apply, AlgEquiv.coe_algHom,
+    Polynomial.aeval_X] at h
+  rw [h, baseEquiv_val]
+
+example := GLCAmitsurAlgebra.roundTrip ℚ ARP ARP
+end AmitsurAlgebraRoundTripSmoke
+
+section AmitsurAlgebraCategorySmoke
+open TensorProduct CategoryTheory GLCAmitsurAlgebraCategory
+set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 600000
+local notation "ACP" => Polynomial ℚ
+local notation "ACX" => (Polynomial.X : ACP)
+local notation "ACR" => Base.of ℚ ACP
+local notation "ACE" => GLCAmitsurAlgebraCategory.equivalence ℚ ACP
+
+private noncomputable def translateX : ACR ⟶ ACR :=
+  AlgebraCat.ofHom (Polynomial.aeval (ACX + 1) : ACP →ₐ[ℚ] ACP)
+
+private theorem translateX_ne_id : translateX ≠ 𝟙 ACR := by
+  intro h
+  have e := congrArg (fun f : ACR ⟶ ACR => f.hom ACX) h
+  change (Polynomial.aeval (ACX + 1) : ACP →ₐ[ℚ] ACP) ACX = ACX at e
+  rw [Polynomial.aeval_X] at e
+  exact one_ne_zero (add_left_cancel (e.trans (add_zero ACX).symm))
+
+-- Extension leaves the nonconstant cover coefficient in the first slot.
+example :
+    ((ACE).functor.map translateX).hom (ACX ⊗ₜ[ℚ] ACX) = ACX ⊗ₜ[ℚ] (ACX + 1) := by
+  change ACX ⊗ₜ[ℚ] (Polynomial.aeval (ACX + 1) : ACP →ₐ[ℚ] ACP) ACX = _
+  rw [Polynomial.aeval_X]
+
+-- Pass the same morphism through both functors and evaluate on the unit component.
+example :
+    (((ACE).inverse.map ((ACE).functor.map translateX)).hom
+      (((ACE).unitIso.hom.app ACR).hom ACX)).val = (1 : ACP) ⊗ₜ[ℚ] (ACX + 1) := by
+  change (1 : ACP) ⊗ₜ[ℚ] (Polynomial.aeval (ACX + 1) : ACP →ₐ[ℚ] ACP) ACX = _
+  rw [Polynomial.aeval_X]
+
+-- Translation gives a nonidentity endomorphism of the recovered scheme.
+open AlgebraicGeometry GLCAffineSpecRecovery
+example : Spec.map (CommRingCat.ofHom ((ACE).functor.map translateX).hom.toRingHom) ≠ 𝟙 _ := by
+  intro h
+  have he := Spec.map_eq_id.mp h
+  have he' : (ACE).functor.map translateX = (ACE).functor.map (𝟙 ACR) := by
+    rw [CategoryTheory.Functor.map_id]
+    apply GLCAmitsurAlgebraCategory.hom_ext
+    apply AlgHom.ext
+    intro t
+    exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom he) t
+  exact translateX_ne_id ((ACE).functor.map_injective he')
+
+example := specRecovery_naturality ((ACE).functor.map translateX)
+end AmitsurAlgebraCategorySmoke
+
 section AmitsurCoactionSmoke
 open TensorProduct
 local notation "P" => MvPolynomial Unit ℚ
@@ -6103,6 +6297,20 @@ expected = {
     "GLCAffineCechTransition.leftEquiv_tmul",
     "GLCAffineCechTransition.cechTransition_unit",
     "GLCAffineCechTransition.cechTransition_diagonal_tmul",
+    "GLCAffineCechAlgebra.rightInsert",
+    "GLCAffineCechAlgebra.rightInsert_tmul",
+    "GLCAffineCechAlgebra.rightInsert_apply",
+    "GLCAffineCechAlgebra.overlapAlgebra",
+    "GLCAffineCechAlgebra.linear",
+    "GLCAffineCechAlgebra.linear_tmul",
+    "GLCAffineCechAlgebra.transition",
+    "GLCAffineCechAlgebra.transition_apply",
+    "GLCAffineCechAlgebra.transition_tmul",
+    "GLCAffineCechAlgebra.linear_one",
+    "GLCAffineCechAlgebra.linear_mul",
+    "GLCAffineCechAlgebra.specTransition",
+    "GLCAffineCechAlgebra.specTransition_fst",
+    "GLCAffineCechAlgebra.specTransition_snd",
     "GLCAffineOverlapSwap.ringSwap",
     "GLCAffineOverlapSwap.ringSwap_tmul",
     "GLCAffineOverlapSwap.extensionSwap",
@@ -6217,6 +6425,51 @@ expected = {
     "GLCAmitsurEffective.recover",
     "GLCAmitsurEffective.recover_tmul",
     "GLCAmitsurEffective.recover_compatible",
+    "GLCAmitsurAlgebra.Datum.rho",
+    "GLCAmitsurAlgebra.Datum.counit_rho",
+    "GLCAmitsurAlgebra.Datum.coassoc",
+    "GLCAmitsurAlgebra.canonical",
+    "GLCAmitsurAlgebra.canonical_tmul",
+    "GLCAmitsurAlgebra.linearDatum",
+    "GLCAmitsurAlgebra.invariants",
+    "GLCAmitsurAlgebra.mem_invariants",
+    "GLCAmitsurAlgebra.invariants_toSubmodule",
+    "GLCAmitsurAlgebra.recoverHom",
+    "GLCAmitsurAlgebra.recoverHom_tmul",
+    "GLCAmitsurAlgebra.recoverHom_apply",
+    "GLCAmitsurAlgebra.recover",
+    "GLCAmitsurAlgebra.recover_tmul",
+    "GLCAmitsurAlgebra.recover_compatible",
+    "GLCAmitsurAlgebra.baseInclusion",
+    "GLCAmitsurAlgebra.baseInclusion_val",
+    "GLCAmitsurAlgebra.baseEquiv",
+    "GLCAmitsurAlgebra.baseEquiv_val",
+    "GLCAmitsurAlgebra.baseEquiv_symm_spec",
+    "GLCAmitsurAlgebra.roundTrip",
+    "GLCAmitsurAlgebra.mapCanonicalInvariants",
+    "GLCAmitsurAlgebra.mapCanonicalInvariants_val",
+    "GLCAmitsurAlgebra.baseEquiv_natural",
+    "GLCAmitsurAlgebraCategory.Base.of",
+    "GLCAmitsurAlgebraCategory.baseCategory",
+    "GLCAmitsurAlgebraCategory.Coact.datum",
+    "GLCAmitsurAlgebraCategory.Coact.linear",
+    "GLCAmitsurAlgebraCategory.Hom.hom",
+    "GLCAmitsurAlgebraCategory.Hom.comm",
+    "GLCAmitsurAlgebraCategory.coactCategory",
+    "GLCAmitsurAlgebraCategory.hom_ext",
+    "GLCAmitsurAlgebraCategory.restrict",
+    "GLCAmitsurAlgebraCategory.extend",
+    "GLCAmitsurAlgebraCategory.fixed",
+    "GLCAmitsurAlgebraCategory.unitAt",
+    "GLCAmitsurAlgebraCategory.unitIso",
+    "GLCAmitsurAlgebraCategory.counitAt",
+    "GLCAmitsurAlgebraCategory.counitIso",
+    "GLCAmitsurAlgebraCategory.equivalence",
+    "GLCAffineSpecRecovery.specRecovery",
+    "GLCAffineSpecRecovery.specRecovery_fst",
+    "GLCAffineSpecRecovery.specRecovery_snd",
+    "GLCAffineSpecRecovery.pullbackMap",
+    "GLCAffineSpecRecovery.specRecovery_naturality",
     "GLCAmitsurCoaction.counit",
     "GLCAmitsurCoaction.counit_tmul",
     "GLCAmitsurCoaction.Datum",
