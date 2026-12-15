@@ -493,6 +493,15 @@ No dependency or toolchain upgrade is required for the former.
    the two composites agree with normalization of the corresponding
    pointwise unitors. The audit tensors a rational normalized edge of
    value 3 with the constant simplex 2 on each side and obtains 6 both ways.
+   [Oplax monoidal normalization](GLCAlexanderWhitneyOplax.lean) packages
+   these maps and laws as Mathlib’s `Functor.OplaxMonoidal` instance on
+   `normalizedMooreComplex (ModuleCat R)` for a commutative ring R.
+   Use `open scoped GLCFoundations.AlexanderWhitney` to enable the instances.
+   The counit η sends N(𝟙) isomorphically to 𝟙. The cotensorator δ sends
+   N(X ⊗ Y) to N(X) ⊗ N(Y) by the Alexander–Whitney chain map. The audit
+   projects δ in degree 2 to (1,1) and recovers 6 in the rational test.
+   This construction does not establish an inverse to δ or simplicial
+   enrichment.
    [The Moore calculation](GLCMappingMoore.lean) describes classes using
    the actual simplicial faces. Vertices agree in H₀ exactly when an
    edge joins them. Edges based at zero agree in H₁ exactly when they

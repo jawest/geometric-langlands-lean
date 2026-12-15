@@ -29,6 +29,7 @@ import GLCAlexanderWhitneyDifferential
 import GLCAlexanderWhitneyTotal
 import GLCAlexanderWhitneyAssociativity
 import GLCAlexanderWhitneyUnit
+import GLCAlexanderWhitneyOplax
 import Mathlib.Algebra.Homology.Double
 import GLCMappingMoore
 import GLCMappingHZero
@@ -1291,6 +1292,13 @@ set_option warningAsError true
 #print axioms GLCFoundations.AlexanderWhitney.map_normalizedPair
 #print axioms GLCFoundations.AlexanderWhitney.leftUnit_pair
 #print axioms GLCFoundations.AlexanderWhitney.rightUnit_pair
+#print axioms GLCFoundations.AlexanderWhitney.chainMonoidal
+#print axioms GLCFoundations.AlexanderWhitney.simplicialMonoidal
+#print axioms GLCFoundations.AlexanderWhitney.normalizationOplax
+#print axioms GLCFoundations.AlexanderWhitney.normalization_η
+#print axioms GLCFoundations.AlexanderWhitney.normalization_η_isIso
+#print axioms GLCFoundations.AlexanderWhitney.normalization_δ
+#print axioms GLCFoundations.AlexanderWhitney.normalization_δ_coordinate
 #print axioms GLCFoundations.simplicialMappingHomologyIso
 #print axioms GLCFoundations.boundedFieldComplex
 #print axioms GLCFoundations.boundedFieldSimplicialMapping
@@ -1921,11 +1929,25 @@ example :
 
 end AlexanderWhitneySmoke
 
+section AlexanderWhitneyOplaxSmoke
+open scoped GLCFoundations.AlexanderWhitney
+open AlgebraicTopology
+
+noncomputable example (R : Type) [CommRing R] :
+    (normalizedMooreComplex (ModuleCat.{0} R)).OplaxMonoidal := inferInstance
+
+example (R : Type) [CommRing R] :
+    IsIso (Functor.OplaxMonoidal.η (normalizedMooreComplex (ModuleCat.{0} R))) :=
+  inferInstance
+
+end AlexanderWhitneyOplaxSmoke
+
 section AlexanderWhitneyTensorSmoke
-open GLCFoundations.AlexanderWhitney
+open GLCFoundations.AlexanderWhitney AlgebraicTopology
 
 -- The normalized (1,1) cut of a pair of oppositely degenerate triangles
--- recovers 2 ⊗ 3. Evaluation by multiplication gives 6.
+-- recovers 2 ⊗ 3. Check both the cut and the (1,1) projection of
+-- Mathlib's oplax cotensorator by multiplication.
 example :
     let V := ModuleCat.of ℚ ℚ
     let K := (HomologicalComplex.single (ModuleCat ℚ) (ComplexShape.down ℕ) 1).obj V
@@ -1941,15 +1963,19 @@ example :
       (((X).σ 0).hom ((includeN X 1).hom y))
     t ≠ 0 ∧
       TensorProduct.lid ℚ ℚ (TensorProduct.map e.hom.hom e.hom.hom
-        ((normalizedCut X X (show 1 + 1 = 2 from rfl)).hom t)) = 6 := by
+        ((normalizedCut X X (show 1 + 1 = 2 from rfl)).hom t)) = 6 ∧
+      TensorProduct.lid ℚ ℚ (TensorProduct.map e.hom.hom e.hom.hom
+        (((Functor.OplaxMonoidal.δ (normalizedMooreComplex (ModuleCat ℚ)) X X).f 2 ≫
+          coordinate (chains X) (chains X) (show 1 + 1 = 2 from rfl)).hom t)) = 6 := by
   intro V K X e x y t
+  rw [normalization_δ_coordinate]
   have value : TensorProduct.lid ℚ ℚ (TensorProduct.map e.hom.hom e.hom.hom
       ((normalizedCut X X (show 1 + 1 = 2 from rfl)).hom t)) = 6 := by
     have he (a : ℚ) : e.hom.hom (e.inv.hom a) = a := e.toLinearEquiv.apply_symm_apply a
     unfold t x y
     rw [normalizedCut_mixed, TensorProduct.map_tmul, he, he, TensorProduct.lid_tmul, smul_eq_mul]
     norm_num
-  refine ⟨?_, value⟩
+  refine ⟨?_, value, value⟩
   intro hz
   rw [hz, map_zero, map_zero, map_zero] at value
   norm_num at value
@@ -6349,6 +6375,13 @@ expected = {
     "GLCFoundations.AlexanderWhitney.map_normalizedPair",
     "GLCFoundations.AlexanderWhitney.leftUnit_pair",
     "GLCFoundations.AlexanderWhitney.rightUnit_pair",
+    "GLCFoundations.AlexanderWhitney.chainMonoidal",
+    "GLCFoundations.AlexanderWhitney.simplicialMonoidal",
+    "GLCFoundations.AlexanderWhitney.normalizationOplax",
+    "GLCFoundations.AlexanderWhitney.normalization_η",
+    "GLCFoundations.AlexanderWhitney.normalization_η_isIso",
+    "GLCFoundations.AlexanderWhitney.normalization_δ",
+    "GLCFoundations.AlexanderWhitney.normalization_δ_coordinate",
     "GLCFoundations.simplicialMappingHomologyIso",
     "GLCFoundations.boundedFieldComplex",
     "GLCFoundations.boundedFieldSimplicialMapping",
