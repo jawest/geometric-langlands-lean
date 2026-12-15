@@ -129,6 +129,7 @@ import GLCAffineNormalizedCechSheaf
 import GLCAffineOtherTensorCoordinates
 import GLCAffineCechMiddleCoordinates
 import GLCAffineCechInnerFace
+import GLCAffineCechLinearTriangle
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -458,6 +459,32 @@ set_option warningAsError true
 #print axioms GLCAffineCechInnerFace.inCoordinates_tmul
 #print axioms GLCAffineCechInnerFace.inCoordinates_eq_inner
 #print axioms GLCAffineCechInnerFace.unit_triangle
+#print axioms GLCAffineCechLinear12.leftFaceAlgebra
+#print axioms GLCAffineCechLinear12.leftTower
+#print axioms GLCAffineCechLinear12.cancelLeft
+#print axioms GLCAffineCechLinear12.cancelLeft_symm_unit
+#print axioms GLCAffineCechLinear12.sourceModule
+#print axioms GLCAffineCechLinear12.targetModule
+#print axioms GLCAffineCechLinear12.linearFace
+#print axioms GLCAffineCechLinear12.linearFace_unit
+#print axioms GLCAffineCechLinear13.leftFaceAlgebra
+#print axioms GLCAffineCechLinear13.leftTower
+#print axioms GLCAffineCechLinear13.cancelLeft
+#print axioms GLCAffineCechLinear13.cancelLeft_symm_unit
+#print axioms GLCAffineCechLinear13.sourceModule
+#print axioms GLCAffineCechLinear13.targetModule
+#print axioms GLCAffineCechLinear13.linearFace
+#print axioms GLCAffineCechLinear13.linearFace_unit
+#print axioms GLCAffineCechLinear23.cancelLeft
+#print axioms GLCAffineCechLinear23.cancelLeft_symm_unit
+#print axioms GLCAffineCechLinear23.sourceModule
+#print axioms GLCAffineCechLinear23.targetModule
+#print axioms GLCAffineCechLinear23.linearFace
+#print axioms GLCAffineCechLinear23.linearFace_coordinates
+#print axioms GLCAffineCechLinearTriangle.mod1
+#print axioms GLCAffineCechLinearTriangle.mod2
+#print axioms GLCAffineCechLinearTriangle.mod3
+#print axioms GLCAffineCechLinearTriangle.triangle
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3905,6 +3932,21 @@ example :
     GLCAmitsurEffective.canonical_tmul, insertMiddle_tmul]
 end ActualInnerFaceSmoke
 
+section LinearCechTriangleSmoke
+open ModuleCat TensorProduct GLCAffineOtherTensorCoordinates
+open GLCAffineCechLinearTriangle
+private noncomputable abbrev LCE := ModuleCat.of ℚ (ℚ ⊗[ℤ] (ℤ × ℤ))
+local notation "LCD" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
+local notation "LCX" => (firstPure ℤ ℚ 2 3 5 ⊗ₜ[ℚ] ((7 : ℚ) ⊗ₜ[ℤ] ((11, 13) : ℤ × ℤ)))
+
+set_option maxHeartbeats 900000 in
+example :
+    GLCAffineCechLinear23.linearFace ℤ ℚ LCE LCD
+      (GLCAffineCechLinear12.linearFace ℤ ℚ LCE LCD LCX) =
+    GLCAffineCechLinear13.linearFace ℤ ℚ LCE LCD LCX :=
+  DFunLike.congr_fun (triangle ℤ ℚ LCE LCD) LCX
+end LinearCechTriangleSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4869,6 +4911,32 @@ expected = {
     "GLCAffineCechInnerFace.inCoordinates_tmul",
     "GLCAffineCechInnerFace.inCoordinates_eq_inner",
     "GLCAffineCechInnerFace.unit_triangle",
+    "GLCAffineCechLinear12.leftFaceAlgebra",
+    "GLCAffineCechLinear12.leftTower",
+    "GLCAffineCechLinear12.cancelLeft",
+    "GLCAffineCechLinear12.cancelLeft_symm_unit",
+    "GLCAffineCechLinear12.sourceModule",
+    "GLCAffineCechLinear12.targetModule",
+    "GLCAffineCechLinear12.linearFace",
+    "GLCAffineCechLinear12.linearFace_unit",
+    "GLCAffineCechLinear13.leftFaceAlgebra",
+    "GLCAffineCechLinear13.leftTower",
+    "GLCAffineCechLinear13.cancelLeft",
+    "GLCAffineCechLinear13.cancelLeft_symm_unit",
+    "GLCAffineCechLinear13.sourceModule",
+    "GLCAffineCechLinear13.targetModule",
+    "GLCAffineCechLinear13.linearFace",
+    "GLCAffineCechLinear13.linearFace_unit",
+    "GLCAffineCechLinear23.cancelLeft",
+    "GLCAffineCechLinear23.cancelLeft_symm_unit",
+    "GLCAffineCechLinear23.sourceModule",
+    "GLCAffineCechLinear23.targetModule",
+    "GLCAffineCechLinear23.linearFace",
+    "GLCAffineCechLinear23.linearFace_coordinates",
+    "GLCAffineCechLinearTriangle.mod1",
+    "GLCAffineCechLinearTriangle.mod2",
+    "GLCAffineCechLinearTriangle.mod3",
+    "GLCAffineCechLinearTriangle.triangle",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
