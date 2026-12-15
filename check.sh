@@ -134,6 +134,7 @@ import GLCAffineCechLinearTriangle
 import GLCAffineCechLift
 import GLCAffineCechSheafLift12
 import GLCAffineCechSheafLift13
+import GLCAffineCechFirstEndpoint
 import GLCAffineCechSheafLift23
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
@@ -509,6 +510,9 @@ set_option warningAsError true
 #print axioms GLCAffineCechSheafLift13.rightCancel
 #print axioms GLCAffineCechSheafLift13.module_conjugate
 #print axioms GLCAffineCechSheafLift13.transition_normalized
+#print axioms GLCAffineCechFirstEndpoint.left12_direct
+#print axioms GLCAffineCechFirstEndpoint.left13_direct
+#print axioms GLCAffineCechFirstEndpoint.shared_first
 #print axioms GLCAffineCechSheafLift23.leftCancel
 #print axioms GLCAffineCechSheafLift23.rightCancel
 #print axioms GLCAffineCechSheafLift23.module_conjugate
@@ -4065,6 +4069,17 @@ example :
     (SHF).map (face12 ℤ ℚ SHT SHD) ≫ (SHF).map (face23 ℤ ℚ SHT SHD) =
       (SHF).map (face13 ℤ ℚ SHT SHD) :=
   normalized_triangle ℤ ℚ SHT SHD
+
+-- Both actual normalized left endpoints have the same direct first-slot target.
+open AlgebraicGeometry GLCSchemeModulePullback GLCAffineTripleScalar
+example :
+    (GLCAffineCechFace12Model.leftModel ℤ ℚ SHT ≪≫
+      (SHF).mapIso (GLCAffineCechSheafLift12.leftCancel ℤ ℚ SHT) :
+        (pull (endpoint ℤ ℚ .first)).obj (tilde SHT) ≅ tilde (directModule ℤ ℚ SHT .first)) =
+    (GLCAffineCechFace13Model.leftModel ℤ ℚ SHT ≪≫
+      (SHF).mapIso (GLCAffineCechSheafLift13.leftCancel ℤ ℚ SHT) :
+        (pull (endpoint ℤ ℚ .first)).obj (tilde SHT) ≅ tilde (directModule ℤ ℚ SHT .first)) :=
+  GLCAffineCechFirstEndpoint.shared_first ℤ ℚ SHT
 end NormalizedSheafTriangleSmoke
 
 
@@ -5117,6 +5132,9 @@ expected = {
     "GLCAffineCechSheafLift13.rightCancel",
     "GLCAffineCechSheafLift13.module_conjugate",
     "GLCAffineCechSheafLift13.transition_normalized",
+    "GLCAffineCechFirstEndpoint.left12_direct",
+    "GLCAffineCechFirstEndpoint.left13_direct",
+    "GLCAffineCechFirstEndpoint.shared_first",
     "GLCAffineCechSheafLift23.leftCancel",
     "GLCAffineCechSheafLift23.rightCancel",
     "GLCAffineCechSheafLift23.module_conjugate",

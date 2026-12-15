@@ -687,7 +687,10 @@ No dependency or toolchain upgrade is required for the former.
    fixes the actual algebra tower and tensor cancellation, checks the
    iterated transpose formula, and names the direct transpose with the
    same source and target. It evaluates the iterated route on every global
-   numerator. Equality with the direct transpose remains to be shown.
+   numerator. [The shared first endpoint](GLCAffineCechFirstEndpoint.lean)
+   uses the scalar tower comparison to identify the normalized left
+   isomorphisms of faces 12 and 13 with the same direct first-slot
+   pullback isomorphism. This compares one endpoint of the sheaf cocycle.
 3. **Start spectral geometry at the affine comparison.** Review the
    perfect-complex and graded-Hom descent candidates from the Weil project
    and the derived module localization from Stacks. Demand a statement
