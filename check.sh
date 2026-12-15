@@ -116,6 +116,7 @@ import GLCAffineTripleSecondTower
 import GLCAffineTripleFace13
 import GLCAffineTripleFace23
 import GLCAffineTransportedTransition
+import GLCAffineCechFace12Model
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -322,6 +323,16 @@ set_option warningAsError true
 #print axioms GLCAffineTripleFace23.face23PullbackComparison
 #print axioms GLCAffineTransportedTransition.commute_of_routes
 #print axioms GLCAffineTransportedTransition.transported_transition
+#print axioms GLCAffineCechFace12Model.iteratedEndpoint
+#print axioms GLCAffineCechFace12Model.iteratedEndpoint_route
+#print axioms GLCAffineCechFace12Model.iterated_transition
+#print axioms GLCAffineCechFace12Model.face12Algebra
+#print axioms GLCAffineCechFace12Model.face12Extension
+#print axioms GLCAffineCechFace12Model.pair12_eq_spec
+#print axioms GLCAffineCechFace12Model.leftModel
+#print axioms GLCAffineCechFace12Model.rightModel
+#print axioms GLCAffineCechFace12Model.transition12_model
+#print axioms GLCAffineCechFace12Model.transition12_conjugate
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3458,6 +3469,24 @@ private noncomputable abbrev negAffineTransportRegression {Z : Scheme}
 
 end AffineTransportedTransitionSmoke
 
+section CechFace12ScalarModelSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineCechFace12Model GLCAffineTripleSheaf GLCAffineTildeFunctor
+local notation "BFM" => Polynomial ℚ
+local notation "TFM" => (BFM ⊗[ℚ] BFM) ⊗[ℚ] BFM
+private noncomputable abbrev MFace12Model := ModuleCat.of BFM (BFM × BFM)
+
+-- An actual Čech transition on the polynomial cover agrees with the extended
+-- linear transition, for any coaction on the rank-two module.
+example [Module ℚ MFace12Model] [IsScalarTower ℚ BFM MFace12Model]
+    (D : GLCAmitsurCoaction.Datum ℚ BFM MFace12Model) :
+    (leftModel ℚ BFM MFace12Model).inv ≫ (transition₁₂ ℚ BFM MFace12Model D).hom ≫
+      (rightModel ℚ BFM MFace12Model).hom =
+    (tildeFunctor TFM).map ((face12Extension ℚ BFM).map
+      (GLCAffineCechTransition.cechTransition ℚ BFM MFace12Model D).toModuleIso.hom) :=
+  transition12_conjugate ℚ BFM MFace12Model D
+end CechFace12ScalarModelSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4299,6 +4328,16 @@ expected = {
     "GLCAffineTripleFace23.face23PullbackComparison",
     "GLCAffineTransportedTransition.commute_of_routes",
     "GLCAffineTransportedTransition.transported_transition",
+    "GLCAffineCechFace12Model.iteratedEndpoint",
+    "GLCAffineCechFace12Model.iteratedEndpoint_route",
+    "GLCAffineCechFace12Model.iterated_transition",
+    "GLCAffineCechFace12Model.face12Algebra",
+    "GLCAffineCechFace12Model.face12Extension",
+    "GLCAffineCechFace12Model.pair12_eq_spec",
+    "GLCAffineCechFace12Model.leftModel",
+    "GLCAffineCechFace12Model.rightModel",
+    "GLCAffineCechFace12Model.transition12_model",
+    "GLCAffineCechFace12Model.transition12_conjugate",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
