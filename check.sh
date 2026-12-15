@@ -130,6 +130,7 @@ import GLCAffineOtherTensorCoordinates
 import GLCAffineCechMiddleCoordinates
 import GLCAffineCechInnerFace
 import GLCAffineCechLinearTriangle
+import GLCAffineCechLift
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -485,6 +486,13 @@ set_option warningAsError true
 #print axioms GLCAffineCechLinearTriangle.mod2
 #print axioms GLCAffineCechLinearTriangle.mod3
 #print axioms GLCAffineCechLinearTriangle.triangle
+#print axioms GLCAffineCechLift.change_functor_models
+#print axioms GLCAffineCechLift.directModule
+#print axioms GLCAffineCechLift.face12
+#print axioms GLCAffineCechLift.face13
+#print axioms GLCAffineCechLift.face23
+#print axioms GLCAffineCechLift.bundled_triangle
+#print axioms GLCAffineCechLift.normalized_triangle
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3947,6 +3955,19 @@ example :
   DFunLike.congr_fun (triangle ℤ ℚ LCE LCD) LCX
 end LinearCechTriangleSmoke
 
+section NormalizedSheafTriangleSmoke
+open ModuleCat TensorProduct CategoryTheory GLCAffineTildeFunctor
+open GLCAffineCechLift
+private noncomputable abbrev SHT := ModuleCat.of ℚ (ℚ ⊗[ℤ] (ℤ × ℤ))
+local notation "SHD" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
+local notation "SHF" => tildeFunctor ((ℚ ⊗[ℤ] ℚ) ⊗[ℤ] ℚ)
+
+example :
+    (SHF).map (face12 ℤ ℚ SHT SHD) ≫ (SHF).map (face23 ℤ ℚ SHT SHD) =
+      (SHF).map (face13 ℤ ℚ SHT SHD) :=
+  normalized_triangle ℤ ℚ SHT SHD
+end NormalizedSheafTriangleSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4937,6 +4958,13 @@ expected = {
     "GLCAffineCechLinearTriangle.mod2",
     "GLCAffineCechLinearTriangle.mod3",
     "GLCAffineCechLinearTriangle.triangle",
+    "GLCAffineCechLift.change_functor_models",
+    "GLCAffineCechLift.directModule",
+    "GLCAffineCechLift.face12",
+    "GLCAffineCechLift.face13",
+    "GLCAffineCechLift.face23",
+    "GLCAffineCechLift.bundled_triangle",
+    "GLCAffineCechLift.normalized_triangle",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
