@@ -128,6 +128,7 @@ import GLCAffineCechRightAlignment
 import GLCAffineNormalizedCechSheaf
 import GLCAffineOtherTensorCoordinates
 import GLCAffineCechMiddleCoordinates
+import GLCAffineCechInnerFace
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -452,6 +453,11 @@ set_option warningAsError true
 #print axioms GLCAffineCechFace23Middle.coordinates_tensor
 #print axioms GLCAffineCechFace23Middle.coordinates_tmul
 #print axioms GLCAffineCechFace23Middle.coordinates_symm_tmul
+#print axioms GLCAffineCechInnerFace.rightCoordinates_outer
+#print axioms GLCAffineCechInnerFace.inCoordinates
+#print axioms GLCAffineCechInnerFace.inCoordinates_tmul
+#print axioms GLCAffineCechInnerFace.inCoordinates_eq_inner
+#print axioms GLCAffineCechInnerFace.unit_triangle
 #print axioms GLCAffineTildeBaseChangeAgreement.toPush_frame
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange
 #print axioms GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame
@@ -3883,6 +3889,22 @@ example :
   rw [extendedMap_unit, GLCAmitsurEffective.canonical_tmul, insertMiddle_tmul]
 end MiddleFaceGeneratorSmoke
 
+section ActualInnerFaceSmoke
+open ModuleCat TensorProduct GLCAffineCechInnerFace GLCAmitsurCechGenerators
+private noncomputable abbrev AIC := ModuleCat.of ℚ (ℚ ⊗[ℤ] (ℤ × ℤ))
+local notation "AID" => GLCAmitsurEffective.canonical ℤ ℚ (ℤ × ℤ)
+local notation "AIP" => ((2 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))
+
+set_option maxHeartbeats 900000 in
+example :
+    inCoordinates ℤ ℚ AIC AID (GLCAffineCechFace12Middle.coordinates ℤ ℚ AIC
+      (GLCAffineCechFace12Middle.extendedMap ℤ ℚ AIC AID
+        (GLCAffineCechFace12Middle.leftGenerator ℤ ℚ AIC AIP))) =
+      (2 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((1 : ℚ) ⊗ₜ[ℤ] ((2, 3) : ℤ × ℤ))) := by
+  rw [unit_triangle, GLCAffineCechFace13Generators.extendedMap_unit,
+    GLCAmitsurEffective.canonical_tmul, insertMiddle_tmul]
+end ActualInnerFaceSmoke
+
 section AffineTripleScalarSmoke
 open CategoryTheory Opposite AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCAffineTripleOverlap GLCAffineOverlapScheme
@@ -4842,6 +4864,11 @@ expected = {
     "GLCAffineCechFace23Middle.coordinates_tensor",
     "GLCAffineCechFace23Middle.coordinates_tmul",
     "GLCAffineCechFace23Middle.coordinates_symm_tmul",
+    "GLCAffineCechInnerFace.rightCoordinates_outer",
+    "GLCAffineCechInnerFace.inCoordinates",
+    "GLCAffineCechInnerFace.inCoordinates_tmul",
+    "GLCAffineCechInnerFace.inCoordinates_eq_inner",
+    "GLCAffineCechInnerFace.unit_triangle",
     "GLCAffineTildeBaseChangeAgreement.toPush_frame",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_eq_baseChange",
     "GLCAffineTildeBaseChangeAgreement.pullToTensor_isIso_of_frame",
