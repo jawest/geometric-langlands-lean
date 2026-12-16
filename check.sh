@@ -92,6 +92,11 @@ import GLCAmitsurAlgebraRoundTrip
 import GLCAmitsurAlgebraCategory
 import GLCAffineSpecRecovery
 import GLCAmitsurRoundTrip
+import GLCPolynomialWeyl
+import GLCPolynomialWeylPBW
+import GLCPolynomialOperators
+import GLCLaurentOperators
+import GLCProjectiveLineOperators
 import GLCAmitsurConnection
 import GLCAmitsurCommutator
 import GLCAmitsurHorizontalCategory
@@ -1595,6 +1600,188 @@ set_option warningAsError true
 #print axioms GLCAmitsurRoundTrip.recover_natural
 #print axioms GLCAmitsurRoundTrip.canonical_preserves
 #print axioms GLCAmitsurRoundTrip.baseEquiv_natural
+#print axioms GLCPolynomialWeyl.Generator
+#print axioms GLCPolynomialWeyl.Relation
+#print axioms GLCPolynomialWeyl.Weyl
+#print axioms GLCPolynomialWeyl.X
+#print axioms GLCPolynomialWeyl.D
+#print axioms GLCPolynomialWeyl.commutator
+#print axioms GLCPolynomialWeyl.lift
+#print axioms GLCPolynomialWeyl.lift_X
+#print axioms GLCPolynomialWeyl.lift_D
+#print axioms GLCPolynomialWeyl.hom_ext
+#print axioms GLCPolynomialWeyl.lift_unique
+#print axioms GLCPolynomialWeyl.induction
+#print axioms GLCPolynomialWeyl.polynomial
+#print axioms GLCPolynomialWeyl.multiply
+#print axioms GLCPolynomialWeyl.leibniz_X
+#print axioms GLCPolynomialWeyl.connection_commutator
+#print axioms GLCPolynomialWeyl.representation
+#print axioms GLCPolynomialWeyl.representation_X
+#print axioms GLCPolynomialWeyl.representation_D
+#print axioms GLCPolynomialWeyl.representation_unique
+#print axioms GLCPolynomialWeyl.representation_polynomial
+#print axioms GLCPolynomialWeyl.polynomial_apply
+#print axioms GLCPolynomialWeyl.action
+#print axioms GLCPolynomialWeyl.action_apply
+#print axioms GLCPolynomialWeyl.polynomial_injective
+#print axioms GLCPolynomialWeyl.equivariant_iff
+#print axioms GLCPolynomialWeyl.equivOfHorizontal
+#print axioms GLCPolynomialWeyl.recover_multiplication
+#print axioms GLCPolynomialWeyl.recover_derivative
+#print axioms GLCPolynomialWeyl.recover_equivariant
+#print axioms GLCPolynomialWeyl.recoverWeyl
+#print axioms GLCPolynomialWeyl.recoverWeyl_tmul
+#print axioms GLCPolynomialWeyl.polynomialCover_recovery
+#print axioms GLCPolynomialWeyl.ordered
+#print axioms GLCPolynomialWeyl.DX
+#print axioms GLCPolynomialWeyl.DX_pow
+#print axioms GLCPolynomialWeyl.span_ordered
+#print axioms GLCPolynomialWeyl.D_sq_X_sq
+#print axioms GLCPolynomialWeyl.Space
+#print axioms GLCPolynomialWeyl.auxiliary
+#print axioms GLCPolynomialWeyl.symbol
+#print axioms GLCPolynomialWeyl.symbol_ordered
+#print axioms GLCPolynomialWeyl.coefficient
+#print axioms GLCPolynomialWeyl.coefficient_ordered
+#print axioms GLCPolynomialWeyl.ordered_independent
+#print axioms GLCPolynomialWeyl.pbwBasis
+#print axioms GLCPolynomialWeyl.pbwBasis_apply
+#print axioms GLCPolynomialWeyl.coefficient_eq_coord
+#print axioms GLCPolynomialWeyl.normalForm
+#print axioms GLCPolynomialWeyl.symbol_injective
+#print axioms GLCPolynomialWeyl.auxiliary_injective
+#print axioms GLCPolynomialWeyl.normal_D_sq_X_sq
+#print axioms GLCPolynomialWeyl.Operator
+#print axioms GLCPolynomialWeyl.mult
+#print axioms GLCPolynomialWeyl.mult_apply
+#print axioms GLCPolynomialWeyl.comm
+#print axioms GLCPolynomialWeyl.comm_apply
+#print axioms GLCPolynomialWeyl.comm_mul
+#print axioms GLCPolynomialWeyl.orderLe
+#print axioms GLCPolynomialWeyl.order_zero
+#print axioms GLCPolynomialWeyl.order_succ
+#print axioms GLCPolynomialWeyl.order_mono
+#print axioms GLCPolynomialWeyl.mult_order_zero
+#print axioms GLCPolynomialWeyl.centralizer_X
+#print axioms GLCPolynomialWeyl.order_zero_iff
+#print axioms GLCPolynomialWeyl.order_mul
+#print axioms GLCPolynomialWeyl.finiteOrder
+#print axioms GLCPolynomialWeyl.ordinary
+#print axioms GLCPolynomialWeyl.ordinary_X
+#print axioms GLCPolynomialWeyl.ordinary_D
+#print axioms GLCPolynomialWeyl.comm_D
+#print axioms GLCPolynomialWeyl.D_order_one
+#print axioms GLCPolynomialWeyl.ordered_order
+#print axioms GLCPolynomialWeyl.pbwLe
+#print axioms GLCPolynomialWeyl.ordered_mem
+#print axioms GLCPolynomialWeyl.ordinary_order
+#print axioms GLCPolynomialWeyl.ordinary_mem
+#print axioms GLCPolynomialWeyl.toFiniteOrder
+#print axioms GLCPolynomialWeyl.D_pow_X
+#print axioms GLCPolynomialWeyl.lower
+#print axioms GLCPolynomialWeyl.lower_ordered_zero
+#print axioms GLCPolynomialWeyl.lower_ordered_succ
+#print axioms GLCPolynomialWeyl.ordinary_lower
+#print axioms GLCPolynomialWeyl.coefficient_lower
+#print axioms GLCPolynomialWeyl.ordinary_at_one
+#print axioms GLCPolynomialWeyl.moment
+#print axioms GLCPolynomialWeyl.moment_coeff
+#print axioms GLCPolynomialWeyl.moment_too_high
+#print axioms GLCPolynomialWeyl.read_coefficient
+#print axioms GLCPolynomialWeyl.ordinary_injective
+#print axioms GLCPolynomialWeyl.raise_order
+#print axioms GLCPolynomialWeyl.filtered_surjective
+#print axioms GLCPolynomialWeyl.ordinary_order_iff
+#print axioms GLCPolynomialWeyl.order_succ_iff_X
+#print axioms GLCPolynomialWeyl.differentialEquiv
+#print axioms GLCPolynomialWeyl.differentialEquiv_apply
+#print axioms GLCPolynomialWeyl.inverse_coefficient
+#print axioms GLCLaurent.Op
+#print axioms GLCLaurent.deriv
+#print axioms GLCLaurent.deriv_polynomial
+#print axioms GLCLaurent.deriv_X
+#print axioms GLCLaurent.deriv_inv
+#print axioms GLCLaurent.mult
+#print axioms GLCLaurent.mult_apply
+#print axioms GLCLaurent.comm
+#print axioms GLCLaurent.comm_apply
+#print axioms GLCLaurent.comm_deriv
+#print axioms GLCLaurent.comm_inv
+#print axioms GLCLaurent.comm_X
+#print axioms GLCLaurent.action
+#print axioms GLCLaurent.action_X
+#print axioms GLCLaurent.action_D
+#print axioms GLCLaurent.action_polynomial
+#print axioms GLCLaurent.centralizer
+#print axioms GLCLaurent.commute_comm
+#print axioms GLCLaurent.comm_mul
+#print axioms GLCLaurent.orderLe
+#print axioms GLCLaurent.order_zero
+#print axioms GLCLaurent.order_succ
+#print axioms GLCLaurent.order_mono
+#print axioms GLCLaurent.order_zero_iff_X
+#print axioms GLCLaurent.order_succ_iff_X
+#print axioms GLCLaurent.mult_order_zero
+#print axioms GLCLaurent.order_mul
+#print axioms GLCLaurent.finiteOrder
+#print axioms GLCLaurent.order_deriv
+#print axioms GLCLaurent.action_finite
+#print axioms GLCLaurent.action_lower
+#print axioms GLCLaurent.moment
+#print axioms GLCLaurent.moment_zero
+#print axioms GLCLaurent.moment_succ
+#print axioms GLCLaurent.moment_ext
+#print axioms GLCLaurent.term
+#print axioms GLCLaurent.term_zero
+#print axioms GLCLaurent.term_order
+#print axioms GLCLaurent.comm_term
+#print axioms GLCLaurent.moment_term
+#print axioms GLCLaurent.expansion
+#print axioms GLCLaurent.expansion_order
+#print axioms GLCLaurent.moment_expansion
+#print axioms GLCLaurent.moment_congr
+#print axioms GLCLaurent.finite_ext
+#print axioms GLCLaurent.coefficient
+#print axioms GLCLaurent.coefficient_expansion
+#print axioms GLCLaurent.normal_form
+#print axioms GLCLaurent.order_iff_expansion
+#print axioms GLCLaurent.action_injective
+#print axioms GLCLaurent.action_order_iff
+#print axioms GLCLaurent.restrict
+#print axioms GLCLaurent.restrict_weyl
+#print axioms GLCLaurent.restrict_apply
+#print axioms GLCLaurent.restrict_unique
+#print axioms GLCLaurent.restrict_order_iff
+#print axioms GLCLaurent.restrict_injective
+#print axioms GLCLaurent.coefficient_restrict
+#print axioms GLCLaurent.conjugate
+#print axioms GLCLaurent.conjugate_apply
+#print axioms GLCLaurent.conjugate_twice
+#print axioms GLCLaurent.conjugate_mult
+#print axioms GLCLaurent.comm_conjugate
+#print axioms GLCLaurent.conjugate_order
+#print axioms GLCLaurent.conjugate_order_iff
+#print axioms GLCLaurent.change
+#print axioms GLCLaurent.change_val
+#print axioms GLCLaurent.change_twice
+#print axioms GLCLaurent.change_order_iff
+#print axioms GLCLaurent.conjugate_deriv
+#print axioms GLCLaurent.deriv_sq_coord
+#print axioms GLCLaurent.conjugate_deriv_sq
+#print axioms GLCLaurent.change_pull
+#print axioms GLCLaurent.restrictInfinity
+#print axioms GLCLaurent.restrictInfinity_eq
+#print axioms GLCLaurent.change_restrictInfinity
+#print axioms GLCLaurent.restrictInfinity_order_iff
+#print axioms GLCLaurent.restrictInfinity_injective
+#print axioms GLCLaurent.restrictInfinity_X
+#print axioms GLCLaurent.restrictInfinity_D
+#print axioms GLCLaurent.restrictInfinity_D_sq
+#print axioms GLCLaurent.first_extension_iff
+#print axioms GLCLaurent.second_extension_iff
+#print axioms GLCLaurent.overlap_iff
+#print axioms GLCLaurent.overlap_D_sq
 #print axioms GLCAmitsurConnection.Connection
 #print axioms GLCAmitsurConnection.regular
 #print axioms GLCAmitsurConnection.extend
@@ -4631,6 +4818,176 @@ example : (GLCAmitsurConnection.extend punctured_compat (regular dxQ)).op
     (R := PolyQ)
   rw [h, smul_eq_mul, mul_one] at ht
   rw [← ht, Polynomial.derivative_X, neg_tmul, neg_add_cancel]
+
+section PolynomialWeylSmoke
+open GLCPolynomialWeyl
+set_option maxHeartbeats 650000
+set_option synthInstance.maxHeartbeats 130000
+
+local notation "PlaneQ" => (ℚ × ℚ)
+
+-- A nilpotent off-diagonal term supplements the coefficient derivative.
+private def weylNil : Connection (0 : Derivation ℚ ℚ ℚ) PlaneQ where
+  op := (LinearMap.inl ℚ ℚ ℚ).comp (LinearMap.snd ℚ ℚ ℚ)
+  leibniz _ _ := by simp
+
+local notation "WP" => GLCAmitsurConnection.extend scalar_compat weylNil
+local notation "WT" => canonical ℚ PolyQ PlaneQ
+local notation "WH" => canonical_horizontal scalar_compat weylNil
+local notation "WV" => ((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : PlaneQ))
+
+private def weylFixed :
+    GLCAmitsurCoaction.invariants ℚ PolyQ (PolyQ ⊗[ℚ] PlaneQ) WT := ⟨WV, rfl⟩
+
+local instance : AddCommGroup (PolyQ ⊗[ℚ]
+    GLCAmitsurCoaction.invariants ℚ PolyQ (PolyQ ⊗[ℚ] PlaneQ) WT) :=
+  TensorProduct.addCommGroup (R := ℚ) (M := PolyQ)
+    (N := ↥(GLCAmitsurCoaction.invariants ℚ PolyQ (PolyQ ⊗[ℚ] PlaneQ) WT))
+
+-- XD sees only the nilpotent term.
+example : representation WP (X ℚ * D ℚ) WV =
+    (Polynomial.X ⊗ₜ[ℚ] ((3, 0) : PlaneQ)) := by
+  rw [map_mul, Module.End.mul_apply, representation_X, representation_D, extend_tmul,
+    (dxQ).map_one_eq_zero, zero_tmul, zero_add]
+  change (Polynomial.X : PolyQ) • ((1 : PolyQ) ⊗ₜ[ℚ] ((3, 0) : PlaneQ)) = _
+  rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+
+-- Recover DX through the invariant equalizer. Differentiating X
+-- contributes the extra vector (2,3).
+example :
+    recover ℚ PolyQ (PolyQ ⊗[ℚ] PlaneQ) WT
+      (representation (GLCAmitsurConnection.extend scalar_compat
+        (descend scalar_compat WT WP WH)) (D ℚ * X ℚ) ((1 : PolyQ) ⊗ₜ[ℚ] weylFixed)) =
+      WV + (Polynomial.X ⊗ₜ[ℚ] ((3, 0) : PlaneQ)) := by
+  rw [polynomialCover_recovery, recover_tmul, one_smul, map_mul, Module.End.mul_apply,
+    representation_D, representation_X]
+  change (WP).op ((Polynomial.X : PolyQ) • WV) = _
+  rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one, extend_tmul]
+  have hx : dxQ Polynomial.X = 1 := Polynomial.derivative_X
+  rw [hx]
+  rfl
+
+example : representation WP (D ℚ * X ℚ) WV ≠ representation WP (X ℚ * D ℚ) WV := by
+  intro h
+  have hw := LinearMap.congr_fun
+    (congrArg (representation WP) (GLCPolynomialWeyl.commutator ℚ)) WV
+  rw [map_sub, LinearMap.sub_apply, h, sub_self, map_one] at hw
+  have he : ((0, 0) : PlaneQ) = (2, 3) :=
+    GLCAmitsurModule.unit_injective ℚ PolyQ PlaneQ (by
+      change ((1 : PolyQ) ⊗ₜ[ℚ] (0 : PlaneQ)) = WV
+      rw [tmul_zero]
+      exact hw)
+  have : (0 : ℚ) = 2 := congrArg Prod.fst he
+  norm_num at this
+
+end PolynomialWeylSmoke
+
+section OrderedWeylSmoke
+open GLCPolynomialWeyl
+
+-- The reversed commutator has both negative correction terms.
+example :
+    coefficient ℚ (1,1) (X ℚ ^ 2 * D ℚ ^ 2 - D ℚ ^ 2 * X ℚ ^ 2) = -4 ∧
+    coefficient ℚ (0,0) (X ℚ ^ 2 * D ℚ ^ 2 - D ℚ ^ 2 * X ℚ ^ 2) = -2 := by
+  have h : X ℚ ^ 2 * D ℚ ^ 2 = pbwBasis ℚ (2,2) := (pbwBasis_apply ℚ (2,2)).symm
+  simp only [coefficient_eq_coord, Basis.coord_apply, map_sub, normal_D_sq_X_sq,
+    h, Basis.repr_self, Finsupp.sub_apply, Finsupp.add_apply, Finsupp.single_apply]
+  norm_num
+
+-- The auxiliary parameter detects the nonzero second derivative word
+-- by evaluating on the constant vector alone.
+example : symbol ℚ (D ℚ ^ 2) =
+    Polynomial.C ((Polynomial.X : Polynomial ℚ) ^ 2) := by
+  simpa only [ordered, pow_zero, one_mul, mul_one] using symbol_ordered ℚ 0 2
+
+end OrderedWeylSmoke
+
+section OrdinaryWeylSmoke
+open GLCPolynomialWeyl
+
+-- Commuting with X twice detects the leading term and proves the bound is sharp.
+private theorem second_test : (moment ℚ 2 (ordinary ℚ (D ℚ ^ 2 * X ℚ ^ 2))).coeff 2 = 2 := by
+  rw [moment_coeff, coefficient_eq_coord, Basis.coord_apply, normal_D_sq_X_sq]
+  simp only [Finsupp.add_apply, Finsupp.single_apply, Prod.mk.injEq]
+  norm_num [Nat.factorial]
+
+example : ordinary ℚ (D ℚ ^ 2 * X ℚ ^ 2) ∈ orderLe ℚ 2 ∧
+    ordinary ℚ (D ℚ ^ 2 * X ℚ ^ 2) ∉ orderLe ℚ 1 := by
+  constructor
+  · rw [map_mul]
+    have h2 := order_mul ℚ (D_order_one ℚ) (D_order_one ℚ)
+    have hx : ordinary ℚ (X ℚ ^ 2) ∈ orderLe ℚ 0 := by
+      rw [map_pow, ordinary_X, ← map_pow]
+      exact mult_order_zero ℚ _
+    rw [pow_two (D ℚ), map_mul]
+    exact order_mul ℚ h2 hx
+  · intro h
+    have hz := moment_too_high ℚ h
+    have hs := second_test
+    rw [hz, Polynomial.coeff_zero] at hs
+    norm_num at hs
+
+-- The sign of the first bracket distinguishes the two conventions.
+example : (moment ℚ 1 (ordinary ℚ (D ℚ ^ 2 * X ℚ ^ 2))).coeff 1 = 4 := by
+  rw [moment_coeff, coefficient_eq_coord, Basis.coord_apply, normal_D_sq_X_sq]
+  simp only [Finsupp.add_apply, Finsupp.single_apply, Prod.mk.injEq]
+  norm_num [Nat.factorial]
+
+end OrdinaryWeylSmoke
+
+section LaurentOperatorSmoke
+open GLCLaurent
+open LaurentPolynomial (T)
+
+-- Bracket the restricted derivative with the inverse coordinate.
+-- Evaluation on X³ gives −X, with nonzero coefficient at exponent 1.
+example :
+    (comm ℚ (T (-1))
+      (restrict ℚ (GLCPolynomialWeyl.differentialEquiv ℚ (GLCPolynomialWeyl.D ℚ))).val
+      (T 3)) 1 = -1 := by
+  rw [restrict_weyl, action_D, comm_inv, LinearMap.neg_apply, mult_apply,
+    ← LaurentPolynomial.T_add]
+  change (-(T 1 : LaurentPolynomial ℚ)) 1 = -1
+  rw [Finsupp.neg_apply, LaurentPolynomial.T_apply, if_pos rfl]
+
+-- Recover a genuinely negative leading coefficient in derivative order two.
+example : coefficient ℚ (term ℚ 2 (T (-3))) 2 = T (-3) := by
+  have h : ((Nat.factorial 2 : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero 2)
+  rw [coefficient, moment_term, if_pos rfl, ← Nat.cast_smul_eq_nsmul ℚ,
+    smul_smul, inv_mul_cancel₀ h, one_smul]
+
+end LaurentOperatorSmoke
+
+section InversionSmoke
+open GLCLaurent
+open LaurentPolynomial (T)
+open GLCPolynomialWeyl (D differentialEquiv)
+
+-- The first bracket sees the +2X³ correction, invisible in the leading term.
+example : moment ℚ 1 (restrictInfinity ℚ (differentialEquiv ℚ (D ℚ ^ 2))).val 3 = 2 ∧
+    moment ℚ 1 (term ℚ 2 (T 4)) 3 = 0 := by
+  rw [restrictInfinity_D_sq, map_add, moment_term, moment_term, if_neg (by decide : 1 ≠ 2),
+    if_pos rfl, zero_add, Nat.factorial_one, one_smul, Finsupp.add_apply,
+    LaurentPolynomial.T_apply, if_pos rfl]
+  exact ⟨one_add_one_eq_two, rfl⟩
+
+-- The second bracket is nonzero, so this is genuinely order two.
+example : (restrictInfinity ℚ (differentialEquiv ℚ (D ℚ ^ 2))).val ∈ orderLe ℚ 2 ∧
+    (restrictInfinity ℚ (differentialEquiv ℚ (D ℚ ^ 2))).val ∉ orderLe ℚ 1 := by
+  constructor
+  · rw [restrictInfinity_eq, change_order_iff, restrict_weyl, map_pow, action_D, pow_two]
+    exact order_mul ℚ (order_deriv ℚ) (order_deriv ℚ)
+  · intro h
+    have h₂ : moment ℚ 2 (restrictInfinity ℚ (differentialEquiv ℚ (D ℚ ^ 2))).val 4 = 2 := by
+      rw [restrictInfinity_D_sq, map_add, moment_term, moment_term, if_pos rfl,
+        if_neg (by decide : 2 ≠ 1), add_zero, show Nat.factorial 2 = 2 by decide,
+        two_smul, Finsupp.add_apply, LaurentPolynomial.T_apply, if_pos rfl]
+      exact one_add_one_eq_two
+    have hz := (order_zero_iff_X ℚ _).mp ((order_succ_iff_X ℚ 0 _).mp h)
+    rw [moment_succ, moment_succ, hz, map_zero, Finsupp.zero_apply] at h₂
+    norm_num at h₂
+
+end InversionSmoke
 
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
@@ -9205,6 +9562,188 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCPolynomialWeyl.Generator",
+    "GLCPolynomialWeyl.Relation",
+    "GLCPolynomialWeyl.Weyl",
+    "GLCPolynomialWeyl.X",
+    "GLCPolynomialWeyl.D",
+    "GLCPolynomialWeyl.commutator",
+    "GLCPolynomialWeyl.lift",
+    "GLCPolynomialWeyl.lift_X",
+    "GLCPolynomialWeyl.lift_D",
+    "GLCPolynomialWeyl.hom_ext",
+    "GLCPolynomialWeyl.lift_unique",
+    "GLCPolynomialWeyl.induction",
+    "GLCPolynomialWeyl.polynomial",
+    "GLCPolynomialWeyl.multiply",
+    "GLCPolynomialWeyl.leibniz_X",
+    "GLCPolynomialWeyl.connection_commutator",
+    "GLCPolynomialWeyl.representation",
+    "GLCPolynomialWeyl.representation_X",
+    "GLCPolynomialWeyl.representation_D",
+    "GLCPolynomialWeyl.representation_unique",
+    "GLCPolynomialWeyl.representation_polynomial",
+    "GLCPolynomialWeyl.polynomial_apply",
+    "GLCPolynomialWeyl.action",
+    "GLCPolynomialWeyl.action_apply",
+    "GLCPolynomialWeyl.polynomial_injective",
+    "GLCPolynomialWeyl.equivariant_iff",
+    "GLCPolynomialWeyl.equivOfHorizontal",
+    "GLCPolynomialWeyl.recover_multiplication",
+    "GLCPolynomialWeyl.recover_derivative",
+    "GLCPolynomialWeyl.recover_equivariant",
+    "GLCPolynomialWeyl.recoverWeyl",
+    "GLCPolynomialWeyl.recoverWeyl_tmul",
+    "GLCPolynomialWeyl.polynomialCover_recovery",
+    "GLCPolynomialWeyl.ordered",
+    "GLCPolynomialWeyl.DX",
+    "GLCPolynomialWeyl.DX_pow",
+    "GLCPolynomialWeyl.span_ordered",
+    "GLCPolynomialWeyl.D_sq_X_sq",
+    "GLCPolynomialWeyl.Space",
+    "GLCPolynomialWeyl.auxiliary",
+    "GLCPolynomialWeyl.symbol",
+    "GLCPolynomialWeyl.symbol_ordered",
+    "GLCPolynomialWeyl.coefficient",
+    "GLCPolynomialWeyl.coefficient_ordered",
+    "GLCPolynomialWeyl.ordered_independent",
+    "GLCPolynomialWeyl.pbwBasis",
+    "GLCPolynomialWeyl.pbwBasis_apply",
+    "GLCPolynomialWeyl.coefficient_eq_coord",
+    "GLCPolynomialWeyl.normalForm",
+    "GLCPolynomialWeyl.symbol_injective",
+    "GLCPolynomialWeyl.auxiliary_injective",
+    "GLCPolynomialWeyl.normal_D_sq_X_sq",
+    "GLCPolynomialWeyl.Operator",
+    "GLCPolynomialWeyl.mult",
+    "GLCPolynomialWeyl.mult_apply",
+    "GLCPolynomialWeyl.comm",
+    "GLCPolynomialWeyl.comm_apply",
+    "GLCPolynomialWeyl.comm_mul",
+    "GLCPolynomialWeyl.orderLe",
+    "GLCPolynomialWeyl.order_zero",
+    "GLCPolynomialWeyl.order_succ",
+    "GLCPolynomialWeyl.order_mono",
+    "GLCPolynomialWeyl.mult_order_zero",
+    "GLCPolynomialWeyl.centralizer_X",
+    "GLCPolynomialWeyl.order_zero_iff",
+    "GLCPolynomialWeyl.order_mul",
+    "GLCPolynomialWeyl.finiteOrder",
+    "GLCPolynomialWeyl.ordinary",
+    "GLCPolynomialWeyl.ordinary_X",
+    "GLCPolynomialWeyl.ordinary_D",
+    "GLCPolynomialWeyl.comm_D",
+    "GLCPolynomialWeyl.D_order_one",
+    "GLCPolynomialWeyl.ordered_order",
+    "GLCPolynomialWeyl.pbwLe",
+    "GLCPolynomialWeyl.ordered_mem",
+    "GLCPolynomialWeyl.ordinary_order",
+    "GLCPolynomialWeyl.ordinary_mem",
+    "GLCPolynomialWeyl.toFiniteOrder",
+    "GLCPolynomialWeyl.D_pow_X",
+    "GLCPolynomialWeyl.lower",
+    "GLCPolynomialWeyl.lower_ordered_zero",
+    "GLCPolynomialWeyl.lower_ordered_succ",
+    "GLCPolynomialWeyl.ordinary_lower",
+    "GLCPolynomialWeyl.coefficient_lower",
+    "GLCPolynomialWeyl.ordinary_at_one",
+    "GLCPolynomialWeyl.moment",
+    "GLCPolynomialWeyl.moment_coeff",
+    "GLCPolynomialWeyl.moment_too_high",
+    "GLCPolynomialWeyl.read_coefficient",
+    "GLCPolynomialWeyl.ordinary_injective",
+    "GLCPolynomialWeyl.raise_order",
+    "GLCPolynomialWeyl.filtered_surjective",
+    "GLCPolynomialWeyl.ordinary_order_iff",
+    "GLCPolynomialWeyl.order_succ_iff_X",
+    "GLCPolynomialWeyl.differentialEquiv",
+    "GLCPolynomialWeyl.differentialEquiv_apply",
+    "GLCPolynomialWeyl.inverse_coefficient",
+    "GLCLaurent.Op",
+    "GLCLaurent.deriv",
+    "GLCLaurent.deriv_polynomial",
+    "GLCLaurent.deriv_X",
+    "GLCLaurent.deriv_inv",
+    "GLCLaurent.mult",
+    "GLCLaurent.mult_apply",
+    "GLCLaurent.comm",
+    "GLCLaurent.comm_apply",
+    "GLCLaurent.comm_deriv",
+    "GLCLaurent.comm_inv",
+    "GLCLaurent.comm_X",
+    "GLCLaurent.action",
+    "GLCLaurent.action_X",
+    "GLCLaurent.action_D",
+    "GLCLaurent.action_polynomial",
+    "GLCLaurent.centralizer",
+    "GLCLaurent.commute_comm",
+    "GLCLaurent.comm_mul",
+    "GLCLaurent.orderLe",
+    "GLCLaurent.order_zero",
+    "GLCLaurent.order_succ",
+    "GLCLaurent.order_mono",
+    "GLCLaurent.order_zero_iff_X",
+    "GLCLaurent.order_succ_iff_X",
+    "GLCLaurent.mult_order_zero",
+    "GLCLaurent.order_mul",
+    "GLCLaurent.finiteOrder",
+    "GLCLaurent.order_deriv",
+    "GLCLaurent.action_finite",
+    "GLCLaurent.action_lower",
+    "GLCLaurent.moment",
+    "GLCLaurent.moment_zero",
+    "GLCLaurent.moment_succ",
+    "GLCLaurent.moment_ext",
+    "GLCLaurent.term",
+    "GLCLaurent.term_zero",
+    "GLCLaurent.term_order",
+    "GLCLaurent.comm_term",
+    "GLCLaurent.moment_term",
+    "GLCLaurent.expansion",
+    "GLCLaurent.expansion_order",
+    "GLCLaurent.moment_expansion",
+    "GLCLaurent.moment_congr",
+    "GLCLaurent.finite_ext",
+    "GLCLaurent.coefficient",
+    "GLCLaurent.coefficient_expansion",
+    "GLCLaurent.normal_form",
+    "GLCLaurent.order_iff_expansion",
+    "GLCLaurent.action_injective",
+    "GLCLaurent.action_order_iff",
+    "GLCLaurent.restrict",
+    "GLCLaurent.restrict_weyl",
+    "GLCLaurent.restrict_apply",
+    "GLCLaurent.restrict_unique",
+    "GLCLaurent.restrict_order_iff",
+    "GLCLaurent.restrict_injective",
+    "GLCLaurent.coefficient_restrict",
+    "GLCLaurent.conjugate",
+    "GLCLaurent.conjugate_apply",
+    "GLCLaurent.conjugate_twice",
+    "GLCLaurent.conjugate_mult",
+    "GLCLaurent.comm_conjugate",
+    "GLCLaurent.conjugate_order",
+    "GLCLaurent.conjugate_order_iff",
+    "GLCLaurent.change",
+    "GLCLaurent.change_val",
+    "GLCLaurent.change_twice",
+    "GLCLaurent.change_order_iff",
+    "GLCLaurent.conjugate_deriv",
+    "GLCLaurent.deriv_sq_coord",
+    "GLCLaurent.conjugate_deriv_sq",
+    "GLCLaurent.change_pull",
+    "GLCLaurent.restrictInfinity",
+    "GLCLaurent.restrictInfinity_eq",
+    "GLCLaurent.change_restrictInfinity",
+    "GLCLaurent.restrictInfinity_order_iff",
+    "GLCLaurent.restrictInfinity_injective",
+    "GLCLaurent.restrictInfinity_X",
+    "GLCLaurent.restrictInfinity_D",
+    "GLCLaurent.restrictInfinity_D_sq",
+    "GLCLaurent.first_extension_iff",
+    "GLCLaurent.second_extension_iff",
+    "GLCLaurent.overlap_iff",
+    "GLCLaurent.overlap_D_sq",
     "GLCAffineStalkTensor.tensorAtPrime",
     "GLCAffineStalkTensor.tensorAtPrime_tmul",
     "GLCAffineStalkTensor.StalkSource",
