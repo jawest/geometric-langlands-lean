@@ -250,14 +250,57 @@ DG or geometric hypotheses of either part.
    trivially. The [direct comparison](GLCRightComparison.lean) sends an
    enriched simplex to a right mapping simplex by taking each path's
    greatest vertex before the tip. It is injective degreewise and
-   commutes with precomposition and postcomposition. Its equivalence
-   with the entire right mapping space has not been established here.
+   commutes with precomposition and postcomposition.
+   For simplicial modules over a field the comparison has a
+   [natural simplicial retraction](GLCFlagRetraction.lean).
+   [Append the full interval](GLCFlagCone.lean) to each path flag
+   and [integrate the boundary recursively](GLCFlagIntegral.lean)
+   with the sign of the last face. [Only the last facet](GLCFlagSection.lean)
+   survives projection on embedded simplices. The resulting
+   [normalized chain map](GLCFlagChains.lean) gives the retraction
+   by Dold–Kan. For [complexes](GLCRightRetraction.lean) it commutes
+   with both variables and reflects relative boundary fillings for
+   data in the enriched image. The regression checks that the class
+   1 in normalized H₁ for the rational line in degrees 0 and −1
+   still has no normalized triangle filling in the right mapping space.
+   The enriched Hom is a [strong deformation retract](GLCRightDeformation.lean)
+   of the entire right mapping space. The homotopy goes from the
+   reverse composite to the identity, fixes the enriched image at
+   every time and commutes with whiskering in both variables.
+   On a flag indexed by a set S, the [switch](GLCFlagSwitch.lean)
+   uses the peaks indexed by S at time zero and the whole path at
+   max S at time one. It [respects both prefix identifications](GLCFlagPrism.lean).
+   [Sampling and applying the retraction](GLCFlagDeformation.lean)
+   then gives a simplicial cylinder. The regression uses the nonconstant
+   interval edge on the class 1 above.
    The [flag construction preserves pullbacks](GLCRightPullback.lean).
    For the cone, [the transported comparison](GLCRightCone.lean) is
    a simplicial homotopy equivalence over the right mapping space from
    G. Its target uses the flag construction applied to the enriched
-   based paths. Identifying that target with the universal space of
-   cocones in the nerve remains open.
+   based paths.
+   The [fixed-vertex cocone fiber](GLCSpanJoin.lean) for the span
+   F → G, F → 0 uses pairs of actual (n+2)-simplices in the coherent
+   nerve. They share the face omitting vertex 1, restrict to the span
+   on vertices 0 and 1 and are constant at T on the final n-simplex.
+   The comparison uses the simplicial opposite of this fiber, reversing
+   the parameter ordinal to match the right mapping flags.
+   [Mixed paths](GLCSpanRoutes.lean) [read off](GLCSpanRead.lean) each
+   arm and its whole interval. [Subtracting the second interval](GLCSpanEndpoint.lean)
+   gives a map to the flag model of the endpoint-path pullback.
+   [Recovering the flags](GLCSpanUnroute.lean) and
+   [assembling the enriched functors](GLCSpanAssembly.lean) gives
+   [a section](GLCSpanSection.lean). The [interval coordinates determine
+   both wings](GLCSpanExt.lean). The [extra path contracts](GLCSpanDeformation.lean)
+   over the pullback, fixing this section.
+   [Postcomposition of both square triangles](GLCSpanSquare.lean)
+   is verified on all flags and all interval parameters.
+   [The induced map](GLCSpanReverse.lean) from the actual right mapping
+   space out of Cone(f) is a simplicial homotopy equivalence over the
+   right mapping space from G. The identity recovers the original
+   square. The rational regression detects the sign of the degree −1
+   coordinate for a zero arrow. This is a fixed-target result.
+   The implication to initiality of the cocone in the full undercategory
+   of the span has not been formalized.
    The pin defines the simplicial
    fibrations and cofibrations but supplies no Quillen weak-equivalence
    instance for simplicial sets. A comparison with that predicate, the

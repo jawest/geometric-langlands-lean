@@ -41,6 +41,17 @@ def cut (a : (leg i).obj t) : t.unop ⟶ ⦋n⦌ :=
     monotone' := fun r s h => (greatest (a.obj s)).choose_spec.2 _
       ((a.map (homOfLE h)).1.1 (greatest (a.obj r)).choose_spec.1) }
 
+theorem cut_mem (a : (leg i) _⦋m⦌) (r : V.{u} m) :
+    old (act (cut a) r) ∈ (a.obj r.down).I := (greatest (a.obj r.down)).choose_spec.1
+
+theorem le_cut (a : (leg i) _⦋m⦌) (r : V.{u} m) {x : V.{u} n}
+    (h : old x ∈ (a.obj r.down).I) : x ≤ act (cut a) r :=
+  (greatest (a.obj r.down)).choose_spec.2 x h
+
+theorem cut_last_of_mem (a : (leg i).obj t) (r : Fin (t.unop.len+1))
+    (h : old (last n) ∈ (a.obj r).I) : (cut a).toOrderHom r = Fin.last n :=
+  le_antisymm (Fin.le_last _) ((greatest (a.obj r)).choose_spec.2 (last n) h)
+
 theorem cut_join (a : (paths (old i) (old j)).obj t) (b : (leg j).obj t) :
     cut (join a b) = cut b := by
   ext r : 3

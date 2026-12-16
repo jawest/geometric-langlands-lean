@@ -67,7 +67,7 @@ private theorem leg_val (i : V.{u} n) (a : (leg i).obj t) :
   rw [maps, byPt_old, byPt_end]
   rfl
 
-private theorem move_unit {X' : C} (h : X = X') : move h h (unit X t) = unit X' t := by
+theorem move_unit {X' : C} (h : X = X') : move h h (unit X t) = unit X' t := by
   subst X'
   rfl
 
@@ -105,7 +105,7 @@ private def assemble : (SimplicialNerve C) _⦋n+1⦌ where
       exact (not_lt_of_ge (le_end k) hjk).elim
     exact (not_lt_of_ge (le_end j) hij).elim
 
-private theorem nerve_ext {d e : (SimplicialNerve C) _⦋n⦌}
+theorem nerve_ext {d e : (SimplicialNerve C) _⦋n⦌}
     (h : ∀ i : V.{u} n, d.obj (pt i) = e.obj (pt i))
     (k : ∀ (i j : V.{u} n) (t : SimplexCategoryᵒᵖ) (a : (paths i j).obj t),
       move (h i) (h j) ((d.map (pt i) (pt j)).app t a) = (e.map (pt i) (pt j)).app t a) :
