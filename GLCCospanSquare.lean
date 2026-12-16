@@ -67,7 +67,7 @@ theorem squarePoint_faces :
 
 def reflected := (reflect k (obj f) f 0).hom.app (op ⦋0⦌) (squarePoint k f)
 
-private theorem shortRoute (t : SimplexCategoryᵒᵖ) :
+theorem shortRoute (t : SimplexCategoryᵒᵖ) :
     mirror (route (i := first.{u} 0) 1 (direct t) (clock t 0)) =
       ((SimplicialThickening.functor (act (SimplexCategory.δ (2 : Fin 3)))).map
         (pt (first 1)) (pt (last 1))).app t (direct t) := by
@@ -89,7 +89,7 @@ private theorem shortRoute (t : SimplexCategoryᵒᵖ) :
   · exact ⟨_,((route (i := first 0) 1 (direct t) (clock t 0)).obj r).right,rfl⟩
   exact ⟨_,((route (i := first 0) 1 (direct t) (clock t 0)).obj r).left,rfl⟩
 
-private theorem longRoute (t : SimplexCategoryᵒᵖ) (b : I.{u}.obj t) :
+theorem longRoute (t : SimplexCategoryᵒᵖ) (b : I.{u}.obj t) :
     mirror (route (i := first 0) 0 (direct t) b) =
       (paths (src 0) (tag (first 0))).map b.down.op intervalFlag := by
   apply flags_ext

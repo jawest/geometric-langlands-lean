@@ -479,8 +479,80 @@ DG or geometric hypotheses of either part.
    initial cocone's track on the unnegated second summand and finds
    −1. Both endpoints are zero.
 
-   These results cover the chosen signed cone and fiber squares.
-   The criterion for arbitrary bicartesian squares remains open.
+   **Apex tests for coherent squares.** For a simplicial map
+   `Δ[1] ⊗ Δ[1] → mappingNerve k`, [restrict to its two triangles](GLCSquareVertices.lean).
+   The resulting vertices in the full undercategory and overcategory
+   retain the path data. [Initiality and terminality](GLCSquareTransfer.lean)
+   are invariant in both directions along edges with invertible apex.
+   The [opposite homotopy category calculation](GLCSquareOpposite.lean)
+   tests the source edge in the original orientation.
+
+   Fix any span with a known pushout. For every other square with
+   that span, [two tetrahedra](GLCSquareComparison.lean) comparing
+   the squares exist. They share face 1, including the homotopy
+   along the diagonal. Dually, for a known pullback of a fixed cospan
+   the tetrahedra share face 2. [Both restrictions give the same
+   apex edge](GLCSquareFaces.lean). For any such comparison the other
+   square is [universal exactly when that edge is invertible](GLCSquareCriterion.lean)
+   in the homotopy category. For complexes of vector spaces this is
+   [equivalent to a quasi-isomorphism](GLCSquareField.lean) of the
+   actual apex chain map. The [canonical squares](GLCSquareCanonical.lean)
+   provide reference squares for spans and cospans with a zero leg.
+
+   The [rational family](GLCSquareLoop.lean) keeps the four outer
+   edges and the diagonal edge fixed and varies a loop with coefficient
+   `t`. The [target comparison](GLCSquarePost.lean) [rescales the
+   shifted summand](GLCSquareScale.lean) of the zero cone, while the
+   [source comparison](GLCSquarePre.lean) rescales the rational line.
+   Both universal properties hold exactly for `t ≠ 0`.
+
+   For any two chain maps `f : B ⟶ A` and `g : B ⟶ C`, assume the
+   binary biproduct and the homotopy cofiber of the [signed map](GLCSignedSpanLinear.lean)
+   `(f, −g) : B ⟶ A ⊞ C` exist. The [reference square](GLCSignedSpanSquare.lean)
+   uses the two inclusions into its cone. Its diagonal is the composite
+   through `C`. The right triangle has constant track and the left adds
+   the degree −1 cone inclusion to that constant track.
+
+   [Postcomposition](GLCSignedSpanPost.lean) respects this formula in
+   every degree. To [record](GLCSignedSpanRecord.lean) a simplex of an
+   outgoing right mapping space, [pack both arms](GLCSignedSpanFrame.lean)
+   into a map out of the biproduct and subtract the right endpoint from
+   **both** tracks. The translated endpoints are the signed difference
+   and zero. [Reconstruction](GLCSignedSpanTransfer.lean) adds back the
+   right endpoint after the deformation. The resulting [contraction and
+   initiality](GLCSignedSpanInitial.lean) prove the pushout property in
+   the full span undercategory and supply an apex comparison for every
+   square on this span. The [rational test](GLCSignedSpanTest.lean)
+   checks legs of coefficients 1 and 2, signed coordinates 1 and −2,
+   and normalized triangle coefficients 1 and 0.
+
+   Dually, given `i : A ⟶ Y` and `j : C ⟶ Y`, take the [difference
+   map](GLCSignedCospanLinear.lean) `d : A ⊞ C ⟶ Y` with components
+   `i` and `−j`. Assume this biproduct and the homotopy cofiber of
+   `d` exist. The [reference cone](GLCSignedCospanSquare.lean) has
+   source `Cone(d)[−1]`. Both triangles start from the composite
+   through `C`. The first adds the negative cone projection and the
+   second has constant track. [Reflection and precomposition](GLCSignedCospanPost.lean)
+   keep the interval coordinate and evaluate both triangles on every flag.
+
+   The [incoming left mapping space](GLCSignedCospanIncoming.lean) in
+   the full cone category identifies with the right mapping space out
+   of the reflected cone. Its underlying arrow goes from the varying
+   source to `Cone(d)[−1]`. [Packing](GLCSignedCospanFrame.lean) the
+   two arms and translating both tracks by the right endpoint lets us
+   [record](GLCSignedCospanRecord.lean) and [reconstruct](GLCSignedCospanTransfer.lean)
+   the reflected simplices through the [contraction](GLCSignedCospanContract.lean).
+   This proves [terminality and the pullback property](GLCSignedCospanTerminal.lean).
+   The [rational regression](GLCSignedCospanTest.lean) checks legs
+   1 and 2, signed components 1 and −2, and track coefficients −1 and 0
+   evaluated on the unnegated cone summand.
+
+   Reading the [boundary](GLCSignedCospanBoundary.lean) of any coherent
+   square of field complexes supplies [two apex comparisons](GLCSignedCospanField.lean).
+   The map from the reference pushout tests the pushout property by
+   quasi-isomorphism. The map to the reference pullback tests the
+   pullback property by quasi-isomorphism. Equivalence of these two
+   tests for every coherent square remains open.
    An inverse over the projection for M → Ex B, comparison with a
    Quillen weak-equivalence predicate and stability remain open.
    For any fixed target `K`, precomposition `φ* : Hom(G,K) → Hom(F,K)`

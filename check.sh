@@ -83,6 +83,12 @@ import GLCCospanRegression
 import GLCRotationSign
 import GLCCylinderTest
 import GLCFiberRotationTest
+import GLCSquareField
+import GLCSquarePre
+import GLCSignedSpanInitial
+import GLCSignedSpanTest
+import GLCSignedCospanField
+import GLCSignedCospanTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -5237,6 +5243,330 @@ set_option warningAsError true
 #print axioms GLCFoundations.FiberRotation.line_sign
 #print axioms GLCFoundations.FiberRotation.track_nondegenerate
 #print axioms GLCFoundations.FiberRotation.signed_pushout
+#print axioms GLCFoundations.Square.iso_map
+#print axioms GLCFoundations.Square.flip
+#print axioms GLCFoundations.Square.reverse_id
+#print axioms GLCFoundations.Square.reversedHo
+#print axioms GLCFoundations.Square.reversed_gen
+#print axioms GLCFoundations.Square.iso_unreverse
+#print axioms GLCFoundations.Square.iso_reverse_iff
+#print axioms GLCFoundations.Square.between_initial
+#print axioms GLCFoundations.Square.between_terminal
+#print axioms GLCFoundations.Square.terminal_iff
+#print axioms GLCFoundations.Square.under_transfer
+#print axioms GLCFoundations.Square.over_transfer
+#print axioms GLCFoundations.Square.IsFinalVertex
+#print axioms GLCFoundations.Square.under_iso
+#print axioms GLCFoundations.Square.over_iso
+#print axioms GLCFoundations.Square.under_criterion
+#print axioms GLCFoundations.Square.over_criterion
+#print axioms GLCFoundations.Square.Diagram
+#print axioms GLCFoundations.Square.lo
+#print axioms GLCFoundations.Square.hi
+#print axioms GLCFoundations.Square.diagonal
+#print axioms GLCFoundations.Square.Starts
+#print axioms GLCFoundations.Square.Ends
+#print axioms GLCFoundations.Square.cocone
+#print axioms GLCFoundations.Square.last_side
+#print axioms GLCFoundations.Square.cone
+#print axioms GLCFoundations.Square.IsPushout
+#print axioms GLCFoundations.Square.IsPullback
+#print axioms GLCFoundations.Square.pushout_at
+#print axioms GLCFoundations.Square.pullback_at
+#print axioms GLCFoundations.Square.at_under
+#print axioms GLCFoundations.Square.at_over
+#print axioms GLCFoundations.Square.Post
+#print axioms GLCFoundations.Square.Pre
+#print axioms GLCFoundations.Square.tip
+#print axioms GLCFoundations.Square.root
+#print axioms GLCFoundations.Square.base_edge
+#print axioms GLCFoundations.Square.tail_edge
+#print axioms GLCFoundations.Square.shared_edge
+#print axioms GLCFoundations.Square.Post.edge
+#print axioms GLCFoundations.Square.Pre.edge
+#print axioms GLCFoundations.Square.target_tip
+#print axioms GLCFoundations.Square.initial_edge
+#print axioms GLCFoundations.Square.post_exists
+#print axioms GLCFoundations.Square.terminal_edge
+#print axioms GLCFoundations.Square.pre_exists
+#print axioms GLCFoundations.Square.Post.read
+#print axioms GLCFoundations.Square.Pre.read
+#print axioms GLCFoundations.Square.Post.same_tip
+#print axioms GLCFoundations.Square.Pre.same_root
+#print axioms GLCFoundations.Square.pushout_transfer
+#print axioms GLCFoundations.Square.pullback_transfer
+#print axioms GLCFoundations.Square.pushout_test
+#print axioms GLCFoundations.Square.pullback_test
+#print axioms GLCFoundations.Square.pushout_iff
+#print axioms GLCFoundations.Square.pullback_iff
+#print axioms GLCFoundations.Square.FieldNerve
+#print axioms GLCFoundations.Square.apex_quasiIso
+#print axioms GLCFoundations.Square.field_pushout_test
+#print axioms GLCFoundations.Square.field_pullback_test
+#print axioms GLCFoundations.Square.cone_pushout
+#print axioms GLCFoundations.Square.cone_pullback
+#print axioms GLCFoundations.Square.fiber_pullback
+#print axioms GLCFoundations.Square.fiber_pushout
+#print axioms GLCFoundations.Square.Rational.N
+#print axioms GLCFoundations.Square.Rational.C
+#print axioms GLCFoundations.Square.Rational.scale
+#print axioms GLCFoundations.Square.Rational.scale_left
+#print axioms GLCFoundations.Square.Rational.scale_right
+#print axioms GLCFoundations.Square.Rational.scale_mul
+#print axioms GLCFoundations.Square.Rational.scale_one
+#print axioms GLCFoundations.Square.Rational.survives
+#print axioms GLCFoundations.Square.Rational.scale_iso
+#print axioms GLCFoundations.Square.Rational.path
+#print axioms GLCFoundations.Square.Rational.path_read
+#print axioms GLCFoundations.Square.Rational.path_start
+#print axioms GLCFoundations.Square.Rational.path_end
+#print axioms GLCFoundations.Square.Rational.side
+#print axioms GLCFoundations.Square.Rational.side_faces
+#print axioms GLCFoundations.Square.Rational.seam_eq
+#print axioms GLCFoundations.Square.Rational.family
+#print axioms GLCFoundations.Square.Rational.triangles
+#print axioms GLCFoundations.Square.Rational.boundary
+#print axioms GLCFoundations.Square.Rational.actualPath
+#print axioms GLCFoundations.Square.Rational.actual_eq
+#print axioms GLCFoundations.Square.Rational.reads_lower
+#print axioms GLCFoundations.Square.Rational.coefficient
+#print axioms GLCFoundations.Square.Rational.coefficient_eq
+#print axioms GLCFoundations.Square.Rational.canonical_end
+#print axioms GLCFoundations.Square.Rational.canonical_start
+#print axioms GLCFoundations.Square.Rational.post_witness
+#print axioms GLCFoundations.Square.Rational.family_pushout
+#print axioms GLCFoundations.Square.Rational.scalar
+#print axioms GLCFoundations.Square.Rational.scalar_iso
+#print axioms GLCFoundations.Square.Rational.scalar_path
+#print axioms GLCFoundations.Square.Rational.pre_witness
+#print axioms GLCFoundations.Square.Rational.family_pullback
+#print axioms GLCFoundations.Square.Rational.signed_test
+#print axioms GLCFoundations.ConeTrack.shortRoute
+#print axioms GLCFoundations.ConeTrack.longRoute
+#print axioms GLCFoundations.SignedSpan.M
+#print axioms GLCFoundations.SignedSpan.res
+#print axioms GLCFoundations.SignedSpan.res_comp
+#print axioms GLCFoundations.SignedSpan.res_id
+#print axioms GLCFoundations.SignedSpan.unit_add
+#print axioms GLCFoundations.SignedSpan.res_unit
+#print axioms GLCFoundations.SignedSpan.res_add
+#print axioms GLCFoundations.SignedSpan.res_zero
+#print axioms GLCFoundations.SignedSpan.res_sub
+#print axioms GLCFoundations.SignedSpan.signed
+#print axioms GLCFoundations.SignedSpan.merge
+#print axioms GLCFoundations.SignedSpan.left_merge
+#print axioms GLCFoundations.SignedSpan.right_merge
+#print axioms GLCFoundations.SignedSpan.merge_split
+#print axioms GLCFoundations.SignedSpan.signed_res
+#print axioms GLCFoundations.SignedSpan.offset
+#print axioms GLCFoundations.SignedSpan.Frame
+#print axioms GLCFoundations.SignedSpan.Frame.pull
+#print axioms GLCFoundations.SignedSpan.Frame.pack
+#print axioms GLCFoundations.SignedSpan.Frame.pack_pull
+#print axioms GLCFoundations.SignedSpan.leftArm
+#print axioms GLCFoundations.SignedSpan.rightArm
+#print axioms GLCFoundations.SignedSpan.leftFilm
+#print axioms GLCFoundations.SignedSpan.rightFilm
+#print axioms GLCFoundations.SignedSpan.leftArm_encode
+#print axioms GLCFoundations.SignedSpan.rightArm_encode
+#print axioms GLCFoundations.SignedSpan.leftFilm_encode
+#print axioms GLCFoundations.SignedSpan.rightFilm_encode
+#print axioms GLCFoundations.SignedSpan.inclL
+#print axioms GLCFoundations.SignedSpan.inclR
+#print axioms GLCFoundations.SignedSpan.seamMap
+#print axioms GLCFoundations.SignedSpan.film
+#print axioms GLCFoundations.SignedSpan.film_read
+#print axioms GLCFoundations.SignedSpan.film_start
+#print axioms GLCFoundations.SignedSpan.film_end
+#print axioms GLCFoundations.SignedSpan.triL
+#print axioms GLCFoundations.SignedSpan.triL_faces
+#print axioms GLCFoundations.SignedSpan.triL_path
+#print axioms GLCFoundations.SignedSpan.triR
+#print axioms GLCFoundations.SignedSpan.triR_faces
+#print axioms GLCFoundations.SignedSpan.triR_path
+#print axioms GLCFoundations.SignedSpan.seam_eq
+#print axioms GLCFoundations.SignedSpan.reference
+#print axioms GLCFoundations.SignedSpan.reference_faces
+#print axioms GLCFoundations.SignedSpan.Tip
+#print axioms GLCFoundations.SignedSpan.center
+#print axioms GLCFoundations.SignedSpan.armL
+#print axioms GLCFoundations.SignedSpan.trackL
+#print axioms GLCFoundations.SignedSpan.shortL
+#print axioms GLCFoundations.SignedSpan.armR
+#print axioms GLCFoundations.SignedSpan.trackR
+#print axioms GLCFoundations.SignedSpan.shortR
+#print axioms GLCFoundations.SignedSpan.longR
+#print axioms GLCFoundations.SignedSpan.longL
+#print axioms GLCFoundations.SignedSpan.outgoing
+#print axioms GLCFoundations.SignedSpan.tipFrame
+#print axioms GLCFoundations.SignedSpan.frame
+#print axioms GLCFoundations.SignedSpan.baseRecord
+#print axioms GLCFoundations.SignedSpan.capture
+#print axioms GLCFoundations.SignedSpan.capture_empty
+#print axioms GLCFoundations.SignedSpan.capture_pull
+#print axioms GLCFoundations.SignedSpan.tailPart
+#print axioms GLCFoundations.SignedSpan.capture_post
+#print axioms GLCFoundations.SignedSpan.capture_coherent
+#print axioms GLCFoundations.SignedSpan.rebuildChart
+#print axioms GLCFoundations.SignedSpan.Sweep
+#print axioms GLCFoundations.SignedSpan.Sweep.output
+#print axioms GLCFoundations.SignedSpan.Sweep.chart
+#print axioms GLCFoundations.SignedSpan.Sweep.build
+#print axioms GLCFoundations.SignedSpan.Sweep.reindex
+#print axioms GLCFoundations.SignedSpan.Sweep.same
+#print axioms GLCFoundations.SignedSpan.Sweep.recover
+#print axioms GLCFoundations.SignedSpan.tip_pull
+#print axioms GLCFoundations.SignedSpan.centerSweep
+#print axioms GLCFoundations.SignedSpan.coneCenter
+#print axioms GLCFoundations.SignedSpan.capture_clean
+#print axioms GLCFoundations.SignedSpan.moveCone
+#print axioms GLCFoundations.SignedSpan.moveCone_start
+#print axioms GLCFoundations.SignedSpan.moveCone_end
+#print axioms GLCFoundations.SignedSpan.moveCone_pull
+#print axioms GLCFoundations.SignedSpan.coneCylinder
+#print axioms GLCFoundations.SignedSpan.coneCylinder_start
+#print axioms GLCFoundations.SignedSpan.coneCylinder_end
+#print axioms GLCFoundations.SignedSpan.cone_right_contractible
+#print axioms GLCFoundations.SignedSpan.initial
+#print axioms GLCFoundations.SignedSpan.pushout
+#print axioms GLCFoundations.SignedSpan.starts
+#print axioms GLCFoundations.SignedSpan.comparison
+#print axioms GLCFoundations.SignedSpan.Rational.line
+#print axioms GLCFoundations.SignedSpan.Rational.a
+#print axioms GLCFoundations.SignedSpan.Rational.b
+#print axioms GLCFoundations.SignedSpan.Rational.d
+#print axioms GLCFoundations.SignedSpan.Rational.value
+#print axioms GLCFoundations.SignedSpan.Rational.value_a
+#print axioms GLCFoundations.SignedSpan.Rational.value_b
+#print axioms GLCFoundations.SignedSpan.Rational.signs
+#print axioms GLCFoundations.SignedSpan.Rational.coeff
+#print axioms GLCFoundations.SignedSpan.Rational.lowerPath
+#print axioms GLCFoundations.SignedSpan.Rational.upperPath
+#print axioms GLCFoundations.SignedSpan.Rational.paths
+#print axioms GLCFoundations.FiberCone.Cospan.shortRoute
+#print axioms GLCFoundations.FiberCone.Cospan.longRoute
+#print axioms GLCFoundations.SignedCospan.M
+#print axioms GLCFoundations.SignedCospan.res
+#print axioms GLCFoundations.SignedCospan.res_comp
+#print axioms GLCFoundations.SignedCospan.res_id
+#print axioms GLCFoundations.SignedCospan.res_unit
+#print axioms GLCFoundations.SignedCospan.res_add
+#print axioms GLCFoundations.SignedCospan.res_zero
+#print axioms GLCFoundations.SignedCospan.res_sub
+#print axioms GLCFoundations.SignedCospan.signed
+#print axioms GLCFoundations.SignedCospan.merge
+#print axioms GLCFoundations.SignedCospan.left_merge
+#print axioms GLCFoundations.SignedCospan.right_merge
+#print axioms GLCFoundations.SignedCospan.merge_split
+#print axioms GLCFoundations.SignedCospan.signed_res
+#print axioms GLCFoundations.SignedCospan.offset
+#print axioms GLCFoundations.SignedCospan.Frame
+#print axioms GLCFoundations.SignedCospan.Frame.pull
+#print axioms GLCFoundations.SignedCospan.Frame.pack
+#print axioms GLCFoundations.SignedCospan.Frame.pack_pull
+#print axioms GLCFoundations.SignedCospan.leftArm
+#print axioms GLCFoundations.SignedCospan.rightArm
+#print axioms GLCFoundations.SignedCospan.leftFilm
+#print axioms GLCFoundations.SignedCospan.rightFilm
+#print axioms GLCFoundations.SignedCospan.leftArm_encode
+#print axioms GLCFoundations.SignedCospan.rightArm_encode
+#print axioms GLCFoundations.SignedCospan.leftFilm_encode
+#print axioms GLCFoundations.SignedCospan.rightFilm_encode
+#print axioms GLCFoundations.SignedCospan.legL
+#print axioms GLCFoundations.SignedCospan.legR
+#print axioms GLCFoundations.SignedCospan.seamMap
+#print axioms GLCFoundations.SignedCospan.film
+#print axioms GLCFoundations.SignedCospan.film_read
+#print axioms GLCFoundations.SignedCospan.film_start
+#print axioms GLCFoundations.SignedCospan.film_end
+#print axioms GLCFoundations.SignedCospan.triL
+#print axioms GLCFoundations.SignedCospan.triL_faces
+#print axioms GLCFoundations.SignedCospan.triL_path
+#print axioms GLCFoundations.SignedCospan.triR
+#print axioms GLCFoundations.SignedCospan.triR_faces
+#print axioms GLCFoundations.SignedCospan.triR_path
+#print axioms GLCFoundations.SignedCospan.seam_eq
+#print axioms GLCFoundations.SignedCospan.reference
+#print axioms GLCFoundations.SignedCospan.reference_faces
+#print axioms GLCFoundations.SignedCospan.fixedSource
+#print axioms GLCFoundations.SignedCospan.reflectedFiber
+#print axioms GLCFoundations.SignedCospan.reflectIso
+#print axioms GLCFoundations.SignedCospan.Tip
+#print axioms GLCFoundations.SignedCospan.apex
+#print axioms GLCFoundations.SignedCospan.center
+#print axioms GLCFoundations.SignedCospan.armL
+#print axioms GLCFoundations.SignedCospan.trackL
+#print axioms GLCFoundations.SignedCospan.shortL
+#print axioms GLCFoundations.SignedCospan.armR
+#print axioms GLCFoundations.SignedCospan.trackR
+#print axioms GLCFoundations.SignedCospan.shortR
+#print axioms GLCFoundations.SignedCospan.longR
+#print axioms GLCFoundations.SignedCospan.longL
+#print axioms GLCFoundations.SignedCospan.reflectedMaps
+#print axioms GLCFoundations.SignedCospan.tipFrame
+#print axioms GLCFoundations.SignedCospan.frame
+#print axioms GLCFoundations.SignedCospan.baseRecord
+#print axioms GLCFoundations.SignedCospan.capture
+#print axioms GLCFoundations.SignedCospan.capture_empty
+#print axioms GLCFoundations.SignedCospan.capture_pull
+#print axioms GLCFoundations.SignedCospan.tailPart
+#print axioms GLCFoundations.SignedCospan.capture_post
+#print axioms GLCFoundations.SignedCospan.capture_coherent
+#print axioms GLCFoundations.SignedCospan.rebuildChart
+#print axioms GLCFoundations.SignedCospan.Sweep
+#print axioms GLCFoundations.SignedCospan.Sweep.output
+#print axioms GLCFoundations.SignedCospan.Sweep.chart
+#print axioms GLCFoundations.SignedCospan.Sweep.build
+#print axioms GLCFoundations.SignedCospan.Sweep.reindex
+#print axioms GLCFoundations.SignedCospan.Sweep.same
+#print axioms GLCFoundations.SignedCospan.Sweep.recover
+#print axioms GLCFoundations.SignedCospan.full
+#print axioms GLCFoundations.SignedCospan.full_quasi
+#print axioms GLCFoundations.SignedCospan.source
+#print axioms GLCFoundations.SignedCospan.totalVertex
+#print axioms GLCFoundations.SignedCospan.source_vertex
+#print axioms GLCFoundations.SignedCospan.all_vertices
+#print axioms GLCFoundations.SignedCospan.fiberVertex
+#print axioms GLCFoundations.SignedCospan.mapsIn
+#print axioms GLCFoundations.SignedCospan.reflectedInput
+#print axioms GLCFoundations.SignedCospan.leftIso
+#print axioms GLCFoundations.SignedCospan.incoming_faces
+#print axioms GLCFoundations.SignedCospan.projection
+#print axioms GLCFoundations.SignedCospan.projection_read
+#print axioms GLCFoundations.SignedCospan.tip_pull
+#print axioms GLCFoundations.SignedCospan.centerSweep
+#print axioms GLCFoundations.SignedCospan.coneCenter
+#print axioms GLCFoundations.SignedCospan.capture_clean
+#print axioms GLCFoundations.SignedCospan.moveCone
+#print axioms GLCFoundations.SignedCospan.moveCone_start
+#print axioms GLCFoundations.SignedCospan.moveCone_end
+#print axioms GLCFoundations.SignedCospan.moveCone_pull
+#print axioms GLCFoundations.SignedCospan.coneCylinder
+#print axioms GLCFoundations.SignedCospan.coneCylinder_start
+#print axioms GLCFoundations.SignedCospan.coneCylinder_end
+#print axioms GLCFoundations.SignedCospan.reflected_contractible
+#print axioms GLCFoundations.SignedCospan.mapsIn_contractible
+#print axioms GLCFoundations.SignedCospan.incoming_contractible
+#print axioms GLCFoundations.SignedCospan.terminal
+#print axioms GLCFoundations.SignedCospan.pullback
+#print axioms GLCFoundations.SignedCospan.ends
+#print axioms GLCFoundations.SignedCospan.comparison
+#print axioms GLCFoundations.SignedCospan.transport_start
+#print axioms GLCFoundations.SignedCospan.transport_end
+#print axioms GLCFoundations.SignedCospan.boundary
+#print axioms GLCFoundations.SignedCospan.field_tests
+#print axioms GLCFoundations.SignedCospan.Rational.line
+#print axioms GLCFoundations.SignedCospan.Rational.a
+#print axioms GLCFoundations.SignedCospan.Rational.b
+#print axioms GLCFoundations.SignedCospan.Rational.d
+#print axioms GLCFoundations.SignedCospan.Rational.value
+#print axioms GLCFoundations.SignedCospan.Rational.value_a
+#print axioms GLCFoundations.SignedCospan.Rational.value_b
+#print axioms GLCFoundations.SignedCospan.Rational.signs
+#print axioms GLCFoundations.SignedCospan.Rational.coeff
+#print axioms GLCFoundations.SignedCospan.Rational.lowerPath
+#print axioms GLCFoundations.SignedCospan.Rational.upperPath
+#print axioms GLCFoundations.SignedCospan.Rational.paths
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -11971,6 +12301,99 @@ example : Span.Under.RightInitial (original ℚ (𝟙 line)) :=
   (canonical_square ℚ (𝟙 line)).2.2.2.2
 end FiberRotationSmoke
 
+section SquareTransferSmoke
+open scoped ZeroObject
+open Simplicial GLCFoundations GLCFoundations.Square
+open GLCFoundations.Square.Rational
+open GLCFoundations.FiberCone.Cospan (line z)
+
+-- A fixed boundary, including the diagonal, with variable coherent tracks.
+example (t : ℚ) :
+    letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+    Starts (family t) (CoherentNerve.edge z)
+      (CoherentNerve.edge (0 : line ⟶ (0 : CochainComplex (ModuleCat ℚ) ℤ))) ∧
+    Ends (family t) (CoherentNerve.edge (CochainComplex.mappingCone.inr z))
+      (CoherentNerve.edge (0 : (0 : CochainComplex (ModuleCat ℚ) ℤ) ⟶ C)) :=
+  ⟨(boundary t).1,(boundary t).2.1⟩
+
+example (t : ℚ) : coefficient t = t ∧ (IsPushout (family t) ↔ t ≠ 0) ∧
+    (IsPullback (family t) ↔ t ≠ 0) :=
+  ⟨coefficient_eq t,family_pushout t,family_pullback t⟩
+
+example : coefficient (-1) = -1 ∧ coefficient 0 = 0 ∧
+    IsPushout (family (-1)) ∧ IsPullback (family (-1)) ∧
+    ¬ IsPushout (family 0) ∧ ¬ IsPullback (family 0) := signed_test
+
+-- Check both actual apex chain maps for the same comparison family.
+example (t : ℚ) : QuasiIso (scale t) ↔ t ≠ 0 := by
+  letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+  obtain ⟨a,b,h,e⟩ := post_witness t
+  have w := field_pushout_test ℚ h (cone_pushout ℚ z)
+  erw [e,CoherentNerve.arrow_edge] at w
+  exact w.symm.trans (family_pushout t)
+
+example (t : ℚ) : QuasiIso (scalar t) ↔ t ≠ 0 := by
+  letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+  obtain ⟨a,b,h,e⟩ := pre_witness t
+  have w := field_pullback_test ℚ h (cone_pullback ℚ z)
+  erw [e,CoherentNerve.arrow_edge] at w
+  exact w.symm.trans (family_pullback t)
+end SquareTransferSmoke
+
+section SignedSpanSmoke
+open GLCFoundations GLCFoundations.SignedSpan GLCFoundations.SignedSpan.Rational
+open CategoryTheory.Limits
+
+-- The two legs and the projection signs can all be distinguished on 1.
+example : value a = 1 ∧ value b = 2 ∧ value (d ≫ biprod.fst) = 1 ∧ value (d ≫ biprod.snd) = -2 :=
+  ⟨value_a,value_b,signs⟩
+
+example : coeff lowerPath = 1 ∧ coeff upperPath = 0 ∧
+    GLCFoundations.Square.IsPushout (reference ℚ a b) :=
+  ⟨paths.1,paths.2,SignedSpan.pushout ℚ a b⟩
+
+example (Q : GLCFoundations.Square.Diagram (mappingNerve (A := ModuleCat.{0} ℚ) ℚ))
+    (h : letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+         GLCFoundations.Square.Starts Q (CoherentNerve.edge a) (CoherentNerve.edge b)) :
+    ∃ u v, GLCFoundations.Square.Post (reference ℚ a b) Q u v ∧
+      (GLCFoundations.Square.IsPushout Q ↔
+        IsIso (Cylinder.classOf (mappingNerve ℚ) (GLCFoundations.Square.tip u))) :=
+  SignedSpan.comparison ℚ a b Q h
+end SignedSpanSmoke
+
+section SignedCospanSmoke
+open GLCFoundations GLCFoundations.SignedCospan GLCFoundations.SignedCospan.Rational
+open CategoryTheory.Limits Simplicial Opposite
+
+example : value a = 1 ∧ value b = 2 ∧ value (biprod.inl ≫ d) = 1 ∧ value (biprod.inr ≫ d) = -2 :=
+  ⟨value_a,value_b,signs⟩
+
+-- Read the two coherent tracks on the unnegated summand.
+example : coeff lowerPath = -1 ∧ coeff upperPath = 0 ∧
+    GLCFoundations.Square.IsPullback (reference ℚ a b) :=
+  ⟨paths.1,paths.2,SignedCospan.pullback ℚ a b⟩
+
+example (y : (full ℚ a b) _⦋0⦌) :
+    CoherentNerve.Reflection.contracts
+      (CoherentNerve.Reflection.incoming (S := full ℚ a b) y (fiberVertex ℚ a b)) :=
+  incoming_contractible ℚ a b y
+
+-- Test incoming 1-simplices as actual 2-simplices of the overcategory.
+set_option maxHeartbeats 1000000 in
+example (x : (mapsIn ℚ (FiberCone.obj d) a b (apex ℚ a b)) _⦋1⦌) :
+    (full ℚ a b).δ 0 x.val =
+      (full ℚ a b).map (CoherentNerve.Span.Under.collapse 1).op (fiberVertex ℚ a b) :=
+  (incoming_faces ℚ (FiberCone.obj d) a b (apex ℚ a b) x).2
+
+example (Q : GLCFoundations.Square.Diagram (GLCFoundations.Square.FieldNerve ℚ))
+    (h : letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+         GLCFoundations.Square.Ends Q (CoherentNerve.edge a) (CoherentNerve.edge b)) :
+    ∃ u v, GLCFoundations.Square.Pre Q (reference ℚ a b) u v ∧
+      (GLCFoundations.Square.IsPullback Q ↔
+        IsIso (Cylinder.classOf (mappingNerve ℚ) (GLCFoundations.Square.root u))) :=
+  SignedCospan.comparison ℚ a b Q h
+end SignedCospanSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -12047,7 +12470,8 @@ example (E F G : CochainComplex (ModuleCat ℚ) ℤ) :
   rw [linearHomSourceBiprodIso_inr_inv_assoc, linearHomSourceBiprodIso_hom_fst,
     ← precompose_comp, biprod.inl_snd, precompose_zero, HomologicalComplex.zero_f]
 LEAN
-lake env lean "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
+# Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
+lake env lean --tstack=65536 "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
     exit 1
 }
@@ -17008,6 +17432,330 @@ expected = {
     "GLCFoundations.FiberRotation.line_sign",
     "GLCFoundations.FiberRotation.track_nondegenerate",
     "GLCFoundations.FiberRotation.signed_pushout",
+    "GLCFoundations.Square.iso_map",
+    "GLCFoundations.Square.flip",
+    "GLCFoundations.Square.reverse_id",
+    "GLCFoundations.Square.reversedHo",
+    "GLCFoundations.Square.reversed_gen",
+    "GLCFoundations.Square.iso_unreverse",
+    "GLCFoundations.Square.iso_reverse_iff",
+    "GLCFoundations.Square.between_initial",
+    "GLCFoundations.Square.between_terminal",
+    "GLCFoundations.Square.terminal_iff",
+    "GLCFoundations.Square.under_transfer",
+    "GLCFoundations.Square.over_transfer",
+    "GLCFoundations.Square.IsFinalVertex",
+    "GLCFoundations.Square.under_iso",
+    "GLCFoundations.Square.over_iso",
+    "GLCFoundations.Square.under_criterion",
+    "GLCFoundations.Square.over_criterion",
+    "GLCFoundations.Square.Diagram",
+    "GLCFoundations.Square.lo",
+    "GLCFoundations.Square.hi",
+    "GLCFoundations.Square.diagonal",
+    "GLCFoundations.Square.Starts",
+    "GLCFoundations.Square.Ends",
+    "GLCFoundations.Square.cocone",
+    "GLCFoundations.Square.last_side",
+    "GLCFoundations.Square.cone",
+    "GLCFoundations.Square.IsPushout",
+    "GLCFoundations.Square.IsPullback",
+    "GLCFoundations.Square.pushout_at",
+    "GLCFoundations.Square.pullback_at",
+    "GLCFoundations.Square.at_under",
+    "GLCFoundations.Square.at_over",
+    "GLCFoundations.Square.Post",
+    "GLCFoundations.Square.Pre",
+    "GLCFoundations.Square.tip",
+    "GLCFoundations.Square.root",
+    "GLCFoundations.Square.base_edge",
+    "GLCFoundations.Square.tail_edge",
+    "GLCFoundations.Square.shared_edge",
+    "GLCFoundations.Square.Post.edge",
+    "GLCFoundations.Square.Pre.edge",
+    "GLCFoundations.Square.target_tip",
+    "GLCFoundations.Square.initial_edge",
+    "GLCFoundations.Square.post_exists",
+    "GLCFoundations.Square.terminal_edge",
+    "GLCFoundations.Square.pre_exists",
+    "GLCFoundations.Square.Post.read",
+    "GLCFoundations.Square.Pre.read",
+    "GLCFoundations.Square.Post.same_tip",
+    "GLCFoundations.Square.Pre.same_root",
+    "GLCFoundations.Square.pushout_transfer",
+    "GLCFoundations.Square.pullback_transfer",
+    "GLCFoundations.Square.pushout_test",
+    "GLCFoundations.Square.pullback_test",
+    "GLCFoundations.Square.pushout_iff",
+    "GLCFoundations.Square.pullback_iff",
+    "GLCFoundations.Square.FieldNerve",
+    "GLCFoundations.Square.apex_quasiIso",
+    "GLCFoundations.Square.field_pushout_test",
+    "GLCFoundations.Square.field_pullback_test",
+    "GLCFoundations.Square.cone_pushout",
+    "GLCFoundations.Square.cone_pullback",
+    "GLCFoundations.Square.fiber_pullback",
+    "GLCFoundations.Square.fiber_pushout",
+    "GLCFoundations.Square.Rational.N",
+    "GLCFoundations.Square.Rational.C",
+    "GLCFoundations.Square.Rational.scale",
+    "GLCFoundations.Square.Rational.scale_left",
+    "GLCFoundations.Square.Rational.scale_right",
+    "GLCFoundations.Square.Rational.scale_mul",
+    "GLCFoundations.Square.Rational.scale_one",
+    "GLCFoundations.Square.Rational.survives",
+    "GLCFoundations.Square.Rational.scale_iso",
+    "GLCFoundations.Square.Rational.path",
+    "GLCFoundations.Square.Rational.path_read",
+    "GLCFoundations.Square.Rational.path_start",
+    "GLCFoundations.Square.Rational.path_end",
+    "GLCFoundations.Square.Rational.side",
+    "GLCFoundations.Square.Rational.side_faces",
+    "GLCFoundations.Square.Rational.seam_eq",
+    "GLCFoundations.Square.Rational.family",
+    "GLCFoundations.Square.Rational.triangles",
+    "GLCFoundations.Square.Rational.boundary",
+    "GLCFoundations.Square.Rational.actualPath",
+    "GLCFoundations.Square.Rational.actual_eq",
+    "GLCFoundations.Square.Rational.reads_lower",
+    "GLCFoundations.Square.Rational.coefficient",
+    "GLCFoundations.Square.Rational.coefficient_eq",
+    "GLCFoundations.Square.Rational.canonical_end",
+    "GLCFoundations.Square.Rational.canonical_start",
+    "GLCFoundations.Square.Rational.post_witness",
+    "GLCFoundations.Square.Rational.family_pushout",
+    "GLCFoundations.Square.Rational.scalar",
+    "GLCFoundations.Square.Rational.scalar_iso",
+    "GLCFoundations.Square.Rational.scalar_path",
+    "GLCFoundations.Square.Rational.pre_witness",
+    "GLCFoundations.Square.Rational.family_pullback",
+    "GLCFoundations.Square.Rational.signed_test",
+    "GLCFoundations.ConeTrack.shortRoute",
+    "GLCFoundations.ConeTrack.longRoute",
+    "GLCFoundations.SignedSpan.M",
+    "GLCFoundations.SignedSpan.res",
+    "GLCFoundations.SignedSpan.res_comp",
+    "GLCFoundations.SignedSpan.res_id",
+    "GLCFoundations.SignedSpan.unit_add",
+    "GLCFoundations.SignedSpan.res_unit",
+    "GLCFoundations.SignedSpan.res_add",
+    "GLCFoundations.SignedSpan.res_zero",
+    "GLCFoundations.SignedSpan.res_sub",
+    "GLCFoundations.SignedSpan.signed",
+    "GLCFoundations.SignedSpan.merge",
+    "GLCFoundations.SignedSpan.left_merge",
+    "GLCFoundations.SignedSpan.right_merge",
+    "GLCFoundations.SignedSpan.merge_split",
+    "GLCFoundations.SignedSpan.signed_res",
+    "GLCFoundations.SignedSpan.offset",
+    "GLCFoundations.SignedSpan.Frame",
+    "GLCFoundations.SignedSpan.Frame.pull",
+    "GLCFoundations.SignedSpan.Frame.pack",
+    "GLCFoundations.SignedSpan.Frame.pack_pull",
+    "GLCFoundations.SignedSpan.leftArm",
+    "GLCFoundations.SignedSpan.rightArm",
+    "GLCFoundations.SignedSpan.leftFilm",
+    "GLCFoundations.SignedSpan.rightFilm",
+    "GLCFoundations.SignedSpan.leftArm_encode",
+    "GLCFoundations.SignedSpan.rightArm_encode",
+    "GLCFoundations.SignedSpan.leftFilm_encode",
+    "GLCFoundations.SignedSpan.rightFilm_encode",
+    "GLCFoundations.SignedSpan.inclL",
+    "GLCFoundations.SignedSpan.inclR",
+    "GLCFoundations.SignedSpan.seamMap",
+    "GLCFoundations.SignedSpan.film",
+    "GLCFoundations.SignedSpan.film_read",
+    "GLCFoundations.SignedSpan.film_start",
+    "GLCFoundations.SignedSpan.film_end",
+    "GLCFoundations.SignedSpan.triL",
+    "GLCFoundations.SignedSpan.triL_faces",
+    "GLCFoundations.SignedSpan.triL_path",
+    "GLCFoundations.SignedSpan.triR",
+    "GLCFoundations.SignedSpan.triR_faces",
+    "GLCFoundations.SignedSpan.triR_path",
+    "GLCFoundations.SignedSpan.seam_eq",
+    "GLCFoundations.SignedSpan.reference",
+    "GLCFoundations.SignedSpan.reference_faces",
+    "GLCFoundations.SignedSpan.Tip",
+    "GLCFoundations.SignedSpan.center",
+    "GLCFoundations.SignedSpan.armL",
+    "GLCFoundations.SignedSpan.trackL",
+    "GLCFoundations.SignedSpan.shortL",
+    "GLCFoundations.SignedSpan.armR",
+    "GLCFoundations.SignedSpan.trackR",
+    "GLCFoundations.SignedSpan.shortR",
+    "GLCFoundations.SignedSpan.longR",
+    "GLCFoundations.SignedSpan.longL",
+    "GLCFoundations.SignedSpan.outgoing",
+    "GLCFoundations.SignedSpan.tipFrame",
+    "GLCFoundations.SignedSpan.frame",
+    "GLCFoundations.SignedSpan.baseRecord",
+    "GLCFoundations.SignedSpan.capture",
+    "GLCFoundations.SignedSpan.capture_empty",
+    "GLCFoundations.SignedSpan.capture_pull",
+    "GLCFoundations.SignedSpan.tailPart",
+    "GLCFoundations.SignedSpan.capture_post",
+    "GLCFoundations.SignedSpan.capture_coherent",
+    "GLCFoundations.SignedSpan.rebuildChart",
+    "GLCFoundations.SignedSpan.Sweep",
+    "GLCFoundations.SignedSpan.Sweep.output",
+    "GLCFoundations.SignedSpan.Sweep.chart",
+    "GLCFoundations.SignedSpan.Sweep.build",
+    "GLCFoundations.SignedSpan.Sweep.reindex",
+    "GLCFoundations.SignedSpan.Sweep.same",
+    "GLCFoundations.SignedSpan.Sweep.recover",
+    "GLCFoundations.SignedSpan.tip_pull",
+    "GLCFoundations.SignedSpan.centerSweep",
+    "GLCFoundations.SignedSpan.coneCenter",
+    "GLCFoundations.SignedSpan.capture_clean",
+    "GLCFoundations.SignedSpan.moveCone",
+    "GLCFoundations.SignedSpan.moveCone_start",
+    "GLCFoundations.SignedSpan.moveCone_end",
+    "GLCFoundations.SignedSpan.moveCone_pull",
+    "GLCFoundations.SignedSpan.coneCylinder",
+    "GLCFoundations.SignedSpan.coneCylinder_start",
+    "GLCFoundations.SignedSpan.coneCylinder_end",
+    "GLCFoundations.SignedSpan.cone_right_contractible",
+    "GLCFoundations.SignedSpan.initial",
+    "GLCFoundations.SignedSpan.pushout",
+    "GLCFoundations.SignedSpan.starts",
+    "GLCFoundations.SignedSpan.comparison",
+    "GLCFoundations.SignedSpan.Rational.line",
+    "GLCFoundations.SignedSpan.Rational.a",
+    "GLCFoundations.SignedSpan.Rational.b",
+    "GLCFoundations.SignedSpan.Rational.d",
+    "GLCFoundations.SignedSpan.Rational.value",
+    "GLCFoundations.SignedSpan.Rational.value_a",
+    "GLCFoundations.SignedSpan.Rational.value_b",
+    "GLCFoundations.SignedSpan.Rational.signs",
+    "GLCFoundations.SignedSpan.Rational.coeff",
+    "GLCFoundations.SignedSpan.Rational.lowerPath",
+    "GLCFoundations.SignedSpan.Rational.upperPath",
+    "GLCFoundations.SignedSpan.Rational.paths",
+    "GLCFoundations.FiberCone.Cospan.shortRoute",
+    "GLCFoundations.FiberCone.Cospan.longRoute",
+    "GLCFoundations.SignedCospan.M",
+    "GLCFoundations.SignedCospan.res",
+    "GLCFoundations.SignedCospan.res_comp",
+    "GLCFoundations.SignedCospan.res_id",
+    "GLCFoundations.SignedCospan.res_unit",
+    "GLCFoundations.SignedCospan.res_add",
+    "GLCFoundations.SignedCospan.res_zero",
+    "GLCFoundations.SignedCospan.res_sub",
+    "GLCFoundations.SignedCospan.signed",
+    "GLCFoundations.SignedCospan.merge",
+    "GLCFoundations.SignedCospan.left_merge",
+    "GLCFoundations.SignedCospan.right_merge",
+    "GLCFoundations.SignedCospan.merge_split",
+    "GLCFoundations.SignedCospan.signed_res",
+    "GLCFoundations.SignedCospan.offset",
+    "GLCFoundations.SignedCospan.Frame",
+    "GLCFoundations.SignedCospan.Frame.pull",
+    "GLCFoundations.SignedCospan.Frame.pack",
+    "GLCFoundations.SignedCospan.Frame.pack_pull",
+    "GLCFoundations.SignedCospan.leftArm",
+    "GLCFoundations.SignedCospan.rightArm",
+    "GLCFoundations.SignedCospan.leftFilm",
+    "GLCFoundations.SignedCospan.rightFilm",
+    "GLCFoundations.SignedCospan.leftArm_encode",
+    "GLCFoundations.SignedCospan.rightArm_encode",
+    "GLCFoundations.SignedCospan.leftFilm_encode",
+    "GLCFoundations.SignedCospan.rightFilm_encode",
+    "GLCFoundations.SignedCospan.legL",
+    "GLCFoundations.SignedCospan.legR",
+    "GLCFoundations.SignedCospan.seamMap",
+    "GLCFoundations.SignedCospan.film",
+    "GLCFoundations.SignedCospan.film_read",
+    "GLCFoundations.SignedCospan.film_start",
+    "GLCFoundations.SignedCospan.film_end",
+    "GLCFoundations.SignedCospan.triL",
+    "GLCFoundations.SignedCospan.triL_faces",
+    "GLCFoundations.SignedCospan.triL_path",
+    "GLCFoundations.SignedCospan.triR",
+    "GLCFoundations.SignedCospan.triR_faces",
+    "GLCFoundations.SignedCospan.triR_path",
+    "GLCFoundations.SignedCospan.seam_eq",
+    "GLCFoundations.SignedCospan.reference",
+    "GLCFoundations.SignedCospan.reference_faces",
+    "GLCFoundations.SignedCospan.fixedSource",
+    "GLCFoundations.SignedCospan.reflectedFiber",
+    "GLCFoundations.SignedCospan.reflectIso",
+    "GLCFoundations.SignedCospan.Tip",
+    "GLCFoundations.SignedCospan.apex",
+    "GLCFoundations.SignedCospan.center",
+    "GLCFoundations.SignedCospan.armL",
+    "GLCFoundations.SignedCospan.trackL",
+    "GLCFoundations.SignedCospan.shortL",
+    "GLCFoundations.SignedCospan.armR",
+    "GLCFoundations.SignedCospan.trackR",
+    "GLCFoundations.SignedCospan.shortR",
+    "GLCFoundations.SignedCospan.longR",
+    "GLCFoundations.SignedCospan.longL",
+    "GLCFoundations.SignedCospan.reflectedMaps",
+    "GLCFoundations.SignedCospan.tipFrame",
+    "GLCFoundations.SignedCospan.frame",
+    "GLCFoundations.SignedCospan.baseRecord",
+    "GLCFoundations.SignedCospan.capture",
+    "GLCFoundations.SignedCospan.capture_empty",
+    "GLCFoundations.SignedCospan.capture_pull",
+    "GLCFoundations.SignedCospan.tailPart",
+    "GLCFoundations.SignedCospan.capture_post",
+    "GLCFoundations.SignedCospan.capture_coherent",
+    "GLCFoundations.SignedCospan.rebuildChart",
+    "GLCFoundations.SignedCospan.Sweep",
+    "GLCFoundations.SignedCospan.Sweep.output",
+    "GLCFoundations.SignedCospan.Sweep.chart",
+    "GLCFoundations.SignedCospan.Sweep.build",
+    "GLCFoundations.SignedCospan.Sweep.reindex",
+    "GLCFoundations.SignedCospan.Sweep.same",
+    "GLCFoundations.SignedCospan.Sweep.recover",
+    "GLCFoundations.SignedCospan.full",
+    "GLCFoundations.SignedCospan.full_quasi",
+    "GLCFoundations.SignedCospan.source",
+    "GLCFoundations.SignedCospan.totalVertex",
+    "GLCFoundations.SignedCospan.source_vertex",
+    "GLCFoundations.SignedCospan.all_vertices",
+    "GLCFoundations.SignedCospan.fiberVertex",
+    "GLCFoundations.SignedCospan.mapsIn",
+    "GLCFoundations.SignedCospan.reflectedInput",
+    "GLCFoundations.SignedCospan.leftIso",
+    "GLCFoundations.SignedCospan.incoming_faces",
+    "GLCFoundations.SignedCospan.projection",
+    "GLCFoundations.SignedCospan.projection_read",
+    "GLCFoundations.SignedCospan.tip_pull",
+    "GLCFoundations.SignedCospan.centerSweep",
+    "GLCFoundations.SignedCospan.coneCenter",
+    "GLCFoundations.SignedCospan.capture_clean",
+    "GLCFoundations.SignedCospan.moveCone",
+    "GLCFoundations.SignedCospan.moveCone_start",
+    "GLCFoundations.SignedCospan.moveCone_end",
+    "GLCFoundations.SignedCospan.moveCone_pull",
+    "GLCFoundations.SignedCospan.coneCylinder",
+    "GLCFoundations.SignedCospan.coneCylinder_start",
+    "GLCFoundations.SignedCospan.coneCylinder_end",
+    "GLCFoundations.SignedCospan.reflected_contractible",
+    "GLCFoundations.SignedCospan.mapsIn_contractible",
+    "GLCFoundations.SignedCospan.incoming_contractible",
+    "GLCFoundations.SignedCospan.terminal",
+    "GLCFoundations.SignedCospan.pullback",
+    "GLCFoundations.SignedCospan.ends",
+    "GLCFoundations.SignedCospan.comparison",
+    "GLCFoundations.SignedCospan.transport_start",
+    "GLCFoundations.SignedCospan.transport_end",
+    "GLCFoundations.SignedCospan.boundary",
+    "GLCFoundations.SignedCospan.field_tests",
+    "GLCFoundations.SignedCospan.Rational.line",
+    "GLCFoundations.SignedCospan.Rational.a",
+    "GLCFoundations.SignedCospan.Rational.b",
+    "GLCFoundations.SignedCospan.Rational.d",
+    "GLCFoundations.SignedCospan.Rational.value",
+    "GLCFoundations.SignedCospan.Rational.value_a",
+    "GLCFoundations.SignedCospan.Rational.value_b",
+    "GLCFoundations.SignedCospan.Rational.signs",
+    "GLCFoundations.SignedCospan.Rational.coeff",
+    "GLCFoundations.SignedCospan.Rational.lowerPath",
+    "GLCFoundations.SignedCospan.Rational.upperPath",
+    "GLCFoundations.SignedCospan.Rational.paths",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

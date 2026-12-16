@@ -42,7 +42,7 @@ theorem squarePoint_faces :
     (squarePoint k f).right.val = (cocone k f).app (op ⦋2⦌) upper :=
   ⟨(cocone_triangles k f).1.symm,(cocone_triangles k f).2.symm⟩
 
-private theorem shortRoute (t : SimplexCategoryᵒᵖ) :
+theorem shortRoute (t : SimplexCategoryᵒᵖ) :
     route (i := first.{u} 0) 1 (direct t) (clock t 0) =
       ((SimplicialThickening.functor (act (SimplexCategory.δ (0 : Fin 3)))).map
         (pt (first 1)) (pt (last 1))).app t (direct t) := by
@@ -62,7 +62,7 @@ private theorem shortRoute (t : SimplexCategoryᵒᵖ) :
   · exact .inl rfl
   exact .inr (.inr ⟨first 0,Set.mem_univ _,rfl⟩)
 
-private theorem longRoute (t : SimplexCategoryᵒᵖ) (b : I.{u}.obj t) :
+theorem longRoute (t : SimplexCategoryᵒᵖ) (b : I.{u}.obj t) :
     route (i := first 0) 0 (direct t) b =
       (paths (src 0) (tag (first 0))).map b.down.op intervalFlag := by
   apply flags_ext
