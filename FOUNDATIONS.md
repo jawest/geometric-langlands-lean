@@ -298,13 +298,64 @@ DG or geometric hypotheses of either part.
    space out of Cone(f) is a simplicial homotopy equivalence over the
    right mapping space from G. The identity recovers the original
    square. The rational regression detects the sign of the degree −1
-   coordinate for a zero arrow. This is a fixed-target result.
-   The implication to initiality of the cocone in the full undercategory
-   of the span has not been formalized.
-   The pin defines the simplicial
-   fibrations and cofibrations but supplies no Quillen weak-equivalence
-   instance for simplicial sets. A comparison with that predicate, the
-   pushout universal property in the nerve and stability remain open.
+   coordinate for a zero arrow.
+   The [full span undercategory](GLCSpanUnder.lean) allows the final
+   simplex to vary. For any cocone d at T, let M be the right mapping
+   space from the cone square to d in that undercategory. Let B be the
+   [endpoint-path pullback](GLCSpanPathFiber.lean) of squareMap at d.
+   Its path starts at d and ends at the postcomposed square.
+   The [comparison](GLCSpanUnderComparison.lean) is M → Ex B.
+   An n-simplex of [Ex B](GLCSpanSubdivision.lean) is a map from the
+   nerve of the nonempty subsets of [n] to B. The [mixed paths](GLCSpanMixed.lean)
+   give [two wings](GLCSpanScene.lean) of a [cube of cocones](GLCSpanCube.lean).
+   The empty subset reads d. On each nonempty flag, [splitting at any
+   common vertex](GLCSpanSplit.lean) gives [postcomposition on both arms
+   and both tracks](GLCSpanFactor.lean). The projection formula commutes
+   with every ordinal map and [recovers the projected edge exactly on
+   vertices](GLCSpanUnderVertex.lean).
+   A [pointwise operation](GLCSpanMalcev.lean) x − y + z on the wings
+   corrects the deformation to fix the image of squareMap. [Using min
+   and max of the two interval parameters](GLCSpanContract.lean) gives
+   a simplicial contraction of [B](GLCSpanFiberContraction.lean) and of
+   [Ex B](GLCSpanExContraction.lean).
+   [The full mapping space M also contracts](GLCSpanInitial.lean).
+   The proof works directly in the undercategory. A
+   [reconstruction theorem](GLCSpanRebuild.lean) builds both joined
+   simplices from the tail map and the two arms and tracks, with
+   their composition and endpoint constraints. For the cone, the
+   [encoding](GLCSpanEncoding.lean) uses the endpoint inverse for the
+   tail coordinate and [two lifted paths](GLCSpanResidual.lean) for
+   the corrections. On [every subcube through a vertex](GLCSpanRecord.lean)
+   both corrections vanish and the tail coordinate agrees with the
+   actual projected map. The interval parameter [filters each subset](GLCSpanSelect.lean)
+   and [switches the path lifts](GLCSpanMask.lean) on mixed flags.
+   [Reassembly](GLCSpanTransfer.lean) commutes with all simplex maps.
+   At time zero the result depends only on the prescribed target,
+   and at time one it recovers the original morphism.
+   Thus `ConeTrack.cone_right_contractible` verifies the right
+   mapping space criterion for initiality of the cone square for
+   **every** vertex of the full span undercategory. The rational
+   split-cone test recovers scalar 1 on a nonconstant degree-one flag.
+   The [full span undercategory is a quasicategory](GLCSpanUnderHorn.lean)
+   for every ambient quasicategory. Its target projection has the
+   lifting property against every inner horn. The proof [glues compatible
+   faces](GLCSpanHornFaces.lean) to actual horn maps. For a parameter
+   horn Λ[n,i], [joining a vertex](GLCSpanJoinLift.lean) gives
+   Λ[n+1,i+1] relative to the opposite face. Joining an edge gives
+   Λ[n+2,i+2] with both vertex joins prescribed and their common tail
+   checked. Both wings use the same face 1. The [ordinal test](GLCSpanHornTest.lean)
+   lifts a 3-horn over the chain 3 < 4 < 5 < 6 with distinct span edges.
+   [`ConeTrack.cone_initial`](GLCSpanConeInitial.lean) combines the
+   quasicategory theorem and the contractions for all target vertices.
+   This proves initiality of the cone cocone by the right mapping space
+   criterion. The pin has no dedicated initial-vertex predicate, so
+   [`RightInitial`](GLCSpanHoInitial.lean) states both conditions explicitly.
+   The same file reduces paths to edges using inner 2-horns and turns
+   edges of the right mapping space into triangle relations.
+   Thus `ConeTrack.cone_ho_initial` also supplies Mathlib's `IsInitial`
+   in the ordinary homotopy category of the full undercategory.
+   An inverse over the projection for M → Ex B, comparison with a
+   Quillen weak-equivalence predicate and stability remain open.
    For any fixed target `K`, precomposition `φ* : Hom(G,K) → Hom(F,K)`
    is a quasi-isomorphism exactly when `Hom(Cone(φ),K)` is acyclic.
    This requires a preadditive category linear over a ring and a

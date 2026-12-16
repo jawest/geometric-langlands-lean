@@ -71,6 +71,10 @@ import GLCRightCone
 import GLCRightRetraction
 import GLCRightDeformation
 import GLCSpanReverse
+import GLCSpanUnderVertex
+import GLCSpanInitial
+import GLCSpanConeInitial
+import GLCSpanHornTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -3627,6 +3631,383 @@ set_option warningAsError true
 #print axioms GLCFoundations.ConeTrack.square_equivalence
 #print axioms GLCFoundations.ConeTrack.rightIdentity
 #print axioms GLCFoundations.ConeTrack.squareMap_identity
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Joined
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Joined.pull
+#print axioms GLCFoundations.CoherentNerve.Span.Under.under
+#print axioms GLCFoundations.CoherentNerve.Span.Under.same_tail
+#print axioms GLCFoundations.CoherentNerve.Span.Under.target
+#print axioms GLCFoundations.CoherentNerve.Span.Under.vertex
+#print axioms GLCFoundations.CoherentNerve.Span.Under.vertex_target
+#print axioms GLCFoundations.CoherentNerve.Span.Under.maps
+#print axioms GLCFoundations.CoherentNerve.Span.Under.project
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Box
+#print axioms GLCFoundations.CoherentNerve.Span.Under.endTag
+#print axioms GLCFoundations.CoherentNerve.Span.Under.node
+#print axioms GLCFoundations.CoherentNerve.Span.Under.raise
+#print axioms GLCFoundations.CoherentNerve.Span.Under.image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.raise_node
+#print axioms GLCFoundations.CoherentNerve.Span.Under.raise_end
+#print axioms GLCFoundations.CoherentNerve.Span.Under.raise_pos
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mixed
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mixed_mem
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mixed_natural
+#print axioms GLCFoundations.CoherentNerve.Span.Under.empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mixed_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.src_eq
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.mid_eq
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.readAt
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.read_map
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.finish
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.recipe
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.wing
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.wing_pull
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.wing_image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.unique_path
+#print axioms GLCFoundations.CoherentNerve.Span.Under.collapse
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.wing_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.arrow
+#print axioms GLCFoundations.CoherentNerve.Span.Under.west
+#print axioms GLCFoundations.CoherentNerve.Span.Under.east_tail
+#print axioms GLCFoundations.CoherentNerve.Span.Under.east
+#print axioms GLCFoundations.CoherentNerve.Span.Under.square
+#print axioms GLCFoundations.CoherentNerve.Span.Under.square_pull
+#print axioms GLCFoundations.CoherentNerve.Span.Under.square_image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.square_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Through
+#print axioms GLCFoundations.CoherentNerve.Span.Under.suffix
+#print axioms GLCFoundations.CoherentNerve.Span.Under.suffix_image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.suffix_agree
+#print axioms GLCFoundations.CoherentNerve.Span.Under.liftPt
+#print axioms GLCFoundations.CoherentNerve.Span.Under.lead
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mixed_split
+#print axioms GLCFoundations.CoherentNerve.Span.Under.lead_collapse
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.factor
+#print axioms GLCFoundations.CoherentNerve.Span.Under.square_post
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Grid
+#print axioms GLCFoundations.CoherentNerve.Span.Under.gridMap
+#print axioms GLCFoundations.CoherentNerve.Span.Under.grid_id
+#print axioms GLCFoundations.CoherentNerve.Span.Under.grid_comp
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ex
+#print axioms GLCFoundations.CoherentNerve.Span.Under.exMap
+#print axioms GLCFoundations.CoherentNerve.Span.Under.anchor
+#print axioms GLCFoundations.CoherentNerve.Span.Under.through
+#print axioms GLCFoundations.CoherentNerve.Span.Under.sample
+#print axioms GLCFoundations.CoherentNerve.Span.Under.sample_reindex
+#print axioms GLCFoundations.CoherentNerve.Span.Under.evaluate
+#print axioms GLCFoundations.CoherentNerve.Span.Under.evaluate_read
+#print axioms GLCFoundations.CoherentNerve.Span.Under.gate
+#print axioms GLCFoundations.CoherentNerve.Span.Under.gate_start
+#print axioms GLCFoundations.CoherentNerve.Span.Under.gate_end
+#print axioms GLCFoundations.CoherentNerve.Span.Under.gate_image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.fixed
+#print axioms GLCFoundations.CoherentNerve.Span.Under.startPaths
+#print axioms GLCFoundations.CoherentNerve.Span.Under.forgetStart
+#print axioms GLCFoundations.CoherentNerve.Span.Under.finalValue
+#print axioms GLCFoundations.CoherentNerve.Span.Under.pathFiber
+#print axioms GLCFoundations.CoherentNerve.Span.Under.baseMap
+#print axioms GLCFoundations.CoherentNerve.Span.Under.pathMap
+#print axioms GLCFoundations.CoherentNerve.Span.Under.pairPath
+#print axioms GLCFoundations.CoherentNerve.Span.Under.pairPath_base
+#print axioms GLCFoundations.CoherentNerve.Span.Under.pairPath_run
+#print axioms GLCFoundations.CoherentNerve.Span.Under.path_ext
+#print axioms GLCFoundations.ConeTrack.coneMorphisms
+#print axioms GLCFoundations.ConeTrack.coneProjection
+#print axioms GLCFoundations.ConeTrack.readProjection
+#print axioms GLCFoundations.ConeTrack.squareFiber
+#print axioms GLCFoundations.ConeTrack.coneMovie
+#print axioms GLCFoundations.ConeTrack.coneMovie_start
+#print axioms GLCFoundations.ConeTrack.coneMovie_end
+#print axioms GLCFoundations.ConeTrack.coneMovie_natural
+#print axioms GLCFoundations.ConeTrack.coneTest
+#print axioms GLCFoundations.ConeTrack.coneTest_base
+#print axioms GLCFoundations.ConeTrack.coneTest_run
+#print axioms GLCFoundations.ConeTrack.coneTest_natural
+#print axioms GLCFoundations.ConeTrack.coneComparison
+#print axioms GLCFoundations.ConeTrack.coneComparison_base
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Malcev
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.proj
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.proj_image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.strong
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.strong_start
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.strong_end
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.strong_image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.atPath
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.film
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.film_start
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.film_end
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.contract
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.contract_end
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.center
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Split.contract_start
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Malcev.combine
+#print axioms GLCFoundations.CoherentNerve.Span.Under.LinearSide
+#print axioms GLCFoundations.CoherentNerve.Span.Under.LinearSide.recipe
+#print axioms GLCFoundations.CoherentNerve.Span.Under.LinearSide.mix
+#print axioms GLCFoundations.CoherentNerve.Span.Under.LinearSide.mix_left
+#print axioms GLCFoundations.CoherentNerve.Span.Under.LinearSide.mix_right
+#print axioms GLCFoundations.CoherentNerve.Span.Under.LinearSide.mix_pull
+#print axioms GLCFoundations.CoherentNerve.Span.Under.LinearSide.pair
+#print axioms GLCFoundations.CoherentNerve.Span.Under.LinearSide.malcev
+#print axioms GLCFoundations.ConeTrack.moduleMalcev
+#print axioms GLCFoundations.ConeTrack.mappingSide
+#print axioms GLCFoundations.ConeTrack.squareSplit
+#print axioms GLCFoundations.ConeTrack.squareFiber_contractible
+#print axioms GLCFoundations.CoherentNerve.Span.Under.stamp
+#print axioms GLCFoundations.CoherentNerve.Span.Under.stamp_map
+#print axioms GLCFoundations.CoherentNerve.Span.Under.exHomotopy
+#print axioms GLCFoundations.CoherentNerve.Span.Under.exCenter
+#print axioms GLCFoundations.CoherentNerve.Span.Under.ex_start
+#print axioms GLCFoundations.CoherentNerve.Span.Under.ex_end
+#print axioms GLCFoundations.ConeTrack.comparisonTarget_contractible
+#print axioms GLCFoundations.CoherentNerve.Span.Under.singleton
+#print axioms GLCFoundations.CoherentNerve.Span.Under.evaluate_zero
+#print axioms GLCFoundations.ConeTrack.coneVertex
+#print axioms GLCFoundations.ConeTrack.coneVertex_base
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Apex
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Apex.build
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Apex.initial_eq
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Apex.obj_last
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Apex.obj_old
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Apex.on_leg
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Apex.ext_last
+#print axioms GLCFoundations.CoherentNerve.Span.Under.strip
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mid_node
+#print axioms GLCFoundations.CoherentNerve.Span.Under.node_lt
+#print axioms GLCFoundations.CoherentNerve.Span.Under.node_le
+#print axioms GLCFoundations.CoherentNerve.Span.Under.split3
+#print axioms GLCFoundations.CoherentNerve.Span.Under.split4
+#print axioms GLCFoundations.CoherentNerve.Span.Under.strip_mixed
+#print axioms GLCFoundations.CoherentNerve.Span.Under.bit_mixed
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mixed_long
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mixed_short
+#print axioms GLCFoundations.CoherentNerve.Span.Under.strip_join
+#print axioms GLCFoundations.CoherentNerve.Span.Under.bit_join
+#print axioms GLCFoundations.CoherentNerve.Span.Under.strip_stem
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Coherent
+#print axioms GLCFoundations.CoherentNerve.Span.Under.flat
+#print axioms GLCFoundations.CoherentNerve.Span.Under.flatten
+#print axioms GLCFoundations.CoherentNerve.Span.Under.flat_long
+#print axioms GLCFoundations.CoherentNerve.Span.Under.flat_short
+#print axioms GLCFoundations.CoherentNerve.Span.Under.flat_same
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.srcE
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.midE
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.nodeE
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.entries
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.at_node
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.at_first
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.at_second
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.apex
+#print axioms GLCFoundations.CoherentNerve.Span.Under.old_shift
+#print axioms GLCFoundations.CoherentNerve.Span.Under.seam_last
+#print axioms GLCFoundations.CoherentNerve.Span.Under.align
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.initial_face
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.scene
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.read_node
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.read_movie
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.read_arm
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.tip_face
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Panel.shared
+#print axioms GLCFoundations.CoherentNerve.Span.Under.upTail
+#print axioms GLCFoundations.CoherentNerve.Span.Under.strip_mem
+#print axioms GLCFoundations.CoherentNerve.Span.Under.through_tail
+#print axioms GLCFoundations.CoherentNerve.Span.Under.suffix_tail
+#print axioms GLCFoundations.CoherentNerve.Span.Under.tail_surj
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.side
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.film
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.side_stairs
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.film_stairs
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.side_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.film_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.side_reindex
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.film_reindex
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Scene.detect
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Chart
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Chart.build
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Chart.build_left
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Chart.build_right
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Chart.build_left_film
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Chart.build_right_film
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Chart.build_tail
+#print axioms GLCFoundations.CoherentNerve.Span.Under.detect
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Chart.reindex
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Time
+#print axioms GLCFoundations.CoherentNerve.Span.Under.select
+#print axioms GLCFoundations.CoherentNerve.Span.Under.select_image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.select_end
+#print axioms GLCFoundations.CoherentNerve.Span.Under.select_start
+#print axioms GLCFoundations.CoherentNerve.Span.Under.select_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Coherent.select_pre
+#print axioms GLCFoundations.CoherentNerve.Span.Under.lit
+#print axioms GLCFoundations.CoherentNerve.Span.Under.lit_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.lit_image
+#print axioms GLCFoundations.CoherentNerve.Span.Under.lit_through
+#print axioms GLCFoundations.CoherentNerve.Span.Under.lit_dark
+#print axioms GLCFoundations.CoherentNerve.Span.Under.subface
+#print axioms GLCFoundations.CoherentNerve.Span.Under.inc
+#print axioms GLCFoundations.CoherentNerve.Span.Under.legPart
+#print axioms GLCFoundations.CoherentNerve.Span.Under.suffix_same
+#print axioms GLCFoundations.CoherentNerve.Span.Under.clearBox
+#print axioms GLCFoundations.CoherentNerve.Span.Under.switchPath
+#print axioms GLCFoundations.CoherentNerve.Span.Under.switch_dark
+#print axioms GLCFoundations.CoherentNerve.Span.Under.switch_zero
+#print axioms GLCFoundations.CoherentNerve.Span.Under.baseline
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mask
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mask_start
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mask_end
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mask_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mask_through
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mask_zero
+#print axioms GLCFoundations.CoherentNerve.Span.Under.image_empty
+#print axioms GLCFoundations.CoherentNerve.Span.Under.mask_natural
+#print axioms GLCFoundations.ConeTrack.Lift.lift
+#print axioms GLCFoundations.ConeTrack.Lift.project
+#print axioms GLCFoundations.ConeTrack.Lift.natural
+#print axioms GLCFoundations.ConeTrack.Lift.zero
+#print axioms GLCFoundations.ConeTrack.Lift.slide
+#print axioms GLCFoundations.ConeTrack.Lift.extraH
+#print axioms GLCFoundations.ConeTrack.Lift.extra_start
+#print axioms GLCFoundations.ConeTrack.Lift.extra
+#print axioms GLCFoundations.ConeTrack.Lift.extra_project
+#print axioms GLCFoundations.ConeTrack.Lift.extra_end
+#print axioms GLCFoundations.ConeTrack.Lift.extra_natural
+#print axioms GLCFoundations.ConeTrack.Lift.extra_zero
+#print axioms GLCFoundations.ConeTrack.observe
+#print axioms GLCFoundations.ConeTrack.observe_zero
+#print axioms GLCFoundations.ConeTrack.observe_end
+#print axioms GLCFoundations.ConeTrack.observe_whisker
+#print axioms GLCFoundations.ConeTrack.retract
+#print axioms GLCFoundations.ConeTrack.swapTimes
+#print axioms GLCFoundations.ConeTrack.vary
+#print axioms GLCFoundations.ConeTrack.errorPath
+#print axioms GLCFoundations.ConeTrack.retract_twice
+#print axioms GLCFoundations.ConeTrack.error_start
+#print axioms GLCFoundations.ConeTrack.residual
+#print axioms GLCFoundations.ConeTrack.residual_project
+#print axioms GLCFoundations.ConeTrack.residual_image
+#print axioms GLCFoundations.ConeTrack.residual_edge
+#print axioms GLCFoundations.ConeTrack.sumFilm
+#print axioms GLCFoundations.ConeTrack.Recording
+#print axioms GLCFoundations.ConeTrack.Channels
+#print axioms GLCFoundations.ConeTrack.Channels.pull
+#print axioms GLCFoundations.ConeTrack.Channels.armMap
+#print axioms GLCFoundations.ConeTrack.Channels.R
+#print axioms GLCFoundations.ConeTrack.Channels.L
+#print axioms GLCFoundations.ConeTrack.Recording.pull
+#print axioms GLCFoundations.ConeTrack.Recording.delta
+#print axioms GLCFoundations.ConeTrack.Recording.delta_start
+#print axioms GLCFoundations.ConeTrack.Recording.delta_end
+#print axioms GLCFoundations.ConeTrack.Recording.point
+#print axioms GLCFoundations.ConeTrack.Recording.point_arm
+#print axioms GLCFoundations.ConeTrack.Recording.point_movie
+#print axioms GLCFoundations.ConeTrack.Recording.point_unique
+#print axioms GLCFoundations.ConeTrack.Recording.encode
+#print axioms GLCFoundations.ConeTrack.Recording.encode_pull
+#print axioms GLCFoundations.ConeTrack.Recording.encode_arm
+#print axioms GLCFoundations.ConeTrack.Recording.encode_right
+#print axioms GLCFoundations.ConeTrack.Recording.encode_left
+#print axioms GLCFoundations.ConeTrack.Recording.encode_w
+#print axioms GLCFoundations.ConeTrack.Recording.encode_v
+#print axioms GLCFoundations.ConeTrack.Recording.encode_post
+#print axioms GLCFoundations.ConeTrack.tipRecord
+#print axioms GLCFoundations.ConeTrack.record
+#print axioms GLCFoundations.ConeTrack.record_empty
+#print axioms GLCFoundations.ConeTrack.record_pull
+#print axioms GLCFoundations.ConeTrack.east_zero
+#print axioms GLCFoundations.ConeTrack.right_null
+#print axioms GLCFoundations.ConeTrack.tailMap
+#print axioms GLCFoundations.ConeTrack.record_post
+#print axioms GLCFoundations.ConeTrack.record_coherent
+#print axioms GLCFoundations.ConeTrack.Channels.sweep
+#print axioms GLCFoundations.ConeTrack.Channels.sweep_end
+#print axioms GLCFoundations.ConeTrack.Channels.sweep_empty
+#print axioms GLCFoundations.ConeTrack.Channels.sweep_start
+#print axioms GLCFoundations.ConeTrack.Channels.sweep_image
+#print axioms GLCFoundations.ConeTrack.Channels.ZeroFilm
+#print axioms GLCFoundations.ConeTrack.Channels.Clean
+#print axioms GLCFoundations.ConeTrack.Channels.sweep_clean
+#print axioms GLCFoundations.ConeTrack.Channels.ends_w
+#print axioms GLCFoundations.ConeTrack.Channels.ends_v
+#print axioms GLCFoundations.ConeTrack.Channels.R_zero
+#print axioms GLCFoundations.ConeTrack.Channels.L_zero
+#print axioms GLCFoundations.ConeTrack.Channels.middle
+#print axioms GLCFoundations.ConeTrack.Channels.finish
+#print axioms GLCFoundations.ConeTrack.reassemble
+#print axioms GLCFoundations.ConeTrack.Motion
+#print axioms GLCFoundations.ConeTrack.Motion.output
+#print axioms GLCFoundations.ConeTrack.Motion.chart
+#print axioms GLCFoundations.ConeTrack.Motion.build
+#print axioms GLCFoundations.ConeTrack.Motion.reindex
+#print axioms GLCFoundations.ConeTrack.Motion.same
+#print axioms GLCFoundations.ConeTrack.Motion.recover
+#print axioms GLCFoundations.ConeTrack.tip_pull
+#print axioms GLCFoundations.ConeTrack.centerMotion
+#print axioms GLCFoundations.ConeTrack.coneCenter
+#print axioms GLCFoundations.ConeTrack.record_clean
+#print axioms GLCFoundations.ConeTrack.moveCone
+#print axioms GLCFoundations.ConeTrack.moveCone_start
+#print axioms GLCFoundations.ConeTrack.moveCone_end
+#print axioms GLCFoundations.ConeTrack.moveCone_pull
+#print axioms GLCFoundations.ConeTrack.coneCylinder
+#print axioms GLCFoundations.ConeTrack.coneCylinder_start
+#print axioms GLCFoundations.ConeTrack.coneCylinder_end
+#print axioms GLCFoundations.ConeTrack.cone_right_contractible
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.Matches
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.face_value
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.read
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.map
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.agree
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.glue
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.glue_face
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.fill
+#print axioms GLCFoundations.CoherentNerve.Span.Under.D
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Dmap
+#print axioms GLCFoundations.CoherentNerve.Span.Under.shift_face
+#print axioms GLCFoundations.CoherentNerve.Span.Under.D_face
+#print axioms GLCFoundations.CoherentNerve.Span.Under.drop_shift
+#print axioms GLCFoundations.CoherentNerve.Span.Under.drop
+#print axioms GLCFoundations.CoherentNerve.Span.Under.InnerLift
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.lead
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.prepend
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Fan.prepend_matches
+#print axioms GLCFoundations.CoherentNerve.Span.Under.drop_lift
+#print axioms GLCFoundations.CoherentNerve.Span.Under.join_edge
+#print axioms GLCFoundations.CoherentNerve.Span.Under.lift_wing
+#print axioms GLCFoundations.CoherentNerve.Span.Under.InnerLift.horn
+#print axioms GLCFoundations.CoherentNerve.Span.Under.InnerLift.source
+#print axioms GLCFoundations.CoherentNerve.Span.Under.seam_face
+#print axioms GLCFoundations.CoherentNerve.Span.Under.tail_face
+#print axioms GLCFoundations.CoherentNerve.Span.Under.seam_app
+#print axioms GLCFoundations.CoherentNerve.Span.Under.tail_app
+#print axioms GLCFoundations.CoherentNerve.Span.Under.wing_face
+#print axioms GLCFoundations.CoherentNerve.Span.Under.wingLeft
+#print axioms GLCFoundations.CoherentNerve.Span.Under.wingRight
+#print axioms GLCFoundations.CoherentNerve.Span.Under.shared_map
+#print axioms GLCFoundations.CoherentNerve.Span.Under.target_lift
+#print axioms GLCFoundations.CoherentNerve.Span.Under.target_inner_horn
+#print axioms GLCFoundations.CoherentNerve.Span.Under.quasicategory
+#print axioms GLCFoundations.CoherentNerve.Span.Under.RightInitial
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.V
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.quotient
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.obj
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.gen
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.gen_id
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.triangle
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.gen_comp
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.toRight
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.ofRight
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.gen_path
+#print axioms GLCFoundations.CoherentNerve.Span.Under.Ho.unique
+#print axioms GLCFoundations.CoherentNerve.Span.Under.RightInitial.ho
+#print axioms GLCFoundations.ConeTrack.spanUnder
+#print axioms GLCFoundations.ConeTrack.spanUnder_quasicategory
+#print axioms GLCFoundations.ConeTrack.coneCocone
+#print axioms GLCFoundations.ConeTrack.cone_initial
+#print axioms GLCFoundations.ConeTrack.cone_ho_initial
+#print axioms GLCFoundations.CoherentNerve.Span.Under.ordinal_horn
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -9475,6 +9856,160 @@ example (F : CochainComplex (ModuleCat ℚ) ℤ) :
 
 end SpanCoconeSmoke
 
+section SpanUnderSmoke
+open CategoryTheory.Limits
+open scoped ZeroObject
+open GLCFoundations GLCFoundations.ConeTrack GLCFoundations.CoherentNerve
+open GLCFoundations.CoherentNerve.Right GLCFoundations.CoherentNerve.Corner
+open GLCFoundations.CoherentNerve.Span.Under CochainComplex SimplicialCategory Simplicial Opposite
+
+-- A flag with changing minimum and the nonconstant time edge.
+example :
+    let a : (Box.{0} 1) _⦋1⦌ :=
+      ⟨fun r => {x | r = 1 ∨ x = last 1}, by
+        intro r s e x h
+        exact h.imp (fun h => le_antisymm (Fin.le_last _) (h.ge.trans e)) id⟩
+    let h : Through a (last 1) := fun _ => Or.inr rfl
+    first 1 ∉ a 0 ∧ first 1 ∈ a 1 ∧ last 1 ∉ gate a (𝟙 _) 0 ∧
+      first 1 ∈ gate a (𝟙 _) 1 ∧ cut (suffix h) = SimplexCategory.const _ _ 1 := by
+  intro a h
+  refine ⟨by rintro (e|e); contradiction; exact (by decide : first.{0} 1 ≠ last 1) e,
+    .inl rfl, fun e => (by decide : (0 : Fin 2) ≠ 1) e.1, ⟨rfl,.inl rfl⟩,?_⟩
+  ext i : 3
+  exact cut_last_of_mem (suffix h) i ((suffix h).obj i).left
+
+-- A genuine edge in the full undercategory. Its comparison lands over
+-- the identity of the cone on the zero map of the rational line.
+example :
+    letI := mappingSimplicialCategory (A := ModuleCat ℚ) ℚ
+    let F := singleAt (ModuleCat.of ℚ ℚ) 0
+    let f : F ⟶ F := 0
+    let P := mappingCone f
+    let c := squarePoint ℚ f
+    ∃ x : (coneMorphisms ℚ P f c) _⦋0⦌,
+      ((baseMap (squareMap ℚ P f) c).app _ (coneVertex ℚ P f c x)).val =
+        (SimplicialNerve (CochainComplex (ModuleCat ℚ) ℤ)).map (collapse 1).op (point P) := by
+  letI := mappingSimplicialCategory (A := ModuleCat ℚ) ℚ
+  intro F f P c
+  let S := under (edge f) (edge (0 : F ⟶ (0 : CochainComplex (ModuleCat ℚ) ℤ)))
+  have e (θ : ⦋0⦌ ⟶ ⦋1⦌) : S.map θ.op (S.map (collapse 1).op (vertex c)) = vertex c := by
+    rw [← FunctorToTypes.map_comp_apply,← op_comp,
+      show θ ≫ collapse 1 = 𝟙 _ from by ext i : 3; exact Subsingleton.elim (α := Fin 1) _ _,
+      op_id,FunctorToTypes.map_id_apply]
+  have h : S.map (collapse 0).op (vertex c) = vertex c := by
+    rw [show collapse 0 = 𝟙 _ from by ext i : 3; exact Subsingleton.elim (α := Fin 1) _ _,
+      op_id,FunctorToTypes.map_id_apply]
+  let x : (coneMorphisms ℚ P f c) _⦋0⦌ := ⟨S.map (collapse 1).op (vertex c),
+    (e (initial 0)).trans h.symm,e (tip 0)⟩
+  refine ⟨x,?_⟩
+  rw [coneVertex_base]
+  exact (congrFun ((target _ _).naturality (collapse 1).op) (vertex c)).trans
+    (congrArg ((SimplicialNerve _).map (collapse 1).op) (vertex_target c))
+
+end SpanUnderSmoke
+
+section SpanTransferSmoke
+open CategoryTheory.Limits MonoidalCategory
+open scoped ZeroObject
+open GLCFoundations GLCFoundations.ConeTrack GLCFoundations.CoherentNerve
+open GLCFoundations.CoherentNerve.Right GLCFoundations.CoherentNerve.Corner
+open GLCFoundations.CoherentNerve.Span.Under CochainComplex SimplicialCategory Simplicial Opposite
+open GLCFoundations.MappingFiber GLCFoundations.SimplicialModule GLCFoundations.PathExtension
+open GLCFoundations.EndpointPath
+
+-- A nonconstant time edge really transports a nonzero degree-one class
+-- out of the split cone. Both constant times have constant lit bits.
+set_option maxHeartbeats 900000 in
+example :
+    let G := singleAt (ModuleCat.of ℚ ℚ) 0
+    let T := singleAt (ModuleCat.of ℚ ℚ) (-1)
+    let f : G ⟶ G := 0
+    let a : (Box.{0} 1) _⦋1⦌ :=
+      ⟨fun r => {x | x = first 1 ∨ r = 1}, by
+        intro r s e x h
+        exact h.imp id (fun h => le_antisymm (Fin.le_last _) (h.ge.trans e))⟩
+    ∃ (c : Channels ℚ T f (Box 1)) (z : Moore.basedEdges (fieldMappingSimplices ℚ)),
+      Coherent c.main ∧ fieldMappingEdgeScalar ℚ z = 1 ∧
+      (c.sweep (𝟙 _)).armMap.app (op ⦋1⦌) a = z.val ∧
+      lit ((select (𝟙 _)).app (op ⦋1⦌) a) = SSet.stdSimplex.objMk OrderHom.id := by
+  intro G T f a
+  classical
+  obtain ⟨z,hz⟩ := fieldMappingEdgeScalar_surjective ℚ 1
+  let p := mappingCone.desc f 0 (𝟙 G)
+    (by rw [Category.comp_id,show f = 0 from rfl,HomComplex.Cochain.ofHom_zero,HomComplex.δ_zero])
+  have hp : mappingCone.inr f ≫ p = 𝟙 G := mappingCone.inr_desc _ _ _ _
+  let Y := underlying (mappingModule ℚ G T)
+  let W : Box.{0} 1 ⟶ Y := {
+    app := fun _ x => Y.map (lit x).down.op z.val
+    naturality := by
+      intro i j θ
+      funext x
+      exact FunctorToTypes.map_comp_apply Y (lit x).down.op θ z.val }
+  let c : Channels ℚ T f (Box 1) := ⟨W ≫ underlyingMap (restrict ℚ T p),zeroOn _ _,zeroOn _ _⟩
+  have e : lit ((select (𝟙 _)).app (op ⦋1⦌) a) = SSet.stdSimplex.objMk OrderHom.id := by
+    apply ULift.ext
+    apply SimplexCategory.Hom.ext
+    apply OrderHom.ext
+    funext i
+    fin_cases i
+    · change (if _ then (1 : Fin 2) else 0) = 0
+      rw [if_neg]
+      rintro ⟨x,(rfl|h),hx⟩
+      · exact (by decide : (0 : Fin 2) ≠ 1) hx
+      exact (by decide : (0 : Fin 2) ≠ 1) h
+    change (if _ then (1 : Fin 2) else 0) = 1
+    exact if_pos ⟨last 1,.inr rfl,rfl⟩
+  refine ⟨c,z,?_,hz,?_,e⟩
+  · intro t x y i h h' _
+    change (underlyingMap (restrict ℚ T p)).app t (Y.map (lit x).down.op z.val) =
+      (underlyingMap (restrict ℚ T p)).app t (Y.map (lit y).down.op z.val)
+    rw [lit_through h,lit_through h']
+  have h : restrict ℚ T p ≫ restrict ℚ T (mappingCone.inr f) = 𝟙 _ := by
+    rw [restrict,restrict,← CategoryTheory.Functor.map_comp]
+    have q : (show (op G,T) ⟶ (op (mappingCone f),T) from (p.op,𝟙 T)) ≫ ((mappingCone.inr f).op,𝟙 T) = 𝟙 (op G,T) := by
+      apply Prod.ext
+      · exact congrArg Quiver.Hom.op hp
+      exact Category.id_comp _
+    rw [q]
+    exact CategoryTheory.Functor.map_id _ _
+  change (underlyingMap (restrict ℚ T p ≫ restrict ℚ T (mappingCone.inr f))).app _
+    (Y.map (lit ((select (𝟙 _)).app (op ⦋1⦌) a)).down.op z.val) = _
+  rw [e,h]
+  exact FunctorToTypes.map_id_apply Y z.val
+
+-- Test the quantifier over the full undercategory without supplying
+-- a fixed-target family or any previously chosen comparison data.
+example :
+    letI := mappingSimplicialCategory (A := ModuleCat ℚ) ℚ
+    let G := singleAt (ModuleCat.of ℚ ℚ) 0
+    let f : G ⟶ G := 0
+    ∀ y : (under (edge f) (edge (0 : G ⟶ (0 : CochainComplex (ModuleCat ℚ) ℤ)))) _⦋0⦌,
+      let M := Right.space (Span.Under.vertex (squarePoint ℚ f)) y
+      ∃ (p : 𝟙_ SSet.{1} ⟶ M) (H : M ⊗ I ⟶ M),
+        endpoint _ 0 ≫ H = ChosenFiniteProducts.toUnit _ ≫ p ∧ endpoint _ 1 ≫ H = 𝟙 _ := by
+  letI := mappingSimplicialCategory (A := ModuleCat ℚ) ℚ
+  intro G f
+  exact cone_right_contractible ℚ f
+
+end SpanTransferSmoke
+
+section SpanHornSmoke
+open CategoryTheory.Limits Simplicial Opposite
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Span
+open GLCFoundations.CoherentNerve.Span.Under GLCFoundations.ConeTrack
+open scoped ZeroObject
+
+-- Initiality for the cone square of the identity on the rational line.
+example :
+    let F := singleAt (ModuleCat.of ℚ ℚ) 0
+    let f := 𝟙 F
+    SSet.Quasicategory (spanUnder ℚ f) ∧ RightInitial (coneCocone ℚ f) ∧
+      Nonempty (IsInitial (Ho.obj (X := spanUnder ℚ f) (coneCocone ℚ f))) := by
+  intro F f
+  exact ⟨spanUnder_quasicategory ℚ f,cone_initial ℚ f,⟨cone_ho_initial ℚ f⟩⟩
+
+end SpanHornSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -12949,6 +13484,383 @@ expected = {
     "GLCFoundations.ConeTrack.square_equivalence",
     "GLCFoundations.ConeTrack.rightIdentity",
     "GLCFoundations.ConeTrack.squareMap_identity",
+    "GLCFoundations.CoherentNerve.Span.Under.Joined",
+    "GLCFoundations.CoherentNerve.Span.Under.Joined.pull",
+    "GLCFoundations.CoherentNerve.Span.Under.under",
+    "GLCFoundations.CoherentNerve.Span.Under.same_tail",
+    "GLCFoundations.CoherentNerve.Span.Under.target",
+    "GLCFoundations.CoherentNerve.Span.Under.vertex",
+    "GLCFoundations.CoherentNerve.Span.Under.vertex_target",
+    "GLCFoundations.CoherentNerve.Span.Under.maps",
+    "GLCFoundations.CoherentNerve.Span.Under.project",
+    "GLCFoundations.CoherentNerve.Span.Under.Box",
+    "GLCFoundations.CoherentNerve.Span.Under.endTag",
+    "GLCFoundations.CoherentNerve.Span.Under.node",
+    "GLCFoundations.CoherentNerve.Span.Under.raise",
+    "GLCFoundations.CoherentNerve.Span.Under.image",
+    "GLCFoundations.CoherentNerve.Span.Under.raise_node",
+    "GLCFoundations.CoherentNerve.Span.Under.raise_end",
+    "GLCFoundations.CoherentNerve.Span.Under.raise_pos",
+    "GLCFoundations.CoherentNerve.Span.Under.mixed",
+    "GLCFoundations.CoherentNerve.Span.Under.mixed_mem",
+    "GLCFoundations.CoherentNerve.Span.Under.mixed_natural",
+    "GLCFoundations.CoherentNerve.Span.Under.empty",
+    "GLCFoundations.CoherentNerve.Span.Under.mixed_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.src_eq",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.mid_eq",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.readAt",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.read_map",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.finish",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.recipe",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.wing",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.wing_pull",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.wing_image",
+    "GLCFoundations.CoherentNerve.Span.Under.unique_path",
+    "GLCFoundations.CoherentNerve.Span.Under.collapse",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.wing_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.arrow",
+    "GLCFoundations.CoherentNerve.Span.Under.west",
+    "GLCFoundations.CoherentNerve.Span.Under.east_tail",
+    "GLCFoundations.CoherentNerve.Span.Under.east",
+    "GLCFoundations.CoherentNerve.Span.Under.square",
+    "GLCFoundations.CoherentNerve.Span.Under.square_pull",
+    "GLCFoundations.CoherentNerve.Span.Under.square_image",
+    "GLCFoundations.CoherentNerve.Span.Under.square_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.Through",
+    "GLCFoundations.CoherentNerve.Span.Under.suffix",
+    "GLCFoundations.CoherentNerve.Span.Under.suffix_image",
+    "GLCFoundations.CoherentNerve.Span.Under.suffix_agree",
+    "GLCFoundations.CoherentNerve.Span.Under.liftPt",
+    "GLCFoundations.CoherentNerve.Span.Under.lead",
+    "GLCFoundations.CoherentNerve.Span.Under.mixed_split",
+    "GLCFoundations.CoherentNerve.Span.Under.lead_collapse",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.factor",
+    "GLCFoundations.CoherentNerve.Span.Under.square_post",
+    "GLCFoundations.CoherentNerve.Span.Under.Grid",
+    "GLCFoundations.CoherentNerve.Span.Under.gridMap",
+    "GLCFoundations.CoherentNerve.Span.Under.grid_id",
+    "GLCFoundations.CoherentNerve.Span.Under.grid_comp",
+    "GLCFoundations.CoherentNerve.Span.Under.Ex",
+    "GLCFoundations.CoherentNerve.Span.Under.exMap",
+    "GLCFoundations.CoherentNerve.Span.Under.anchor",
+    "GLCFoundations.CoherentNerve.Span.Under.through",
+    "GLCFoundations.CoherentNerve.Span.Under.sample",
+    "GLCFoundations.CoherentNerve.Span.Under.sample_reindex",
+    "GLCFoundations.CoherentNerve.Span.Under.evaluate",
+    "GLCFoundations.CoherentNerve.Span.Under.evaluate_read",
+    "GLCFoundations.CoherentNerve.Span.Under.gate",
+    "GLCFoundations.CoherentNerve.Span.Under.gate_start",
+    "GLCFoundations.CoherentNerve.Span.Under.gate_end",
+    "GLCFoundations.CoherentNerve.Span.Under.gate_image",
+    "GLCFoundations.CoherentNerve.Span.Under.fixed",
+    "GLCFoundations.CoherentNerve.Span.Under.startPaths",
+    "GLCFoundations.CoherentNerve.Span.Under.forgetStart",
+    "GLCFoundations.CoherentNerve.Span.Under.finalValue",
+    "GLCFoundations.CoherentNerve.Span.Under.pathFiber",
+    "GLCFoundations.CoherentNerve.Span.Under.baseMap",
+    "GLCFoundations.CoherentNerve.Span.Under.pathMap",
+    "GLCFoundations.CoherentNerve.Span.Under.pairPath",
+    "GLCFoundations.CoherentNerve.Span.Under.pairPath_base",
+    "GLCFoundations.CoherentNerve.Span.Under.pairPath_run",
+    "GLCFoundations.CoherentNerve.Span.Under.path_ext",
+    "GLCFoundations.ConeTrack.coneMorphisms",
+    "GLCFoundations.ConeTrack.coneProjection",
+    "GLCFoundations.ConeTrack.readProjection",
+    "GLCFoundations.ConeTrack.squareFiber",
+    "GLCFoundations.ConeTrack.coneMovie",
+    "GLCFoundations.ConeTrack.coneMovie_start",
+    "GLCFoundations.ConeTrack.coneMovie_end",
+    "GLCFoundations.ConeTrack.coneMovie_natural",
+    "GLCFoundations.ConeTrack.coneTest",
+    "GLCFoundations.ConeTrack.coneTest_base",
+    "GLCFoundations.ConeTrack.coneTest_run",
+    "GLCFoundations.ConeTrack.coneTest_natural",
+    "GLCFoundations.ConeTrack.coneComparison",
+    "GLCFoundations.ConeTrack.coneComparison_base",
+    "GLCFoundations.CoherentNerve.Span.Under.Malcev",
+    "GLCFoundations.CoherentNerve.Span.Under.Split",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.proj",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.proj_image",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.strong",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.strong_start",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.strong_end",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.strong_image",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.atPath",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.film",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.film_start",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.film_end",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.contract",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.contract_end",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.center",
+    "GLCFoundations.CoherentNerve.Span.Under.Split.contract_start",
+    "GLCFoundations.CoherentNerve.Span.Under.Malcev.combine",
+    "GLCFoundations.CoherentNerve.Span.Under.LinearSide",
+    "GLCFoundations.CoherentNerve.Span.Under.LinearSide.recipe",
+    "GLCFoundations.CoherentNerve.Span.Under.LinearSide.mix",
+    "GLCFoundations.CoherentNerve.Span.Under.LinearSide.mix_left",
+    "GLCFoundations.CoherentNerve.Span.Under.LinearSide.mix_right",
+    "GLCFoundations.CoherentNerve.Span.Under.LinearSide.mix_pull",
+    "GLCFoundations.CoherentNerve.Span.Under.LinearSide.pair",
+    "GLCFoundations.CoherentNerve.Span.Under.LinearSide.malcev",
+    "GLCFoundations.ConeTrack.moduleMalcev",
+    "GLCFoundations.ConeTrack.mappingSide",
+    "GLCFoundations.ConeTrack.squareSplit",
+    "GLCFoundations.ConeTrack.squareFiber_contractible",
+    "GLCFoundations.CoherentNerve.Span.Under.stamp",
+    "GLCFoundations.CoherentNerve.Span.Under.stamp_map",
+    "GLCFoundations.CoherentNerve.Span.Under.exHomotopy",
+    "GLCFoundations.CoherentNerve.Span.Under.exCenter",
+    "GLCFoundations.CoherentNerve.Span.Under.ex_start",
+    "GLCFoundations.CoherentNerve.Span.Under.ex_end",
+    "GLCFoundations.ConeTrack.comparisonTarget_contractible",
+    "GLCFoundations.CoherentNerve.Span.Under.singleton",
+    "GLCFoundations.CoherentNerve.Span.Under.evaluate_zero",
+    "GLCFoundations.ConeTrack.coneVertex",
+    "GLCFoundations.ConeTrack.coneVertex_base",
+    "GLCFoundations.CoherentNerve.Span.Under.Apex",
+    "GLCFoundations.CoherentNerve.Span.Under.Apex.build",
+    "GLCFoundations.CoherentNerve.Span.Under.Apex.initial_eq",
+    "GLCFoundations.CoherentNerve.Span.Under.Apex.obj_last",
+    "GLCFoundations.CoherentNerve.Span.Under.Apex.obj_old",
+    "GLCFoundations.CoherentNerve.Span.Under.Apex.on_leg",
+    "GLCFoundations.CoherentNerve.Span.Under.Apex.ext_last",
+    "GLCFoundations.CoherentNerve.Span.Under.strip",
+    "GLCFoundations.CoherentNerve.Span.Under.mid_node",
+    "GLCFoundations.CoherentNerve.Span.Under.node_lt",
+    "GLCFoundations.CoherentNerve.Span.Under.node_le",
+    "GLCFoundations.CoherentNerve.Span.Under.split3",
+    "GLCFoundations.CoherentNerve.Span.Under.split4",
+    "GLCFoundations.CoherentNerve.Span.Under.strip_mixed",
+    "GLCFoundations.CoherentNerve.Span.Under.bit_mixed",
+    "GLCFoundations.CoherentNerve.Span.Under.mixed_long",
+    "GLCFoundations.CoherentNerve.Span.Under.mixed_short",
+    "GLCFoundations.CoherentNerve.Span.Under.strip_join",
+    "GLCFoundations.CoherentNerve.Span.Under.bit_join",
+    "GLCFoundations.CoherentNerve.Span.Under.strip_stem",
+    "GLCFoundations.CoherentNerve.Span.Under.Coherent",
+    "GLCFoundations.CoherentNerve.Span.Under.flat",
+    "GLCFoundations.CoherentNerve.Span.Under.flatten",
+    "GLCFoundations.CoherentNerve.Span.Under.flat_long",
+    "GLCFoundations.CoherentNerve.Span.Under.flat_short",
+    "GLCFoundations.CoherentNerve.Span.Under.flat_same",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.srcE",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.midE",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.nodeE",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.entries",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.at_node",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.at_first",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.at_second",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.apex",
+    "GLCFoundations.CoherentNerve.Span.Under.old_shift",
+    "GLCFoundations.CoherentNerve.Span.Under.seam_last",
+    "GLCFoundations.CoherentNerve.Span.Under.align",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.initial_face",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.scene",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.read_node",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.read_movie",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.read_arm",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.tip_face",
+    "GLCFoundations.CoherentNerve.Span.Under.Panel.shared",
+    "GLCFoundations.CoherentNerve.Span.Under.upTail",
+    "GLCFoundations.CoherentNerve.Span.Under.strip_mem",
+    "GLCFoundations.CoherentNerve.Span.Under.through_tail",
+    "GLCFoundations.CoherentNerve.Span.Under.suffix_tail",
+    "GLCFoundations.CoherentNerve.Span.Under.tail_surj",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.side",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.film",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.side_stairs",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.film_stairs",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.side_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.film_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.side_reindex",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.film_reindex",
+    "GLCFoundations.CoherentNerve.Span.Under.Scene.detect",
+    "GLCFoundations.CoherentNerve.Span.Under.Chart",
+    "GLCFoundations.CoherentNerve.Span.Under.Chart.build",
+    "GLCFoundations.CoherentNerve.Span.Under.Chart.build_left",
+    "GLCFoundations.CoherentNerve.Span.Under.Chart.build_right",
+    "GLCFoundations.CoherentNerve.Span.Under.Chart.build_left_film",
+    "GLCFoundations.CoherentNerve.Span.Under.Chart.build_right_film",
+    "GLCFoundations.CoherentNerve.Span.Under.Chart.build_tail",
+    "GLCFoundations.CoherentNerve.Span.Under.detect",
+    "GLCFoundations.CoherentNerve.Span.Under.Chart.reindex",
+    "GLCFoundations.CoherentNerve.Span.Under.Time",
+    "GLCFoundations.CoherentNerve.Span.Under.select",
+    "GLCFoundations.CoherentNerve.Span.Under.select_image",
+    "GLCFoundations.CoherentNerve.Span.Under.select_end",
+    "GLCFoundations.CoherentNerve.Span.Under.select_start",
+    "GLCFoundations.CoherentNerve.Span.Under.select_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.Coherent.select_pre",
+    "GLCFoundations.CoherentNerve.Span.Under.lit",
+    "GLCFoundations.CoherentNerve.Span.Under.lit_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.lit_image",
+    "GLCFoundations.CoherentNerve.Span.Under.lit_through",
+    "GLCFoundations.CoherentNerve.Span.Under.lit_dark",
+    "GLCFoundations.CoherentNerve.Span.Under.subface",
+    "GLCFoundations.CoherentNerve.Span.Under.inc",
+    "GLCFoundations.CoherentNerve.Span.Under.legPart",
+    "GLCFoundations.CoherentNerve.Span.Under.suffix_same",
+    "GLCFoundations.CoherentNerve.Span.Under.clearBox",
+    "GLCFoundations.CoherentNerve.Span.Under.switchPath",
+    "GLCFoundations.CoherentNerve.Span.Under.switch_dark",
+    "GLCFoundations.CoherentNerve.Span.Under.switch_zero",
+    "GLCFoundations.CoherentNerve.Span.Under.baseline",
+    "GLCFoundations.CoherentNerve.Span.Under.mask",
+    "GLCFoundations.CoherentNerve.Span.Under.mask_start",
+    "GLCFoundations.CoherentNerve.Span.Under.mask_end",
+    "GLCFoundations.CoherentNerve.Span.Under.mask_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.mask_through",
+    "GLCFoundations.CoherentNerve.Span.Under.mask_zero",
+    "GLCFoundations.CoherentNerve.Span.Under.image_empty",
+    "GLCFoundations.CoherentNerve.Span.Under.mask_natural",
+    "GLCFoundations.ConeTrack.Lift.lift",
+    "GLCFoundations.ConeTrack.Lift.project",
+    "GLCFoundations.ConeTrack.Lift.natural",
+    "GLCFoundations.ConeTrack.Lift.zero",
+    "GLCFoundations.ConeTrack.Lift.slide",
+    "GLCFoundations.ConeTrack.Lift.extraH",
+    "GLCFoundations.ConeTrack.Lift.extra_start",
+    "GLCFoundations.ConeTrack.Lift.extra",
+    "GLCFoundations.ConeTrack.Lift.extra_project",
+    "GLCFoundations.ConeTrack.Lift.extra_end",
+    "GLCFoundations.ConeTrack.Lift.extra_natural",
+    "GLCFoundations.ConeTrack.Lift.extra_zero",
+    "GLCFoundations.ConeTrack.observe",
+    "GLCFoundations.ConeTrack.observe_zero",
+    "GLCFoundations.ConeTrack.observe_end",
+    "GLCFoundations.ConeTrack.observe_whisker",
+    "GLCFoundations.ConeTrack.retract",
+    "GLCFoundations.ConeTrack.swapTimes",
+    "GLCFoundations.ConeTrack.vary",
+    "GLCFoundations.ConeTrack.errorPath",
+    "GLCFoundations.ConeTrack.retract_twice",
+    "GLCFoundations.ConeTrack.error_start",
+    "GLCFoundations.ConeTrack.residual",
+    "GLCFoundations.ConeTrack.residual_project",
+    "GLCFoundations.ConeTrack.residual_image",
+    "GLCFoundations.ConeTrack.residual_edge",
+    "GLCFoundations.ConeTrack.sumFilm",
+    "GLCFoundations.ConeTrack.Recording",
+    "GLCFoundations.ConeTrack.Channels",
+    "GLCFoundations.ConeTrack.Channels.pull",
+    "GLCFoundations.ConeTrack.Channels.armMap",
+    "GLCFoundations.ConeTrack.Channels.R",
+    "GLCFoundations.ConeTrack.Channels.L",
+    "GLCFoundations.ConeTrack.Recording.pull",
+    "GLCFoundations.ConeTrack.Recording.delta",
+    "GLCFoundations.ConeTrack.Recording.delta_start",
+    "GLCFoundations.ConeTrack.Recording.delta_end",
+    "GLCFoundations.ConeTrack.Recording.point",
+    "GLCFoundations.ConeTrack.Recording.point_arm",
+    "GLCFoundations.ConeTrack.Recording.point_movie",
+    "GLCFoundations.ConeTrack.Recording.point_unique",
+    "GLCFoundations.ConeTrack.Recording.encode",
+    "GLCFoundations.ConeTrack.Recording.encode_pull",
+    "GLCFoundations.ConeTrack.Recording.encode_arm",
+    "GLCFoundations.ConeTrack.Recording.encode_right",
+    "GLCFoundations.ConeTrack.Recording.encode_left",
+    "GLCFoundations.ConeTrack.Recording.encode_w",
+    "GLCFoundations.ConeTrack.Recording.encode_v",
+    "GLCFoundations.ConeTrack.Recording.encode_post",
+    "GLCFoundations.ConeTrack.tipRecord",
+    "GLCFoundations.ConeTrack.record",
+    "GLCFoundations.ConeTrack.record_empty",
+    "GLCFoundations.ConeTrack.record_pull",
+    "GLCFoundations.ConeTrack.east_zero",
+    "GLCFoundations.ConeTrack.right_null",
+    "GLCFoundations.ConeTrack.tailMap",
+    "GLCFoundations.ConeTrack.record_post",
+    "GLCFoundations.ConeTrack.record_coherent",
+    "GLCFoundations.ConeTrack.Channels.sweep",
+    "GLCFoundations.ConeTrack.Channels.sweep_end",
+    "GLCFoundations.ConeTrack.Channels.sweep_empty",
+    "GLCFoundations.ConeTrack.Channels.sweep_start",
+    "GLCFoundations.ConeTrack.Channels.sweep_image",
+    "GLCFoundations.ConeTrack.Channels.ZeroFilm",
+    "GLCFoundations.ConeTrack.Channels.Clean",
+    "GLCFoundations.ConeTrack.Channels.sweep_clean",
+    "GLCFoundations.ConeTrack.Channels.ends_w",
+    "GLCFoundations.ConeTrack.Channels.ends_v",
+    "GLCFoundations.ConeTrack.Channels.R_zero",
+    "GLCFoundations.ConeTrack.Channels.L_zero",
+    "GLCFoundations.ConeTrack.Channels.middle",
+    "GLCFoundations.ConeTrack.Channels.finish",
+    "GLCFoundations.ConeTrack.reassemble",
+    "GLCFoundations.ConeTrack.Motion",
+    "GLCFoundations.ConeTrack.Motion.output",
+    "GLCFoundations.ConeTrack.Motion.chart",
+    "GLCFoundations.ConeTrack.Motion.build",
+    "GLCFoundations.ConeTrack.Motion.reindex",
+    "GLCFoundations.ConeTrack.Motion.same",
+    "GLCFoundations.ConeTrack.Motion.recover",
+    "GLCFoundations.ConeTrack.tip_pull",
+    "GLCFoundations.ConeTrack.centerMotion",
+    "GLCFoundations.ConeTrack.coneCenter",
+    "GLCFoundations.ConeTrack.record_clean",
+    "GLCFoundations.ConeTrack.moveCone",
+    "GLCFoundations.ConeTrack.moveCone_start",
+    "GLCFoundations.ConeTrack.moveCone_end",
+    "GLCFoundations.ConeTrack.moveCone_pull",
+    "GLCFoundations.ConeTrack.coneCylinder",
+    "GLCFoundations.ConeTrack.coneCylinder_start",
+    "GLCFoundations.ConeTrack.coneCylinder_end",
+    "GLCFoundations.ConeTrack.cone_right_contractible",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.Matches",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.face_value",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.read",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.map",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.agree",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.glue",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.glue_face",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.fill",
+    "GLCFoundations.CoherentNerve.Span.Under.D",
+    "GLCFoundations.CoherentNerve.Span.Under.Dmap",
+    "GLCFoundations.CoherentNerve.Span.Under.shift_face",
+    "GLCFoundations.CoherentNerve.Span.Under.D_face",
+    "GLCFoundations.CoherentNerve.Span.Under.drop_shift",
+    "GLCFoundations.CoherentNerve.Span.Under.drop",
+    "GLCFoundations.CoherentNerve.Span.Under.InnerLift",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.lead",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.prepend",
+    "GLCFoundations.CoherentNerve.Span.Under.Fan.prepend_matches",
+    "GLCFoundations.CoherentNerve.Span.Under.drop_lift",
+    "GLCFoundations.CoherentNerve.Span.Under.join_edge",
+    "GLCFoundations.CoherentNerve.Span.Under.lift_wing",
+    "GLCFoundations.CoherentNerve.Span.Under.InnerLift.horn",
+    "GLCFoundations.CoherentNerve.Span.Under.InnerLift.source",
+    "GLCFoundations.CoherentNerve.Span.Under.seam_face",
+    "GLCFoundations.CoherentNerve.Span.Under.tail_face",
+    "GLCFoundations.CoherentNerve.Span.Under.seam_app",
+    "GLCFoundations.CoherentNerve.Span.Under.tail_app",
+    "GLCFoundations.CoherentNerve.Span.Under.wing_face",
+    "GLCFoundations.CoherentNerve.Span.Under.wingLeft",
+    "GLCFoundations.CoherentNerve.Span.Under.wingRight",
+    "GLCFoundations.CoherentNerve.Span.Under.shared_map",
+    "GLCFoundations.CoherentNerve.Span.Under.target_lift",
+    "GLCFoundations.CoherentNerve.Span.Under.target_inner_horn",
+    "GLCFoundations.CoherentNerve.Span.Under.quasicategory",
+    "GLCFoundations.CoherentNerve.Span.Under.RightInitial",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.V",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.quotient",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.obj",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.gen",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.gen_id",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.triangle",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.gen_comp",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.toRight",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.ofRight",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.gen_path",
+    "GLCFoundations.CoherentNerve.Span.Under.Ho.unique",
+    "GLCFoundations.CoherentNerve.Span.Under.RightInitial.ho",
+    "GLCFoundations.ConeTrack.spanUnder",
+    "GLCFoundations.ConeTrack.spanUnder_quasicategory",
+    "GLCFoundations.ConeTrack.coneCocone",
+    "GLCFoundations.ConeTrack.cone_initial",
+    "GLCFoundations.ConeTrack.cone_ho_initial",
+    "GLCFoundations.CoherentNerve.Span.Under.ordinal_horn",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
