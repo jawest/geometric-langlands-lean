@@ -157,6 +157,12 @@ import GLCProjectiveLineFormGluing
 import GLCProjectiveLineDeRham
 import GLCProjectiveLineDeRhamGroups
 import GLCProjectiveLineLogClass
+import GLCProjectiveLineConnection
+import GLCProjectiveLineHorizontal
+import GLCProjectiveLinePower
+import GLCProjectiveLinePowerTwist
+import GLCProjectiveLinePowerComparison
+import GLCProjectiveLinePowerSections
 import GLCSchemeModulePullback
 import GLCSchemeModuleScalar
 import GLCSchemeFrameChange
@@ -216,6 +222,7 @@ import GLCAffineCechMiddleEndpoint
 import GLCAffineCechSheafLift23
 import GLCAffineCechSheafCocycle
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -962,6 +969,70 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.LogClass.reframed_entry
 #print axioms GLC1.ProjectiveLine.LogClass.frame_boundary
 #print axioms GLC1.ProjectiveLine.LogClass.class_reframed
+#print axioms GLC1.ProjectiveLine.Connection.nabla
+#print axioms GLC1.ProjectiveLine.Connection.nabla_apply
+#print axioms GLC1.ProjectiveLine.Connection.leibniz
+#print axioms GLC1.ProjectiveLine.Connection.determined_by_one
+#print axioms GLC1.ProjectiveLine.Connection.restrict_nabla
+#print axioms GLC1.ProjectiveLine.Connection.Compatible
+#print axioms GLC1.ProjectiveLine.Connection.chartPair
+#print axioms GLC1.ProjectiveLine.Connection.asSection
+#print axioms GLC1.ProjectiveLine.Connection.difference_pair
+#print axioms GLC1.ProjectiveLine.Connection.compatible_iff_boundary
+#print axioms GLC1.ProjectiveLine.Connection.class_zero
+#print axioms GLC1.ProjectiveLine.Connection.degree_zero
+#print axioms GLC1.ProjectiveLine.Connection.zero_forms
+#print axioms GLC1.ProjectiveLine.Connection.forms_zero
+#print axioms GLC1.ProjectiveLine.Connection.exists_iff
+#print axioms GLC1.ProjectiveLine.Connection.exists_iff_dvd
+#print axioms GLC1.ProjectiveLine.Connection.exists_iff_charZero
+#print axioms GLC1.ProjectiveLine.Connection.maps_matching
+#print axioms GLC1.ProjectiveLine.Connection.onGlobal
+#print axioms GLC1.ProjectiveLine.Connection.onGlobal_pair
+#print axioms GLC1.ProjectiveLine.Horizontal.Space
+#print axioms GLC1.ProjectiveLine.Horizontal.mem_iff
+#print axioms GLC1.ProjectiveLine.Horizontal.negative
+#print axioms GLC1.ProjectiveLine.Horizontal.at_zero
+#print axioms GLC1.ProjectiveLine.Horizontal.divisible
+#print axioms GLC1.ProjectiveLine.Horizontal.mem_degree_iff
+#print axioms GLC1.ProjectiveLine.Horizontal.polynomialEquiv
+#print axioms GLC1.ProjectiveLine.Horizontal.polynomialEquiv_apply
+#print axioms GLC1.ProjectiveLine.Horizontal.polynomialEquiv_coeff
+#print axioms GLC1.ProjectiveLine.Horizontal.finrank
+#print axioms GLC1.ProjectiveLine.Horizontal.polynomialEquiv_symm
+#print axioms GLC1.ProjectiveLine.Horizontal.basis
+#print axioms GLC1.ProjectiveLine.Horizontal.basis_apply
+#print axioms GLC1.ProjectiveLine.Horizontal.basis_pair
+#print axioms GLC1.ProjectiveLine.Power.laurent
+#print axioms GLC1.ProjectiveLine.Power.laurent_T
+#print axioms GLC1.ProjectiveLine.Power.laurent_C
+#print axioms GLC1.ProjectiveLine.Power.laurent_chart
+#print axioms GLC1.ProjectiveLine.Power.chart
+#print axioms GLC1.ProjectiveLine.Power.overlap
+#print axioms GLC1.ProjectiveLine.Power.overlap_coeff
+#print axioms GLC1.ProjectiveLine.Power.overlap_power
+#print axioms GLC1.ProjectiveLine.Power.overlap_entry
+#print axioms GLC1.ProjectiveLine.Power.overlap_projection
+#print axioms GLC1.ProjectiveLine.Power.powerMap
+#print axioms GLC1.ProjectiveLine.Power.chart_powerMap
+#print axioms GLC1.ProjectiveLine.Power.over_base
+#print axioms GLC1.ProjectiveLine.Power.pullSquare
+#print axioms GLC1.ProjectiveLine.Power.lineComparison
+#print axioms GLC1.ProjectiveLine.Power.overlapComparison
+#print axioms GLC1.ProjectiveLine.Power.overlap_frame
+#print axioms GLC1.ProjectiveLine.Power.transition_square
+#print axioms GLC1.ProjectiveLine.Power.chartIso
+#print axioms GLC1.ProjectiveLine.Power.chartComparison
+#print axioms GLC1.ProjectiveLine.Power.inclusion_powerMap
+#print axioms GLC1.ProjectiveLine.Power.overlapIsoAt
+#print axioms GLC1.ProjectiveLine.Power.intersectionComparison
+#print axioms GLC1.ProjectiveLine.Power.intersection_independent
+#print axioms GLC1.ProjectiveLine.Power.chartAction
+#print axioms GLC1.ProjectiveLine.Power.chartAction_eq
+#print axioms GLC1.ProjectiveLine.Power.maps_matching
+#print axioms GLC1.ProjectiveLine.Power.chartConnection
+#print axioms GLC1.ProjectiveLine.Power.horizontalEquiv
+#print axioms GLC1.ProjectiveLine.Power.horizontal_pair
 #print axioms GLCAffineTildeFunctor.atPoint_id
 #print axioms GLCAffineTildeFunctor.atPoint_comp
 #print axioms GLCAffineTildeFunctor.tildeFunctor
@@ -5194,6 +5265,100 @@ example : twistClass ℚ 2 + twistClass ℚ (-3) = twistClass ℚ (-1) :=
 
 end ProjectiveLineLogClassSmoke
 
+section ProjectiveLineConnectionSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Connection GLC1.ProjectiveLine.Sections
+open Polynomial KaehlerDifferential
+
+example : ¬ ∃ a b, Compatible ℚ (-3) a b := by
+  rw [exists_iff_charZero]
+  decide
+
+example : ¬ ∃ a b, Compatible (ZMod 3) 2 a b := by
+  rw [exists_iff_dvd _ 3]
+  decide
+
+private theorem connThree : Compatible (ZMod 3) 3 0 0 :=
+  zero_forms _ _ (by decide)
+
+-- In characteristic three, (X, Y²) of twist 3 differentiates to
+-- (1, Y) of twist 1 in the signed frames dX and −dY.
+private noncomputable def connSection : Global (ZMod 3) 3 :=
+  (globalLinearEquiv (ZMod 3) 3).symm ⟨(X, X ^ 2), by
+    rw [mem_matching, toLaurent_X, toLaurent_X_pow, LaurentPolynomial.invert_T,
+      ← LaurentPolynomial.T_add]
+    rfl⟩
+
+example :
+    (globalLinearEquiv (ZMod 3) (3 - 2)
+      (onGlobal (ZMod 3) connThree connSection)).val = (1, X) := by
+  rw [onGlobal_pair, connSection, LinearEquiv.apply_symm_apply]
+  simp [nabla_apply, Forms.frame, polynomialEquiv_D, derivative_X_pow,
+    ← neg_mul]
+  simpa only [map_neg, map_ofNat, map_one] using
+    congrArg (Polynomial.C : ZMod 3 → (ZMod 3)[X]) (show (-2 : ZMod 3) = 1 by decide)
+
+end ProjectiveLineConnectionSmoke
+
+section ProjectiveLineHorizontalSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Sections GLC1.ProjectiveLine.Connection
+open Polynomial
+
+private theorem horizSix : Compatible (ZMod 3) (↑(6 : ℕ) : ℤ) 0 0 :=
+  Horizontal.divisible (ZMod 3) 3 6 (by decide)
+
+example : Module.finrank (ZMod 3) (Horizontal.Space (ZMod 3) horizSix) = 3 :=
+  Horizontal.finrank (ZMod 3) 3 (by decide) horizSix
+
+-- The middle basis vector of twist 6 is nonzero and horizontal on both charts.
+example :
+    let s := (Horizontal.basis (ZMod 3) 3 (by decide) horizSix 1).val
+    s ≠ 0 ∧ onGlobal (ZMod 3) horizSix s = 0 ∧
+      (globalLinearEquiv (ZMod 3) 6 s).val = (X ^ 3, X ^ 3) := by
+  let B := Horizontal.basis (ZMod 3) 3 (by decide) horizSix
+  exact ⟨fun h => B.ne_zero 1 (Subtype.ext h), (B 1).property,
+    Horizontal.basis_pair (ZMod 3) 3 (by decide) horizSix 1⟩
+
+example (s : Global ℚ 0) : onGlobal ℚ (zero_forms ℚ 0 (by simp)) s = 0 :=
+  (Horizontal.at_zero ℚ (zero_forms ℚ 0 (by simp)) s).1
+
+example (s : Horizontal.Space (ZMod 3) (zero_forms (ZMod 3) (-3) (by decide))) : s = 0 :=
+  Horizontal.negative _ _ (by decide) s
+
+end ProjectiveLineHorizontalSmoke
+
+section ProjectiveLinePowerSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Sections GLC1.ProjectiveLine.Power
+open Polynomial
+open LaurentPolynomial (T)
+local notation "F₃" => ZMod 3
+
+-- The mixed chart section (X, Y) of twist 2 pulls to a horizontal
+-- section (X³, Y³) of twist 6 through the actual chart actions.
+private noncomputable def beforeCube : Global F₃ (↑(2 : ℕ) : ℤ) :=
+  (globalLinearEquiv F₃ (↑(2 : ℕ) : ℤ)).symm ⟨(X, X), by
+    rw [mem_matching, toLaurent_X, LaurentPolynomial.invert_T, ← LaurentPolynomial.T_add]
+    rfl⟩
+
+example :
+    let s := (horizontalEquiv F₃ 3 (by decide) 2 beforeCube).val
+    Connection.onGlobal F₃ (chartConnection F₃ 3 2) s = 0 ∧
+      (globalLinearEquiv F₃ 6 s).val = (X ^ 3, X ^ 3) := by
+  refine ⟨(horizontalEquiv F₃ 3 (by decide) 2 beforeCube).property, ?_⟩
+  have h := horizontal_pair F₃ 3 (by decide) 2 beforeCube
+  simp only [beforeCube, LinearEquiv.apply_symm_apply, chartAction_eq, expand_X] at h
+  exact h
+
+-- The actual overlap pullback takes X⁻¹ times the twist −1 transition to X⁻⁶.
+example :
+    Twist.coeff F₃ ((Power.overlap F₃ 3).appTop
+      ((Twist.coeff F₃).symm (LogClass.entry F₃ (-1) X))) = T (-6) := by
+  rw [overlap_entry, LogClass.entry_eq, expand_X, map_pow]
+  change (LaurentPolynomial.invert (toLaurent (X : F₃[X]))) ^ 3 * T _ = _
+  rw [toLaurent_X, LaurentPolynomial.invert_T, LaurentPolynomial.T_pow, ← LaurentPolynomial.T_add]
+  rfl
+
+end ProjectiveLinePowerSmoke
+
 section AmitsurSmoke
 open TensorProduct
 
@@ -9378,6 +9543,70 @@ expected = {
     "GLC1.ProjectiveLine.LogClass.reframed_entry",
     "GLC1.ProjectiveLine.LogClass.frame_boundary",
     "GLC1.ProjectiveLine.LogClass.class_reframed",
+    "GLC1.ProjectiveLine.Connection.nabla",
+    "GLC1.ProjectiveLine.Connection.nabla_apply",
+    "GLC1.ProjectiveLine.Connection.leibniz",
+    "GLC1.ProjectiveLine.Connection.determined_by_one",
+    "GLC1.ProjectiveLine.Connection.restrict_nabla",
+    "GLC1.ProjectiveLine.Connection.Compatible",
+    "GLC1.ProjectiveLine.Connection.chartPair",
+    "GLC1.ProjectiveLine.Connection.asSection",
+    "GLC1.ProjectiveLine.Connection.difference_pair",
+    "GLC1.ProjectiveLine.Connection.compatible_iff_boundary",
+    "GLC1.ProjectiveLine.Connection.class_zero",
+    "GLC1.ProjectiveLine.Connection.degree_zero",
+    "GLC1.ProjectiveLine.Connection.zero_forms",
+    "GLC1.ProjectiveLine.Connection.forms_zero",
+    "GLC1.ProjectiveLine.Connection.exists_iff",
+    "GLC1.ProjectiveLine.Connection.exists_iff_dvd",
+    "GLC1.ProjectiveLine.Connection.exists_iff_charZero",
+    "GLC1.ProjectiveLine.Connection.maps_matching",
+    "GLC1.ProjectiveLine.Connection.onGlobal",
+    "GLC1.ProjectiveLine.Connection.onGlobal_pair",
+    "GLC1.ProjectiveLine.Horizontal.Space",
+    "GLC1.ProjectiveLine.Horizontal.mem_iff",
+    "GLC1.ProjectiveLine.Horizontal.negative",
+    "GLC1.ProjectiveLine.Horizontal.at_zero",
+    "GLC1.ProjectiveLine.Horizontal.divisible",
+    "GLC1.ProjectiveLine.Horizontal.mem_degree_iff",
+    "GLC1.ProjectiveLine.Horizontal.polynomialEquiv",
+    "GLC1.ProjectiveLine.Horizontal.polynomialEquiv_apply",
+    "GLC1.ProjectiveLine.Horizontal.polynomialEquiv_coeff",
+    "GLC1.ProjectiveLine.Horizontal.finrank",
+    "GLC1.ProjectiveLine.Horizontal.polynomialEquiv_symm",
+    "GLC1.ProjectiveLine.Horizontal.basis",
+    "GLC1.ProjectiveLine.Horizontal.basis_apply",
+    "GLC1.ProjectiveLine.Horizontal.basis_pair",
+    "GLC1.ProjectiveLine.Power.laurent",
+    "GLC1.ProjectiveLine.Power.laurent_T",
+    "GLC1.ProjectiveLine.Power.laurent_C",
+    "GLC1.ProjectiveLine.Power.laurent_chart",
+    "GLC1.ProjectiveLine.Power.chart",
+    "GLC1.ProjectiveLine.Power.overlap",
+    "GLC1.ProjectiveLine.Power.overlap_coeff",
+    "GLC1.ProjectiveLine.Power.overlap_power",
+    "GLC1.ProjectiveLine.Power.overlap_entry",
+    "GLC1.ProjectiveLine.Power.overlap_projection",
+    "GLC1.ProjectiveLine.Power.powerMap",
+    "GLC1.ProjectiveLine.Power.chart_powerMap",
+    "GLC1.ProjectiveLine.Power.over_base",
+    "GLC1.ProjectiveLine.Power.pullSquare",
+    "GLC1.ProjectiveLine.Power.lineComparison",
+    "GLC1.ProjectiveLine.Power.overlapComparison",
+    "GLC1.ProjectiveLine.Power.overlap_frame",
+    "GLC1.ProjectiveLine.Power.transition_square",
+    "GLC1.ProjectiveLine.Power.chartIso",
+    "GLC1.ProjectiveLine.Power.chartComparison",
+    "GLC1.ProjectiveLine.Power.inclusion_powerMap",
+    "GLC1.ProjectiveLine.Power.overlapIsoAt",
+    "GLC1.ProjectiveLine.Power.intersectionComparison",
+    "GLC1.ProjectiveLine.Power.intersection_independent",
+    "GLC1.ProjectiveLine.Power.chartAction",
+    "GLC1.ProjectiveLine.Power.chartAction_eq",
+    "GLC1.ProjectiveLine.Power.maps_matching",
+    "GLC1.ProjectiveLine.Power.chartConnection",
+    "GLC1.ProjectiveLine.Power.horizontalEquiv",
+    "GLC1.ProjectiveLine.Power.horizontal_pair",
     "GLCAffineTildeFunctor.atPoint_id",
     "GLCAffineTildeFunctor.atPoint_comp",
     "GLCAffineTildeFunctor.tildeFunctor",

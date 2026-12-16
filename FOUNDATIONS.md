@@ -729,6 +729,86 @@ This calculation uses the two-chart Čech–de Rham quotient and the
 tensor product on the overlap. Comparison with a derived Chern class
 and a global sheaf tensor-product isomorphism remain separate questions.
 
+### Regular connections on the two-chart twist
+
+`GLCProjectiveLineConnection` uses ∇s = ds + sω on each free chart
+line, with ω a polynomial Kähler form. The Leibniz rule determines
+every such operator from its value at 1. `restrict_nabla` compares
+its extension to the Laurent ring with actual chart restriction.
+
+For g = X^z from infinity to zero, `Compatible` requires
+∇₀(gs) = g∇∞(s) for every Laurent section s. Equivalently,
+g⁻¹ dg = ω∞ − ω₀ after pullback. Since δ takes zero minus infinity,
+`compatible_iff_boundary` identifies the logarithmic representative
+with δ(−ω₀, −ω∞). Its degree-two class vanishes and hence z = 0 in k.
+Conversely the representative itself vanishes in that case and the
+two zero forms give compatible derivatives. Injectivity of the form
+difference gives uniqueness in the chosen frames.
+
+Thus the criterion is degree zero in characteristic zero and p ∣ z
+in characteristic p. Via matching, `onGlobal` sends actual global
+sections of twist z to those of twist z − 2. The audit excludes
+degree −3 over ℚ and degree 2 over 𝔽₃. In degree 3 over 𝔽₃ it checks
+(X, Y²) ↦ (1, Y) in the signed differential frames.
+
+This concerns regular operators on the two charts and their overlap.
+A general sheaf of connections and a comparison to a scheme-level
+cotangent sheaf are outside this construction.
+
+### Horizontal sections of the regular twist connection
+
+`GLCProjectiveLineHorizontal` computes the kernel of `Connection.onGlobal`.
+The output is a matching pair, so it vanishes exactly when its first
+polynomial vanishes. In the fixed frames this tests the derivative
+of the input polynomial on the zero chart.
+
+Over a field k of characteristic p > 0 and for p ∣ n, n ≥ 0,
+`Horizontal.polynomialEquiv` identifies this kernel with polynomials
+of degree at most n / p over k. The map sends f to the section with
+zero-chart polynomial f(X^p). Its inverse reads the coefficients at
+multiples of p. This uses Mathlib's `Polynomial.expand` and
+`Polynomial.expand_contract`, leaving coefficients fixed and
+requiring no perfectness hypothesis.
+
+The dimension is n / p + 1. In `basis_pair` the j-th basis section
+has coordinates (X^(pj), Y^(n−pj)). For any compatible connection,
+negative twists have no nonzero horizontal section and in degree
+zero all sections are horizontal constants. The audit checks the
+nonzero section (X³, Y³) in degree 6 over 𝔽₃, where the kernel has
+dimension 3. This computation is specific to the two-chart model
+and makes no general Cartier descent claim.
+
+### Power maps of the glued scheme
+
+`GLCProjectiveLinePower` glues the chart substitutions X ↦ X^p and
+Y ↦ Y^p to an endomorphism `Power.powerMap` over Spec k. The construction
+works for any natural exponent p. In characteristic p it fixes the
+coefficients, as required for a k-map. Absolute Frobenius also raises
+a coefficient a to a^p, which can differ from a. No perfectness
+assumption is used.
+
+`GLCProjectiveLinePowerTwist` and `GLCProjectiveLinePowerComparison`
+compare the pullback of the twist n with the twist pn on both charts
+and their intersection. The comparison uses the sheaf pullback
+functor and composition isomorphisms for the commuting projection
+squares. `transition_square` proves that the restricted affine
+comparisons intertwine the actual infinity-to-zero transitions.
+Indeed, X^n pulls back to X^(pn) for every signed n.
+`intersection_independent` shows that both overlap frames yield
+the same isomorphism.
+
+In characteristic p > 0 and degree n ≥ 0,
+`GLCProjectiveLinePowerSections` identifies global sections of twist n
+with the horizontal kernel for twist pn. `horizontal_pair` computes
+both coordinates by the chart maps on functions. Over 𝔽₃ the audit
+checks (X, Y) ↦ (X³, Y³) from twist 2 to twist 6 and X⁻² ↦ X⁻⁶
+on an overlap numerator with negative transition.
+
+The scheme endomorphism is global. The module-sheaf isomorphisms
+are on the charts and intersection. Assembling them into one
+isomorphism in the global module category remains open. No general
+Cartier descent comparison is used.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.
