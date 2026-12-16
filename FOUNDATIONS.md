@@ -354,6 +354,73 @@ DG or geometric hypotheses of either part.
    edges of the right mapping space into triangle relations.
    Thus `ConeTrack.cone_ho_initial` also supplies Mathlib's `IsInitial`
    in the ordinary homotopy category of the full undercategory.
+   For the dual construction, [the shifted cone](GLCFiberCone.lean)
+   of `f : F → G` is `Cone(f)[−1]` with projection π to F and
+   degree −1 homotopy h given by minus the second projection.
+   Its differential is π followed by f. For every source K,
+   [maps into this object](GLCFiberMapping.lean) form a simplicial
+   module pullback against the connective path projection for Map(K,G).
+   [The coherent triangle](GLCFiberTriangle.lean) has edges π, f and
+   zero. [Precomposing its path](GLCFiberPost.lean) gives a map
+   to the endpoint-path fiber of Map(K,F) → Map(K,G). Only the
+   [first prism simplex](GLCFiberPrism.lean) contributes, with cut
+   lengths 1 and n. [On the rational line](GLCFiberSign.lean) an
+   edge in the shifted second summand gives a two-simplex with
+   normalized coefficient −1.
+   [The comparison](GLCFiberEndpoint.lean) has a strict retraction
+   and a reverse homotopy over Map(K,F). [On right mapping spaces
+   of the coherent nerve](GLCFiberRight.lean) the target is the
+   pullback along postcomposition by f against the flag model of
+   the based path projection. The retraction and homotopy transport
+   over the right mapping space into F.
+
+   For the cospan F → G ← 0, a [fixed-source cone](GLCCospanFixed.lean)
+   at K consists in degree n of two coherent (n+2)-simplices. Their
+   first n+1 vertices form the constant simplex at K, their final
+   edges are prescribed and they agree on the join with G.
+   [The source projection](GLCCospanSource.lean) has exactly this
+   simplicial set as its pullback at K. [Reflecting path flags](GLCCospanReflection.lean)
+   identifies the reversed coherent nerve with the nerve of the
+   enriched opposite, without a duality assumption on complexes.
+   In the resulting span coordinates, [subtracting the path on the
+   zero branch](GLCCospanEndpoint.lean) gives a based endpoint path.
+   [Reconstruction](GLCCospanSection.lean) and [contraction of the
+   extra path](GLCCospanDeformation.lean) give a [simplicial homotopy
+   equivalence](GLCCospanEquivalence.lean) from the right mapping
+   space K → Cone(f)[−1] to the fixed-source cone space over maps
+   K → F. [The two triangles](GLCCospanSquare.lean) share the zero
+   diagonal. [The comparison](GLCCospanAction.lean) precomposes both
+   arms and both interval paths on all mixed flags and sends the
+   identity to this square. [A nondegenerate edge](GLCCospanSign.lean)
+   of cones on the rational line recovers the signed two-simplex above.
+
+   [The full cone category](GLCCospanFull.lean) allows the common
+   source block to vary. [Reflection](GLCCospanOver.lean) reverses
+   the horn index and gives the full span category in the enriched
+   opposite. [Incoming mapping spaces](GLCCospanLeft.lean) use right
+   maps in the simplicial opposite. In the original orientation the
+   first vertex is the given cone and the final face is constant at
+   the signed square. [The flag comparison](GLCCospanDirection.lean)
+   keeps the order of the inclusions of paths.
+   [Pinching on the subdivision](GLCCospanIncoming.lean) gives a
+   [simplicial map](GLCCospanPinch.lean) into Ex of the path fiber of
+   the fixed-source comparison at the given cone. Time 0 recovers
+   that cone and time 1 precomposes the signed square by the projected
+   arrow. [Both the path fiber and its Ex](GLCCospanFiberContraction.lean)
+   admit contractions.
+
+   For a contraction on incoming maps themselves, [record](GLCCospanRecord.lean)
+   the arm and two paths of each simplex, [lift](GLCCospanResidual.lean)
+   and [encode](GLCCospanEncoding.lean) their differences, and
+   [deform the flags](GLCCospanSweep.lean) relative to the prescribed
+   end. [Reconstruction](GLCCospanTransfer.lean) gives an actual
+   [simplicial cylinder](GLCCospanContract.lean).
+   [`fiber_terminal`](GLCCospanTerminal.lean) proves the full cone
+   category is a quasicategory and the signed square is right-initial
+   in its simplicial opposite. This is the incoming mapping space
+   criterion for terminality. The [rational-line edge](GLCCospanRegression.lean)
+   remains nondegenerate in the full category with signed coefficient −1.
+   Compatibility of fiber and cofiber squares remains open.
    An inverse over the projection for M → Ex B, comparison with a
    Quillen weak-equivalence predicate and stability remain open.
    For any fixed target `K`, precomposition `φ* : Hom(G,K) → Hom(F,K)`

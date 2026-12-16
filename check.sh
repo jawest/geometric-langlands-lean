@@ -75,6 +75,11 @@ import GLCSpanUnderVertex
 import GLCSpanInitial
 import GLCSpanConeInitial
 import GLCSpanHornTest
+import GLCFiberRight
+import GLCFiberSign
+import GLCCospanSign
+import GLCCospanTerminal
+import GLCCospanRegression
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -4220,6 +4225,318 @@ set_option warningAsError true
 #print axioms GLCFoundations.ConeTrack.cone_initial
 #print axioms GLCFoundations.ConeTrack.cone_ho_initial
 #print axioms GLCFoundations.CoherentNerve.Span.Under.ordinal_horn
+#print axioms GLCFoundations.FiberCone.obj
+#print axioms GLCFoundations.FiberCone.π
+#print axioms GLCFoundations.FiberCone.trace
+#print axioms GLCFoundations.FiberCone.trace_d
+#print axioms GLCFoundations.FiberCone.rawIso
+#print axioms GLCFoundations.FiberCone.raw_projection
+#print axioms GLCFoundations.FiberCone.raw_trace
+#print axioms GLCFoundations.FiberCone.push
+#print axioms GLCFoundations.FiberCone.push_eq
+#print axioms GLCFoundations.FiberCone.simplicialIso
+#print axioms GLCFoundations.FiberCone.simplicial_projection
+#print axioms GLCFoundations.FiberCone.witness
+#print axioms GLCFoundations.FiberCone.simplicial_pullback
+#print axioms GLCFoundations.FiberCone.sset_pullback
+#print axioms GLCFoundations.FiberCone.witness_read
+#print axioms GLCFoundations.FiberCone.fiberPath
+#print axioms GLCFoundations.FiberCone.fiberPath_src
+#print axioms GLCFoundations.FiberCone.fiberPath_read
+#print axioms GLCFoundations.FiberCone.edge_boundary
+#print axioms GLCFoundations.FiberCone.fiberPath_tgt
+#print axioms GLCFoundations.FiberCone.fiberTriangle
+#print axioms GLCFoundations.FiberCone.fiberTriangle_faces
+#print axioms GLCFoundations.FiberCone.fiberTriangle_path
+#print axioms GLCFoundations.FiberCone.postcomposition
+#print axioms GLCFoundations.FiberCone.endpointFiber
+#print axioms GLCFoundations.FiberCone.whisker
+#print axioms GLCFoundations.FiberCone.whisker_start
+#print axioms GLCFoundations.FiberCone.whisker_end
+#print axioms GLCFoundations.FiberCone.coneMap
+#print axioms GLCFoundations.FiberCone.coneMap_fst
+#print axioms GLCFoundations.FiberCone.coneMap_run
+#print axioms GLCFoundations.FiberCone.prism_late
+#print axioms GLCFoundations.FiberCone.prism_first
+#print axioms GLCFoundations.FiberCone.whisker_prism
+#print axioms GLCFoundations.FiberCone.endpointComparison
+#print axioms GLCFoundations.FiberCone.endpointComparison_fst
+#print axioms GLCFoundations.FiberCone.endpointComparison_snd
+#print axioms GLCFoundations.FiberCone.endpointInverse
+#print axioms GLCFoundations.FiberCone.endpointInverse_fst
+#print axioms GLCFoundations.FiberCone.endpointInverse_snd
+#print axioms GLCFoundations.FiberCone.endpointRightHomotopy
+#print axioms GLCFoundations.FiberCone.coneMap_inverse
+#print axioms GLCFoundations.FiberCone.reverseCylinder
+#print axioms GLCFoundations.FiberCone.rightPush
+#print axioms GLCFoundations.FiberCone.rightFiber
+#print axioms GLCFoundations.FiberCone.rightBase
+#print axioms GLCFoundations.FiberCone.right_pullback
+#print axioms GLCFoundations.FiberCone.rightCone
+#print axioms GLCFoundations.FiberCone.rightInverse
+#print axioms GLCFoundations.FiberCone.right_retraction
+#print axioms GLCFoundations.FiberCone.right_base
+#print axioms GLCFoundations.FiberCone.rightPush_whisker
+#print axioms GLCFoundations.FiberCone.rightReverse
+#print axioms GLCFoundations.FiberCone.rightInverse_over
+#print axioms GLCFoundations.FiberCone.testEdge
+#print axioms GLCFoundations.FiberCone.testPrism
+#print axioms GLCFoundations.FiberCone.testPrism_sign
+#print axioms GLCFoundations.FiberCone.line_sign
+#print axioms GLCFoundations.CoherentNerve.Reflection.twice
+#print axioms GLCFoundations.CoherentNerve.Reflection.mirror
+#print axioms GLCFoundations.CoherentNerve.Reflection.mirror_join
+#print axioms GLCFoundations.CoherentNerve.Reflection.mirror_unit
+#print axioms GLCFoundations.CoherentNerve.Reflection.opposite
+#print axioms GLCFoundations.CoherentNerve.Reflection.restore
+#print axioms GLCFoundations.CoherentNerve.Reflection.restore_opposite
+#print axioms GLCFoundations.CoherentNerve.Reflection.opposite_restore
+#print axioms GLCFoundations.CoherentNerve.Reflection.opposite_pull
+#print axioms GLCFoundations.CoherentNerve.Reflection.nerveIso
+#print axioms GLCFoundations.CoherentNerve.Reflection.opposite_point
+#print axioms GLCFoundations.CoherentNerve.Reflection.opposite_edge
+#print axioms GLCFoundations.CoherentNerve.Reflection.fiberMap
+#print axioms GLCFoundations.CoherentNerve.Reflection.fiberIso
+#print axioms GLCFoundations.CoherentNerve.Reflection.cones
+#print axioms GLCFoundations.CoherentNerve.Reflection.cone_faces
+#print axioms GLCFoundations.CoherentNerve.Reflection.cone_indices
+#print axioms GLCFoundations.CoherentNerve.Reflection.cospanIso
+#print axioms GLCFoundations.CoherentNerve.Reflection.over
+#print axioms GLCFoundations.CoherentNerve.Reflection.source
+#print axioms GLCFoundations.CoherentNerve.Reflection.inclusion
+#print axioms GLCFoundations.CoherentNerve.Reflection.vertexMap
+#print axioms GLCFoundations.CoherentNerve.Reflection.trivial
+#print axioms GLCFoundations.CoherentNerve.Reflection.fixed_pullback
+#print axioms GLCFoundations.FiberCone.Cospan.fixed
+#print axioms GLCFoundations.FiberCone.Cospan.dualFiber
+#print axioms GLCFoundations.FiberCone.Cospan.reflect
+#print axioms GLCFoundations.FiberCone.Cospan.zero_comp_apply
+#print axioms GLCFoundations.FiberCone.Cospan.difference
+#print axioms GLCFoundations.FiberCone.Cospan.difference_start
+#print axioms GLCFoundations.FiberCone.Cospan.difference_end
+#print axioms GLCFoundations.FiberCone.Cospan.toEndpoint
+#print axioms GLCFoundations.FiberCone.Cospan.toEndpoint_arm
+#print axioms GLCFoundations.FiberCone.Cospan.toEndpoint_run
+#print axioms GLCFoundations.FiberCone.Cospan.toEndpoint_eq
+#print axioms GLCFoundations.FiberCone.Cospan.toEndpoint_prepend
+#print axioms GLCFoundations.FiberCone.Cospan.endpointFamily
+#print axioms GLCFoundations.FiberCone.Cospan.endpointFamily_pull
+#print axioms GLCFoundations.FiberCone.Cospan.compareFlags
+#print axioms GLCFoundations.FiberCone.Cospan.branch
+#print axioms GLCFoundations.FiberCone.Cospan.movie
+#print axioms GLCFoundations.FiberCone.Cospan.movie_start
+#print axioms GLCFoundations.FiberCone.Cospan.movie_end
+#print axioms GLCFoundations.FiberCone.Cospan.movie_pull
+#print axioms GLCFoundations.FiberCone.Cospan.combine
+#print axioms GLCFoundations.FiberCone.Cospan.firstRecipe
+#print axioms GLCFoundations.FiberCone.Cospan.otherRecipe
+#print axioms GLCFoundations.FiberCone.Cospan.realizePair
+#print axioms GLCFoundations.FiberCone.Cospan.realize_arm
+#print axioms GLCFoundations.FiberCone.Cospan.realize_zero
+#print axioms GLCFoundations.FiberCone.Cospan.realize_left
+#print axioms GLCFoundations.FiberCone.Cospan.realize_right
+#print axioms GLCFoundations.FiberCone.Cospan.realize_pull
+#print axioms GLCFoundations.FiberCone.Cospan.endpoint_realize
+#print axioms GLCFoundations.FiberCone.Cospan.sectionFlags
+#print axioms GLCFoundations.FiberCone.Cospan.section_comparison
+#print axioms GLCFoundations.FiberCone.Cospan.advance
+#print axioms GLCFoundations.FiberCone.Cospan.advance_pull
+#print axioms GLCFoundations.FiberCone.Cospan.advance_start
+#print axioms GLCFoundations.FiberCone.Cospan.advance_end
+#print axioms GLCFoundations.FiberCone.Cospan.arm_zero
+#print axioms GLCFoundations.FiberCone.Cospan.deformPair
+#print axioms GLCFoundations.FiberCone.Cospan.deformPair_start
+#print axioms GLCFoundations.FiberCone.Cospan.restore
+#print axioms GLCFoundations.FiberCone.Cospan.restore_pull
+#print axioms GLCFoundations.FiberCone.Cospan.restore_start
+#print axioms GLCFoundations.FiberCone.Cospan.restore_end
+#print axioms GLCFoundations.FiberCone.Cospan.dualMap
+#print axioms GLCFoundations.FiberCone.Cospan.dualInverse
+#print axioms GLCFoundations.FiberCone.Cospan.bridge
+#print axioms GLCFoundations.FiberCone.Cospan.bridge_start
+#print axioms GLCFoundations.FiberCone.Cospan.bridge_end
+#print axioms GLCFoundations.FiberCone.Cospan.dualReverse
+#print axioms GLCFoundations.FiberCone.Cospan.dualReverse_start
+#print axioms GLCFoundations.FiberCone.Cospan.dualReverse_end
+#print axioms GLCFoundations.FiberCone.Cospan.dualReverse_over
+#print axioms GLCFoundations.FiberCone.Cospan.comparison
+#print axioms GLCFoundations.FiberCone.Cospan.squareMap
+#print axioms GLCFoundations.FiberCone.Cospan.squareInverse
+#print axioms GLCFoundations.FiberCone.Cospan.squareMap_comparison
+#print axioms GLCFoundations.FiberCone.Cospan.squareMap_inverse
+#print axioms GLCFoundations.FiberCone.Cospan.squareMap_over
+#print axioms GLCFoundations.FiberCone.Cospan.squareReverse
+#print axioms GLCFoundations.FiberCone.Cospan.zeroTriangle
+#print axioms GLCFoundations.FiberCone.Cospan.zeroTriangle_faces
+#print axioms GLCFoundations.FiberCone.Cospan.diagonal
+#print axioms GLCFoundations.FiberCone.Cospan.square
+#print axioms GLCFoundations.FiberCone.Cospan.squarePoint
+#print axioms GLCFoundations.FiberCone.Cospan.squarePoint_faces
+#print axioms GLCFoundations.FiberCone.Cospan.reflected
+#print axioms GLCFoundations.FiberCone.Cospan.square_arm
+#print axioms GLCFoundations.FiberCone.Cospan.square_track
+#print axioms GLCFoundations.FiberCone.Cospan.inFlag
+#print axioms GLCFoundations.FiberCone.Cospan.squareMap_arm
+#print axioms GLCFoundations.FiberCone.Cospan.squareMap_track
+#print axioms GLCFoundations.FiberCone.Cospan.reflect_squareMap
+#print axioms GLCFoundations.FiberCone.Cospan.squareMap_pre
+#print axioms GLCFoundations.FiberCone.Cospan.squareMap_identity
+#print axioms GLCFoundations.FiberCone.Cospan.line
+#print axioms GLCFoundations.FiberCone.Cospan.shifted
+#print axioms GLCFoundations.FiberCone.Cospan.z
+#print axioms GLCFoundations.FiberCone.Cospan.input
+#print axioms GLCFoundations.FiberCone.Cospan.coneEdge
+#print axioms GLCFoundations.FiberCone.Cospan.sample
+#print axioms GLCFoundations.FiberCone.Cospan.sample_input
+#print axioms GLCFoundations.FiberCone.Cospan.coneEdge_signed
+#print axioms GLCFoundations.FiberCone.Cospan.coneEdge_nondegenerate
+#print axioms GLCFoundations.CoherentNerve.Reflection.turn_face
+#print axioms GLCFoundations.CoherentNerve.Reflection.reverse_face
+#print axioms GLCFoundations.CoherentNerve.Reflection.reverse_filler
+#print axioms GLCFoundations.CoherentNerve.Reflection.reverse_quasi
+#print axioms GLCFoundations.CoherentNerve.Reflection.over_quasi
+#print axioms GLCFoundations.CoherentNerve.Reflection.unreverse
+#print axioms GLCFoundations.CoherentNerve.Reflection.joinedMap
+#print axioms GLCFoundations.CoherentNerve.Reflection.joinedIso
+#print axioms GLCFoundations.CoherentNerve.Reflection.overIso
+#print axioms GLCFoundations.CoherentNerve.Reflection.overIso_vertex
+#print axioms GLCFoundations.CoherentNerve.Reflection.incoming
+#print axioms GLCFoundations.CoherentNerve.Reflection.incoming_faces
+#print axioms GLCFoundations.CoherentNerve.Reflection.onRight
+#print axioms GLCFoundations.CoherentNerve.Reflection.mapsIso
+#print axioms GLCFoundations.CoherentNerve.Reflection.contracts
+#print axioms GLCFoundations.CoherentNerve.Reflection.contracts_of_iso
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneMorphisms
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.changeDirection
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneProjection
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.readProjection
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.dualPathFiber
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.projection_read
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.full
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.full_quasi
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.source
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.totalVertex
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.source_vertex
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.all_vertices
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.fiberVertex
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.mapsIn
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.reflectedInput
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.leftIso
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.projection
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneMovie
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneMovie_start
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneMovie_end
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneMovie_natural
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneTest
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneTest_base
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneTest_run
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneTest_natural
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneComparison
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneComparison_base
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.fiberAt
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.pinch
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.pinch_start
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.pinch_end
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.pinch_natural
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.test
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.test_base
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.test_path
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.test_natural
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.incomingComparison
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.incomingComparison_base
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.linearSide
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.transportMalcev
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.split
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.path_contractible
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.target_contractible
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.observe
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.observe_zero
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.observe_end
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.observe_whisker
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.retract
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.vary
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.errorPath
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.retract_twice
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.error_start
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.residual
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.residual_project
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.residual_image
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.residual_edge
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.pull
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.armMap
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.R
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.L
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.pull
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.delta
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.delta_start
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.delta_end
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.point
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.point_arm
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.point_movie
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.point_unique
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_pull
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_arm
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_right
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_left
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_w
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_v
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_post
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_end
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_empty
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_start
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_image
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.ZeroFilm
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.Clean
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_clean
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.ends_w
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.ends_v
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.R_zero
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.L_zero
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.middle
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Channels.finish
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.tipRecord
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.record
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.record_empty
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.record_pull
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.east_zero
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.right_null
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.tailMap
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.record_post
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.record_coherent
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.reassemble
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Motion
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Motion.output
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Motion.chart
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Motion.build
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Motion.reindex
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Motion.same
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.Motion.recover
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.tip_pull
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.centerMotion
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneCenter
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.record_clean
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.moveCone
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.moveCone_start
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.moveCone_end
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.moveCone_pull
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneCylinder
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneCylinder_start
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.coneCylinder_end
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.mapsIn_contractible
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.incoming_contractible
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.initial_of_incoming
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.fiber_terminal
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.opposite_ho_initial
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.includeAt
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.includeAt_injective
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.reflect_degeneracy
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.fullEdge
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.fullEdge_nondegenerate
+#print axioms GLCFoundations.FiberCone.Cospan.Terminal.fullEdge_sign
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -10386,6 +10703,72 @@ example :
 
 end SpanHornSmoke
 
+section FiberConeSmoke
+open GLCFoundations GLCFoundations.FiberCone
+
+-- The map from the coherent triangle has an actual right-space retraction.
+example :
+    let F := singleAt (ModuleCat.of ℚ ℚ) 0
+    let f := 𝟙 F
+    rightCone ℚ F f ≫ rightInverse ℚ F f = 𝟙 _ := by
+  intro F f
+  exact right_retraction ℚ F f
+
+-- The prism on an edge in the shifted second summand detects the sign.
+example :
+    let F := singleAt (ModuleCat.of ℚ ℚ) 0
+    let e := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (ModuleCat.of ℚ ℚ)
+    let z := ((simplexRead ℚ (F⟦(-2 : ℤ)⟧) F 2).hom
+      (testPrism (0 : F ⟶ F) ℚ)).v 2 0 (by decide)
+    let c := (e.inv ≫ z ≫ e.hom).hom (1 : ℚ)
+    c = -1 ∧ c ≠ 0 ∧ c ≠ 1 := line_sign
+end FiberConeSmoke
+
+section CospanSmoke
+open Simplicial
+open GLCFoundations GLCFoundations.FiberCone GLCFoundations.FiberCone.Cospan
+open scoped ZeroObject
+
+-- The identity yields both actual coherent triangles of the signed square.
+example :
+    let F := singleAt (ModuleCat.of ℚ ℚ) 0
+    let f := 𝟙 F
+    (squareMap ℚ (obj f) f).app (Opposite.op ⦋0⦌) (ConeTrack.rightIdentity ℚ (obj f)) =
+      squarePoint ℚ f := by
+  intro F f
+  exact squareMap_identity ℚ f
+
+-- This edge in the fixed-source fiber is not a degeneracy. Reading its
+-- left three-simplex recovers the actual signed prism of the shifted line.
+example (v : (fixed ℚ shifted z 0) _⦋0⦌) :
+    (fixed ℚ shifted z 0).σ 0 v ≠ coneEdge ∧ sample coneEdge = testPrism z ℚ :=
+  ⟨coneEdge_nondegenerate v,coneEdge_signed⟩
+end CospanSmoke
+
+section CospanTerminalSmoke
+open Simplicial GLCFoundations GLCFoundations.CoherentNerve
+open GLCFoundations.FiberCone GLCFoundations.FiberCone.Cospan
+open GLCFoundations.FiberCone.Cospan.Terminal
+open scoped ZeroObject
+
+-- Incoming mapping spaces are taken from arbitrary vertices of the full category.
+example (y : (full ℚ z) _⦋0⦌) :
+    Reflection.contracts (Reflection.incoming (S := full ℚ z) y (fiberVertex ℚ z)) :=
+  incoming_contractible ℚ z y
+
+example : SSet.Quasicategory (full ℚ (𝟙 line)) ∧
+    Span.Under.RightInitial (X := Span.reverse (full ℚ (𝟙 line))) (fiberVertex ℚ (𝟙 line)) :=
+  fiber_terminal ℚ (𝟙 line)
+
+-- Forgetting the fixed source preserves this signed nondegenerate edge.
+example (y : (full ℚ z) _⦋0⦌) :
+    let e := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (ModuleCat.of ℚ ℚ)
+    let u := ((simplexRead ℚ shifted line 2).hom (Cospan.sample coneEdge)).v 2 0 (by decide)
+    let c := (e.inv ≫ u ≫ e.hom).hom (1 : ℚ)
+    (full ℚ z).σ 0 y ≠ fullEdge ∧ c = -1 ∧ c ≠ 0 ∧ c ≠ 1 :=
+  ⟨fullEdge_nondegenerate y,fullEdge_sign coneEdge rfl⟩
+end CospanTerminalSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -14443,6 +14826,318 @@ expected = {
     "GLCFoundations.ConeTrack.cone_initial",
     "GLCFoundations.ConeTrack.cone_ho_initial",
     "GLCFoundations.CoherentNerve.Span.Under.ordinal_horn",
+    "GLCFoundations.FiberCone.obj",
+    "GLCFoundations.FiberCone.π",
+    "GLCFoundations.FiberCone.trace",
+    "GLCFoundations.FiberCone.trace_d",
+    "GLCFoundations.FiberCone.rawIso",
+    "GLCFoundations.FiberCone.raw_projection",
+    "GLCFoundations.FiberCone.raw_trace",
+    "GLCFoundations.FiberCone.push",
+    "GLCFoundations.FiberCone.push_eq",
+    "GLCFoundations.FiberCone.simplicialIso",
+    "GLCFoundations.FiberCone.simplicial_projection",
+    "GLCFoundations.FiberCone.witness",
+    "GLCFoundations.FiberCone.simplicial_pullback",
+    "GLCFoundations.FiberCone.sset_pullback",
+    "GLCFoundations.FiberCone.witness_read",
+    "GLCFoundations.FiberCone.fiberPath",
+    "GLCFoundations.FiberCone.fiberPath_src",
+    "GLCFoundations.FiberCone.fiberPath_read",
+    "GLCFoundations.FiberCone.edge_boundary",
+    "GLCFoundations.FiberCone.fiberPath_tgt",
+    "GLCFoundations.FiberCone.fiberTriangle",
+    "GLCFoundations.FiberCone.fiberTriangle_faces",
+    "GLCFoundations.FiberCone.fiberTriangle_path",
+    "GLCFoundations.FiberCone.postcomposition",
+    "GLCFoundations.FiberCone.endpointFiber",
+    "GLCFoundations.FiberCone.whisker",
+    "GLCFoundations.FiberCone.whisker_start",
+    "GLCFoundations.FiberCone.whisker_end",
+    "GLCFoundations.FiberCone.coneMap",
+    "GLCFoundations.FiberCone.coneMap_fst",
+    "GLCFoundations.FiberCone.coneMap_run",
+    "GLCFoundations.FiberCone.prism_late",
+    "GLCFoundations.FiberCone.prism_first",
+    "GLCFoundations.FiberCone.whisker_prism",
+    "GLCFoundations.FiberCone.endpointComparison",
+    "GLCFoundations.FiberCone.endpointComparison_fst",
+    "GLCFoundations.FiberCone.endpointComparison_snd",
+    "GLCFoundations.FiberCone.endpointInverse",
+    "GLCFoundations.FiberCone.endpointInverse_fst",
+    "GLCFoundations.FiberCone.endpointInverse_snd",
+    "GLCFoundations.FiberCone.endpointRightHomotopy",
+    "GLCFoundations.FiberCone.coneMap_inverse",
+    "GLCFoundations.FiberCone.reverseCylinder",
+    "GLCFoundations.FiberCone.rightPush",
+    "GLCFoundations.FiberCone.rightFiber",
+    "GLCFoundations.FiberCone.rightBase",
+    "GLCFoundations.FiberCone.right_pullback",
+    "GLCFoundations.FiberCone.rightCone",
+    "GLCFoundations.FiberCone.rightInverse",
+    "GLCFoundations.FiberCone.right_retraction",
+    "GLCFoundations.FiberCone.right_base",
+    "GLCFoundations.FiberCone.rightPush_whisker",
+    "GLCFoundations.FiberCone.rightReverse",
+    "GLCFoundations.FiberCone.rightInverse_over",
+    "GLCFoundations.FiberCone.testEdge",
+    "GLCFoundations.FiberCone.testPrism",
+    "GLCFoundations.FiberCone.testPrism_sign",
+    "GLCFoundations.FiberCone.line_sign",
+    "GLCFoundations.CoherentNerve.Reflection.twice",
+    "GLCFoundations.CoherentNerve.Reflection.mirror",
+    "GLCFoundations.CoherentNerve.Reflection.mirror_join",
+    "GLCFoundations.CoherentNerve.Reflection.mirror_unit",
+    "GLCFoundations.CoherentNerve.Reflection.opposite",
+    "GLCFoundations.CoherentNerve.Reflection.restore",
+    "GLCFoundations.CoherentNerve.Reflection.restore_opposite",
+    "GLCFoundations.CoherentNerve.Reflection.opposite_restore",
+    "GLCFoundations.CoherentNerve.Reflection.opposite_pull",
+    "GLCFoundations.CoherentNerve.Reflection.nerveIso",
+    "GLCFoundations.CoherentNerve.Reflection.opposite_point",
+    "GLCFoundations.CoherentNerve.Reflection.opposite_edge",
+    "GLCFoundations.CoherentNerve.Reflection.fiberMap",
+    "GLCFoundations.CoherentNerve.Reflection.fiberIso",
+    "GLCFoundations.CoherentNerve.Reflection.cones",
+    "GLCFoundations.CoherentNerve.Reflection.cone_faces",
+    "GLCFoundations.CoherentNerve.Reflection.cone_indices",
+    "GLCFoundations.CoherentNerve.Reflection.cospanIso",
+    "GLCFoundations.CoherentNerve.Reflection.over",
+    "GLCFoundations.CoherentNerve.Reflection.source",
+    "GLCFoundations.CoherentNerve.Reflection.inclusion",
+    "GLCFoundations.CoherentNerve.Reflection.vertexMap",
+    "GLCFoundations.CoherentNerve.Reflection.trivial",
+    "GLCFoundations.CoherentNerve.Reflection.fixed_pullback",
+    "GLCFoundations.FiberCone.Cospan.fixed",
+    "GLCFoundations.FiberCone.Cospan.dualFiber",
+    "GLCFoundations.FiberCone.Cospan.reflect",
+    "GLCFoundations.FiberCone.Cospan.zero_comp_apply",
+    "GLCFoundations.FiberCone.Cospan.difference",
+    "GLCFoundations.FiberCone.Cospan.difference_start",
+    "GLCFoundations.FiberCone.Cospan.difference_end",
+    "GLCFoundations.FiberCone.Cospan.toEndpoint",
+    "GLCFoundations.FiberCone.Cospan.toEndpoint_arm",
+    "GLCFoundations.FiberCone.Cospan.toEndpoint_run",
+    "GLCFoundations.FiberCone.Cospan.toEndpoint_eq",
+    "GLCFoundations.FiberCone.Cospan.toEndpoint_prepend",
+    "GLCFoundations.FiberCone.Cospan.endpointFamily",
+    "GLCFoundations.FiberCone.Cospan.endpointFamily_pull",
+    "GLCFoundations.FiberCone.Cospan.compareFlags",
+    "GLCFoundations.FiberCone.Cospan.branch",
+    "GLCFoundations.FiberCone.Cospan.movie",
+    "GLCFoundations.FiberCone.Cospan.movie_start",
+    "GLCFoundations.FiberCone.Cospan.movie_end",
+    "GLCFoundations.FiberCone.Cospan.movie_pull",
+    "GLCFoundations.FiberCone.Cospan.combine",
+    "GLCFoundations.FiberCone.Cospan.firstRecipe",
+    "GLCFoundations.FiberCone.Cospan.otherRecipe",
+    "GLCFoundations.FiberCone.Cospan.realizePair",
+    "GLCFoundations.FiberCone.Cospan.realize_arm",
+    "GLCFoundations.FiberCone.Cospan.realize_zero",
+    "GLCFoundations.FiberCone.Cospan.realize_left",
+    "GLCFoundations.FiberCone.Cospan.realize_right",
+    "GLCFoundations.FiberCone.Cospan.realize_pull",
+    "GLCFoundations.FiberCone.Cospan.endpoint_realize",
+    "GLCFoundations.FiberCone.Cospan.sectionFlags",
+    "GLCFoundations.FiberCone.Cospan.section_comparison",
+    "GLCFoundations.FiberCone.Cospan.advance",
+    "GLCFoundations.FiberCone.Cospan.advance_pull",
+    "GLCFoundations.FiberCone.Cospan.advance_start",
+    "GLCFoundations.FiberCone.Cospan.advance_end",
+    "GLCFoundations.FiberCone.Cospan.arm_zero",
+    "GLCFoundations.FiberCone.Cospan.deformPair",
+    "GLCFoundations.FiberCone.Cospan.deformPair_start",
+    "GLCFoundations.FiberCone.Cospan.restore",
+    "GLCFoundations.FiberCone.Cospan.restore_pull",
+    "GLCFoundations.FiberCone.Cospan.restore_start",
+    "GLCFoundations.FiberCone.Cospan.restore_end",
+    "GLCFoundations.FiberCone.Cospan.dualMap",
+    "GLCFoundations.FiberCone.Cospan.dualInverse",
+    "GLCFoundations.FiberCone.Cospan.bridge",
+    "GLCFoundations.FiberCone.Cospan.bridge_start",
+    "GLCFoundations.FiberCone.Cospan.bridge_end",
+    "GLCFoundations.FiberCone.Cospan.dualReverse",
+    "GLCFoundations.FiberCone.Cospan.dualReverse_start",
+    "GLCFoundations.FiberCone.Cospan.dualReverse_end",
+    "GLCFoundations.FiberCone.Cospan.dualReverse_over",
+    "GLCFoundations.FiberCone.Cospan.comparison",
+    "GLCFoundations.FiberCone.Cospan.squareMap",
+    "GLCFoundations.FiberCone.Cospan.squareInverse",
+    "GLCFoundations.FiberCone.Cospan.squareMap_comparison",
+    "GLCFoundations.FiberCone.Cospan.squareMap_inverse",
+    "GLCFoundations.FiberCone.Cospan.squareMap_over",
+    "GLCFoundations.FiberCone.Cospan.squareReverse",
+    "GLCFoundations.FiberCone.Cospan.zeroTriangle",
+    "GLCFoundations.FiberCone.Cospan.zeroTriangle_faces",
+    "GLCFoundations.FiberCone.Cospan.diagonal",
+    "GLCFoundations.FiberCone.Cospan.square",
+    "GLCFoundations.FiberCone.Cospan.squarePoint",
+    "GLCFoundations.FiberCone.Cospan.squarePoint_faces",
+    "GLCFoundations.FiberCone.Cospan.reflected",
+    "GLCFoundations.FiberCone.Cospan.square_arm",
+    "GLCFoundations.FiberCone.Cospan.square_track",
+    "GLCFoundations.FiberCone.Cospan.inFlag",
+    "GLCFoundations.FiberCone.Cospan.squareMap_arm",
+    "GLCFoundations.FiberCone.Cospan.squareMap_track",
+    "GLCFoundations.FiberCone.Cospan.reflect_squareMap",
+    "GLCFoundations.FiberCone.Cospan.squareMap_pre",
+    "GLCFoundations.FiberCone.Cospan.squareMap_identity",
+    "GLCFoundations.FiberCone.Cospan.line",
+    "GLCFoundations.FiberCone.Cospan.shifted",
+    "GLCFoundations.FiberCone.Cospan.z",
+    "GLCFoundations.FiberCone.Cospan.input",
+    "GLCFoundations.FiberCone.Cospan.coneEdge",
+    "GLCFoundations.FiberCone.Cospan.sample",
+    "GLCFoundations.FiberCone.Cospan.sample_input",
+    "GLCFoundations.FiberCone.Cospan.coneEdge_signed",
+    "GLCFoundations.FiberCone.Cospan.coneEdge_nondegenerate",
+    "GLCFoundations.CoherentNerve.Reflection.turn_face",
+    "GLCFoundations.CoherentNerve.Reflection.reverse_face",
+    "GLCFoundations.CoherentNerve.Reflection.reverse_filler",
+    "GLCFoundations.CoherentNerve.Reflection.reverse_quasi",
+    "GLCFoundations.CoherentNerve.Reflection.over_quasi",
+    "GLCFoundations.CoherentNerve.Reflection.unreverse",
+    "GLCFoundations.CoherentNerve.Reflection.joinedMap",
+    "GLCFoundations.CoherentNerve.Reflection.joinedIso",
+    "GLCFoundations.CoherentNerve.Reflection.overIso",
+    "GLCFoundations.CoherentNerve.Reflection.overIso_vertex",
+    "GLCFoundations.CoherentNerve.Reflection.incoming",
+    "GLCFoundations.CoherentNerve.Reflection.incoming_faces",
+    "GLCFoundations.CoherentNerve.Reflection.onRight",
+    "GLCFoundations.CoherentNerve.Reflection.mapsIso",
+    "GLCFoundations.CoherentNerve.Reflection.contracts",
+    "GLCFoundations.CoherentNerve.Reflection.contracts_of_iso",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneMorphisms",
+    "GLCFoundations.FiberCone.Cospan.Terminal.changeDirection",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneProjection",
+    "GLCFoundations.FiberCone.Cospan.Terminal.readProjection",
+    "GLCFoundations.FiberCone.Cospan.Terminal.dualPathFiber",
+    "GLCFoundations.FiberCone.Cospan.Terminal.projection_read",
+    "GLCFoundations.FiberCone.Cospan.Terminal.full",
+    "GLCFoundations.FiberCone.Cospan.Terminal.full_quasi",
+    "GLCFoundations.FiberCone.Cospan.Terminal.source",
+    "GLCFoundations.FiberCone.Cospan.Terminal.totalVertex",
+    "GLCFoundations.FiberCone.Cospan.Terminal.source_vertex",
+    "GLCFoundations.FiberCone.Cospan.Terminal.all_vertices",
+    "GLCFoundations.FiberCone.Cospan.Terminal.fiberVertex",
+    "GLCFoundations.FiberCone.Cospan.Terminal.mapsIn",
+    "GLCFoundations.FiberCone.Cospan.Terminal.reflectedInput",
+    "GLCFoundations.FiberCone.Cospan.Terminal.leftIso",
+    "GLCFoundations.FiberCone.Cospan.Terminal.projection",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneMovie",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneMovie_start",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneMovie_end",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneMovie_natural",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneTest",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneTest_base",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneTest_run",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneTest_natural",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneComparison",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneComparison_base",
+    "GLCFoundations.FiberCone.Cospan.Terminal.fiberAt",
+    "GLCFoundations.FiberCone.Cospan.Terminal.pinch",
+    "GLCFoundations.FiberCone.Cospan.Terminal.pinch_start",
+    "GLCFoundations.FiberCone.Cospan.Terminal.pinch_end",
+    "GLCFoundations.FiberCone.Cospan.Terminal.pinch_natural",
+    "GLCFoundations.FiberCone.Cospan.Terminal.test",
+    "GLCFoundations.FiberCone.Cospan.Terminal.test_base",
+    "GLCFoundations.FiberCone.Cospan.Terminal.test_path",
+    "GLCFoundations.FiberCone.Cospan.Terminal.test_natural",
+    "GLCFoundations.FiberCone.Cospan.Terminal.incomingComparison",
+    "GLCFoundations.FiberCone.Cospan.Terminal.incomingComparison_base",
+    "GLCFoundations.FiberCone.Cospan.Terminal.linearSide",
+    "GLCFoundations.FiberCone.Cospan.Terminal.transportMalcev",
+    "GLCFoundations.FiberCone.Cospan.Terminal.split",
+    "GLCFoundations.FiberCone.Cospan.Terminal.path_contractible",
+    "GLCFoundations.FiberCone.Cospan.Terminal.target_contractible",
+    "GLCFoundations.FiberCone.Cospan.Terminal.observe",
+    "GLCFoundations.FiberCone.Cospan.Terminal.observe_zero",
+    "GLCFoundations.FiberCone.Cospan.Terminal.observe_end",
+    "GLCFoundations.FiberCone.Cospan.Terminal.observe_whisker",
+    "GLCFoundations.FiberCone.Cospan.Terminal.retract",
+    "GLCFoundations.FiberCone.Cospan.Terminal.vary",
+    "GLCFoundations.FiberCone.Cospan.Terminal.errorPath",
+    "GLCFoundations.FiberCone.Cospan.Terminal.retract_twice",
+    "GLCFoundations.FiberCone.Cospan.Terminal.error_start",
+    "GLCFoundations.FiberCone.Cospan.Terminal.residual",
+    "GLCFoundations.FiberCone.Cospan.Terminal.residual_project",
+    "GLCFoundations.FiberCone.Cospan.Terminal.residual_image",
+    "GLCFoundations.FiberCone.Cospan.Terminal.residual_edge",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.pull",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.armMap",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.R",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.L",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.pull",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.delta",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.delta_start",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.delta_end",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.point",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.point_arm",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.point_movie",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.point_unique",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_pull",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_arm",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_right",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_left",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_w",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_v",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Recording.encode_post",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_end",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_empty",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_start",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_image",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.ZeroFilm",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.Clean",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.sweep_clean",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.ends_w",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.ends_v",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.R_zero",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.L_zero",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.middle",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Channels.finish",
+    "GLCFoundations.FiberCone.Cospan.Terminal.tipRecord",
+    "GLCFoundations.FiberCone.Cospan.Terminal.record",
+    "GLCFoundations.FiberCone.Cospan.Terminal.record_empty",
+    "GLCFoundations.FiberCone.Cospan.Terminal.record_pull",
+    "GLCFoundations.FiberCone.Cospan.Terminal.east_zero",
+    "GLCFoundations.FiberCone.Cospan.Terminal.right_null",
+    "GLCFoundations.FiberCone.Cospan.Terminal.tailMap",
+    "GLCFoundations.FiberCone.Cospan.Terminal.record_post",
+    "GLCFoundations.FiberCone.Cospan.Terminal.record_coherent",
+    "GLCFoundations.FiberCone.Cospan.Terminal.reassemble",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Motion",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Motion.output",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Motion.chart",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Motion.build",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Motion.reindex",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Motion.same",
+    "GLCFoundations.FiberCone.Cospan.Terminal.Motion.recover",
+    "GLCFoundations.FiberCone.Cospan.Terminal.tip_pull",
+    "GLCFoundations.FiberCone.Cospan.Terminal.centerMotion",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneCenter",
+    "GLCFoundations.FiberCone.Cospan.Terminal.record_clean",
+    "GLCFoundations.FiberCone.Cospan.Terminal.moveCone",
+    "GLCFoundations.FiberCone.Cospan.Terminal.moveCone_start",
+    "GLCFoundations.FiberCone.Cospan.Terminal.moveCone_end",
+    "GLCFoundations.FiberCone.Cospan.Terminal.moveCone_pull",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneCylinder",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneCylinder_start",
+    "GLCFoundations.FiberCone.Cospan.Terminal.coneCylinder_end",
+    "GLCFoundations.FiberCone.Cospan.Terminal.mapsIn_contractible",
+    "GLCFoundations.FiberCone.Cospan.Terminal.incoming_contractible",
+    "GLCFoundations.FiberCone.Cospan.Terminal.initial_of_incoming",
+    "GLCFoundations.FiberCone.Cospan.Terminal.fiber_terminal",
+    "GLCFoundations.FiberCone.Cospan.Terminal.opposite_ho_initial",
+    "GLCFoundations.FiberCone.Cospan.Terminal.includeAt",
+    "GLCFoundations.FiberCone.Cospan.Terminal.includeAt_injective",
+    "GLCFoundations.FiberCone.Cospan.Terminal.reflect_degeneracy",
+    "GLCFoundations.FiberCone.Cospan.Terminal.fullEdge",
+    "GLCFoundations.FiberCone.Cospan.Terminal.fullEdge_nondegenerate",
+    "GLCFoundations.FiberCone.Cospan.Terminal.fullEdge_sign",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
