@@ -155,6 +155,29 @@ import GLCAffineCartierPairLine
 import GLCSpectralClasses
 import GLCSpectralNoncompact
 import GLCSpectralDerivedTest
+import GLCAffineCartierSheaf
+import GLCAffineCartierIntersection
+import GLCAffineCartierOpenUnit
+import GLCAffineCartierGlue
+import GLCAffineCartierNumerator
+import GLCAffineCartierModel
+import GLCAffineCartierGerms
+import GLCAffineCartierSections
+import GLCAffineCartierLeibniz
+import GLCAffineCartierCovariance
+import GLCAffineCartierFrames
+import GLCAffineCartierRegular
+import GLCAffineCartierOverlapSheaf
+import GLCAffineCartierMatched
+import GLCAffineCartierTransport
+import GLCAffineCartierExample
+import GLCAffineCartierNaturality
+import GLCAffineCartierForget
+import GLCAffineCartierDetection
+import GLCAffineCartierOperatorSheaf
+import GLCAffineCartierRealization
+import GLCAffineCartierHorizontal
+import GLCAffineCartierRoundTrip
 import GLCAmitsurConnection
 import GLCAmitsurCommutator
 import GLCAmitsurHorizontalCategory
@@ -1975,7 +1998,6 @@ set_option warningAsError true
 #print axioms GLCOperatorSheaf.basicOperator_res
 #print axioms GLCOperatorSheaf.polynomialSection
 #print axioms GLCOperatorSheaf.polynomialSection_res
-#print axioms GLC1.ProjectiveLine.Charts.onOverlap_adjoint
 #print axioms GLCOperatorSheaf.conjugation
 #print axioms GLCOperatorSheaf.conjugation_apply
 #print axioms GLCOperatorSheaf.conjugation_mult
@@ -2713,6 +2735,189 @@ set_option warningAsError true
 #print axioms GLCSpectral.no_finite_factor
 #print axioms GLCSpectral.derived_missed
 #print axioms GLCSpectral.no_finite_sum
+#print axioms GLC1.ProjectiveLine.Equalizer.product_equalizer
+#print axioms GLC1.ProjectiveLine.Equalizer.lift_on_open
+#print axioms GLC1.ProjectiveLine.Charts.first_bijective
+#print axioms GLC1.ProjectiveLine.Charts.onOverlap_adjoint
+#print axioms GLCAffineCartier.Geometry.chartValue
+#print axioms GLCAffineCartier.Geometry.chart_localized
+#print axioms GLCAffineCartier.Geometry.laurentModule
+#print axioms GLCAffineCartier.Geometry.zeroMap
+#print axioms GLCAffineCartier.Geometry.infinityMap
+#print axioms GLCAffineCartier.Geometry.reverseChange
+#print axioms GLCAffineCartier.Geometry.zero_comparison
+#print axioms GLCAffineCartier.Geometry.infinity_comparison
+#print axioms GLCAffineCartier.Geometry.coordinatesIso
+#print axioms GLCAffineCartier.Geometry.coordinates_poly
+#print axioms GLCAffineCartier.Geometry.coordinates_inverted
+#print axioms GLCAffineCartier.Geometry.ringFrame
+#print axioms GLCAffineCartier.Geometry.openIso
+#print axioms GLCAffineCartier.Geometry.zero_projection
+#print axioms GLCAffineCartier.Geometry.infinity_projection
+#print axioms GLCAffineCartier.Geometry.intersection
+#print axioms GLCAffineCartier.Geometry.unit_bijective
+#print axioms GLCAffineCartier.Geometry.firstMap
+#print axioms GLCAffineCartier.Geometry.secondMap
+#print axioms GLCAffineCartier.Geometry.first_top
+#print axioms GLCAffineCartier.Geometry.second_top
+#print axioms GLCAffineCartier.Geometry.glue
+#print axioms GLCAffineCartier.Geometry.left
+#print axioms GLCAffineCartier.Geometry.right
+#print axioms GLCAffineCartier.Geometry.square
+#print axioms GLCAffineCartier.Geometry.compatible
+#print axioms GLCAffineCartier.Geometry.sections_iff
+#print axioms GLCAffineCartier.Geometry.left_bijective
+#print axioms GLCAffineCartier.Geometry.right_bijective
+#print axioms GLCAffineCartier.Geometry.leftIso
+#print axioms GLCAffineCartier.Geometry.rightIso
+#print axioms GLCAffineCartier.Geometry.overlap_square
+#print axioms GLCAffineCartier.Geometry.numerator_injective
+#print axioms GLCAffineCartier.Geometry.free_value
+#print axioms GLCAffineCartier.Geometry.pole_value
+#print axioms GLCAffineCartier.Geometry.pole_nonzero
+#print axioms GLCAffineCartier.Geometry.zero_open
+#print axioms GLCAffineCartier.Geometry.infinity_open
+#print axioms GLCAffineCartier.Geometry.sheaf
+#print axioms GLCAffineCartier.Geometry.recoverZero
+#print axioms GLCAffineCartier.Geometry.recoverInfinity
+#print axioms GLCAffineCartier.Geometry.recover_transition
+#print axioms GLCAffineCartier.Geometry.Represents
+#print axioms GLCAffineCartier.Geometry.global_iff
+#print axioms GLCAffineCartier.Geometry.pole_section
+#print axioms GLCAffineCartier.Geometry.pole_obstruction
+#print axioms GLCAffineCartier.Regular.Operator
+#print axioms GLCAffineCartier.Regular.Operator.cancel
+#print axioms GLCAffineCartier.Regular.Operator.raise
+#print axioms GLCAffineCartier.Regular.Operator.clear
+#print axioms GLCAffineCartier.Regular.Operator.value
+#print axioms GLCAffineCartier.Regular.Operator.cleared
+#print axioms GLCAffineCartier.Regular.Operator.numerator
+#print axioms GLCAffineCartier.Regular.Operator.smul
+#print axioms GLCAffineCartier.Regular.Operator.add
+#print axioms GLCAffineCartier.Regular.Operator.nil
+#print axioms GLCAffineCartier.Regular.Operator.leibniz
+#print axioms GLCAffineCartier.Regular.Sec
+#print axioms GLCAffineCartier.Regular.SectionOp
+#print axioms GLCAffineCartier.Regular.operate
+#print axioms GLCAffineCartier.Regular.action
+#print axioms GLCAffineCartier.Regular.action_numerator
+#print axioms GLCAffineCartier.Regular.action_nil
+#print axioms GLCAffineCartier.Regular.Powers
+#print axioms GLCAffineCartier.Regular.action_power
+#print axioms GLCAffineCartier.Regular.local_leibniz
+#print axioms GLCAffineCartier.Regular.derive
+#print axioms GLCAffineCartier.Regular.derive_res
+#print axioms GLCAffineCartier.Regular.derive_toOpen
+#print axioms GLCAffineCartier.Regular.Leibniz
+#print axioms GLCAffineCartier.Regular.action_leibniz
+#print axioms GLCAffineCartier.Regular.Horizontal
+#print axioms GLCAffineCartier.Regular.SectionOp.direct
+#print axioms GLCAffineCartier.Regular.numerator_test
+#print axioms GLCAffineCartier.Regular.SectionOp.scale
+#print axioms GLCAffineCartier.Regular.scale_power
+#print axioms GLCAffineCartier.Regular.direct_power
+#print axioms GLCAffineCartier.Regular.underlyingFunctor
+#print axioms GLCAffineCartier.Regular.localForget
+#print axioms GLCAffineCartier.Regular.forgetChange
+#print axioms GLCAffineCartier.Regular.forgetChart
+#print axioms GLCAffineCartier.Regular.forgetPair
+#print axioms GLCAffineCartier.Regular.chart_comm
+#print axioms GLCAffineCartier.Regular.power_closed
+#print axioms GLCAffineCartier.Regular.scalar
+#print axioms GLCAffineCartier.Regular.affine
+#print axioms GLCAffineCartier.Regular.chartAction
+#print axioms GLCAffineCartier.Regular.laurentOp
+#print axioms GLCAffineCartier.Regular.overlapAction
+#print axioms GLCAffineCartier.Regular.factor
+#print axioms GLCAffineCartier.Regular.reverse_comm
+#print axioms GLCAffineCartier.Regular.horizontal_comp
+#print axioms GLCAffineCartier.Regular.iso_cancel
+#print axioms GLCAffineCartier.Regular.transport
+#print axioms GLCAffineCartier.Regular.transport_hom
+#print axioms GLCAffineCartier.Regular.transport_inv
+#print axioms GLCAffineCartier.Regular.FlatChart
+#print axioms GLCAffineCartier.Regular.liftChart
+#print axioms GLCAffineCartier.Regular.regularChart
+#print axioms GLCAffineCartier.Regular.tilde_horizontal_iff
+#print axioms GLCAffineCartier.Regular.zero_covariant
+#print axioms GLCAffineCartier.Regular.infinity_covariant
+#print axioms GLCAffineCartier.Regular.Matched
+#print axioms GLCAffineCartier.Regular.matched
+#print axioms GLCAffineCartier.Regular.scaleIso
+#print axioms GLCAffineCartier.Regular.scaleIso_app
+#print axioms GLCAffineCartier.Regular.derive_add
+#print axioms GLCAffineCartier.Regular.derive_mul
+#print axioms GLCAffineCartier.Regular.derive_constant
+#print axioms GLCAffineCartier.Regular.factor_unit
+#print axioms GLCAffineCartier.Regular.formChange
+#print axioms GLCAffineCartier.Regular.forms
+#print axioms GLCAffineCartier.Regular.connection
+#print axioms GLCAffineCartier.Regular.nabla
+#print axioms GLCAffineCartier.Regular.nabla_res
+#print axioms GLCAffineCartier.Regular.nabla_zero
+#print axioms GLCAffineCartier.Regular.nabla_infinity
+#print axioms GLCAffineCartier.Regular.zeroConnection
+#print axioms GLCAffineCartier.Regular.infinityConnection
+#print axioms GLCAffineCartier.Regular.recover_zero
+#print axioms GLCAffineCartier.Regular.recover_infinity
+#print axioms GLCAffineCartier.Regular.chart_witness
+#print axioms GLCAffineCartier.Regular.pole_test
+#print axioms GLCAffineCartier.Descent.laurentMap
+#print axioms GLCAffineCartier.Descent.chart_natural
+#print axioms GLCAffineCartier.Descent.reversed_natural
+#print axioms GLCAffineCartier.Descent.chartSheaf
+#print axioms GLCAffineCartier.Descent.common
+#print axioms GLCAffineCartier.Descent.chartArrow
+#print axioms GLCAffineCartier.Descent.commonArrow
+#print axioms GLCAffineCartier.Descent.zeroFrame
+#print axioms GLCAffineCartier.Descent.infinityFrame
+#print axioms GLCAffineCartier.Descent.tilde_numerator
+#print axioms GLCAffineCartier.Descent.zero_square
+#print axioms GLCAffineCartier.Descent.infinity_square
+#print axioms GLCAffineCartier.Descent.forgetChartMap
+#print axioms GLCAffineCartier.Descent.forgetMap
+#print axioms GLCAffineCartier.Descent.forgetPairs
+#print axioms GLCAffineCartier.Descent.forget_injective
+#print axioms GLCAffineCartier.Descent.Intertwines
+#print axioms GLCAffineCartier.Descent.chart_horizontal
+#print axioms GLCAffineCartier.Descent.liftArrow
+#print axioms GLCAffineCartier.Descent.liftArrow_forget
+#print axioms GLCAffineCartier.Descent.lift_iff
+#print axioms GLCAffineCartier.Descent.Commutes
+#print axioms GLCAffineCartier.Descent.After
+#print axioms GLCAffineCartier.Descent.after_iff
+#print axioms GLCAffineCartier.Descent.section_ext
+#print axioms GLCAffineCartier.Descent.OperatorSheaf
+#print axioms GLCAffineCartier.Descent.OperatorMap
+#print axioms GLCAffineCartier.Descent.operatorCategory
+#print axioms GLCAffineCartier.Descent.sourceFunctor
+#print axioms GLCAffineCartier.Descent.targetFunctor
+#print axioms GLCAffineCartier.Descent.Frame
+#print axioms GLCAffineCartier.Descent.ordinary
+#print axioms GLCAffineCartier.Descent.factorIso
+#print axioms GLCAffineCartier.Descent.factor_natural
+#print axioms GLCAffineCartier.Descent.formFrame
+#print axioms GLCAffineCartier.Descent.realization
+#print axioms GLCAffineCartier.Descent.fst
+#print axioms GLCAffineCartier.Descent.snd
+#print axioms GLCAffineCartier.Descent.descend
+#print axioms GLCAffineCartier.Descent.descend_fst
+#print axioms GLCAffineCartier.Descent.descend_snd
+#print axioms GLCAffineCartier.Descent.realize
+#print axioms GLCAffineCartier.Descent.IsHorizontal
+#print axioms GLCAffineCartier.Descent.test_zero
+#print axioms GLCAffineCartier.Descent.test_infinity
+#print axioms GLCAffineCartier.Descent.horizontal_iff
+#print axioms GLCAffineCartier.Descent.realizeConnections
+#print axioms GLCAffineCartier.Descent.base_map
+#print axioms GLCAffineCartier.Descent.form_map
+#print axioms GLCAffineCartier.Descent.operator_roundtrip
+#print axioms GLCAffineCartier.Descent.sheafUnit
+#print axioms GLCAffineCartier.Descent.sheafCounit
+#print axioms GLCAffineCartier.Descent.unit_affine
+#print axioms GLCAffineCartier.Descent.counit_affine
+#print axioms GLCAffineCartier.Descent.unit_map
+#print axioms GLCAffineCartier.Descent.counit_map
 #print axioms GLCAmitsurConnection.Connection
 #print axioms GLCAmitsurConnection.regular
 #print axioms GLCAmitsurConnection.extend
@@ -7898,6 +8103,76 @@ example : ¬ ∃ s : finiteMaps ℚ, derivedEquiv ((qis ℚ).Q) _
 end
 end SpectralLocalizationSmoke
 
+noncomputable section CartierSheafSmoke
+open GLCAffineCartier.Geometry GLCAffineCartier.TwoChart
+open GLCAffineOperator Polynomial GLCAffineTildeHomUnique Opposite
+local notation "F₃" => ZMod 3
+local notation "v₃" => IsLocalization.Away.invSelf (S := AwayX F₃) (X : Polynomial F₃)
+
+-- On the actual intersection, the unit from the infinity chart gives
+-- the nonzero numerator X⁻¹ in the zero-chart Laurent module.
+example :
+    let Q := poleLine F₃
+    let D := laurentModule Q.zero
+    let a := (secondMap (GLCAffineCartier.Geometry.intersection F₃)
+      (infinity_comparison Q).choose).val.app (op ⊤)
+        (numerator Q.infinity.affine ⊤ (1 : Polynomial F₃))
+    a = numerator D ⊤ v₃ ∧ a ≠ 0 :=
+  pole_section F₃
+
+example : ¬ ∃ s, Represents (poleLine F₃) (0 : Polynomial F₃) (1 : Polynomial F₃) s :=
+  pole_obstruction F₃
+
+end CartierSheafSmoke
+
+noncomputable section CartierRegularSmoke
+open GLCAffineCartier.Regular GLCAffineCartier.TwoChart GLCAffineCartier.Geometry
+open GLC1.ProjectiveLine.TwoChart (Side)
+open AlgebraicGeometry
+local notation "F₃" => ZMod 3
+private abbrev regularPoleTestPair : Connections F₃ 3 :=
+  (matchingEquivalence F₃ 3).functor.obj (poleLine F₃)
+local notation "P₃" => regularPoleTestPair
+local notation "j₃" => GLC1.ProjectiveLine.TwoChart.chartMap F₃ Side.zero
+
+-- The derivative of X times the horizontal generator is nonzero on the
+-- actual open image of the zero chart.
+example : ∃ s : Sec (sheaf (forgetPair P₃)) (j₃).opensRange,
+    nabla P₃ (j₃).opensRange s ≠ 0 := pole_test F₃ 3
+
+-- On every open of the recovered infinity chart, the third iterate vanishes.
+example (U : (Spec (.of (Polynomial F₃))).Opens)
+    (s : Sec ((GLCSchemeModulePullback.pull
+      (GLC1.ProjectiveLine.TwoChart.chartMap F₃ Side.infinity)).obj (sheaf (forgetPair P₃))) U) :
+    ((infinityConnection P₃).D.app U)^[3] s = 0 := (infinityConnection P₃).nil U s
+
+end CartierRegularSmoke
+
+noncomputable section CartierDescentSmoke
+open GLCAffineCartier.Descent GLCAffineCartier.Regular GLCAffineCartier.TwoChart
+open GLCAffineCartier.Geometry AlgebraicGeometry Opposite
+open GLC1.ProjectiveLine.TwoChart (Side)
+local notation "F₃" => ZMod 3
+private abbrev descentPolePair : Connections F₃ 3 :=
+  (matchingEquivalence F₃ 3).functor.obj (poleLine F₃)
+private abbrev descentComparison := (sheafCounit F₃ 3).app descentPolePair
+private abbrev descentOpen := (GLC1.ProjectiveLine.TwoChart.chartMap F₃ Side.zero).opensRange
+private abbrev descentSource := ((matchingEquivalence F₃ 3).inverse ⋙
+  (matchingEquivalence F₃ 3).functor ⋙ realizeConnections F₃ 3).obj descentPolePair
+
+-- The counit recovers both the section and its nonzero derivative
+-- on the actual image open of the zero chart in the pole example.
+set_option maxHeartbeats 900000 in
+example : ∃ x : Sec (sheaf (forgetPair descentPolePair)) descentOpen,
+    nabla descentPolePair descentOpen x ≠ 0 ∧ ∃ y : Sec descentSource.source descentOpen,
+    descentComparison.hom.base.val.app (op descentOpen) y = x ∧
+    descentComparison.hom.form.val.app (op descentOpen) (descentSource.op descentOpen y) =
+      nabla descentPolePair descentOpen x ∧ descentSource.op descentOpen y ≠ 0 := by
+  obtain ⟨x, hx⟩ := pole_test F₃ 3
+  exact ⟨x, hx, operator_roundtrip descentComparison descentOpen x hx⟩
+
+end CartierDescentSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -12941,6 +13216,188 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLC1.ProjectiveLine.Equalizer.product_equalizer",
+    "GLC1.ProjectiveLine.Equalizer.lift_on_open",
+    "GLC1.ProjectiveLine.Charts.first_bijective",
+    "GLCAffineCartier.Geometry.chartValue",
+    "GLCAffineCartier.Geometry.chart_localized",
+    "GLCAffineCartier.Geometry.laurentModule",
+    "GLCAffineCartier.Geometry.zeroMap",
+    "GLCAffineCartier.Geometry.infinityMap",
+    "GLCAffineCartier.Geometry.reverseChange",
+    "GLCAffineCartier.Geometry.zero_comparison",
+    "GLCAffineCartier.Geometry.infinity_comparison",
+    "GLCAffineCartier.Geometry.coordinatesIso",
+    "GLCAffineCartier.Geometry.coordinates_poly",
+    "GLCAffineCartier.Geometry.coordinates_inverted",
+    "GLCAffineCartier.Geometry.ringFrame",
+    "GLCAffineCartier.Geometry.openIso",
+    "GLCAffineCartier.Geometry.zero_projection",
+    "GLCAffineCartier.Geometry.infinity_projection",
+    "GLCAffineCartier.Geometry.intersection",
+    "GLCAffineCartier.Geometry.unit_bijective",
+    "GLCAffineCartier.Geometry.firstMap",
+    "GLCAffineCartier.Geometry.secondMap",
+    "GLCAffineCartier.Geometry.first_top",
+    "GLCAffineCartier.Geometry.second_top",
+    "GLCAffineCartier.Geometry.glue",
+    "GLCAffineCartier.Geometry.left",
+    "GLCAffineCartier.Geometry.right",
+    "GLCAffineCartier.Geometry.square",
+    "GLCAffineCartier.Geometry.compatible",
+    "GLCAffineCartier.Geometry.sections_iff",
+    "GLCAffineCartier.Geometry.left_bijective",
+    "GLCAffineCartier.Geometry.right_bijective",
+    "GLCAffineCartier.Geometry.leftIso",
+    "GLCAffineCartier.Geometry.rightIso",
+    "GLCAffineCartier.Geometry.overlap_square",
+    "GLCAffineCartier.Geometry.numerator_injective",
+    "GLCAffineCartier.Geometry.free_value",
+    "GLCAffineCartier.Geometry.pole_value",
+    "GLCAffineCartier.Geometry.pole_nonzero",
+    "GLCAffineCartier.Geometry.zero_open",
+    "GLCAffineCartier.Geometry.infinity_open",
+    "GLCAffineCartier.Geometry.sheaf",
+    "GLCAffineCartier.Geometry.recoverZero",
+    "GLCAffineCartier.Geometry.recoverInfinity",
+    "GLCAffineCartier.Geometry.recover_transition",
+    "GLCAffineCartier.Geometry.Represents",
+    "GLCAffineCartier.Geometry.global_iff",
+    "GLCAffineCartier.Geometry.pole_section",
+    "GLCAffineCartier.Geometry.pole_obstruction",
+    "GLCAffineCartier.Regular.Operator",
+    "GLCAffineCartier.Regular.Operator.cancel",
+    "GLCAffineCartier.Regular.Operator.raise",
+    "GLCAffineCartier.Regular.Operator.clear",
+    "GLCAffineCartier.Regular.Operator.value",
+    "GLCAffineCartier.Regular.Operator.cleared",
+    "GLCAffineCartier.Regular.Operator.numerator",
+    "GLCAffineCartier.Regular.Operator.smul",
+    "GLCAffineCartier.Regular.Operator.add",
+    "GLCAffineCartier.Regular.Operator.nil",
+    "GLCAffineCartier.Regular.Operator.leibniz",
+    "GLCAffineCartier.Regular.Sec",
+    "GLCAffineCartier.Regular.SectionOp",
+    "GLCAffineCartier.Regular.operate",
+    "GLCAffineCartier.Regular.action",
+    "GLCAffineCartier.Regular.action_numerator",
+    "GLCAffineCartier.Regular.action_nil",
+    "GLCAffineCartier.Regular.Powers",
+    "GLCAffineCartier.Regular.action_power",
+    "GLCAffineCartier.Regular.local_leibniz",
+    "GLCAffineCartier.Regular.derive",
+    "GLCAffineCartier.Regular.derive_res",
+    "GLCAffineCartier.Regular.derive_toOpen",
+    "GLCAffineCartier.Regular.Leibniz",
+    "GLCAffineCartier.Regular.action_leibniz",
+    "GLCAffineCartier.Regular.Horizontal",
+    "GLCAffineCartier.Regular.SectionOp.direct",
+    "GLCAffineCartier.Regular.numerator_test",
+    "GLCAffineCartier.Regular.SectionOp.scale",
+    "GLCAffineCartier.Regular.scale_power",
+    "GLCAffineCartier.Regular.direct_power",
+    "GLCAffineCartier.Regular.underlyingFunctor",
+    "GLCAffineCartier.Regular.localForget",
+    "GLCAffineCartier.Regular.forgetChange",
+    "GLCAffineCartier.Regular.forgetChart",
+    "GLCAffineCartier.Regular.forgetPair",
+    "GLCAffineCartier.Regular.chart_comm",
+    "GLCAffineCartier.Regular.power_closed",
+    "GLCAffineCartier.Regular.scalar",
+    "GLCAffineCartier.Regular.affine",
+    "GLCAffineCartier.Regular.chartAction",
+    "GLCAffineCartier.Regular.laurentOp",
+    "GLCAffineCartier.Regular.overlapAction",
+    "GLCAffineCartier.Regular.factor",
+    "GLCAffineCartier.Regular.reverse_comm",
+    "GLCAffineCartier.Regular.horizontal_comp",
+    "GLCAffineCartier.Regular.iso_cancel",
+    "GLCAffineCartier.Regular.transport",
+    "GLCAffineCartier.Regular.transport_hom",
+    "GLCAffineCartier.Regular.transport_inv",
+    "GLCAffineCartier.Regular.FlatChart",
+    "GLCAffineCartier.Regular.liftChart",
+    "GLCAffineCartier.Regular.regularChart",
+    "GLCAffineCartier.Regular.tilde_horizontal_iff",
+    "GLCAffineCartier.Regular.zero_covariant",
+    "GLCAffineCartier.Regular.infinity_covariant",
+    "GLCAffineCartier.Regular.Matched",
+    "GLCAffineCartier.Regular.matched",
+    "GLCAffineCartier.Regular.scaleIso",
+    "GLCAffineCartier.Regular.scaleIso_app",
+    "GLCAffineCartier.Regular.derive_add",
+    "GLCAffineCartier.Regular.derive_mul",
+    "GLCAffineCartier.Regular.derive_constant",
+    "GLCAffineCartier.Regular.factor_unit",
+    "GLCAffineCartier.Regular.formChange",
+    "GLCAffineCartier.Regular.forms",
+    "GLCAffineCartier.Regular.connection",
+    "GLCAffineCartier.Regular.nabla",
+    "GLCAffineCartier.Regular.nabla_res",
+    "GLCAffineCartier.Regular.nabla_zero",
+    "GLCAffineCartier.Regular.nabla_infinity",
+    "GLCAffineCartier.Regular.zeroConnection",
+    "GLCAffineCartier.Regular.infinityConnection",
+    "GLCAffineCartier.Regular.recover_zero",
+    "GLCAffineCartier.Regular.recover_infinity",
+    "GLCAffineCartier.Regular.chart_witness",
+    "GLCAffineCartier.Regular.pole_test",
+    "GLCAffineCartier.Descent.laurentMap",
+    "GLCAffineCartier.Descent.chart_natural",
+    "GLCAffineCartier.Descent.reversed_natural",
+    "GLCAffineCartier.Descent.chartSheaf",
+    "GLCAffineCartier.Descent.common",
+    "GLCAffineCartier.Descent.chartArrow",
+    "GLCAffineCartier.Descent.commonArrow",
+    "GLCAffineCartier.Descent.zeroFrame",
+    "GLCAffineCartier.Descent.infinityFrame",
+    "GLCAffineCartier.Descent.tilde_numerator",
+    "GLCAffineCartier.Descent.zero_square",
+    "GLCAffineCartier.Descent.infinity_square",
+    "GLCAffineCartier.Descent.forgetChartMap",
+    "GLCAffineCartier.Descent.forgetMap",
+    "GLCAffineCartier.Descent.forgetPairs",
+    "GLCAffineCartier.Descent.forget_injective",
+    "GLCAffineCartier.Descent.Intertwines",
+    "GLCAffineCartier.Descent.chart_horizontal",
+    "GLCAffineCartier.Descent.liftArrow",
+    "GLCAffineCartier.Descent.liftArrow_forget",
+    "GLCAffineCartier.Descent.lift_iff",
+    "GLCAffineCartier.Descent.Commutes",
+    "GLCAffineCartier.Descent.After",
+    "GLCAffineCartier.Descent.after_iff",
+    "GLCAffineCartier.Descent.section_ext",
+    "GLCAffineCartier.Descent.OperatorSheaf",
+    "GLCAffineCartier.Descent.OperatorMap",
+    "GLCAffineCartier.Descent.operatorCategory",
+    "GLCAffineCartier.Descent.sourceFunctor",
+    "GLCAffineCartier.Descent.targetFunctor",
+    "GLCAffineCartier.Descent.Frame",
+    "GLCAffineCartier.Descent.ordinary",
+    "GLCAffineCartier.Descent.factorIso",
+    "GLCAffineCartier.Descent.factor_natural",
+    "GLCAffineCartier.Descent.formFrame",
+    "GLCAffineCartier.Descent.realization",
+    "GLCAffineCartier.Descent.fst",
+    "GLCAffineCartier.Descent.snd",
+    "GLCAffineCartier.Descent.descend",
+    "GLCAffineCartier.Descent.descend_fst",
+    "GLCAffineCartier.Descent.descend_snd",
+    "GLCAffineCartier.Descent.realize",
+    "GLCAffineCartier.Descent.IsHorizontal",
+    "GLCAffineCartier.Descent.test_zero",
+    "GLCAffineCartier.Descent.test_infinity",
+    "GLCAffineCartier.Descent.horizontal_iff",
+    "GLCAffineCartier.Descent.realizeConnections",
+    "GLCAffineCartier.Descent.base_map",
+    "GLCAffineCartier.Descent.form_map",
+    "GLCAffineCartier.Descent.operator_roundtrip",
+    "GLCAffineCartier.Descent.sheafUnit",
+    "GLCAffineCartier.Descent.sheafCounit",
+    "GLCAffineCartier.Descent.unit_affine",
+    "GLCAffineCartier.Descent.counit_affine",
+    "GLCAffineCartier.Descent.unit_map",
+    "GLCAffineCartier.Descent.counit_map",
     "GLCSpectral.sign",
     "GLCSpectral.sign_succ",
     "GLCSpectral.part",

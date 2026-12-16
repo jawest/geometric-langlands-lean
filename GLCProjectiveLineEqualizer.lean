@@ -23,7 +23,7 @@ universe u
 section
 variable {X : Scheme.{u}} {P Q B : X.Modules} (f : P ⟶ B) (g : Q ⟶ B)
 
-private theorem product_equalizer :
+theorem product_equalizer :
     IsPullback (equalizer.ι (prod.fst ≫ f) (prod.snd ≫ g) ≫ prod.fst)
       (equalizer.ι (prod.fst ≫ f) (prod.snd ≫ g) ≫ prod.snd) f g := by
   let e := equalizer.ι (prod.fst ≫ f) (prod.snd ≫ g)
@@ -66,7 +66,7 @@ private theorem pair_lift {A C D E : Type u} {a : A ⟶ C} {b : A ⟶ D}
         exact funext fun _ => ht'
     exact congrFun h' PUnit.unit
 
-private theorem lift_on_open {M : X.Modules} {a : M ⟶ P} {b : M ⟶ Q}
+theorem lift_on_open {M : X.Modules} {a : M ⟶ P} {b : M ⟶ Q}
     (h : IsPullback a b f g) (U : X.Opens) (x : P.val.obj (op U)) (y : Q.val.obj (op U)) :
     (∃! t : M.val.obj (op U), a.val.app (op U) t = x ∧ b.val.app (op U) t = y) ↔
       f.val.app (op U) x = g.val.app (op U) y := by

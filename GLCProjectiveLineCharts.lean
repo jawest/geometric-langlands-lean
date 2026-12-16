@@ -55,7 +55,7 @@ private theorem boundary_bijective (j : Y ⟶ Z) (p : X ⟶ Y) [IsOpenImmersion 
   subst i
   exact (iso_app t (p ⁻¹ᵁ j ⁻¹ᵁ U)).comp (unit_bijective p e _ hu)
 
-private theorem first_bijective {A B C D : Type u} {a : A → B} {b : A → C}
+theorem first_bijective {A B C D : Type u} {a : A → B} {b : A → C}
     {f : B → D} {g : C → D}
     (h : ∀ y z, (∃! x, a x = y ∧ b x = z) ↔ f y = g z)
     (hw : ∀ x, f (a x) = g (b x)) (hg : Function.Bijective g) :

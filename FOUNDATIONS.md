@@ -950,10 +950,70 @@ m(X) ↦ X⁻¹ m(X⁻¹) in the receiving coordinate. Over 𝔽₃ the audit ch
 the nonzero horizontal frame with factor X⁻³, the reverse transition
 and the unit–counit composite on that frame.
 
-To reach a sheaf-level statement, one must identify these algebraic
-restrictions with the restrictions of the associated module sheaves
-and their connections, then prove that restriction and gluing on the
-two-chart scheme recover objects and morphisms in both directions.
+[Module sheaves from matching pairs](GLCAffineCartierModel.lean)
+constructs a sheaf of modules on the glued two-chart projective-line
+model from each supplied downstairs pair. The [scheme intersection](GLCAffineCartierIntersection.lean) is Spec of the Cartier localization,
+with the two maps given by X and X⁻¹. Both [pullback comparisons](GLCAffineCartierSheaf.lean) identify the restricted tilde modules with
+the tilde of the zero chart’s Laurent module. The infinity comparison
+applies the supplied inverse transition to the localized numerator.
+
+The [equalizer](GLCAffineCartierGlue.lean) matches sections on each
+open. A [restriction lemma](GLCAffineCartierOpenUnit.lean) for arbitrary
+modules gives chart recovery without a freeness assumption.
+`recover_transition` checks that the recovered frames agree on the
+intersection. For prescribed chart numerators, `global_iff` tests
+existence and uniqueness of a global section by the original matching
+equation. The audit checks the [simple pole](GLCAffineCartierNumerator.lean)
+over 𝔽₃ and rules out matching it with zero.
+
+[Chartwise p-flat connections](GLCAffineCartierTransport.lean)
+start with a supplied pair of differential modules in characteristic p.
+[Forgetting the operators](GLCAffineCartierFrames.lean) retains the
+localization frames. To extend each operator to [germs](GLCAffineCartierGerms.lean),
+clear a denominator s by sᵖ. The same argument controls torsion.
+The [section operators](GLCAffineCartierSections.lean) on all affine
+opens commute with restrictions, have zero p-th iterate, and satisfy
+the [Leibniz rule](GLCAffineCartierLeibniz.lean) for arbitrary regular
+functions. The scalar derivative is additive, obeys the product rule
+and kills constants.
+
+The two [overlap equations](GLCAffineCartierOverlapSheaf.lean) hold
+on all opens by a [local fraction test](GLCAffineCartierCovariance.lean).
+For Y = X⁻¹ we have dX = −X² dY. In the dY frame, the form-valued
+equalizer therefore multiplies the zero-chart comparison by −X².
+The [matched operator](GLCAffineCartierMatched.lean) gives
+`GLCAffineCartier.Regular.nabla` on every open of the glued model.
+It is additive, commutes with restriction, and projects to the two
+chart derivatives. The actual chart recovery isomorphisms intertwine
+the transported operators in both directions. On each polynomial chart
+[`tilde_horizontal_iff`](GLCAffineCartierRegular.lean) detects
+horizontality of a module map on its associated sheaf. The
+[𝔽₃ test](GLCAffineCartierExample.lean) differentiates X times a
+horizontal generator on the open image of the zero chart of the
+Cartier pullback of the simple-pole line.
+
+The Leibniz and p-flatness conditions here use the two chart coordinates.
+The form sheaf is defined by differential gluing. Comparing it with
+an intrinsic sheaf of Kähler differentials tensored with the module
+remains separate.
+
+[Matching maps](GLCAffineCartierNaturality.lean) induce maps of the
+two [glued sheaves](GLCAffineCartierRealization.lean), with the −X²
+factor retained on the form side. For such a map,
+[commutation on every open](GLCAffineCartierHorizontal.lean) is equivalent
+to a [unique lift](GLCAffineCartierForget.lean) to a map of the matching
+connection data. The proof [tests the two projections](GLCAffineCartierDetection.lean)
+on image opens, where each chart section lifts.
+
+The [unit and counit](GLCAffineCartierRoundTrip.lean) of the matching
+equivalence give natural isomorphisms after sheaf realization. Their
+projections are the pushforwards of the tilde maps of the affine unit
+and counit. The counit is an isomorphism of [sheaves with operators](GLCAffineCartierOperatorSheaf.lean)
+and acts on both the module and its explicit form target. The source
+categories still include the supplied chart presentations. An intrinsic
+sheaf equivalence would require constructing horizontal invariants
+independently of these presentations and comparing arbitrary objects
+and morphisms with the chart models. No identification with Proj is used.
 
 [GLC1TorusPunctured.lean](GLC1TorusPunctured.lean) extends the
 single-point argument to the punctured line `D(X)`. For every element
