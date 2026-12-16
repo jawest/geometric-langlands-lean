@@ -101,6 +101,12 @@ import GLCPolynomialWeylPBW
 import GLCPolynomialOperators
 import GLCLaurentOperators
 import GLCProjectiveLineOperators
+import GLCPrincipalRestriction
+import GLCPrincipalGluing
+import GLCOperatorSections
+import GLCOperatorPullback
+import GLCOperatorGluing
+import GLCOperatorLaurent
 import GLCAmitsurConnection
 import GLCAmitsurCommutator
 import GLCAmitsurHorizontalCategory
@@ -1786,6 +1792,212 @@ set_option warningAsError true
 #print axioms GLCLaurent.second_extension_iff
 #print axioms GLCLaurent.overlap_iff
 #print axioms GLCLaurent.overlap_D_sq
+#print axioms GLCPrincipal.Op
+#print axioms GLCPrincipal.mult
+#print axioms GLCPrincipal.mult_apply
+#print axioms GLCPrincipal.comm
+#print axioms GLCPrincipal.comm_apply
+#print axioms GLCPrincipal.comm_mul
+#print axioms GLCPrincipal.orderLe
+#print axioms GLCPrincipal.order_zero
+#print axioms GLCPrincipal.order_succ
+#print axioms GLCPrincipal.order_mono
+#print axioms GLCPrincipal.mult_order_zero
+#print axioms GLCPrincipal.order_mul
+#print axioms GLCPrincipal.finiteOrder
+#print axioms GLCPrincipal.deriv
+#print axioms GLCPrincipal.deriv_polynomial
+#print axioms GLCPrincipal.deriv_inv
+#print axioms GLCPrincipal.comm_deriv
+#print axioms GLCPrincipal.comm_X
+#print axioms GLCPrincipal.order_deriv
+#print axioms GLCPrincipal.centralizer
+#print axioms GLCPrincipal.finite_ext
+#print axioms GLCPrincipal.term
+#print axioms GLCPrincipal.term_zero
+#print axioms GLCPrincipal.term_order
+#print axioms GLCPrincipal.comm_term
+#print axioms GLCPrincipal.ordered
+#print axioms GLCPrincipal.term_mem
+#print axioms GLCPrincipal.order_eq_ordered
+#print axioms GLCPrincipal.deriv_map
+#print axioms GLCPrincipal.term_map
+#print axioms GLCPrincipal.extend_bound
+#print axioms GLCPrincipal.transition
+#print axioms GLCPrincipal.transition_apply
+#print axioms GLCPrincipal.transition_unique
+#print axioms GLCPrincipal.transition_order
+#print axioms GLCPrincipal.map_injective
+#print axioms GLCPrincipal.transition_order_iff
+#print axioms GLCPrincipal.transition_injective
+#print axioms GLCPrincipal.transition_id
+#print axioms GLCPrincipal.transition_comp
+#print axioms GLCPrincipal.polynomial_order
+#print axioms GLCPrincipal.polynomial
+#print axioms GLCPrincipal.restrict
+#print axioms GLCPrincipal.restrict_apply
+#print axioms GLCPrincipal.restrict_unique
+#print axioms GLCPrincipal.restrict_order_iff
+#print axioms GLCPrincipal.restrict_injective
+#print axioms GLCPrincipal.restrict_D
+#print axioms GLCPrincipal.restrict_X
+#print axioms GLCPrincipal.restrict_trans
+#print axioms GLCPrincipal.restrict_iterated
+#print axioms GLCPrincipal.restrict_away
+#print axioms GLCPrincipal.laurent_order
+#print axioms GLCPrincipal.restrict_laurent
+#print axioms GLCPrincipal.forgetBound
+#print axioms GLCPrincipal.composeBound
+#print axioms GLCPrincipal.moment
+#print axioms GLCPrincipal.moment_zero
+#print axioms GLCPrincipal.moment_succ
+#print axioms GLCPrincipal.coeff
+#print axioms GLCPrincipal.moment_ext
+#print axioms GLCPrincipal.moment_term
+#print axioms GLCPrincipal.assemble
+#print axioms GLCPrincipal.coeff_assemble
+#print axioms GLCPrincipal.coeff_ext
+#print axioms GLCPrincipal.coeffEquiv
+#print axioms GLCPrincipal.boundMap
+#print axioms GLCPrincipal.boundMap_apply
+#print axioms GLCPrincipal.boundMap_compose
+#print axioms GLCPrincipal.moment_map
+#print axioms GLCPrincipal.coeff_boundMap
+#print axioms GLCPrincipal.firstMap
+#print axioms GLCPrincipal.secondMap
+#print axioms GLCPrincipal.denominator
+#print axioms GLCPrincipal.toPiece
+#print axioms GLCPrincipal.fromFirst
+#print axioms GLCPrincipal.fromSecond
+#print axioms GLCPrincipal.coeff_toPiece
+#print axioms GLCPrincipal.coeff_first
+#print axioms GLCPrincipal.coeff_second
+#print axioms GLCPrincipal.first_piece
+#print axioms GLCPrincipal.second_piece
+#print axioms GLCPrincipal.toPiece_compose
+#print axioms GLCPrincipal.matching
+#print axioms GLCPrincipal.matchingCompose
+#print axioms GLCPrincipal.pieces
+#print axioms GLCPrincipal.pieces_compose
+#print axioms GLCPrincipal.glue_unique
+#print axioms GLCPrincipal.coverEquiv
+#print axioms GLCPrincipal.glue_compose
+#print axioms GLCPrincipal.localOperator
+#print axioms GLCPrincipal.toPiece_assemble
+#print axioms GLCOperatorSheaf.line
+#print axioms GLCOperatorSheaf.Domain
+#print axioms GLCOperatorSheaf.level
+#print axioms GLCOperatorSheaf.Functions
+#print axioms GLCOperatorSheaf.Sections
+#print axioms GLCOperatorSheaf.exists_basic
+#print axioms GLCOperatorSheaf.equation
+#print axioms GLCOperatorSheaf.basic_equation
+#print axioms GLCOperatorSheaf.openLocalization
+#print axioms GLCOperatorSheaf.baseAlgebra
+#print axioms GLCOperatorSheaf.baseTower
+#print axioms GLCOperatorSheaf.sectionModule
+#print axioms GLCOperatorSheaf.res
+#print axioms GLCOperatorSheaf.sectionRes
+#print axioms GLCOperatorSheaf.coordinates
+#print axioms GLCOperatorSheaf.coordinates_res
+#print axioms GLCOperatorSheaf.operator
+#print axioms GLCOperatorSheaf.operator_coeff
+#print axioms GLCOperatorSheaf.operator_res
+#print axioms GLCOperatorSheaf.operator_res_apply
+#print axioms GLCOperatorSheaf.operator_smul
+#print axioms GLCOperatorSheaf.compose
+#print axioms GLCOperatorSheaf.operator_compose
+#print axioms GLCOperatorSheaf.compose_apply
+#print axioms GLCOperatorSheaf.compose_res
+#print axioms GLCOperatorSheaf.raise
+#print axioms GLCOperatorSheaf.operator_raise
+#print axioms GLCOperatorSheaf.raise_res
+#print axioms GLCOperatorSheaf.raise_smul
+#print axioms GLCOperatorSheaf.inclusion
+#print axioms GLCOperatorSheaf.section_ext
+#print axioms GLCOperatorSheaf.multiplication
+#print axioms GLCOperatorSheaf.multiplication_res
+#print axioms GLCOperatorSheaf.scalars
+#print axioms GLCOperatorSheaf.scalars_res
+#print axioms GLCOperatorSheaf.basicOperator
+#print axioms GLCOperatorSheaf.basicOperator_coeff
+#print axioms GLCOperatorSheaf.basicOperator_eq
+#print axioms GLCOperatorSheaf.basicOperator_apply
+#print axioms GLCOperatorSheaf.basicOperator_compose
+#print axioms GLCOperatorSheaf.basicOperator_res
+#print axioms GLCOperatorSheaf.polynomialSection
+#print axioms GLCOperatorSheaf.polynomialSection_res
+#print axioms GLC1.ProjectiveLine.Charts.onOverlap_adjoint
+#print axioms GLCOperatorSheaf.conjugation
+#print axioms GLCOperatorSheaf.conjugation_apply
+#print axioms GLCOperatorSheaf.conjugation_mult
+#print axioms GLCOperatorSheaf.comm_conjugation
+#print axioms GLCOperatorSheaf.conjugation_order
+#print axioms GLCOperatorSheaf.boundedChange
+#print axioms GLCOperatorSheaf.transport
+#print axioms GLCOperatorSheaf.operator_transport
+#print axioms GLCOperatorSheaf.transport_apply
+#print axioms GLCOperatorSheaf.transport_smul
+#print axioms GLCOperatorSheaf.transport_raise
+#print axioms GLCOperatorSheaf.transport_compose
+#print axioms GLCOperatorSheaf.transport_res
+#print axioms GLCOperatorSheaf.frame
+#print axioms GLCOperatorSheaf.toFrame
+#print axioms GLCOperatorSheaf.toFrame_bijective
+#print axioms GLCOperatorSheaf.frameIso
+#print axioms GLCOperatorSheaf.frameIso_adjoint
+#print axioms GLCOperatorSheaf.SameBase
+#print axioms GLCOperatorSheaf.imageOpen
+#print axioms GLCOperatorSheaf.chartRing
+#print axioms GLCOperatorSheaf.chartRing_res
+#print axioms GLCOperatorSheaf.chartRing_polynomial
+#print axioms GLCOperatorSheaf.exchange
+#print axioms GLCOperatorSheaf.exchange_res
+#print axioms GLCOperatorSheaf.LocalFrame
+#print axioms GLCOperatorSheaf.readFrame
+#print axioms GLCOperatorSheaf.readFrame_res
+#print axioms GLCOperatorSheaf.readFrame_smul
+#print axioms GLCOperatorSheaf.changeFrame
+#print axioms GLCOperatorSheaf.changeFrame_read
+#print axioms GLCOperatorSheaf.changeFrame_res
+#print axioms GLCOperatorSheaf.sheafChange
+#print axioms GLCOperatorSheaf.overlap
+#print axioms GLCOperatorSheaf.PullSections
+#print axioms GLCOperatorSheaf.chartSection
+#print axioms GLCOperatorSheaf.cross
+#print axioms GLCOperatorSheaf.cross_read
+#print axioms GLCOperatorSheaf.cross_res
+#print axioms GLCOperatorSheaf.pullRaise
+#print axioms GLCOperatorSheaf.cross_raise
+#print axioms GLCOperatorSheaf.pullCompose
+#print axioms GLCOperatorSheaf.cross_compose
+#print axioms GLCOperatorSheaf.sameBase_projections
+#print axioms GLCOperatorSheaf.inversionIso
+#print axioms GLCOperatorSheaf.pullSection
+#print axioms GLCOperatorSheaf.chartSection_pullSection
+#print axioms GLCOperatorSheaf.pullRaise_eq
+#print axioms GLCOperatorSheaf.overlap_inclusion
+#print axioms GLCOperatorSheaf.inversionIso_inclusion
+#print axioms GLCOperatorSheaf.chartRing_top
+#print axioms GLCOperatorSheaf.zeroLaurent
+#print axioms GLCOperatorSheaf.infinityLaurent
+#print axioms GLCOperatorSheaf.zeroLaurent_polynomial
+#print axioms GLCOperatorSheaf.infinityLaurent_polynomial
+#print axioms GLCOperatorSheaf.readLaurent
+#print axioms GLCOperatorSheaf.readLaurent_cross
+#print axioms GLCOperatorSheaf.infinitySquare
+#print axioms GLCOperatorSheaf.inversionIso_square
+#print axioms GLCOperatorSheaf.zeroBoundary
+#print axioms GLCOperatorSheaf.infinityBoundary
+#print axioms GLCOperatorSheaf.projectiveLevel
+#print axioms GLCOperatorSheaf.zeroProjection
+#print axioms GLCOperatorSheaf.infinityProjection
+#print axioms GLCOperatorSheaf.matching
+#print axioms GLCOperatorSheaf.zeroProjection_bijective
+#print axioms GLCOperatorSheaf.infinityProjection_bijective
+#print axioms GLCOperatorSheaf.zeroChart
+#print axioms GLCOperatorSheaf.infinityChart
+#print axioms GLCOperatorSheaf.projective_transition
 #print axioms GLCAmitsurConnection.Connection
 #print axioms GLCAmitsurConnection.regular
 #print axioms GLCAmitsurConnection.extend
@@ -5369,6 +5581,170 @@ example : (restrictInfinity ℚ (differentialEquiv ℚ (D ℚ ^ 2))).val ∈ ord
     norm_num at h₂
 
 end InversionSmoke
+
+section PrincipalOperatorSmoke
+open GLCPrincipal
+open GLCPolynomialWeyl (D differentialEquiv)
+
+private noncomputable abbrev puncture : Polynomial ℚ := Polynomial.X - 1
+private abbrev PuncturedRing := Localization.Away puncture
+
+-- Evaluate the restricted derivative on the genuine fraction 1/(X−1).
+example :
+    (GLCPrincipal.restrict ℚ PuncturedRing puncture (differentialEquiv ℚ (D ℚ))).val
+        (IsLocalization.Away.invSelf puncture) =
+      -((IsLocalization.Away.invSelf puncture : PuncturedRing) ^ 2) := by
+  rw [restrict_D, Derivation.coeFn_coe, deriv_inv]
+  have e : puncture.derivative = 1 := by simp [puncture]
+  rw [e, map_one, one_mul]
+
+-- The restricted operator has exact order one on this nonempty open.
+example :
+    let F := GLCPrincipal.restrict ℚ PuncturedRing puncture (differentialEquiv ℚ (D ℚ))
+    F.val ∈ orderLe ℚ PuncturedRing 1 ∧ F.val ∉ orderLe ℚ PuncturedRing 0 := by
+  have hg : puncture ≠ 0 := by
+    simpa only [map_one] using Polynomial.X_sub_C_ne_zero (1 : ℚ)
+  dsimp only
+  rw [restrict_order_iff ℚ _ _ hg, restrict_order_iff ℚ _ _ hg,
+    GLCPolynomialWeyl.differentialEquiv_apply]
+  refine ⟨GLCPolynomialWeyl.D_order_one ℚ, fun h => ?_⟩
+  have hz := (GLCPolynomialWeyl.order_zero ℚ _).mp h Polynomial.X
+  rw [GLCPolynomialWeyl.comm_D, Polynomial.derivative_X, map_one] at hz
+  exact one_ne_zero hz
+
+-- Invert X next and compare the two restrictions on the entire iterated ring.
+example (F : GLCPolynomialWeyl.finiteOrder ℚ) :
+    let S := Localization.Away (algebraMap (Polynomial ℚ) PuncturedRing Polynomial.X)
+    transition ℚ PuncturedRing puncture S (puncture * Polynomial.X)
+        (IsScalarTower.toAlgHom (Polynomial ℚ) PuncturedRing S)
+        (GLCPrincipal.restrict ℚ PuncturedRing puncture F) =
+      GLCPrincipal.restrict ℚ S (puncture * Polynomial.X) F :=
+  restrict_iterated ℚ PuncturedRing puncture Polynomial.X F
+
+end PrincipalOperatorSmoke
+
+namespace PrincipalGluingSmoke
+noncomputable section
+open GLCPrincipal Polynomial
+local notation "A" => Polynomial ℚ
+
+local instance atOne : IsLocalization.Away (1 : A) A :=
+  IsLocalization.away_of_isUnit_of_bijective A isUnit_one Function.bijective_id
+
+-- D(X) and D(1−X) cover the line.
+private def opens : Set A := {X, 1 - X}
+
+private theorem covers : (⨆ a ∈ opens, PrimeSpectrum.basicOpen a) = ⊤ := by
+  apply PrimeSpectrum.iSup_basicOpen_eq_top_iff'.mpr
+  apply (Ideal.eq_top_iff_one _).mpr
+  have hx : (X : A) ∈ Ideal.span opens := Ideal.subset_span (by simp [opens])
+  have hy : (1 - X : A) ∈ Ideal.span opens := Ideal.subset_span (by simp [opens])
+  simpa only [sub_add_cancel] using (Ideal.span opens).add_mem hy hx
+
+private def c (j : Fin 2) : A := if j.val = 0 then 1 else X
+
+-- Build the two operators in the individual localizations.
+private def family : matching ℚ A 1 opens 1 := by
+  refine ⟨fun a => localOperator ℚ A 1 a.val 1
+    (fun j => algebraMap A (Localization.Away a.val) (c j)), ?_⟩
+  intro a b
+  dsimp only
+  rw [← toPiece_assemble ℚ A 1 a.val 1 c, ← toPiece_assemble ℚ A 1 b.val 1 c,
+    first_piece, second_piece]
+
+-- The glued 1 + X∂ has leading coefficient X, in particular it is nonzero.
+example :
+    let F := (coverEquiv ℚ A 1 opens covers 1).symm family
+    GLCPrincipal.coeff ℚ A F.val 1 = X ∧ F ≠ 0 := by
+  have he : (coverEquiv ℚ A 1 opens covers 1).symm family = assemble ℚ A 1 1 c := by
+    apply (coverEquiv ℚ A 1 opens covers 1).injective
+    rw [LinearEquiv.apply_symm_apply]
+    exact Subtype.ext (funext fun a => (toPiece_assemble ℚ A 1 a.val 1 c).symm)
+  have hc : GLCPrincipal.coeff ℚ A (assemble ℚ A 1 1 c).val 1 = X :=
+    (coeff_assemble ℚ A 1 1 c (1 : Fin 2)).trans (by simp [c])
+  dsimp only
+  rw [he]
+  refine ⟨hc, fun h => ?_⟩
+  rw [h] at hc
+  change GLCPrincipal.coeff ℚ A 0 1 = X at hc
+  rw [GLCPrincipal.coeff, map_zero, smul_zero] at hc
+  exact Polynomial.X_ne_zero hc.symm
+
+end
+end PrincipalGluingSmoke
+
+namespace OperatorSheafSmoke
+noncomputable section
+
+open CategoryTheory GLCOperatorSheaf PrimeSpectrum Polynomial
+open LaurentPolynomial (T)
+local notation "A" => Polynomial ℚ
+local notation "L" => LaurentPolynomial ℚ
+
+local instance atOne : IsLocalization.Away (1 : A) A :=
+  IsLocalization.away_of_isUnit_of_bijective A isUnit_one Function.bijective_id
+
+local instance tower : IsScalarTower ℚ A L :=
+  IsScalarTower.of_algebraMap_eq fun r => by
+    rw [LaurentPolynomial.algebraMap_eq_toLaurent, Polynomial.algebraMap_eq,
+      Polynomial.toLaurent_C, LaurentPolynomial.C_eq_algebraMap]
+
+private def incl : basicOpen (X : A) ⟶ basicOpen (1 : A) :=
+  homOfLE (by rw [basicOpen_one]; exact le_top)
+
+-- This restriction genuinely leaves the full affine chart.
+example : basicOpen (X : A) ≠ ⊤ := by
+  intro h
+  have le : basicOpen (1 : A) ≤ basicOpen (X : A) := by rw [h]; exact le_top
+  exact Polynomial.not_isUnit_X ((basicOpen_le_basicOpen_iff_algebraMap_isUnit (S := A)).mp le)
+
+private def d : GLCPolynomialWeyl.finiteOrder ℚ :=
+  GLCPolynomialWeyl.differentialEquiv ℚ (GLCPolynomialWeyl.D ℚ)
+
+private theorem hd : d.val ∈ GLCPolynomialWeyl.orderLe ℚ 1 :=
+  GLCPolynomialWeyl.D_order_one ℚ
+
+-- Restrict the global derivative by the sheaf map and evaluate on the inverse coordinate.
+example :
+    let s := sectionRes ℚ _ _ incl (polynomialSection ℚ d hd)
+    (basicOperator ℚ X L 1 s).val (T (-1)) (-2) = -1 ∧ s ≠ 0 := by
+  intro s
+  have e : (basicOperator ℚ X L 1 s).val = (GLCPrincipal.restrict ℚ L X d).val :=
+    congrArg Subtype.val (polynomialSection_res ℚ X L incl d hd)
+  have h : (basicOperator ℚ X L 1 s).val (T (-1)) (-2) = -1 := by
+    rw [e, GLCPrincipal.restrict_laurent, d, GLCLaurent.restrict_weyl, GLCLaurent.action_D,
+      Derivation.coeFn_coe, GLCLaurent.deriv_inv, Finsupp.neg_apply, LaurentPolynomial.T_apply,
+      if_pos rfl]
+  refine ⟨h, fun hs => ?_⟩
+  rw [hs, map_zero] at h
+  change (0 : ℚ) = -1 at h
+  norm_num at h
+
+end
+end OperatorSheafSmoke
+
+section OperatorOverlapSmoke
+open CategoryTheory Opposite GLCOperatorSheaf
+open GLC1.ProjectiveLine.TwoChart GLC1.ProjectiveLine.Twist
+open LaurentPolynomial (T)
+
+-- Read the actual sheaf transition on ∂Y². Both its principal coefficient
+-- and the correction of order one survive on the rational intersection.
+example :
+    let F := (readLaurent ℚ (projection ℚ Side.zero) (zeroLaurent ℚ) 2
+      ((inversionIso ℚ 2).hom.val.app (op ⊤) (infinitySquare ℚ))).val
+    GLCLaurent.moment ℚ 1 F 3 = 2 ∧ GLCLaurent.moment ℚ 2 F 4 = 2 ∧
+      GLCLaurent.moment ℚ 1 (GLCLaurent.term ℚ 2 (T 4)) 3 = 0 := by
+  dsimp only
+  rw [inversionIso_square, map_add, map_add, GLCLaurent.moment_term,
+    GLCLaurent.moment_term, GLCLaurent.moment_term, GLCLaurent.moment_term,
+    if_neg (by decide : 1 ≠ 2), if_neg (by decide : 2 ≠ 1), if_pos rfl, if_pos rfl,
+    zero_add, add_zero, Nat.factorial_one, one_smul, show Nat.factorial 2 = 2 by decide,
+    two_smul, Finsupp.add_apply, Finsupp.add_apply, LaurentPolynomial.T_apply,
+    LaurentPolynomial.T_apply, if_pos rfl, if_pos rfl]
+  exact ⟨one_add_one_eq_two, one_add_one_eq_two, rfl⟩
+
+end OperatorOverlapSmoke
 
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
@@ -10097,6 +10473,212 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCPrincipal.Op",
+    "GLCPrincipal.mult",
+    "GLCPrincipal.mult_apply",
+    "GLCPrincipal.comm",
+    "GLCPrincipal.comm_apply",
+    "GLCPrincipal.comm_mul",
+    "GLCPrincipal.orderLe",
+    "GLCPrincipal.order_zero",
+    "GLCPrincipal.order_succ",
+    "GLCPrincipal.order_mono",
+    "GLCPrincipal.mult_order_zero",
+    "GLCPrincipal.order_mul",
+    "GLCPrincipal.finiteOrder",
+    "GLCPrincipal.deriv",
+    "GLCPrincipal.deriv_polynomial",
+    "GLCPrincipal.deriv_inv",
+    "GLCPrincipal.comm_deriv",
+    "GLCPrincipal.comm_X",
+    "GLCPrincipal.order_deriv",
+    "GLCPrincipal.centralizer",
+    "GLCPrincipal.finite_ext",
+    "GLCPrincipal.term",
+    "GLCPrincipal.term_zero",
+    "GLCPrincipal.term_order",
+    "GLCPrincipal.comm_term",
+    "GLCPrincipal.ordered",
+    "GLCPrincipal.term_mem",
+    "GLCPrincipal.order_eq_ordered",
+    "GLCPrincipal.deriv_map",
+    "GLCPrincipal.term_map",
+    "GLCPrincipal.extend_bound",
+    "GLCPrincipal.transition",
+    "GLCPrincipal.transition_apply",
+    "GLCPrincipal.transition_unique",
+    "GLCPrincipal.transition_order",
+    "GLCPrincipal.map_injective",
+    "GLCPrincipal.transition_order_iff",
+    "GLCPrincipal.transition_injective",
+    "GLCPrincipal.transition_id",
+    "GLCPrincipal.transition_comp",
+    "GLCPrincipal.polynomial_order",
+    "GLCPrincipal.polynomial",
+    "GLCPrincipal.restrict",
+    "GLCPrincipal.restrict_apply",
+    "GLCPrincipal.restrict_unique",
+    "GLCPrincipal.restrict_order_iff",
+    "GLCPrincipal.restrict_injective",
+    "GLCPrincipal.restrict_D",
+    "GLCPrincipal.restrict_X",
+    "GLCPrincipal.restrict_trans",
+    "GLCPrincipal.restrict_iterated",
+    "GLCPrincipal.restrict_away",
+    "GLCPrincipal.laurent_order",
+    "GLCPrincipal.restrict_laurent",
+    "GLCPrincipal.forgetBound",
+    "GLCPrincipal.composeBound",
+    "GLCPrincipal.moment",
+    "GLCPrincipal.moment_zero",
+    "GLCPrincipal.moment_succ",
+    "GLCPrincipal.coeff",
+    "GLCPrincipal.moment_ext",
+    "GLCPrincipal.moment_term",
+    "GLCPrincipal.assemble",
+    "GLCPrincipal.coeff_assemble",
+    "GLCPrincipal.coeff_ext",
+    "GLCPrincipal.coeffEquiv",
+    "GLCPrincipal.boundMap",
+    "GLCPrincipal.boundMap_apply",
+    "GLCPrincipal.boundMap_compose",
+    "GLCPrincipal.moment_map",
+    "GLCPrincipal.coeff_boundMap",
+    "GLCPrincipal.firstMap",
+    "GLCPrincipal.secondMap",
+    "GLCPrincipal.denominator",
+    "GLCPrincipal.toPiece",
+    "GLCPrincipal.fromFirst",
+    "GLCPrincipal.fromSecond",
+    "GLCPrincipal.coeff_toPiece",
+    "GLCPrincipal.coeff_first",
+    "GLCPrincipal.coeff_second",
+    "GLCPrincipal.first_piece",
+    "GLCPrincipal.second_piece",
+    "GLCPrincipal.toPiece_compose",
+    "GLCPrincipal.matching",
+    "GLCPrincipal.matchingCompose",
+    "GLCPrincipal.pieces",
+    "GLCPrincipal.pieces_compose",
+    "GLCPrincipal.glue_unique",
+    "GLCPrincipal.coverEquiv",
+    "GLCPrincipal.glue_compose",
+    "GLCPrincipal.localOperator",
+    "GLCPrincipal.toPiece_assemble",
+    "GLCOperatorSheaf.line",
+    "GLCOperatorSheaf.Domain",
+    "GLCOperatorSheaf.level",
+    "GLCOperatorSheaf.Functions",
+    "GLCOperatorSheaf.Sections",
+    "GLCOperatorSheaf.exists_basic",
+    "GLCOperatorSheaf.equation",
+    "GLCOperatorSheaf.basic_equation",
+    "GLCOperatorSheaf.openLocalization",
+    "GLCOperatorSheaf.baseAlgebra",
+    "GLCOperatorSheaf.baseTower",
+    "GLCOperatorSheaf.sectionModule",
+    "GLCOperatorSheaf.res",
+    "GLCOperatorSheaf.sectionRes",
+    "GLCOperatorSheaf.coordinates",
+    "GLCOperatorSheaf.coordinates_res",
+    "GLCOperatorSheaf.operator",
+    "GLCOperatorSheaf.operator_coeff",
+    "GLCOperatorSheaf.operator_res",
+    "GLCOperatorSheaf.operator_res_apply",
+    "GLCOperatorSheaf.operator_smul",
+    "GLCOperatorSheaf.compose",
+    "GLCOperatorSheaf.operator_compose",
+    "GLCOperatorSheaf.compose_apply",
+    "GLCOperatorSheaf.compose_res",
+    "GLCOperatorSheaf.raise",
+    "GLCOperatorSheaf.operator_raise",
+    "GLCOperatorSheaf.raise_res",
+    "GLCOperatorSheaf.raise_smul",
+    "GLCOperatorSheaf.inclusion",
+    "GLCOperatorSheaf.section_ext",
+    "GLCOperatorSheaf.multiplication",
+    "GLCOperatorSheaf.multiplication_res",
+    "GLCOperatorSheaf.scalars",
+    "GLCOperatorSheaf.scalars_res",
+    "GLCOperatorSheaf.basicOperator",
+    "GLCOperatorSheaf.basicOperator_coeff",
+    "GLCOperatorSheaf.basicOperator_eq",
+    "GLCOperatorSheaf.basicOperator_apply",
+    "GLCOperatorSheaf.basicOperator_compose",
+    "GLCOperatorSheaf.basicOperator_res",
+    "GLCOperatorSheaf.polynomialSection",
+    "GLCOperatorSheaf.polynomialSection_res",
+    "GLC1.ProjectiveLine.Charts.onOverlap_adjoint",
+    "GLCOperatorSheaf.conjugation",
+    "GLCOperatorSheaf.conjugation_apply",
+    "GLCOperatorSheaf.conjugation_mult",
+    "GLCOperatorSheaf.comm_conjugation",
+    "GLCOperatorSheaf.conjugation_order",
+    "GLCOperatorSheaf.boundedChange",
+    "GLCOperatorSheaf.transport",
+    "GLCOperatorSheaf.operator_transport",
+    "GLCOperatorSheaf.transport_apply",
+    "GLCOperatorSheaf.transport_smul",
+    "GLCOperatorSheaf.transport_raise",
+    "GLCOperatorSheaf.transport_compose",
+    "GLCOperatorSheaf.transport_res",
+    "GLCOperatorSheaf.frame",
+    "GLCOperatorSheaf.toFrame",
+    "GLCOperatorSheaf.toFrame_bijective",
+    "GLCOperatorSheaf.frameIso",
+    "GLCOperatorSheaf.frameIso_adjoint",
+    "GLCOperatorSheaf.SameBase",
+    "GLCOperatorSheaf.imageOpen",
+    "GLCOperatorSheaf.chartRing",
+    "GLCOperatorSheaf.chartRing_res",
+    "GLCOperatorSheaf.chartRing_polynomial",
+    "GLCOperatorSheaf.exchange",
+    "GLCOperatorSheaf.exchange_res",
+    "GLCOperatorSheaf.LocalFrame",
+    "GLCOperatorSheaf.readFrame",
+    "GLCOperatorSheaf.readFrame_res",
+    "GLCOperatorSheaf.readFrame_smul",
+    "GLCOperatorSheaf.changeFrame",
+    "GLCOperatorSheaf.changeFrame_read",
+    "GLCOperatorSheaf.changeFrame_res",
+    "GLCOperatorSheaf.sheafChange",
+    "GLCOperatorSheaf.overlap",
+    "GLCOperatorSheaf.PullSections",
+    "GLCOperatorSheaf.chartSection",
+    "GLCOperatorSheaf.cross",
+    "GLCOperatorSheaf.cross_read",
+    "GLCOperatorSheaf.cross_res",
+    "GLCOperatorSheaf.pullRaise",
+    "GLCOperatorSheaf.cross_raise",
+    "GLCOperatorSheaf.pullCompose",
+    "GLCOperatorSheaf.cross_compose",
+    "GLCOperatorSheaf.sameBase_projections",
+    "GLCOperatorSheaf.inversionIso",
+    "GLCOperatorSheaf.pullSection",
+    "GLCOperatorSheaf.chartSection_pullSection",
+    "GLCOperatorSheaf.pullRaise_eq",
+    "GLCOperatorSheaf.overlap_inclusion",
+    "GLCOperatorSheaf.inversionIso_inclusion",
+    "GLCOperatorSheaf.chartRing_top",
+    "GLCOperatorSheaf.zeroLaurent",
+    "GLCOperatorSheaf.infinityLaurent",
+    "GLCOperatorSheaf.zeroLaurent_polynomial",
+    "GLCOperatorSheaf.infinityLaurent_polynomial",
+    "GLCOperatorSheaf.readLaurent",
+    "GLCOperatorSheaf.readLaurent_cross",
+    "GLCOperatorSheaf.infinitySquare",
+    "GLCOperatorSheaf.inversionIso_square",
+    "GLCOperatorSheaf.zeroBoundary",
+    "GLCOperatorSheaf.infinityBoundary",
+    "GLCOperatorSheaf.projectiveLevel",
+    "GLCOperatorSheaf.zeroProjection",
+    "GLCOperatorSheaf.infinityProjection",
+    "GLCOperatorSheaf.matching",
+    "GLCOperatorSheaf.zeroProjection_bijective",
+    "GLCOperatorSheaf.infinityProjection_bijective",
+    "GLCOperatorSheaf.zeroChart",
+    "GLCOperatorSheaf.infinityChart",
+    "GLCOperatorSheaf.projective_transition",
     "GLCPolynomialWeyl.Generator",
     "GLCPolynomialWeyl.Relation",
     "GLCPolynomialWeyl.Weyl",

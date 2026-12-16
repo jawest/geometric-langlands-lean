@@ -131,7 +131,7 @@ def onOverlap {X Y Z : Scheme.{u}} (j : Y ⟶ Z) (p : X ⟶ Y) (i : X ⟶ Z)
   eqToIso (congrArg (fun r => (pull r).obj M) h.symm) ≪≫
     ((pullCompIso p j).app M).symm ≪≫ (pull p).mapIso e
 
-private theorem onOverlap_adjoint {X Y Z : Scheme.{u}} (j : Y ⟶ Z) (p : X ⟶ Y)
+theorem onOverlap_adjoint {X Y Z : Scheme.{u}} (j : Y ⟶ Z) (p : X ⟶ Y)
     (i : X ⟶ Z) (h : p ≫ j = i) {M : Z.Modules} {N : Y.Modules}
     (e : (pull j).obj M ≅ N) {B : X.Modules} (t : (pull p).obj N ⟶ B) :
     (schemeAdj i).homEquiv _ _ ((onOverlap j p i h e).hom ≫ t) =

@@ -1310,6 +1310,46 @@ No dependency or toolchain upgrade is required for the former.
    operators match exactly when a unique finite-order Laurent operator
    intertwines both polynomial pullbacks along the scheme projections.
    This checks compatibility on this overlap only.
+   For an arbitrary polynomial g over a characteristic-zero field, the
+   [principal localization](GLCPrincipalOrder.lean) uses commutators
+   with every localized multiplier. [Bounded operators](GLCPrincipalOperators.lean)
+   are spanned by localized coefficients times derivative powers.
+   They extend uniquely along polynomial-algebra maps between such rings,
+   compatibly with identities and composition. A nonzero target denominator
+   gives injectivity and reflection of each order bound.
+   [Restriction from k[X]](GLCPrincipalRestriction.lean) agrees with the
+   Laurent construction at X. Inverting h on D(g) gives the same operator
+   as restricting directly to D(gh) in the iterated localization.
+   These results concern principal opens of the affine line.
+   For each order bound n, the [n+1 coefficients](GLCPrincipalCoefficients.lean)
+   give linear coordinates compatible with restriction. For R = k[X,1/g],
+   [principal-cover gluing](GLCPrincipalGluing.lean) identifies the bounded
+   operator space on Spec R with the space of families on D(a) agreeing
+   on D(ab), for any covering set of generators in R. The proof glues
+   coefficients using the structure ring equalizer. Composition is compatible
+   with gluing and sends bounds i and j to i+j. This proves the gluing
+   condition on the principal basis at each filtration level.
+   On Spec k[X], the [order-n sheaf](GLCOperatorSheaf.lean) is the
+   structure-module sheaf of n+1 coefficients. Every open is principal
+   because k[X] is a principal ideal domain. Over a characteristic-zero
+   field, sections on every open identify with the operators of order
+   at most n on its function ring. Multiplication by a function acts on
+   the output. The filtration maps are module sheaf morphisms and
+   k-bilinear composition commutes with restriction, adding order bounds.
+   The [localization comparison](GLCOperatorSections.lean) recovers the
+   previous operator restrictions on any model of each basic open.
+   On the two-chart projective-line model the
+   [overlap isomorphism](GLCOperatorOverlap.lean) acts by
+   [conjugation](GLCOperatorConjugation.lean) on bounded operators.
+   Reading both pullbacks over the same overlap ring makes it linear
+   over that ring. It commutes with restriction and composition, with
+   order bounds added, and with [pullback of the filtration maps](GLCOperatorPullback.lean).
+   In [Laurent coordinates](GLCOperatorLaurent.lean) the squared infinity
+   derivative becomes X⁴∂² + 2X³∂. The [fixed-order module sheaf](GLCOperatorGluing.lean)
+   is the pullback of the two boundary maps. Its two chart restrictions
+   recover the affine module sheaves, with this transition on the overlap.
+   The composition comparison here is on the overlap, without a bundled
+   global filtered algebra.
    [Commutators in two directions](GLCAmitsurCommutator.lean) treat
    two compatible pairs of derivations. The mixed terms in the two
    compositions cancel. When the derivations commute on both rings,
