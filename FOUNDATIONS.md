@@ -182,7 +182,61 @@ DG or geometric hypotheses of either part.
    [Boundary filling](GLCPathBoundary.lean) uses acyclicity of normalized
    chains to extend every boundary in the path source, including
    dimension zero. Thus the terminal map satisfies
-   `SSet.modelCategoryQuillen.I.rlp`. The pin defines the simplicial
+   `SSet.modelCategoryQuillen.I.rlp`.
+   [Extension into based paths](GLCPathExtension.lean) proves the stronger
+   lifting property against **all** simplicial monomorphisms. Graded maps
+   into the connective fiber of the identity determine homotopy coordinates.
+   Taking their boundary recovers the projection and gives a chain map.
+   This reconstruction preserves any restriction that was already a
+   chain map. Free modules and Dold–Kan transfer the construction to
+   simplicial sets.
+   [The resulting contraction](GLCPathContraction.lean) is a simplicial
+   map `P × Δ[1] → P` from the identity to zero, constant on
+   `{0} × Δ[1]`. The rational regression follows the nonzero vertex
+   above along the contraction and checks that its track has distinct
+   endpoints. Composing with the two path legs of the pullback gives
+   a based simplicial nullhomotopy of the composite
+   `Map(Cone(φ),K) → Map(G,K) → Map(F,K)`. Identification of this
+   cylinder homotopy with the specified normalized chain homotopy
+   in all degrees remains open.
+   [The endpoint model](GLCEndpointPath.lean) uses Mathlib’s internal
+   Hom `Y^Δ[1]` in simplicial sets. Take paths starting at zero by
+   equalizing evaluation at 0 with zero, and pull evaluation at 1 back
+   along `Map(G,K) → Y = Map(F,K)`. For the connective path projection
+   `p : P → Y` and contraction `H`, the path `p(x) − p(H(x,t))` goes
+   from zero to `p(x)`. This comparison preserves zero and commutes
+   with reindexing the pullback over its source.
+   [The signed prism](GLCPathPrism.lean) on free normalized chains
+   uses the degeneracy at each cut with alternating sign. Its boundary
+   is the final map minus the initial map, after accounting for the
+   differential of the input. [Integrating the universal path](GLCPathInverse.lean)
+   gives an inverse up to simplicial homotopy over `Y`. The two homotopies
+   use the contraction of `P` and the minimum of two interval coordinates
+   on standard paths. [Base change](GLCConeEndpoint.lean) gives explicit
+   maps in both directions between `Map(Cone(φ),K)` and the endpoint
+   fiber. Both maps preserve the basepoint, and both composites are
+   simplicially homotopic to the identity over `Map(G,K)`. The rational
+   test carries a path ending at the nonzero H₁ witness through the
+   identity-cone comparison and back, checking its final edge exactly.
+   [The path at a vertex](GLCConeTrack.lean) reads as
+   `inl(φ) ≫ u` for a chain map `u : Cone(φ) → K`. In this formula
+   `inl(φ)` is the degree −1 cochain whose differential is the composite
+   of `φ` and the cone inclusion. The projected contraction contributes
+   a minus sign, canceled by subtraction from the constant path.
+   [The coherent triangle](GLCConeTriangle.lean) in the mapping nerve
+   has edges `φ`, `inr(φ)` and zero. Its path is the Moore edge of
+   `inl(φ)`. With a zero object, [the cocone](GLCConeCocone.lean)
+   glues this triangle to the triangle through zero along their common
+   diagonal, giving a simplicial square with all four edges checked.
+   [Whiskering by a variable simplex](GLCConeCoconeMap.lean) gives
+   a simplicial map into the endpoint fiber. It agrees with the
+   endpoint comparison on every vertex, including the full prescribed
+   path in the internal Hom. For the zero endomorphism of the rational
+   line, the regression checks that the degree −1 witness survives
+   with the positive sign even when the restriction of `u` is zero.
+   Comparing these two maps on higher simplices or by a homotopy
+   over the base remains open.
+   The pin defines the simplicial
    fibrations and cofibrations but supplies no Quillen weak-equivalence
    instance for simplicial sets. A comparison with that predicate, the
    pushout universal property in the nerve and stability remain open.

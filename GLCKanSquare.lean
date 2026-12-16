@@ -235,5 +235,26 @@ theorem run_start_right :
   rw [right a b hd (SimplexCategory.const ⦋1⦌ ⦋1⦌ 0) (𝟙 ⦋1⦌) (fun i => Fin.zero_le i), he]
   rfl
 
+
+/-- The two maximal flags of the square recover the input triangles. -/
+theorem run_triangles :
+    run a b (SimplexCategory.σ 1) (SimplexCategory.σ 0) = a ∧
+    run a b (SimplexCategory.σ 0) (SimplexCategory.σ 1) = b := by
+  have h : (SimplexCategory.σ (0 : Fin 2)).toOrderHom ≤
+      (SimplexCategory.σ (1 : Fin 2)).toOrderHom := by
+    intro i
+    fin_cases i <;> decide
+  have h₁ : rank (SimplexCategory.σ 1) (SimplexCategory.σ 0) = 𝟙 ⦋2⦌ := by
+    ext i : 3
+    fin_cases i <;> rfl
+  have h₂ : rank (SimplexCategory.σ 0) (SimplexCategory.σ 1) = 𝟙 ⦋2⦌ := by
+    ext i : 3
+    fin_cases i <;> rfl
+  constructor
+  · rw [run, if_pos h, h₁, op_id, CategoryTheory.Functor.map_id]
+    rfl
+  · rw [right a b hd _ _ h, h₂, op_id, CategoryTheory.Functor.map_id]
+    rfl
+
 end Flags
 end GLCFoundations.KanSquare

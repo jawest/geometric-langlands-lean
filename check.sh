@@ -63,6 +63,9 @@ import GLCDgMappingCone
 import GLCDgSourceCone
 import GLCMappingFiber
 import GLCMappingPathKan
+import GLCPathContraction
+import GLCConeEndpoint
+import GLCConeCoconeMap
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -2611,6 +2614,170 @@ set_option warningAsError true
 #print axioms GLCFoundations.ConnectiveFiber.path_normalization_acyclic
 #print axioms GLCFoundations.ConnectiveFiber.path_boundary_rlp
 #print axioms GLCFoundations.MappingFiber.restriction_fibration
+#print axioms GLCFoundations.PathExtension.rebuild
+#print axioms GLCFoundations.PathExtension.rebuild_restrict
+#print axioms GLCFoundations.PathExtension.paths
+#print axioms GLCFoundations.PathExtension.space
+#print axioms GLCFoundations.PathExtension.realizeLinear
+#print axioms GLCFoundations.PathExtension.realizeLinear_restrict
+#print axioms GLCFoundations.PathExtension.realize
+#print axioms GLCFoundations.PathExtension.realize_restrict
+#print axioms GLCFoundations.PathExtension.injective
+#print axioms GLCFoundations.PathExtension.terminal_rlp
+#print axioms GLCFoundations.PathExtension.endpoint
+#print axioms GLCFoundations.PathExtension.zeroOn
+#print axioms GLCFoundations.PathExtension.zeroLine
+#print axioms GLCFoundations.PathExtension.contraction
+#print axioms GLCFoundations.PathExtension.contraction_start
+#print axioms GLCFoundations.PathExtension.contraction_end
+#print axioms GLCFoundations.PathExtension.contraction_based
+#print axioms GLCFoundations.PathExtension.contraction_start_apply
+#print axioms GLCFoundations.PathExtension.contraction_end_apply
+#print axioms GLCFoundations.PathExtension.contraction_zero_apply
+#print axioms GLCFoundations.PathExtension.track
+#print axioms GLCFoundations.PathExtension.track_faces
+#print axioms GLCFoundations.PathExtension.through
+#print axioms GLCFoundations.PathExtension.through_start
+#print axioms GLCFoundations.PathExtension.through_end
+#print axioms GLCFoundations.PathExtension.through_based
+#print axioms GLCFoundations.MappingFiber.restrictionHomotopy
+#print axioms GLCFoundations.MappingFiber.restrictionHomotopy_start
+#print axioms GLCFoundations.MappingFiber.restrictionHomotopy_end
+#print axioms GLCFoundations.MappingFiber.restrictionHomotopy_based
+#print axioms GLCFoundations.EndpointPath.I
+#print axioms GLCFoundations.EndpointPath.path
+#print axioms GLCFoundations.EndpointPath.swap
+#print axioms GLCFoundations.EndpointPath.transpose
+#print axioms GLCFoundations.EndpointPath.run
+#print axioms GLCFoundations.EndpointPath.run_transpose
+#print axioms GLCFoundations.EndpointPath.transpose_run
+#print axioms GLCFoundations.EndpointPath.run_pre
+#print axioms GLCFoundations.EndpointPath.run_injective
+#print axioms GLCFoundations.EndpointPath.eval
+#print axioms GLCFoundations.EndpointPath.run_eval
+#print axioms GLCFoundations.EndpointPath.based
+#print axioms GLCFoundations.EndpointPath.incl
+#print axioms GLCFoundations.EndpointPath.last
+#print axioms GLCFoundations.EndpointPath.first
+#print axioms GLCFoundations.EndpointPath.pack
+#print axioms GLCFoundations.EndpointPath.pack_incl
+#print axioms GLCFoundations.EndpointPath.pack_last
+#print axioms GLCFoundations.EndpointPath.based_ext
+#print axioms GLCFoundations.EndpointPath.base
+#print axioms GLCFoundations.EndpointPath.run_base
+#print axioms GLCFoundations.EndpointPath.base_last
+#print axioms GLCFoundations.EndpointPath.fiber
+#print axioms GLCFoundations.EndpointPath.toFiber
+#print axioms GLCFoundations.EndpointPath.toFiber_fst
+#print axioms GLCFoundations.EndpointPath.toFiber_snd
+#print axioms GLCFoundations.EndpointPath.reindex
+#print axioms GLCFoundations.EndpointPath.hold
+#print axioms GLCFoundations.EndpointPath.diff
+#print axioms GLCFoundations.EndpointPath.diff_apply
+#print axioms GLCFoundations.EndpointPath.pre_diff
+#print axioms GLCFoundations.EndpointPath.diff_self
+#print axioms GLCFoundations.EndpointPath.diff_zero
+#print axioms GLCFoundations.EndpointPath.cylinder
+#print axioms GLCFoundations.EndpointPath.cylinder_start
+#print axioms GLCFoundations.EndpointPath.cylinder_end
+#print axioms GLCFoundations.EndpointPath.compare
+#print axioms GLCFoundations.EndpointPath.compare_run
+#print axioms GLCFoundations.EndpointPath.compare_last
+#print axioms GLCFoundations.EndpointPath.compare_base
+#print axioms GLCFoundations.EndpointPath.change
+#print axioms GLCFoundations.EndpointPath.change_natural
+#print axioms GLCFoundations.PathPrism.free
+#print axioms GLCFoundations.PathPrism.linear
+#print axioms GLCFoundations.PathPrism.prism
+#print axioms GLCFoundations.PathPrism.linear_zero
+#print axioms GLCFoundations.PathPrism.generators
+#print axioms GLCFoundations.PathPrism.generators_linear
+#print axioms GLCFoundations.EndpointPath.target
+#print axioms GLCFoundations.EndpointPath.projection
+#print axioms GLCFoundations.EndpointPath.pre_base
+#print axioms GLCFoundations.EndpointPath.diff_map
+#print axioms GLCFoundations.EndpointPath.diff_cancel
+#print axioms GLCFoundations.EndpointPath.inverse
+#print axioms GLCFoundations.EndpointPath.inverse_projection
+#print axioms GLCFoundations.EndpointPath.inverse_base
+#print axioms GLCFoundations.EndpointPath.OverHomotopy
+#print axioms GLCFoundations.EndpointPath.forward
+#print axioms GLCFoundations.EndpointPath.leftHomotopy
+#print axioms GLCFoundations.EndpointPath.subtract
+#print axioms GLCFoundations.EndpointPath.subtract_run
+#print axioms GLCFoundations.EndpointPath.pre_subtract
+#print axioms GLCFoundations.EndpointPath.subtract_last
+#print axioms GLCFoundations.EndpointPath.subtract_cancel
+#print axioms GLCFoundations.EndpointPath.subtract_self
+#print axioms GLCFoundations.EndpointPath.subtract_base
+#print axioms GLCFoundations.EndpointPath.expand
+#print axioms GLCFoundations.EndpointPath.expand_zero
+#print axioms GLCFoundations.EndpointPath.expand_one
+#print axioms GLCFoundations.EndpointPath.rightHomotopy
+#print axioms GLCFoundations.EndpointPath.OverHomotopy.baseChange
+#print axioms GLCFoundations.MappingFiber.endpointFiber
+#print axioms GLCFoundations.MappingFiber.pathProjection
+#print axioms GLCFoundations.MappingFiber.endpointComparison
+#print axioms GLCFoundations.MappingFiber.endpointComparison_fst
+#print axioms GLCFoundations.MappingFiber.endpointComparison_snd
+#print axioms GLCFoundations.MappingFiber.endpointComparison_run
+#print axioms GLCFoundations.MappingFiber.endpointZero
+#print axioms GLCFoundations.MappingFiber.endpointComparison_zero
+#print axioms GLCFoundations.MappingFiber.endpointInverse
+#print axioms GLCFoundations.MappingFiber.endpointInverse_fst
+#print axioms GLCFoundations.MappingFiber.endpointInverse_snd
+#print axioms GLCFoundations.MappingFiber.endpointInverse_zero
+#print axioms GLCFoundations.MappingFiber.endpointLeftHomotopy
+#print axioms GLCFoundations.MappingFiber.endpointRightHomotopy
+#print axioms GLCFoundations.PathExtension.edge_projection
+#print axioms GLCFoundations.PathExtension.slot
+#print axioms GLCFoundations.PathExtension.realize_slot_zero
+#print axioms GLCFoundations.PathExtension.track_slot
+#print axioms GLCFoundations.KanSquare.run_triangles
+#print axioms GLCFoundations.CoherentNerve.trianglePath_withPath
+#print axioms GLCFoundations.ConeTrack.top
+#print axioms GLCFoundations.ConeTrack.top_map
+#print axioms GLCFoundations.ConeTrack.top_d
+#print axioms GLCFoundations.ConeTrack.track_read
+#print axioms GLCFoundations.ConeTrack.witness_slot
+#print axioms GLCFoundations.ConeTrack.assigned
+#print axioms GLCFoundations.ConeTrack.assigned_read
+#print axioms GLCFoundations.ConeTrack.restrict_vertex
+#print axioms GLCFoundations.ConeTrack.assigned_faces
+#print axioms GLCFoundations.ConeTrack.edge_ext
+#print axioms GLCFoundations.ConeTrack.post_read
+#print axioms GLCFoundations.ConeTrack.conePath
+#print axioms GLCFoundations.ConeTrack.conePath_src
+#print axioms GLCFoundations.ConeTrack.conePath_read
+#print axioms GLCFoundations.ConeTrack.assigned_id
+#print axioms GLCFoundations.ConeTrack.conePath_tgt
+#print axioms GLCFoundations.ConeTrack.post_conePath
+#print axioms GLCFoundations.ConeTrack.coneTriangle
+#print axioms GLCFoundations.ConeTrack.coneTriangle_faces
+#print axioms GLCFoundations.ConeTrack.coneTriangle_path
+#print axioms GLCFoundations.ConeTrack.endpoint_at_vertex
+#print axioms GLCFoundations.ConeTrack.glue
+#print axioms GLCFoundations.ConeTrack.lower
+#print axioms GLCFoundations.ConeTrack.upper
+#print axioms GLCFoundations.ConeTrack.glue_triangles
+#print axioms GLCFoundations.ConeTrack.zeroTriangle
+#print axioms GLCFoundations.ConeTrack.zeroTriangle_faces
+#print axioms GLCFoundations.ConeTrack.diagonal
+#print axioms GLCFoundations.ConeTrack.cocone
+#print axioms GLCFoundations.ConeTrack.cocone_triangles
+#print axioms GLCFoundations.ConeTrack.cocone_edges
+#print axioms GLCFoundations.ConeTrack.precomposition
+#print axioms GLCFoundations.ConeTrack.whisker
+#print axioms GLCFoundations.ConeTrack.whisker_start
+#print axioms GLCFoundations.ConeTrack.whisker_end
+#print axioms GLCFoundations.ConeTrack.coconeMap
+#print axioms GLCFoundations.ConeTrack.coconeMap_fst
+#print axioms GLCFoundations.ConeTrack.coconeMap_run
+#print axioms GLCFoundations.ConeTrack.coconeMap_vertex
+#print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
+#print axioms GLCFoundations.EndpointPath.OverHomotopy.start
+#print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
+#print axioms GLCFoundations.EndpointPath.OverHomotopy.over
 #print axioms GLCFoundations.linearHomSourceConeCoords_postcompose
 #print axioms GLCFoundations.linearHomSourceConeIso_naturality_target
 #print axioms GLCFoundations.precomposeArrow
@@ -7460,7 +7627,7 @@ open GLCFoundations.ConnectiveFiber Simplicial Opposite
 -- Lift the nonzero H₁ witness against the outer 1-horn fixing d₀ = 0.
 -- Its missing endpoint must be nonzero, since a based lift would map
 -- a Moore boundary to the chosen nonboundary.
-example :
+private theorem mappingPathKanSmoke :
     let B := fieldMapping ℚ
     let X := Abelian.DoldKan.Γ.obj (fiber (𝟙 B))
     let Y := fieldMappingSimplices ℚ
@@ -7508,6 +7675,121 @@ example :
     (hzero.eq_of_src (HomologicalComplex.homologyMap (Abelian.DoldKan.N.map p) 1) 0)
 
 end MappingPathKanSmoke
+
+section PathContractionSmoke
+open GLCFoundations GLCFoundations.PathExtension Simplicial
+
+-- Follow the nonzero missing endpoint of the horn lift. Its track has
+-- distinct endpoints, so it cannot be the constant edge at that vertex.
+example :
+    let B := fieldMapping ℚ
+    let X := paths B
+    ∃ x : X _⦋0⦌, x ≠ 0 ∧ (X.δ 1).hom (track B x) = x ∧
+      (X.δ 0).hom (track B x) = 0 ∧ track B x ≠ (X.σ 0).hom x ∧ track B 0 = 0 := by
+  intro B X
+  obtain ⟨_, w, _, _, _, hn⟩ := mappingPathKanSmoke
+  let x := (X.δ 1).hom w
+  obtain ⟨h₁, h₀⟩ := track_faces B x
+  refine ⟨x, hn, h₁, h₀, ?_, ?_⟩
+  · intro he
+    rw [he] at h₀
+    have hx : (X.δ 0).hom ((X.σ 0).hom x) = x :=
+      congrArg (fun f => ModuleCat.Hom.hom f x) (X.δ_comp_σ_self (i := (0 : Fin 1)))
+    exact hn (hx.symm.trans h₀)
+  · unfold track
+    rw [map_zero, contraction_zero_apply]
+
+end PathContractionSmoke
+
+section ConeEndpointSmoke
+open GLCFoundations GLCFoundations.Moore GLCFoundations.SimplicialModule
+open GLCFoundations.MappingFiber GLCFoundations.EndpointPath
+open Simplicial Opposite CategoryTheory.Limits
+
+-- Push the horn lift into the standard endpoint fiber for the identity.
+-- Even after the round trip through Map(Cone(id), T) its path ends
+-- at the chosen edge representing the nonzero class in H₁.
+example :
+    let F := unitComplex ℚ
+    let T := singleAt (ModuleCat.of ℚ ℚ) (-1)
+    let Y := mappingModule ℚ F T
+    let Q := endpointFiber ℚ T (𝟙 F)
+    let r := endpointInverse ℚ T (𝟙 F) ≫ endpointComparison ℚ T (𝟙 F)
+    let endAt := pullback.snd (underlyingMap (restrict ℚ T (𝟙 F))) (last Y) ≫ last Y
+    ∃ (q : Q _⦋1⦌) (e : basedEdges Y), edgeClass Y e ≠ 0 ∧
+      endAt.app (op ⦋1⦌) q = e.val ∧ (r ≫ endAt).app (op ⦋1⦌) q = e.val := by
+  intro F T Y Q r endAt
+  have hid : underlyingMap (restrict ℚ T (𝟙 F)) = 𝟙 (underlying Y) := by
+    have h : restrict ℚ T (𝟙 F) = 𝟙 Y := (simplicialMapping ℚ).map_id (op F,T)
+    rw [h]
+    rfl
+  let u : based Y ⟶ Q := toFiber Y (last Y) (𝟙 _) (by rw [hid, Category.comp_id, Category.id_comp])
+  have hu : u ≫ endAt = last Y := by
+    unfold endAt
+    rw [← Category.assoc]
+    simp only [u, toFiber_snd, Category.id_comp]
+  have hr : r ≫ endAt = endAt := by
+    unfold r endAt
+    rw [← pullback.condition, ← Category.assoc, Category.assoc (endpointInverse ℚ T (𝟙 F)),
+      endpointComparison_fst,
+      endpointInverse_fst]
+  obtain ⟨e, w, he, hw, _, _⟩ := mappingPathKanSmoke
+  let a := forward (fieldMapping ℚ) ≫ u
+  have ha : a ≫ endAt = underlyingMap (projection (fieldMapping ℚ)) := by
+    unfold a
+    rw [Category.assoc, hu]
+    exact compare_last _ _ _
+  have hq : endAt.app (op ⦋1⦌) (a.app (op ⦋1⦌) w) = e.val :=
+    (congrFun (NatTrans.congr_app ha _) w).trans hw
+  refine ⟨_, e, ?_, hq, by rw [hr]; exact hq⟩
+  exact he.symm ▸ normalizedFieldMappingClass_ne_zero ℚ
+
+end ConeEndpointSmoke
+
+section ConeCoconeSmoke
+open GLCFoundations GLCFoundations.ConeTrack GLCFoundations.CoherentNerve
+open CochainComplex CochainComplex.HomComplex SimplicialCategory Simplicial Opposite
+
+-- For the zero arrow on the rational line, choose a map out of the
+-- cone with zero restriction but a nonzero degree −1 coordinate.
+-- Postcomposition of the actual nerve triangle must retain its sign.
+example :
+    letI := mappingSimplicialCategory (A := ModuleCat ℚ) ℚ
+    let X := ModuleCat.of ℚ ℚ
+    let F := singleAt X 0
+    let T := singleAt X (-1)
+    let f : F ⟶ F := 0
+    let b := GLCFoundations.witness X
+    ∃ u : mappingCone f ⟶ T, mappingCone.inr f ≫ u = 0 ∧
+      (mappingUnitEquiv ℚ _ _ u ≫ coconeMap ℚ T f =
+        mappingUnitEquiv ℚ _ _ u ≫ MappingFiber.endpointComparison ℚ T f) ∧
+      (cocone ℚ f).app (op ⦋2⦌) lower = coneTriangle ℚ f ∧
+      let e := Three.post u (trianglePath (C := CochainComplex (ModuleCat ℚ) ℤ)
+        (coneTriangle ℚ f))
+      (simplexRead ℚ F T 1).hom e = b ∧ (simplexRead ℚ F T 1).hom e ≠ -b := by
+  letI := mappingSimplicialCategory (A := ModuleCat ℚ) ℚ
+  intro X F T f b
+  have hn : b ≠ 0 := by
+    apply witness_not_zero
+    intro h
+    have he := congrArg (fun a : X ⟶ X => a.hom (1 : ℚ)) h
+    simp [X] at he
+  have hs : b ≠ -b := by
+    intro h
+    have he : (2 : ℚ) • b = 0 := by rw [two_smul, ← sub_neg_eq_add, ← h, sub_self]
+    exact hn ((smul_eq_zero.mp he).resolve_left (by norm_num))
+  have hz : δ (-1) 0 b = Cochain.ofHom (f ≫ (0 : F ⟶ T)) := by
+    rw [offDegree_eq_zero X (n := 0) (by decide) (δ (-1) 0 b), CategoryTheory.Limits.comp_zero, Cochain.ofHom_zero]
+  let u := mappingCone.desc f b (0 : F ⟶ T) hz
+  refine ⟨u, mappingCone.inr_desc _ _ _ _, coconeMap_vertex ℚ T f u,
+    (cocone_triangles ℚ f).1, ?_⟩
+  dsimp only
+  rw [coneTriangle_path, post_conePath, assigned_read,
+    show (mappingCone.inl f).comp (Cochain.ofHom u) (add_zero _) = b from
+      mappingCone.inl_desc f b _ hz]
+  exact ⟨rfl, hs⟩
+
+end ConeCoconeSmoke
 
 open GLCFoundations in
 example :
@@ -9996,6 +10278,170 @@ expected = {
     "GLCFoundations.ConnectiveFiber.path_normalization_acyclic",
     "GLCFoundations.ConnectiveFiber.path_boundary_rlp",
     "GLCFoundations.MappingFiber.restriction_fibration",
+    "GLCFoundations.PathExtension.rebuild",
+    "GLCFoundations.PathExtension.rebuild_restrict",
+    "GLCFoundations.PathExtension.paths",
+    "GLCFoundations.PathExtension.space",
+    "GLCFoundations.PathExtension.realizeLinear",
+    "GLCFoundations.PathExtension.realizeLinear_restrict",
+    "GLCFoundations.PathExtension.realize",
+    "GLCFoundations.PathExtension.realize_restrict",
+    "GLCFoundations.PathExtension.injective",
+    "GLCFoundations.PathExtension.terminal_rlp",
+    "GLCFoundations.PathExtension.endpoint",
+    "GLCFoundations.PathExtension.zeroOn",
+    "GLCFoundations.PathExtension.zeroLine",
+    "GLCFoundations.PathExtension.contraction",
+    "GLCFoundations.PathExtension.contraction_start",
+    "GLCFoundations.PathExtension.contraction_end",
+    "GLCFoundations.PathExtension.contraction_based",
+    "GLCFoundations.PathExtension.contraction_start_apply",
+    "GLCFoundations.PathExtension.contraction_end_apply",
+    "GLCFoundations.PathExtension.contraction_zero_apply",
+    "GLCFoundations.PathExtension.track",
+    "GLCFoundations.PathExtension.track_faces",
+    "GLCFoundations.PathExtension.through",
+    "GLCFoundations.PathExtension.through_start",
+    "GLCFoundations.PathExtension.through_end",
+    "GLCFoundations.PathExtension.through_based",
+    "GLCFoundations.MappingFiber.restrictionHomotopy",
+    "GLCFoundations.MappingFiber.restrictionHomotopy_start",
+    "GLCFoundations.MappingFiber.restrictionHomotopy_end",
+    "GLCFoundations.MappingFiber.restrictionHomotopy_based",
+    "GLCFoundations.EndpointPath.I",
+    "GLCFoundations.EndpointPath.path",
+    "GLCFoundations.EndpointPath.swap",
+    "GLCFoundations.EndpointPath.transpose",
+    "GLCFoundations.EndpointPath.run",
+    "GLCFoundations.EndpointPath.run_transpose",
+    "GLCFoundations.EndpointPath.transpose_run",
+    "GLCFoundations.EndpointPath.run_pre",
+    "GLCFoundations.EndpointPath.run_injective",
+    "GLCFoundations.EndpointPath.eval",
+    "GLCFoundations.EndpointPath.run_eval",
+    "GLCFoundations.EndpointPath.based",
+    "GLCFoundations.EndpointPath.incl",
+    "GLCFoundations.EndpointPath.last",
+    "GLCFoundations.EndpointPath.first",
+    "GLCFoundations.EndpointPath.pack",
+    "GLCFoundations.EndpointPath.pack_incl",
+    "GLCFoundations.EndpointPath.pack_last",
+    "GLCFoundations.EndpointPath.based_ext",
+    "GLCFoundations.EndpointPath.base",
+    "GLCFoundations.EndpointPath.run_base",
+    "GLCFoundations.EndpointPath.base_last",
+    "GLCFoundations.EndpointPath.fiber",
+    "GLCFoundations.EndpointPath.toFiber",
+    "GLCFoundations.EndpointPath.toFiber_fst",
+    "GLCFoundations.EndpointPath.toFiber_snd",
+    "GLCFoundations.EndpointPath.reindex",
+    "GLCFoundations.EndpointPath.hold",
+    "GLCFoundations.EndpointPath.diff",
+    "GLCFoundations.EndpointPath.diff_apply",
+    "GLCFoundations.EndpointPath.pre_diff",
+    "GLCFoundations.EndpointPath.diff_self",
+    "GLCFoundations.EndpointPath.diff_zero",
+    "GLCFoundations.EndpointPath.cylinder",
+    "GLCFoundations.EndpointPath.cylinder_start",
+    "GLCFoundations.EndpointPath.cylinder_end",
+    "GLCFoundations.EndpointPath.compare",
+    "GLCFoundations.EndpointPath.compare_run",
+    "GLCFoundations.EndpointPath.compare_last",
+    "GLCFoundations.EndpointPath.compare_base",
+    "GLCFoundations.EndpointPath.change",
+    "GLCFoundations.EndpointPath.change_natural",
+    "GLCFoundations.PathPrism.free",
+    "GLCFoundations.PathPrism.linear",
+    "GLCFoundations.PathPrism.prism",
+    "GLCFoundations.PathPrism.linear_zero",
+    "GLCFoundations.PathPrism.generators",
+    "GLCFoundations.PathPrism.generators_linear",
+    "GLCFoundations.EndpointPath.target",
+    "GLCFoundations.EndpointPath.projection",
+    "GLCFoundations.EndpointPath.pre_base",
+    "GLCFoundations.EndpointPath.diff_map",
+    "GLCFoundations.EndpointPath.diff_cancel",
+    "GLCFoundations.EndpointPath.inverse",
+    "GLCFoundations.EndpointPath.inverse_projection",
+    "GLCFoundations.EndpointPath.inverse_base",
+    "GLCFoundations.EndpointPath.OverHomotopy",
+    "GLCFoundations.EndpointPath.forward",
+    "GLCFoundations.EndpointPath.leftHomotopy",
+    "GLCFoundations.EndpointPath.subtract",
+    "GLCFoundations.EndpointPath.subtract_run",
+    "GLCFoundations.EndpointPath.pre_subtract",
+    "GLCFoundations.EndpointPath.subtract_last",
+    "GLCFoundations.EndpointPath.subtract_cancel",
+    "GLCFoundations.EndpointPath.subtract_self",
+    "GLCFoundations.EndpointPath.subtract_base",
+    "GLCFoundations.EndpointPath.expand",
+    "GLCFoundations.EndpointPath.expand_zero",
+    "GLCFoundations.EndpointPath.expand_one",
+    "GLCFoundations.EndpointPath.rightHomotopy",
+    "GLCFoundations.EndpointPath.OverHomotopy.baseChange",
+    "GLCFoundations.MappingFiber.endpointFiber",
+    "GLCFoundations.MappingFiber.pathProjection",
+    "GLCFoundations.MappingFiber.endpointComparison",
+    "GLCFoundations.MappingFiber.endpointComparison_fst",
+    "GLCFoundations.MappingFiber.endpointComparison_snd",
+    "GLCFoundations.MappingFiber.endpointComparison_run",
+    "GLCFoundations.MappingFiber.endpointZero",
+    "GLCFoundations.MappingFiber.endpointComparison_zero",
+    "GLCFoundations.MappingFiber.endpointInverse",
+    "GLCFoundations.MappingFiber.endpointInverse_fst",
+    "GLCFoundations.MappingFiber.endpointInverse_snd",
+    "GLCFoundations.MappingFiber.endpointInverse_zero",
+    "GLCFoundations.MappingFiber.endpointLeftHomotopy",
+    "GLCFoundations.MappingFiber.endpointRightHomotopy",
+    "GLCFoundations.PathExtension.edge_projection",
+    "GLCFoundations.PathExtension.slot",
+    "GLCFoundations.PathExtension.realize_slot_zero",
+    "GLCFoundations.PathExtension.track_slot",
+    "GLCFoundations.KanSquare.run_triangles",
+    "GLCFoundations.CoherentNerve.trianglePath_withPath",
+    "GLCFoundations.ConeTrack.top",
+    "GLCFoundations.ConeTrack.top_map",
+    "GLCFoundations.ConeTrack.top_d",
+    "GLCFoundations.ConeTrack.track_read",
+    "GLCFoundations.ConeTrack.witness_slot",
+    "GLCFoundations.ConeTrack.assigned",
+    "GLCFoundations.ConeTrack.assigned_read",
+    "GLCFoundations.ConeTrack.restrict_vertex",
+    "GLCFoundations.ConeTrack.assigned_faces",
+    "GLCFoundations.ConeTrack.edge_ext",
+    "GLCFoundations.ConeTrack.post_read",
+    "GLCFoundations.ConeTrack.conePath",
+    "GLCFoundations.ConeTrack.conePath_src",
+    "GLCFoundations.ConeTrack.conePath_read",
+    "GLCFoundations.ConeTrack.assigned_id",
+    "GLCFoundations.ConeTrack.conePath_tgt",
+    "GLCFoundations.ConeTrack.post_conePath",
+    "GLCFoundations.ConeTrack.coneTriangle",
+    "GLCFoundations.ConeTrack.coneTriangle_faces",
+    "GLCFoundations.ConeTrack.coneTriangle_path",
+    "GLCFoundations.ConeTrack.endpoint_at_vertex",
+    "GLCFoundations.ConeTrack.glue",
+    "GLCFoundations.ConeTrack.lower",
+    "GLCFoundations.ConeTrack.upper",
+    "GLCFoundations.ConeTrack.glue_triangles",
+    "GLCFoundations.ConeTrack.zeroTriangle",
+    "GLCFoundations.ConeTrack.zeroTriangle_faces",
+    "GLCFoundations.ConeTrack.diagonal",
+    "GLCFoundations.ConeTrack.cocone",
+    "GLCFoundations.ConeTrack.cocone_triangles",
+    "GLCFoundations.ConeTrack.cocone_edges",
+    "GLCFoundations.ConeTrack.precomposition",
+    "GLCFoundations.ConeTrack.whisker",
+    "GLCFoundations.ConeTrack.whisker_start",
+    "GLCFoundations.ConeTrack.whisker_end",
+    "GLCFoundations.ConeTrack.coconeMap",
+    "GLCFoundations.ConeTrack.coconeMap_fst",
+    "GLCFoundations.ConeTrack.coconeMap_run",
+    "GLCFoundations.ConeTrack.coconeMap_vertex",
+    "GLCFoundations.EndpointPath.OverHomotopy.hom",
+    "GLCFoundations.EndpointPath.OverHomotopy.start",
+    "GLCFoundations.EndpointPath.OverHomotopy.finish",
+    "GLCFoundations.EndpointPath.OverHomotopy.over",
     "GLCFoundations.linearHomSourceConeCoords_postcompose",
     "GLCFoundations.linearHomSourceConeIso_naturality_target",
     "GLCFoundations.precomposeArrow",

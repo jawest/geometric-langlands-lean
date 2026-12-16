@@ -690,4 +690,22 @@ theorem intervalFlag_mem (k : Fin 3) (l : Fin 2) :
     · exact iff_of_true (Or.inl p01.right) (.inr (.inr ⟨rfl,rfl⟩))
     · exact iff_of_true (Or.inr p12.right) (.inr (.inl rfl))
 
+/-- Reading the path of the constructed coherent triangle recovers
+the specified edge itself, including its interior. -/
+theorem trianglePath_withPath {C : Type v} [Category.{u} C] [SimplicialCategory C]
+    {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (e : (sHom X Z) _⦋1⦌)
+    (h : (sHom X Z).δ 0 e = homEquiv' _ _ (f ≫ g)) :
+    trianglePath (withPath f g e h) = e := by
+  classical
+  have eq : cut intervalFlag.{u} = 𝟙 ⦋1⦌ := by
+    ext i : 3
+    change (if ULift.up (1 : Fin 3) ∈ (intervalFlag.{u}.obj i).I then (1 : Fin 2) else 0) = i
+    rw [intervalFlag_mem]
+    fin_cases i <;> simp
+  change (replace (triangle f g) (across e) (pt 0) (pt 2)).app (op ⦋1⦌) intervalFlag = _
+  rw [replace_main]
+  change (sHom X Z).map (cut intervalFlag).op e = e
+  rw [eq, op_id, CategoryTheory.Functor.map_id]
+  rfl
+
 end GLCFoundations.CoherentNerve
