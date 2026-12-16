@@ -80,6 +80,9 @@ import GLCFiberSign
 import GLCCospanSign
 import GLCCospanTerminal
 import GLCCospanRegression
+import GLCRotationSign
+import GLCCylinderTest
+import GLCFiberRotationTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -4537,6 +4540,201 @@ set_option warningAsError true
 #print axioms GLCFoundations.FiberCone.Cospan.Terminal.fullEdge
 #print axioms GLCFoundations.FiberCone.Cospan.Terminal.fullEdge_nondegenerate
 #print axioms GLCFoundations.FiberCone.Cospan.Terminal.fullEdge_sign
+#print axioms GLCFoundations.ConeRotation.pair
+#print axioms GLCFoundations.ConeRotation.pair_π
+#print axioms GLCFoundations.ConeRotation.pair_trace
+#print axioms GLCFoundations.ConeRotation.detect
+#print axioms GLCFoundations.ConeRotation.comparison
+#print axioms GLCFoundations.ConeRotation.comparison_cochain
+#print axioms GLCFoundations.ConeRotation.comparison_π
+#print axioms GLCFoundations.ConeRotation.comparison_trace
+#print axioms GLCFoundations.ConeRotation.retraction
+#print axioms GLCFoundations.ConeRotation.retraction_cochain
+#print axioms GLCFoundations.ConeRotation.comparison_retraction
+#print axioms GLCFoundations.ConeRotation.correction
+#print axioms GLCFoundations.ConeRotation.correction_d
+#print axioms GLCFoundations.ConeRotation.correction_inr
+#print axioms GLCFoundations.ConeRotation.contraction
+#print axioms GLCFoundations.ConeRotation.contraction_d
+#print axioms GLCFoundations.ConeRotation.equivalence
+#print axioms GLCFoundations.ConeRotation.constant
+#print axioms GLCFoundations.ConeRotation.constant_face
+#print axioms GLCFoundations.ConeRotation.constant_degen
+#print axioms GLCFoundations.ConeRotation.constant_post
+#print axioms GLCFoundations.ConeRotation.constant_pre
+#print axioms GLCFoundations.ConeRotation.strict_triangle
+#print axioms GLCFoundations.ConeRotation.diagram
+#print axioms GLCFoundations.ConeRotation.whisker_faces
+#print axioms GLCFoundations.ConeRotation.pre_read
+#print axioms GLCFoundations.ConeRotation.pre_path
+#print axioms GLCFoundations.ConeRotation.pre_trianglePath
+#print axioms GLCFoundations.ConeRotation.comparison_iso
+#print axioms GLCFoundations.ConeRotation.inverse_triangles
+#print axioms GLCFoundations.ConeRotation.rotation
+#print axioms GLCFoundations.ConeRotation.rotation_faces
+#print axioms GLCFoundations.ConeRotation.source_edge
+#print axioms GLCFoundations.ConeRotation.over_faces
+#print axioms GLCFoundations.ConeRotation.zeroRotation
+#print axioms GLCFoundations.ConeRotation.zeroRotation_faces
+#print axioms GLCFoundations.ConeRotation.overEdge
+#print axioms GLCFoundations.ConeRotation.overEdge_source
+#print axioms GLCFoundations.ConeRotation.overEdge_end
+#print axioms GLCFoundations.ConeRotation.overEdge_start
+#print axioms GLCFoundations.ConeRotation.rotation_compatibility
+#print axioms GLCFoundations.ConeRotation.comparison_snd
+#print axioms GLCFoundations.ConeRotation.pulledTrack
+#print axioms GLCFoundations.ConeRotation.pulledTrack_read
+#print axioms GLCFoundations.ConeRotation.loop_faces
+#print axioms GLCFoundations.ConeRotation.line_sign
+#print axioms GLCFoundations.ConeRotation.loop_nonzero
+#print axioms GLCFoundations.Cylinder.Cell
+#print axioms GLCFoundations.Cylinder.Cell.atMap
+#print axioms GLCFoundations.Cylinder.Cell.restrict
+#print axioms GLCFoundations.Cylinder.Cell.section_at
+#print axioms GLCFoundations.Cylinder.Cell.fresh
+#print axioms GLCFoundations.Cylinder.Cell.unique
+#print axioms GLCFoundations.Cylinder.Stair.row
+#print axioms GLCFoundations.Cylinder.Stair.bit
+#print axioms GLCFoundations.Cylinder.Stair.coord
+#print axioms GLCFoundations.Cylinder.Stair.time
+#print axioms GLCFoundations.Cylinder.Stair.inject
+#print axioms GLCFoundations.Cylinder.Stair.miss
+#print axioms GLCFoundations.Cylinder.bottom
+#print axioms GLCFoundations.Cylinder.slab
+#print axioms GLCFoundations.Cylinder.Cell.stage
+#print axioms GLCFoundations.Cylinder.Cell.stage_le
+#print axioms GLCFoundations.Cylinder.Cell.stair
+#print axioms GLCFoundations.Cylinder.Cell.step_mem
+#print axioms GLCFoundations.Cylinder.Cell.step_meets
+#print axioms GLCFoundations.Cylinder.Cell.step_inj
+#print axioms GLCFoundations.Cylinder.Cell.step_cover
+#print axioms GLCFoundations.Cylinder.Left
+#print axioms GLCFoundations.Cylinder.Part
+#print axioms GLCFoundations.Cylinder.Part.next
+#print axioms GLCFoundations.Cylinder.Part.enlarge
+#print axioms GLCFoundations.Cylinder.Part.add_cell
+#print axioms GLCFoundations.Cylinder.Part.Complete
+#print axioms GLCFoundations.Cylinder.Part.upper
+#print axioms GLCFoundations.Cylinder.Part.extend
+#print axioms GLCFoundations.Cylinder.drop_fan
+#print axioms GLCFoundations.Cylinder.drop_horn
+#print axioms GLCFoundations.Cylinder.lead
+#print axioms GLCFoundations.Cylinder.lead_map
+#print axioms GLCFoundations.Cylinder.slice
+#print axioms GLCFoundations.Cylinder.out
+#print axioms GLCFoundations.Cylinder.out_left
+#print axioms GLCFoundations.Cylinder.bottom_eq
+#print axioms GLCFoundations.Cylinder.lift
+#print axioms GLCFoundations.Cylinder.sides
+#print axioms GLCFoundations.Cylinder.side
+#print axioms GLCFoundations.Cylinder.side_eq
+#print axioms GLCFoundations.Cylinder.square
+#print axioms GLCFoundations.Cylinder.point
+#print axioms GLCFoundations.Cylinder.fiber
+#print axioms GLCFoundations.Cylinder.Shrinks
+#print axioms GLCFoundations.Cylinder.route
+#print axioms GLCFoundations.Cylinder.route_start
+#print axioms GLCFoundations.Cylinder.route_end
+#print axioms GLCFoundations.Cylinder.route_id
+#print axioms GLCFoundations.Cylinder.along
+#print axioms GLCFoundations.Cylinder.advance
+#print axioms GLCFoundations.Cylinder.around
+#print axioms GLCFoundations.Cylinder.inside
+#print axioms GLCFoundations.Cylinder.retract
+#print axioms GLCFoundations.Cylinder.revMap
+#print axioms GLCFoundations.Cylinder.revTime
+#print axioms GLCFoundations.Cylinder.revTime_map
+#print axioms GLCFoundations.Cylinder.revTime_clock
+#print axioms GLCFoundations.Cylinder.turn_extend
+#print axioms GLCFoundations.Cylinder.Mapped
+#print axioms GLCFoundations.Cylinder.Inc
+#print axioms GLCFoundations.Cylinder.read
+#print axioms GLCFoundations.Cylinder.write
+#print axioms GLCFoundations.Cylinder.read_map
+#print axioms GLCFoundations.Cylinder.write_map
+#print axioms GLCFoundations.Cylinder.forward
+#print axioms GLCFoundations.Cylinder.backward
+#print axioms GLCFoundations.Cylinder.terminal_retract
+#print axioms GLCFoundations.Cylinder.wing_zero
+#print axioms GLCFoundations.Cylinder.target_zero
+#print axioms GLCFoundations.Cylinder.RightTwo
+#print axioms GLCFoundations.Cylinder.source_two
+#print axioms GLCFoundations.Cylinder.Witness
+#print axioms GLCFoundations.Cylinder.corner
+#print axioms GLCFoundations.Cylinder.arrow
+#print axioms GLCFoundations.Cylinder.classOf
+#print axioms GLCFoundations.Cylinder.Lifted
+#print axioms GLCFoundations.Cylinder.RightTwo.lifted
+#print axioms GLCFoundations.Cylinder.Lifted.middle_source
+#print axioms GLCFoundations.Cylinder.Lifted.middle_target
+#print axioms GLCFoundations.Cylinder.Lifted.first_source
+#print axioms GLCFoundations.Cylinder.Lifted.first_target
+#print axioms GLCFoundations.Cylinder.Lifted.isIso
+#print axioms GLCFoundations.Cylinder.Lifted.terminal
+#print axioms GLCFoundations.Cylinder.reflect_equivalence
+#print axioms GLCFoundations.ConeRotation.gen_iff
+#print axioms GLCFoundations.ConeRotation.identity_edge
+#print axioms GLCFoundations.ConeRotation.gen_witness
+#print axioms GLCFoundations.ConeRotation.nerve_witness
+#print axioms GLCFoundations.ConeRotation.source_lifts
+#print axioms GLCFoundations.ConeRotation.source_reflects
+#print axioms GLCFoundations.ConeRotation.transfer
+#print axioms GLCFoundations.ConeRotation.original
+#print axioms GLCFoundations.ConeRotation.original_faces
+#print axioms GLCFoundations.ConeRotation.projection_iso
+#print axioms GLCFoundations.ConeRotation.rotation_iso
+#print axioms GLCFoundations.ConeRotation.original_terminal
+#print axioms GLCFoundations.ConeRotation.original_contracts
+#print axioms GLCFoundations.ConeRotation.canonical_square
+#print axioms GLCFoundations.ConeRotation.track_nondegenerate
+#print axioms GLCFoundations.ConeRotation.signed_pullback
+#print axioms GLCFoundations.FiberRotation.second
+#print axioms GLCFoundations.FiberRotation.first
+#print axioms GLCFoundations.FiberRotation.second_d
+#print axioms GLCFoundations.FiberRotation.first_d
+#print axioms GLCFoundations.FiberRotation.split
+#print axioms GLCFoundations.FiberRotation.comparison
+#print axioms GLCFoundations.FiberRotation.inr_comparison
+#print axioms GLCFoundations.FiberRotation.inl_comparison
+#print axioms GLCFoundations.FiberRotation.lift
+#print axioms GLCFoundations.FiberRotation.lift_cochain
+#print axioms GLCFoundations.FiberRotation.lift_comparison
+#print axioms GLCFoundations.FiberRotation.correction
+#print axioms GLCFoundations.FiberRotation.correction_d
+#print axioms GLCFoundations.FiberRotation.homotopy
+#print axioms GLCFoundations.FiberRotation.equivalence
+#print axioms GLCFoundations.FiberRotation.diagram
+#print axioms GLCFoundations.FiberRotation.post_faces
+#print axioms GLCFoundations.FiberRotation.post_path
+#print axioms GLCFoundations.FiberRotation.post_trianglePath
+#print axioms GLCFoundations.FiberRotation.comparison_iso
+#print axioms GLCFoundations.FiberRotation.rotation
+#print axioms GLCFoundations.FiberRotation.rotation_faces
+#print axioms GLCFoundations.FiberRotation.zeroRotation
+#print axioms GLCFoundations.FiberRotation.zeroRotation_faces
+#print axioms GLCFoundations.FiberRotation.underEdge
+#print axioms GLCFoundations.FiberRotation.underEdge_target
+#print axioms GLCFoundations.FiberRotation.underEdge_start
+#print axioms GLCFoundations.FiberRotation.original
+#print axioms GLCFoundations.FiberRotation.original_faces
+#print axioms GLCFoundations.FiberRotation.original_square
+#print axioms GLCFoundations.Cylinder.oppositeTarget
+#print axioms GLCFoundations.Cylinder.oppositeTarget_two
+#print axioms GLCFoundations.Cylinder.witness_reverse
+#print axioms GLCFoundations.Cylinder.double_reverse
+#print axioms GLCFoundations.Cylinder.transfer_initial
+#print axioms GLCFoundations.FiberRotation.initial_of_tip_iso
+#print axioms GLCFoundations.FiberRotation.original_initial
+#print axioms GLCFoundations.FiberRotation.original_contracts
+#print axioms GLCFoundations.FiberRotation.canonical_square
+#print axioms GLCFoundations.FiberRotation.track
+#print axioms GLCFoundations.FiberRotation.track_eq
+#print axioms GLCFoundations.FiberRotation.track_read
+#print axioms GLCFoundations.FiberRotation.track_sign
+#print axioms GLCFoundations.FiberRotation.loop_faces
+#print axioms GLCFoundations.FiberRotation.line_sign
+#print axioms GLCFoundations.FiberRotation.track_nondegenerate
+#print axioms GLCFoundations.FiberRotation.signed_pushout
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -10769,6 +10967,99 @@ example (y : (full ℚ z) _⦋0⦌) :
   ⟨fullEdge_nondegenerate y,fullEdge_sign coneEdge rfl⟩
 end CospanTerminalSmoke
 
+section ConeRotationSmoke
+open GLCFoundations GLCFoundations.FiberCone.Cospan Simplicial
+open GLCFoundations.ConeRotation
+open scoped ZeroObject
+
+-- Both endpoints vanish. The pulled-back coherent path is still nonzero.
+example :
+    let X := mappingModule ℚ line (CochainComplex.mappingCone z)
+    (X.δ 1).hom (pulledTrack ℚ z) = 0 ∧ (X.δ 0).hom (pulledTrack ℚ z) = 0 ∧
+    pulledTrack ℚ z ≠ 0 :=
+  ⟨loop_faces.1,loop_faces.2,loop_nonzero⟩
+
+-- Read both signs on the rational line.
+example :
+    let e := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (ModuleCat.of ℚ ℚ)
+    let i := CochainComplex.mappingCone.inr z
+    let x := (comparison z).f 0 ≫ (CochainComplex.mappingCone.snd i).v (-1) (-1) (add_zero _)
+    let y := ((simplexRead ℚ line (CochainComplex.mappingCone z) 1).hom
+      (pulledTrack ℚ z)).v 0 (-1) (by decide)
+    let p := (CochainComplex.mappingCone.fst z).1.v (-1) 0 (by decide)
+    (e.inv ≫ x ≫ p ≫ e.hom).hom (1 : ℚ) = -1 ∧
+    (e.inv ≫ y ≫ p ≫ e.hom).hom (1 : ℚ) = 1 :=
+  ⟨ConeRotation.line_sign.1,ConeRotation.line_sign.2.1⟩
+
+-- The identity case tests a nonzero projected arm of the square.
+example : comparison (𝟙 line) ≫ FiberCone.π (CochainComplex.mappingCone.inr (𝟙 line)) =
+    𝟙 line := comparison_π (𝟙 line)
+example :
+    (Terminal.full ℚ (CochainComplex.mappingCone.inr (𝟙 line))).δ 0 (overEdge ℚ (𝟙 line)) =
+      Terminal.fiberVertex ℚ (CochainComplex.mappingCone.inr (𝟙 line)) :=
+  overEdge_end ℚ (𝟙 line)
+end ConeRotationSmoke
+
+section CanonicalSquareSmoke
+open Simplicial GLCFoundations GLCFoundations.CoherentNerve
+open GLCFoundations.FiberCone.Cospan GLCFoundations.ConeRotation
+open scoped ZeroObject
+local notation "incZ" => CochainComplex.mappingCone.inr z
+
+-- Invertibility holds upstairs in the full cone category.
+example : IsIso (Cylinder.classOf (Terminal.full ℚ incZ) (overEdge ℚ z)) := rotation_iso ℚ z
+
+-- All incoming mapping spaces, including cones with a varying source.
+example (y : (Terminal.full ℚ incZ) _⦋0⦌) :
+    Reflection.contracts (Reflection.incoming (S := Terminal.full ℚ incZ) y (original ℚ z)) :=
+  original_contracts ℚ z y
+
+-- Terminality retains the actual nondegenerate loop in the left triangle.
+example :
+    Span.Under.RightInitial (X := Span.reverse (Terminal.full ℚ incZ)) (original ℚ z) ∧
+    ∀ x, ((mappingModule ℚ line (CochainComplex.mappingCone z)).σ 0).hom x ≠ pulledTrack ℚ z :=
+  ⟨signed_pullback.1,signed_pullback.2.2.1⟩
+
+-- Also check terminality for a nonzero original arrow.
+example :
+    let f := 𝟙 line
+    let C := Terminal.full ℚ (CochainComplex.mappingCone.inr f)
+    Span.Under.RightInitial (X := Span.reverse C) (original ℚ f) :=
+  (canonical_square ℚ (𝟙 line)).2.2.2.2
+end CanonicalSquareSmoke
+
+section FiberRotationSmoke
+open Simplicial GLCFoundations GLCFoundations.CoherentNerve
+open GLCFoundations.FiberCone.Cospan GLCFoundations.FiberRotation
+open scoped ZeroObject
+
+-- The comparison from the cofiber of the fiber projection is an equivalence.
+example :
+    letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+    IsIso (gen (comparison z)) := comparison_iso ℚ z
+
+-- The outgoing contraction applies to every cocone, including varying tips.
+example (y : (ConeTrack.spanUnder ℚ (FiberCone.π z)) _⦋0⦌) :
+    Reflection.contracts (Right.space (original ℚ z) y) :=
+  original_contracts ℚ z y
+
+-- Read the left triangle of the actual initial cocone. Its loop is nondegenerate.
+example :
+    Span.Under.RightInitial (original ℚ z) ∧
+    ∀ x, ((mappingModule ℚ (FiberCone.obj z) line).σ 0).hom x ≠ track ℚ z :=
+  ⟨signed_pushout.1,signed_pushout.2.1⟩
+
+example :
+    let e := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (ModuleCat.of ℚ ℚ)
+    let a := ((simplexRead ℚ (FiberCone.obj z) line 1).hom (track ℚ z)).v 1 0 (by decide)
+    (e.inv ≫ (CochainComplex.mappingCone.inr z).f 0 ≫ a ≫ e.hom).hom (1 : ℚ) = -1 :=
+  signed_pushout.2.2
+
+-- A nonzero original arrow also gives an initial cocone.
+example : Span.Under.RightInitial (original ℚ (𝟙 line)) :=
+  (canonical_square ℚ (𝟙 line)).2.2.2.2
+end FiberRotationSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -15138,6 +15429,201 @@ expected = {
     "GLCFoundations.FiberCone.Cospan.Terminal.fullEdge",
     "GLCFoundations.FiberCone.Cospan.Terminal.fullEdge_nondegenerate",
     "GLCFoundations.FiberCone.Cospan.Terminal.fullEdge_sign",
+    "GLCFoundations.ConeRotation.pair",
+    "GLCFoundations.ConeRotation.pair_π",
+    "GLCFoundations.ConeRotation.pair_trace",
+    "GLCFoundations.ConeRotation.detect",
+    "GLCFoundations.ConeRotation.comparison",
+    "GLCFoundations.ConeRotation.comparison_cochain",
+    "GLCFoundations.ConeRotation.comparison_π",
+    "GLCFoundations.ConeRotation.comparison_trace",
+    "GLCFoundations.ConeRotation.retraction",
+    "GLCFoundations.ConeRotation.retraction_cochain",
+    "GLCFoundations.ConeRotation.comparison_retraction",
+    "GLCFoundations.ConeRotation.correction",
+    "GLCFoundations.ConeRotation.correction_d",
+    "GLCFoundations.ConeRotation.correction_inr",
+    "GLCFoundations.ConeRotation.contraction",
+    "GLCFoundations.ConeRotation.contraction_d",
+    "GLCFoundations.ConeRotation.equivalence",
+    "GLCFoundations.ConeRotation.constant",
+    "GLCFoundations.ConeRotation.constant_face",
+    "GLCFoundations.ConeRotation.constant_degen",
+    "GLCFoundations.ConeRotation.constant_post",
+    "GLCFoundations.ConeRotation.constant_pre",
+    "GLCFoundations.ConeRotation.strict_triangle",
+    "GLCFoundations.ConeRotation.diagram",
+    "GLCFoundations.ConeRotation.whisker_faces",
+    "GLCFoundations.ConeRotation.pre_read",
+    "GLCFoundations.ConeRotation.pre_path",
+    "GLCFoundations.ConeRotation.pre_trianglePath",
+    "GLCFoundations.ConeRotation.comparison_iso",
+    "GLCFoundations.ConeRotation.inverse_triangles",
+    "GLCFoundations.ConeRotation.rotation",
+    "GLCFoundations.ConeRotation.rotation_faces",
+    "GLCFoundations.ConeRotation.source_edge",
+    "GLCFoundations.ConeRotation.over_faces",
+    "GLCFoundations.ConeRotation.zeroRotation",
+    "GLCFoundations.ConeRotation.zeroRotation_faces",
+    "GLCFoundations.ConeRotation.overEdge",
+    "GLCFoundations.ConeRotation.overEdge_source",
+    "GLCFoundations.ConeRotation.overEdge_end",
+    "GLCFoundations.ConeRotation.overEdge_start",
+    "GLCFoundations.ConeRotation.rotation_compatibility",
+    "GLCFoundations.ConeRotation.comparison_snd",
+    "GLCFoundations.ConeRotation.pulledTrack",
+    "GLCFoundations.ConeRotation.pulledTrack_read",
+    "GLCFoundations.ConeRotation.loop_faces",
+    "GLCFoundations.ConeRotation.line_sign",
+    "GLCFoundations.ConeRotation.loop_nonzero",
+    "GLCFoundations.Cylinder.Cell",
+    "GLCFoundations.Cylinder.Cell.atMap",
+    "GLCFoundations.Cylinder.Cell.restrict",
+    "GLCFoundations.Cylinder.Cell.section_at",
+    "GLCFoundations.Cylinder.Cell.fresh",
+    "GLCFoundations.Cylinder.Cell.unique",
+    "GLCFoundations.Cylinder.Stair.row",
+    "GLCFoundations.Cylinder.Stair.bit",
+    "GLCFoundations.Cylinder.Stair.coord",
+    "GLCFoundations.Cylinder.Stair.time",
+    "GLCFoundations.Cylinder.Stair.inject",
+    "GLCFoundations.Cylinder.Stair.miss",
+    "GLCFoundations.Cylinder.bottom",
+    "GLCFoundations.Cylinder.slab",
+    "GLCFoundations.Cylinder.Cell.stage",
+    "GLCFoundations.Cylinder.Cell.stage_le",
+    "GLCFoundations.Cylinder.Cell.stair",
+    "GLCFoundations.Cylinder.Cell.step_mem",
+    "GLCFoundations.Cylinder.Cell.step_meets",
+    "GLCFoundations.Cylinder.Cell.step_inj",
+    "GLCFoundations.Cylinder.Cell.step_cover",
+    "GLCFoundations.Cylinder.Left",
+    "GLCFoundations.Cylinder.Part",
+    "GLCFoundations.Cylinder.Part.next",
+    "GLCFoundations.Cylinder.Part.enlarge",
+    "GLCFoundations.Cylinder.Part.add_cell",
+    "GLCFoundations.Cylinder.Part.Complete",
+    "GLCFoundations.Cylinder.Part.upper",
+    "GLCFoundations.Cylinder.Part.extend",
+    "GLCFoundations.Cylinder.drop_fan",
+    "GLCFoundations.Cylinder.drop_horn",
+    "GLCFoundations.Cylinder.lead",
+    "GLCFoundations.Cylinder.lead_map",
+    "GLCFoundations.Cylinder.slice",
+    "GLCFoundations.Cylinder.out",
+    "GLCFoundations.Cylinder.out_left",
+    "GLCFoundations.Cylinder.bottom_eq",
+    "GLCFoundations.Cylinder.lift",
+    "GLCFoundations.Cylinder.sides",
+    "GLCFoundations.Cylinder.side",
+    "GLCFoundations.Cylinder.side_eq",
+    "GLCFoundations.Cylinder.square",
+    "GLCFoundations.Cylinder.point",
+    "GLCFoundations.Cylinder.fiber",
+    "GLCFoundations.Cylinder.Shrinks",
+    "GLCFoundations.Cylinder.route",
+    "GLCFoundations.Cylinder.route_start",
+    "GLCFoundations.Cylinder.route_end",
+    "GLCFoundations.Cylinder.route_id",
+    "GLCFoundations.Cylinder.along",
+    "GLCFoundations.Cylinder.advance",
+    "GLCFoundations.Cylinder.around",
+    "GLCFoundations.Cylinder.inside",
+    "GLCFoundations.Cylinder.retract",
+    "GLCFoundations.Cylinder.revMap",
+    "GLCFoundations.Cylinder.revTime",
+    "GLCFoundations.Cylinder.revTime_map",
+    "GLCFoundations.Cylinder.revTime_clock",
+    "GLCFoundations.Cylinder.turn_extend",
+    "GLCFoundations.Cylinder.Mapped",
+    "GLCFoundations.Cylinder.Inc",
+    "GLCFoundations.Cylinder.read",
+    "GLCFoundations.Cylinder.write",
+    "GLCFoundations.Cylinder.read_map",
+    "GLCFoundations.Cylinder.write_map",
+    "GLCFoundations.Cylinder.forward",
+    "GLCFoundations.Cylinder.backward",
+    "GLCFoundations.Cylinder.terminal_retract",
+    "GLCFoundations.Cylinder.wing_zero",
+    "GLCFoundations.Cylinder.target_zero",
+    "GLCFoundations.Cylinder.RightTwo",
+    "GLCFoundations.Cylinder.source_two",
+    "GLCFoundations.Cylinder.Witness",
+    "GLCFoundations.Cylinder.corner",
+    "GLCFoundations.Cylinder.arrow",
+    "GLCFoundations.Cylinder.classOf",
+    "GLCFoundations.Cylinder.Lifted",
+    "GLCFoundations.Cylinder.RightTwo.lifted",
+    "GLCFoundations.Cylinder.Lifted.middle_source",
+    "GLCFoundations.Cylinder.Lifted.middle_target",
+    "GLCFoundations.Cylinder.Lifted.first_source",
+    "GLCFoundations.Cylinder.Lifted.first_target",
+    "GLCFoundations.Cylinder.Lifted.isIso",
+    "GLCFoundations.Cylinder.Lifted.terminal",
+    "GLCFoundations.Cylinder.reflect_equivalence",
+    "GLCFoundations.ConeRotation.gen_iff",
+    "GLCFoundations.ConeRotation.identity_edge",
+    "GLCFoundations.ConeRotation.gen_witness",
+    "GLCFoundations.ConeRotation.nerve_witness",
+    "GLCFoundations.ConeRotation.source_lifts",
+    "GLCFoundations.ConeRotation.source_reflects",
+    "GLCFoundations.ConeRotation.transfer",
+    "GLCFoundations.ConeRotation.original",
+    "GLCFoundations.ConeRotation.original_faces",
+    "GLCFoundations.ConeRotation.projection_iso",
+    "GLCFoundations.ConeRotation.rotation_iso",
+    "GLCFoundations.ConeRotation.original_terminal",
+    "GLCFoundations.ConeRotation.original_contracts",
+    "GLCFoundations.ConeRotation.canonical_square",
+    "GLCFoundations.ConeRotation.track_nondegenerate",
+    "GLCFoundations.ConeRotation.signed_pullback",
+    "GLCFoundations.FiberRotation.second",
+    "GLCFoundations.FiberRotation.first",
+    "GLCFoundations.FiberRotation.second_d",
+    "GLCFoundations.FiberRotation.first_d",
+    "GLCFoundations.FiberRotation.split",
+    "GLCFoundations.FiberRotation.comparison",
+    "GLCFoundations.FiberRotation.inr_comparison",
+    "GLCFoundations.FiberRotation.inl_comparison",
+    "GLCFoundations.FiberRotation.lift",
+    "GLCFoundations.FiberRotation.lift_cochain",
+    "GLCFoundations.FiberRotation.lift_comparison",
+    "GLCFoundations.FiberRotation.correction",
+    "GLCFoundations.FiberRotation.correction_d",
+    "GLCFoundations.FiberRotation.homotopy",
+    "GLCFoundations.FiberRotation.equivalence",
+    "GLCFoundations.FiberRotation.diagram",
+    "GLCFoundations.FiberRotation.post_faces",
+    "GLCFoundations.FiberRotation.post_path",
+    "GLCFoundations.FiberRotation.post_trianglePath",
+    "GLCFoundations.FiberRotation.comparison_iso",
+    "GLCFoundations.FiberRotation.rotation",
+    "GLCFoundations.FiberRotation.rotation_faces",
+    "GLCFoundations.FiberRotation.zeroRotation",
+    "GLCFoundations.FiberRotation.zeroRotation_faces",
+    "GLCFoundations.FiberRotation.underEdge",
+    "GLCFoundations.FiberRotation.underEdge_target",
+    "GLCFoundations.FiberRotation.underEdge_start",
+    "GLCFoundations.FiberRotation.original",
+    "GLCFoundations.FiberRotation.original_faces",
+    "GLCFoundations.FiberRotation.original_square",
+    "GLCFoundations.Cylinder.oppositeTarget",
+    "GLCFoundations.Cylinder.oppositeTarget_two",
+    "GLCFoundations.Cylinder.witness_reverse",
+    "GLCFoundations.Cylinder.double_reverse",
+    "GLCFoundations.Cylinder.transfer_initial",
+    "GLCFoundations.FiberRotation.initial_of_tip_iso",
+    "GLCFoundations.FiberRotation.original_initial",
+    "GLCFoundations.FiberRotation.original_contracts",
+    "GLCFoundations.FiberRotation.canonical_square",
+    "GLCFoundations.FiberRotation.track",
+    "GLCFoundations.FiberRotation.track_eq",
+    "GLCFoundations.FiberRotation.track_read",
+    "GLCFoundations.FiberRotation.track_sign",
+    "GLCFoundations.FiberRotation.loop_faces",
+    "GLCFoundations.FiberRotation.line_sign",
+    "GLCFoundations.FiberRotation.track_nondegenerate",
+    "GLCFoundations.FiberRotation.signed_pushout",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

@@ -420,7 +420,67 @@ DG or geometric hypotheses of either part.
    in its simplicial opposite. This is the incoming mapping space
    criterion for terminality. The [rational-line edge](GLCCospanRegression.lean)
    remains nondegenerate in the full category with signed coefficient −1.
-   Compatibility of fiber and cofiber squares remains open.
+
+   **Rotation of the chosen square.** For `f : F → G` and
+   `g = inr f : G → Cone(f)`, the [chain comparison](GLCRotationChain.lean)
+   `F → Cone(g)[−1]` has components `(f, −inl f)`. It has a strict
+   retraction and an explicit homotopy on the other composite. The
+   negative second projection recovers `inl f` exactly. In the
+   [coherent nerve](GLCRotationNerve.lean) both inverse triangles
+   exist and precomposition takes the fiber track to the cofiber
+   track. A [whiskering tetrahedron](GLCRotationWhisker.lean) and its
+   zero-side partner share the same face. Gluing gives an
+   [edge in the full cone category](GLCRotationFull.lean) from the
+   two triangles of the initial cocone to the terminal fiber cone.
+   Its projection is an equivalence in the mapping nerve. For the
+   [zero endomorphism of the rational line](GLCRotationSign.lean)
+   the raw component reads −1 and the recovered loop reads +1.
+
+   **The canonical square is also a pullback.** The [source
+   projection](GLCCylinderPointwise.lean) reflects equivalences
+   for every edge of the full cone category on `G → Cone(f) ← 0`.
+   The [outer two-horn lift](GLCCylinderOuter.lean) prepends
+   vertices, turning the missing face into an inner face. [Two
+   lifts](GLCCylinderReflect.lean) give an inverse in the homotopy
+   category and a retraction triangle upstairs.
+
+   To transport terminality, use the [left fibration](GLCCylinderSlice.lean)
+   of simplices with a fixed leading vertex. A [staircase
+   subdivision](GLCCylinderStair.lean) of each [prism](GLCCylinderPrism.lean)
+   gives [one left horn per step](GLCCylinderLift.lean).
+   [Relative cylinder lifting](GLCCylinderRelative.lean) then works
+   over arbitrary simplicial sets. [Two relative squares](GLCCylinderSquare.lean)
+   [transport contractions along the retraction](GLCCylinderRetract.lean).
+   [Reversing both the parameter and the interval](GLCCylinderTerminal.lean)
+   gives contractions of the incoming mapping spaces in the original
+   orientation.
+
+   [`canonical_square`](GLCCylinderPullback.lean) proves initiality
+   as a cocone and terminality as a cone for the same two coherent
+   triangles. [The rational regression](GLCCylinderTest.lean) checks
+   the nondegenerate loop in the terminal cone itself.
+
+   **The canonical fiber square is also a pushout.** For the fiber
+   projection π, the [comparison from Cone(π)](GLCFiberRotationChain.lean)
+   to the original target is a chain-homotopy equivalence. Its two
+   components are the signed trace and the original arrow. The
+   [postcomposition tetrahedron](GLCFiberRotationPost.lean) sends
+   the [cofiber track to the fiber track](GLCFiberRotationNerve.lean).
+   Together with the zero side it gives an [edge in the full span
+   undercategory](GLCFiberRotationFull.lean) whose endpoint recovers
+   both triangles of the original simplicial square.
+
+   For any fixed span in the mapping nerve, an edge of cocones whose
+   tip is invertible in the homotopy category [transports
+   initiality](GLCFiberRotationTransfer.lean) from its source to its
+   target. Applying this to the comparison gives
+   [`FiberRotation.canonical_square`](GLCFiberRotationPushout.lean).
+   The [rational test](GLCFiberRotationTest.lean) reads the actual
+   initial cocone's track on the unnegated second summand and finds
+   −1. Both endpoints are zero.
+
+   These results cover the chosen signed cone and fiber squares.
+   The criterion for arbitrary bicartesian squares remains open.
    An inverse over the projection for M → Ex B, comparison with a
    Quillen weak-equivalence predicate and stability remain open.
    For any fixed target `K`, precomposition `φ* : Hom(G,K) → Hom(F,K)`
