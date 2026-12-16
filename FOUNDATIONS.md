@@ -582,6 +582,55 @@ each of the chart and overlap direct images above. The pin supplies
 no such affine direct-image vanishing theorem. The short exact
 sequence alone does not identify the Čech quotient with sheaf cohomology.
 
+### Differential line on the two charts
+
+`GLCProjectiveLineForms` computes Kähler pullback over a field using
+`KaehlerDifferential.map`. The Laurent ring is the localization at
+powers of X. Formally étale base change of the polynomial differential
+module gives its dX frame. For Y = X⁻¹, inverse Leibniz gives
+dY = −X⁻² dX. In the frames dX and −dY the transition from infinity
+to zero is therefore X⁻², with the same convention as the twist above.
+
+`GLCProjectiveLineFormGluing` uses the tilde of Ω[k[X]/k] on each chart.
+`projection_coordinate` and `read_restrictForm` identify the restriction
+of every chart differential with algebraic pullback on the Laurent
+overlap. `change_comparison` intertwines the transition maps with those
+of twist −2 on every ordered pair of charts. `realized_change` proves
+that the chart isomorphisms of the glued twist sheaf realize this
+differential gluing. The audit checks Y dY ↦ −X⁻³ dX and inversion
+of dX/X over ℚ.
+
+This constructs the line by its affine differential modules. The pin
+lacks a scheme-level relative Kähler differential sheaf for an
+independent comparison. No identification with a Proj construction
+or sheaf Serre duality is used.
+
+### Two-chart Čech–de Rham calculation
+
+`GLCProjectiveLineDeRham` builds a `HomologicalComplex₂` over any
+field k. The Čech maps are the actual section differences for twists
+0 and −2. The other maps are Kähler derivatives in the chart and
+overlap frames. `restrict_D` checks each restriction and `square`
+proves commutation. In particular dY has coefficient −1 in the
+infinity frame −dY. The audit checks δ(0, dY) = X⁻² dX over ℚ.
+
+The explicit total complex `total` uses s ↦ (δs, ds) followed by
+(f, ω) ↦ δω − df. `GLCProjectiveLineDeRhamGroups` computes its
+three groups. The function difference is surjective and the form
+difference is injective by the Laurent matching results. Thus every
+degree-one cycle lifts, and overlap derivatives add no further
+degree-two boundaries.
+
+* `degreeZero` identifies k with the diagonal constants in the kernel.
+* `exact_middle` proves exactness in degree one.
+* `degreeTwo` identifies the degree-two quotient with k by residue,
+  extracting the X⁻¹ coefficient in the dX frame. The generator
+  dX/X maps to 1, unchanged by adding any total boundary.
+
+These are Čech–de Rham groups for this cover. A comparison with derived
+algebraic de Rham cohomology would require a scheme-level de Rham complex
+and a proof that this cover computes its hypercohomology.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.

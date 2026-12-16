@@ -139,6 +139,10 @@ import GLCProjectiveLineCech
 import GLCProjectiveLineCechSections
 import GLCProjectiveLineResidue
 import GLCProjectiveLineResolution
+import GLCProjectiveLineForms
+import GLCProjectiveLineFormGluing
+import GLCProjectiveLineDeRham
+import GLCProjectiveLineDeRhamGroups
 import GLCSchemeModulePullback
 import GLCSchemeModuleScalar
 import GLCSchemeFrameChange
@@ -851,6 +855,74 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Resolution.differential_epi
 #print axioms GLC1.ProjectiveLine.Resolution.shortExact
 #print axioms GLC1.ProjectiveLine.Resolution.not_surjective_top
+#print axioms GLC1.ProjectiveLine.Forms.pullForm
+#print axioms GLC1.ProjectiveLine.Forms.pullForm_D
+#print axioms GLC1.ProjectiveLine.Forms.pullForm_smul
+#print axioms GLC1.ProjectiveLine.Forms.D_inverse
+#print axioms GLC1.ProjectiveLine.Forms.invert_dX
+#print axioms GLC1.ProjectiveLine.Forms.invert_dlog
+#print axioms GLC1.ProjectiveLine.Forms.laurentFrame
+#print axioms GLC1.ProjectiveLine.Forms.laurentFrame_dX
+#print axioms GLC1.ProjectiveLine.Forms.chartRing
+#print axioms GLC1.ProjectiveLine.Forms.frame
+#print axioms GLC1.ProjectiveLine.Forms.jacobian
+#print axioms GLC1.ProjectiveLine.Forms.jacobian_zero
+#print axioms GLC1.ProjectiveLine.Forms.jacobian_infinity
+#print axioms GLC1.ProjectiveLine.Forms.pullForm_coordinate
+#print axioms GLC1.ProjectiveLine.Forms.chartForms
+#print axioms GLC1.ProjectiveLine.Forms.chartFrame
+#print axioms GLC1.ProjectiveLine.Forms.onOpen
+#print axioms GLC1.ProjectiveLine.Forms.restrictedFrame
+#print axioms GLC1.ProjectiveLine.Forms.projection_coordinate
+#print axioms GLC1.ProjectiveLine.Forms.restrictForm
+#print axioms GLC1.ProjectiveLine.Forms.restrictedFrame_apply
+#print axioms GLC1.ProjectiveLine.Forms.jacobianScale
+#print axioms GLC1.ProjectiveLine.Forms.overlapFrame
+#print axioms GLC1.ProjectiveLine.Forms.read
+#print axioms GLC1.ProjectiveLine.Forms.read_restrictForm
+#print axioms GLC1.ProjectiveLine.Forms.datum
+#print axioms GLC1.ProjectiveLine.Forms.read_change
+#print axioms GLC1.ProjectiveLine.Forms.change_comparison
+#print axioms GLC1.ProjectiveLine.Forms.zeroChart
+#print axioms GLC1.ProjectiveLine.Forms.infinityChart
+#print axioms GLC1.ProjectiveLine.Forms.realized_change
+#print axioms GLC1.ProjectiveLine.DeRham.Pairs
+#print axioms GLC1.ProjectiveLine.DeRham.chartCoord
+#print axioms GLC1.ProjectiveLine.DeRham.localD
+#print axioms GLC1.ProjectiveLine.DeRham.localD_apply
+#print axioms GLC1.ProjectiveLine.DeRham.chartD
+#print axioms GLC1.ProjectiveLine.DeRham.overlapD
+#print axioms GLC1.ProjectiveLine.DeRham.overlapD_apply
+#print axioms GLC1.ProjectiveLine.DeRham.restrict_D
+#print axioms GLC1.ProjectiveLine.DeRham.restrict_coordinate_D
+#print axioms GLC1.ProjectiveLine.DeRham.square
+#print axioms GLC1.ProjectiveLine.DeRham.doubleComplex
+#print axioms GLC1.ProjectiveLine.DeRham.horizontal
+#print axioms GLC1.ProjectiveLine.DeRham.bicomplex
+#print axioms GLC1.ProjectiveLine.DeRham.Middle
+#print axioms GLC1.ProjectiveLine.DeRham.dZero
+#print axioms GLC1.ProjectiveLine.DeRham.dOne
+#print axioms GLC1.ProjectiveLine.DeRham.dOne_apply
+#print axioms GLC1.ProjectiveLine.DeRham.dOne_dZero
+#print axioms GLC1.ProjectiveLine.DeRham.total
+#print axioms GLC1.ProjectiveLine.DeRham.functions_surjective
+#print axioms GLC1.ProjectiveLine.DeRham.forms_injective
+#print axioms GLC1.ProjectiveLine.DeRham.exact_middle
+#print axioms GLC1.ProjectiveLine.DeRham.range_dOne
+#print axioms GLC1.ProjectiveLine.DeRham.residue
+#print axioms GLC1.ProjectiveLine.DeRham.range_residue
+#print axioms GLC1.ProjectiveLine.DeRham.dlog
+#print axioms GLC1.ProjectiveLine.DeRham.dlog_form
+#print axioms GLC1.ProjectiveLine.DeRham.residue_dlog
+#print axioms GLC1.ProjectiveLine.DeRham.Second
+#print axioms GLC1.ProjectiveLine.DeRham.degreeTwo
+#print axioms GLC1.ProjectiveLine.DeRham.degreeTwo_mk
+#print axioms GLC1.ProjectiveLine.DeRham.degreeTwo_dlog
+#print axioms GLC1.ProjectiveLine.DeRham.diagonal
+#print axioms GLC1.ProjectiveLine.DeRham.diagonal_apply
+#print axioms GLC1.ProjectiveLine.DeRham.diagonal_closed
+#print axioms GLC1.ProjectiveLine.DeRham.degreeZero
+#print axioms GLC1.ProjectiveLine.DeRham.degreeZero_apply
 #print axioms GLCAffineTildeFunctor.atPoint_id
 #print axioms GLCAffineTildeFunctor.atPoint_comp
 #print axioms GLCAffineTildeFunctor.tildeFunctor
@@ -4303,6 +4375,60 @@ example (x : model ℚ) :
   stalk_surjective ℚ (-3) x
 
 end ProjectiveLineResolutionSmoke
+
+section ProjectiveLineFormsSmoke
+open GLC1.ProjectiveLine.Forms GLC1.ProjectiveLine.TwoChart
+open Polynomial KaehlerDifferential Opposite
+open LaurentPolynomial (T invert)
+local notation "L₀" => LaurentPolynomial ℚ
+
+-- Pull Y dY to the overlap and change from the infinity chart to the zero chart.
+example :
+    read ℚ Side.zero (((GLC1.ProjectiveLine.Forms.datum ℚ).change Side.infinity Side.zero).hom.val.app
+      (op ⊤) (restrictForm ℚ Side.infinity ((X : ℚ[X]) • D ℚ ℚ[X] X))) =
+        -(T (-3) : L₀) • D ℚ L₀ (T 1) := by
+  rw [read_change, read_restrictForm, pullForm_smul, pullForm_D]
+  change (invert (toLaurent (X : ℚ[X]))) • D ℚ L₀ (invert (toLaurent (X : ℚ[X]))) = _
+  rw [toLaurent_X, LaurentPolynomial.invert_T, D_inverse, smul_smul, mul_neg,
+    ← LaurentPolynomial.T_add]
+  rfl
+
+example :
+    pullForm ℚ invert.toAlgHom ((T (-1) : L₀) • D ℚ L₀ (T 1)) =
+      -((T (-1) : L₀) • D ℚ L₀ (T 1)) := invert_dlog ℚ
+
+end ProjectiveLineFormsSmoke
+
+section ProjectiveLineDeRhamSmoke
+open GLC1.ProjectiveLine.DeRham GLC1.ProjectiveLine.Cech GLC1.ProjectiveLine.TwoChart
+open GLC1.ProjectiveLine.Equalizer GLC1.ProjectiveLine.Sections GLC1.ProjectiveLine.Forms
+open Polynomial KaehlerDifferential
+open LaurentPolynomial (T)
+
+-- The infinity input is dY. The Čech minus sign cancels the sign from inversion.
+example :
+    overlapCoordinate ℚ (sectionDifference ℚ (-2)
+      (chartD ℚ (0, polynomial ℚ Side.infinity X))) = T (-2) := by
+  rw [compare_difference, difference_apply]
+  change (coordinate ℚ Side.zero (localD ℚ Side.zero 0)).toLaurent -
+    LaurentPolynomial.invert (coordinate ℚ Side.infinity
+      (localD ℚ Side.infinity (polynomial ℚ Side.infinity X))).toLaurent * T (-2) = _
+  rw [localD_apply, localD_apply, coordinate_polynomial]
+  simp [frame, polynomialEquiv_D]
+
+example (s : Middle ℚ) :
+    degreeTwo ℚ (Submodule.Quotient.mk (dlog ℚ + dOne ℚ s)) = 1 := by
+  have h : residue ℚ (dOne ℚ s) = 0 := by
+    rw [← LinearMap.mem_ker, ← range_residue]
+    exact ⟨s, rfl⟩
+  change residue ℚ (dlog ℚ + dOne ℚ s) = 1
+  rw [map_add, h, add_zero, residue_dlog]
+
+example : (total ℚ).Exact := exact_middle ℚ
+
+example : (degreeZero ℚ 5).val = diagonal ℚ 5 := degreeZero_apply ℚ 5
+
+end ProjectiveLineDeRhamSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -8118,6 +8244,74 @@ expected = {
     "GLC1.ProjectiveLine.Resolution.differential_epi",
     "GLC1.ProjectiveLine.Resolution.shortExact",
     "GLC1.ProjectiveLine.Resolution.not_surjective_top",
+    "GLC1.ProjectiveLine.Forms.pullForm",
+    "GLC1.ProjectiveLine.Forms.pullForm_D",
+    "GLC1.ProjectiveLine.Forms.pullForm_smul",
+    "GLC1.ProjectiveLine.Forms.D_inverse",
+    "GLC1.ProjectiveLine.Forms.invert_dX",
+    "GLC1.ProjectiveLine.Forms.invert_dlog",
+    "GLC1.ProjectiveLine.Forms.laurentFrame",
+    "GLC1.ProjectiveLine.Forms.laurentFrame_dX",
+    "GLC1.ProjectiveLine.Forms.chartRing",
+    "GLC1.ProjectiveLine.Forms.frame",
+    "GLC1.ProjectiveLine.Forms.jacobian",
+    "GLC1.ProjectiveLine.Forms.jacobian_zero",
+    "GLC1.ProjectiveLine.Forms.jacobian_infinity",
+    "GLC1.ProjectiveLine.Forms.pullForm_coordinate",
+    "GLC1.ProjectiveLine.Forms.chartForms",
+    "GLC1.ProjectiveLine.Forms.chartFrame",
+    "GLC1.ProjectiveLine.Forms.onOpen",
+    "GLC1.ProjectiveLine.Forms.restrictedFrame",
+    "GLC1.ProjectiveLine.Forms.projection_coordinate",
+    "GLC1.ProjectiveLine.Forms.restrictForm",
+    "GLC1.ProjectiveLine.Forms.restrictedFrame_apply",
+    "GLC1.ProjectiveLine.Forms.jacobianScale",
+    "GLC1.ProjectiveLine.Forms.overlapFrame",
+    "GLC1.ProjectiveLine.Forms.read",
+    "GLC1.ProjectiveLine.Forms.read_restrictForm",
+    "GLC1.ProjectiveLine.Forms.datum",
+    "GLC1.ProjectiveLine.Forms.read_change",
+    "GLC1.ProjectiveLine.Forms.change_comparison",
+    "GLC1.ProjectiveLine.Forms.zeroChart",
+    "GLC1.ProjectiveLine.Forms.infinityChart",
+    "GLC1.ProjectiveLine.Forms.realized_change",
+    "GLC1.ProjectiveLine.DeRham.Pairs",
+    "GLC1.ProjectiveLine.DeRham.chartCoord",
+    "GLC1.ProjectiveLine.DeRham.localD",
+    "GLC1.ProjectiveLine.DeRham.localD_apply",
+    "GLC1.ProjectiveLine.DeRham.chartD",
+    "GLC1.ProjectiveLine.DeRham.overlapD",
+    "GLC1.ProjectiveLine.DeRham.overlapD_apply",
+    "GLC1.ProjectiveLine.DeRham.restrict_D",
+    "GLC1.ProjectiveLine.DeRham.restrict_coordinate_D",
+    "GLC1.ProjectiveLine.DeRham.square",
+    "GLC1.ProjectiveLine.DeRham.doubleComplex",
+    "GLC1.ProjectiveLine.DeRham.horizontal",
+    "GLC1.ProjectiveLine.DeRham.bicomplex",
+    "GLC1.ProjectiveLine.DeRham.Middle",
+    "GLC1.ProjectiveLine.DeRham.dZero",
+    "GLC1.ProjectiveLine.DeRham.dOne",
+    "GLC1.ProjectiveLine.DeRham.dOne_apply",
+    "GLC1.ProjectiveLine.DeRham.dOne_dZero",
+    "GLC1.ProjectiveLine.DeRham.total",
+    "GLC1.ProjectiveLine.DeRham.functions_surjective",
+    "GLC1.ProjectiveLine.DeRham.forms_injective",
+    "GLC1.ProjectiveLine.DeRham.exact_middle",
+    "GLC1.ProjectiveLine.DeRham.range_dOne",
+    "GLC1.ProjectiveLine.DeRham.residue",
+    "GLC1.ProjectiveLine.DeRham.range_residue",
+    "GLC1.ProjectiveLine.DeRham.dlog",
+    "GLC1.ProjectiveLine.DeRham.dlog_form",
+    "GLC1.ProjectiveLine.DeRham.residue_dlog",
+    "GLC1.ProjectiveLine.DeRham.Second",
+    "GLC1.ProjectiveLine.DeRham.degreeTwo",
+    "GLC1.ProjectiveLine.DeRham.degreeTwo_mk",
+    "GLC1.ProjectiveLine.DeRham.degreeTwo_dlog",
+    "GLC1.ProjectiveLine.DeRham.diagonal",
+    "GLC1.ProjectiveLine.DeRham.diagonal_apply",
+    "GLC1.ProjectiveLine.DeRham.diagonal_closed",
+    "GLC1.ProjectiveLine.DeRham.degreeZero",
+    "GLC1.ProjectiveLine.DeRham.degreeZero_apply",
     "GLCAffineTildeFunctor.atPoint_id",
     "GLCAffineTildeFunctor.atPoint_comp",
     "GLCAffineTildeFunctor.tildeFunctor",
