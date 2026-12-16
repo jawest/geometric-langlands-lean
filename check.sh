@@ -98,6 +98,12 @@ import GLCAffineSpecEffectivity
 import GLCAffineSpecDescent
 import GLCAffinePairing
 import GLCAffineFiniteProjective
+import GLCFiniteDescent
+import GLCFinitePresentationDescent
+import GLCFiniteProjectiveDescent
+import GLCInvariantRank
+import GLCAmitsurModuleCategory
+import GLCFixedRankDescent
 import GLCFaithfulContraction
 import GLCRankOneContraction
 import GLCRankOneFiber
@@ -183,6 +189,7 @@ import GLCAffineCechSheafLift23
 import GLCAffineCechSheafCocycle
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
@@ -918,6 +925,46 @@ set_option warningAsError true
 #print axioms GLCAffineFiniteProjective.exists_sum_tmul
 #print axioms GLCAffineFiniteProjective.exists_finite_factorization
 #print axioms GLCAffineFiniteProjective.finite_projective_of_contract_eq_id
+#print axioms GLCFiniteDescent.exists_fg_span_le_range
+#print axioms GLCFiniteDescent.finite_of_baseChange
+#print axioms GLCFiniteDescent.finite_baseChange_iff
+#print axioms GLCFiniteDescent.fg_ker_baseChange_iff
+#print axioms GLCFiniteDescent.finitePresentation_of_baseChange
+#print axioms GLCFiniteDescent.finitePresentation_baseChange_iff
+#print axioms GLCFiniteDescent.finite_projective_of_baseChange
+#print axioms GLCFiniteDescent.finite_projective_baseChange_iff
+#print axioms GLCFiniteDescent.finite_projective_invariants
+#print axioms GLCFiniteDescent.rankAtStalk_eq_fiber
+#print axioms GLCFiniteDescent.residueComparison
+#print axioms GLCFiniteDescent.residueComparison_tmul
+#print axioms GLCFiniteDescent.fiber_finrank_eq
+#print axioms GLCFiniteDescent.invariant_fiber_finrank
+#print axioms GLCFiniteDescent.rankAtStalk_invariants
+#print axioms GLCFiniteDescent.constant_rank_invariants_iff
+#print axioms GLCFiniteDescent.finite_projective_constant_fiber_rank
+#print axioms GLCAmitsurModuleCategory.coactCategory
+#print axioms GLCAmitsurModuleCategory.preserves_symm
+#print axioms GLCAmitsurModuleCategory.extend
+#print axioms GLCAmitsurModuleCategory.fixed
+#print axioms GLCAmitsurModuleCategory.unitIso
+#print axioms GLCAmitsurModuleCategory.counitAt
+#print axioms GLCAmitsurModuleCategory.counitIso
+#print axioms GLCAmitsurModuleCategory.equivalence
+#print axioms GLCFixedRankDescent.baseRank
+#print axioms GLCFixedRankDescent.coverRank
+#print axioms GLCFixedRankDescent.Base
+#print axioms GLCFixedRankDescent.Cover
+#print axioms GLCFixedRankDescent.extend_rank
+#print axioms GLCFixedRankDescent.extend
+#print axioms GLCFixedRankDescent.fixed_rank
+#print axioms GLCFixedRankDescent.fixed
+#print axioms GLCFixedRankDescent.equivalence
+#print axioms GLCFixedRankDescent.compatibleHomEquiv
+#print axioms GLCFixedRankDescent.compatibleHomEquiv_apply
+#print axioms GLCFixedRankDescent.compatibleHomEquiv_symm_apply
+#print axioms GLCFixedRankDescent.inverse_map
+#print axioms GLCFixedRankDescent.unit_hom
+#print axioms GLCFixedRankDescent.counit_hom
 #print axioms GLCAffinePairing.tensorCompare
 #print axioms GLCAffinePairing.tensorCompare_tmul
 #print axioms GLCAffinePairing.tensorCompare_symm_tmul
@@ -5058,6 +5105,132 @@ example : contract ℚ ℚ ℚ scaledPairing.toLinearMap
 
 end RankOneContractionSmoke
 
+section FiniteDescentSmoke
+open TensorProduct GLCFiniteDescent
+local notation "P" => Polynomial ℤ
+local instance : Module.FaithfullyFlat ℤ P :=
+  Module.FaithfullyFlat.of_linearEquiv ℤ (ℕ →₀ ℤ) (Polynomial.toFinsuppIsoLinear ℤ)
+
+-- An arbitrary abelian group trivialized in rank two over ℤ[X].
+example (M : Type*) [AddCommGroup M] (e : (P ⊗[ℤ] M) ≃ₗ[P] (P × P)) :
+    Module.Finite ℤ M :=
+  finite_of_baseChange ℤ P M (Module.Finite.of_surjective e.symm.toLinearMap e.symm.surjective)
+
+-- The polynomial on the right still provides infinitely many independent powers.
+example : ¬ Module.Finite P (P ⊗[ℤ] P) :=
+  fun h => Polynomial.not_finite ((finite_baseChange_iff ℤ P P).mp h)
+
+-- A cyclic presentation over ℤ[X] with the torsion relation 2.
+example (M : Type*) [AddCommGroup M]
+    (e : (P ⊗[ℤ] M) ≃ₗ[P] (P ⧸ Submodule.span P {(2 : P)})) :
+    Module.FinitePresentation ℤ M := by
+  apply finitePresentation_of_baseChange ℤ P M
+  rw [e.finitePresentation_iff]
+  apply Module.finitePresentation_of_surjective _ (Submodule.mkQ_surjective _)
+  rw [Submodule.ker_mkQ]
+  exact Submodule.fg_span_singleton _
+
+-- In the base change of ℤ → ℤ/2, the relation X ⊗ 2 has X-coefficient 2.
+private noncomputable def modTwo := (Submodule.span ℤ {(2 : ℤ)}).mkQ
+private noncomputable def relTwo : LinearMap.ker modTwo :=
+  ⟨2, by
+    rw [modTwo, Submodule.ker_mkQ]
+    exact Submodule.subset_span (by simp)⟩
+
+example : Polynomial.coeff (AlgebraTensorModule.rid ℤ P P
+    (LinearMap.tensorKerEquiv P P modTwo ((Polynomial.X : P) ⊗ₜ[ℤ] relTwo)).val) 1 = 2 := by
+  rw [LinearMap.tensorKerEquiv_apply, LinearMap.tensorKer_tmul, AlgebraTensorModule.rid_tmul]
+  simp [relTwo, Polynomial.coeff_smul]
+
+-- Any supplied coaction on the free rank-two cover module is allowed.
+open GLCAmitsurCoaction (Datum invariants)
+example (D : Datum ℤ P (P × P)) :
+    Module.Finite ℤ (invariants ℤ P (P × P) D) ∧
+    Module.Projective ℤ (invariants ℤ P (P × P) D) :=
+  finite_projective_invariants ℤ P (P × P) D inferInstance inferInstance
+
+-- For the canonical coaction the actual equalizer has rank two over ℤ.
+local notation "V₂" => (ℤ × ℤ)
+local notation "W₂" => (P ⊗[ℤ] V₂)
+local notation "D₂" => GLCAmitsurEffective.canonical ℤ P V₂
+local notation "I₂" => invariants ℤ P W₂ D₂
+
+example : Module.Finite ℤ I₂ ∧ Module.Projective ℤ I₂ ∧ Module.finrank ℤ I₂ = 2 := by
+  obtain ⟨hfin, hproj⟩ := finite_projective_invariants ℤ P W₂ D₂ inferInstance inferInstance
+  refine ⟨hfin, hproj, ?_⟩
+  rw [← (GLCAmitsurRoundTrip.baseEquiv ℤ P V₂).finrank_eq, Module.finrank_prod,
+    Module.finrank_self]
+
+-- Test every base prime and every coaction on the rank-two polynomial
+-- module, without choosing a basis of the invariant module.
+example (R : Type*) [CommRing R] [Nontrivial R]
+    (D : Datum R (Polynomial R) (Polynomial R × Polynomial R)) (p : PrimeSpectrum R) :
+    Module.finrank p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[R]
+      invariants R (Polynomial R) (Polynomial R × Polynomial R) D) = 2 := by
+  letI : Module.FaithfullyFlat R (Polynomial R) :=
+    Module.FaithfullyFlat.of_linearEquiv R (ℕ →₀ R) (Polynomial.toFinsuppIsoLinear R)
+  have h : ∀ q : PrimeSpectrum (Polynomial R), Module.finrank q.asIdeal.ResidueField
+      (q.asIdeal.ResidueField ⊗[Polynomial R] (Polynomial R × Polynomial R)) = 2 := by
+    intro q
+    rw [Module.finrank_baseChange, Module.finrank_prod, Module.finrank_self]
+  exact (finite_projective_constant_fiber_rank R (Polynomial R) (Polynomial R × Polynomial R)
+    D inferInstance inferInstance 2 h).2.2 p
+
+end FiniteDescentSmoke
+
+section FixedRankDescentSmoke
+open TensorProduct CategoryTheory GLCFixedRankDescent
+local notation "KPoly" => Polynomial ℚ
+local notation "V" => (ℚ × ℚ)
+
+private noncomputable def rankTwoBase : Base.{0, 0} ℚ 2 :=
+  ⟨ModuleCat.of ℚ V, inferInstanceAs (Module.Finite ℚ V),
+    inferInstanceAs (Module.Projective ℚ V), by
+      intro p
+      change Module.rankAtStalk V p = 2
+      rw [GLCFiniteDescent.rankAtStalk_eq_fiber, Module.finrank_baseChange,
+        Module.finrank_prod, Module.finrank_self]⟩
+
+-- The nilpotent map (x,y) ↦ (y,0) is allowed in the full subcategory.
+private noncomputable def shiftTwo : V →ₗ[ℚ] V :=
+  (LinearMap.inl ℚ ℚ ℚ).comp (LinearMap.snd ℚ ℚ ℚ)
+
+example : ¬ Function.Injective shiftTwo := by
+  intro h
+  have he : ((1, 0) : V) = 0 := h rfl
+  exact one_ne_zero (congrArg Prod.fst he)
+
+local notation "H₂" => compatibleHomEquiv ℚ KPoly 2 rankTwoBase rankTwoBase
+
+example : (H₂ shiftTwo).hom ((Polynomial.X : KPoly) ⊗ₜ[ℚ] ((2, 3) : V)) =
+    (Polynomial.X : KPoly) ⊗ₜ[ℚ] ((3, 0) : V) := rfl
+
+-- Supply the compatible arrow directly, then descend it via the unit and invariants.
+local notation "U₂" => GLCFixedRankDescent.extend ℚ KPoly 2
+private noncomputable def shiftCover :
+    (U₂).obj rankTwoBase ⟶ (U₂).obj rankTwoBase :=
+  ⟨AlgebraTensorModule.lTensor KPoly KPoly shiftTwo,
+    GLCAmitsurRoundTrip.canonical_preserves ℚ KPoly shiftTwo⟩
+
+example : (H₂).symm shiftCover ((2, 3) : V) = ((3, 0) : V) := by
+  change (H₂).symm (H₂ shiftTwo) ((2, 3) : V) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+local notation "E₂" => GLCFixedRankDescent.equivalence ℚ KPoly 2
+
+example :
+    let i := ((baseRank ℚ 2).ι.map ((E₂).unitIso.hom.app rankTwoBase)).hom ((2, 3) : V)
+    let j := ((baseRank ℚ 2).ι.map ((E₂).inverse.map shiftCover)).hom i
+    ((coverRank ℚ KPoly 2).ι.map ((E₂).counitIso.hom.app ((U₂).obj rankTwoBase))).hom
+      ((Polynomial.X : KPoly) ⊗ₜ[ℚ] j) = (Polynomial.X : KPoly) ⊗ₜ[ℚ] ((3, 0) : V) := by
+  change (Polynomial.X : KPoly) • ((1 : KPoly) ⊗ₜ[ℚ] ((3, 0) : V)) = _
+  rw [TensorProduct.smul_tmul']
+  change ((Polynomial.X : KPoly) * 1) ⊗ₜ[ℚ] ((3, 0) : V) = _
+  rw [mul_one]
+
+end FixedRankDescentSmoke
+
 section CoevaluationSmoke
 open TensorProduct GLCAffineFiniteProjective
 local notation "V" => ℚ × ℚ
@@ -7547,6 +7720,46 @@ expected = {
     "GLCAffineFiniteProjective.exists_sum_tmul",
     "GLCAffineFiniteProjective.exists_finite_factorization",
     "GLCAffineFiniteProjective.finite_projective_of_contract_eq_id",
+    "GLCFiniteDescent.exists_fg_span_le_range",
+    "GLCFiniteDescent.finite_of_baseChange",
+    "GLCFiniteDescent.finite_baseChange_iff",
+    "GLCFiniteDescent.fg_ker_baseChange_iff",
+    "GLCFiniteDescent.finitePresentation_of_baseChange",
+    "GLCFiniteDescent.finitePresentation_baseChange_iff",
+    "GLCFiniteDescent.finite_projective_of_baseChange",
+    "GLCFiniteDescent.finite_projective_baseChange_iff",
+    "GLCFiniteDescent.finite_projective_invariants",
+    "GLCFiniteDescent.rankAtStalk_eq_fiber",
+    "GLCFiniteDescent.residueComparison",
+    "GLCFiniteDescent.residueComparison_tmul",
+    "GLCFiniteDescent.fiber_finrank_eq",
+    "GLCFiniteDescent.invariant_fiber_finrank",
+    "GLCFiniteDescent.rankAtStalk_invariants",
+    "GLCFiniteDescent.constant_rank_invariants_iff",
+    "GLCFiniteDescent.finite_projective_constant_fiber_rank",
+    "GLCAmitsurModuleCategory.coactCategory",
+    "GLCAmitsurModuleCategory.preserves_symm",
+    "GLCAmitsurModuleCategory.extend",
+    "GLCAmitsurModuleCategory.fixed",
+    "GLCAmitsurModuleCategory.unitIso",
+    "GLCAmitsurModuleCategory.counitAt",
+    "GLCAmitsurModuleCategory.counitIso",
+    "GLCAmitsurModuleCategory.equivalence",
+    "GLCFixedRankDescent.baseRank",
+    "GLCFixedRankDescent.coverRank",
+    "GLCFixedRankDescent.Base",
+    "GLCFixedRankDescent.Cover",
+    "GLCFixedRankDescent.extend_rank",
+    "GLCFixedRankDescent.extend",
+    "GLCFixedRankDescent.fixed_rank",
+    "GLCFixedRankDescent.fixed",
+    "GLCFixedRankDescent.equivalence",
+    "GLCFixedRankDescent.compatibleHomEquiv",
+    "GLCFixedRankDescent.compatibleHomEquiv_apply",
+    "GLCFixedRankDescent.compatibleHomEquiv_symm_apply",
+    "GLCFixedRankDescent.inverse_map",
+    "GLCFixedRankDescent.unit_hom",
+    "GLCFixedRankDescent.counit_hom",
     "GLCAffinePairing.tensorCompare",
     "GLCAffinePairing.tensorCompare_tmul",
     "GLCAffinePairing.tensorCompare_symm_tmul",

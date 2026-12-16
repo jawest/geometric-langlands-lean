@@ -903,6 +903,40 @@ No dependency or toolchain upgrade is required for the former.
    opposite of the category of commutative A-algebras. The inverse
    counit recovers the same fiber product comparison. This statement
    is confined to the specified affine presentations.
+   [Finite generation](GLCFiniteDescent.lean) descends along any faithfully
+   flat A → B ([Stacks, Tag 03C4 (1)](https://stacks.math.columbia.edu/tag/03C4)).
+   A finite generating set of B ⊗[A] M lifts from the scalar extension
+   of a finitely generated submodule of M. Faithful flatness reflects
+   surjectivity of its inclusion. This requires no pairing on M.
+   [Finite presentation](GLCFinitePresentationDescent.lean) also descends
+   ([Stacks, Tag 03C4 (2)](https://stacks.math.columbia.edu/tag/03C4)).
+   For a finite free surjection onto M, Mathlib's B-linear
+   `LinearMap.tensorKerEquiv` identifies the extended relation module
+   with the kernel after base change. Descending finite generation of
+   this kernel yields a finite presentation over A.
+   [Finite projectivity](GLCFiniteProjectiveDescent.lean) descends
+   because flatness and finite presentation descend separately and
+   together imply projectivity. For a supplied scalar-extension
+   coaction on a finite projective B-module P, the recovery isomorphism
+   identifies B ⊗[A] inv(P) with P. If B is faithfully flat over A,
+   the invariant equalizer is therefore finite projective over A.
+   [Constant fiber rank](GLCInvariantRank.lean) descends as well.
+   For each prime q of B over p of A, the canonical map κ(p) → κ(q)
+   extends the fiber of the invariant module at p to the fiber of P at q
+   via recovery. These fiber dimensions agree with Mathlib's
+   `Module.rankAtStalk` for finite flat modules. Since every prime of A
+   has a lift, constant rank n on the cover is equivalent to constant
+   rank n on the invariant module.
+   [Module descent](GLCAmitsurModuleCategory.lean) bundles scalar
+   extension and invariants into a faithfully flat equivalence between
+   A-modules and B-modules with supplied Amitsur coactions. Morphisms
+   on the cover are all B-linear maps preserving the coactions.
+   [Fixed-rank descent](GLCFixedRankDescent.lean) restricts both
+   functors, the unit and the counit to the full subcategories of
+   finite projective modules with stalk rank n at every prime.
+   A compatible map between extensions descends by restricting to
+   invariants and applying the two unit comparisons. This result
+   concerns affine module data.
    [Evaluation pairings](GLCAffinePairing.lean)
    extend across the actual tensor and unit comparisons. Compatible
    pairings of two specified base modules descend, and faithful flatness
