@@ -683,6 +683,157 @@ The audit checks the unit covector at 2 and the need for horizontality.
 The nonzero section with coefficient `X − a` passes the test at `a`
 but has derivative 1.
 
+In positive characteristic the coordinate calculation changes.
+[Finite Taylor projection](GLCAffineTaylor.lean) formalizes the
+one-variable calculation in Katz, *Nilpotent connections and the
+monodromy theorem* (1970), [proof of Theorem 5.1, formulas
+(5.1.2)–(5.1.6) and the Taylor inverse](https://www.numdam.org/item/PMIHES_1970__39__175_0.pdf#page=18).
+For a field k of characteristic p > 0, take any k[X]-module M
+with its compatible k-action and a k-linear connection ∇ along
+d/dX in the sense of `GLCAmitsurConnection.Connection`. Assume
+∇ iterated p times kills every element. With S the image of
+coefficient-preserving substitution X ↦ X^p, the S-linear map
+
+    P(m) = ∑_{0 ≤ i < p} (-X)^i ∇^i(m) / i!
+
+fixes H = ker ∇ and has image H. Differentiation cancels
+successive terms, leaving only a multiple of ∇^p(m).
+[The decomposition](GLCAffineTaylorDecomposition.lean) identifies
+the p copies of H with M over S by summing X^i hᵢ. The inverse
+takes m to the coefficients P(∇^i(m)) / i!. No freeness or
+finiteness of M and no perfectness of k are assumed. Over 𝔽₃
+the audit checks P(X⁵ + X³ + X) = X³ and recovers X³ in the X²
+slot of X⁵ + X³. This local algebra calculation does not construct
+a sheaf equivalence or prove global Cartier descent.
+
+[Affine Cartier equivalence](GLCAffineCartierEquivalence.lean)
+packages this one-coordinate case of [Katz, Theorem 5.1, pp. 190–191](https://www.numdam.org/item/PMIHES_1970__39__175_0.pdf#page=17).
+For any field k of characteristic p > 0, `GLCAffineCartier.equivalence`
+identifies the category of k[Y]-modules with the category of
+k[X]-modules carrying a k-linear Leibniz connection along d/dX
+with ∇^p = 0. Morphisms upstairs are k[X]-linear and intertwine ∇.
+The field and the module carriers lie in the same Lean universe.
+
+* [The functors](GLCAffineCartier.lean) extend scalars from
+  S = k[X^p] and take the horizontal kernel. On k[X] ⊗_S M
+  the operator sends f ⊗ m to f′ ⊗ m. Its p-th iterate vanishes.
+* [The unit](GLCAffineCartierUnit.lean) sends m to 1 ⊗ m.
+  The regular Taylor projection takes values in S. Tensoring it
+  with the identity gives the inverse on the horizontal submodule.
+* [The counit](GLCAffineCartierCounit.lean) sends f ⊗ h to f h.
+  It is horizontal and surjective by the Taylor expansion. Its kernel
+  has no nonzero horizontals by the unit calculation, so nilpotence
+  implies injectivity. Both comparisons are natural.
+* The triangle identity is checked on pure tensors. The final
+  equivalence transports the base category along k[Y] ≃ S. Lean
+  writes both polynomial rings as `k[X]`. The variable Y acts as X^p
+  on the kernel and the coefficients stay fixed. Over 𝔽₃ the audit
+  checks that Y takes the horizontal generator to X³ and that the
+  counit takes X² ⊗ X³ to the nonzero element X⁵.
+
+This uses coefficient-preserving substitution even over imperfect
+fields. It does not assert an absolute Frobenius formula or a
+global equivalence on arbitrary smooth schemes.
+
+[Restriction to the punctured line](GLCAffineCartierOpen.lean)
+uses the full subcategories in which the identity map is an
+`IsLocalizedModule` at powers of Y downstairs and X upstairs.
+In the Taylor coordinates, multiplication by X^p acts by Y on
+each of p copies of the horizontal kernel. Thus the two localization
+conditions correspond. `GLCAffineCartier.Punctured.onOpen` restricts
+the affine equivalence, retaining its horizontal morphisms, unit
+and counit.
+
+[The Laurent example](GLCAffineCartierLaurent.lean) takes the actual
+localization of k[X] at X with the extended derivative. Clearing a pole
+of order n by the horizontal X^(pn) proves that the p-th iterate still
+vanishes. Coefficient-preserving substitution Y ↦ X^p maps the downstairs
+localization into the horizontal kernel. Over 𝔽₃ the audit feeds Y⁻¹
+through this map and tests the restricted counit on X² ⊗ X⁻³, obtaining
+X⁻¹ ≠ 0 with derivative −X⁻². This is a restriction to already localized
+modules in a single coordinate. Gluing over multiple charts remains open.
+
+[Inversion on the overlap](GLCAffineCartierInversion.lean) uses
+σ(X) = X⁻¹ on the actual localization. Here Y = X⁻¹ denotes the
+*other chart* coordinate. The same coefficient-preserving substitution
+φ on each chart commutes with σ. The chain rule reads
+σ(∂f) = −X² ∂(σf), expressing ∂/∂Y in the X chart.
+
+* [Laurent scalar actions](GLCAffineCartierAction.lean) extend the
+  Leibniz identity to all poles on an already localized module.
+  [Transitions](GLCAffineCartierTransition.lean) are additive maps
+  semilinear for σ. With the chain rule they restrict to horizontal
+  kernels, where the scalar action is through φ.
+* [Tensor extension](GLCAffineCartierOverlap.lean) sends a ⊗ m to
+  σ(a) • (1 ⊗ f(m)) for a downstairs transition f. The proof checks
+  balancing, the chain rule, and the square for the horizontal unit.
+  [The counit square](GLCAffineCartierSquares.lean) compares this
+  construction on kernels with the original transition on sections.
+  Both operations preserve inverse pairs. The 𝔽₃ audit checks the
+  unit at a pole and evaluates X² ⊗ X⁻³ before and after inversion,
+  giving X⁻¹ ≠ 0 and X with derivative 1.
+
+[Chart localization](GLCAffineCartierLocalization.lean) constructs the
+p-flat connection on Mathlib's `LocalizedModule` at X for every chart
+module P. The operator is linear over k[X^p], so it can be localized
+using [horizontal denominators](GLCAffineCartierDenominators.lean).
+Clearing such a denominator proves the Leibniz rule, vanishing p-th
+iterate and uniqueness. This allows X-torsion in P.
+
+[Localization of the horizontal kernel](GLCAffineCartierKernel.lean)
+identifies H(P)[Y⁻¹] with H(P[X⁻¹]), where Y now denotes the downstairs
+variable acting by X^p. For a localized horizontal section, the derivative
+of its numerator may only vanish after localization. Another power of X^p
+kills that derivative while preserving the fraction.
+[The comparison](GLCAffineCartierRestriction.lean) is linear over
+k[Y,Y⁻¹], uses coefficient-preserving substitution on inclusion into
+P[X⁻¹], and is natural for horizontal maps. The 𝔽₃ regression sends
+1/Y to the nonzero horizontal fraction 1/X³ in the regular chart.
+
+[Localization functors](GLCAffineCartierLocalFunctors.lean) package
+the kernel comparison as a natural isomorphism. Its
+[scalar-extension counterpart](GLCAffineCartierScalar.lean) is obtained
+by inserting the affine unit and applying the punctured counit.
+The triangle identities give the two commuting squares `local_unit`
+and `local_counit`.
+
+[Laurent tensors](GLCAffineCartierLaurentTensor.lean) realize the
+punctured functor on a downstairs Laurent module N as
+k[X,X⁻¹] ⊗_{k[Y,Y⁻¹]} N along Y ↦ X^p. The alias `LaurentBase`
+distinguishes this scalar action from ordinary multiplication.
+[The comparison](GLCAffineCartierPullback.lean) identifies this tensor
+for N = M[Y⁻¹] with the localization at X of affine pullback of M.
+It is Laurent-linear and natural, with connection b ⊗ x ↦ b′ ⊗ x.
+The 𝔽₃ audit checks the unit on 1/Y and the localized counit on the
+same tensor, giving the nonzero fraction 1/X³ on the regular line.
+
+[Two-chart Cartier matching](GLCAffineCartierPairs.lean) proves
+`GLCAffineCartier.TwoChart.matchingEquivalence` for supplied descent
+data on the two polynomial charts. A [chart](GLCAffineCartierChart.lean)
+includes a chosen overlap object and an isomorphism to its actual
+localization. The identity presentation is available as `canonicalChart`.
+The two restriction comparisons transport these presentations, including
+the affine and overlap components of the unit and counit.
+
+A [matching pair](GLCAffineCartierMatching.lean) has mutually inverse
+transitions. They are semilinear for inversion and on the connection side
+obey the chain rule with factor −X². Morphisms respect the presentations
+and commute with both transitions. Their affine components determine
+them. Scalar extension sends b ⊗ m to σ(b) ⊗ f(m) across the overlap.
+The inverse functor restricts the transition to the two horizontal kernels.
+The unit and counit commute with the transitions and satisfy the triangle
+identity in the matching category.
+
+[The line example](GLCAffineCartierPairLine.lean) uses the transition
+m(X) ↦ X⁻¹ m(X⁻¹) in the receiving coordinate. Over 𝔽₃ the audit checks
+the nonzero horizontal frame with factor X⁻³, the reverse transition
+and the unit–counit composite on that frame.
+
+To reach a sheaf-level statement, one must identify these algebraic
+restrictions with the restrictions of the associated module sheaves
+and their connections, then prove that restriction and gluing on the
+two-chart scheme recover objects and morphisms in both directions.
+
 [GLC1TorusPunctured.lean](GLC1TorusPunctured.lean) extends the
 single-point argument to the punctured line `D(X)`. For every element
 of `Localization.Away X`, write it as `p/X^n`. If `derivAwayX` vanishes,

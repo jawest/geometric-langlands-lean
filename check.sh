@@ -119,6 +119,31 @@ import GLCOperatorHalfDensity
 import GLCOperatorTransposeSheaf
 import GLCOperatorAntiIso
 import GLCOperatorModuleChart
+import GLCAffineTaylor
+import GLCAffineTaylorDecomposition
+import GLCAffineCartier
+import GLCAffineCartierUnit
+import GLCAffineCartierCounit
+import GLCAffineCartierEquivalence
+import GLCAffineCartierOpen
+import GLCAffineCartierLaurent
+import GLCAffineCartierInversion
+import GLCAffineCartierAction
+import GLCAffineCartierTransition
+import GLCAffineCartierOverlap
+import GLCAffineCartierSquares
+import GLCAffineCartierDenominators
+import GLCAffineCartierLocalization
+import GLCAffineCartierKernel
+import GLCAffineCartierRestriction
+import GLCAffineCartierLocalFunctors
+import GLCAffineCartierScalar
+import GLCAffineCartierLaurentTensor
+import GLCAffineCartierPullback
+import GLCAffineCartierChart
+import GLCAffineCartierMatching
+import GLCAffineCartierPairs
+import GLCAffineCartierPairLine
 import GLCAmitsurConnection
 import GLCAmitsurCommutator
 import GLCAmitsurHorizontalCategory
@@ -2238,6 +2263,251 @@ set_option warningAsError true
 #print axioms GLCOperatorSheaf.halfD_action
 #print axioms GLCOperatorSheaf.halfD_horizontal
 #print axioms GLCOperatorSheaf.halfD_regular_X
+#print axioms GLCAffineTaylor.scalars
+#print axioms GLCAffineTaylor.scalars_closed
+#print axioms GLCAffineTaylor.operator
+#print axioms GLCAffineTaylor.horizontals
+#print axioms GLCAffineTaylor.mem_horizontals
+#print axioms GLCAffineTaylor.weight
+#print axioms GLCAffineTaylor.weight_zero
+#print axioms GLCAffineTaylor.factorial_ne
+#print axioms GLCAffineTaylor.weight_derivative
+#print axioms GLCAffineTaylor.weight_succ
+#print axioms GLCAffineTaylor.partialSum
+#print axioms GLCAffineTaylor.projector
+#print axioms GLCAffineTaylor.projector_apply
+#print axioms GLCAffineTaylor.fixes
+#print axioms GLCAffineTaylor.horizontal
+#print axioms GLCAffineTaylor.idempotent
+#print axioms GLCAffineTaylor.range_projector
+#print axioms GLCAffineTaylor.projector_X
+#print axioms GLCAffineTaylor.kills_positive
+#print axioms GLCAffineTaylor.coefficient
+#print axioms GLCAffineTaylor.coefficient_apply
+#print axioms GLCAffineTaylor.coefficient_monomial
+#print axioms GLCAffineTaylor.assemble
+#print axioms GLCAffineTaylor.coefficient_assemble
+#print axioms GLCAffineTaylor.coefficient_horizontal
+#print axioms GLCAffineTaylor.decomposition
+#print axioms GLCAffineTaylor.decomposition_apply
+#print axioms GLCAffineTaylor.decomposition_symm
+#print axioms GLCAffineTaylor.regular_nilpotent
+#print axioms GLCAffineCartier.Differential
+#print axioms GLCAffineCartier.HorizontalHom
+#print axioms GLCAffineCartier.differentialCategory
+#print axioms GLCAffineCartier.invariant
+#print axioms GLCAffineCartier.invariantMap
+#print axioms GLCAffineCartier.fixed
+#print axioms GLCAffineCartier.canonical
+#print axioms GLCAffineCartier.canonical_tmul
+#print axioms GLCAffineCartier.iterate_tmul
+#print axioms GLCAffineCartier.canonical_nil
+#print axioms GLCAffineCartier.extendObj
+#print axioms GLCAffineCartier.extendMap
+#print axioms GLCAffineCartier.extend
+#print axioms GLCAffineCartier.baseProjection
+#print axioms GLCAffineCartier.baseProjection_one
+#print axioms GLCAffineCartier.collapse
+#print axioms GLCAffineCartier.collapse_tmul
+#print axioms GLCAffineCartier.projector_tmul
+#print axioms GLCAffineCartier.insertOne
+#print axioms GLCAffineCartier.insertOne_val
+#print axioms GLCAffineCartier.insert_collapse
+#print axioms GLCAffineCartier.baseEquiv
+#print axioms GLCAffineCartier.baseEquiv_val
+#print axioms GLCAffineCartier.unitIso
+#print axioms GLCAffineCartier.injective_of_horizontal
+#print axioms GLCAffineCartier.base
+#print axioms GLCAffineCartier.multiply
+#print axioms GLCAffineCartier.multiply_tmul
+#print axioms GLCAffineCartier.counitMap
+#print axioms GLCAffineCartier.multiply_injective
+#print axioms GLCAffineCartier.multiply_surjective
+#print axioms GLCAffineCartier.recover
+#print axioms GLCAffineCartier.recover_tmul
+#print axioms GLCAffineCartier.recover_horizontal
+#print axioms GLCAffineCartier.counitAt
+#print axioms GLCAffineCartier.recover_natural
+#print axioms GLCAffineCartier.counitIso
+#print axioms GLCAffineCartier.triangle
+#print axioms GLCAffineCartier.imageEquivalence
+#print axioms GLCAffineCartier.coordinates
+#print axioms GLCAffineCartier.coordinates_X
+#print axioms GLCAffineCartier.coordinates_C
+#print axioms GLCAffineCartier.rebase
+#print axioms GLCAffineCartier.equivalence
+#print axioms GLCAffineCartier.unit_apply
+#print axioms GLCAffineCartier.counit_apply
+#print axioms GLCAffineCartier.variable_action
+#print axioms GLCAffineCartier.horizontalHomEquiv
+#print axioms GLCAffineCartier.horizontalHomEquiv_tmul
+#print axioms GLCAffineCartier.horizontalHomEquiv_symm
+#print axioms GLCAffineCartier.Punctured.downstairs
+#print axioms GLCAffineCartier.Punctured.upstairs
+#print axioms GLCAffineCartier.Punctured.localized_iff
+#print axioms GLCAffineCartier.Punctured.downstairs_iff
+#print axioms GLCAffineCartier.Punctured.local_iff
+#print axioms GLCAffineCartier.Punctured.extend_local
+#print axioms GLCAffineCartier.Punctured.onOpen
+#print axioms GLCAffineCartier.Punctured.unit_restrict
+#print axioms GLCAffineCartier.Punctured.counit_restrict
+#print axioms GLCAffineCartier.Punctured.laurentConnection
+#print axioms GLCAffineCartier.Punctured.substitute
+#print axioms GLCAffineCartier.Punctured.substitute_polynomial
+#print axioms GLCAffineCartier.Punctured.substitute_inverse
+#print axioms GLCAffineCartier.Punctured.substitute_horizontal
+#print axioms GLCAffineCartier.Punctured.laurent_nilpotent
+#print axioms GLCAffineCartier.Punctured.laurent
+#print axioms GLCAffineCartier.Punctured.baseLaurent
+#print axioms GLCAffineCartier.Punctured.intoHorizontals
+#print axioms GLCAffineCartier.Punctured.intoHorizontals_inverse
+#print axioms GLCAffineCartier.Punctured.inversion
+#print axioms GLCAffineCartier.Punctured.inversion_polynomial
+#print axioms GLCAffineCartier.Punctured.inversion_C
+#print axioms GLCAffineCartier.Punctured.inversion_X
+#print axioms GLCAffineCartier.Punctured.inversion_invX
+#print axioms GLCAffineCartier.Punctured.inversion_involutive
+#print axioms GLCAffineCartier.Punctured.inversion_substitute
+#print axioms GLCAffineCartier.Punctured.laurent_induction
+#print axioms GLCAffineCartier.Punctured.inversion_derivative
+#print axioms GLCAffineCartier.Punctured.Local
+#print axioms GLCAffineCartier.Punctured.act
+#print axioms GLCAffineCartier.Punctured.act_polynomial
+#print axioms GLCAffineCartier.Punctured.act_mul
+#print axioms GLCAffineCartier.Punctured.move_scalar
+#print axioms GLCAffineCartier.Punctured.act_leibniz
+#print axioms GLCAffineCartier.Punctured.Change
+#print axioms GLCAffineCartier.Punctured.DifferentialChange
+#print axioms GLCAffineCartier.Punctured.change_laurent
+#print axioms GLCAffineCartier.Punctured.differentialChange_laurent
+#print axioms GLCAffineCartier.Punctured.change_horizontal
+#print axioms GLCAffineCartier.Punctured.inclusion
+#print axioms GLCAffineCartier.Punctured.inclusion_scalar
+#print axioms GLCAffineCartier.Punctured.horizontalChange
+#print axioms GLCAffineCartier.Punctured.unitValue
+#print axioms GLCAffineCartier.Punctured.unit_scalar
+#print axioms GLCAffineCartier.Punctured.unit_horizontal
+#print axioms GLCAffineCartier.Punctured.tensorChange
+#print axioms GLCAffineCartier.Punctured.tensorChange_tmul
+#print axioms GLCAffineCartier.Punctured.extendChange
+#print axioms GLCAffineCartier.Punctured.unit_square
+#print axioms GLCAffineCartier.Punctured.unit_square_horizontal
+#print axioms GLCAffineCartier.Punctured.extend_leftInverse
+#print axioms GLCAffineCartier.Punctured.evaluate
+#print axioms GLCAffineCartier.Punctured.evaluate_tmul
+#print axioms GLCAffineCartier.Punctured.evaluate_scalar
+#print axioms GLCAffineCartier.Punctured.evaluate_unit
+#print axioms GLCAffineCartier.Punctured.counit_square
+#print axioms GLCAffineCartier.Punctured.horizontal_leftInverse
+#print axioms GLCAffineCartier.Punctured.act_regular
+#print axioms GLCAffineCartier.Punctured.regularChange
+#print axioms GLCAffineCartier.Punctured.regularDifferentialChange
+#print axioms GLCAffineCartier.Punctured.regular_horizontal_square
+#print axioms GLCAffineCartier.Punctured.clear_power
+#print axioms GLCAffineCartier.Punctured.kill_power
+#print axioms GLCAffineCartier.Punctured.cancel_power
+#print axioms GLCAffineCartier.Punctured.local_target
+#print axioms GLCAffineCartier.Punctured.coordinate_power
+#print axioms GLCAffineCartier.Punctured.restrict_localization
+#print axioms GLCAffineCartier.Punctured.localOperator
+#print axioms GLCAffineCartier.Punctured.localOperator_map
+#print axioms GLCAffineCartier.Punctured.localOperator_power
+#print axioms GLCAffineCartier.Punctured.localOperator_nil
+#print axioms GLCAffineCartier.Punctured.localOperator_leibniz
+#print axioms GLCAffineCartier.Punctured.localizedConnection
+#print axioms GLCAffineCartier.Punctured.localizedObject
+#print axioms GLCAffineCartier.Punctured.restriction
+#print axioms GLCAffineCartier.Punctured.connection_power
+#print axioms GLCAffineCartier.Punctured.localOperator_unique
+#print axioms GLCAffineCartier.Punctured.onPuncture
+#print axioms GLCAffineCartier.Punctured.chartMap
+#print axioms GLCAffineCartier.Punctured.chartMap_localization
+#print axioms GLCAffineCartier.Punctured.underlying
+#print axioms GLCAffineCartier.Punctured.underlying_power
+#print axioms GLCAffineCartier.Punctured.underlying_horizontal
+#print axioms GLCAffineCartier.Punctured.underlying_injective
+#print axioms GLCAffineCartier.Punctured.kernelMap
+#print axioms GLCAffineCartier.Punctured.kernelMap_apply
+#print axioms GLCAffineCartier.Punctured.horizontal_numerator
+#print axioms GLCAffineCartier.Punctured.kernel_localization
+#print axioms GLCAffineCartier.Punctured.kernelEquiv
+#print axioms GLCAffineCartier.Punctured.kernelEquiv_map
+#print axioms GLCAffineCartier.Punctured.kernelEquiv_fraction
+#print axioms GLCAffineCartier.Punctured.chartKernelEquiv
+#print axioms GLCAffineCartier.Punctured.kernelScalars
+#print axioms GLCAffineCartier.Punctured.chartKernelLaurent
+#print axioms GLCAffineCartier.Punctured.chartKernel_scalar
+#print axioms GLCAffineCartier.Punctured.chartKernel_map
+#print axioms GLCAffineCartier.Punctured.punctureMap
+#print axioms GLCAffineCartier.Punctured.punctureMap_numerator
+#print axioms GLCAffineCartier.Punctured.chartKernel_natural
+#print axioms GLCAffineCartier.Punctured.localBase
+#print axioms GLCAffineCartier.Punctured.baseOpen
+#print axioms GLCAffineCartier.Punctured.diffOpen
+#print axioms GLCAffineCartier.Punctured.kernelIso
+#print axioms GLCAffineCartier.Punctured.kernelIso_apply
+#print axioms GLCAffineCartier.Punctured.scalarIso
+#print axioms GLCAffineCartier.Punctured.local_unit
+#print axioms GLCAffineCartier.Punctured.local_counit
+#print axioms GLCAffineCartier.Punctured.LaurentBase
+#print axioms GLCAffineCartier.Punctured.baseRing
+#print axioms GLCAffineCartier.Punctured.forgetBase
+#print axioms GLCAffineCartier.Punctured.baseAlgebra
+#print axioms GLCAffineCartier.Punctured.baseAlgebra_apply
+#print axioms GLCAffineCartier.Punctured.baseAction
+#print axioms GLCAffineCartier.Punctured.baseAction_apply
+#print axioms GLCAffineCartier.Punctured.pullAction
+#print axioms GLCAffineCartier.Punctured.fromLaurent
+#print axioms GLCAffineCartier.Punctured.fromLaurent_tmul
+#print axioms GLCAffineCartier.Punctured.toLaurent
+#print axioms GLCAffineCartier.Punctured.toLaurent_tmul
+#print axioms GLCAffineCartier.Punctured.laurentTensorEquiv
+#print axioms GLCAffineCartier.Punctured.laurentTensor_tmul
+#print axioms GLCAffineCartier.Punctured.laurentTensor_derivative
+#print axioms GLCAffineCartier.Punctured.scalarHom
+#print axioms GLCAffineCartier.Punctured.pullbackEquiv
+#print axioms GLCAffineCartier.Punctured.pullback_derivative
+#print axioms GLCAffineCartier.Punctured.pullback_unit
+#print axioms GLCAffineCartier.Punctured.laurentTensor_natural
+#print axioms GLCAffineCartier.Punctured.pullback_natural
+#print axioms GLCAffineCartier.Punctured.pullback_counit
+#print axioms GLCAffineCartier.TwoChart.ChartMap
+#print axioms GLCAffineCartier.TwoChart.MatchingMap
+#print axioms GLCAffineCartier.TwoChart.Chart
+#print axioms GLCAffineCartier.TwoChart.canonicalChart
+#print axioms GLCAffineCartier.TwoChart.chartCategory
+#print axioms GLCAffineCartier.TwoChart.chartIso
+#print axioms GLCAffineCartier.TwoChart.chartFunctor
+#print axioms GLCAffineCartier.TwoChart.chartEquivalence
+#print axioms GLCAffineCartier.TwoChart.Transitions
+#print axioms GLCAffineCartier.TwoChart.Matching
+#print axioms GLCAffineCartier.TwoChart.backward_square
+#print axioms GLCAffineCartier.TwoChart.matchingCategory
+#print axioms GLCAffineCartier.TwoChart.affine_ext
+#print axioms GLCAffineCartier.TwoChart.matching_ext
+#print axioms GLCAffineCartier.TwoChart.matchingIso
+#print axioms GLCAffineCartier.TwoChart.Transport
+#print axioms GLCAffineCartier.TwoChart.pairFunctor
+#print axioms GLCAffineCartier.TwoChart.pairEquivalence
+#print axioms GLCAffineCartier.TwoChart.moduleTransitions
+#print axioms GLCAffineCartier.TwoChart.connectionTransitions
+#print axioms GLCAffineCartier.TwoChart.Modules
+#print axioms GLCAffineCartier.TwoChart.Connections
+#print axioms GLCAffineCartier.TwoChart.onChart
+#print axioms GLCAffineCartier.TwoChart.transition_tensor
+#print axioms GLCAffineCartier.TwoChart.extend_square
+#print axioms GLCAffineCartier.TwoChart.kernel_square
+#print axioms GLCAffineCartier.TwoChart.pullTransitions
+#print axioms GLCAffineCartier.TwoChart.fixedTransitions
+#print axioms GLCAffineCartier.TwoChart.matchingEquivalence
+#print axioms GLCAffineCartier.TwoChart.freeChart
+#print axioms GLCAffineCartier.TwoChart.poleChange
+#print axioms GLCAffineCartier.TwoChart.pole_involutive
+#print axioms GLCAffineCartier.TwoChart.poleLine
+#print axioms GLCAffineCartier.TwoChart.lineTransition
+#print axioms GLCAffineCartier.TwoChart.pole_frame
+#print axioms GLCAffineCartier.TwoChart.pole_frame_horizontal
+#print axioms GLCAffineCartier.TwoChart.pole_frame_ne_zero
 #print axioms GLCAmitsurConnection.Connection
 #print axioms GLCAmitsurConnection.regular
 #print axioms GLCAmitsurConnection.extend
@@ -6616,6 +6886,291 @@ example :
 
 end
 end OperatorModuleSmoke
+
+noncomputable section AffineTaylorSmoke
+open GLCAffineTaylor Polynomial
+local notation "F₃" => ZMod 3
+local notation "dx₃" => GLCAmitsurConnection.regular (derivative' (R := F₃))
+
+private theorem cube_horizontal : (dx₃).op (X ^ 3) = 0 := by
+  change derivative (X ^ 3 : F₃[X]) = 0
+  rw [derivative_X_pow, CharP.cast_eq_zero F₃ 3, map_zero, zero_mul]
+
+-- The projector retains X³ but removes both other residue classes.
+example : projector 3 dx₃ (X ^ 5 + X ^ 3 + X) = X ^ 3 := by
+  have e := kills_positive 3 dx₃ cube_horizontal (i := 2) (by decide) (by decide)
+  have e' := kills_positive 3 dx₃ (m := 1) derivative_one (i := 1) (by decide) (by decide)
+  rw [smul_eq_mul, ← pow_add] at e
+  rw [smul_eq_mul, pow_one, mul_one] at e'
+  rw [map_add, map_add, e, e', fixes _ _ _ cube_horizontal, zero_add, add_zero]
+
+-- The inverse of the bundled equivalence recovers X³ in the X² slot.
+example :
+    let E := decomposition 3 dx₃ (regular_nilpotent 3)
+    (E.symm (X ^ 5 + X ^ 3) (2 : Fin 3)).val = X ^ 3 := by
+  have a := coefficient_monomial 3 dx₃ 2 2 cube_horizontal
+  have b := coefficient_monomial 3 dx₃ 2 0 cube_horizontal
+  rw [if_pos rfl, smul_eq_mul, ← pow_add] at a
+  rw [if_neg (by decide), smul_eq_mul, Fin.val_zero, pow_zero, one_mul] at b
+  change coefficient 3 dx₃ 2 (X ^ 5 + X ^ 3) = _
+  rw [map_add, b, add_zero]
+  exact a
+
+end AffineTaylorSmoke
+
+noncomputable section AffineCartierSmoke
+open GLCAffineCartier TensorProduct Polynomial
+local notation "F₃" => ZMod 3
+local notation "A₃" => Polynomial F₃
+local notation "S₃" => GLCAffineTaylor.scalars F₃ 3
+local notation "E₃" => GLCAffineCartier.equivalence F₃ 3
+
+private def regularLine : Differential F₃ 3 where
+  carrier := A₃
+  conn := GLCAmitsurConnection.regular derivative'
+  nil := GLCAffineTaylor.regular_nilpotent 3
+
+private def horizontalOne : invariant regularLine :=
+  ⟨(1 : A₃), derivative_one⟩
+
+-- Apply the variable of the base ring to the horizontal generator.
+private def baseVariable : (E₃).inverse.obj regularLine :=
+  (X : A₃) • (show (E₃).inverse.obj regularLine from horizontalOne)
+
+private theorem cube_value : (show invariant regularLine from baseVariable).val =
+    (X : A₃) ^ 3 := by
+  refine (variable_action F₃ 3 regularLine horizontalOne).trans ?_
+  change (X : A₃) ^ 3 * 1 = _
+  rw [mul_one]
+
+-- The counit sends X² tensored with this horizontal element to X⁵.
+example :
+    let t := ((X : A₃) ^ 2) ⊗ₜ[S₃]
+      (show (rebase F₃ 3).functor.obj ((E₃).inverse.obj regularLine) from baseVariable)
+    ((E₃).counit.app regularLine).hom t = (X : A₃) ^ 5 ∧
+      ((E₃).counit.app regularLine).hom t ≠ 0 := by
+  intro t
+  have e : ((E₃).counit.app regularLine).hom t = (X : A₃) ^ 5 := by
+    refine (counit_apply F₃ 3 regularLine (X ^ 2) baseVariable).trans ?_
+    rw [cube_value]
+    change (X : A₃) ^ 2 * X ^ 3 = _
+    rw [← pow_add]
+  exact ⟨e, e.symm ▸ (show (X : A₃) ^ 5 ≠ 0 from pow_ne_zero _ X_ne_zero)⟩
+
+end AffineCartierSmoke
+
+noncomputable section PuncturedCartierSmoke
+open GLCAffineCartier GLCAffineCartier.Punctured GLCAffineOperator TensorProduct Polynomial
+local notation "F₃" => ZMod 3
+local notation "A₃" => Polynomial F₃
+local notation "B₃" => AwayX F₃
+local notation "S₃" => GLCAffineTaylor.scalars F₃ 3
+local notation "v₃" => IsLocalization.Away.invSelf (S := B₃) (X : A₃)
+local notation "P₃" => laurent F₃ 3
+local notation "E₃" => GLCAffineCartier.equivalence F₃ 3
+
+-- Start at Y⁻¹. Its horizontal image has pole order three.
+private def poleThree : invariant (P₃).obj :=
+  (downstairs F₃).ι.map (intoHorizontals F₃ 3) v₃
+
+-- The restricted counit takes X² ⊗ X⁻³ to the nonzero simple pole.
+example :
+    let t := ((X : A₃) ^ 2) ⊗ₜ[S₃]
+      (show (rebase F₃ 3).functor.obj ((E₃).inverse.obj (P₃).obj) from poleThree)
+    let f := (upstairs F₃ 3).ι.map ((onOpen F₃ 3).counit.app (P₃))
+    f.hom t = (v₃ : B₃) ∧ f.hom t ≠ 0 ∧
+      (P₃).obj.conn.op (f.hom t) = -(v₃ : B₃) ^ 2 := by
+  intro t f
+  have hu : algebraMap A₃ B₃ X * v₃ = 1 := IsLocalization.Away.mul_invSelf X
+  have e : f.hom t = (v₃ : B₃) := by
+    refine (counit_apply F₃ 3 (P₃).obj (X ^ 2) poleThree).trans ?_
+    rw [show poleThree.val = (v₃ ^ 3 : B₃) from intoHorizontals_inverse F₃ 3]
+    change (X : A₃) ^ 2 • (v₃ ^ 3 : B₃) = _
+    rw [Algebra.smul_def, map_pow, pow_succ v₃ 2, ← mul_assoc, ← mul_pow, hu, one_pow, one_mul]
+  rw [e]
+  refine ⟨rfl, ?_, derivAwayX_apply_invX F₃⟩
+  change (v₃ : B₃) ≠ 0
+  intro hz
+  rw [hz, mul_zero] at hu
+  apply (zero_ne_one : (0 : A₃) ≠ 1)
+  apply IsLocalization.injective B₃
+    (powers_le_nonZeroDivisors_of_noZeroDivisors (X_ne_zero : (X : A₃) ≠ 0))
+  rwa [map_zero, map_one]
+
+end PuncturedCartierSmoke
+
+noncomputable section InvertedCartierSmoke
+open GLCAffineCartier GLCAffineCartier.Punctured GLCAffineOperator TensorProduct Polynomial
+local notation "F₃" => ZMod 3
+local notation "A₃" => Polynomial F₃
+local notation "B₃" => AwayX F₃
+local notation "S₃" => GLCAffineTaylor.scalars F₃ 3
+local notation "v₃" => IsLocalization.Away.invSelf (S := B₃) (X : A₃)
+local notation "x₃" => algebraMap A₃ B₃ (X : A₃)
+local notation "P₃" => laurent F₃ 3
+local notation "E₃" => GLCAffineCartier.equivalence F₃ 3
+
+-- The inverted unit at the simple pole is the unit at the coordinate.
+example :
+    (extendChange 3 (regularChange F₃)).hom (unitValue 3 (baseLaurent F₃) v₃) =
+      unitValue 3 (baseLaurent F₃) x₃ := by
+  rw [unit_square]
+  exact congrArg (unitValue 3 (baseLaurent F₃)) (inversion_invX F₃)
+
+-- X² ⊗ X⁻³ evaluates to X⁻¹. After inversion the tensor evaluates to X.
+example :
+    let h := (downstairs F₃).ι.map (intoHorizontals F₃ 3) v₃
+    let t := ((X : A₃) ^ 2) ⊗ₜ[S₃]
+      (show (rebase F₃ 3).functor.obj ((E₃).inverse.obj (P₃).obj) from h)
+    let g := extendChange 3 (horizontalChange (regularDifferentialChange F₃ 3))
+    evaluate (P₃) t = (v₃ : B₃) ∧ evaluate (P₃) t ≠ 0 ∧
+      evaluate (P₃) (g.hom t) = (x₃ : B₃) ∧
+      (P₃).obj.conn.op (evaluate (P₃) (g.hom t)) = (1 : B₃) := by
+  intro h t g
+  have hu : x₃ * v₃ = 1 := IsLocalization.Away.mul_invSelf X
+  have e : evaluate (P₃) t = (v₃ : B₃) := by
+    refine (counit_apply F₃ 3 (P₃).obj (X ^ 2) h).trans ?_
+    rw [show (show invariant (P₃).obj from h).val = (v₃ ^ 3 : B₃) from
+      intoHorizontals_inverse F₃ 3]
+    change (X : A₃) ^ 2 • (v₃ ^ 3 : B₃) = _
+    rw [Algebra.smul_def, map_pow, pow_succ v₃ 2, ← mul_assoc, ← mul_pow, hu, one_pow, one_mul]
+  have d : evaluate (P₃) (g.hom t) = (x₃ : B₃) := by
+    refine (counit_square (regularDifferentialChange F₃ 3) t).trans ?_
+    rw [e]
+    exact inversion_invX F₃
+  rw [e, d]
+  refine ⟨rfl, ?_, rfl, derivAwayX_apply_X F₃⟩
+  change (v₃ : B₃) ≠ 0
+  intro hz
+  rw [hz, mul_zero] at hu
+  apply (zero_ne_one : (0 : A₃) ≠ 1)
+  apply IsLocalization.injective B₃
+    (powers_le_nonZeroDivisors_of_noZeroDivisors (X_ne_zero : (X : A₃) ≠ 0))
+  rwa [map_zero, map_one]
+
+end InvertedCartierSmoke
+
+noncomputable section LocalizedCartierSmoke
+open GLCAffineCartier GLCAffineCartier.Punctured Polynomial
+local notation "F₃" => ZMod 3
+local notation "A₃" => Polynomial F₃
+local notation "S₃" => Submonoid.powers (X : A₃)
+local notation "E₃" => GLCAffineCartier.equivalence F₃ 3
+
+private def affineThree : Differential F₃ 3 where
+  carrier := A₃
+  conn := GLCAmitsurConnection.regular derivative'
+  nil := GLCAffineTaylor.regular_nilpotent 3
+
+private def oneThree : (E₃).inverse.obj affineThree :=
+  (show invariant affineThree from ⟨(1 : A₃), derivative_one⟩)
+
+-- The denominator Y downstairs becomes X³ in the localized chart module.
+private theorem poleKernelThree :
+    let m := LocalizedModule.mk oneThree (⟨_, 1, rfl⟩ : S₃)
+    let x := GLCAffineCartier.Punctured.underlying (onPuncture affineThree).obj
+      (chartKernelLaurent affineThree m)
+    x = LocalizedModule.mk (1 : A₃) (⟨_, 3, rfl⟩ : S₃) ∧ x ≠ 0 ∧
+      (onPuncture affineThree).obj.conn.op x = 0 := by
+  intro m x
+  let f := chartMap affineThree
+  letI := chartMap_localization affineThree
+  have e : (X : A₃) ^ 3 • x = f.hom (1 : A₃) := by
+    have h := kernelEquiv_fraction (chartMap affineThree) oneThree 1
+    rw [pow_one] at h
+    exact h
+  refine ⟨?_, ?_, underlying_horizontal _ _⟩
+  · apply cancel_power 3 (chartMap affineThree).hom 1
+    rw [pow_one, e]
+    change LocalizedModule.mk (1 : A₃) (1 : S₃) =
+      (X : A₃) ^ 3 • LocalizedModule.mk (1 : A₃) (⟨_, 3, rfl⟩ : S₃)
+    rw [LocalizedModule.smul'_mk]
+    exact (LocalizedModule.mk_cancel (⟨_, 3, rfl⟩ : S₃) (1 : A₃)).symm
+  · intro hx
+    have h : (chartMap affineThree).hom (1 : A₃) = (chartMap affineThree).hom 0 := by
+      rw [map_zero, ← e, hx, smul_zero]
+    obtain ⟨n, hn⟩ := kill_power 3 (chartMap affineThree).hom h
+    change ((X : A₃) ^ 3) ^ n * 1 = ((X : A₃) ^ 3) ^ n * 0 at hn
+    rw [mul_one, mul_zero] at hn
+    exact pow_ne_zero n (pow_ne_zero 3 X_ne_zero) hn
+
+end LocalizedCartierSmoke
+
+noncomputable section ScalarCartierSmoke
+open GLCAffineCartier GLCAffineCartier.Punctured GLCAffineOperator Polynomial TensorProduct
+attribute [local instance] baseAction
+local notation "F₃" => ZMod 3
+local notation "A₃" => Polynomial F₃
+local notation "B₃" => AwayX F₃
+local notation "Y₃" => LaurentBase F₃ 3
+local notation "S₃" => Submonoid.powers (X : A₃)
+local notation "E₃" => GLCAffineCartier.equivalence F₃ 3
+private abbrev M₃ := (E₃).inverse.obj affineThree
+
+-- Compare the localized affine unit with the Laurent unit on the pole Y⁻¹.
+private def basePole : (localBase F₃ M₃).obj :=
+  LocalizedModule.mk oneThree (⟨_, 1, rfl⟩ : S₃)
+
+example :
+    pullbackEquiv 3 M₃ ((1 : B₃) ⊗ₜ[Y₃] basePole) =
+      GLCAffineCartier.Punctured.underlying (onPuncture ((E₃).functor.obj M₃)).obj
+        (chartKernelEquiv ((E₃).functor.obj M₃)
+          ((downstairs F₃).ι.map ((baseOpen F₃).map ((E₃).unit.app M₃)) basePole)) :=
+  pullback_unit 3 M₃ basePole
+
+-- Evaluating the same tensor with the localized counit gives the nonzero pole X⁻³.
+example :
+    let x := pullbackEquiv 3 M₃ ((1 : B₃) ⊗ₜ[Y₃] basePole)
+    let e := (punctureMap ((E₃).counit.app affineThree)).hom
+    e x = LocalizedModule.mk (1 : A₃) (⟨_, 3, rfl⟩ : S₃) ∧ x ≠ 0 := by
+  intro x e
+  have he : e x = GLCAffineCartier.Punctured.underlying (onPuncture affineThree).obj
+      (chartKernelEquiv affineThree basePole) := by
+    refine (pullback_counit affineThree 1 basePole).trans ?_
+    rw [map_one]
+    rfl
+  have h := poleKernelThree
+  refine ⟨he.trans h.1, ?_⟩
+  intro hz
+  apply h.2.1
+  exact he.symm.trans (by rw [hz, map_zero])
+
+end ScalarCartierSmoke
+
+noncomputable section CartierMatchingSmoke
+open GLCAffineCartier GLCAffineCartier.Punctured GLCAffineCartier.TwoChart
+open GLCAffineOperator Polynomial
+local notation "F₃" => ZMod 3
+local notation "B₃" => AwayX F₃
+local notation "v₃" => IsLocalization.Away.invSelf (S := B₃) (X : Polynomial F₃)
+local notation "G₃" => onOpen F₃ 3
+local notation "E₃" => matchingEquivalence F₃ 3
+
+-- The actual image of the line with simple-pole transition has a nonzero
+-- horizontal frame with the third power of that pole on the overlap.
+example :
+    let N := (G₃).functor.obj (baseLaurent F₃)
+    let x := unitValue 3 (baseLaurent F₃) (1 : B₃)
+    let y := (lineTransition F₃ 3).hom x
+    y = act N.property (v₃ ^ 3) x ∧ y ≠ 0 ∧ N.obj.conn.op y = 0 ∧
+      (lineTransition F₃ 3).hom y = x := by
+  intro N x y
+  exact ⟨pole_frame F₃ 3, pole_frame_ne_zero F₃ 3, pole_frame_horizontal F₃ 3,
+    ((E₃).functor.obj (poleLine F₃)).left x⟩
+
+-- The unit followed by the counit also recovers this frame in the matching category.
+example :
+    let P := (poleLine F₃)
+    let x := unitValue 3 (baseLaurent F₃) (1 : B₃)
+    let f := (E₃).functor.map ((E₃).unit.app P) ≫ (E₃).counit.app ((E₃).functor.obj P)
+    ((upstairs F₃ 3).ι.map f.infinity.overlap).hom ((lineTransition F₃ 3).hom x) =
+      (lineTransition F₃ 3).hom x := by
+  intro P x f
+  have h : f = 𝟙 ((E₃).functor.obj P) := (E₃).functor_unit_comp P
+  rw [h]
+  rfl
+
+end CartierMatchingSmoke
 
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
@@ -11503,6 +12058,251 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCAffineTaylor.scalars",
+    "GLCAffineTaylor.scalars_closed",
+    "GLCAffineTaylor.operator",
+    "GLCAffineTaylor.horizontals",
+    "GLCAffineTaylor.mem_horizontals",
+    "GLCAffineTaylor.weight",
+    "GLCAffineTaylor.weight_zero",
+    "GLCAffineTaylor.factorial_ne",
+    "GLCAffineTaylor.weight_derivative",
+    "GLCAffineTaylor.weight_succ",
+    "GLCAffineTaylor.partialSum",
+    "GLCAffineTaylor.projector",
+    "GLCAffineTaylor.projector_apply",
+    "GLCAffineTaylor.fixes",
+    "GLCAffineTaylor.horizontal",
+    "GLCAffineTaylor.idempotent",
+    "GLCAffineTaylor.range_projector",
+    "GLCAffineTaylor.projector_X",
+    "GLCAffineTaylor.kills_positive",
+    "GLCAffineTaylor.coefficient",
+    "GLCAffineTaylor.coefficient_apply",
+    "GLCAffineTaylor.coefficient_monomial",
+    "GLCAffineTaylor.assemble",
+    "GLCAffineTaylor.coefficient_assemble",
+    "GLCAffineTaylor.coefficient_horizontal",
+    "GLCAffineTaylor.decomposition",
+    "GLCAffineTaylor.decomposition_apply",
+    "GLCAffineTaylor.decomposition_symm",
+    "GLCAffineTaylor.regular_nilpotent",
+    "GLCAffineCartier.Differential",
+    "GLCAffineCartier.HorizontalHom",
+    "GLCAffineCartier.differentialCategory",
+    "GLCAffineCartier.invariant",
+    "GLCAffineCartier.invariantMap",
+    "GLCAffineCartier.fixed",
+    "GLCAffineCartier.canonical",
+    "GLCAffineCartier.canonical_tmul",
+    "GLCAffineCartier.iterate_tmul",
+    "GLCAffineCartier.canonical_nil",
+    "GLCAffineCartier.extendObj",
+    "GLCAffineCartier.extendMap",
+    "GLCAffineCartier.extend",
+    "GLCAffineCartier.baseProjection",
+    "GLCAffineCartier.baseProjection_one",
+    "GLCAffineCartier.collapse",
+    "GLCAffineCartier.collapse_tmul",
+    "GLCAffineCartier.projector_tmul",
+    "GLCAffineCartier.insertOne",
+    "GLCAffineCartier.insertOne_val",
+    "GLCAffineCartier.insert_collapse",
+    "GLCAffineCartier.baseEquiv",
+    "GLCAffineCartier.baseEquiv_val",
+    "GLCAffineCartier.unitIso",
+    "GLCAffineCartier.injective_of_horizontal",
+    "GLCAffineCartier.base",
+    "GLCAffineCartier.multiply",
+    "GLCAffineCartier.multiply_tmul",
+    "GLCAffineCartier.counitMap",
+    "GLCAffineCartier.multiply_injective",
+    "GLCAffineCartier.multiply_surjective",
+    "GLCAffineCartier.recover",
+    "GLCAffineCartier.recover_tmul",
+    "GLCAffineCartier.recover_horizontal",
+    "GLCAffineCartier.counitAt",
+    "GLCAffineCartier.recover_natural",
+    "GLCAffineCartier.counitIso",
+    "GLCAffineCartier.triangle",
+    "GLCAffineCartier.imageEquivalence",
+    "GLCAffineCartier.coordinates",
+    "GLCAffineCartier.coordinates_X",
+    "GLCAffineCartier.coordinates_C",
+    "GLCAffineCartier.rebase",
+    "GLCAffineCartier.equivalence",
+    "GLCAffineCartier.unit_apply",
+    "GLCAffineCartier.counit_apply",
+    "GLCAffineCartier.variable_action",
+    "GLCAffineCartier.horizontalHomEquiv",
+    "GLCAffineCartier.horizontalHomEquiv_tmul",
+    "GLCAffineCartier.horizontalHomEquiv_symm",
+    "GLCAffineCartier.Punctured.downstairs",
+    "GLCAffineCartier.Punctured.upstairs",
+    "GLCAffineCartier.Punctured.localized_iff",
+    "GLCAffineCartier.Punctured.downstairs_iff",
+    "GLCAffineCartier.Punctured.local_iff",
+    "GLCAffineCartier.Punctured.extend_local",
+    "GLCAffineCartier.Punctured.onOpen",
+    "GLCAffineCartier.Punctured.unit_restrict",
+    "GLCAffineCartier.Punctured.counit_restrict",
+    "GLCAffineCartier.Punctured.laurentConnection",
+    "GLCAffineCartier.Punctured.substitute",
+    "GLCAffineCartier.Punctured.substitute_polynomial",
+    "GLCAffineCartier.Punctured.substitute_inverse",
+    "GLCAffineCartier.Punctured.substitute_horizontal",
+    "GLCAffineCartier.Punctured.laurent_nilpotent",
+    "GLCAffineCartier.Punctured.laurent",
+    "GLCAffineCartier.Punctured.baseLaurent",
+    "GLCAffineCartier.Punctured.intoHorizontals",
+    "GLCAffineCartier.Punctured.intoHorizontals_inverse",
+    "GLCAffineCartier.Punctured.inversion",
+    "GLCAffineCartier.Punctured.inversion_polynomial",
+    "GLCAffineCartier.Punctured.inversion_C",
+    "GLCAffineCartier.Punctured.inversion_X",
+    "GLCAffineCartier.Punctured.inversion_invX",
+    "GLCAffineCartier.Punctured.inversion_involutive",
+    "GLCAffineCartier.Punctured.inversion_substitute",
+    "GLCAffineCartier.Punctured.laurent_induction",
+    "GLCAffineCartier.Punctured.inversion_derivative",
+    "GLCAffineCartier.Punctured.Local",
+    "GLCAffineCartier.Punctured.act",
+    "GLCAffineCartier.Punctured.act_polynomial",
+    "GLCAffineCartier.Punctured.act_mul",
+    "GLCAffineCartier.Punctured.move_scalar",
+    "GLCAffineCartier.Punctured.act_leibniz",
+    "GLCAffineCartier.Punctured.Change",
+    "GLCAffineCartier.Punctured.DifferentialChange",
+    "GLCAffineCartier.Punctured.change_laurent",
+    "GLCAffineCartier.Punctured.differentialChange_laurent",
+    "GLCAffineCartier.Punctured.change_horizontal",
+    "GLCAffineCartier.Punctured.inclusion",
+    "GLCAffineCartier.Punctured.inclusion_scalar",
+    "GLCAffineCartier.Punctured.horizontalChange",
+    "GLCAffineCartier.Punctured.unitValue",
+    "GLCAffineCartier.Punctured.unit_scalar",
+    "GLCAffineCartier.Punctured.unit_horizontal",
+    "GLCAffineCartier.Punctured.tensorChange",
+    "GLCAffineCartier.Punctured.tensorChange_tmul",
+    "GLCAffineCartier.Punctured.extendChange",
+    "GLCAffineCartier.Punctured.unit_square",
+    "GLCAffineCartier.Punctured.unit_square_horizontal",
+    "GLCAffineCartier.Punctured.extend_leftInverse",
+    "GLCAffineCartier.Punctured.evaluate",
+    "GLCAffineCartier.Punctured.evaluate_tmul",
+    "GLCAffineCartier.Punctured.evaluate_scalar",
+    "GLCAffineCartier.Punctured.evaluate_unit",
+    "GLCAffineCartier.Punctured.counit_square",
+    "GLCAffineCartier.Punctured.horizontal_leftInverse",
+    "GLCAffineCartier.Punctured.act_regular",
+    "GLCAffineCartier.Punctured.regularChange",
+    "GLCAffineCartier.Punctured.regularDifferentialChange",
+    "GLCAffineCartier.Punctured.regular_horizontal_square",
+    "GLCAffineCartier.Punctured.clear_power",
+    "GLCAffineCartier.Punctured.kill_power",
+    "GLCAffineCartier.Punctured.cancel_power",
+    "GLCAffineCartier.Punctured.local_target",
+    "GLCAffineCartier.Punctured.coordinate_power",
+    "GLCAffineCartier.Punctured.restrict_localization",
+    "GLCAffineCartier.Punctured.localOperator",
+    "GLCAffineCartier.Punctured.localOperator_map",
+    "GLCAffineCartier.Punctured.localOperator_power",
+    "GLCAffineCartier.Punctured.localOperator_nil",
+    "GLCAffineCartier.Punctured.localOperator_leibniz",
+    "GLCAffineCartier.Punctured.localizedConnection",
+    "GLCAffineCartier.Punctured.localizedObject",
+    "GLCAffineCartier.Punctured.restriction",
+    "GLCAffineCartier.Punctured.connection_power",
+    "GLCAffineCartier.Punctured.localOperator_unique",
+    "GLCAffineCartier.Punctured.onPuncture",
+    "GLCAffineCartier.Punctured.chartMap",
+    "GLCAffineCartier.Punctured.chartMap_localization",
+    "GLCAffineCartier.Punctured.underlying",
+    "GLCAffineCartier.Punctured.underlying_power",
+    "GLCAffineCartier.Punctured.underlying_horizontal",
+    "GLCAffineCartier.Punctured.underlying_injective",
+    "GLCAffineCartier.Punctured.kernelMap",
+    "GLCAffineCartier.Punctured.kernelMap_apply",
+    "GLCAffineCartier.Punctured.horizontal_numerator",
+    "GLCAffineCartier.Punctured.kernel_localization",
+    "GLCAffineCartier.Punctured.kernelEquiv",
+    "GLCAffineCartier.Punctured.kernelEquiv_map",
+    "GLCAffineCartier.Punctured.kernelEquiv_fraction",
+    "GLCAffineCartier.Punctured.chartKernelEquiv",
+    "GLCAffineCartier.Punctured.kernelScalars",
+    "GLCAffineCartier.Punctured.chartKernelLaurent",
+    "GLCAffineCartier.Punctured.chartKernel_scalar",
+    "GLCAffineCartier.Punctured.chartKernel_map",
+    "GLCAffineCartier.Punctured.punctureMap",
+    "GLCAffineCartier.Punctured.punctureMap_numerator",
+    "GLCAffineCartier.Punctured.chartKernel_natural",
+    "GLCAffineCartier.Punctured.localBase",
+    "GLCAffineCartier.Punctured.baseOpen",
+    "GLCAffineCartier.Punctured.diffOpen",
+    "GLCAffineCartier.Punctured.kernelIso",
+    "GLCAffineCartier.Punctured.kernelIso_apply",
+    "GLCAffineCartier.Punctured.scalarIso",
+    "GLCAffineCartier.Punctured.local_unit",
+    "GLCAffineCartier.Punctured.local_counit",
+    "GLCAffineCartier.Punctured.LaurentBase",
+    "GLCAffineCartier.Punctured.baseRing",
+    "GLCAffineCartier.Punctured.forgetBase",
+    "GLCAffineCartier.Punctured.baseAlgebra",
+    "GLCAffineCartier.Punctured.baseAlgebra_apply",
+    "GLCAffineCartier.Punctured.baseAction",
+    "GLCAffineCartier.Punctured.baseAction_apply",
+    "GLCAffineCartier.Punctured.pullAction",
+    "GLCAffineCartier.Punctured.fromLaurent",
+    "GLCAffineCartier.Punctured.fromLaurent_tmul",
+    "GLCAffineCartier.Punctured.toLaurent",
+    "GLCAffineCartier.Punctured.toLaurent_tmul",
+    "GLCAffineCartier.Punctured.laurentTensorEquiv",
+    "GLCAffineCartier.Punctured.laurentTensor_tmul",
+    "GLCAffineCartier.Punctured.laurentTensor_derivative",
+    "GLCAffineCartier.Punctured.scalarHom",
+    "GLCAffineCartier.Punctured.pullbackEquiv",
+    "GLCAffineCartier.Punctured.pullback_derivative",
+    "GLCAffineCartier.Punctured.pullback_unit",
+    "GLCAffineCartier.Punctured.laurentTensor_natural",
+    "GLCAffineCartier.Punctured.pullback_natural",
+    "GLCAffineCartier.Punctured.pullback_counit",
+    "GLCAffineCartier.TwoChart.ChartMap",
+    "GLCAffineCartier.TwoChart.MatchingMap",
+    "GLCAffineCartier.TwoChart.Chart",
+    "GLCAffineCartier.TwoChart.canonicalChart",
+    "GLCAffineCartier.TwoChart.chartCategory",
+    "GLCAffineCartier.TwoChart.chartIso",
+    "GLCAffineCartier.TwoChart.chartFunctor",
+    "GLCAffineCartier.TwoChart.chartEquivalence",
+    "GLCAffineCartier.TwoChart.Transitions",
+    "GLCAffineCartier.TwoChart.Matching",
+    "GLCAffineCartier.TwoChart.backward_square",
+    "GLCAffineCartier.TwoChart.matchingCategory",
+    "GLCAffineCartier.TwoChart.affine_ext",
+    "GLCAffineCartier.TwoChart.matching_ext",
+    "GLCAffineCartier.TwoChart.matchingIso",
+    "GLCAffineCartier.TwoChart.Transport",
+    "GLCAffineCartier.TwoChart.pairFunctor",
+    "GLCAffineCartier.TwoChart.pairEquivalence",
+    "GLCAffineCartier.TwoChart.moduleTransitions",
+    "GLCAffineCartier.TwoChart.connectionTransitions",
+    "GLCAffineCartier.TwoChart.Modules",
+    "GLCAffineCartier.TwoChart.Connections",
+    "GLCAffineCartier.TwoChart.onChart",
+    "GLCAffineCartier.TwoChart.transition_tensor",
+    "GLCAffineCartier.TwoChart.extend_square",
+    "GLCAffineCartier.TwoChart.kernel_square",
+    "GLCAffineCartier.TwoChart.pullTransitions",
+    "GLCAffineCartier.TwoChart.fixedTransitions",
+    "GLCAffineCartier.TwoChart.matchingEquivalence",
+    "GLCAffineCartier.TwoChart.freeChart",
+    "GLCAffineCartier.TwoChart.poleChange",
+    "GLCAffineCartier.TwoChart.pole_involutive",
+    "GLCAffineCartier.TwoChart.poleLine",
+    "GLCAffineCartier.TwoChart.lineTransition",
+    "GLCAffineCartier.TwoChart.pole_frame",
+    "GLCAffineCartier.TwoChart.pole_frame_horizontal",
+    "GLCAffineCartier.TwoChart.pole_frame_ne_zero",
     "GLCLaurent.deriv_T",
     "GLCLaurent.resPair",
     "GLCLaurent.resPair_symm",
