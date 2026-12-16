@@ -1093,9 +1093,27 @@ horizontal generator on the open image of the zero chart of the
 Cartier pullback of the simple-pole line.
 
 The Leibniz and p-flatness conditions here use the two chart coordinates.
-The form sheaf is defined by differential gluing. Comparing it with
-an intrinsic sheaf of Kähler differentials tensored with the module
-remains separate.
+The [scalar derivation](GLCAffineCartierUniversalLine.lean) differentiates
+actual regular functions into the [glued form line](GLCAffineCartierOneForms.lean).
+In the Laurent coordinate X the second parameter is Y = X⁻¹. The
+[chain rule](GLCAffineCartierJacobian.lean) on arbitrary chart opens
+uses dX = −X² dY, so the zero-chart coefficient acquires the same
+factor as in the connection target.
+
+[Universality](GLCAffineCartierUniversal.lean) holds against every module
+sheaf on this model. Relative derivations are additive on sections,
+satisfy Leibniz, commute with restriction and kill field constants on
+chart subopens. Each chart open is principal, so [clearing a single
+denominator](GLCAffineCartierFraction.lean) determines the factorization
+from the image of the coordinate differential. These local maps
+[glue uniquely](GLCAffineCartierPatchMaps.lean).
+The [connection symbol](GLCAffineCartierSymbol.lean) identifies the
+previous form target with the tensor product of this universal line and
+the glued module through the [bilinear universal property](GLCAffineCartierBilinear.lean).
+[The resulting pairing](GLCAffineCartierTensorLine.lean) satisfies
+∇(ax) = da ⊗ x + a∇x on every open. Both universal properties are
+stated directly for scheme module sheaves on the two-chart model in
+positive characteristic.
 
 [Matching maps](GLCAffineCartierNaturality.lean) induce maps of the
 two [glued sheaves](GLCAffineCartierRealization.lean), with the −X²
@@ -1109,9 +1127,23 @@ The [unit and counit](GLCAffineCartierRoundTrip.lean) of the matching
 equivalence give natural isomorphisms after sheaf realization. Their
 projections are the pushforwards of the tilde maps of the affine unit
 and counit. The counit is an isomorphism of [sheaves with operators](GLCAffineCartierOperatorSheaf.lean)
-and acts on both the module and its explicit form target. The source
-categories still include the supplied chart presentations. An intrinsic
-sheaf equivalence would require constructing horizontal invariants
+and acts on both the module and its explicit form target.
+
+The [presented Cartier equivalence](GLCAffineCartierSignedEquivalence.lean)
+keeps the chosen chart data on objects. [Arrows](GLCAffineCartierPresented.lean)
+are sheaf maps admitting a matching lift. The lift is
+[unique](GLCAffineCartierFaithful.lean) by evaluation on both affine charts.
+On the connection side, `arrow_iff` characterizes these arrows by the
+underlying module lift together with ∇′f = (id ⊗ f)∇ on every open.
+The [tensor map](GLCAffineCartierTensorArrow.lean) uses the signed
+twist −2 and is defined for every map of the underlying sheaves. It
+[agrees with the glued form map](GLCAffineCartierTensorDescent.lean)
+for every matching module map, by comparing the two Leibniz symbols
+on each chart. The unit and counit recover the preceding natural
+isomorphisms, including the counit map on forms. The F₃ pole example
+tests a section with nonzero derivative through this signed counit.
+
+An intrinsic sheaf equivalence would require constructing horizontal invariants
 independently of these presentations and comparing arbitrary objects
 and morphisms with the chart models. No identification with Proj is used.
 
@@ -1329,10 +1361,25 @@ that the chart isomorphisms of the glued twist sheaf realize this
 differential gluing. The audit checks Y dY ↦ −X⁻³ dX and inversion
 of dX/X over ℚ.
 
-This constructs the line by its affine differential modules. The pin
-lacks a scheme-level relative Kähler differential sheaf for an
-independent comparison. No identification with a Proj construction
-or sheaf Serre duality is used.
+Over any field the [signed comparison](GLCAffineCartierSignedIso.lean)
+is an isomorphism of actual scheme module sheaves from the twist −2
+equalizer to the glued line of forms. Its [chart pullbacks](GLCAffineCartierSignedCharts.lean)
+send the two unit frames to dX and −dY. Thus the infinity-to-zero
+transition is X⁻², whereas the [reverse change](GLCAffineCartierSign.lean)
+from dX to the unsigned dY frame is −X². The
+[overlap square](GLCAffineCartierTwistSquare.lean) uses the scheme
+isomorphism between the two presentations of the intersection.
+
+In positive characteristic [transporting the derivation](GLCAffineCartierCanonicalTensor.lean)
+makes this twist universal for relative derivations on the model.
+The existing target of ∇ represents tensoring the presented module
+with that line via restriction-compatible bilinear maps. For
+[horizontal morphisms](GLCAffineCartierSignedMaps.lean) the map on
+targets acts by the identity on the twist factor. The F₃ test reads
+the differential of Y in the signed infinity frame and checks its
+coefficient is −1, distinct from both 0 and 1. This uses the two-chart
+model throughout. A comparison with Proj, sheaf Serre duality and
+Cartier descent for arbitrary unpresented sheaves remain outside this result.
 
 ### Two-chart Čech–de Rham calculation
 

@@ -182,6 +182,28 @@ import GLCAffineCartierOperatorSheaf
 import GLCAffineCartierRealization
 import GLCAffineCartierHorizontal
 import GLCAffineCartierRoundTrip
+import GLCAffineCartierFraction
+import GLCAffineCartierJacobian
+import GLCAffineCartierPatchMaps
+import GLCAffineCartierOneForms
+import GLCAffineCartierUniversalLine
+import GLCAffineCartierUniversal
+import GLCAffineCartierBilinear
+import GLCAffineCartierSymbol
+import GLCAffineCartierTensorLine
+import GLCAffineCartierEdges
+import GLCAffineCartierPatchIso
+import GLCAffineCartierSign
+import GLCAffineCartierTwistSquare
+import GLCAffineCartierSignedIso
+import GLCAffineCartierSignedCharts
+import GLCAffineCartierCanonicalTensor
+import GLCAffineCartierSignedMaps
+import GLCAffineCartierPresented
+import GLCAffineCartierFaithful
+import GLCAffineCartierTensorArrow
+import GLCAffineCartierTensorDescent
+import GLCAffineCartierSignedEquivalence
 import GLCAmitsurConnection
 import GLCAmitsurCommutator
 import GLCAmitsurHorizontalCategory
@@ -2922,6 +2944,148 @@ set_option warningAsError true
 #print axioms GLCAffineCartier.Descent.counit_affine
 #print axioms GLCAffineCartier.Descent.unit_map
 #print axioms GLCAffineCartier.Descent.counit_map
+#print axioms GLCAffineCartier.Forms.line
+#print axioms GLCAffineCartier.Forms.principal
+#print axioms GLCAffineCartier.Forms.poly
+#print axioms GLCAffineCartier.Forms.fraction
+#print axioms GLCAffineCartier.Forms.Rule
+#print axioms GLCAffineCartier.Forms.fraction_ext
+#print axioms GLCAffineCartier.Forms.functions
+#print axioms GLCAffineCartier.Forms.sum_rule
+#print axioms GLCAffineCartier.Forms.scalarAction
+#print axioms GLCAffineCartier.Forms.product_rule
+#print axioms GLCAffineCartier.Forms.reg
+#print axioms GLCAffineCartier.Forms.laurent
+#print axioms GLCAffineCartier.Forms.zero_rule
+#print axioms GLCAffineCartier.Forms.infinity_rule
+#print axioms GLCAffineCartier.Forms.Patches
+#print axioms GLCAffineCartier.Forms.Patches.Index
+#print axioms GLCAffineCartier.Forms.Patches.covers
+#print axioms GLCAffineCartier.Forms.Patches.detect
+#print axioms GLCAffineCartier.Forms.Patches.twice
+#print axioms GLCAffineCartier.Forms.Patches.extend
+#print axioms GLCAffineCartier.Forms.Patches.restrict
+#print axioms GLCAffineCartier.Forms.Patches.natural
+#print axioms GLCAffineCartier.Forms.Patches.linear
+#print axioms GLCAffineCartier.Forms.Patches.morphism
+#print axioms GLCAffineCartier.Forms.Patches.on_patch
+#print axioms GLCAffineCartier.Forms.Glued
+#print axioms GLCAffineCartier.Forms.combine
+#print axioms GLCAffineCartier.Forms.combine_first
+#print axioms GLCAffineCartier.Forms.combine_second
+#print axioms GLCAffineCartier.Forms.atlas
+#print axioms GLCAffineCartier.Forms.Relative
+#print axioms GLCAffineCartier.Forms.changeFrame
+#print axioms GLCAffineCartier.Forms.omega
+#print axioms GLCAffineCartier.Forms.projection
+#print axioms GLCAffineCartier.Forms.projection_bijective
+#print axioms GLCAffineCartier.Forms.pair
+#print axioms GLCAffineCartier.Forms.differential
+#print axioms GLCAffineCartier.Forms.coefficient
+#print axioms GLCAffineCartier.Forms.read
+#print axioms GLCAffineCartier.Forms.read_add
+#print axioms GLCAffineCartier.Forms.read_smul
+#print axioms GLCAffineCartier.Forms.read_d
+#print axioms GLCAffineCartier.Forms.universalD
+#print axioms GLCAffineCartier.Forms.ringChart
+#print axioms GLCAffineCartier.Forms.parameter
+#print axioms GLCAffineCartier.Forms.parameter_chart
+#print axioms GLCAffineCartier.Forms.chart_fraction
+#print axioms GLCAffineCartier.Forms.coordinate_read
+#print axioms GLCAffineCartier.Forms.free_coordinate
+#print axioms GLCAffineCartier.Forms.generator
+#print axioms GLCAffineCartier.Forms.local_factor
+#print axioms GLCAffineCartier.Forms.universal
+#print axioms GLCAffineCartier.Forms.PairAt
+#print axioms GLCAffineCartier.Forms.Bilinear
+#print axioms GLCAffineCartier.Forms.Patches.glue_bilinear
+#print axioms GLCAffineCartier.Forms.IsTensor
+#print axioms GLCAffineCartier.Forms.tensor_of_frames
+#print axioms GLCAffineCartier.Forms.symbol
+#print axioms GLCAffineCartier.Forms.symbol_res
+#print axioms GLCAffineCartier.Forms.symbol_chart
+#print axioms GLCAffineCartier.Forms.tensor_target
+#print axioms GLCAffineCartier.Signed.edge
+#print axioms GLCAffineCartier.Signed.edge_comp
+#print axioms GLCAffineCartier.Signed.edge_scalar
+#print axioms GLCAffineCartier.Signed.boundary_post
+#print axioms GLCAffineCartier.Signed.boundary_frame
+#print axioms GLCAffineCartier.Signed.push_neg
+#print axioms GLCAffineCartier.Signed.patch_iso
+#print axioms GLCAffineCartier.Signed.bijective_of_projection
+#print axioms GLCAffineCartier.Signed.bijective_post
+#print axioms GLCAffineCartier.Signed.power_two
+#print axioms GLCAffineCartier.Signed.sign_on_overlap
+#print axioms GLCAffineCartier.Signed.jacobian
+#print axioms GLCAffineCartier.Signed.frame
+#print axioms GLCAffineCartier.Signed.canonical
+#print axioms GLCAffineCartier.Signed.first
+#print axioms GLCAffineCartier.Signed.second
+#print axioms GLCAffineCartier.Signed.twist_equation
+#print axioms GLCAffineCartier.Signed.overlap_equation
+#print axioms GLCAffineCartier.Signed.comparison
+#print axioms GLCAffineCartier.Signed.first_projection
+#print axioms GLCAffineCartier.Signed.second_projection
+#print axioms GLCAffineCartier.Signed.comparison_isIso
+#print axioms GLCAffineCartier.Signed.canonicalIso
+#print axioms GLCAffineCartier.Signed.zeroChart
+#print axioms GLCAffineCartier.Signed.infinityChart
+#print axioms GLCAffineCartier.Signed.zero_frame
+#print axioms GLCAffineCartier.Signed.infinity_frame
+#print axioms GLCAffineCartier.Signed.zero_kaehler
+#print axioms GLCAffineCartier.Signed.infinity_kaehler
+#print axioms GLCAffineCartier.Signed.precompose
+#print axioms GLCAffineCartier.Signed.tensor_iso
+#print axioms GLCAffineCartier.Signed.transportD
+#print axioms GLCAffineCartier.Signed.signedD
+#print axioms GLCAffineCartier.Signed.signed_zero
+#print axioms GLCAffineCartier.Signed.signed_infinity
+#print axioms GLCAffineCartier.Signed.infinity_coordinate
+#print axioms GLCAffineCartier.Signed.signed_universal
+#print axioms GLCAffineCartier.Signed.signed_generator
+#print axioms GLCAffineCartier.Signed.canonical_tensor
+#print axioms GLCAffineCartier.Signed.pairing
+#print axioms GLCAffineCartier.Signed.pairing_tensor
+#print axioms GLCAffineCartier.Signed.pairing_symbol
+#print axioms GLCAffineCartier.Signed.horizontal_tensor
+#print axioms GLCAffineCartier.Signed.descended_tensor
+#print axioms GLCAffineCartier.Signed.Presented
+#print axioms GLCAffineCartier.Signed.presentedCategory
+#print axioms GLCAffineCartier.Signed.underlying
+#print axioms GLCAffineCartier.Signed.present
+#print axioms GLCAffineCartier.Signed.present_iff
+#print axioms GLCAffineCartier.Signed.recover
+#print axioms GLCAffineCartier.Signed.recover_present
+#print axioms GLCAffineCartier.Signed.present_recover
+#print axioms GLCAffineCartier.Signed.presentedUnit
+#print axioms GLCAffineCartier.Signed.presentedCounit
+#print axioms GLCAffineCartier.Signed.onPresented
+#print axioms GLCAffineCartier.Signed.UnitComparison
+#print axioms GLCAffineCartier.Signed.unit_comparison
+#print axioms GLCAffineCartier.Signed.CounitComparison
+#print axioms GLCAffineCartier.Signed.counit_comparison
+#print axioms GLCAffineCartier.Signed.descend_injective
+#print axioms GLCAffineCartier.Signed.ordinaryFaithful
+#print axioms GLCAffineCartier.Signed.underlyingFaithful
+#print axioms GLCAffineCartier.Signed.onSecond
+#print axioms GLCAffineCartier.Signed.tensorMap
+#print axioms GLCAffineCartier.Signed.tensor_apply
+#print axioms GLCAffineCartier.Signed.tensor_unique
+#print axioms GLCAffineCartier.Signed.tensor_id
+#print axioms GLCAffineCartier.Signed.tensor_comp
+#print axioms GLCAffineCartier.Signed.symbol_natural
+#print axioms GLCAffineCartier.Signed.tensor_descend
+#print axioms GLCAffineCartier.Signed.ModulesOnLine
+#print axioms GLCAffineCartier.Signed.ConnectionsOnLine
+#print axioms GLCAffineCartier.Signed.cartier
+#print axioms GLCAffineCartier.Signed.signedHorizontal
+#print axioms GLCAffineCartier.Signed.matching_horizontal
+#print axioms GLCAffineCartier.Signed.arrow_iff
+#print axioms GLCAffineCartier.Signed.signedRealization
+#print axioms GLCAffineCartier.Signed.realized_arrow
+#print axioms GLCAffineCartier.Signed.realized_tensor
+#print axioms GLCAffineCartier.Signed.signed_unit
+#print axioms GLCAffineCartier.Signed.signed_counit
 #print axioms GLCAmitsurConnection.Connection
 #print axioms GLCAmitsurConnection.regular
 #print axioms GLCAmitsurConnection.extend
@@ -8649,6 +8813,105 @@ example : ∃ x : Sec (sheaf (forgetPair descentPolePair)) descentOpen,
 
 end CartierDescentSmoke
 
+noncomputable section CartierFormsSmoke
+open GLCAffineCartier.Forms GLCAffineCartier.Regular GLCAffineCartier.Geometry
+open GLCAffineOperator AlgebraicGeometry Polynomial Opposite
+open GLC1.ProjectiveLine.TwoChart (Side chartMap)
+local notation "F₃" => ZMod 3
+local notation "B₃" => AwayX (ZMod 3)
+local notation "W₃" => Spec (CommRingCat.of (AwayX (ZMod 3)))
+
+-- In the dY frame the product of the Jacobian and d(X⁻¹)/dX is
+-- the unit section, detected by evaluation at X = 1.
+example :
+    let y := (infinityMap F₃).app ⊤ (poly ⊤ (X : F₃[X]))
+    let z := reg F₃ ⊤ (factor F₃) * derive (laurent F₃ 3) ⊤ y
+    z = 1 ∧ z ≠ 0 := by
+  intro y z
+  have hx : derive (scalar F₃ 3) ⊤ (poly ⊤ (X : F₃[X])) = 1 := by
+    have h := derive_toOpen (scalar F₃ 3) ⊤ X
+    rw [show (scalar F₃ 3).op X = 1 from derivative_X, map_one] at h
+    exact h
+  have hz : z = 1 := (infinity_rule F₃ 3 ⊤ (poly ⊤ X)).symm.trans
+    ((congrArg ((infinityMap F₃).app ⊤) hx).trans (map_one _))
+  refine ⟨hz, ?_⟩
+  let ev : B₃ →+* F₃ := IsLocalization.Away.lift (X : F₃[X])
+    (g := (aeval (1 : F₃)).toRingHom) (by
+      change IsUnit (aeval (1 : F₃) (X : F₃[X]))
+      rw [aeval_X]
+      exact isUnit_one)
+  let e : Γ(W₃, ⊤) →+* F₃ := ev.comp (Scheme.ΓSpecIso (.of B₃)).hom.hom
+  intro h
+  have hh := congrArg e (hz.symm.trans h)
+  rw [map_one, map_zero] at hh
+  exact one_ne_zero hh
+
+example : ∃! u : omega F₃ ⟶ omega F₃, ∀ U a,
+    u.val.app (op U) ((universalD F₃ 3).app U a) = (universalD F₃ 3).app U a :=
+  universal 3 (universalD F₃ 3)
+
+end CartierFormsSmoke
+
+noncomputable section CartierSignedSmoke
+open GLCAffineCartier.Signed GLCAffineCartier.Forms
+open GLC1.ProjectiveLine.TwoChart (Side chartMap)
+open AlgebraicGeometry Opposite Polynomial
+local notation "F₃" => ZMod 3
+local notation "j₃" => chartMap (ZMod 3) Side.infinity
+private abbrev signedOpen := (j₃).opensRange
+
+private theorem signed_distinct (V : (line F₃).Opens) (hv : V = ⊤) :
+    -(1 : Γ(line F₃, V)) ≠ 0 ∧ -(1 : Γ(line F₃, V)) ≠ 1 := by
+  subst V
+  let e : Γ(line F₃, ⊤) →+* F₃ :=
+    (Polynomial.evalRingHom (0 : F₃)).comp (Scheme.ΓSpecIso (.of F₃[X])).hom.hom
+  constructor
+  · intro h
+    have hh := congrArg e h
+    rw [map_neg, map_one, map_zero] at hh
+    exact (by decide : -(1 : F₃) ≠ 0) hh
+  · intro h
+    have hh := congrArg e h
+    rw [map_neg, map_one] at hh
+    exact (by decide : -(1 : F₃) ≠ 1) hh
+
+example :
+    let y := parameter Side.infinity signedOpen le_rfl (X : F₃[X])
+    let z : Γ(line F₃, j₃ ⁻¹ᵁ signedOpen) :=
+      (second F₃).val.app (op signedOpen) ((signedD F₃ 3).app signedOpen y)
+    z = -1 ∧ z ≠ 0 ∧ z ≠ 1 := by
+  intro y z
+  have h : z = -1 := infinity_coordinate (k := F₃) 3 signedOpen le_rfl
+  exact ⟨h, by rw [h]; exact signed_distinct _ (Scheme.Hom.preimage_opensRange j₃)⟩
+end CartierSignedSmoke
+
+noncomputable section CartierPresentedSmoke
+open GLCAffineCartier.Signed GLCAffineCartier.TwoChart GLCAffineCartier.Descent
+open GLCAffineCartier.Regular GLCAffineCartier.Geometry Opposite
+open GLC1.ProjectiveLine.TwoChart (Side chartMap)
+local notation "F₃" => ZMod 3
+private abbrev signedPole :=
+  (cartier F₃ 3).functor.obj ((present (realize (ordinary F₃))).obj (poleLine F₃))
+private abbrev signedRoundTrip :=
+  (signedRealization F₃ 3).mapIso ((cartier F₃ 3).counitIso.app signedPole)
+private abbrev poleOpen := (chartMap F₃ Side.zero).opensRange
+
+-- A section with nonzero derivative survives the counit whose map on
+-- forms agrees with tensoring by the signed canonical line.
+set_option maxHeartbeats 1200000 in
+example :
+    let D := (signedRealization F₃ 3).obj signedPole
+    let A := (signedRealization F₃ 3).obj
+      ((cartier F₃ 3).functor.obj ((cartier F₃ 3).inverse.obj signedPole))
+    ∃ x : Sec D.source poleOpen, D.op poleOpen x ≠ 0 ∧ ∃ y : Sec A.source poleOpen,
+      signedRoundTrip.hom.base.val.app (op poleOpen) y = x ∧
+      signedRoundTrip.hom.form.val.app (op poleOpen) (A.op poleOpen y) = D.op poleOpen x ∧
+      A.op poleOpen y ≠ 0 := by
+  intro D A
+  obtain ⟨x, hx⟩ := pole_test F₃ 3
+  exact ⟨x, hx, operator_roundtrip signedRoundTrip poleOpen x hx⟩
+end CartierPresentedSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -14034,6 +14297,148 @@ expected = {
     "GLCAffineCartier.Descent.counit_affine",
     "GLCAffineCartier.Descent.unit_map",
     "GLCAffineCartier.Descent.counit_map",
+    "GLCAffineCartier.Forms.line",
+    "GLCAffineCartier.Forms.principal",
+    "GLCAffineCartier.Forms.poly",
+    "GLCAffineCartier.Forms.fraction",
+    "GLCAffineCartier.Forms.Rule",
+    "GLCAffineCartier.Forms.fraction_ext",
+    "GLCAffineCartier.Forms.functions",
+    "GLCAffineCartier.Forms.sum_rule",
+    "GLCAffineCartier.Forms.scalarAction",
+    "GLCAffineCartier.Forms.product_rule",
+    "GLCAffineCartier.Forms.reg",
+    "GLCAffineCartier.Forms.laurent",
+    "GLCAffineCartier.Forms.zero_rule",
+    "GLCAffineCartier.Forms.infinity_rule",
+    "GLCAffineCartier.Forms.Patches",
+    "GLCAffineCartier.Forms.Patches.Index",
+    "GLCAffineCartier.Forms.Patches.covers",
+    "GLCAffineCartier.Forms.Patches.detect",
+    "GLCAffineCartier.Forms.Patches.twice",
+    "GLCAffineCartier.Forms.Patches.extend",
+    "GLCAffineCartier.Forms.Patches.restrict",
+    "GLCAffineCartier.Forms.Patches.natural",
+    "GLCAffineCartier.Forms.Patches.linear",
+    "GLCAffineCartier.Forms.Patches.morphism",
+    "GLCAffineCartier.Forms.Patches.on_patch",
+    "GLCAffineCartier.Forms.Glued",
+    "GLCAffineCartier.Forms.combine",
+    "GLCAffineCartier.Forms.combine_first",
+    "GLCAffineCartier.Forms.combine_second",
+    "GLCAffineCartier.Forms.atlas",
+    "GLCAffineCartier.Forms.Relative",
+    "GLCAffineCartier.Forms.changeFrame",
+    "GLCAffineCartier.Forms.omega",
+    "GLCAffineCartier.Forms.projection",
+    "GLCAffineCartier.Forms.projection_bijective",
+    "GLCAffineCartier.Forms.pair",
+    "GLCAffineCartier.Forms.differential",
+    "GLCAffineCartier.Forms.coefficient",
+    "GLCAffineCartier.Forms.read",
+    "GLCAffineCartier.Forms.read_add",
+    "GLCAffineCartier.Forms.read_smul",
+    "GLCAffineCartier.Forms.read_d",
+    "GLCAffineCartier.Forms.universalD",
+    "GLCAffineCartier.Forms.ringChart",
+    "GLCAffineCartier.Forms.parameter",
+    "GLCAffineCartier.Forms.parameter_chart",
+    "GLCAffineCartier.Forms.chart_fraction",
+    "GLCAffineCartier.Forms.coordinate_read",
+    "GLCAffineCartier.Forms.free_coordinate",
+    "GLCAffineCartier.Forms.generator",
+    "GLCAffineCartier.Forms.local_factor",
+    "GLCAffineCartier.Forms.universal",
+    "GLCAffineCartier.Forms.PairAt",
+    "GLCAffineCartier.Forms.Bilinear",
+    "GLCAffineCartier.Forms.Patches.glue_bilinear",
+    "GLCAffineCartier.Forms.IsTensor",
+    "GLCAffineCartier.Forms.tensor_of_frames",
+    "GLCAffineCartier.Forms.symbol",
+    "GLCAffineCartier.Forms.symbol_res",
+    "GLCAffineCartier.Forms.symbol_chart",
+    "GLCAffineCartier.Forms.tensor_target",
+    "GLCAffineCartier.Signed.edge",
+    "GLCAffineCartier.Signed.edge_comp",
+    "GLCAffineCartier.Signed.edge_scalar",
+    "GLCAffineCartier.Signed.boundary_post",
+    "GLCAffineCartier.Signed.boundary_frame",
+    "GLCAffineCartier.Signed.push_neg",
+    "GLCAffineCartier.Signed.patch_iso",
+    "GLCAffineCartier.Signed.bijective_of_projection",
+    "GLCAffineCartier.Signed.bijective_post",
+    "GLCAffineCartier.Signed.power_two",
+    "GLCAffineCartier.Signed.sign_on_overlap",
+    "GLCAffineCartier.Signed.jacobian",
+    "GLCAffineCartier.Signed.frame",
+    "GLCAffineCartier.Signed.canonical",
+    "GLCAffineCartier.Signed.first",
+    "GLCAffineCartier.Signed.second",
+    "GLCAffineCartier.Signed.twist_equation",
+    "GLCAffineCartier.Signed.overlap_equation",
+    "GLCAffineCartier.Signed.comparison",
+    "GLCAffineCartier.Signed.first_projection",
+    "GLCAffineCartier.Signed.second_projection",
+    "GLCAffineCartier.Signed.comparison_isIso",
+    "GLCAffineCartier.Signed.canonicalIso",
+    "GLCAffineCartier.Signed.zeroChart",
+    "GLCAffineCartier.Signed.infinityChart",
+    "GLCAffineCartier.Signed.zero_frame",
+    "GLCAffineCartier.Signed.infinity_frame",
+    "GLCAffineCartier.Signed.zero_kaehler",
+    "GLCAffineCartier.Signed.infinity_kaehler",
+    "GLCAffineCartier.Signed.precompose",
+    "GLCAffineCartier.Signed.tensor_iso",
+    "GLCAffineCartier.Signed.transportD",
+    "GLCAffineCartier.Signed.signedD",
+    "GLCAffineCartier.Signed.signed_zero",
+    "GLCAffineCartier.Signed.signed_infinity",
+    "GLCAffineCartier.Signed.infinity_coordinate",
+    "GLCAffineCartier.Signed.signed_universal",
+    "GLCAffineCartier.Signed.signed_generator",
+    "GLCAffineCartier.Signed.canonical_tensor",
+    "GLCAffineCartier.Signed.pairing",
+    "GLCAffineCartier.Signed.pairing_tensor",
+    "GLCAffineCartier.Signed.pairing_symbol",
+    "GLCAffineCartier.Signed.horizontal_tensor",
+    "GLCAffineCartier.Signed.descended_tensor",
+    "GLCAffineCartier.Signed.Presented",
+    "GLCAffineCartier.Signed.presentedCategory",
+    "GLCAffineCartier.Signed.underlying",
+    "GLCAffineCartier.Signed.present",
+    "GLCAffineCartier.Signed.present_iff",
+    "GLCAffineCartier.Signed.recover",
+    "GLCAffineCartier.Signed.recover_present",
+    "GLCAffineCartier.Signed.present_recover",
+    "GLCAffineCartier.Signed.presentedUnit",
+    "GLCAffineCartier.Signed.presentedCounit",
+    "GLCAffineCartier.Signed.onPresented",
+    "GLCAffineCartier.Signed.UnitComparison",
+    "GLCAffineCartier.Signed.unit_comparison",
+    "GLCAffineCartier.Signed.CounitComparison",
+    "GLCAffineCartier.Signed.counit_comparison",
+    "GLCAffineCartier.Signed.descend_injective",
+    "GLCAffineCartier.Signed.ordinaryFaithful",
+    "GLCAffineCartier.Signed.underlyingFaithful",
+    "GLCAffineCartier.Signed.onSecond",
+    "GLCAffineCartier.Signed.tensorMap",
+    "GLCAffineCartier.Signed.tensor_apply",
+    "GLCAffineCartier.Signed.tensor_unique",
+    "GLCAffineCartier.Signed.tensor_id",
+    "GLCAffineCartier.Signed.tensor_comp",
+    "GLCAffineCartier.Signed.symbol_natural",
+    "GLCAffineCartier.Signed.tensor_descend",
+    "GLCAffineCartier.Signed.ModulesOnLine",
+    "GLCAffineCartier.Signed.ConnectionsOnLine",
+    "GLCAffineCartier.Signed.cartier",
+    "GLCAffineCartier.Signed.signedHorizontal",
+    "GLCAffineCartier.Signed.matching_horizontal",
+    "GLCAffineCartier.Signed.arrow_iff",
+    "GLCAffineCartier.Signed.signedRealization",
+    "GLCAffineCartier.Signed.realized_arrow",
+    "GLCAffineCartier.Signed.realized_tensor",
+    "GLCAffineCartier.Signed.signed_unit",
+    "GLCAffineCartier.Signed.signed_counit",
     "GLCSpectral.sign",
     "GLCSpectral.sign_succ",
     "GLCSpectral.part",
