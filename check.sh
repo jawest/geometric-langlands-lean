@@ -91,6 +91,10 @@ import GLCSignedCospanField
 import GLCSignedCospanTest
 import GLCSquareTotalTest
 import GLCStableTest
+import GLCCoconeAttachment
+import GLCJoinLiftTest
+import GLCAssembleTest
+import GLCDualTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -6105,6 +6109,478 @@ set_option warningAsError true
 #print axioms GLCFoundations.StableSquare.Rational.detected
 #print axioms GLCFoundations.StableSquare.Rational.product_test
 #print axioms GLCFoundations.StableSquare.Rational.coproduct_test
+#print axioms GLCFoundations.CoherentNerve.Cocones.block
+#print axioms GLCFoundations.CoherentNerve.Cocones.Idx
+#print axioms GLCFoundations.CoherentNerve.Cocones.val
+#print axioms GLCFoundations.CoherentNerve.Cocones.front
+#print axioms GLCFoundations.CoherentNerve.Cocones.back
+#print axioms GLCFoundations.CoherentNerve.Cocones.blocks
+#print axioms GLCFoundations.CoherentNerve.Cocones.separated
+#print axioms GLCFoundations.CoherentNerve.Cocones.casesMap
+#print axioms GLCFoundations.CoherentNerve.Cocones.cases_front
+#print axioms GLCFoundations.CoherentNerve.Cocones.cases_back
+#print axioms GLCFoundations.CoherentNerve.Cocones.both
+#print axioms GLCFoundations.CoherentNerve.Cocones.both_front
+#print axioms GLCFoundations.CoherentNerve.Cocones.both_back
+#print axioms GLCFoundations.CoherentNerve.Cocones.front_both
+#print axioms GLCFoundations.CoherentNerve.Cocones.back_both
+#print axioms GLCFoundations.CoherentNerve.Cocones.both_id
+#print axioms GLCFoundations.CoherentNerve.Cocones.both_comp
+#print axioms GLCFoundations.CoherentNerve.Cocones.mixed
+#print axioms GLCFoundations.CoherentNerve.Cocones.diagram
+#print axioms GLCFoundations.CoherentNerve.Cocones.const
+#print axioms GLCFoundations.CoherentNerve.Cocones.fixed
+#print axioms GLCFoundations.CoherentNerve.Cocones.apex
+#print axioms GLCFoundations.CoherentNerve.Cocones.reindex
+#print axioms GLCFoundations.CoherentNerve.Cocones.reindex_id
+#print axioms GLCFoundations.CoherentNerve.Cocones.reindex_comp
+#print axioms GLCFoundations.CoherentNerve.Cocones.ConeData
+#print axioms GLCFoundations.CoherentNerve.Cocones.ConeData.pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.under
+#print axioms GLCFoundations.CoherentNerve.Cocones.target
+#print axioms GLCFoundations.CoherentNerve.Cocones.restrict
+#print axioms GLCFoundations.CoherentNerve.Cocones.restrict_target
+#print axioms GLCFoundations.CoherentNerve.Cocones.boundary_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.restrictions
+#print axioms GLCFoundations.CoherentNerve.Cocones.glue
+#print axioms GLCFoundations.CoherentNerve.Cocones.descend
+#print axioms GLCFoundations.CoherentNerve.Cocones.descend_left
+#print axioms GLCFoundations.CoherentNerve.Cocones.descend_right
+#print axioms GLCFoundations.CoherentNerve.Cocones.descend_unique
+#print axioms GLCFoundations.CoherentNerve.Cocones.pullback
+#print axioms GLCFoundations.CoherentNerve.Cocones.attach
+#print axioms GLCFoundations.CoherentNerve.Cocones.free
+#print axioms GLCFoundations.CoherentNerve.Cocones.read
+#print axioms GLCFoundations.CoherentNerve.Cocones.read_base
+#print axioms GLCFoundations.CoherentNerve.Cocones.read_tip
+#print axioms GLCFoundations.CoherentNerve.Cocones.read_inj
+#print axioms GLCFoundations.CoherentNerve.Cocones.read_pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.evaluate
+#print axioms GLCFoundations.CoherentNerve.Cocones.pack
+#print axioms GLCFoundations.CoherentNerve.Cocones.read_pack
+#print axioms GLCFoundations.CoherentNerve.Cocones.both_zero
+#print axioms GLCFoundations.CoherentNerve.Cocones.both_succ
+#print axioms GLCFoundations.CoherentNerve.Cocones.free_quasi
+#print axioms GLCFoundations.CoherentNerve.Cocones.simplex_quasi
+#print axioms GLCFoundations.CoherentNerve.Cocones.crush
+#print axioms GLCFoundations.CoherentNerve.Cocones.front_crush
+#print axioms GLCFoundations.CoherentNerve.Cocones.back_crush
+#print axioms GLCFoundations.CoherentNerve.Cocones.both_crush
+#print axioms GLCFoundations.CoherentNerve.Cocones.Time
+#print axioms GLCFoundations.CoherentNerve.Cocones.instant
+#print axioms GLCFoundations.CoherentNerve.Cocones.timed
+#print axioms GLCFoundations.CoherentNerve.Cocones.slide
+#print axioms GLCFoundations.CoherentNerve.Cocones.front_slide
+#print axioms GLCFoundations.CoherentNerve.Cocones.slide_back
+#print axioms GLCFoundations.CoherentNerve.Cocones.slide_natural
+#print axioms GLCFoundations.CoherentNerve.Cocones.slide_crush
+#print axioms GLCFoundations.CoherentNerve.Cocones.slide_start
+#print axioms GLCFoundations.CoherentNerve.Cocones.slide_end
+#print axioms GLCFoundations.CoherentNerve.Cocones.down
+#print axioms GLCFoundations.CoherentNerve.Cocones.clock
+#print axioms GLCFoundations.CoherentNerve.Cocones.clock_old
+#print axioms GLCFoundations.CoherentNerve.Cocones.clock_last
+#print axioms GLCFoundations.CoherentNerve.Cocones.clock_initial
+#print axioms GLCFoundations.CoherentNerve.Cocones.clock_tip
+#print axioms GLCFoundations.CoherentNerve.Cocones.clock_end
+#print axioms GLCFoundations.CoherentNerve.Cocones.clock_extend
+#print axioms GLCFoundations.CoherentNerve.Cocones.erase
+#print axioms GLCFoundations.CoherentNerve.Cocones.lastCone
+#print axioms GLCFoundations.CoherentNerve.Cocones.lastCone_read
+#print axioms GLCFoundations.CoherentNerve.Cocones.lastCone_vertex
+#print axioms GLCFoundations.CoherentNerve.Cocones.sweep
+#print axioms GLCFoundations.CoherentNerve.Cocones.read_sweep
+#print axioms GLCFoundations.CoherentNerve.Cocones.sweep_pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.sweep_end
+#print axioms GLCFoundations.CoherentNerve.Cocones.sweep_start
+#print axioms GLCFoundations.CoherentNerve.Cocones.sweep_fixed
+#print axioms GLCFoundations.CoherentNerve.Cocones.sweep_erase
+#print axioms GLCFoundations.CoherentNerve.Cocones.out
+#print axioms GLCFoundations.CoherentNerve.Cocones.move
+#print axioms GLCFoundations.CoherentNerve.Cocones.centerAt
+#print axioms GLCFoundations.CoherentNerve.Cocones.move_zero
+#print axioms GLCFoundations.CoherentNerve.Cocones.move_one
+#print axioms GLCFoundations.CoherentNerve.Cocones.move_pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.cylinder
+#print axioms GLCFoundations.CoherentNerve.Cocones.center
+#print axioms GLCFoundations.CoherentNerve.Cocones.out_contractible
+#print axioms GLCFoundations.CoherentNerve.Cocones.IsColimitVertex
+#print axioms GLCFoundations.CoherentNerve.Cocones.simplex_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.ext
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.assemble
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.act
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.agree
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.other
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.join
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.unique
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.lift
+#print axioms GLCFoundations.CoherentNerve.Cocones.Maps.pullback
+#print axioms GLCFoundations.CoherentNerve.Cocones.attach_maps
+#print axioms GLCFoundations.CoherentNerve.Cocones.degenerate_path
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.triangleDiagram
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.genuine
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.tip_is_cone
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.regression
+#print axioms GLCFoundations.CoherentNerve.Cocones.recover_triangle
+#print axioms GLCFoundations.CoherentNerve.Cocones.face_eval
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.rim
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.flat
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.same_rim
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.distinct
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.doubleDiagram
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.left_triangle
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.right_triangle
+#print axioms GLCFoundations.CoherentNerve.Cocones.Rational.incompatible
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Facet
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.Omits
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.Meets
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.Meets.symm
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.std
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.normal
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.intersection
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.fill
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Kept
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Horn
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Horn.ofMap
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Horn.map
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Horn.Matches
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.lift_horn
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast.horn
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast.source
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.mono_both
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.mono_back
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.separate_pair
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.front_inj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.back_inj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.joined
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.parameter
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.parameter_omits
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.parameter_ordered
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.parameter_meet
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.leading
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.leading_omits
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.leading_ordered
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.leading_meet
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.read_face
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.cross
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.emptyFace
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.empty_cross
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.rim
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.pack_horn
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.empty_ext
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.rim_ext
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.before_last
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.restriction_lift
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.extend_face
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.initial_face
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.right_face
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.right_last
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.extra
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.extra_old
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.extra_last
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.append
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.append_match
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.append_recover
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast.right
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast.kan
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.base_change
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.rim_fibration
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.along_boundary
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.attachment
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.attachment_quasi
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.attachment_fibration
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.mapping_square
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.nextPt
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.first_or_next
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.next_ne
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.next_act
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.shrink
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.shrink_next
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.next_flags
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.next_value
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.first_ext
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.skip_zero
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Rigid
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.rigid_of_first
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.bd
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.doubled
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.fold
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.duplicate
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.left_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.right_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.fold_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.proj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.sectionMap
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.section_proj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.agree
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.doubleIso
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.glued
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.double_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.arrowDiagram
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.forced
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.nonconstant
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.parallel_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.incompatible_choices
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.Matches
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.map
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.project
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.relative_fan
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.lift_edge
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.source
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.Based
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.cone
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.cone_matches
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.src
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.source_zero
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.source_map
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.source_tail
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.first_edge
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.source_drop
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.source_diag
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Anchored
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.openFront
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.lift_front
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.lift_second
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.f
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.g
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.apexes
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.Witness
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.source_pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.edge_pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.Witness.pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.bridge
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.old
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.new
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.low
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.high
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.same_tail
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.common
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.toGlued
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.old_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.new_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.toSpan
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.apex_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.one_horn
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.zero_horn
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.Lifts
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.span_point
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.old_based
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.new_based
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.low_based
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.high_based
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.low_match
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.high_match
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.diag_match
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.witness
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.span_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.Anchors
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.triangle
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.glued_point
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.wing
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.glued_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.covers_edge
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.lastFaces
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.last_old
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.last_fixed
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.target_zero
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.start_zero
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.lastShell
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.right
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.partPreorder
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.val_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.wall
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.solve
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.Solves
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.add
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.upper
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.extend
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Part.section_of_solves
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.solves
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.section_exists
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.cylinder
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.up
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.down
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.transfer
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.initial
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.choices
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.forget
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.select
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.ofChoice
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.choose_face
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.ofCone
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.rim_lift
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.solves
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.target_lifts
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.under_quasi
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Over
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Extends
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.constant
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.point_map
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.point_zero
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Extends.point
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.extends_shrinks
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.box
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.vertical
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.correct
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Slice
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.left_of_before
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.sliced
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.sliced_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.baseSpace
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Base
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.fst
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.snd
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.compare
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.compare_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Lead.faces
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Lead.prepend
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Lead.recover
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.out_before
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.compare_before
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.extends_at
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.snd_extends
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.step
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.last
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.last_map
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.last_tail
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.last_base
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.start
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.start_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.rest
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.opposite_face
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.recover
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.base
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.rest_matches
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.boundary_at_last
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.reverseFaces
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.opposite_end
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.anchored_of_initial
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Target.relative
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.restrict_lifts
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.comparisons
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.frame
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.same_source
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.lifts
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.anchors
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.assemble
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.HasPushouts
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.HasColimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.pushout_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.attach_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.old
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.cell
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.wall
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.cover
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.value
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.left
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.right
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.desc
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.pushout
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.colimit_of_iso
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.emptyIso
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.backToStage
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.fullIso
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Through
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.complete
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.rimFun
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.rim_finite
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.rim_inj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.rim_bound
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.attach_list
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.stage
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.finite_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.boundary_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.field_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Triangles.firstPiece
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Triangles.secondPiece
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Triangles.tracks
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Triangles.regression
+#print axioms GLCFoundations.CoherentNerve.Cones.revMap
+#print axioms GLCFoundations.CoherentNerve.Cones.reversal
+#print axioms GLCFoundations.CoherentNerve.Cones.double
+#print axioms GLCFoundations.CoherentNerve.Cones.turn_epi
+#print axioms GLCFoundations.CoherentNerve.Cones.degenerate_iff
+#print axioms GLCFoundations.CoherentNerve.Cones.nondegenerate_iff
+#print axioms GLCFoundations.CoherentNerve.Cones.nondegenerateEquiv
+#print axioms GLCFoundations.CoherentNerve.Cones.finite_reverse
+#print axioms GLCFoundations.CoherentNerve.Cones.quasi_iso
+#print axioms GLCFoundations.CoherentNerve.Cones.initial_of_iso
+#print axioms GLCFoundations.CoherentNerve.Cones.initial_iff
+#print axioms GLCFoundations.CoherentNerve.Cones.flipSquare
+#print axioms GLCFoundations.CoherentNerve.Cones.turn_zero
+#print axioms GLCFoundations.CoherentNerve.Cones.turn_one
+#print axioms GLCFoundations.CoherentNerve.Cones.flip_low
+#print axioms GLCFoundations.CoherentNerve.Cones.flip_high
+#print axioms GLCFoundations.CoherentNerve.Cones.flip_starts
+#print axioms GLCFoundations.CoherentNerve.Cones.flip_vertex
+#print axioms GLCFoundations.CoherentNerve.Cones.flip_pushout
+#print axioms GLCFoundations.CoherentNerve.Cones.HasPullbacks
+#print axioms GLCFoundations.CoherentNerve.Cones.opposite_pushouts
+#print axioms GLCFoundations.CoherentNerve.Cones.exchange
+#print axioms GLCFoundations.CoherentNerve.Cones.exchange_inv
+#print axioms GLCFoundations.CoherentNerve.Cones.turn_exchange
+#print axioms GLCFoundations.CoherentNerve.Cones.front_exchange
+#print axioms GLCFoundations.CoherentNerve.Cones.back_exchange
+#print axioms GLCFoundations.CoherentNerve.Cones.both_exchange
+#print axioms GLCFoundations.CoherentNerve.Cones.Data
+#print axioms GLCFoundations.CoherentNerve.Cones.Data.pull
+#print axioms GLCFoundations.CoherentNerve.Cones.over
+#print axioms GLCFoundations.CoherentNerve.Cones.source
+#print axioms GLCFoundations.CoherentNerve.Cones.restrict
+#print axioms GLCFoundations.CoherentNerve.Cones.restrict_source
+#print axioms GLCFoundations.CoherentNerve.Cones.IsLimitVertex
+#print axioms GLCFoundations.CoherentNerve.Cones.HasLimit
+#print axioms GLCFoundations.CoherentNerve.Cones.turn_front
+#print axioms GLCFoundations.CoherentNerve.Cones.turn_back
+#print axioms GLCFoundations.CoherentNerve.Cones.turn_both
+#print axioms GLCFoundations.CoherentNerve.Cones.toCocone
+#print axioms GLCFoundations.CoherentNerve.Cones.fromCocone
+#print axioms GLCFoundations.CoherentNerve.Cones.restore
+#print axioms GLCFoundations.CoherentNerve.Cones.restore_rev
+#print axioms GLCFoundations.CoherentNerve.Cones.compare_pull
+#print axioms GLCFoundations.CoherentNerve.Cones.comparison
+#print axioms GLCFoundations.CoherentNerve.Cones.comparison_source
+#print axioms GLCFoundations.CoherentNerve.Cones.comparison_restrict
+#print axioms GLCFoundations.CoherentNerve.Cones.over_quasi
+#print axioms GLCFoundations.CoherentNerve.Cones.incomingIso
+#print axioms GLCFoundations.CoherentNerve.Cones.limit_iff
+#print axioms GLCFoundations.CoherentNerve.Cones.has_limit_iff
+#print axioms GLCFoundations.CoherentNerve.Cones.finite_limit
+#print axioms GLCFoundations.CoherentNerve.Cones.field_limit
+#print axioms GLCFoundations.CoherentNerve.Cones.FiniteCriterion
+#print axioms GLCFoundations.CoherentNerve.Cones.upgrade
+#print axioms GLCFoundations.CoherentNerve.Cones.field_criterion
+#print axioms GLCFoundations.CoherentNerve.Cones.either_side
+#print axioms GLCFoundations.CoherentNerve.Cones.image_bound
+#print axioms GLCFoundations.CoherentNerve.Cones.shape_finite
+#print axioms GLCFoundations.CoherentNerve.Cones.reverseEquiv
+#print axioms GLCFoundations.CoherentNerve.Cones.flipped
+#print axioms GLCFoundations.CoherentNerve.Cones.rev_mono
+#print axioms GLCFoundations.CoherentNerve.Cones.Edges
+#print axioms GLCFoundations.CoherentNerve.Cones.edges
+#print axioms GLCFoundations.CoherentNerve.Cones.face_from
+#print axioms GLCFoundations.CoherentNerve.Cones.from_restrict
+#print axioms GLCFoundations.CoherentNerve.Cones.left
+#print axioms GLCFoundations.CoherentNerve.Cones.right
+#print axioms GLCFoundations.CoherentNerve.Cones.endpoints
+#print axioms GLCFoundations.CoherentNerve.Cones.legL
+#print axioms GLCFoundations.CoherentNerve.Cones.legR
+#print axioms GLCFoundations.CoherentNerve.Cones.meet
+#print axioms GLCFoundations.CoherentNerve.Cones.reflected_tip
+#print axioms GLCFoundations.CoherentNerve.Cones.assemble
+#print axioms GLCFoundations.CoherentNerve.Cones.glued_limit
+#print axioms GLCFoundations.CoherentNerve.Cones.Triangles.first
+#print axioms GLCFoundations.CoherentNerve.Cones.Triangles.second
+#print axioms GLCFoundations.CoherentNerve.Cones.Triangles.distinguish
+#print axioms GLCFoundations.CoherentNerve.Cones.Triangles.regression
+#print axioms GLCFoundations.CoherentNerve.Cones.Triangles.track_test
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -13128,6 +13604,166 @@ example : ∃ x : (ConeTrack.rightMaps ℚ C (⨁ StableSquare.Rational.pair lin
   exact ⟨x,e true,h⟩
 end StableSquareSmoke
 
+section CoconeAttachmentSmoke
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones Simplicial Opposite
+universe uJCo
+variable {P K S : SSet.{uJCo}} {m : ℕ}
+example (d : P ⟶ S) {f : (∂Δ[m] : SSet.{uJCo}) ⟶ K}
+    {i : K ⟶ P} {s : Δ[m] ⟶ P} (h : IsPushout f (∂Δ[m]).ι i s) :
+    IsPullback (restrict i (d := d) rfl) (restrict s (d := d) rfl)
+      (restrict f rfl) (restrict (∂Δ[m]).ι (boundary_eq h d)) :=
+  attach d m h
+
+example [SSet.Quasicategory S] (d : Δ[m] ⟶ S) :
+    CoherentNerve.Span.Under.RightInitial (lastCone d) ∧
+    (target d).app _ (lastCone d) =
+      S.map (SimplexCategory.const ⦋0⦌ ⦋m⦌ (Fin.last m)).op (SSet.yonedaEquiv d) :=
+  ⟨simplex_colimit d,lastCone_vertex d⟩
+
+open GLCFoundations.CoherentNerve.Cocones.Rational
+open GLCFoundations.Square.Rational (N coefficient)
+example : IsColimitVertex triangleDiagram (lastCone triangleDiagram) ∧
+    N.map (front 2 0).op (read (d := triangleDiagram) (n := 0) (lastCone triangleDiagram)) ∈
+      N.nonDegenerate 2 ∧ coefficient 1 = 1 := regression
+
+-- The two diagrams have identical boundary, but the chosen cocones disagree there.
+example : rim ≫ triangleDiagram = rim ≫ flat ∧
+    ¬ ∃ x : (under doubleDiagram) _⦋0⦌,
+      (restrict _ left_triangle).app _ x = lastCone triangleDiagram ∧
+      (restrict _ right_triangle).app _ x = lastCone flat :=
+  ⟨same_rim,fun ⟨x,l,r⟩ => incompatible x l r⟩
+
+example (x y : (under doubleDiagram) _⦋0⦌) :
+    let i := Limits.pushout.inl rim rim
+    let j := Limits.pushout.inr rim rim
+    let l := restrict i (d := doubleDiagram) rfl
+    let h := IsPushout.of_hasPushout rim rim
+    IsPullback (Maps.act l x y) (Maps.act (restrict j rfl) x y)
+      (Maps.act (restrict rim rfl) (l.app _ x) (l.app _ y))
+      (Maps.other (attach doubleDiagram 2 h) x y) :=
+  attach_maps doubleDiagram (IsPushout.of_hasPushout rim rim) x y
+end CoconeAttachmentSmoke
+
+section JoinLiftSmoke
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.CoherentNerve.Cocones.Lifting Simplicial Opposite
+open scoped SSet.modelCategoryQuillen
+universe uJLF
+variable {P K S : SSet.{uJLF}} {m : ℕ} [SSet.Quasicategory S]
+
+example (d : Δ[0] ⟶ S) : HasLiftingProperty (Λ[1,0]).ι (rim d) :=
+  BeforeLast.horn (n := 0) (i := 0) (before_last d) (by decide)
+
+example (d : P ⟶ S) {f : (∂Δ[m] : SSet.{uJLF}) ⟶ K}
+    {i : K ⟶ P} {s : Δ[m] ⟶ P} (h : IsPushout f (∂Δ[m]).ι i s)
+    (x y : (under d) _⦋0⦌) :
+    let l := restrict i (d := d) rfl
+    let b := Maps.other (attach d m h) x y
+    IsPullback (Maps.act l x y) (Maps.act (restrict s rfl) x y)
+      (Maps.act (restrict f rfl) (l.app _ x) (l.app _ y)) b ∧
+      HomotopicalAlgebra.Fibration b ∧ HomotopicalAlgebra.Fibration (Maps.act l x y) :=
+  mapping_square h d x y
+
+example : IsColimitVertex (duplicate Parallel.arrowDiagram) (glued Parallel.arrowDiagram) ∧
+    SSet.yonedaEquiv Parallel.arrowDiagram ∈ Square.Rational.N.nonDegenerate 1 :=
+  ⟨Parallel.parallel_colimit.1,Parallel.nonconstant⟩
+
+open GLCFoundations.CoherentNerve.Cocones.Rational
+example : SSet.Quasicategory (under doubleDiagram) ∧
+    ¬ ∃ x : (under doubleDiagram) _⦋0⦌,
+      (restrict _ left_triangle).app _ x = lastCone triangleDiagram ∧
+      (restrict _ right_triangle).app _ x = lastCone flat :=
+  Parallel.incompatible_choices
+
+-- The last outer horn lifts on right maps even for this pair of triangles.
+example (x y : (under doubleDiagram) _⦋0⦌) :
+    let i := Limits.pushout.inl Rational.rim Rational.rim
+    HasLiftingProperty (Λ[1,1]).ι (Maps.act (restrict i (d := doubleDiagram) rfl) x y) := by
+  letI : SSet.Quasicategory Square.Rational.N := mappingNerve_quasicategory ℚ
+  exact BeforeLast.right (attachment (IsPushout.of_hasPushout Rational.rim Rational.rim) doubleDiagram)
+    (n := 0) x y 1
+end JoinLiftSmoke
+
+section CoherentAssemblySmoke
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.CoherentNerve.Cocones.Assembly Simplicial Opposite
+universe uAC
+variable {P K L R S : SSet.{uAC}} {m : ℕ}
+
+example {x : S _⦋0⦌} (h : CoherentNerve.Span.Under.RightInitial x) :
+    Anchored x := anchored_of_initial h
+
+example [SSet.Quasicategory S] (d : P ⟶ S) :
+    SSet.Quasicategory (under d) ∧ Lifting.BeforeLast (target d) :=
+  ⟨under_quasi d,target_lifts d⟩
+
+example [SSet.Quasicategory S] (d : P ⟶ S)
+    {f : R ⟶ K} {g : R ⟶ L} {i : K ⟶ P} {j : L ⟶ P} [Mono g]
+    (h : IsPushout f g i j) (hs : Assembly.HasPushouts S)
+    (hx : Assembly.HasColimit (i ≫ d)) (hy : Assembly.HasColimit (j ≫ d))
+    (hb : Assembly.HasColimit (f ≫ i ≫ d)) :
+    ∃ z : (under d) _⦋0⦌, IsColimitVertex d z :=
+  pushout_colimit h d hs hx hy hb
+
+example [SSet.Quasicategory S] (d : P ⟶ S) {f : (∂Δ[m] : SSet.{uAC}) ⟶ K}
+    {i : K ⟶ P} {s : Δ[m] ⟶ P} (h : IsPushout f (∂Δ[m]).ι i s)
+    (hs : Assembly.HasPushouts S) (hx : Assembly.HasColimit (i ≫ d))
+    (hb : Assembly.HasColimit (f ≫ i ≫ d)) :
+    ∃ z : (under d) _⦋0⦌, CoherentNerve.Span.Under.RightInitial z :=
+  attach_colimit d hs h hx hb
+
+example (k : Type uAC) [Field k] {T : SSet.{uAC+1}} (d : T ⟶ Square.FieldNerve k)
+    (h : Finite (Σ n, T.nonDegenerate n)) :
+    ∃ z : (under d) _⦋0⦌, IsColimitVertex d z := field_colimit k d h
+
+open GLCFoundations.CoherentNerve.Cocones.Rational
+example : Assembly.HasColimit doubleDiagram ∧
+    SSet.yonedaEquiv Triangles.firstPiece ∈ Square.Rational.N.nonDegenerate 2 ∧
+    Square.Rational.coefficient 1 = 1 ∧
+    ¬ ∃ z : (under doubleDiagram) _⦋0⦌,
+      (restrict _ left_triangle).app _ z = lastCone triangleDiagram ∧
+      (restrict _ right_triangle).app _ z = lastCone flat := Triangles.regression
+end CoherentAssemblySmoke
+
+section DualLimitSmoke
+open GLCFoundations GLCFoundations.CoherentNerve Simplicial Opposite
+universe uDL
+variable {P K L R S : SSet.{uDL}}
+
+example (d : P ⟶ S) (x : (Cones.over d) _⦋0⦌) :
+    Cones.IsLimitVertex d x ↔
+      Cocones.IsColimitVertex (Cones.revMap d) (Cones.toCocone x) :=
+  Cones.limit_iff d x
+
+example [SSet.Quasicategory S] (d : P ⟶ S)
+    {f : R ⟶ K} {g : R ⟶ L} {i : K ⟶ P} {j : L ⟶ P} [Mono g]
+    (h : IsPushout f g i j) (hs : Cones.HasPullbacks S)
+    (hx : Cones.HasLimit (i ≫ d)) (hy : Cones.HasLimit (j ≫ d))
+    (hb : Cones.HasLimit (f ≫ i ≫ d)) :
+    ∃ z : (Cones.over d) _⦋0⦌, Square.IsFinalVertex z :=
+  Cones.glued_limit (h := h) hs hx hy hb
+
+example (k : Type uDL) [Field k] {T : SSet.{uDL+1}} (d : T ⟶ Square.FieldNerve k)
+    (h : Finite (Σ n, T.nonDegenerate n)) :
+    ∃ z : (Cones.over d) _⦋0⦌, Cones.IsLimitVertex d z ∧
+      ∀ y, Reflection.contracts (Reflection.incoming y z) := by
+  obtain ⟨z,hz⟩ := Cones.field_limit k d h
+  exact ⟨z,hz,hz.2⟩
+
+example {z : S _⦋0⦌} (h : StableSquare.Criterion S z) :
+    Cones.FiniteCriterion S z := Cones.upgrade h
+
+open GLCFoundations.CoherentNerve.Cocones.Rational
+example : ∃ z : Cones.Data doubleDiagram 0, Cones.IsLimitVertex doubleDiagram z ∧
+    (∀ y : (Cones.over doubleDiagram) _⦋0⦌, Reflection.contracts (Reflection.incoming y z)) ∧
+    z.cells 2 Cones.Triangles.first ≠ z.cells 2 Cones.Triangles.second :=
+  Cones.Triangles.regression.1
+
+open GLCFoundations.SquareTotal.Rational (square value)
+example : value 1 2 = -1 ∧ Square.IsPushout (Cones.flipSquare (square 1 2)) ∧
+    ¬ Square.IsPushout (Cones.flipSquare (square 1 1)) := Cones.Triangles.track_test.2.2
+end DualLimitSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -19000,6 +19636,478 @@ expected = {
     "GLCFoundations.StableSquare.Rational.detected",
     "GLCFoundations.StableSquare.Rational.product_test",
     "GLCFoundations.StableSquare.Rational.coproduct_test",
+    "GLCFoundations.CoherentNerve.Cocones.block",
+    "GLCFoundations.CoherentNerve.Cocones.Idx",
+    "GLCFoundations.CoherentNerve.Cocones.val",
+    "GLCFoundations.CoherentNerve.Cocones.front",
+    "GLCFoundations.CoherentNerve.Cocones.back",
+    "GLCFoundations.CoherentNerve.Cocones.blocks",
+    "GLCFoundations.CoherentNerve.Cocones.separated",
+    "GLCFoundations.CoherentNerve.Cocones.casesMap",
+    "GLCFoundations.CoherentNerve.Cocones.cases_front",
+    "GLCFoundations.CoherentNerve.Cocones.cases_back",
+    "GLCFoundations.CoherentNerve.Cocones.both",
+    "GLCFoundations.CoherentNerve.Cocones.both_front",
+    "GLCFoundations.CoherentNerve.Cocones.both_back",
+    "GLCFoundations.CoherentNerve.Cocones.front_both",
+    "GLCFoundations.CoherentNerve.Cocones.back_both",
+    "GLCFoundations.CoherentNerve.Cocones.both_id",
+    "GLCFoundations.CoherentNerve.Cocones.both_comp",
+    "GLCFoundations.CoherentNerve.Cocones.mixed",
+    "GLCFoundations.CoherentNerve.Cocones.diagram",
+    "GLCFoundations.CoherentNerve.Cocones.const",
+    "GLCFoundations.CoherentNerve.Cocones.fixed",
+    "GLCFoundations.CoherentNerve.Cocones.apex",
+    "GLCFoundations.CoherentNerve.Cocones.reindex",
+    "GLCFoundations.CoherentNerve.Cocones.reindex_id",
+    "GLCFoundations.CoherentNerve.Cocones.reindex_comp",
+    "GLCFoundations.CoherentNerve.Cocones.ConeData",
+    "GLCFoundations.CoherentNerve.Cocones.ConeData.pull",
+    "GLCFoundations.CoherentNerve.Cocones.under",
+    "GLCFoundations.CoherentNerve.Cocones.target",
+    "GLCFoundations.CoherentNerve.Cocones.restrict",
+    "GLCFoundations.CoherentNerve.Cocones.restrict_target",
+    "GLCFoundations.CoherentNerve.Cocones.boundary_eq",
+    "GLCFoundations.CoherentNerve.Cocones.restrictions",
+    "GLCFoundations.CoherentNerve.Cocones.glue",
+    "GLCFoundations.CoherentNerve.Cocones.descend",
+    "GLCFoundations.CoherentNerve.Cocones.descend_left",
+    "GLCFoundations.CoherentNerve.Cocones.descend_right",
+    "GLCFoundations.CoherentNerve.Cocones.descend_unique",
+    "GLCFoundations.CoherentNerve.Cocones.pullback",
+    "GLCFoundations.CoherentNerve.Cocones.attach",
+    "GLCFoundations.CoherentNerve.Cocones.free",
+    "GLCFoundations.CoherentNerve.Cocones.read",
+    "GLCFoundations.CoherentNerve.Cocones.read_base",
+    "GLCFoundations.CoherentNerve.Cocones.read_tip",
+    "GLCFoundations.CoherentNerve.Cocones.read_inj",
+    "GLCFoundations.CoherentNerve.Cocones.read_pull",
+    "GLCFoundations.CoherentNerve.Cocones.evaluate",
+    "GLCFoundations.CoherentNerve.Cocones.pack",
+    "GLCFoundations.CoherentNerve.Cocones.read_pack",
+    "GLCFoundations.CoherentNerve.Cocones.both_zero",
+    "GLCFoundations.CoherentNerve.Cocones.both_succ",
+    "GLCFoundations.CoherentNerve.Cocones.free_quasi",
+    "GLCFoundations.CoherentNerve.Cocones.simplex_quasi",
+    "GLCFoundations.CoherentNerve.Cocones.crush",
+    "GLCFoundations.CoherentNerve.Cocones.front_crush",
+    "GLCFoundations.CoherentNerve.Cocones.back_crush",
+    "GLCFoundations.CoherentNerve.Cocones.both_crush",
+    "GLCFoundations.CoherentNerve.Cocones.Time",
+    "GLCFoundations.CoherentNerve.Cocones.instant",
+    "GLCFoundations.CoherentNerve.Cocones.timed",
+    "GLCFoundations.CoherentNerve.Cocones.slide",
+    "GLCFoundations.CoherentNerve.Cocones.front_slide",
+    "GLCFoundations.CoherentNerve.Cocones.slide_back",
+    "GLCFoundations.CoherentNerve.Cocones.slide_natural",
+    "GLCFoundations.CoherentNerve.Cocones.slide_crush",
+    "GLCFoundations.CoherentNerve.Cocones.slide_start",
+    "GLCFoundations.CoherentNerve.Cocones.slide_end",
+    "GLCFoundations.CoherentNerve.Cocones.down",
+    "GLCFoundations.CoherentNerve.Cocones.clock",
+    "GLCFoundations.CoherentNerve.Cocones.clock_old",
+    "GLCFoundations.CoherentNerve.Cocones.clock_last",
+    "GLCFoundations.CoherentNerve.Cocones.clock_initial",
+    "GLCFoundations.CoherentNerve.Cocones.clock_tip",
+    "GLCFoundations.CoherentNerve.Cocones.clock_end",
+    "GLCFoundations.CoherentNerve.Cocones.clock_extend",
+    "GLCFoundations.CoherentNerve.Cocones.erase",
+    "GLCFoundations.CoherentNerve.Cocones.lastCone",
+    "GLCFoundations.CoherentNerve.Cocones.lastCone_read",
+    "GLCFoundations.CoherentNerve.Cocones.lastCone_vertex",
+    "GLCFoundations.CoherentNerve.Cocones.sweep",
+    "GLCFoundations.CoherentNerve.Cocones.read_sweep",
+    "GLCFoundations.CoherentNerve.Cocones.sweep_pull",
+    "GLCFoundations.CoherentNerve.Cocones.sweep_end",
+    "GLCFoundations.CoherentNerve.Cocones.sweep_start",
+    "GLCFoundations.CoherentNerve.Cocones.sweep_fixed",
+    "GLCFoundations.CoherentNerve.Cocones.sweep_erase",
+    "GLCFoundations.CoherentNerve.Cocones.out",
+    "GLCFoundations.CoherentNerve.Cocones.move",
+    "GLCFoundations.CoherentNerve.Cocones.centerAt",
+    "GLCFoundations.CoherentNerve.Cocones.move_zero",
+    "GLCFoundations.CoherentNerve.Cocones.move_one",
+    "GLCFoundations.CoherentNerve.Cocones.move_pull",
+    "GLCFoundations.CoherentNerve.Cocones.cylinder",
+    "GLCFoundations.CoherentNerve.Cocones.center",
+    "GLCFoundations.CoherentNerve.Cocones.out_contractible",
+    "GLCFoundations.CoherentNerve.Cocones.IsColimitVertex",
+    "GLCFoundations.CoherentNerve.Cocones.simplex_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.ext",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.assemble",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.act",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.agree",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.other",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.join",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.unique",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.lift",
+    "GLCFoundations.CoherentNerve.Cocones.Maps.pullback",
+    "GLCFoundations.CoherentNerve.Cocones.attach_maps",
+    "GLCFoundations.CoherentNerve.Cocones.degenerate_path",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.triangleDiagram",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.genuine",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.tip_is_cone",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.regression",
+    "GLCFoundations.CoherentNerve.Cocones.recover_triangle",
+    "GLCFoundations.CoherentNerve.Cocones.face_eval",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.rim",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.flat",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.same_rim",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.distinct",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.doubleDiagram",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.left_triangle",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.right_triangle",
+    "GLCFoundations.CoherentNerve.Cocones.Rational.incompatible",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Facet",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.Omits",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.Meets",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.Meets.symm",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.std",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.normal",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.intersection",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Facet.fill",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Kept",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Horn",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Horn.ofMap",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Horn.map",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Horn.Matches",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.lift_horn",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast.horn",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast.source",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.mono_both",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.mono_back",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.separate_pair",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.front_inj",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.back_inj",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.joined",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.parameter",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.parameter_omits",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.parameter_ordered",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.parameter_meet",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.leading",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.leading_omits",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.leading_ordered",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.leading_meet",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.read_face",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.cross",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.emptyFace",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.empty_cross",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.rim",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.pack_horn",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.empty_ext",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.rim_ext",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.before_last",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.restriction_lift",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.extend_face",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.initial_face",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.right_face",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.right_last",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.extra",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.extra_old",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.extra_last",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.append",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.append_match",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.append_recover",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast.right",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.BeforeLast.kan",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.base_change",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.rim_fibration",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.along_boundary",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.attachment",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.attachment_quasi",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.attachment_fibration",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.mapping_square",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.nextPt",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.first_or_next",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.next_ne",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.next_act",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.shrink",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.shrink_next",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.next_flags",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.next_value",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.first_ext",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.skip_zero",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Rigid",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.rigid_of_first",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.bd",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.doubled",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.fold",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.duplicate",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.left_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.right_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.fold_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.proj",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.sectionMap",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.section_proj",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.agree",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.doubleIso",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.glued",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.double_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.arrowDiagram",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.forced",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.nonconstant",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.parallel_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Lifting.Parallel.incompatible_choices",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adj",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.Matches",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.map",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.project",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.relative_fan",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.lift_edge",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.source",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.Based",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.cone",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.cone_matches",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.src",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.source_zero",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.source_map",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.source_tail",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.first_edge",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.source_drop",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.source_diag",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Anchored",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.openFront",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.lift_front",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.lift_second",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.f",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.g",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.apexes",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.Witness",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.source_pull",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.edge_pull",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.Witness.pull",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.bridge",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.old",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.new",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.low",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.high",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.same_tail",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.common",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.toGlued",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.old_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.new_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.toSpan",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.apex_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.one_horn",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.zero_horn",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.Lifts",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.span_point",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.old_based",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.new_based",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.low_based",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.high_based",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.low_match",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.high_match",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.diag_match",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.witness",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.span_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.Anchors",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.triangle",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.glued_point",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.wing",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.glued_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.covers_edge",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.lastFaces",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.last_old",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.last_fixed",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.target_zero",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.start_zero",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.lastShell",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.right",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.partPreorder",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.val_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.wall",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.solve",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.Solves",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.add",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.upper",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.extend",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Part.section_of_solves",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.solves",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.section_exists",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.cylinder",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.up",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.down",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.transfer",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Frame.initial",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.choices",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.forget",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.select",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.ofChoice",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.choose_face",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.ofCone",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.rim_lift",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.solves",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.target_lifts",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.under_quasi",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Over",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Extends",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.constant",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.point_map",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.point_zero",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Extends.point",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.extends_shrinks",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.box",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.vertical",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.correct",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Slice",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.left_of_before",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.sliced",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.sliced_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.baseSpace",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Base",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.fst",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.snd",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.compare",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.compare_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Lead.faces",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Lead.prepend",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Lead.recover",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.out_before",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.compare_before",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Covers.extends_at",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.snd_extends",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.step",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.last",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.last_map",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.last_tail",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.last_base",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.start",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.start_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.rest",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.opposite_face",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.recover",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.base",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.rest_matches",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.boundary_at_last",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Shell.reverseFaces",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.opposite_end",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.anchored_of_initial",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Target.relative",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.restrict_lifts",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.comparisons",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.frame",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.same_source",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.lifts",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.anchors",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Comparisons.assemble",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.HasPushouts",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.HasColimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.pushout_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.attach_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.old",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.cell",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.wall",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.cover",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.value",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.left",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.right",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.desc",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Adjoin.pushout",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.colimit_of_iso",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.emptyIso",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.backToStage",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.fullIso",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Through",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.complete",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.rimFun",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.rim_finite",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.rim_inj",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.rim_bound",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.attach_list",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.stage",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.finite_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.boundary_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.field_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Triangles.firstPiece",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Triangles.secondPiece",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Triangles.tracks",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Triangles.regression",
+    "GLCFoundations.CoherentNerve.Cones.revMap",
+    "GLCFoundations.CoherentNerve.Cones.reversal",
+    "GLCFoundations.CoherentNerve.Cones.double",
+    "GLCFoundations.CoherentNerve.Cones.turn_epi",
+    "GLCFoundations.CoherentNerve.Cones.degenerate_iff",
+    "GLCFoundations.CoherentNerve.Cones.nondegenerate_iff",
+    "GLCFoundations.CoherentNerve.Cones.nondegenerateEquiv",
+    "GLCFoundations.CoherentNerve.Cones.finite_reverse",
+    "GLCFoundations.CoherentNerve.Cones.quasi_iso",
+    "GLCFoundations.CoherentNerve.Cones.initial_of_iso",
+    "GLCFoundations.CoherentNerve.Cones.initial_iff",
+    "GLCFoundations.CoherentNerve.Cones.flipSquare",
+    "GLCFoundations.CoherentNerve.Cones.turn_zero",
+    "GLCFoundations.CoherentNerve.Cones.turn_one",
+    "GLCFoundations.CoherentNerve.Cones.flip_low",
+    "GLCFoundations.CoherentNerve.Cones.flip_high",
+    "GLCFoundations.CoherentNerve.Cones.flip_starts",
+    "GLCFoundations.CoherentNerve.Cones.flip_vertex",
+    "GLCFoundations.CoherentNerve.Cones.flip_pushout",
+    "GLCFoundations.CoherentNerve.Cones.HasPullbacks",
+    "GLCFoundations.CoherentNerve.Cones.opposite_pushouts",
+    "GLCFoundations.CoherentNerve.Cones.exchange",
+    "GLCFoundations.CoherentNerve.Cones.exchange_inv",
+    "GLCFoundations.CoherentNerve.Cones.turn_exchange",
+    "GLCFoundations.CoherentNerve.Cones.front_exchange",
+    "GLCFoundations.CoherentNerve.Cones.back_exchange",
+    "GLCFoundations.CoherentNerve.Cones.both_exchange",
+    "GLCFoundations.CoherentNerve.Cones.Data",
+    "GLCFoundations.CoherentNerve.Cones.Data.pull",
+    "GLCFoundations.CoherentNerve.Cones.over",
+    "GLCFoundations.CoherentNerve.Cones.source",
+    "GLCFoundations.CoherentNerve.Cones.restrict",
+    "GLCFoundations.CoherentNerve.Cones.restrict_source",
+    "GLCFoundations.CoherentNerve.Cones.IsLimitVertex",
+    "GLCFoundations.CoherentNerve.Cones.HasLimit",
+    "GLCFoundations.CoherentNerve.Cones.turn_front",
+    "GLCFoundations.CoherentNerve.Cones.turn_back",
+    "GLCFoundations.CoherentNerve.Cones.turn_both",
+    "GLCFoundations.CoherentNerve.Cones.toCocone",
+    "GLCFoundations.CoherentNerve.Cones.fromCocone",
+    "GLCFoundations.CoherentNerve.Cones.restore",
+    "GLCFoundations.CoherentNerve.Cones.restore_rev",
+    "GLCFoundations.CoherentNerve.Cones.compare_pull",
+    "GLCFoundations.CoherentNerve.Cones.comparison",
+    "GLCFoundations.CoherentNerve.Cones.comparison_source",
+    "GLCFoundations.CoherentNerve.Cones.comparison_restrict",
+    "GLCFoundations.CoherentNerve.Cones.over_quasi",
+    "GLCFoundations.CoherentNerve.Cones.incomingIso",
+    "GLCFoundations.CoherentNerve.Cones.limit_iff",
+    "GLCFoundations.CoherentNerve.Cones.has_limit_iff",
+    "GLCFoundations.CoherentNerve.Cones.finite_limit",
+    "GLCFoundations.CoherentNerve.Cones.field_limit",
+    "GLCFoundations.CoherentNerve.Cones.FiniteCriterion",
+    "GLCFoundations.CoherentNerve.Cones.upgrade",
+    "GLCFoundations.CoherentNerve.Cones.field_criterion",
+    "GLCFoundations.CoherentNerve.Cones.either_side",
+    "GLCFoundations.CoherentNerve.Cones.image_bound",
+    "GLCFoundations.CoherentNerve.Cones.shape_finite",
+    "GLCFoundations.CoherentNerve.Cones.reverseEquiv",
+    "GLCFoundations.CoherentNerve.Cones.flipped",
+    "GLCFoundations.CoherentNerve.Cones.rev_mono",
+    "GLCFoundations.CoherentNerve.Cones.Edges",
+    "GLCFoundations.CoherentNerve.Cones.edges",
+    "GLCFoundations.CoherentNerve.Cones.face_from",
+    "GLCFoundations.CoherentNerve.Cones.from_restrict",
+    "GLCFoundations.CoherentNerve.Cones.left",
+    "GLCFoundations.CoherentNerve.Cones.right",
+    "GLCFoundations.CoherentNerve.Cones.endpoints",
+    "GLCFoundations.CoherentNerve.Cones.legL",
+    "GLCFoundations.CoherentNerve.Cones.legR",
+    "GLCFoundations.CoherentNerve.Cones.meet",
+    "GLCFoundations.CoherentNerve.Cones.reflected_tip",
+    "GLCFoundations.CoherentNerve.Cones.assemble",
+    "GLCFoundations.CoherentNerve.Cones.glued_limit",
+    "GLCFoundations.CoherentNerve.Cones.Triangles.first",
+    "GLCFoundations.CoherentNerve.Cones.Triangles.second",
+    "GLCFoundations.CoherentNerve.Cones.Triangles.distinguish",
+    "GLCFoundations.CoherentNerve.Cones.Triangles.regression",
+    "GLCFoundations.CoherentNerve.Cones.Triangles.track_test",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
