@@ -5,7 +5,8 @@ import GLCOperatorOverlap
 
 The pullback of the boundary maps imposes equality on the intersection.
 After evaluation on an open inside either chart the other boundary is
-invertible, so projection recovers the operator module on the chosen chart.
+invertible, so projection recovers the operator module on the chosen chart. The overlap isomorphism is
+a parameter, defaulting to untwisted inversion.
 -/
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
@@ -51,34 +52,49 @@ def zeroBoundary : (push j₀).obj (level k n) ⟶ (push ι₀).obj ((pull p₀)
 
 variable [CharZero k]
 
-def infinityBoundary : (push j₁).obj (level k n) ⟶ (push ι₀).obj ((pull p₀).obj (level k n)) :=
-  boundary j₁ p₁ ι₀ (intersection k).w.symm (level k n) ((pull p₀).obj (level k n)) (inversionIso k n).hom
+def infinityBoundary
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    (push j₁).obj (level k n) ⟶ (push ι₀).obj ((pull p₀).obj (level k n)) :=
+  boundary j₁ p₁ ι₀ (intersection k).w.symm (level k n) ((pull p₀).obj (level k n)) e.hom
 
 /-- Matching pairs in the category of sheaves of modules on the glued scheme. -/
-def projectiveLevel : (Y₀).Modules := pullback (zeroBoundary k n) (infinityBoundary k n)
+def projectiveLevel
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    (Y₀).Modules :=
+  pullback (zeroBoundary k n) (infinityBoundary k n e)
 
-def zeroProjection : projectiveLevel k n ⟶ (push j₀).obj (level k n) :=
-  pullback.fst (zeroBoundary k n) (infinityBoundary k n)
+def zeroProjection
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    projectiveLevel k n e ⟶ (push j₀).obj (level k n) :=
+  pullback.fst (zeroBoundary k n) (infinityBoundary k n e)
 
-def infinityProjection : projectiveLevel k n ⟶ (push j₁).obj (level k n) :=
-  pullback.snd (zeroBoundary k n) (infinityBoundary k n)
+def infinityProjection
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    projectiveLevel k n e ⟶ (push j₁).obj (level k n) :=
+  pullback.snd (zeroBoundary k n) (infinityBoundary k n e)
 
-theorem matching : IsPullback (zeroProjection k n) (infinityProjection k n)
-    (zeroBoundary k n) (infinityBoundary k n) := IsPullback.of_hasPullback _ _
+theorem matching
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    IsPullback (zeroProjection k n e) (infinityProjection k n e)
+    (zeroBoundary k n) (infinityBoundary k n e) := IsPullback.of_hasPullback _ _
 
-theorem zeroProjection_bijective (U : (Y₀).Opens) (hu : U ≤ (j₀).opensRange) :
-    Function.Bijective ((zeroProjection k n).val.app (op U)) := by
+theorem zeroProjection_bijective
+    (U : (Y₀).Opens) (hu : U ≤ (j₀).opensRange)
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    Function.Bijective ((zeroProjection k n e).val.app (op U)) := by
   have hr : (p₁).opensRange = j₁ ⁻¹ᵁ (j₀).opensRange :=
     (Scheme.Hom.opensRange_comp_of_isIso (overlapIso k).hom (pullback.snd j₀ j₁)).trans
       (IsOpenImmersion.opensRange_pullback_snd_of_left j₀ j₁)
   let F := SheafOfModules.evaluation.{u} (Y₀).ringCatSheaf (op U) ⋙ forget _
-  letI : IsIso (F.map (infinityBoundary k n)) := (isIso_iff_bijective _).mpr
-    (boundary_bijective k n j₁ p₁ ι₀ (intersection k).w.symm (inversionIso k n) U
+  letI : IsIso (F.map (infinityBoundary k n e)) := (isIso_iff_bijective _).mpr
+    (boundary_bijective k n j₁ p₁ ι₀ (intersection k).w.symm e U
       (((j₁).preimage_le_preimage_of_le hu).trans hr.ge))
-  exact (isIso_iff_bijective _).mp (((matching k n).map F).isIso_fst_of_isIso)
+  exact (isIso_iff_bijective _).mp (((matching k n e).map F).isIso_fst_of_isIso)
 
-theorem infinityProjection_bijective (U : (Y₀).Opens) (hu : U ≤ (j₁).opensRange) :
-    Function.Bijective ((infinityProjection k n).val.app (op U)) := by
+theorem infinityProjection_bijective
+    (U : (Y₀).Opens) (hu : U ≤ (j₁).opensRange)
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    Function.Bijective ((infinityProjection k n e).val.app (op U)) := by
   have hr : (p₀).opensRange = j₀ ⁻¹ᵁ (j₁).opensRange :=
     (Scheme.Hom.opensRange_comp_of_isIso (overlapIso k).hom (pullback.fst j₀ j₁)).trans
       (IsOpenImmersion.opensRange_pullback_fst_of_right j₁ j₀)
@@ -86,33 +102,38 @@ theorem infinityProjection_bijective (U : (Y₀).Opens) (hu : U ≤ (j₁).opens
   letI : IsIso (F.map (zeroBoundary k n)) := (isIso_iff_bijective _).mpr
     (boundary_bijective k n j₀ p₀ ι₀ rfl (Iso.refl ((pull p₀).obj (level k n))) U
       (((j₀).preimage_le_preimage_of_le hu).trans hr.ge))
-  exact (isIso_iff_bijective _).mp (((matching k n).map F).isIso_snd_of_isIso)
+  exact (isIso_iff_bijective _).mp (((matching k n e).map F).isIso_snd_of_isIso)
 
-def zeroChart : (pull j₀).obj (projectiveLevel k n) ≅ level k n :=
-  haveI := GLCOpenModuleCriterion.isIso_adjoint j₀ (zeroProjection k n)
-    (zeroProjection_bijective k n)
-  asIso (((schemeAdj j₀).homEquiv _ _).symm (zeroProjection k n))
+def zeroChart
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    (pull j₀).obj (projectiveLevel k n e) ≅ level k n :=
+  haveI := GLCOpenModuleCriterion.isIso_adjoint j₀ (zeroProjection k n e)
+    (fun U h => zeroProjection_bijective k n U h e)
+  asIso (((schemeAdj j₀).homEquiv _ _).symm (zeroProjection k n e))
 
-def infinityChart : (pull j₁).obj (projectiveLevel k n) ≅ level k n :=
-  haveI := GLCOpenModuleCriterion.isIso_adjoint j₁ (infinityProjection k n)
-    (infinityProjection_bijective k n)
-  asIso (((schemeAdj j₁).homEquiv _ _).symm (infinityProjection k n))
+def infinityChart
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    (pull j₁).obj (projectiveLevel k n e) ≅ level k n :=
+  haveI := GLCOpenModuleCriterion.isIso_adjoint j₁ (infinityProjection k n e)
+    (fun U h => infinityProjection_bijective k n U h e)
+  asIso (((schemeAdj j₁).homEquiv _ _).symm (infinityProjection k n e))
 
-/-- Comparing the chart identifications recovers exactly the conjugation map. -/
-theorem projective_transition :
-    (onOverlap j₁ p₁ ι₀ (intersection k).w.symm (infinityChart k n)).inv ≫
-      (onOverlap j₀ p₀ ι₀ rfl (zeroChart k n)).hom = (inversionIso k n).hom := by
+/-- Comparing the chart identifications recovers the supplied overlap map. -/
+theorem projective_transition
+    (e : (pull p₁).obj (level k n) ≅ (pull p₀).obj (level k n) := inversionIso k n) :
+    (onOverlap j₁ p₁ ι₀ (intersection k).w.symm (infinityChart k n e)).inv ≫
+      (onOverlap j₀ p₀ ι₀ rfl (zeroChart k n e)).hom = e.hom := by
   rw [Iso.inv_comp_eq]
   apply ((schemeAdj ι₀).homEquiv _ _).injective
-  have h := onOverlap_adjoint j₀ p₀ ι₀ rfl (zeroChart k n) (𝟙 ((pull p₀).obj (level k n)))
+  have h := onOverlap_adjoint j₀ p₀ ι₀ rfl (zeroChart k n e) (𝟙 ((pull p₀).obj (level k n)))
   rw [Category.comp_id] at h
   rw [h, onOverlap_adjoint]
-  have hz : (schemeAdj j₀).homEquiv _ _ (zeroChart k n).hom = zeroProjection k n :=
+  have hz : (schemeAdj j₀).homEquiv _ _ (zeroChart k n e).hom = zeroProjection k n e :=
     Equiv.apply_symm_apply _ _
-  have hi : (schemeAdj j₁).homEquiv _ _ (infinityChart k n).hom = infinityProjection k n :=
+  have hi : (schemeAdj j₁).homEquiv _ _ (infinityChart k n e).hom = infinityProjection k n e :=
     Equiv.apply_symm_apply _ _
   rw [hz, hi]
-  exact (matching k n).w
+  exact (matching k n e).w
 
 end
 end GLCOperatorSheaf

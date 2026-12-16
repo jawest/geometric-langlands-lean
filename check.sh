@@ -115,6 +115,10 @@ import GLCOperatorSections
 import GLCOperatorPullback
 import GLCOperatorGluing
 import GLCOperatorLaurent
+import GLCOperatorHalfDensity
+import GLCOperatorTransposeSheaf
+import GLCOperatorAntiIso
+import GLCOperatorModuleChart
 import GLCAmitsurConnection
 import GLCAmitsurCommutator
 import GLCAmitsurHorizontalCategory
@@ -2006,6 +2010,234 @@ set_option warningAsError true
 #print axioms GLCOperatorSheaf.zeroChart
 #print axioms GLCOperatorSheaf.infinityChart
 #print axioms GLCOperatorSheaf.projective_transition
+#print axioms GLCLaurent.deriv_T
+#print axioms GLCLaurent.resPair
+#print axioms GLCLaurent.resPair_symm
+#print axioms GLCLaurent.resPair_T
+#print axioms GLCLaurent.resPair_ext
+#print axioms GLCLaurent.residue_deriv
+#print axioms GLCLaurent.Adjoint
+#print axioms GLCLaurent.adjoint_unique
+#print axioms GLCLaurent.adjoint_symm
+#print axioms GLCLaurent.adjoint_mult
+#print axioms GLCLaurent.adjoint_deriv
+#print axioms GLCLaurent.adjoint_add
+#print axioms GLCLaurent.adjoint_mul
+#print axioms GLCLaurent.adjoint_term
+#print axioms GLCLaurent.adjoint_expansion
+#print axioms GLCLaurent.adjoint_exists_of_order
+#print axioms GLCLaurent.adjoint_exists
+#print axioms GLCLaurent.formalTranspose
+#print axioms GLCLaurent.formalTranspose_spec
+#print axioms GLCLaurent.formalTranspose_twice
+#print axioms GLCLaurent.formalTranspose_order
+#print axioms GLCLaurent.formalTranspose_mul
+#print axioms GLCLaurent.transposeEquiv
+#print axioms GLCLaurent.switch
+#print axioms GLCLaurent.switch_apply
+#print axioms GLCLaurent.switch_twice
+#print axioms GLCLaurent.switch_transition
+#print axioms GLCLaurent.switch_change
+#print axioms GLCLaurent.switch_resPair
+#print axioms GLCLaurent.resPair_cech
+#print axioms GLCLaurent.twistConj
+#print axioms GLCLaurent.twistConj_apply
+#print axioms GLCLaurent.twistConj_twice
+#print axioms GLCLaurent.twistConj_eq
+#print axioms GLCLaurent.twistConj_order
+#print axioms GLCLaurent.twistConj_deriv
+#print axioms GLCLaurent.adjoint_twistConj
+#print axioms GLCLaurent.twistChange
+#print axioms GLCLaurent.twistChange_val
+#print axioms GLCLaurent.twistChange_order
+#print axioms GLCLaurent.formalTranspose_twist
+#print axioms GLCLaurent.formalTranspose_matching
+#print axioms GLCLaurent.formalTranspose_half
+#print axioms GLCLaurent.adjoint_polynomial
+#print axioms GLCLaurent.chartTranspose
+#print axioms GLCLaurent.restrict_chartTranspose
+#print axioms GLCLaurent.chartTranspose_twice
+#print axioms GLCLaurent.chartTranspose_mul
+#print axioms GLCLaurent.chartTranspose_matching
+#print axioms GLCLaurent.chartTranspose_half
+#print axioms GLCOperatorSheaf.gauge
+#print axioms GLCOperatorSheaf.gauge_operator
+#print axioms GLCOperatorSheaf.gauge_apply
+#print axioms GLCOperatorSheaf.gauge_inverse
+#print axioms GLCOperatorSheaf.gauge_add
+#print axioms GLCOperatorSheaf.gauge_smul
+#print axioms GLCOperatorSheaf.gauge_raise
+#print axioms GLCOperatorSheaf.gauge_compose
+#print axioms GLCOperatorSheaf.gauge_res
+#print axioms GLCOperatorSheaf.chartSection_res
+#print axioms GLCOperatorSheaf.chartSection_smul
+#print axioms GLCOperatorSheaf.chartSection_add
+#print axioms GLCOperatorSheaf.chartScalar
+#print axioms GLCOperatorSheaf.chartScalar_res
+#print axioms GLCOperatorSheaf.chartScalar_inv
+#print axioms GLCOperatorSheaf.gaugeOn
+#print axioms GLCOperatorSheaf.gaugeOn_read
+#print axioms GLCOperatorSheaf.gaugeOn_inverse
+#print axioms GLCOperatorSheaf.gaugeLinear
+#print axioms GLCOperatorSheaf.gaugeOn_res
+#print axioms GLCOperatorSheaf.gaugeIso
+#print axioms GLCOperatorSheaf.gaugeOn_compose
+#print axioms GLCOperatorSheaf.gaugeOn_raise
+#print axioms GLCOperatorSheaf.gaugeIso_inclusion
+#print axioms GLCOperatorSheaf.readLaurent_gauge
+#print axioms GLCOperatorSheaf.chartScalar_top
+#print axioms GLCOperatorSheaf.zeroLaurent_power
+#print axioms GLCOperatorSheaf.twistedIso
+#print axioms GLCOperatorSheaf.twistedIso_app
+#print axioms GLCOperatorSheaf.twistedIso_res
+#print axioms GLCOperatorSheaf.twistedIso_compose
+#print axioms GLCOperatorSheaf.twistedIso_inclusion
+#print axioms GLCOperatorSheaf.twistedIso_laurent
+#print axioms GLCOperatorSheaf.infinityDerivative
+#print axioms GLCOperatorSheaf.twistedIso_deriv
+#print axioms GLCOperatorSheaf.twistedLevel
+#print axioms GLCOperatorSheaf.twistedZero
+#print axioms GLCOperatorSheaf.twistedInfinity
+#print axioms GLCOperatorSheaf.twisted_transition
+#print axioms GLCOperatorSheaf.twistedInclusion
+#print axioms GLCOperatorSheaf.twistedInclusion_zero
+#print axioms GLCOperatorSheaf.twistedInclusion_infinity
+#print axioms GLCPrincipal.reverseAt
+#print axioms GLCPrincipal.reverseAt_term
+#print axioms GLCPrincipal.reverseAt_order
+#print axioms GLCPrincipal.reverseAt_raise
+#print axioms GLCPrincipal.reverseAt_mult
+#print axioms GLCPrincipal.reverseAt_deriv
+#print axioms GLCPrincipal.reverseAt_mul
+#print axioms GLCPrincipal.reverseAt_twice
+#print axioms GLCPrincipal.reverseAt_map
+#print axioms GLCOperatorSheaf.localTranspose
+#print axioms GLCOperatorSheaf.localTranspose_operator
+#print axioms GLCOperatorSheaf.localTranspose_twice
+#print axioms GLCOperatorSheaf.localTranspose_raise
+#print axioms GLCOperatorSheaf.localTranspose_compose
+#print axioms GLCOperatorSheaf.localTranspose_res
+#print axioms GLCOperatorSheaf.conjugation_deriv
+#print axioms GLCOperatorSheaf.reverseAt_adjoint
+#print axioms GLCOperatorSheaf.pullTranspose
+#print axioms GLCOperatorSheaf.pullTranspose_read
+#print axioms GLCOperatorSheaf.pullTranspose_twice
+#print axioms GLCOperatorSheaf.pullTranspose_add
+#print axioms GLCOperatorSheaf.pullTranspose_res
+#print axioms GLCOperatorSheaf.pullTranspose_raise
+#print axioms GLCOperatorSheaf.pullTranspose_adjoint
+#print axioms GLCOperatorSheaf.transpose_twisted_top
+#print axioms GLCOperatorSheaf.chartOp
+#print axioms GLCOperatorSheaf.chartOp_injective
+#print axioms GLCOperatorSheaf.chartOp_transpose_smul
+#print axioms GLCOperatorSheaf.pullSections_induction
+#print axioms GLCOperatorSheaf.chartOp_twisted
+#print axioms GLCOperatorSheaf.transpose_twisted
+#print axioms GLCOperatorSheaf.toPull
+#print axioms GLCOperatorSheaf.toPull_read
+#print axioms GLCOperatorSheaf.toPull_transpose
+#print axioms GLCOperatorSheaf.toPull_compose
+#print axioms GLCOperatorSheaf.TwistedSections
+#print axioms GLCOperatorSheaf.atZero
+#print axioms GLCOperatorSheaf.atInfinity
+#print axioms GLCOperatorSheaf.agrees
+#print axioms GLCOperatorSheaf.agrees_sections
+#print axioms GLCOperatorSheaf.match_unique
+#print axioms GLCOperatorSheaf.twisted_ext
+#print axioms GLCOperatorSheaf.agrees_transpose
+#print axioms GLCOperatorSheaf.transposeTo
+#print axioms GLCOperatorSheaf.transposeTo_zero
+#print axioms GLCOperatorSheaf.transposeTo_infinity
+#print axioms GLCOperatorSheaf.transposeTo_twice
+#print axioms GLCOperatorSheaf.twistedTranspose
+#print axioms GLCOperatorSheaf.atZero_res
+#print axioms GLCOperatorSheaf.atInfinity_res
+#print axioms GLCOperatorSheaf.twistedTranspose_res
+#print axioms GLCOperatorSheaf.atZero_raise
+#print axioms GLCOperatorSheaf.atInfinity_raise
+#print axioms GLCOperatorSheaf.twistedTranspose_raise
+#print axioms GLCOperatorSheaf.agrees_compose
+#print axioms GLCOperatorSheaf.twistedCompose
+#print axioms GLCOperatorSheaf.twistedCompose_zero
+#print axioms GLCOperatorSheaf.twistedCompose_infinity
+#print axioms GLCOperatorSheaf.twistedCompose_res
+#print axioms GLCOperatorSheaf.twistedTranspose_compose
+#print axioms GLCOperatorSheaf.halfTranspose
+#print axioms GLCOperatorSheaf.halfTranspose_twice
+#print axioms GLCOperatorSheaf.affOne
+#print axioms GLCOperatorSheaf.operator_affOne
+#print axioms GLCOperatorSheaf.affOne_res
+#print axioms GLCOperatorSheaf.agrees_one
+#print axioms GLCOperatorSheaf.twistedOne
+#print axioms GLCOperatorSheaf.ChartPair
+#print axioms GLCOperatorSheaf.readPair
+#print axioms GLCOperatorSheaf.readPair_injective
+#print axioms GLCOperatorSheaf.readPair_raise
+#print axioms GLCOperatorSheaf.readPair_one
+#print axioms GLCOperatorSheaf.readPair_compose
+#print axioms GLCOperatorSheaf.finitePairs
+#print axioms GLCOperatorSheaf.Operators
+#print axioms GLCOperatorSheaf.embed
+#print axioms GLCOperatorSheaf.embed_injective
+#print axioms GLCOperatorSheaf.embed_raise
+#print axioms GLCOperatorSheaf.embed_one
+#print axioms GLCOperatorSheaf.embed_compose
+#print axioms GLCOperatorSheaf.bounded
+#print axioms GLCOperatorSheaf.filtration
+#print axioms GLCOperatorSheaf.filtration_mono
+#print axioms GLCOperatorSheaf.filtration_mul
+#print axioms GLCOperatorSheaf.filtration_one
+#print axioms GLCOperatorSheaf.commonBound
+#print axioms GLCOperatorSheaf.fromLevels
+#print axioms GLCOperatorSheaf.piece
+#print axioms GLCOperatorSheaf.twistedOne_res
+#print axioms GLCOperatorSheaf.restrictOp
+#print axioms GLCOperatorSheaf.restrictOp_embed
+#print axioms GLCOperatorSheaf.ringPresheaf
+#print axioms GLCOperatorSheaf.compact_projective_open
+#print axioms GLCOperatorSheaf.ringPresheaf_isSheaf
+#print axioms GLCOperatorSheaf.ringSheaf
+#print axioms GLCOperatorSheaf.reverseOp
+#print axioms GLCOperatorSheaf.reverseOp_embed
+#print axioms GLCOperatorSheaf.reverseOp_twice
+#print axioms GLCOperatorSheaf.reverseOp_filtration
+#print axioms GLCOperatorSheaf.reverseOp_mul
+#print axioms GLCOperatorSheaf.reverseOp_add
+#print axioms GLCOperatorSheaf.reverseOp_res
+#print axioms GLCOperatorSheaf.antiEquiv
+#print axioms GLCOperatorSheaf.oppositeRings
+#print axioms GLCOperatorSheaf.antiNatIso
+#print axioms GLCOperatorSheaf.oppositeSheaf
+#print axioms GLCOperatorSheaf.antiIso
+#print axioms GLCOperatorSheaf.antiIso_embed
+#print axioms GLCOperatorSheaf.returnIso
+#print axioms GLCOperatorSheaf.returnNatIso
+#print axioms GLCOperatorSheaf.modulesOfIso
+#print axioms GLCOperatorSheaf.sideChange
+#print axioms GLCOperatorSheaf.halfSideChange
+#print axioms GLCOperatorSheaf.leftAction
+#print axioms GLCOperatorSheaf.rightAction
+#print axioms GLCOperatorSheaf.rightAction_one
+#print axioms GLCOperatorSheaf.rightAction_mul
+#print axioms GLCOperatorSheaf.rightAction_res
+#print axioms GLCOperatorSheaf.sideChange_right
+#print axioms GLCOperatorSheaf.sideChange_left
+#print axioms GLCOperatorSheaf.sideChange_bound
+#print axioms GLCOperatorSheaf.sideChange_res
+#print axioms GLCOperatorSheaf.sideChange_map
+#print axioms GLCOperatorSheaf.sideChange_intertwine
+#print axioms GLCOperatorSheaf.sideChange_unit
+#print axioms GLCOperatorSheaf.sideChange_counit
+#print axioms GLCOperatorSheaf.halfDSection
+#print axioms GLCOperatorSheaf.halfD_transpose
+#print axioms GLCOperatorSheaf.halfD
+#print axioms GLCOperatorSheaf.halfD_read
+#print axioms GLCOperatorSheaf.halfD_res
+#print axioms GLCOperatorSheaf.halfD_exact
+#print axioms GLCOperatorSheaf.halfD_reverse
+#print axioms GLCOperatorSheaf.halfD_action
+#print axioms GLCOperatorSheaf.halfD_horizontal
+#print axioms GLCOperatorSheaf.halfD_regular_X
 #print axioms GLCAmitsurConnection.Connection
 #print axioms GLCAmitsurConnection.regular
 #print axioms GLCAmitsurConnection.extend
@@ -6260,6 +6492,130 @@ example :
   exact ⟨one_add_one_eq_two, one_add_one_eq_two, rfl⟩
 
 end OperatorOverlapSmoke
+
+namespace HalfDensitySmoke
+open GLCLaurent
+open GLCPolynomialWeyl (differentialEquiv D)
+open LaurentPolynomial (T)
+noncomputable section
+
+private def d := restrict ℚ (differentialEquiv ℚ (D ℚ))
+
+private theorem on_one (z : ℤ) :
+    (twistChange ℚ z d).val 1 = z • (T 1 : LaurentPolynomial ℚ) := by
+  rw [twistChange_val, d, restrict_weyl, action_D, twistConj_deriv,
+    LinearMap.add_apply, LinearMap.neg_apply, Module.End.mul_apply, Derivation.coeFn_coe,
+    Derivation.map_one_eq_zero, map_zero, neg_zero, zero_add, LinearMap.smul_apply,
+    GLCLaurent.mult_apply, mul_one]
+
+private theorem transpose_one (z : ℤ) :
+    (formalTranspose ℚ (twistChange ℚ z d)).val 1 =
+      -((-z-2) • (T 1 : LaurentPolynomial ℚ)) := by
+  have hd : (formalTranspose ℚ d).val = -d.val := by
+    apply adjoint_unique ℚ (formalTranspose_spec ℚ d)
+    rw [d, restrict_weyl, action_D]
+    exact adjoint_deriv ℚ
+  rw [formalTranspose_twist, twistChange_val, hd, map_neg, LinearMap.neg_apply,
+    ← twistChange_val, on_one]
+
+-- For half-densities the odd operator acts on 1 by −X, its transpose by +X.
+-- For twist 2 the complementary twist −4 gives +4X under transpose.
+example : (twistChange ℚ (-1) d).val 1 1 = -1 ∧
+    (formalTranspose ℚ (twistChange ℚ (-1) d)).val 1 1 = 1 ∧
+    (formalTranspose ℚ (twistChange ℚ 2 d)).val 1 1 = 4 := by
+  rw [on_one, transpose_one, transpose_one]
+  rw [Finsupp.neg_apply, Finsupp.neg_apply, Finsupp.smul_apply, Finsupp.smul_apply,
+    Finsupp.smul_apply, LaurentPolynomial.T_apply, if_pos rfl]
+  norm_num [zsmul_eq_mul]
+
+end
+end HalfDensitySmoke
+
+namespace TwistedSheafSmoke
+open CategoryTheory Opposite GLCOperatorSheaf
+open GLC1.ProjectiveLine.TwoChart GLC1.ProjectiveLine.Twist
+open LaurentPolynomial (T)
+noncomputable section
+
+-- The odd half-density correction appears in the actual sheaf transition.
+example :
+    (readLaurent ℚ (projection ℚ Side.zero) (zeroLaurent ℚ) 1
+      ((twistedIso ℚ (-1) 1).hom.val.app (op ⊤) (infinityDerivative ℚ))).val 1 1 = -1 := by
+  rw [twistedIso_deriv, LinearMap.add_apply, LinearMap.neg_apply, Module.End.mul_apply,
+    Derivation.coeFn_coe, Derivation.map_one_eq_zero, map_zero, neg_zero, zero_add,
+    LinearMap.smul_apply, GLCLaurent.mult_apply, mul_one, Finsupp.smul_apply,
+    LaurentPolynomial.T_apply, if_pos rfl]
+  norm_num [zsmul_eq_mul]
+
+end
+end TwistedSheafSmoke
+
+namespace OperatorRingSmoke
+open AlgebraicGeometry CategoryTheory Opposite GLCOperatorSheaf
+noncomputable section
+local notation "R" => Operators ℚ (-1) ⊤
+private def γ := (Scheme.ΓSpecIso (.of (Polynomial ℚ))).hom.hom
+
+-- A global product evaluated on both affine charts, after formal transpose.
+example :
+    let x : R := ((antiIso ℚ (-1) (-1) (by decide)).hom.val.app (op ⊤)
+      ((1+1 : R) * (1+1+1 : R))).unop
+    γ (x.val.1 1) = 6 ∧ γ (x.val.2 1) = 6 ∧ x ≠ 0 := by
+  let x : R := (antiEquiv ℚ (-1) (-1) ⊤ (by decide) ((1+1 : R) * (1+1+1 : R))).unop
+  change γ (x.val.1 1) = 6 ∧ γ (x.val.2 1) = 6 ∧ x ≠ 0
+  have e : x = (1+1+1 : R) * (1+1) := by
+    unfold x
+    simp only [map_mul,map_add,map_one]
+    rfl
+  rw [e]
+  have h : γ (((1+1+1 : R) * (1+1)).val.1 1) = 6 := by
+    change γ ((1+1)+(1+1)+(1+1)) = 6
+    simp only [map_add,map_one]
+    norm_num
+  refine ⟨h, h, fun hz => ?_⟩
+  rw [hz] at h
+  change γ 0 = 6 at h
+  norm_num at h
+
+end
+end OperatorRingSmoke
+
+namespace OperatorModuleSmoke
+open AlgebraicGeometry CategoryTheory Opposite GLCOperatorSheaf
+open GLC1.ProjectiveLine.TwoChart
+noncomputable section
+
+private abbrev Z := (chartMap ℚ Side.zero).opensRange
+private abbrev A := chartMap ℚ Side.zero ⁻¹ᵁ Z
+
+-- The zero chart is nonempty. The derivative has exact order one, and
+-- its right action on the regular identity sends X to −1.
+example :
+    let D := halfD ℚ Z le_rfl
+    let R := SheafOfModules.unit (ringSheaf ℚ (-1))
+    let t : Operators ℚ (-1) Z :=
+      rightAction ℚ (-1) Z ((halfSideChange ℚ).functor.obj R) (1 : Operators ℚ (-1) Z) D
+    let y := t.val.1 (algebraMap (Polynomial ℚ) (Functions ℚ A) Polynomial.X)
+    D ∈ filtration ℚ (-1) Z 1 ∧ D ∉ filtration ℚ (-1) Z 0 ∧
+      y = -1 ∧ y ≠ 0 ∧ y ≠ 1 := by
+  have he : A = ⊤ := (chartMap ℚ Side.zero).preimage_opensRange
+  have h : (-1 : Functions ℚ A) ≠ 0 ∧ (-1 : Functions ℚ A) ≠ 1 := by
+    rw [he]
+    let g := (Scheme.ΓSpecIso (.of (Polynomial ℚ))).hom.hom
+    constructor <;> intro h' <;> have H := congrArg (fun x => (g x).eval 0) h' <;>
+      simp only [map_neg, map_one, map_zero, Polynomial.eval_neg, Polynomial.eval_one,
+        Polynomial.eval_zero] at H <;> norm_num at H
+  letI : Nontrivial (Functions ℚ A) := ⟨_,_,h.1⟩
+  have ho := halfD_exact ℚ Z le_rfl
+  refine ⟨ho.1, ho.2, halfD_regular_X ℚ Z le_rfl, ?_⟩
+  dsimp only
+  have hx := halfD_regular_X ℚ Z le_rfl
+  dsimp only at hx
+  rw [hx]
+  exact h
+
+end
+end OperatorModuleSmoke
 
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
@@ -11147,6 +11503,234 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCLaurent.deriv_T",
+    "GLCLaurent.resPair",
+    "GLCLaurent.resPair_symm",
+    "GLCLaurent.resPair_T",
+    "GLCLaurent.resPair_ext",
+    "GLCLaurent.residue_deriv",
+    "GLCLaurent.Adjoint",
+    "GLCLaurent.adjoint_unique",
+    "GLCLaurent.adjoint_symm",
+    "GLCLaurent.adjoint_mult",
+    "GLCLaurent.adjoint_deriv",
+    "GLCLaurent.adjoint_add",
+    "GLCLaurent.adjoint_mul",
+    "GLCLaurent.adjoint_term",
+    "GLCLaurent.adjoint_expansion",
+    "GLCLaurent.adjoint_exists_of_order",
+    "GLCLaurent.adjoint_exists",
+    "GLCLaurent.formalTranspose",
+    "GLCLaurent.formalTranspose_spec",
+    "GLCLaurent.formalTranspose_twice",
+    "GLCLaurent.formalTranspose_order",
+    "GLCLaurent.formalTranspose_mul",
+    "GLCLaurent.transposeEquiv",
+    "GLCLaurent.switch",
+    "GLCLaurent.switch_apply",
+    "GLCLaurent.switch_twice",
+    "GLCLaurent.switch_transition",
+    "GLCLaurent.switch_change",
+    "GLCLaurent.switch_resPair",
+    "GLCLaurent.resPair_cech",
+    "GLCLaurent.twistConj",
+    "GLCLaurent.twistConj_apply",
+    "GLCLaurent.twistConj_twice",
+    "GLCLaurent.twistConj_eq",
+    "GLCLaurent.twistConj_order",
+    "GLCLaurent.twistConj_deriv",
+    "GLCLaurent.adjoint_twistConj",
+    "GLCLaurent.twistChange",
+    "GLCLaurent.twistChange_val",
+    "GLCLaurent.twistChange_order",
+    "GLCLaurent.formalTranspose_twist",
+    "GLCLaurent.formalTranspose_matching",
+    "GLCLaurent.formalTranspose_half",
+    "GLCLaurent.adjoint_polynomial",
+    "GLCLaurent.chartTranspose",
+    "GLCLaurent.restrict_chartTranspose",
+    "GLCLaurent.chartTranspose_twice",
+    "GLCLaurent.chartTranspose_mul",
+    "GLCLaurent.chartTranspose_matching",
+    "GLCLaurent.chartTranspose_half",
+    "GLCOperatorSheaf.gauge",
+    "GLCOperatorSheaf.gauge_operator",
+    "GLCOperatorSheaf.gauge_apply",
+    "GLCOperatorSheaf.gauge_inverse",
+    "GLCOperatorSheaf.gauge_add",
+    "GLCOperatorSheaf.gauge_smul",
+    "GLCOperatorSheaf.gauge_raise",
+    "GLCOperatorSheaf.gauge_compose",
+    "GLCOperatorSheaf.gauge_res",
+    "GLCOperatorSheaf.chartSection_res",
+    "GLCOperatorSheaf.chartSection_smul",
+    "GLCOperatorSheaf.chartSection_add",
+    "GLCOperatorSheaf.chartScalar",
+    "GLCOperatorSheaf.chartScalar_res",
+    "GLCOperatorSheaf.chartScalar_inv",
+    "GLCOperatorSheaf.gaugeOn",
+    "GLCOperatorSheaf.gaugeOn_read",
+    "GLCOperatorSheaf.gaugeOn_inverse",
+    "GLCOperatorSheaf.gaugeLinear",
+    "GLCOperatorSheaf.gaugeOn_res",
+    "GLCOperatorSheaf.gaugeIso",
+    "GLCOperatorSheaf.gaugeOn_compose",
+    "GLCOperatorSheaf.gaugeOn_raise",
+    "GLCOperatorSheaf.gaugeIso_inclusion",
+    "GLCOperatorSheaf.readLaurent_gauge",
+    "GLCOperatorSheaf.chartScalar_top",
+    "GLCOperatorSheaf.zeroLaurent_power",
+    "GLCOperatorSheaf.twistedIso",
+    "GLCOperatorSheaf.twistedIso_app",
+    "GLCOperatorSheaf.twistedIso_res",
+    "GLCOperatorSheaf.twistedIso_compose",
+    "GLCOperatorSheaf.twistedIso_inclusion",
+    "GLCOperatorSheaf.twistedIso_laurent",
+    "GLCOperatorSheaf.infinityDerivative",
+    "GLCOperatorSheaf.twistedIso_deriv",
+    "GLCOperatorSheaf.twistedLevel",
+    "GLCOperatorSheaf.twistedZero",
+    "GLCOperatorSheaf.twistedInfinity",
+    "GLCOperatorSheaf.twisted_transition",
+    "GLCOperatorSheaf.twistedInclusion",
+    "GLCOperatorSheaf.twistedInclusion_zero",
+    "GLCOperatorSheaf.twistedInclusion_infinity",
+    "GLCPrincipal.reverseAt",
+    "GLCPrincipal.reverseAt_term",
+    "GLCPrincipal.reverseAt_order",
+    "GLCPrincipal.reverseAt_raise",
+    "GLCPrincipal.reverseAt_mult",
+    "GLCPrincipal.reverseAt_deriv",
+    "GLCPrincipal.reverseAt_mul",
+    "GLCPrincipal.reverseAt_twice",
+    "GLCPrincipal.reverseAt_map",
+    "GLCOperatorSheaf.localTranspose",
+    "GLCOperatorSheaf.localTranspose_operator",
+    "GLCOperatorSheaf.localTranspose_twice",
+    "GLCOperatorSheaf.localTranspose_raise",
+    "GLCOperatorSheaf.localTranspose_compose",
+    "GLCOperatorSheaf.localTranspose_res",
+    "GLCOperatorSheaf.conjugation_deriv",
+    "GLCOperatorSheaf.reverseAt_adjoint",
+    "GLCOperatorSheaf.pullTranspose",
+    "GLCOperatorSheaf.pullTranspose_read",
+    "GLCOperatorSheaf.pullTranspose_twice",
+    "GLCOperatorSheaf.pullTranspose_add",
+    "GLCOperatorSheaf.pullTranspose_res",
+    "GLCOperatorSheaf.pullTranspose_raise",
+    "GLCOperatorSheaf.pullTranspose_adjoint",
+    "GLCOperatorSheaf.transpose_twisted_top",
+    "GLCOperatorSheaf.chartOp",
+    "GLCOperatorSheaf.chartOp_injective",
+    "GLCOperatorSheaf.chartOp_transpose_smul",
+    "GLCOperatorSheaf.pullSections_induction",
+    "GLCOperatorSheaf.chartOp_twisted",
+    "GLCOperatorSheaf.transpose_twisted",
+    "GLCOperatorSheaf.toPull",
+    "GLCOperatorSheaf.toPull_read",
+    "GLCOperatorSheaf.toPull_transpose",
+    "GLCOperatorSheaf.toPull_compose",
+    "GLCOperatorSheaf.TwistedSections",
+    "GLCOperatorSheaf.atZero",
+    "GLCOperatorSheaf.atInfinity",
+    "GLCOperatorSheaf.agrees",
+    "GLCOperatorSheaf.agrees_sections",
+    "GLCOperatorSheaf.match_unique",
+    "GLCOperatorSheaf.twisted_ext",
+    "GLCOperatorSheaf.agrees_transpose",
+    "GLCOperatorSheaf.transposeTo",
+    "GLCOperatorSheaf.transposeTo_zero",
+    "GLCOperatorSheaf.transposeTo_infinity",
+    "GLCOperatorSheaf.transposeTo_twice",
+    "GLCOperatorSheaf.twistedTranspose",
+    "GLCOperatorSheaf.atZero_res",
+    "GLCOperatorSheaf.atInfinity_res",
+    "GLCOperatorSheaf.twistedTranspose_res",
+    "GLCOperatorSheaf.atZero_raise",
+    "GLCOperatorSheaf.atInfinity_raise",
+    "GLCOperatorSheaf.twistedTranspose_raise",
+    "GLCOperatorSheaf.agrees_compose",
+    "GLCOperatorSheaf.twistedCompose",
+    "GLCOperatorSheaf.twistedCompose_zero",
+    "GLCOperatorSheaf.twistedCompose_infinity",
+    "GLCOperatorSheaf.twistedCompose_res",
+    "GLCOperatorSheaf.twistedTranspose_compose",
+    "GLCOperatorSheaf.halfTranspose",
+    "GLCOperatorSheaf.halfTranspose_twice",
+    "GLCOperatorSheaf.affOne",
+    "GLCOperatorSheaf.operator_affOne",
+    "GLCOperatorSheaf.affOne_res",
+    "GLCOperatorSheaf.agrees_one",
+    "GLCOperatorSheaf.twistedOne",
+    "GLCOperatorSheaf.ChartPair",
+    "GLCOperatorSheaf.readPair",
+    "GLCOperatorSheaf.readPair_injective",
+    "GLCOperatorSheaf.readPair_raise",
+    "GLCOperatorSheaf.readPair_one",
+    "GLCOperatorSheaf.readPair_compose",
+    "GLCOperatorSheaf.finitePairs",
+    "GLCOperatorSheaf.Operators",
+    "GLCOperatorSheaf.embed",
+    "GLCOperatorSheaf.embed_injective",
+    "GLCOperatorSheaf.embed_raise",
+    "GLCOperatorSheaf.embed_one",
+    "GLCOperatorSheaf.embed_compose",
+    "GLCOperatorSheaf.bounded",
+    "GLCOperatorSheaf.filtration",
+    "GLCOperatorSheaf.filtration_mono",
+    "GLCOperatorSheaf.filtration_mul",
+    "GLCOperatorSheaf.filtration_one",
+    "GLCOperatorSheaf.commonBound",
+    "GLCOperatorSheaf.fromLevels",
+    "GLCOperatorSheaf.piece",
+    "GLCOperatorSheaf.twistedOne_res",
+    "GLCOperatorSheaf.restrictOp",
+    "GLCOperatorSheaf.restrictOp_embed",
+    "GLCOperatorSheaf.ringPresheaf",
+    "GLCOperatorSheaf.compact_projective_open",
+    "GLCOperatorSheaf.ringPresheaf_isSheaf",
+    "GLCOperatorSheaf.ringSheaf",
+    "GLCOperatorSheaf.reverseOp",
+    "GLCOperatorSheaf.reverseOp_embed",
+    "GLCOperatorSheaf.reverseOp_twice",
+    "GLCOperatorSheaf.reverseOp_filtration",
+    "GLCOperatorSheaf.reverseOp_mul",
+    "GLCOperatorSheaf.reverseOp_add",
+    "GLCOperatorSheaf.reverseOp_res",
+    "GLCOperatorSheaf.antiEquiv",
+    "GLCOperatorSheaf.oppositeRings",
+    "GLCOperatorSheaf.antiNatIso",
+    "GLCOperatorSheaf.oppositeSheaf",
+    "GLCOperatorSheaf.antiIso",
+    "GLCOperatorSheaf.antiIso_embed",
+    "GLCOperatorSheaf.returnIso",
+    "GLCOperatorSheaf.returnNatIso",
+    "GLCOperatorSheaf.modulesOfIso",
+    "GLCOperatorSheaf.sideChange",
+    "GLCOperatorSheaf.halfSideChange",
+    "GLCOperatorSheaf.leftAction",
+    "GLCOperatorSheaf.rightAction",
+    "GLCOperatorSheaf.rightAction_one",
+    "GLCOperatorSheaf.rightAction_mul",
+    "GLCOperatorSheaf.rightAction_res",
+    "GLCOperatorSheaf.sideChange_right",
+    "GLCOperatorSheaf.sideChange_left",
+    "GLCOperatorSheaf.sideChange_bound",
+    "GLCOperatorSheaf.sideChange_res",
+    "GLCOperatorSheaf.sideChange_map",
+    "GLCOperatorSheaf.sideChange_intertwine",
+    "GLCOperatorSheaf.sideChange_unit",
+    "GLCOperatorSheaf.sideChange_counit",
+    "GLCOperatorSheaf.halfDSection",
+    "GLCOperatorSheaf.halfD_transpose",
+    "GLCOperatorSheaf.halfD",
+    "GLCOperatorSheaf.halfD_read",
+    "GLCOperatorSheaf.halfD_res",
+    "GLCOperatorSheaf.halfD_exact",
+    "GLCOperatorSheaf.halfD_reverse",
+    "GLCOperatorSheaf.halfD_action",
+    "GLCOperatorSheaf.halfD_horizontal",
+    "GLCOperatorSheaf.halfD_regular_X",
     "GLCPrincipal.Op",
     "GLCPrincipal.mult",
     "GLCPrincipal.mult_apply",

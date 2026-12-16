@@ -1477,6 +1477,54 @@ No dependency or toolchain upgrade is required for the former.
    recover the affine module sheaves, with this transition on the overlap.
    The composition comparison here is on the overlap, without a bundled
    global filtered algebra.
+   For the [twisted overlap](GLCOperatorHalfDensity.lean), the transition
+   f ↦ X^z f(X⁻¹) conjugates the infinity derivative to −X²∂ + zX.
+   The coefficient of X⁻¹ in a product is unchanged when the factors
+   transform by z and −z−2. This is the residue used on Čech representatives.
+   [Formal transpose](GLCLaurentTranspose.lean) exists uniquely at each
+   finite order over a characteristic-zero field by integration by parts
+   and Laurent normal form. It reverses products and preserves the order
+   filtration. A pair of polynomial chart operators matches for twist z
+   exactly when their transposes match for −z−2. In particular −1 is
+   self-dual. This calculation concerns operators on the Laurent overlap
+   and provides the full-intersection comparison for the next construction.
+
+   The [twisted order-n module](GLCOperatorTwisted.lean) on this two-chart
+   projective line is glued with inversion followed by
+   [conjugation by the frame unit](GLCOperatorGauge.lean). On the full
+   intersection this recovers the Laurent action above. Both chart pullbacks
+   recover the affine sheaf, and the filtration maps have their given
+   restrictions. The [affine transpose](GLCOperatorLocalTranspose.lean)
+   sends aⱼ∂ʲ to (−∂)ʲaⱼ and is natural on opens. Its
+   [overlap square](GLCOperatorTransposeOverlap.lean) holds on every subopen
+   by restriction of the coordinate basis and the right multiplication law.
+   On [glued sections](GLCOperatorTransposeSheaf.lean) transpose gives
+   additive equivalences for complementary twists. They commute with
+   restriction and the filtration maps, reverse chartwise composition,
+   and square to the identity at twist −1. These are sectionwise laws
+   for the additive sheaves. Transpose exchanges left and right scalar
+   multiplication.
+
+   The [filtered union](GLCOperatorUnion.lean) embeds into the product
+   of the two chart endomorphism rings. Its identity has order zero and
+   composition sends orders at most i and j to order at most i+j. Each
+   open is quasi-compact since its two chart preimages are principal.
+   A finite subcover therefore gives a common order bound for gluing in
+   the [sheaf of rings](GLCOperatorRingSheaf.lean). For the two-chart
+   projective line over a characteristic-zero field, [formal transpose](GLCOperatorAntiIso.lean) identifies this sheaf in twist z with the
+   opposite sheaf in twist −z−2 and preserves and reflects each order
+   bound. In twist −1 this gives an involutive anti-automorphism.
+
+   [Restriction of scalars](GLCOperatorModules.lean) along this
+   anti-isomorphism gives an equivalence from sheaves of left modules
+   in twist z to sheaves of right modules in twist −z−2. A right module
+   means a left module over the opposite sheaf. The underlying abelian
+   sheaves and maps are unchanged. Each operator acts on the right by
+   its transpose on the left, compatibly with restriction and the
+   filtration. At twist −1 the [coordinate derivative](GLCOperatorModuleChart.lean)
+   on the zero chart restricts to the corresponding derivative on every
+   subopen. Its right action is the negative of its left action, so both
+   actions have the same horizontal sections there.
    [Commutators in two directions](GLCAmitsurCommutator.lean) treat
    two compatible pairs of derivations. The mixed terms in the two
    compositions cancel. When the derivations commute on both rings,
