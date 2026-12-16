@@ -1050,6 +1050,26 @@ No dependency or toolchain upgrade is required for the former.
    A compatible map between extensions descends by restricting to
    invariants and applying the two unit comparisons. This result
    concerns affine module data.
+   [Tensor products of coactions](GLCAmitsurTensor.lean) use the
+   tensor product over B and multiply the two coefficients of the
+   supplied coactions. For a flat algebra, recovering each factor
+   separately gives an equivariant isomorphism from the scalar
+   extension of the tensor of the invariant modules. For a faithfully
+   flat algebra, the invariant comparison sends p ⊗ q to p ⊗ q
+   over B. Both comparisons are natural in all compatible linear
+   maps. The unit recovers A from the scalar coaction on B. The
+   associativity and unit equations hold after including invariants
+   into the ambient modules. Finite projective modules of ranks m
+   and n give a recovered finite projective module of rank m * n.
+   [Dual coactions](GLCAmitsurDual.lean) use faithful flatness and
+   finite projectivity of the supplied B-module P. For A and B in
+   the same universe, extending the A-linear dual of its invariants
+   gives the B-linear dual of P. Compatibility with this comparison
+   uniquely determines the dual coaction. Its invariants recover
+   the base dual. [Evaluation and coevaluation](GLCAmitsurDuality.lean)
+   are maps of coactions and descend to the ordinary maps over A.
+   Both triangle identities hold by tensor contraction, with
+   coevaluation independent of the chosen finite dual family.
    [Evaluation pairings](GLCAffinePairing.lean)
    extend across the actual tensor and unit comparisons. Compatible
    pairings of two specified base modules descend, and faithful flatness

@@ -107,6 +107,9 @@ import GLCFiniteProjectiveDescent
 import GLCInvariantRank
 import GLCAmitsurModuleCategory
 import GLCFixedRankDescent
+import GLCAmitsurTensor
+import GLCAmitsurDual
+import GLCAmitsurDuality
 import GLCFaithfulContraction
 import GLCRankOneContraction
 import GLCRankOneFiber
@@ -1032,6 +1035,68 @@ set_option warningAsError true
 #print axioms GLCFixedRankDescent.inverse_map
 #print axioms GLCFixedRankDescent.unit_hom
 #print axioms GLCFixedRankDescent.counit_hom
+#print axioms GLCAmitsurTensor.Inv
+#print axioms GLCAmitsurTensor.rho
+#print axioms GLCAmitsurTensor.rho_tmul
+#print axioms GLCAmitsurTensor.rho_invariant
+#print axioms GLCAmitsurTensor.recoverTensor
+#print axioms GLCAmitsurTensor.recoverTensor_tmul
+#print axioms GLCAmitsurTensor.tensor
+#print axioms GLCAmitsurTensor.tensorMap
+#print axioms GLCAmitsurTensor.recoverTensor_compatible
+#print axioms GLCAmitsurTensor.recoverTensor_natural
+#print axioms GLCAmitsurTensor.tensorIso
+#print axioms GLCAmitsurTensor.tensorIso_tmul
+#print axioms GLCAmitsurTensor.recover_tensor
+#print axioms GLCAmitsurTensor.tensorIso_natural
+#print axioms GLCAmitsurTensor.scalar
+#print axioms GLCAmitsurTensor.unitIso
+#print axioms GLCAmitsurTensor.unitIso_val
+#print axioms GLCAmitsurTensor.recover_unit
+#print axioms GLCAmitsurTensor.tensorCover
+#print axioms GLCAmitsurTensor.fixedTensor_rank
+#print axioms GLCAmitsurTensor.tensorIso_assoc
+#print axioms GLCAmitsurTensor.tensorIso_lid
+#print axioms GLCAmitsurTensor.tensorIso_rid
+#print axioms GLCAmitsurTensor.compare
+#print axioms GLCAmitsurDual.ev
+#print axioms GLCAmitsurDual.ev_tmul
+#print axioms GLCAmitsurDual.onModule
+#print axioms GLCAmitsurDual.onDual
+#print axioms GLCAmitsurDual.onModule_tmul
+#print axioms GLCAmitsurDual.onDual_tmul
+#print axioms GLCAmitsurDual.transpose
+#print axioms GLCAmitsurDual.coev
+#print axioms GLCAmitsurDual.triangle_module
+#print axioms GLCAmitsurDual.triangle_dual
+#print axioms GLCAmitsurDual.coev_unique
+#print axioms GLCAmitsurDual.check_on_fixed
+#print axioms GLCAmitsurDual.dualMap
+#print axioms GLCAmitsurDual.dualMap_tmul
+#print axioms GLCAmitsurDual.fixedFinite
+#print axioms GLCAmitsurDual.fixedProjective
+#print axioms GLCAmitsurDual.dualMap_bijective
+#print axioms GLCAmitsurDual.dualEquiv
+#print axioms GLCAmitsurDual.dualRho
+#print axioms GLCAmitsurDual.dualRho_tmul
+#print axioms GLCAmitsurDual.dual
+#print axioms GLCAmitsurDual.dualEquiv_compatible
+#print axioms GLCAmitsurDual.dual_unique
+#print axioms GLCAmitsurDual.dual_finite_projective
+#print axioms GLCAmitsurDual.dualIso
+#print axioms GLCAmitsurDual.dualIso_apply
+#print axioms GLCAmitsurDual.recover_dual
+#print axioms GLCAmitsurDual.evalIso
+#print axioms GLCAmitsurDual.evaluation_val
+#print axioms GLCAmitsurDual.evaluation
+#print axioms GLCAmitsurDual.evaluation_descends
+#print axioms GLCAmitsurDual.coevalIso
+#print axioms GLCAmitsurDual.contract_val
+#print axioms GLCAmitsurDual.coevaluation_val
+#print axioms GLCAmitsurDual.coevaluation
+#print axioms GLCAmitsurDual.coevaluation_descends
+#print axioms GLCAmitsurDual.evaluation_triangle_module
+#print axioms GLCAmitsurDual.evaluation_triangle_dual
 #print axioms GLCAffinePairing.tensorCompare
 #print axioms GLCAffinePairing.tensorCompare_tmul
 #print axioms GLCAffinePairing.tensorCompare_symm_tmul
@@ -5487,6 +5552,78 @@ example :
   change ((Polynomial.X : KPoly) * 1) ⊗ₜ[ℚ] ((3, 0) : V) = _
   rw [mul_one]
 
+section AmitsurTensorSmoke
+open GLCAmitsurTensor
+private noncomputable abbrev tensorRankTwo := (U₂).obj rankTwoBase
+private noncomputable abbrev tensorFactor := tensorRankTwo.obj
+local notation "i₂" => GLCAmitsurRoundTrip.baseEquiv ℚ KPoly V
+
+-- Two different polynomial coefficients must multiply in the coaction.
+example : (tensor tensorFactor tensorFactor).datum.rho
+    (((Polynomial.X : KPoly) ⊗ₜ[ℚ] ((2, 3) : V)) ⊗ₜ[KPoly]
+      (((Polynomial.X : KPoly) + 1) ⊗ₜ[ℚ] ((4, 5) : V))) =
+    ((Polynomial.X : KPoly) * (Polynomial.X + 1)) ⊗ₜ[ℚ]
+      (((1 : KPoly) ⊗ₜ[ℚ] ((2, 3) : V)) ⊗ₜ[KPoly] ((1 : KPoly) ⊗ₜ[ℚ] ((4, 5) : V))) := rfl
+
+-- Apply the compatible nilpotent map in both slots and descend.
+example :
+    (GLCAmitsurRoundTrip.mapInvariants ℚ KPoly
+      (tensorMap tensorFactor tensorFactor shiftCover shiftCover).hom
+      (tensorMap tensorFactor tensorFactor shiftCover shiftCover).comm
+      (tensorIso tensorFactor tensorFactor (i₂ (2, 3) ⊗ₜ[ℚ] i₂ (4, 5)))).val =
+    ((1 : KPoly) ⊗ₜ[ℚ] ((3, 0) : V)) ⊗ₜ[KPoly] ((1 : KPoly) ⊗ₜ[ℚ] ((5, 0) : V)) := by
+  rw [tensorIso_natural, TensorProduct.map_tmul, tensorIso_tmul]
+  rfl
+
+example (p : PrimeSpectrum ℚ) :
+    Module.rankAtStalk (GLCAmitsurTensor.Inv (tensor tensorFactor tensorFactor)) p = 4 :=
+  (fixedTensor_rank tensorRankTwo tensorRankTwo).2.2 p
+
+section AmitsurDualSmoke
+open GLCAmitsurDual
+local instance : Module.Finite KPoly tensorFactor.carrier := tensorRankTwo.property.1
+local instance : Module.Projective KPoly tensorFactor.carrier := tensorRankTwo.property.2.1
+attribute [local instance] GLCAmitsurDual.fixedFinite GLCAmitsurDual.fixedProjective
+
+-- The rank-two coevaluation has two nonzero summands.
+example : coev ℚ V =
+    (((1, 0) : V) ⊗ₜ[ℚ] LinearMap.fst ℚ ℚ ℚ) +
+      (((0, 1) : V) ⊗ₜ[ℚ] LinearMap.snd ℚ ℚ ℚ) := by
+  symm
+  apply coev_unique
+  refine LinearMap.ext fun x => ?_
+  rw [map_add, LinearMap.add_apply, onModule_tmul, onModule_tmul]
+  ext <;> simp
+
+private noncomputable def secondFixed : Module.Dual ℚ (GLCAmitsurTensor.Inv tensorFactor) :=
+  (LinearMap.snd ℚ ℚ ℚ).comp (i₂).symm.toLinearMap
+
+private theorem secondFixed_apply (x : V) : secondFixed (i₂ x) = x.2 :=
+  congrArg Prod.snd ((i₂).symm_apply_apply x)
+
+-- Extend the second coordinate with a polynomial coefficient.
+example :
+    dualEquiv tensorFactor ((Polynomial.X : KPoly) ⊗ₜ[ℚ] secondFixed) (i₂ (2, 3)).val =
+    Polynomial.X * algebraMap ℚ KPoly 3 := by
+  change dualMap tensorFactor _ _ = _
+  rw [dualMap_tmul, secondFixed_apply]
+
+-- Descend evaluation on the two invariant factors.
+example : GLCAmitsurRoundTrip.mapInvariants ℚ KPoly
+    (evaluation tensorFactor).hom (evaluation tensorFactor).comm
+    (evalIso tensorFactor (secondFixed ⊗ₜ[ℚ] i₂ (2, 3))) = unitIso ℚ KPoly 3 := by
+  rw [evaluation_descends, ev_tmul, secondFixed_apply]
+
+-- Descent of coevaluation at the scalar 2.
+example : GLCAmitsurRoundTrip.mapInvariants ℚ KPoly
+    (coevaluation tensorFactor).hom (coevaluation tensorFactor).comm (unitIso ℚ KPoly 2) =
+    coevalIso tensorFactor ((2 : ℚ) • coev ℚ (GLCAmitsurTensor.Inv tensorFactor)) :=
+  coevaluation_descends tensorFactor 2
+
+end AmitsurDualSmoke
+
+end AmitsurTensorSmoke
+
 end FixedRankDescentSmoke
 
 section CoevaluationSmoke
@@ -8165,6 +8302,68 @@ expected = {
     "GLCFixedRankDescent.inverse_map",
     "GLCFixedRankDescent.unit_hom",
     "GLCFixedRankDescent.counit_hom",
+    "GLCAmitsurTensor.Inv",
+    "GLCAmitsurTensor.rho",
+    "GLCAmitsurTensor.rho_tmul",
+    "GLCAmitsurTensor.rho_invariant",
+    "GLCAmitsurTensor.recoverTensor",
+    "GLCAmitsurTensor.recoverTensor_tmul",
+    "GLCAmitsurTensor.tensor",
+    "GLCAmitsurTensor.tensorMap",
+    "GLCAmitsurTensor.recoverTensor_compatible",
+    "GLCAmitsurTensor.recoverTensor_natural",
+    "GLCAmitsurTensor.tensorIso",
+    "GLCAmitsurTensor.tensorIso_tmul",
+    "GLCAmitsurTensor.recover_tensor",
+    "GLCAmitsurTensor.tensorIso_natural",
+    "GLCAmitsurTensor.scalar",
+    "GLCAmitsurTensor.unitIso",
+    "GLCAmitsurTensor.unitIso_val",
+    "GLCAmitsurTensor.recover_unit",
+    "GLCAmitsurTensor.tensorCover",
+    "GLCAmitsurTensor.fixedTensor_rank",
+    "GLCAmitsurTensor.tensorIso_assoc",
+    "GLCAmitsurTensor.tensorIso_lid",
+    "GLCAmitsurTensor.tensorIso_rid",
+    "GLCAmitsurTensor.compare",
+    "GLCAmitsurDual.ev",
+    "GLCAmitsurDual.ev_tmul",
+    "GLCAmitsurDual.onModule",
+    "GLCAmitsurDual.onDual",
+    "GLCAmitsurDual.onModule_tmul",
+    "GLCAmitsurDual.onDual_tmul",
+    "GLCAmitsurDual.transpose",
+    "GLCAmitsurDual.coev",
+    "GLCAmitsurDual.triangle_module",
+    "GLCAmitsurDual.triangle_dual",
+    "GLCAmitsurDual.coev_unique",
+    "GLCAmitsurDual.check_on_fixed",
+    "GLCAmitsurDual.dualMap",
+    "GLCAmitsurDual.dualMap_tmul",
+    "GLCAmitsurDual.fixedFinite",
+    "GLCAmitsurDual.fixedProjective",
+    "GLCAmitsurDual.dualMap_bijective",
+    "GLCAmitsurDual.dualEquiv",
+    "GLCAmitsurDual.dualRho",
+    "GLCAmitsurDual.dualRho_tmul",
+    "GLCAmitsurDual.dual",
+    "GLCAmitsurDual.dualEquiv_compatible",
+    "GLCAmitsurDual.dual_unique",
+    "GLCAmitsurDual.dual_finite_projective",
+    "GLCAmitsurDual.dualIso",
+    "GLCAmitsurDual.dualIso_apply",
+    "GLCAmitsurDual.recover_dual",
+    "GLCAmitsurDual.evalIso",
+    "GLCAmitsurDual.evaluation_val",
+    "GLCAmitsurDual.evaluation",
+    "GLCAmitsurDual.evaluation_descends",
+    "GLCAmitsurDual.coevalIso",
+    "GLCAmitsurDual.contract_val",
+    "GLCAmitsurDual.coevaluation_val",
+    "GLCAmitsurDual.coevaluation",
+    "GLCAmitsurDual.coevaluation_descends",
+    "GLCAmitsurDual.evaluation_triangle_module",
+    "GLCAmitsurDual.evaluation_triangle_dual",
     "GLCAffinePairing.tensorCompare",
     "GLCAffinePairing.tensorCompare_tmul",
     "GLCAffinePairing.tensorCompare_symm_tmul",
