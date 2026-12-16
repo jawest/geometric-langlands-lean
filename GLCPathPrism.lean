@@ -253,4 +253,39 @@ theorem generators_linear (a : S ⟶ underlying Y) : generators k S ≫ underlyi
   funext j x
   exact ModuleCat.freeDesc_apply (M := Y.obj j) (a.app j) x
 
+/-- Time coordinate of the i-th simplex of the prism. -/
+abbrev step (i : Fin (n+1)) : I.{u} _⦋n+1⦌ := time (n+1) (i.val+1)
+
+/-- Evaluate a pulled-back prism on the generators before normalizing the input. -/
+theorem prism_formula {T : SSet.{u}} (v : T ⟶ S) (n : ℕ) {M : ModuleCat.{u} k}
+    (R : (chains Y).X (n+1) ⟶ M) (Z : (free k T) _⦋n⦌ ⟶ M)
+    (e : ∀ x : T _⦋n⦌, ∑ i : Fin (n+1), (-1 : ℤ)^i.val •
+        (project Y (n+1) ≫ R).hom (((v ▷ I) ≫ h).app _ (T.σ i x, step i)) =
+      Z.hom (ModuleCat.freeMk x)) :
+    ((N).map (CategoryTheory.whiskerRight v (ModuleCat.free k))).f n ≫
+      (prism h).hom n (n+1) ≫ R = includeN (free k T) n ≫ Z := by
+  let U : free k T ⟶ free k S := CategoryTheory.whiskerRight v (ModuleCat.free k)
+  let W (i : Fin (n+1)) := U.app (op ⦋n⦌) ≫ (free k S).σ i ≫ slice h (step i) ≫
+    project Y (n+1) ≫ R
+  have he : ∑ i : Fin (n+1), (-1 : ℤ)^i.val • W i = Z := by
+    apply ModuleCat.free_hom_ext
+    intro x
+    change (∑ i : Fin (n+1), (-1 : ℤ)^i.val • W i).hom (ModuleCat.freeMk x) = Z.hom (ModuleCat.freeMk x)
+    rw [ModuleCat.hom_sum, LinearMap.sum_apply, ← e x]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [ModuleCat.hom_smul, LinearMap.smul_apply]
+    congr 1
+    change (project Y (n+1) ≫ R).hom
+      (ModuleCat.freeDesc (M := Y _⦋n+1⦌) (fun z => h.app _ (z,step i))
+        ((ModuleCat.free k).map (S.σ i) ((ModuleCat.free k).map (v.app _) (ModuleCat.freeMk x)))) =
+      (project Y (n+1) ≫ R).hom (h.app _ (v.app _ (T.σ i x),step i))
+    rw [ModuleCat.free_map_apply, ModuleCat.free_map_apply, ModuleCat.freeDesc_apply,
+      show v.app _ (T.σ i x) = S.σ i (v.app _ x) from
+        congrFun (v.naturality (SimplexCategory.σ i).op) x]
+  rw [← he]
+  simp only [prism, dif_pos, eqToHom_refl, Category.comp_id, total, term, sum_comp, comp_sum,
+    zsmul_comp, comp_zsmul, Category.assoc, W, step, U]
+  simp only [← Category.assoc, include_natural]
+
 end GLCFoundations.PathPrism

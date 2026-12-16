@@ -80,41 +80,64 @@ variable {A : Type v} [Category.{u} A] [Preadditive A]
 
 local notation "P" => precompose (R := k) (G := T) f
 
+private theorem shift_sign (n : ℕ) (z : Cochain (mappingCone f) T (-(n : ℤ)))
+    (m : ℤ) (hm : -(n : ℤ) + -1 = m) :
+    (hcoord P (-(n : ℤ)) m hm).hom
+      (((linearHomSourceConeIso k T f).hom.f (-(n : ℤ))).hom z) =
+    (-1 : ℤ)^n • (mappingCone.inl f).comp z (show -1 + -(n : ℤ) = m by omega) := by
+  subst m
+  let i := -(n : ℤ)
+  let a := linearHomSourceConeIso k T f
+  have hs := congrArg Prod.snd (linearHomSourceConeIso_apply k T f i z)
+  change ((mappingCone.snd P).v (i + -1) (i + -1) (add_zero _)).hom ((a.hom.f i).hom z) =
+    (i + -1).negOnePow • (mappingCone.inl f).comp z (add_comm _ _) at hs
+  change -(((mappingCone.snd P).v (i + -1) (i + -1) (add_zero _)).hom ((a.hom.f i).hom z)) = _
+  rw [hs, Int.negOnePow_add, Int.negOnePow_neg 1, Int.negOnePow_one, mul_neg_one,
+    Units.neg_smul, neg_neg, Units.smul_def]
+  dsimp only [i]
+  rw [Int.negOnePow_neg, Int.coe_negOnePow_natCast]
+
+/-- The normalized path coordinate of any simplex, including the shift sign. -/
+theorem witness_slot_signed {n : ℕ} (x : (mappingModule k (mappingCone f) T) _⦋n⦌) :
+    (read (linearHomComplex k F T) (n+1)).hom
+      ((slot (linearHomComplex k F T) n).hom (((MappingFiber.witness k T f).app (op ⦋n⦌)).hom x)) =
+    (-1 : ℤ)^n • (mappingCone.inl f).comp ((simplexRead k (mappingCone f) T n).hom x)
+      (show -1 + -(n : ℤ) = -((n+1 : ℕ) : ℤ) by omega) := by
+  let X := mappingModule k (mappingCone f) T
+  let B := linearHomComplex k F T
+  let K := linearHomComplex k (mappingCone f) T
+  let a := linearHomSourceConeIso k T f
+  have e : (MappingFiber.witness k T f).app (op ⦋n⦌) ≫ slot B n ≫ read B (n+1) =
+      simplexRead k (mappingCone f) T n ≫ a.hom.f (-(n : ℤ)) ≫
+        hcoord P (-(n : ℤ)) (-((n+1 : ℕ) : ℤ)) (by omega) := by
+    change (MappingFiber.witness k T f).app _ ≫
+      (project (paths B) n ≫ ((normalizationAdjunction k).counit.app (fiber (𝟙 B))).f n ≫
+        path (𝟙 B) n) ≫ _ = _
+    rw [Category.assoc, ← Category.assoc, project_naturality, Category.assoc]
+    have w : ((normalizedMooreComplex _).map (MappingFiber.witness k T f) ≫
+        (normalizationAdjunction k).counit.app (fiber (𝟙 B))).f n ≫ path (𝟙 B) n =
+        (comparison k T f).hom.f n ≫ path P n := witness_path k T f n
+    rw [comp_f, Category.assoc] at w
+    rw [← Category.assoc (((normalizedMooreComplex _).map (MappingFiber.witness k T f)).f n),
+      w, Category.assoc, path_read]
+    change project X n ≫ ((normal k T (mappingCone f)).hom.f n ≫ (tr.map a.hom).f n) ≫
+      read (raw P) n ≫ _ = (project X n ≫ (normal k T (mappingCone f)).hom.f n ≫ read K n) ≫ _
+    rw [Category.assoc, ← Category.assoc ((tr.map a.hom).f n), read_map]
+    simp only [Category.assoc]
+    rfl
+  change ((MappingFiber.witness k T f).app _ ≫ slot B n ≫ read B (n+1)).hom x = _
+  rw [e, ModuleCat.hom_comp, LinearMap.comp_apply]
+  exact shift_sign k T f n _ _ (by omega)
+
 /-- The normalized witness at a vertex is postcomposition of the
 degree −1 cone inclusion. The shifted cone contributes two minus signs. -/
 theorem witness_slot (x : (mappingModule k (mappingCone f) T) _⦋0⦌) :
     (read (linearHomComplex k F T) 1).hom
       ((slot (linearHomComplex k F T) 0).hom (((MappingFiber.witness k T f).app (op ⦋0⦌)).hom x)) =
       (mappingCone.inl f).comp (Cochain.ofHom (vertexHomEquiv k _ _ x)) (add_zero _) := by
-  let X := mappingModule k (mappingCone f) T
-  let B := linearHomComplex k F T
-  let K := linearHomComplex k (mappingCone f) T
-  let a := linearHomSourceConeIso k T f
-  have e : (MappingFiber.witness k T f).app (op ⦋0⦌) ≫ slot B 0 ≫ read B 1 =
-      simplexRead k (mappingCone f) T 0 ≫ a.hom.f 0 ≫ hcoord P 0 (-1) rfl := by
-    change (MappingFiber.witness k T f).app _ ≫
-      (project (paths B) 0 ≫ ((normalizationAdjunction k).counit.app (fiber (𝟙 B))).f 0 ≫
-        path (𝟙 B) 0) ≫ _ = _
-    rw [Category.assoc, ← Category.assoc, project_naturality, Category.assoc]
-    have w : ((normalizedMooreComplex _).map (MappingFiber.witness k T f) ≫
-        (normalizationAdjunction k).counit.app (fiber (𝟙 B))).f 0 ≫ path (𝟙 B) 0 =
-        (comparison k T f).hom.f 0 ≫ path P 0 := witness_path k T f 0
-    rw [comp_f, Category.assoc] at w
-    rw [← Category.assoc (((normalizedMooreComplex _).map (MappingFiber.witness k T f)).f 0),
-      w, Category.assoc, path_read]
-    change project X 0 ≫ ((normal k T (mappingCone f)).hom.f 0 ≫ (tr.map a.hom).f 0) ≫
-      read (raw P) 0 ≫ _ = (project X 0 ≫ (normal k T (mappingCone f)).hom.f 0 ≫ read K 0) ≫ _
-    rw [Category.assoc, ← Category.assoc ((tr.map a.hom).f 0), read_map]
-    simp only [Category.assoc]
-    rfl
-  change ((MappingFiber.witness k T f).app _ ≫ slot B 0 ≫ read B 1).hom x = _
-  rw [e, ModuleCat.hom_comp, LinearMap.comp_apply, simplexRead_vertex]
-  let z := Cochain.ofHom (vertexHomEquiv k (mappingCone f) T x)
-  have hs := congrArg Prod.snd (linearHomSourceConeIso_apply k T f 0 z)
-  change ((mappingCone.snd P).v (-1) (-1) rfl).hom ((a.hom.f 0).hom z) =
-    (-1 : ℤ).negOnePow • (mappingCone.inl f).comp z (add_zero _) at hs
-  change -(((mappingCone.snd P).v (-1) (-1) rfl).hom ((a.hom.f 0).hom z)) = _
-  rw [hs, Int.negOnePow_neg, Int.negOnePow_one, Units.neg_smul, one_smul, neg_neg]
+  have h := witness_slot_signed k T f x
+  rw [simplexRead_vertex, pow_zero, one_smul] at h
+  exact h
 
 end GLCFoundations.ConeTrack
 

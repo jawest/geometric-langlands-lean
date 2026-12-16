@@ -234,8 +234,30 @@ DG or geometric hypotheses of either part.
    path in the internal Hom. For the zero endomorphism of the rational
    line, the regression checks that the degree −1 witness survives
    with the positive sign even when the restriction of `u` is zero.
-   Comparing these two maps on higher simplices or by a homotopy
-   over the base remains open.
+   In every degree `n`, [integrating the whiskered path](GLCConePrism.lean)
+   leaves just the last simplex of the prism and the cut of lengths
+   `n` and `1`. Its sign `(-1)^n` matches the shifted cone coordinate.
+   Consequently `coconeMap ≫ endpointInverse = 𝟙 _` strictly, and the
+   [relative simplicial homotopy](GLCConeRelative.lean) runs from the
+   endpoint comparison to the cocone map over `Map(G,K)`. With target
+   in degree −2 the regression distinguishes the cocone map from a
+   constant map on an edge even though every vertex agrees.
+   The [right mapping space](GLCRightMapping.lean) of the coherent
+   nerve uses actual (n+1)-simplices with constant initial face at X
+   and tip Y. [Reading](GLCRightFlags.lean) and [reassembling](GLCRightAssembly.lean)
+   the mixed intervals identifies this space with compatible maps from
+   path cubes into the enriched Hom. Prefixes in the constant face act
+   trivially. The [direct comparison](GLCRightComparison.lean) sends an
+   enriched simplex to a right mapping simplex by taking each path's
+   greatest vertex before the tip. It is injective degreewise and
+   commutes with precomposition and postcomposition. Its equivalence
+   with the entire right mapping space has not been established here.
+   The [flag construction preserves pullbacks](GLCRightPullback.lean).
+   For the cone, [the transported comparison](GLCRightCone.lean) is
+   a simplicial homotopy equivalence over the right mapping space from
+   G. Its target uses the flag construction applied to the enriched
+   based paths. Identifying that target with the universal space of
+   cocones in the nerve remains open.
    The pin defines the simplicial
    fibrations and cofibrations but supplies no Quillen weak-equivalence
    instance for simplicial sets. A comparison with that predicate, the

@@ -20,13 +20,19 @@ private abbrev universal := run (incl (target B))
 private def adjoint := (normalizationAdjunction k).homEquiv (free k (based (target B)))
   (ConnectiveFiber.tr.obj B) |>.symm (linear (last (target B)))
 
+private def retarget {D E : ChainComplex (ModuleCat.{u} k) ℕ} {a b a' b' : D ⟶ E}
+    (h : Homotopy a b) (ha : a = a') (hb : b = b') : Homotopy a' b' where
+  hom := h.hom
+  zero := h.zero
+  comm i := by rw [← ha, ← hb]; exact h.comm i
+
 private def null : Homotopy (adjoint B ≫ ConnectiveFiber.tr.map (𝟙 B)) 0 := by
   have h := (prism (universal B)).compRight
     ((normalizationAdjunction k).counit.app (ConnectiveFiber.tr.obj B))
-  unfold universal at h
-  rw [run_eval, run_eval, first, linear_zero, zero_comp] at h
-  rw [ConnectiveFiber.tr.map_id, Category.comp_id]
-  exact h
+  refine retarget h ?_ ?_
+  · rw [universal, run_eval, ConnectiveFiber.tr.map_id, Category.comp_id]
+    rfl
+  · rw [universal, run_eval, first, linear_zero, zero_comp]
 
 private def reverseLinear : free k (based (target B)) ⟶ paths B :=
   (normalizationAdjunction k).homEquiv _ _ (ConnectiveFiber.lift (𝟙 B) (adjoint B) (null B))
@@ -73,6 +79,83 @@ theorem inverse_projection :
 
 theorem inverse_base : base (target B) S ≫ inverse B = zeroOn (paths B) S := by
   rw [inverse, pre_diff, ← Category.assoc, pre_base, diff_self]
+
+open ConnectiveFiber HomologicalComplex AlgebraicTopology TruncatedHom in
+private theorem back_eq {S : SSet.{u}} (v : S ⟶ based (target B)) (w : S ⟶ space B)
+    (hp : w ≫ underlyingMap (projection B) = v ≫ last (target B))
+    (hs : ∀ n (x : S _⦋n⦌), ∑ i : Fin (n+1), (-1 : ℤ)^i.val •
+        (project (target B) (n+1) ≫ ((normalizationAdjunction k).counit.app
+          (tr.obj B)).f (n+1) ≫ read B (n+1)).hom
+          ((run (v ≫ incl _)).app _ (S.σ i x, step i)) =
+      (read B (n+1)).hom ((slot B n).hom (w.app _ x))) :
+    v ≫ back B = w := by
+  let U : free k S ⟶ free k (based (target B)) :=
+    CategoryTheory.whiskerRight v (ModuleCat.free k)
+  have he : U ≫ reverseLinear B = linear w := by
+    apply ((normalizationAdjunction k).homEquiv _ (ConnectiveFiber.fiber (𝟙 B))).symm.injective
+    apply ConnectiveFiber.ext (𝟙 B)
+    · rw [← Adjunction.homEquiv_naturality_right_symm,
+        ← Adjunction.homEquiv_naturality_right_symm]
+      congr 1
+      change (U ≫ reverseLinear B) ≫ projection B = linear w ≫ projection B
+      rw [Category.assoc, reverseLinear_projection]
+      apply NatTrans.ext
+      funext j
+      apply ModuleCat.free_hom_ext
+      intro x
+      change ModuleCat.freeDesc (M := (target B).obj j) ((last _).app j)
+        ((ModuleCat.free k).map (v.app j) (ModuleCat.freeMk x)) =
+        (projection B).app j (ModuleCat.freeDesc (M := (paths B).obj j) (w.app j) (ModuleCat.freeMk x))
+      rw [ModuleCat.free_map_apply, ModuleCat.freeDesc_apply, ModuleCat.freeDesc_apply]
+      exact congrArg (fun a => a.app j x) hp.symm
+    intro n
+    apply (cancel_mono (read B (n+1))).mp
+    rw [Adjunction.homEquiv_naturality_left_symm, reverseLinear, Equiv.symm_apply_apply,
+      Adjunction.homEquiv_symm_apply, comp_f, Category.assoc _ _ (ConnectiveFiber.path _ _), lift_path, comp_f]
+    have ep := prism_formula (universal B) v n
+      (((normalizationAdjunction k).counit.app (tr.obj B)).f (n+1) ≫ read B (n+1))
+      ((linear w).app (op ⦋n⦌) ≫ slot B n ≫ read B (n+1)) (by
+        intro x
+        specialize hs n x
+        rw [run_pre] at hs
+        change _ = (read B (n+1)).hom ((slot B n).hom (ModuleCat.freeDesc
+          (M := (paths B) _⦋n⦌) (w.app _) (ModuleCat.freeMk x)))
+        rw [ModuleCat.freeDesc_apply]
+        exact hs)
+    change (((normalizedMooreComplex _).map U).f n ≫
+      (prism (universal B)).hom n (n+1) ≫
+        ((normalizationAdjunction k).counit.app (tr.obj B)).f (n+1)) ≫ _ = _
+    rw [Category.assoc, Category.assoc, ep, slot, Category.assoc (project _ _), ← Category.assoc ((linear w).app _),
+      project_naturality, Category.assoc, ← Category.assoc, includeN_project, Category.id_comp]
+    simp only [Category.assoc]
+  apply NatTrans.ext
+  funext j x
+  have hz := congrArg (fun a => (a.app j).hom (ModuleCat.freeMk x)) he
+  change (reverseLinear B).app j ((ModuleCat.free k).map (v.app j) (ModuleCat.freeMk x)) =
+    ModuleCat.freeDesc (M := (paths B).obj j) (w.app j) (ModuleCat.freeMk x) at hz
+  rw [ModuleCat.free_map_apply, ModuleCat.freeDesc_apply] at hz
+  exact hz
+
+open ConnectiveFiber HomologicalComplex AlgebraicTopology TruncatedHom in
+theorem inverse_eq {S : SSet.{u}} (v : S ⟶ based (target B)) (w : S ⟶ space B)
+    (hp : w ≫ underlyingMap (projection B) = v ≫ last (target B))
+    (hs : ∀ n (x : S _⦋n⦌), ∑ i : Fin (n+1), (-1 : ℤ)^i.val •
+        (project (target B) (n+1) ≫ ((normalizationAdjunction k).counit.app
+          (tr.obj B)).f (n+1) ≫ read B (n+1)).hom
+          ((run (v ≫ incl _)).app _ (S.σ i x, step i)) =
+      (read B (n+1)).hom ((slot B n).hom (w.app _ x))) :
+    v ≫ inverse B = w := by
+  have hz : base (target B) S ≫ back B = zeroOn (paths B) S := by
+    apply back_eq
+    · rw [base_last]
+      apply NatTrans.ext
+      funext j x
+      exact map_zero ((projection B).app j).hom
+    intro n x
+    rw [run_base]
+    simp only [zeroOn, map_zero, smul_zero, Finset.sum_const_zero]
+  rw [inverse, pre_diff, ← Category.assoc v (base _ _), pre_base, hz, diff_zero]
+  exact back_eq B v w hp hs
 
 /-- A homotopy between maps over a common base, constant downstairs. -/
 structure OverHomotopy {X Y : SSet.{u}} (p : X ⟶ Y) (g : X ⟶ X) where

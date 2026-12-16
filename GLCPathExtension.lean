@@ -74,7 +74,7 @@ abbrev space := underlying (paths B)
 section Linear
 variable {X Y : SimplicialObject (ModuleCat.{u} k)}
 
-private theorem include_natural (f : X ⟶ Y) (i : ℕ) :
+theorem include_natural (f : X ⟶ Y) (i : ℕ) :
     ((normalizedMooreComplex _).map f).f i ≫ includeN Y i =
       includeN X i ≫ f.app (op ⦋i⦌) := by
   change (NormalizedMooreComplex.map f).f i ≫ (NormalizedMooreComplex.objX Y i).arrow =
