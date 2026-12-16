@@ -685,6 +685,28 @@ These are Čech–de Rham groups for this cover. A comparison with derived
 algebraic de Rham cohomology would require a scheme-level de Rham complex
 and a proof that this cover computes its hypercohomology.
 
+### Logarithmic class of a twist
+
+`GLCProjectiveLineLogClass` evaluates the actual infinity-to-zero
+transition on the generator to obtain g = X^z, so e∞ = g e₀.
+The representative is g⁻¹ dg = z dX/X. The degree-two residue
+of `twistClass k z` is z mapped into k, including in positive
+characteristic. The sign uses the specified direction of transition.
+
+On the free overlap modules, `tensor_transition` shows that
+multiplication identifies the tensor of the two transition maps with
+the map for the sum twist. Leibniz gives additivity of representatives
+and classes. Replacing e₀ and e∞ by a e₀ and b e∞ for polynomial
+units changes g to a⁻¹ b g after restriction. With δ defined as zero
+minus infinity, `frame_boundary` computes the correction as
+−δ(a⁻¹ da, b⁻¹ db). Thus `class_reframed` proves frame independence.
+The audit checks twist −3, a negated infinity frame, and the sum
+of twists 2 and −3 over ℚ.
+
+This calculation uses the two-chart Čech–de Rham quotient and the
+tensor product on the overlap. Comparison with a derived Chern class
+and a global sheaf tensor-product isomorphism remain separate questions.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.

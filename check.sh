@@ -151,6 +151,7 @@ import GLCProjectiveLineForms
 import GLCProjectiveLineFormGluing
 import GLCProjectiveLineDeRham
 import GLCProjectiveLineDeRhamGroups
+import GLCProjectiveLineLogClass
 import GLCSchemeModulePullback
 import GLCSchemeModuleScalar
 import GLCSchemeFrameChange
@@ -931,6 +932,31 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.DeRham.diagonal_closed
 #print axioms GLC1.ProjectiveLine.DeRham.degreeZero
 #print axioms GLC1.ProjectiveLine.DeRham.degreeZero_apply
+#print axioms GLC1.ProjectiveLine.LogClass.entry
+#print axioms GLC1.ProjectiveLine.LogClass.entry_eq
+#print axioms GLC1.ProjectiveLine.LogClass.entry_one
+#print axioms GLC1.ProjectiveLine.LogClass.transition
+#print axioms GLC1.ProjectiveLine.LogClass.transition_add
+#print axioms GLC1.ProjectiveLine.LogClass.tensor_transition
+#print axioms GLC1.ProjectiveLine.LogClass.logSection
+#print axioms GLC1.ProjectiveLine.LogClass.logSection_mul
+#print axioms GLC1.ProjectiveLine.LogClass.logSection_one
+#print axioms GLC1.ProjectiveLine.LogClass.logSection_inv
+#print axioms GLC1.ProjectiveLine.LogClass.representative
+#print axioms GLC1.ProjectiveLine.LogClass.representative_one
+#print axioms GLC1.ProjectiveLine.LogClass.representative_eq
+#print axioms GLC1.ProjectiveLine.LogClass.twistClass
+#print axioms GLC1.ProjectiveLine.LogClass.class_residue
+#print axioms GLC1.ProjectiveLine.LogClass.class_tensor
+#print axioms GLC1.ProjectiveLine.LogClass.chartUnit
+#print axioms GLC1.ProjectiveLine.LogClass.chartLog
+#print axioms GLC1.ProjectiveLine.LogClass.chartLog_restrict
+#print axioms GLC1.ProjectiveLine.LogClass.correction
+#print axioms GLC1.ProjectiveLine.LogClass.correction_difference
+#print axioms GLC1.ProjectiveLine.LogClass.reframed
+#print axioms GLC1.ProjectiveLine.LogClass.reframed_entry
+#print axioms GLC1.ProjectiveLine.LogClass.frame_boundary
+#print axioms GLC1.ProjectiveLine.LogClass.class_reframed
 #print axioms GLCAffineTildeFunctor.atPoint_id
 #print axioms GLCAffineTildeFunctor.atPoint_comp
 #print axioms GLCAffineTildeFunctor.tildeFunctor
@@ -4846,6 +4872,28 @@ example : (total ℚ).Exact := exact_middle ℚ
 example : (degreeZero ℚ 5).val = diagonal ℚ 5 := degreeZero_apply ℚ 5
 
 end ProjectiveLineDeRhamSmoke
+
+section ProjectiveLineLogClassSmoke
+open scoped GLC1.ProjectiveLine.Cech
+open GLC1.ProjectiveLine.LogClass GLC1.ProjectiveLine.DeRham
+open LaurentPolynomial (T)
+
+example : degreeTwo ℚ (twistClass ℚ (-3)) = -3 := by
+  rw [class_residue]
+  norm_num
+
+-- Negating only the infinity frame negates the transition, preserving its class.
+example : (reframed ℚ (-3) 1 (-1)).val = -(T (-3) : LaurentPolynomial ℚ) := by
+  rw [reframed_entry, entry_eq]
+  simp
+
+example : (Submodule.Quotient.mk (logSection ℚ (reframed ℚ (-3) 1 (-1))) : Second ℚ) =
+    twistClass ℚ (-3) := class_reframed ℚ (-3) 1 (-1)
+
+example : twistClass ℚ 2 + twistClass ℚ (-3) = twistClass ℚ (-1) :=
+  (class_tensor ℚ 2 (-3)).symm
+
+end ProjectiveLineLogClassSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -8881,6 +8929,31 @@ expected = {
     "GLC1.ProjectiveLine.DeRham.diagonal_closed",
     "GLC1.ProjectiveLine.DeRham.degreeZero",
     "GLC1.ProjectiveLine.DeRham.degreeZero_apply",
+    "GLC1.ProjectiveLine.LogClass.entry",
+    "GLC1.ProjectiveLine.LogClass.entry_eq",
+    "GLC1.ProjectiveLine.LogClass.entry_one",
+    "GLC1.ProjectiveLine.LogClass.transition",
+    "GLC1.ProjectiveLine.LogClass.transition_add",
+    "GLC1.ProjectiveLine.LogClass.tensor_transition",
+    "GLC1.ProjectiveLine.LogClass.logSection",
+    "GLC1.ProjectiveLine.LogClass.logSection_mul",
+    "GLC1.ProjectiveLine.LogClass.logSection_one",
+    "GLC1.ProjectiveLine.LogClass.logSection_inv",
+    "GLC1.ProjectiveLine.LogClass.representative",
+    "GLC1.ProjectiveLine.LogClass.representative_one",
+    "GLC1.ProjectiveLine.LogClass.representative_eq",
+    "GLC1.ProjectiveLine.LogClass.twistClass",
+    "GLC1.ProjectiveLine.LogClass.class_residue",
+    "GLC1.ProjectiveLine.LogClass.class_tensor",
+    "GLC1.ProjectiveLine.LogClass.chartUnit",
+    "GLC1.ProjectiveLine.LogClass.chartLog",
+    "GLC1.ProjectiveLine.LogClass.chartLog_restrict",
+    "GLC1.ProjectiveLine.LogClass.correction",
+    "GLC1.ProjectiveLine.LogClass.correction_difference",
+    "GLC1.ProjectiveLine.LogClass.reframed",
+    "GLC1.ProjectiveLine.LogClass.reframed_entry",
+    "GLC1.ProjectiveLine.LogClass.frame_boundary",
+    "GLC1.ProjectiveLine.LogClass.class_reframed",
     "GLCAffineTildeFunctor.atPoint_id",
     "GLCAffineTildeFunctor.atPoint_comp",
     "GLCAffineTildeFunctor.tildeFunctor",
