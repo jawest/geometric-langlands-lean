@@ -1114,6 +1114,27 @@ No dependency or toolchain upgrade is required for the former.
    Maps intertwine both operators and preserve the coaction upstairs.
    Restriction to invariants needs no flatness, recovery needs flatness,
    and the unit uses faithful flatness.
+   [Tensor products of connections](GLCAmitsurConnectionTensor.lean)
+   use the balanced Leibniz sum in each direction. The operators commute
+   on the tensor product. For a flat cover, the tensor coaction is
+   horizontal and factorwise recovery intertwines the operators. For a
+   faithfully flat cover, the canonical binary and scalar comparisons
+   on invariants are horizontal in both directions.
+   [Horizontal tensor constraints](GLCAmitsurConnectionCoherence.lean)
+   lift the ordinary associator, unitors and swap in each direction.
+   [Symmetric monoidal descent](GLCAmitsurConnectionMonoidal.lean)
+   restricts the equivalence to finite projectives over rings in the
+   same universe. Under faithful flatness the invariant functor and
+   its specified scalar-extension inverse preserve the symmetry, and
+   the two horizontal round trips are monoidal. The connection data
+   still consist of the two supplied commuting directions.
+   [Dual connections](GLCAmitsurConnectionDual.lean) act on the linear
+   dual by differentiating the value and subtracting the functional
+   applied to the differentiated input. The two operators commute,
+   and both dual recovery and the comparison on invariants intertwine
+   them. [Horizontal duality](GLCAmitsurConnectionDuality.lean) checks
+   the evaluation and coevaluation descent squares and the two triangle
+   identities as Mathlib exact pairings downstairs and upstairs.
    The [round-trip comparison](GLCAmitsurRoundTrip.lean)
    recovers a specified base module under faithful flatness and checks
    naturality on coaction-preserving maps. The [affine overlap transition](GLCAmitsurOverlap.lean)

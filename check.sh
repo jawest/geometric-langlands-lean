@@ -92,6 +92,9 @@ import GLCAmitsurRoundTrip
 import GLCAmitsurConnection
 import GLCAmitsurCommutator
 import GLCAmitsurHorizontalCategory
+import GLCAmitsurConnectionTensor
+import GLCAmitsurConnectionMonoidal
+import GLCAmitsurConnectionDuality
 import GLCAmitsurOverlap
 import GLCAmitsurTriple
 import GLCAmitsurOverlapConverse
@@ -1572,6 +1575,104 @@ set_option warningAsError true
 #print axioms GLCAmitsurHorizontalCategory.horizontalHomEquiv
 #print axioms GLCAmitsurHorizontalCategory.horizontalHomEquiv_apply
 #print axioms GLCAmitsurHorizontalCategory.horizontalHomEquiv_symm_apply
+#print axioms GLCAmitsurConnectionTensor.product
+#print axioms GLCAmitsurConnectionTensor.product_tmul
+#print axioms GLCAmitsurConnectionTensor.product_commute
+#print axioms GLCAmitsurConnectionTensor.baseTensor
+#print axioms GLCAmitsurConnectionTensor.tensorDatum
+#print axioms GLCAmitsurConnectionTensor.recoverTensor_horizontal
+#print axioms GLCAmitsurConnectionTensor.product_horizontal
+#print axioms GLCAmitsurConnectionTensor.tensorIso_horizontal
+#print axioms GLCAmitsurConnectionTensor.coverTensor
+#print axioms GLCAmitsurConnectionTensor.invariantTensorIso
+#print axioms GLCAmitsurConnectionTensor.scalarDatum
+#print axioms GLCAmitsurConnectionTensor.scalar_horizontal
+#print axioms GLCAmitsurConnectionTensor.unitIso_horizontal
+#print axioms GLCAmitsurConnectionTensor.coverUnit
+#print axioms GLCAmitsurConnectionTensor.baseUnit
+#print axioms GLCAmitsurConnectionTensor.invariantUnitIso
+#print axioms GLCAmitsurConnectionMonoidal.assoc_horizontal
+#print axioms GLCAmitsurConnectionMonoidal.lid_horizontal
+#print axioms GLCAmitsurConnectionMonoidal.rid_horizontal
+#print axioms GLCAmitsurConnectionMonoidal.swap_horizontal
+#print axioms GLCAmitsurConnectionMonoidal.map_horizontal
+#print axioms GLCAmitsurConnectionMonoidal.baseMap
+#print axioms GLCAmitsurConnectionMonoidal.baseStruct
+#print axioms GLCAmitsurConnectionMonoidal.baseForget
+#print axioms GLCAmitsurConnectionMonoidal.baseFaithful
+#print axioms GLCAmitsurConnectionMonoidal.baseData
+#print axioms GLCAmitsurConnectionMonoidal.baseMonoidal
+#print axioms GLCAmitsurConnectionMonoidal.baseForgetMonoidal
+#print axioms GLCAmitsurConnectionMonoidal.baseSwap
+#print axioms GLCAmitsurConnectionMonoidal.baseBraided
+#print axioms GLCAmitsurConnectionMonoidal.baseForgetBraided
+#print axioms GLCAmitsurConnectionMonoidal.baseSymmetric
+#print axioms GLCAmitsurConnectionMonoidal.finiteBase
+#print axioms GLCAmitsurConnectionMonoidal.finiteBaseMonoidal
+#print axioms GLCAmitsurConnectionMonoidal.finiteCover
+#print axioms GLCAmitsurConnectionMonoidal.Upstairs
+#print axioms GLCAmitsurConnectionMonoidal.Downstairs
+#print axioms GLCAmitsurConnectionMonoidal.coverForget
+#print axioms GLCAmitsurConnectionMonoidal.coverFaithful
+#print axioms GLCAmitsurConnectionMonoidal.finiteForget
+#print axioms GLCAmitsurConnectionMonoidal.finiteFaithful
+#print axioms GLCAmitsurConnectionMonoidal.liftIso
+#print axioms GLCAmitsurConnectionMonoidal.times
+#print axioms GLCAmitsurConnectionMonoidal.timesMap
+#print axioms GLCAmitsurConnectionMonoidal.one
+#print axioms GLCAmitsurConnectionMonoidal.coverStruct
+#print axioms GLCAmitsurConnectionMonoidal.coverData
+#print axioms GLCAmitsurConnectionMonoidal.coverMonoidal
+#print axioms GLCAmitsurConnectionMonoidal.coverForgetMonoidal
+#print axioms GLCAmitsurConnectionMonoidal.coverSwap
+#print axioms GLCAmitsurConnectionMonoidal.coverBraided
+#print axioms GLCAmitsurConnectionMonoidal.coverForgetBraided
+#print axioms GLCAmitsurConnectionMonoidal.coverSymmetric
+#print axioms GLCAmitsurConnectionMonoidal.descend
+#print axioms GLCAmitsurConnectionMonoidal.descendFull
+#print axioms GLCAmitsurConnectionMonoidal.descendFaithful
+#print axioms GLCAmitsurConnectionMonoidal.extendFinite
+#print axioms GLCAmitsurConnectionMonoidal.descendEquivalence
+#print axioms GLCAmitsurConnectionMonoidal.descentData
+#print axioms GLCAmitsurConnectionMonoidal.descendMonoidal
+#print axioms GLCAmitsurConnectionMonoidal.descendBraided
+#print axioms GLCAmitsurConnectionMonoidal.mult_hom
+#print axioms GLCAmitsurConnectionMonoidal.unit_hom
+#print axioms GLCAmitsurConnectionMonoidal.associator_hom
+#print axioms GLCAmitsurConnectionMonoidal.leftUnitor_hom
+#print axioms GLCAmitsurConnectionMonoidal.rightUnitor_hom
+#print axioms GLCAmitsurConnectionMonoidal.braiding_hom
+#print axioms GLCAmitsurConnectionMonoidal.extend
+#print axioms GLCAmitsurConnectionMonoidal.descentEquiv
+#print axioms GLCAmitsurConnectionMonoidal.descentEquivBraided
+#print axioms GLCAmitsurConnectionMonoidal.extensionMonoidal
+#print axioms GLCAmitsurConnectionMonoidal.monoidalEquivalence
+#print axioms GLCAmitsurConnectionMonoidal.extensionBraided
+#print axioms GLCAmitsurConnectionDual.differentiate
+#print axioms GLCAmitsurConnectionDual.dual
+#print axioms GLCAmitsurConnectionDual.dual_apply
+#print axioms GLCAmitsurConnectionDual.dual_commute
+#print axioms GLCAmitsurConnectionDual.evaluation_horizontal
+#print axioms GLCAmitsurConnectionDual.contract_derivative
+#print axioms GLCAmitsurConnectionDual.coev_horizontal
+#print axioms GLCAmitsurConnectionDual.coevaluation_horizontal
+#print axioms GLCAmitsurConnectionDual.dualDatum
+#print axioms GLCAmitsurConnectionDual.dual_one
+#print axioms GLCAmitsurConnectionDual.dualEquiv_horizontal
+#print axioms GLCAmitsurConnectionDual.dual_horizontal
+#print axioms GLCAmitsurConnectionDual.dualIso_horizontal
+#print axioms GLCAmitsurConnectionDual.coverDual
+#print axioms GLCAmitsurConnectionDual.baseDual
+#print axioms GLCAmitsurConnectionDual.baseEval
+#print axioms GLCAmitsurConnectionDual.baseCoeval
+#print axioms GLCAmitsurConnectionDual.upDual
+#print axioms GLCAmitsurConnectionDual.upEval
+#print axioms GLCAmitsurConnectionDual.upCoeval
+#print axioms GLCAmitsurConnectionDual.compareDual
+#print axioms GLCAmitsurConnectionDual.eval_descends
+#print axioms GLCAmitsurConnectionDual.coeval_descends
+#print axioms GLCAmitsurConnectionDual.basePairing
+#print axioms GLCAmitsurConnectionDual.upPairing
 #print axioms GLCAmitsurEffective.canonical
 #print axioms GLCAmitsurEffective.canonical_tmul
 #print axioms GLCAmitsurEffective.equalizerBaseChange
@@ -4272,6 +4373,105 @@ example : ¬ Function.Semiconj downOp.op plane.first.op plane.first.op := by
   have hs := congrArg Prod.fst (h ((2, 3) : WQ))
   change (0 : ℚ) = 2 at hs
   norm_num at hs
+
+section ConnectionTensorSmoke
+open GLCAmitsurConnectionTensor
+
+-- Both factors contribute. Differentiating X gives a third nonzero term.
+example : (product UP UP).op
+    ((Polynomial.X ⊗ₜ[ℚ] ((2, 3) : WQ)) ⊗ₜ[PolyQ] ((1 : PolyQ) ⊗ₜ[ℚ] ((5, 7) : WQ))) =
+    (((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ) + Polynomial.X ⊗ₜ[ℚ] ((3, 0) : WQ)) ⊗ₜ[PolyQ]
+      ((1 : PolyQ) ⊗ₜ[ℚ] ((5, 7) : WQ))) +
+    ((Polynomial.X ⊗ₜ[ℚ] ((2, 3) : WQ)) ⊗ₜ[PolyQ] ((1 : PolyQ) ⊗ₜ[ℚ] ((7, 0) : WQ))) := by
+  have hx : dxQ Polynomial.X = 1 := Polynomial.derivative_X
+  rw [product_tmul, extend_tmul, extend_tmul, hx, (dxQ).map_one_eq_zero, zero_tmul, zero_add]
+  rfl
+
+local notation "polyPlane" => extendObj polyCompat plane
+local notation "joined" => invariantTensorIso polyCompat polyPlane polyPlane
+
+-- The unit followed by invariant tensor comparison inserts the two
+-- constant vectors into the actual tensor product over the polynomial ring.
+example : (((joined).hom.hom
+    ((GLCAmitsurRoundTrip.baseEquiv ℚ PolyQ WQ ((2, 3) : WQ)) ⊗ₜ[ℚ]
+     (GLCAmitsurRoundTrip.baseEquiv ℚ PolyQ WQ ((5, 7) : WQ)))).val) =
+    (((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ)) ⊗ₜ[PolyQ] ((1 : PolyQ) ⊗ₜ[ℚ] ((5, 7) : WQ))) :=
+  GLCAmitsurTensor.tensorIso_tmul (polyPlane).obj (polyPlane).obj
+    (GLCAmitsurRoundTrip.baseEquiv ℚ PolyQ WQ ((2, 3) : WQ))
+    (GLCAmitsurRoundTrip.baseEquiv ℚ PolyQ WQ ((5, 7) : WQ))
+
+section HorizontalMonoidalSmoke
+open CategoryTheory MonoidalCategory GLCAmitsurConnectionMonoidal
+set_option maxHeartbeats 750000
+set_option synthInstance.maxHeartbeats 150000
+
+private def finitePlane : Downstairs rationalDirs :=
+  ⟨plane, inferInstanceAs (Module.Finite ℚ WQ), inferInstanceAs (Module.Projective ℚ WQ)⟩
+
+local notation "EP" => extendFinite polyCompat finitePlane
+local notation "PH" => finiteCover polyCompat
+local notation "HE" => descentEquiv polyCompat
+
+example : (HE).IsMonoidal := inferInstance
+example : (HE).inverse.Braided := inferInstance
+
+-- Move the first operator through the actual unitor on X ⊗ (1 ⊗ (2,3)).
+-- Both the scalar derivative and the nonzero nilpotent term survive.
+example :
+    ((PH).ι.map (λ_ EP).hom).hom.hom
+      ((product (regular dxQ) UP).op
+        (Polynomial.X ⊗ₜ[PolyQ] ((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ)))) =
+      (1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ) + Polynomial.X ⊗ₜ[ℚ] ((3, 0) : WQ) := by
+  have hs := ((PH).ι.map (λ_ EP).hom).first
+    (Polynomial.X ⊗ₜ[PolyQ] ((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ)))
+  refine hs.trans ?_
+  rw [leftUnitor_hom]
+  change (UP).op ((Polynomial.X : PolyQ) • ((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ))) = _
+  have hx : dxQ Polynomial.X = 1 := Polynomial.derivative_X
+  rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one, extend_tmul, hx]
+  rfl
+
+-- Swap factors of different ranks over the polynomial ring.
+example : ((PH).ι.map (β_ EP (one polyCompat)).hom).hom.hom
+    (((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ)) ⊗ₜ[PolyQ] Polynomial.X) =
+    (Polynomial.X ⊗ₜ[PolyQ] ((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ))) := rfl
+
+section DualConnectionSmoke
+open GLCAmitsurConnectionDual
+
+-- X times the first coordinate on the extended rank-two module.
+private def polyForm : Module.Dual PolyQ (PolyQ ⊗[ℚ] WQ) :=
+  (Polynomial.X : PolyQ) • (AlgebraTensorModule.rid ℚ PolyQ PolyQ).toLinearMap.comp
+    (AlgebraTensorModule.lTensor PolyQ PolyQ (LinearMap.fst ℚ ℚ ℚ))
+
+private theorem polyForm_const (x y : ℚ) :
+    polyForm ((1 : PolyQ) ⊗ₜ[ℚ] ((x, y) : WQ)) = Polynomial.X * algebraMap ℚ PolyQ x := by
+  change Polynomial.X * (x • (1 : PolyQ)) = _
+  rw [Algebra.smul_def, mul_one]
+
+-- The derivative of the coefficient contributes 2 and the transpose
+-- of the nilpotent connection contributes -3X.
+example :
+    ((PH).ι.map (upEval polyCompat EP)).hom.hom
+      (((dual UP).op polyForm) ⊗ₜ[PolyQ] ((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ))) =
+      2 - Polynomial.X * 3 := by
+  change (dual UP).op polyForm ((1 : PolyQ) ⊗ₜ[ℚ] ((2, 3) : WQ)) = _
+  rw [dual_apply, extend_tmul, (dxQ).map_one_eq_zero, zero_tmul, zero_add,
+    polyForm_const]
+  change dxQ (Polynomial.X * algebraMap ℚ PolyQ 2) -
+    polyForm ((1 : PolyQ) ⊗ₜ[ℚ] ((3, 0) : WQ)) = _
+  have hx : dxQ Polynomial.X = 1 := Polynomial.derivative_X
+  rw [polyForm_const, Derivation.leibniz, hx, Derivation.map_algebraMap]
+  simp only [mul_zero, zero_add, smul_eq_mul, mul_one, map_ofNat]
+
+example : ExactPairing EP (upDual polyCompat EP) := upPairing polyCompat EP
+example : ExactPairing finitePlane (baseDual finitePlane) := basePairing finitePlane
+
+end DualConnectionSmoke
+
+end HorizontalMonoidalSmoke
+
+end ConnectionTensorSmoke
 
 end HorizontalDescentSmoke
 
@@ -9791,6 +9991,104 @@ expected = {
     "GLCAmitsurHorizontalCategory.horizontalHomEquiv",
     "GLCAmitsurHorizontalCategory.horizontalHomEquiv_apply",
     "GLCAmitsurHorizontalCategory.horizontalHomEquiv_symm_apply",
+    "GLCAmitsurConnectionTensor.product",
+    "GLCAmitsurConnectionTensor.product_tmul",
+    "GLCAmitsurConnectionTensor.product_commute",
+    "GLCAmitsurConnectionTensor.baseTensor",
+    "GLCAmitsurConnectionTensor.tensorDatum",
+    "GLCAmitsurConnectionTensor.recoverTensor_horizontal",
+    "GLCAmitsurConnectionTensor.product_horizontal",
+    "GLCAmitsurConnectionTensor.tensorIso_horizontal",
+    "GLCAmitsurConnectionTensor.coverTensor",
+    "GLCAmitsurConnectionTensor.invariantTensorIso",
+    "GLCAmitsurConnectionTensor.scalarDatum",
+    "GLCAmitsurConnectionTensor.scalar_horizontal",
+    "GLCAmitsurConnectionTensor.unitIso_horizontal",
+    "GLCAmitsurConnectionTensor.coverUnit",
+    "GLCAmitsurConnectionTensor.baseUnit",
+    "GLCAmitsurConnectionTensor.invariantUnitIso",
+    "GLCAmitsurConnectionMonoidal.assoc_horizontal",
+    "GLCAmitsurConnectionMonoidal.lid_horizontal",
+    "GLCAmitsurConnectionMonoidal.rid_horizontal",
+    "GLCAmitsurConnectionMonoidal.swap_horizontal",
+    "GLCAmitsurConnectionMonoidal.map_horizontal",
+    "GLCAmitsurConnectionMonoidal.baseMap",
+    "GLCAmitsurConnectionMonoidal.baseStruct",
+    "GLCAmitsurConnectionMonoidal.baseForget",
+    "GLCAmitsurConnectionMonoidal.baseFaithful",
+    "GLCAmitsurConnectionMonoidal.baseData",
+    "GLCAmitsurConnectionMonoidal.baseMonoidal",
+    "GLCAmitsurConnectionMonoidal.baseForgetMonoidal",
+    "GLCAmitsurConnectionMonoidal.baseSwap",
+    "GLCAmitsurConnectionMonoidal.baseBraided",
+    "GLCAmitsurConnectionMonoidal.baseForgetBraided",
+    "GLCAmitsurConnectionMonoidal.baseSymmetric",
+    "GLCAmitsurConnectionMonoidal.finiteBase",
+    "GLCAmitsurConnectionMonoidal.finiteBaseMonoidal",
+    "GLCAmitsurConnectionMonoidal.finiteCover",
+    "GLCAmitsurConnectionMonoidal.Upstairs",
+    "GLCAmitsurConnectionMonoidal.Downstairs",
+    "GLCAmitsurConnectionMonoidal.coverForget",
+    "GLCAmitsurConnectionMonoidal.coverFaithful",
+    "GLCAmitsurConnectionMonoidal.finiteForget",
+    "GLCAmitsurConnectionMonoidal.finiteFaithful",
+    "GLCAmitsurConnectionMonoidal.liftIso",
+    "GLCAmitsurConnectionMonoidal.times",
+    "GLCAmitsurConnectionMonoidal.timesMap",
+    "GLCAmitsurConnectionMonoidal.one",
+    "GLCAmitsurConnectionMonoidal.coverStruct",
+    "GLCAmitsurConnectionMonoidal.coverData",
+    "GLCAmitsurConnectionMonoidal.coverMonoidal",
+    "GLCAmitsurConnectionMonoidal.coverForgetMonoidal",
+    "GLCAmitsurConnectionMonoidal.coverSwap",
+    "GLCAmitsurConnectionMonoidal.coverBraided",
+    "GLCAmitsurConnectionMonoidal.coverForgetBraided",
+    "GLCAmitsurConnectionMonoidal.coverSymmetric",
+    "GLCAmitsurConnectionMonoidal.descend",
+    "GLCAmitsurConnectionMonoidal.descendFull",
+    "GLCAmitsurConnectionMonoidal.descendFaithful",
+    "GLCAmitsurConnectionMonoidal.extendFinite",
+    "GLCAmitsurConnectionMonoidal.descendEquivalence",
+    "GLCAmitsurConnectionMonoidal.descentData",
+    "GLCAmitsurConnectionMonoidal.descendMonoidal",
+    "GLCAmitsurConnectionMonoidal.descendBraided",
+    "GLCAmitsurConnectionMonoidal.mult_hom",
+    "GLCAmitsurConnectionMonoidal.unit_hom",
+    "GLCAmitsurConnectionMonoidal.associator_hom",
+    "GLCAmitsurConnectionMonoidal.leftUnitor_hom",
+    "GLCAmitsurConnectionMonoidal.rightUnitor_hom",
+    "GLCAmitsurConnectionMonoidal.braiding_hom",
+    "GLCAmitsurConnectionMonoidal.extend",
+    "GLCAmitsurConnectionMonoidal.descentEquiv",
+    "GLCAmitsurConnectionMonoidal.descentEquivBraided",
+    "GLCAmitsurConnectionMonoidal.extensionMonoidal",
+    "GLCAmitsurConnectionMonoidal.monoidalEquivalence",
+    "GLCAmitsurConnectionMonoidal.extensionBraided",
+    "GLCAmitsurConnectionDual.differentiate",
+    "GLCAmitsurConnectionDual.dual",
+    "GLCAmitsurConnectionDual.dual_apply",
+    "GLCAmitsurConnectionDual.dual_commute",
+    "GLCAmitsurConnectionDual.evaluation_horizontal",
+    "GLCAmitsurConnectionDual.contract_derivative",
+    "GLCAmitsurConnectionDual.coev_horizontal",
+    "GLCAmitsurConnectionDual.coevaluation_horizontal",
+    "GLCAmitsurConnectionDual.dualDatum",
+    "GLCAmitsurConnectionDual.dual_one",
+    "GLCAmitsurConnectionDual.dualEquiv_horizontal",
+    "GLCAmitsurConnectionDual.dual_horizontal",
+    "GLCAmitsurConnectionDual.dualIso_horizontal",
+    "GLCAmitsurConnectionDual.coverDual",
+    "GLCAmitsurConnectionDual.baseDual",
+    "GLCAmitsurConnectionDual.baseEval",
+    "GLCAmitsurConnectionDual.baseCoeval",
+    "GLCAmitsurConnectionDual.upDual",
+    "GLCAmitsurConnectionDual.upEval",
+    "GLCAmitsurConnectionDual.upCoeval",
+    "GLCAmitsurConnectionDual.compareDual",
+    "GLCAmitsurConnectionDual.eval_descends",
+    "GLCAmitsurConnectionDual.coeval_descends",
+    "GLCAmitsurConnectionDual.basePairing",
+    "GLCAmitsurConnectionDual.upPairing",
     "GLCAmitsurEffective.canonical",
     "GLCAmitsurEffective.canonical_tmul",
     "GLCAmitsurEffective.equalizerBaseChange",
