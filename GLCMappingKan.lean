@@ -33,7 +33,7 @@ def Compatible : Prop :=
       (X.map a.op).hom (x r) = (X.map b.op).hom (x j)
 
 open SimplexCategory in
-private theorem avoid {i : Fin (n + 1)} {r j : Fin (n + 2)}
+theorem avoid {i : Fin (n + 1)} {r j : Fin (n + 2)}
     (hr : r = i.castSucc ∨ r = i.succ) (hj : j ≠ i.castSucc) (hj' : j ≠ i.succ) :
     ∃ b : ⦋n⦌ ⟶ ⦋n⦌, (δ j ≫ σ i) ≫ δ r = b ≫ δ j := by
   apply eq_comp_δ_of_not_surjective'

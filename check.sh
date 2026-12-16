@@ -45,6 +45,7 @@ import GLCMappingHo
 import GLCInnerThree
 import GLCCoherentCorner
 import GLCNerveAssembly
+import GLCMappingEdgeEquivalence
 import GLCFreeSourceCompact
 import GLCFieldCohomologyModel
 import GLCFieldPerfect
@@ -60,6 +61,8 @@ import GLCDgHZero
 import GLCDgStrictCone
 import GLCDgMappingCone
 import GLCDgSourceCone
+import GLCMappingFiber
+import GLCMappingPathKan
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -2139,6 +2142,21 @@ set_option warningAsError true
 #print axioms GLCFoundations.CoherentNerve.Assembly.fill
 #print axioms GLCFoundations.simplicialNerve_quasicategory
 #print axioms GLCFoundations.mappingNerve_quasicategory
+#print axioms GLCFoundations.NerveEdge.InverseTriangles
+#print axioms GLCFoundations.NerveEdge.InverseTriangles.endpoints
+#print axioms GLCFoundations.NerveEdge.vertexClass
+#print axioms GLCFoundations.NerveEdge.edgeClass
+#print axioms GLCFoundations.NerveEdge.InverseTriangles.isIso
+#print axioms GLCFoundations.CoherentNerve.edgeClass_isIso_iff
+#print axioms GLCFoundations.CoherentNerve.edge_id
+#print axioms GLCFoundations.mappingEdge_isIso_iff
+#print axioms GLCFoundations.mappingInverseTriangles
+#print axioms GLCFoundations.mappingEdge_triangles_iff
+#print axioms GLCFoundations.fieldEdge_isIso_iff
+#print axioms GLCFoundations.fieldEdgeInverse
+#print axioms GLCFoundations.fieldEdgeInverse_inverse
+#print axioms GLCFoundations.fieldEdge_triangles_iff
+#print axioms GLCFoundations.fieldNerveEdge_iff
 #print axioms GLCFoundations.fieldMappingSimplices
 #print axioms GLCFoundations.fieldMapping_vertex_boundary
 #print axioms GLCFoundations.fieldMappingEdgeScalar
@@ -2384,6 +2402,78 @@ set_option warningAsError true
 #print axioms GLCFoundations.precompose_square
 #print axioms GLCFoundations.linearHomSourceConeIso_naturality_source
 #print axioms GLCFoundations.linearHomSourceCone_signed_test
+#print axioms GLCFoundations.ConnectiveFiber.tr
+#print axioms GLCFoundations.ConnectiveFiber.raw
+#print axioms GLCFoundations.ConnectiveFiber.fiber
+#print axioms GLCFoundations.ConnectiveFiber.read_map
+#print axioms GLCFoundations.ConnectiveFiber.proj
+#print axioms GLCFoundations.ConnectiveFiber.hcoord
+#print axioms GLCFoundations.ConnectiveFiber.d_hcoord
+#print axioms GLCFoundations.ConnectiveFiber.coord_ext
+#print axioms GLCFoundations.ConnectiveFiber.pair
+#print axioms GLCFoundations.ConnectiveFiber.pair_proj
+#print axioms GLCFoundations.ConnectiveFiber.pair_hcoord
+#print axioms GLCFoundations.ConnectiveFiber.tr_d
+#print axioms GLCFoundations.ConnectiveFiber.projection
+#print axioms GLCFoundations.ConnectiveFiber.path
+#print axioms GLCFoundations.ConnectiveFiber.path_read
+#print axioms GLCFoundations.ConnectiveFiber.path_zero
+#print axioms GLCFoundations.ConnectiveFiber.path_succ
+#print axioms GLCFoundations.ConnectiveFiber.null
+#print axioms GLCFoundations.ConnectiveFiber.null_hom
+#print axioms GLCFoundations.ConnectiveFiber.lift
+#print axioms GLCFoundations.ConnectiveFiber.lift_projection
+#print axioms GLCFoundations.ConnectiveFiber.lift_path
+#print axioms GLCFoundations.ConnectiveFiber.ext
+#print axioms GLCFoundations.ConnectiveFiber.existsUnique_lift
+#print axioms GLCFoundations.ConnectiveFiber.toPath
+#print axioms GLCFoundations.ConnectiveFiber.toPath_projection
+#print axioms GLCFoundations.ConnectiveFiber.toPath_path
+#print axioms GLCFoundations.ConnectiveFiber.pullback
+#print axioms GLCFoundations.ConnectiveFiber.gamma_pullback
+#print axioms GLCFoundations.ConnectiveFiber.sectionAt
+#print axioms GLCFoundations.ConnectiveFiber.sectionAt_projection
+#print axioms GLCFoundations.ConnectiveFiber.path_acyclic
+#print axioms GLCFoundations.MappingFiber.raw_projection
+#print axioms GLCFoundations.MappingFiber.restrict
+#print axioms GLCFoundations.MappingFiber.restrict_eq
+#print axioms GLCFoundations.MappingFiber.normal
+#print axioms GLCFoundations.MappingFiber.comparison
+#print axioms GLCFoundations.MappingFiber.normal_restrict
+#print axioms GLCFoundations.MappingFiber.comparison_projection
+#print axioms GLCFoundations.MappingFiber.simplicialIso
+#print axioms GLCFoundations.MappingFiber.simplicial_projection
+#print axioms GLCFoundations.MappingFiber.witness
+#print axioms GLCFoundations.MappingFiber.simplicial_pullback
+#print axioms GLCFoundations.MappingFiber.sset_pullback
+#print axioms GLCFoundations.MappingFiber.witness_path
+#print axioms GLCFoundations.MappingFiber.nullhomotopy
+#print axioms GLCFoundations.MappingFiber.nullhomotopy_hom
+#print axioms GLCFoundations.MappingFiber.naturalComparison
+#print axioms GLCFoundations.MappingFiber.insert
+#print axioms GLCFoundations.MappingFiber.insert_null
+#print axioms GLCFoundations.Moore.lift_normalized
+#print axioms GLCFoundations.Moore.fill_cycle
+#print axioms GLCFoundations.SimplicialModule.avoid
+#print axioms GLCFoundations.SimplicialModule.Supported
+#print axioms GLCFoundations.SimplicialModule.lift_supported
+#print axioms GLCFoundations.SimplicialModule.relative_filler
+#print axioms GLCFoundations.SimplicialModule.underlyingMap
+#print axioms GLCFoundations.SimplicialModule.horn_lift
+#print axioms GLCFoundations.SimplicialModule.fibration_of_moore_surjective
+#print axioms GLCFoundations.SimplicialModule.Boundary.face
+#print axioms GLCFoundations.SimplicialModule.Boundary.face_val
+#print axioms GLCFoundations.SimplicialModule.Boundary.hom_ext
+#print axioms GLCFoundations.SimplicialModule.Boundary.faces
+#print axioms GLCFoundations.SimplicialModule.Boundary.extend_succ
+#print axioms GLCFoundations.SimplicialModule.Boundary.extend
+#print axioms GLCFoundations.SimplicialModule.Boundary.terminal_rlp
+#print axioms GLCFoundations.ConnectiveFiber.gamma_projection_surjective
+#print axioms GLCFoundations.ConnectiveFiber.gamma_projection_fibration
+#print axioms GLCFoundations.ConnectiveFiber.path_fibration
+#print axioms GLCFoundations.ConnectiveFiber.path_normalization_acyclic
+#print axioms GLCFoundations.ConnectiveFiber.path_boundary_rlp
+#print axioms GLCFoundations.MappingFiber.restriction_fibration
 #print axioms GLCFoundations.linearHomSourceConeCoords_postcompose
 #print axioms GLCFoundations.linearHomSourceConeIso_naturality_target
 #print axioms GLCFoundations.precomposeArrow
@@ -3423,6 +3513,51 @@ example :
     exact S.δ_comp_σ_self_apply (1 : Fin 3) t
 
 end NerveAssemblySmoke
+
+section MappingEdgeEquivalenceSmoke
+open GLCFoundations GLCFoundations.CoherentNerve CochainComplex HomologicalComplex
+open CategoryTheory.Limits Simplicial
+
+-- The zero chain map on a nonzero contractible cone is its own nerve inverse.
+-- On the original complex the induced zero map fails already in degree zero.
+example :
+    letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let T := mappingCone (𝟙 W)
+    let z : T ⟶ T := 0
+    let b : W ⟶ W := 0
+    (¬ IsIso z) ∧ QuasiIso z ∧ IsIso (NerveEdge.edgeClass (edge z)) ∧
+      (∃ w : NerveEdge.InverseTriangles (edge z), w.inverse = edge z) ∧
+      (𝟙 (W.homology 0) ≠ 0) ∧ (¬ IsIso (NerveEdge.edgeClass (edge b))) ∧
+      IsEmpty (NerveEdge.InverseTriangles (edge b)) := by
+  letI := mappingSimplicialCategory (A := ModuleCat.{0} ℚ) ℚ
+  intro W T z b
+  have ht : Homotopy (𝟙 T) z := mappingCone.homotopyToZeroOfId W
+  have h : Homotopy (z ≫ z) (𝟙 T) := by simpa only [z, zero_comp] using ht.symm
+  let w := mappingInverseTriangles ℚ z z h h
+  have hn : 𝟙 (W.homology 0) ≠ 0 := by
+    intro hz
+    let e : W.homology 0 ≅ ModuleCat.of ℚ ℚ :=
+      zeroDifferentialHomologyIso (fun _ => ModuleCat.of ℚ ℚ) 0
+    have he : 𝟙 (ModuleCat.of ℚ ℚ) = 0 := by
+      rw [← e.inv_hom_id, ← Category.comp_id e.inv, hz, comp_zero, zero_comp]
+    exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun f => f.hom (1 : ℚ)) he)
+  have hb : ¬ QuasiIso b := by
+    intro hq
+    have hz : homologyMap b 0 = 0 := homologyMap_zero _ _ _
+    exact hn ((IsIso.hom_inv_id (homologyMap b 0)).symm.trans (by simp only [hz, zero_comp]))
+  refine ⟨?_, (fieldEdge_isIso_iff ℚ z).mp w.isIso, w.isIso, ⟨w, rfl⟩, hn,
+    fun h => hb ((fieldEdge_isIso_iff ℚ b).mp h),
+    ⟨fun t => hb ((fieldEdge_triangles_iff ℚ b).mp ⟨t⟩)⟩⟩
+  intro hi
+  have hid : 𝟙 T = 0 := (IsIso.hom_inv_id z).symm.trans zero_comp
+  have hz : 𝟙 (W.X 0) = 0 := by
+    have h0 : 𝟙 (T.X 0) = 0 := congrArg (fun f => f.f 0) hid
+    rw [← mappingCone.inr_f_snd_v (𝟙 W) 0,
+      ← Category.comp_id ((mappingCone.inr (𝟙 W)).f 0), h0, comp_zero, zero_comp]
+  exact one_ne_zero (show (1 : ℚ) = 0 from congrArg (fun f => f.hom (1 : ℚ)) hz)
+
+end MappingEdgeEquivalenceSmoke
 
 section AffineStalkSmoke
 open GLCAffineLineStalk ModuleCat AlgebraicGeometry
@@ -7024,6 +7159,93 @@ example :
 
 end ConeSmoke
 
+section MappingFiberSmoke
+open GLCFoundations CochainComplex CochainComplex.HomComplex
+
+-- Evaluate the actual normalized nullhomotopy in degree 2. The second
+-- cone projection is -b, so the homotopy must recover b.
+example :
+    let W := zeroDifferentialComplex (fun _ => ModuleCat.of ℚ ℚ)
+    let b : Cochain W W (-3) := Cochain.mk (fun _ _ _ => 𝟙 (ModuleCat.of ℚ ℚ))
+    let z := mappingCone.descCochain (𝟙 W) (0 : Cochain W W (-4)) b rfl
+    let dz := δ (-3) (-2) z
+    let H := MappingFiber.insert ℚ W (mappingCone (𝟙 W)) 1 ≫
+      (MappingFiber.nullhomotopy ℚ W (𝟙 W)).hom 2 3 ≫
+      TruncatedHom.read (linearHomComplex ℚ W W) 3
+    H.hom dz = b ∧ H.hom dz ≠ -b ∧ H.hom dz ≠ 0 := by
+  intro W b z dz H
+  let p := precompose (R := ℚ) (G := W) (𝟙 W)
+  let y := ((linearHomSourceConeIso ℚ W (𝟙 W)).hom.f (-2)).hom dz
+  let out := ((mappingCone.snd p).v (-3) (-3) (add_zero _)).hom y
+  have ht := linearHomSourceCone_signed_test ℚ
+  have he : out = -b := ht.2.1
+  have hn : out ≠ b := ht.2.2
+  have hx : H.hom dz = -out := by
+    unfold H
+    rw [MappingFiber.insert_null]
+    rfl
+  have hb : b ≠ -b := fun e => hn (he.trans e.symm)
+  rw [hx, he, neg_neg]
+  exact ⟨rfl, hb, fun h => hb (by rw [h, neg_zero])⟩
+
+end MappingFiberSmoke
+
+section MappingPathKanSmoke
+open GLCFoundations GLCFoundations.Moore GLCFoundations.SimplicialModule
+open GLCFoundations.ConnectiveFiber Simplicial Opposite
+
+-- Lift the nonzero H₁ witness against the outer 1-horn fixing d₀ = 0.
+-- Its missing endpoint must be nonzero, since a based lift would map
+-- a Moore boundary to the chosen nonboundary.
+example :
+    let B := fieldMapping ℚ
+    let X := Abelian.DoldKan.Γ.obj (fiber (𝟙 B))
+    let Y := fieldMappingSimplices ℚ
+    let p : X ⟶ Y := Abelian.DoldKan.Γ.map (projection (𝟙 B))
+    ∃ (e : basedEdges Y) (w : X _⦋1⦌), edgeClass Y e = normalizedFieldMappingClass ℚ ∧
+      (p.app (op ⦋1⦌)).hom w = e.val ∧ (X.δ 0).hom w = 0 ∧ (X.δ 1).hom w ≠ 0 := by
+  intro B X Y p
+  obtain ⟨e, he, _⟩ := fieldMapping_exists_nonboundary_edge ℚ
+  let r : Fin 2 := 1
+  let a : (Λ[1,r] : SSet) ⟶ underlying X :=
+    Λ[1,r].ι ≫ SSet.yonedaEquiv.symm (0 : X _⦋1⦌)
+  let b : Δ[1] ⟶ underlying Y := SSet.yonedaEquiv.symm e.val
+  have sq : CommSq a Λ[1,r].ι (underlyingMap p) b := by
+    constructor
+    apply SSet.horn.hom_ext
+    intro j hj
+    have h : j = 0 := (show ∀ i : Fin 2, i ≠ 1 → i = 0 by decide) j hj
+    subst j
+    have h₁ := hornFaces_restrict X r (0 : X _⦋1⦌) 0 hj
+    have h₂ := hornFaces_restrict Y r e.val 0 hj
+    rw [hornFaces, dif_pos hj, map_zero (X.δ 0).hom] at h₁
+    rw [hornFaces, dif_pos hj, show (Y.δ 0).hom e.val = 0 from e.property.1] at h₂
+    exact (congrArg (p.app (op ⦋0⦌)).hom h₁).trans ((map_zero (p.app (op ⦋0⦌)).hom).trans h₂.symm)
+  obtain ⟨l, hl, hl'⟩ := horn_lift p (gamma_projection_surjective (𝟙 B) 0) r a b sq
+  obtain ⟨w, rfl⟩ := SSet.yonedaEquiv.symm.surjective l
+  have hw : (p.app (op ⦋1⦌)).hom w = e.val := by
+    have t := congrArg SSet.yonedaEquiv hl'
+    unfold b at t
+    rw [SSet.yonedaEquiv_comp, SSet.yonedaEquiv.apply_symm_apply,
+      SSet.yonedaEquiv.apply_symm_apply] at t
+    exact t
+  have hz : (X.δ 0).hom w = 0 := by
+    rw [← hornFaces_restrict X r w 0 (by decide), hl]
+    unfold a
+    rw [hornFaces_restrict X r _ 0 (by decide), map_zero (X.δ 0).hom]
+  refine ⟨e, w, he, hw, hz, ?_⟩
+  intro h
+  let z : basedEdges X := ⟨w, hz, h⟩
+  have hmap : mapBasedEdge X p z = e := Subtype.ext hw
+  have hzero := (HomologicalComplex.exactAt_iff_isZero_homology _ _).mp
+    (path_normalization_acyclic B 1)
+  apply normalizedFieldMappingClass_ne_zero ℚ
+  rw [← he, ← hmap, ← edgeClass_naturality]
+  exact congrArg (fun f => ModuleCat.Hom.hom f (edgeClass X z))
+    (hzero.eq_of_src (HomologicalComplex.homologyMap (Abelian.DoldKan.N.map p) 1) 0)
+
+end MappingPathKanSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -9049,6 +9271,21 @@ expected = {
     "GLCFoundations.CoherentNerve.Assembly.fill",
     "GLCFoundations.simplicialNerve_quasicategory",
     "GLCFoundations.mappingNerve_quasicategory",
+    "GLCFoundations.NerveEdge.InverseTriangles",
+    "GLCFoundations.NerveEdge.InverseTriangles.endpoints",
+    "GLCFoundations.NerveEdge.vertexClass",
+    "GLCFoundations.NerveEdge.edgeClass",
+    "GLCFoundations.NerveEdge.InverseTriangles.isIso",
+    "GLCFoundations.CoherentNerve.edgeClass_isIso_iff",
+    "GLCFoundations.CoherentNerve.edge_id",
+    "GLCFoundations.mappingEdge_isIso_iff",
+    "GLCFoundations.mappingInverseTriangles",
+    "GLCFoundations.mappingEdge_triangles_iff",
+    "GLCFoundations.fieldEdge_isIso_iff",
+    "GLCFoundations.fieldEdgeInverse",
+    "GLCFoundations.fieldEdgeInverse_inverse",
+    "GLCFoundations.fieldEdge_triangles_iff",
+    "GLCFoundations.fieldNerveEdge_iff",
     "GLCFoundations.fieldMappingSimplices",
     "GLCFoundations.fieldMapping_vertex_boundary",
     "GLCFoundations.fieldMappingEdgeScalar",
@@ -9294,6 +9531,78 @@ expected = {
     "GLCFoundations.precompose_square",
     "GLCFoundations.linearHomSourceConeIso_naturality_source",
     "GLCFoundations.linearHomSourceCone_signed_test",
+    "GLCFoundations.ConnectiveFiber.tr",
+    "GLCFoundations.ConnectiveFiber.raw",
+    "GLCFoundations.ConnectiveFiber.fiber",
+    "GLCFoundations.ConnectiveFiber.read_map",
+    "GLCFoundations.ConnectiveFiber.proj",
+    "GLCFoundations.ConnectiveFiber.hcoord",
+    "GLCFoundations.ConnectiveFiber.d_hcoord",
+    "GLCFoundations.ConnectiveFiber.coord_ext",
+    "GLCFoundations.ConnectiveFiber.pair",
+    "GLCFoundations.ConnectiveFiber.pair_proj",
+    "GLCFoundations.ConnectiveFiber.pair_hcoord",
+    "GLCFoundations.ConnectiveFiber.tr_d",
+    "GLCFoundations.ConnectiveFiber.projection",
+    "GLCFoundations.ConnectiveFiber.path",
+    "GLCFoundations.ConnectiveFiber.path_read",
+    "GLCFoundations.ConnectiveFiber.path_zero",
+    "GLCFoundations.ConnectiveFiber.path_succ",
+    "GLCFoundations.ConnectiveFiber.null",
+    "GLCFoundations.ConnectiveFiber.null_hom",
+    "GLCFoundations.ConnectiveFiber.lift",
+    "GLCFoundations.ConnectiveFiber.lift_projection",
+    "GLCFoundations.ConnectiveFiber.lift_path",
+    "GLCFoundations.ConnectiveFiber.ext",
+    "GLCFoundations.ConnectiveFiber.existsUnique_lift",
+    "GLCFoundations.ConnectiveFiber.toPath",
+    "GLCFoundations.ConnectiveFiber.toPath_projection",
+    "GLCFoundations.ConnectiveFiber.toPath_path",
+    "GLCFoundations.ConnectiveFiber.pullback",
+    "GLCFoundations.ConnectiveFiber.gamma_pullback",
+    "GLCFoundations.ConnectiveFiber.sectionAt",
+    "GLCFoundations.ConnectiveFiber.sectionAt_projection",
+    "GLCFoundations.ConnectiveFiber.path_acyclic",
+    "GLCFoundations.MappingFiber.raw_projection",
+    "GLCFoundations.MappingFiber.restrict",
+    "GLCFoundations.MappingFiber.restrict_eq",
+    "GLCFoundations.MappingFiber.normal",
+    "GLCFoundations.MappingFiber.comparison",
+    "GLCFoundations.MappingFiber.normal_restrict",
+    "GLCFoundations.MappingFiber.comparison_projection",
+    "GLCFoundations.MappingFiber.simplicialIso",
+    "GLCFoundations.MappingFiber.simplicial_projection",
+    "GLCFoundations.MappingFiber.witness",
+    "GLCFoundations.MappingFiber.simplicial_pullback",
+    "GLCFoundations.MappingFiber.sset_pullback",
+    "GLCFoundations.MappingFiber.witness_path",
+    "GLCFoundations.MappingFiber.nullhomotopy",
+    "GLCFoundations.MappingFiber.nullhomotopy_hom",
+    "GLCFoundations.MappingFiber.naturalComparison",
+    "GLCFoundations.MappingFiber.insert",
+    "GLCFoundations.MappingFiber.insert_null",
+    "GLCFoundations.Moore.lift_normalized",
+    "GLCFoundations.Moore.fill_cycle",
+    "GLCFoundations.SimplicialModule.avoid",
+    "GLCFoundations.SimplicialModule.Supported",
+    "GLCFoundations.SimplicialModule.lift_supported",
+    "GLCFoundations.SimplicialModule.relative_filler",
+    "GLCFoundations.SimplicialModule.underlyingMap",
+    "GLCFoundations.SimplicialModule.horn_lift",
+    "GLCFoundations.SimplicialModule.fibration_of_moore_surjective",
+    "GLCFoundations.SimplicialModule.Boundary.face",
+    "GLCFoundations.SimplicialModule.Boundary.face_val",
+    "GLCFoundations.SimplicialModule.Boundary.hom_ext",
+    "GLCFoundations.SimplicialModule.Boundary.faces",
+    "GLCFoundations.SimplicialModule.Boundary.extend_succ",
+    "GLCFoundations.SimplicialModule.Boundary.extend",
+    "GLCFoundations.SimplicialModule.Boundary.terminal_rlp",
+    "GLCFoundations.ConnectiveFiber.gamma_projection_surjective",
+    "GLCFoundations.ConnectiveFiber.gamma_projection_fibration",
+    "GLCFoundations.ConnectiveFiber.path_fibration",
+    "GLCFoundations.ConnectiveFiber.path_normalization_acyclic",
+    "GLCFoundations.ConnectiveFiber.path_boundary_rlp",
+    "GLCFoundations.MappingFiber.restriction_fibration",
     "GLCFoundations.linearHomSourceConeCoords_postcompose",
     "GLCFoundations.linearHomSourceConeIso_naturality_target",
     "GLCFoundations.precomposeArrow",

@@ -146,6 +146,46 @@ DG or geometric hypotheses of either part.
    respectively, then postcompose by `g`. In degree −2 the square from
    `−𝟙` to `𝟙` with sides `(−𝟙, 𝟙)` and target map `−𝟙` takes
    `(β, −α)` to `(−β, −α)`.
+   [The connective fiber](GLCConnectiveFiber.lean) takes the good
+   truncation of `Cone(p)[−1]` for a cochain map `p : A → B` of modules.
+   In coordinates `(a,h)`, with `h` minus the second cone projection,
+   the differential is `(da, pa − dh)`. Degree zero consists of cycles.
+   A chain map into the truncation of A and a chosen nullhomotopy of
+   its composite with the truncated p lift uniquely to the fiber.
+   [The based-path complex](GLCConnectivePullback.lean) is this fiber
+   for the identity of B. It is acyclic and its projection has a
+   section in each positive degree. Pulling this projection back along
+   the truncated p gives the connective fiber of p.
+   [The mapping-space comparison](GLCMappingFiber.lean) takes `p = φ*`
+   over a field. It identifies the normalized chains of `Map(Cone(φ),K)`
+   with this connective fiber, naturally in the opposite arrow and K
+   when binary biproducts exist. Inverse Dold–Kan and the forgetful
+   functor give strict pullbacks in simplicial modules and simplicial sets.
+   The first leg is restriction along the cone inclusion. Normalization
+   of the path leg recovers the specified nullhomotopy. The rational
+   test above gives second projection `−b` and homotopy value `b ≠ 0`
+   from chain degree 2 to 3.
+   [Relative horn filling](GLCRelativeKan.lean) works for any map of
+   simplicial vector spaces surjective on normalized chains in positive
+   degrees. First fill the prescribed horn upstairs. The error downstairs
+   has at most one nonzero face. Subtracting degeneracies moves this
+   face to position zero. Lift the resulting normalized simplex and
+   reverse the moves to correct the filler. No surjectivity on vertices
+   is required.
+   [The path projection](GLCMappingPathKan.lean) satisfies Mathlib’s
+   `HomotopicalAlgebra.Fibration` by the positive-degree sections and
+   the Dold–Kan counit. Base change gives the Kan fibration
+   `Map(Cone(φ),K) → Map(G,K)`. The rational regression lifts the
+   nonzero normalized H₁ witness through the path projection with
+   zeroth face fixed to zero. Its other endpoint must be nonzero
+   because a based lift would make the witness a Moore boundary.
+   [Boundary filling](GLCPathBoundary.lean) uses acyclicity of normalized
+   chains to extend every boundary in the path source, including
+   dimension zero. Thus the terminal map satisfies
+   `SSet.modelCategoryQuillen.I.rlp`. The pin defines the simplicial
+   fibrations and cofibrations but supplies no Quillen weak-equivalence
+   instance for simplicial sets. A comparison with that predicate, the
+   pushout universal property in the nerve and stability remain open.
    For any fixed target `K`, precomposition `φ* : Hom(G,K) → Hom(F,K)`
    is a quasi-isomorphism exactly when `Hom(Cone(φ),K)` is acyclic.
    This requires a preadditive category linear over a ring and a
@@ -839,8 +879,20 @@ No dependency or toolchain upgrade is required for the former.
    The audit checks a four-horn in which the missing face of every
    filler contains a triangle with identity short edges and distinct
    zero long edge on a contractible rational complex.
-   Identifying simplicial-set homotopy groups, comparing with dg
-   localization and proving a stable Ind universal property remain open.
+   [Equivalences in the mapping nerve](GLCMappingEdgeEquivalence.lean)
+   are detected on the class of an edge in Mathlib’s `SSet.hoFunctor`.
+   The pin has no separate edge-equivalence predicate. For the linear
+   cochain model, `mappingEdge_triangles_iff` proves that invertibility
+   is equivalent to the existence of an inverse edge and two actual
+   2-simplices with degenerate long sides. The proof lifts the inverse
+   in the chain homotopy category and uses the two homotopies to build
+   the triangles. Over a field, `fieldNerveEdge_iff` identifies both
+   tests with quasi-isomorphism for every 1-simplex. The regression
+   takes the zero endomorphism of a rational complex with nonzero H⁰
+   and of its identity cone. Only on the cone is the zero edge its own
+   inverse, even though the zero map has no strict chain inverse.
+   Identifying simplicial-set homotopy groups and proving the dg
+   localization and stable Ind universal properties remain open.
 2. **Start automorphic geometry in parallel, with the affine case.**
    Compare the intrinsic operator algebra and principal-open localization
    in AlgebraicAnalysis against the needed local input to D-modules.

@@ -422,3 +422,56 @@ theorem diskMapping_normalization_isZero :
         (evalUnitIso k (identityDisk k)))
 
 end GLCFoundations
+
+namespace GLCFoundations.Moore
+
+variable {k : Type u} [Field k] {X Y : SimplicialObject (ModuleCat.{u} k)}
+
+/-- Positive Moore surjectivity lifts simplices whose positive faces vanish. -/
+theorem lift_normalized (p : X ⟶ Y) (n : ℕ)
+    (hp : Function.Surjective ((Abelian.DoldKan.N.map p).f (n + 1)).hom)
+    (y : Y _⦋n + 1⦌) (hy : ∀ i : Fin (n + 1), (Y.δ i.succ).hom y = 0) :
+    ∃ x : X _⦋n + 1⦌, (p.app (Opposite.op ⦋n + 1⦌)).hom x = y ∧
+      ∀ i : Fin (n + 1), (X.δ i.succ).hom x = 0 := by
+  obtain ⟨b, rfl⟩ := lift_simplex Y n y hy
+  obtain ⟨a, rfl⟩ := hp b
+  refine ⟨(inc X _).hom a, ?_, higher_face X n a⟩
+  have h : (Abelian.DoldKan.N.map p).f (n + 1) ≫ inc Y (n + 1) =
+      inc X (n + 1) ≫ p.app (Opposite.op ⦋n + 1⦌) := by
+    change (NormalizedMooreComplex.map p).f _ ≫ _ = _
+    simp only [NormalizedMooreComplex.map_f, inc, Subobject.factorThru_arrow]
+  exact congrArg (fun f => ModuleCat.Hom.hom f a) h.symm
+
+/-- Acyclicity fills a prescribed zeroth face when all its faces vanish.
+At degree zero the condition is empty. -/
+theorem fill_cycle (X : SimplicialObject (ModuleCat.{u} k))
+    (h : (Abelian.DoldKan.N.obj X).Acyclic) (n : ℕ) (x : X _⦋n⦌)
+    (hx : ∀ m : ℕ, ∀ e : n = m + 1, ∀ j : Fin (m + 2),
+      (X.δ j).hom (e ▸ x) = 0) :
+    ∃ y : X _⦋n + 1⦌, (X.δ 0).hom y = x ∧
+      ∀ i : Fin (n + 1), (X.δ i.succ).hom y = 0 := by
+  have hz : ∃ a : (chains X).X n, (inc X n).hom a = x ∧
+      ((chains X).d n n.pred).hom a = 0 := by
+    cases n with
+    | zero =>
+      obtain ⟨a, ha⟩ := (vertexIso X).toLinearEquiv.surjective x
+      exact ⟨a, ha, by rw [(chains X).shape 0 (Nat.pred 0) (by decide)]; rfl⟩
+    | succ m =>
+      obtain ⟨a, ha⟩ := lift_simplex X m x (fun i => hx m rfl i.succ)
+      refine ⟨a, ha, inc_injective X m ?_⟩
+      change (inc X m).hom (((chains X).d (m+1) m).hom a) = _
+      rw [first_face, ha, map_zero]
+      exact hx m rfl 0
+  obtain ⟨a, ha, hz⟩ := hz
+  have he : (short X n).Exact :=
+    ((chains X).exactAt_iff' (n + 1) n n.pred (ChainComplex.prev ℕ n)
+      (show (ComplexShape.down ℕ).next n = n.pred by
+        cases n with
+        | zero => exact ChainComplex.next_nat_zero
+        | succ i => exact ChainComplex.next_nat_succ i)).mp (h n)
+  obtain ⟨b, hb⟩ := (short X n).moduleCat_exact_iff.mp he a hz
+  refine ⟨(inc X _).hom b, ?_, higher_face X n b⟩
+  change ((chains X).d (n + 1) n).hom b = a at hb
+  rw [← first_face, hb, ha]
+
+end GLCFoundations.Moore
