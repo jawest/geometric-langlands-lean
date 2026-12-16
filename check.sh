@@ -89,6 +89,8 @@ import GLCSignedSpanInitial
 import GLCSignedSpanTest
 import GLCSignedCospanField
 import GLCSignedCospanTest
+import GLCSquareTotalTest
+import GLCStableTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -5567,6 +5569,140 @@ set_option warningAsError true
 #print axioms GLCFoundations.SignedCospan.Rational.lowerPath
 #print axioms GLCFoundations.SignedCospan.Rational.upperPath
 #print axioms GLCFoundations.SignedCospan.Rational.paths
+#print axioms GLCFoundations.SquareTotal.lift
+#print axioms GLCFoundations.SquareTotal.lift_cochain
+#print axioms GLCFoundations.SquareTotal.outMap
+#print axioms GLCFoundations.SquareTotal.inMap
+#print axioms GLCFoundations.SquareTotal.out_inr
+#print axioms GLCFoundations.SquareTotal.out_inl
+#print axioms GLCFoundations.SquareTotal.in_π
+#print axioms GLCFoundations.SquareTotal.in_trace
+#print axioms GLCFoundations.SquareTotal.front
+#print axioms GLCFoundations.SquareTotal.tailPart
+#print axioms GLCFoundations.SquareTotal.back_d
+#print axioms GLCFoundations.SquareTotal.total
+#print axioms GLCFoundations.SquareTotal.total_fst
+#print axioms GLCFoundations.SquareTotal.total_middle
+#print axioms GLCFoundations.SquareTotal.total_last
+#print axioms GLCFoundations.SquareTotal.inverse
+#print axioms GLCFoundations.SquareTotal.inverse_fst
+#print axioms GLCFoundations.SquareTotal.inverse_middle
+#print axioms GLCFoundations.SquareTotal.inverse_last
+#print axioms GLCFoundations.SquareTotal.total_inverse
+#print axioms GLCFoundations.SquareTotal.inverse_total
+#print axioms GLCFoundations.SquareTotal.total_isIso
+#print axioms GLCFoundations.SquareTotal.totalIso
+#print axioms GLCFoundations.SquareTotal.zero_iso
+#print axioms GLCFoundations.SquareTotal.zero_shift
+#print axioms GLCFoundations.SquareTotal.zero_cone
+#print axioms GLCFoundations.SquareTotal.iso_iff
+#print axioms GLCFoundations.SquareTotal.quasi_iff
+#print axioms GLCFoundations.SquareTotal.quasi_total
+#print axioms GLCFoundations.SquareTotal.Ch
+#print axioms GLCFoundations.SquareTotal.triangle_data
+#print axioms GLCFoundations.SquareTotal.Cell
+#print axioms GLCFoundations.SquareTotal.Cell.lo
+#print axioms GLCFoundations.SquareTotal.Cell.hi
+#print axioms GLCFoundations.SquareTotal.present
+#print axioms GLCFoundations.SquareTotal.Cell.track
+#print axioms GLCFoundations.SquareTotal.read_boundary
+#print axioms GLCFoundations.SquareTotal.Cell.track_d
+#print axioms GLCFoundations.SquareTotal.sign
+#print axioms GLCFoundations.SquareTotal.inl_sign
+#print axioms GLCFoundations.SquareTotal.inr_sign
+#print axioms GLCFoundations.SquareTotal.sign_sign
+#print axioms GLCFoundations.SquareTotal.span_flip
+#print axioms GLCFoundations.SquareTotal.inl_diff
+#print axioms GLCFoundations.SquareTotal.inr_diff
+#print axioms GLCFoundations.SquareTotal.Cell.boundary
+#print axioms GLCFoundations.SquareTotal.Cell.out
+#print axioms GLCFoundations.SquareTotal.Cell.into
+#print axioms GLCFoundations.SquareTotal.Cell.outL
+#print axioms GLCFoundations.SquareTotal.Cell.outR
+#print axioms GLCFoundations.SquareTotal.Cell.intoL
+#print axioms GLCFoundations.SquareTotal.Cell.intoR
+#print axioms GLCFoundations.SquareTotal.Cell.out_diag
+#print axioms GLCFoundations.SquareTotal.Cell.into_diag
+#print axioms GLCFoundations.SquareTotal.Cell.coneIso
+#print axioms GLCFoundations.SquareTotal.Cell.quasi
+#print axioms GLCFoundations.SquareTotal.bridge
+#print axioms GLCFoundations.SquareTotal.bridge_one
+#print axioms GLCFoundations.SquareTotal.bridge_two
+#print axioms GLCFoundations.SquareTotal.bridge_read
+#print axioms GLCFoundations.SquareTotal.bridge_zero
+#print axioms GLCFoundations.SquareTotal.bridge_self
+#print axioms GLCFoundations.SquareTotal.Cell.post_bridge
+#print axioms GLCFoundations.SquareTotal.Cell.pre_bridge
+#print axioms GLCFoundations.SquareTotal.post_tetra
+#print axioms GLCFoundations.SquareTotal.pre_tetra
+#print axioms GLCFoundations.SquareTotal.Cell.post_witness
+#print axioms GLCFoundations.SquareTotal.Cell.pre_witness
+#print axioms GLCFoundations.SquareTotal.Cell.post_test
+#print axioms GLCFoundations.SquareTotal.Cell.pre_test
+#print axioms GLCFoundations.SquareTotal.pushout_iff_pullback
+#print axioms GLCFoundations.SquareTotal.apex_quasi_iff
+#print axioms GLCFoundations.SquareTotal.Rational.two
+#print axioms GLCFoundations.SquareTotal.Rational.common
+#print axioms GLCFoundations.SquareTotal.Rational.square
+#print axioms GLCFoundations.SquareTotal.Rational.faces
+#print axioms GLCFoundations.SquareTotal.Rational.fixed
+#print axioms GLCFoundations.SquareTotal.Rational.track_eq
+#print axioms GLCFoundations.SquareTotal.Rational.value
+#print axioms GLCFoundations.SquareTotal.Rational.value_eq
+#print axioms GLCFoundations.SquareTotal.Rational.zero_path
+#print axioms GLCFoundations.SquareTotal.Rational.old_faces
+#print axioms GLCFoundations.SquareTotal.Rational.out_eq
+#print axioms GLCFoundations.SquareTotal.Rational.both
+#print axioms GLCFoundations.SquareTotal.Rational.sign_test
+#print axioms GLCFoundations.SquareTotal.inl_sign_assoc
+#print axioms GLCFoundations.SquareTotal.inr_sign_assoc
+#print axioms GLCFoundations.StableSquare.contraction
+#print axioms GLCFoundations.StableSquare.terminalModel
+#print axioms GLCFoundations.StableSquare.vertex
+#print axioms GLCFoundations.StableSquare.incomingIso
+#print axioms GLCFoundations.StableSquare.from_zero
+#print axioms GLCFoundations.StableSquare.to_zero
+#print axioms GLCFoundations.StableSquare.outTerminal
+#print axioms GLCFoundations.StableSquare.inTerminal
+#print axioms GLCFoundations.StableSquare.zero_initial
+#print axioms GLCFoundations.StableSquare.zero_final
+#print axioms GLCFoundations.StableSquare.zero_vertex
+#print axioms GLCFoundations.StableSquare.Splits
+#print axioms GLCFoundations.StableSquare.Splits.ext
+#print axioms GLCFoundations.StableSquare.Splits.lift
+#print axioms GLCFoundations.StableSquare.Splits.fac
+#print axioms GLCFoundations.StableSquare.Splits.limit
+#print axioms GLCFoundations.StableSquare.Splits.merge
+#print axioms GLCFoundations.StableSquare.Splits.onModel
+#print axioms GLCFoundations.StableSquare.Splits.transport
+#print axioms GLCFoundations.StableSquare.Product.gather
+#print axioms GLCFoundations.StableSquare.Product.project
+#print axioms GLCFoundations.StableSquare.Product.recover
+#print axioms GLCFoundations.StableSquare.Product.split
+#print axioms GLCFoundations.StableSquare.Product.right
+#print axioms GLCFoundations.StableSquare.Product.limit
+#print axioms GLCFoundations.StableSquare.Coproduct.gather
+#print axioms GLCFoundations.StableSquare.Coproduct.project
+#print axioms GLCFoundations.StableSquare.Coproduct.recover
+#print axioms GLCFoundations.StableSquare.Coproduct.split
+#print axioms GLCFoundations.StableSquare.Coproduct.right
+#print axioms GLCFoundations.StableSquare.Coproduct.limit
+#print axioms GLCFoundations.StableSquare.Criterion
+#print axioms GLCFoundations.StableSquare.span
+#print axioms GLCFoundations.StableSquare.cospan
+#print axioms GLCFoundations.StableSquare.criterion
+#print axioms GLCFoundations.StableSquare.finite
+#print axioms GLCFoundations.StableSquare.finite_vertices
+#print axioms GLCFoundations.StableSquare.Rational.R
+#print axioms GLCFoundations.StableSquare.Rational.loop
+#print axioms GLCFoundations.StableSquare.Rational.loop_faces
+#print axioms GLCFoundations.StableSquare.Rational.loop_nondegenerate
+#print axioms GLCFoundations.StableSquare.Rational.pair
+#print axioms GLCFoundations.StableSquare.Rational.prodEdge
+#print axioms GLCFoundations.StableSquare.Rational.coprodEdge
+#print axioms GLCFoundations.StableSquare.Rational.detected
+#print axioms GLCFoundations.StableSquare.Rational.product_test
+#print axioms GLCFoundations.StableSquare.Rational.coproduct_test
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -12394,6 +12530,69 @@ example (Q : GLCFoundations.Square.Diagram (GLCFoundations.Square.FieldNerve ℚ
   SignedCospan.comparison ℚ a b Q h
 end SignedCospanSmoke
 
+section SquareTotalSmoke
+open GLCFoundations
+open GLCFoundations.SquareTotal.Rational
+example {k : Type} [Field k] (Q : GLCFoundations.Square.Diagram (GLCFoundations.Square.FieldNerve k)) :
+    GLCFoundations.Square.IsPushout Q ↔ GLCFoundations.Square.IsPullback Q :=
+  SquareTotal.pushout_iff_pullback Q
+
+example (t u : ℚ) : Nonempty (CochainComplex.mappingCone (two t u).into ≅
+    (CochainComplex.mappingCone (two t u).out)⟦(-1 : ℤ)⟧) := ⟨(two t u).coneIso⟩
+
+example (t u : ℚ) : value t u = t-u ∧
+    (GLCFoundations.Square.IsPushout (square t u) ↔ t ≠ u) ∧
+    (GLCFoundations.Square.IsPullback (square t u) ↔ t ≠ u) := ⟨value_eq t u,both t u⟩
+
+-- Same five edges, two nonzero tracks, opposite outcomes.
+example : value 1 2 = -1 ∧ value 1 1 = 0 ∧
+    GLCFoundations.Square.IsPushout (square 1 2) ∧ GLCFoundations.Square.IsPullback (square 1 2) ∧
+    ¬ GLCFoundations.Square.IsPushout (square 1 1) ∧ ¬ GLCFoundations.Square.IsPullback (square 1 1) :=
+  sign_test
+end SquareTotalSmoke
+
+section StableSquareSmoke
+open GLCFoundations GLCFoundations.StableSquare
+open CoherentNerve.Span.Under CategoryTheory.Limits Simplicial Opposite
+open scoped ZeroObject
+universe wSq
+variable (k : Type wSq) [Field k]
+example : RightInitial (vertex k (0 : SquareTotal.Ch k)) ∧
+    GLCFoundations.Square.IsFinalVertex (vertex k (0 : SquareTotal.Ch k)) :=
+  zero_vertex k
+
+example : Criterion (GLCFoundations.Square.FieldNerve k) (vertex k (0 : SquareTotal.Ch k)) :=
+  criterion k
+
+example (a b : (GLCFoundations.Square.FieldNerve k) _⦋1⦌)
+    (e : (GLCFoundations.Square.FieldNerve k).δ 1 a = (GLCFoundations.Square.FieldNerve k).δ 1 b) :
+    ∃ Q : GLCFoundations.Square.Diagram (GLCFoundations.Square.FieldNerve k),
+      GLCFoundations.Square.Starts Q a b ∧ GLCFoundations.Square.IsPullback Q := by
+  obtain ⟨Q,h,g⟩ := (criterion k).pushouts a b e
+  exact ⟨Q,h,((criterion k).bicartesian Q).mp g⟩
+
+open StableSquare.Rational
+example : R.δ 0 loop = R.δ 1 loop ∧ ∀ a, loop ≠ R.σ 0 a :=
+  ⟨loop_faces,loop_nondegenerate⟩
+
+open FiberCone.Cospan (line)
+open GLCFoundations.Square.Rational (C)
+local instance : HasFiniteBiproducts (SquareTotal.Ch ℚ) := HasFiniteBiproducts.of_hasFiniteProducts
+
+-- Project from a product with zero to recover a nondegenerate edge.
+example : ∃ x : (ConeTrack.rightMaps ℚ (⨁ StableSquare.Rational.pair C) line) _⦋1⦌,
+    (FiberCone.rightPush ℚ line (biproduct.π (StableSquare.Rational.pair C) true)).app (op ⦋1⦌) x = prodEdge true ∧
+    ∀ a, x ≠ (ConeTrack.rightMaps ℚ (⨁ StableSquare.Rational.pair C) line).σ 0 a := by
+  obtain ⟨x,e,h⟩ := product_test
+  exact ⟨x,e true,h⟩
+
+example : ∃ x : (ConeTrack.rightMaps ℚ C (⨁ StableSquare.Rational.pair line)) _⦋1⦌,
+    (ConeTrack.rightRestrict ℚ C (biproduct.ι (StableSquare.Rational.pair line) true)).app (op ⦋1⦌) x = coprodEdge true ∧
+    ∀ a, x ≠ (ConeTrack.rightMaps ℚ C (⨁ StableSquare.Rational.pair line)).σ 0 a := by
+  obtain ⟨x,e,h⟩ := coproduct_test
+  exact ⟨x,e true,h⟩
+end StableSquareSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -17756,6 +17955,140 @@ expected = {
     "GLCFoundations.SignedCospan.Rational.lowerPath",
     "GLCFoundations.SignedCospan.Rational.upperPath",
     "GLCFoundations.SignedCospan.Rational.paths",
+    "GLCFoundations.SquareTotal.lift",
+    "GLCFoundations.SquareTotal.lift_cochain",
+    "GLCFoundations.SquareTotal.outMap",
+    "GLCFoundations.SquareTotal.inMap",
+    "GLCFoundations.SquareTotal.out_inr",
+    "GLCFoundations.SquareTotal.out_inl",
+    "GLCFoundations.SquareTotal.in_π",
+    "GLCFoundations.SquareTotal.in_trace",
+    "GLCFoundations.SquareTotal.front",
+    "GLCFoundations.SquareTotal.tailPart",
+    "GLCFoundations.SquareTotal.back_d",
+    "GLCFoundations.SquareTotal.total",
+    "GLCFoundations.SquareTotal.total_fst",
+    "GLCFoundations.SquareTotal.total_middle",
+    "GLCFoundations.SquareTotal.total_last",
+    "GLCFoundations.SquareTotal.inverse",
+    "GLCFoundations.SquareTotal.inverse_fst",
+    "GLCFoundations.SquareTotal.inverse_middle",
+    "GLCFoundations.SquareTotal.inverse_last",
+    "GLCFoundations.SquareTotal.total_inverse",
+    "GLCFoundations.SquareTotal.inverse_total",
+    "GLCFoundations.SquareTotal.total_isIso",
+    "GLCFoundations.SquareTotal.totalIso",
+    "GLCFoundations.SquareTotal.zero_iso",
+    "GLCFoundations.SquareTotal.zero_shift",
+    "GLCFoundations.SquareTotal.zero_cone",
+    "GLCFoundations.SquareTotal.iso_iff",
+    "GLCFoundations.SquareTotal.quasi_iff",
+    "GLCFoundations.SquareTotal.quasi_total",
+    "GLCFoundations.SquareTotal.Ch",
+    "GLCFoundations.SquareTotal.triangle_data",
+    "GLCFoundations.SquareTotal.Cell",
+    "GLCFoundations.SquareTotal.Cell.lo",
+    "GLCFoundations.SquareTotal.Cell.hi",
+    "GLCFoundations.SquareTotal.present",
+    "GLCFoundations.SquareTotal.Cell.track",
+    "GLCFoundations.SquareTotal.read_boundary",
+    "GLCFoundations.SquareTotal.Cell.track_d",
+    "GLCFoundations.SquareTotal.sign",
+    "GLCFoundations.SquareTotal.inl_sign",
+    "GLCFoundations.SquareTotal.inr_sign",
+    "GLCFoundations.SquareTotal.sign_sign",
+    "GLCFoundations.SquareTotal.span_flip",
+    "GLCFoundations.SquareTotal.inl_diff",
+    "GLCFoundations.SquareTotal.inr_diff",
+    "GLCFoundations.SquareTotal.Cell.boundary",
+    "GLCFoundations.SquareTotal.Cell.out",
+    "GLCFoundations.SquareTotal.Cell.into",
+    "GLCFoundations.SquareTotal.Cell.outL",
+    "GLCFoundations.SquareTotal.Cell.outR",
+    "GLCFoundations.SquareTotal.Cell.intoL",
+    "GLCFoundations.SquareTotal.Cell.intoR",
+    "GLCFoundations.SquareTotal.Cell.out_diag",
+    "GLCFoundations.SquareTotal.Cell.into_diag",
+    "GLCFoundations.SquareTotal.Cell.coneIso",
+    "GLCFoundations.SquareTotal.Cell.quasi",
+    "GLCFoundations.SquareTotal.bridge",
+    "GLCFoundations.SquareTotal.bridge_one",
+    "GLCFoundations.SquareTotal.bridge_two",
+    "GLCFoundations.SquareTotal.bridge_read",
+    "GLCFoundations.SquareTotal.bridge_zero",
+    "GLCFoundations.SquareTotal.bridge_self",
+    "GLCFoundations.SquareTotal.Cell.post_bridge",
+    "GLCFoundations.SquareTotal.Cell.pre_bridge",
+    "GLCFoundations.SquareTotal.post_tetra",
+    "GLCFoundations.SquareTotal.pre_tetra",
+    "GLCFoundations.SquareTotal.Cell.post_witness",
+    "GLCFoundations.SquareTotal.Cell.pre_witness",
+    "GLCFoundations.SquareTotal.Cell.post_test",
+    "GLCFoundations.SquareTotal.Cell.pre_test",
+    "GLCFoundations.SquareTotal.pushout_iff_pullback",
+    "GLCFoundations.SquareTotal.apex_quasi_iff",
+    "GLCFoundations.SquareTotal.Rational.two",
+    "GLCFoundations.SquareTotal.Rational.common",
+    "GLCFoundations.SquareTotal.Rational.square",
+    "GLCFoundations.SquareTotal.Rational.faces",
+    "GLCFoundations.SquareTotal.Rational.fixed",
+    "GLCFoundations.SquareTotal.Rational.track_eq",
+    "GLCFoundations.SquareTotal.Rational.value",
+    "GLCFoundations.SquareTotal.Rational.value_eq",
+    "GLCFoundations.SquareTotal.Rational.zero_path",
+    "GLCFoundations.SquareTotal.Rational.old_faces",
+    "GLCFoundations.SquareTotal.Rational.out_eq",
+    "GLCFoundations.SquareTotal.Rational.both",
+    "GLCFoundations.SquareTotal.Rational.sign_test",
+    "GLCFoundations.SquareTotal.inl_sign_assoc",
+    "GLCFoundations.SquareTotal.inr_sign_assoc",
+    "GLCFoundations.StableSquare.contraction",
+    "GLCFoundations.StableSquare.terminalModel",
+    "GLCFoundations.StableSquare.vertex",
+    "GLCFoundations.StableSquare.incomingIso",
+    "GLCFoundations.StableSquare.from_zero",
+    "GLCFoundations.StableSquare.to_zero",
+    "GLCFoundations.StableSquare.outTerminal",
+    "GLCFoundations.StableSquare.inTerminal",
+    "GLCFoundations.StableSquare.zero_initial",
+    "GLCFoundations.StableSquare.zero_final",
+    "GLCFoundations.StableSquare.zero_vertex",
+    "GLCFoundations.StableSquare.Splits",
+    "GLCFoundations.StableSquare.Splits.ext",
+    "GLCFoundations.StableSquare.Splits.lift",
+    "GLCFoundations.StableSquare.Splits.fac",
+    "GLCFoundations.StableSquare.Splits.limit",
+    "GLCFoundations.StableSquare.Splits.merge",
+    "GLCFoundations.StableSquare.Splits.onModel",
+    "GLCFoundations.StableSquare.Splits.transport",
+    "GLCFoundations.StableSquare.Product.gather",
+    "GLCFoundations.StableSquare.Product.project",
+    "GLCFoundations.StableSquare.Product.recover",
+    "GLCFoundations.StableSquare.Product.split",
+    "GLCFoundations.StableSquare.Product.right",
+    "GLCFoundations.StableSquare.Product.limit",
+    "GLCFoundations.StableSquare.Coproduct.gather",
+    "GLCFoundations.StableSquare.Coproduct.project",
+    "GLCFoundations.StableSquare.Coproduct.recover",
+    "GLCFoundations.StableSquare.Coproduct.split",
+    "GLCFoundations.StableSquare.Coproduct.right",
+    "GLCFoundations.StableSquare.Coproduct.limit",
+    "GLCFoundations.StableSquare.Criterion",
+    "GLCFoundations.StableSquare.span",
+    "GLCFoundations.StableSquare.cospan",
+    "GLCFoundations.StableSquare.criterion",
+    "GLCFoundations.StableSquare.finite",
+    "GLCFoundations.StableSquare.finite_vertices",
+    "GLCFoundations.StableSquare.Rational.R",
+    "GLCFoundations.StableSquare.Rational.loop",
+    "GLCFoundations.StableSquare.Rational.loop_faces",
+    "GLCFoundations.StableSquare.Rational.loop_nondegenerate",
+    "GLCFoundations.StableSquare.Rational.pair",
+    "GLCFoundations.StableSquare.Rational.prodEdge",
+    "GLCFoundations.StableSquare.Rational.coprodEdge",
+    "GLCFoundations.StableSquare.Rational.detected",
+    "GLCFoundations.StableSquare.Rational.product_test",
+    "GLCFoundations.StableSquare.Rational.coproduct_test",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
