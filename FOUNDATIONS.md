@@ -1046,6 +1046,30 @@ No dependency or toolchain upgrade is required for the former.
    squares and using equality of the two maps to Spec A defines this
    identification independently of the coaction. The transition
    preserves the map to Spec I even before imposing flatness.
+   [Descent along one derivation](GLCAmitsurConnection.lean) assumes
+   compatible k-linear derivations on A and B. The tensor connection
+   differentiates both factors, and their sum is balanced over A.
+   The connection preserves the invariant equalizer of a horizontal
+   coaction. Under flatness, recovery intertwines the extended
+   connection with the supplied operator and determines the descended
+   operator uniquely. Under faithful flatness the base comparison
+   also intertwines the operators. This treats one chosen derivation.
+   [Commutators in two directions](GLCAmitsurCommutator.lean) treat
+   two compatible pairs of derivations. The mixed terms in the two
+   compositions cancel. When the derivations commute on both rings,
+   the curvature is linear over the coefficient ring and commutes
+   with scalar extension and recovery. Faithful flatness reflects
+   vanishing after extension of a base pair. For a supplied coaction
+   with two horizontal operators, flatness alone suffices for the
+   commutator to vanish exactly when it vanishes on the invariants.
+   [Horizontal morphisms and descent](GLCAmitsurHorizontalCategory.lean)
+   give an equivalence for faithfully flat scalar extension and two
+   specified commuting derivations on each ring, compatible along the
+   algebra map. Modules carry commuting connection operators. Upstairs
+   the supplied Amitsur coaction must be horizontal in both directions.
+   Maps intertwine both operators and preserve the coaction upstairs.
+   Restriction to invariants needs no flatness, recovery needs flatness,
+   and the unit uses faithful flatness.
    The [round-trip comparison](GLCAmitsurRoundTrip.lean)
    recovers a specified base module under faithful flatness and checks
    naturality on coaction-preserving maps. The [affine overlap transition](GLCAmitsurOverlap.lean)
@@ -1173,6 +1197,19 @@ No dependency or toolchain upgrade is required for the former.
    are maps of coactions and descend to the ordinary maps over A.
    Both triangle identities hold by tensor contraction, with
    coevaluation independent of the chosen finite dual family.
+   [Tensor symmetry](GLCAmitsurSymmetry.lean) is the B-linear
+   factor swap. It intertwines the two coaction formulas by
+   commutativity of the coefficients. The swap is natural for
+   compatible maps and commutes with recovery and the comparison
+   on invariant submodules.
+   [Symmetric monoidal invariants](GLCAmitsurMonoidal.lean) use
+   the full subcategories of finite projectives of all ranks.
+   With faithful flatness and rings in one universe, Mathlib checks
+   that the invariant functor is a strong braided functor between
+   symmetric monoidal categories and an equivalence of categories.
+   Its comparison maps are the tensor and scalar comparisons above.
+   On the cover the tensor, associator, unitors and braiding have
+   the ordinary underlying B-linear maps.
    [Evaluation pairings](GLCAffinePairing.lean)
    extend across the actual tensor and unit comparisons. Compatible
    pairings of two specified base modules descend, and faithful flatness

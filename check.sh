@@ -87,6 +87,9 @@ import GLCAmitsurAlgebraRoundTrip
 import GLCAmitsurAlgebraCategory
 import GLCAffineSpecRecovery
 import GLCAmitsurRoundTrip
+import GLCAmitsurConnection
+import GLCAmitsurCommutator
+import GLCAmitsurHorizontalCategory
 import GLCAmitsurOverlap
 import GLCAmitsurTriple
 import GLCAmitsurOverlapConverse
@@ -113,6 +116,8 @@ import GLCFixedRankDescent
 import GLCAmitsurTensor
 import GLCAmitsurDual
 import GLCAmitsurDuality
+import GLCAmitsurSymmetry
+import GLCAmitsurMonoidal
 import GLCFaithfulContraction
 import GLCRankOneContraction
 import GLCRankOneFiber
@@ -1172,6 +1177,44 @@ set_option warningAsError true
 #print axioms GLCAmitsurDual.coevaluation_descends
 #print axioms GLCAmitsurDual.evaluation_triangle_module
 #print axioms GLCAmitsurDual.evaluation_triangle_dual
+#print axioms GLCAmitsurTensor.rho_comm
+#print axioms GLCAmitsurTensor.swapIso
+#print axioms GLCAmitsurTensor.swapIso_tmul
+#print axioms GLCAmitsurTensor.swapIso_symm
+#print axioms GLCAmitsurTensor.swapIso_natural
+#print axioms GLCAmitsurTensor.recoverTensor_comm
+#print axioms GLCAmitsurTensor.tensorIso_comm
+#print axioms GLCAmitsurTensor.recover_comm
+#print axioms GLCAmitsurMonoidal.base
+#print axioms GLCAmitsurMonoidal.cover
+#print axioms GLCAmitsurMonoidal.Base
+#print axioms GLCAmitsurMonoidal.Cover
+#print axioms GLCAmitsurMonoidal.baseMonoidal
+#print axioms GLCAmitsurMonoidal.descend
+#print axioms GLCAmitsurMonoidal.descendFull
+#print axioms GLCAmitsurMonoidal.descendFaithful
+#print axioms GLCAmitsurMonoidal.product
+#print axioms GLCAmitsurMonoidal.productMap
+#print axioms GLCAmitsurMonoidal.one
+#print axioms GLCAmitsurMonoidal.mult
+#print axioms GLCAmitsurMonoidal.unit
+#print axioms GLCAmitsurMonoidal.map_product
+#print axioms GLCAmitsurMonoidal.structureOnCover
+#print axioms GLCAmitsurMonoidal.data
+#print axioms GLCAmitsurMonoidal.monoidalCover
+#print axioms GLCAmitsurMonoidal.monoidalDescend
+#print axioms GLCAmitsurMonoidal.swap
+#print axioms GLCAmitsurMonoidal.map_swap
+#print axioms GLCAmitsurMonoidal.braidedCover
+#print axioms GLCAmitsurMonoidal.braidedDescend
+#print axioms GLCAmitsurMonoidal.symmetricCover
+#print axioms GLCAmitsurMonoidal.braiding_hom
+#print axioms GLCAmitsurMonoidal.mult_hom
+#print axioms GLCAmitsurMonoidal.unit_hom
+#print axioms GLCAmitsurMonoidal.descendEquivalence
+#print axioms GLCAmitsurMonoidal.associator_hom
+#print axioms GLCAmitsurMonoidal.leftUnitor_hom
+#print axioms GLCAmitsurMonoidal.rightUnitor_hom
 #print axioms GLCAffinePairing.tensorCompare
 #print axioms GLCAffinePairing.tensorCompare_tmul
 #print axioms GLCAffinePairing.tensorCompare_symm_tmul
@@ -1447,6 +1490,60 @@ set_option warningAsError true
 #print axioms GLCAmitsurRoundTrip.recover_natural
 #print axioms GLCAmitsurRoundTrip.canonical_preserves
 #print axioms GLCAmitsurRoundTrip.baseEquiv_natural
+#print axioms GLCAmitsurConnection.Connection
+#print axioms GLCAmitsurConnection.regular
+#print axioms GLCAmitsurConnection.extend
+#print axioms GLCAmitsurConnection.extend_tmul
+#print axioms GLCAmitsurConnection.restrict
+#print axioms GLCAmitsurConnection.Horizontal
+#print axioms GLCAmitsurConnection.invariant_stable
+#print axioms GLCAmitsurConnection.descend
+#print axioms GLCAmitsurConnection.descend_val
+#print axioms GLCAmitsurConnection.recover_horizontal
+#print axioms GLCAmitsurConnection.descend_unique
+#print axioms GLCAmitsurConnection.canonical_horizontal
+#print axioms GLCAmitsurConnection.base_horizontal
+#print axioms GLCAmitsurConnection.commutator
+#print axioms GLCAmitsurConnection.commutator_apply
+#print axioms GLCAmitsurConnection.commutator_eq_zero_iff
+#print axioms GLCAmitsurConnection.commutator_smul
+#print axioms GLCAmitsurConnection.curvature
+#print axioms GLCAmitsurConnection.curvature_apply
+#print axioms GLCAmitsurConnection.extend_comp_tmul
+#print axioms GLCAmitsurConnection.extend_commutator_tmul
+#print axioms GLCAmitsurConnection.curvature_extend
+#print axioms GLCAmitsurConnection.extend_commutator_zero
+#print axioms GLCAmitsurConnection.extend_commutator_zero_iff
+#print axioms GLCAmitsurConnection.descend_commutator_val
+#print axioms GLCAmitsurConnection.recover_commutator
+#print axioms GLCAmitsurConnection.recover_curvature
+#print axioms GLCAmitsurConnection.descend_commutator_zero_iff
+#print axioms GLCAmitsurConnection.descend_commute_iff
+#print axioms GLCAmitsurHorizontalCategory.Directions
+#print axioms GLCAmitsurHorizontalCategory.Base
+#print axioms GLCAmitsurHorizontalCategory.BaseHom
+#print axioms GLCAmitsurHorizontalCategory.baseCategory
+#print axioms GLCAmitsurHorizontalCategory.Compatible
+#print axioms GLCAmitsurHorizontalCategory.Cover
+#print axioms GLCAmitsurHorizontalCategory.CoverHom
+#print axioms GLCAmitsurHorizontalCategory.coverCategory
+#print axioms GLCAmitsurHorizontalCategory.extend_intertwines
+#print axioms GLCAmitsurHorizontalCategory.extendObj
+#print axioms GLCAmitsurHorizontalCategory.extendMap
+#print axioms GLCAmitsurHorizontalCategory.scalarExtension
+#print axioms GLCAmitsurHorizontalCategory.fixedObj
+#print axioms GLCAmitsurHorizontalCategory.fixedMap
+#print axioms GLCAmitsurHorizontalCategory.fixed
+#print axioms GLCAmitsurHorizontalCategory.symm_intertwines
+#print axioms GLCAmitsurHorizontalCategory.baseIso
+#print axioms GLCAmitsurHorizontalCategory.unitAt
+#print axioms GLCAmitsurHorizontalCategory.unitIso
+#print axioms GLCAmitsurHorizontalCategory.counitAt
+#print axioms GLCAmitsurHorizontalCategory.counitIso
+#print axioms GLCAmitsurHorizontalCategory.equivalence
+#print axioms GLCAmitsurHorizontalCategory.horizontalHomEquiv
+#print axioms GLCAmitsurHorizontalCategory.horizontalHomEquiv_apply
+#print axioms GLCAmitsurHorizontalCategory.horizontalHomEquiv_symm_apply
 #print axioms GLCAmitsurEffective.canonical
 #print axioms GLCAmitsurEffective.canonical_tmul
 #print axioms GLCAmitsurEffective.equalizerBaseChange
@@ -3904,6 +4001,159 @@ example :
 
 end AffineOperatorSmoke
 
+noncomputable section AmitsurConnectionSmoke
+open TensorProduct GLCAmitsurConnection GLCAmitsurEffective
+
+local notation "PolyQ" => Polynomial ℚ
+local notation "dxQ" => Polynomial.derivative' (R := ℚ)
+
+private theorem scalar_compat (a : ℚ) :
+    dxQ (algebraMap ℚ PolyQ a) = algebraMap ℚ PolyQ ((0 : Derivation ℚ ℚ ℚ) a) := by
+  rw [Derivation.map_algebraMap]
+  simp
+
+-- The base connection along the zero derivation is the identity.
+private noncomputable def scalarConn : Connection (0 : Derivation ℚ ℚ ℚ) ℚ where
+  op := LinearMap.id
+  leibniz _ _ := by simp
+
+local notation "CP" => canonical ℚ PolyQ ℚ
+local notation "NP" => GLCAmitsurConnection.extend scalar_compat scalarConn
+
+private noncomputable def fixedOne : GLCAmitsurCoaction.invariants ℚ PolyQ
+    (PolyQ ⊗[ℚ] ℚ) CP :=
+  ⟨1 ⊗ₜ[ℚ] (1 : ℚ), rfl⟩
+
+local instance : AddCommGroup (PolyQ ⊗[ℚ]
+    GLCAmitsurCoaction.invariants ℚ PolyQ (PolyQ ⊗[ℚ] ℚ) CP) :=
+  TensorProduct.addCommGroup (R := ℚ) (M := PolyQ)
+    (N := ↥(GLCAmitsurCoaction.invariants ℚ PolyQ (PolyQ ⊗[ℚ] ℚ) CP))
+
+-- Both terms of d/dX + id survive the recovery at X.
+example :
+    recover ℚ PolyQ (PolyQ ⊗[ℚ] ℚ) CP
+      ((GLCAmitsurConnection.extend scalar_compat
+        (descend scalar_compat CP NP (canonical_horizontal scalar_compat scalarConn))).op
+        (Polynomial.X ⊗ₜ[ℚ] fixedOne)) =
+      ((1 + Polynomial.X : PolyQ) ⊗ₜ[ℚ] (1 : ℚ)) := by
+  rw [recover_horizontal, recover_tmul]
+  change (NP).op ((Polynomial.X : PolyQ) • ((1 : PolyQ) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one, extend_tmul, add_tmul]
+  simp [scalarConn]
+
+open GLCAffineOperator
+local notation "LaurentQ" => AwayX ℚ
+local notation "invXQ" => IsLocalization.Away.invSelf (S := LaurentQ) (Polynomial.X : PolyQ)
+
+private theorem punctured_compat (p : PolyQ) :
+    derivAwayX ℚ (algebraMap PolyQ LaurentQ p) = algebraMap PolyQ LaurentQ (dxQ p) :=
+  derivAwayX_apply_polynomial ℚ p
+
+-- The two nonzero Leibniz terms cancel by balancing over the polynomial ring.
+example : (GLCAmitsurConnection.extend punctured_compat (regular dxQ)).op
+    (invXQ ⊗ₜ[PolyQ] (Polynomial.X : PolyQ)) = 0 := by
+  rw [extend_tmul, derivAwayX_apply_invX]
+  change (-(invXQ ^ 2)) ⊗ₜ[PolyQ] (Polynomial.X : PolyQ) +
+    invXQ ⊗ₜ[PolyQ] Polynomial.derivative (Polynomial.X : PolyQ) = 0
+  have h : (Polynomial.X : PolyQ) • (-(invXQ ^ 2)) = -invXQ := by
+    rw [Algebra.smul_def, mul_neg, pow_two, ← mul_assoc,
+      IsLocalization.Away.mul_invSelf, one_mul]
+  have ht := TensorProduct.smul_tmul (Polynomial.X : PolyQ) (-(invXQ ^ 2)) (1 : PolyQ)
+    (R := PolyQ)
+  rw [h, smul_eq_mul, mul_one] at ht
+  rw [← ht, Polynomial.derivative_X, neg_tmul, neg_add_cancel]
+
+section ConnectionCommutatorSmoke
+local notation "WQ" => (ℚ × ℚ)
+local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
+
+private theorem twice_compat (a : ℚ) :
+    twiceDX (algebraMap ℚ PolyQ a) = algebraMap ℚ PolyQ ((0 : Derivation ℚ ℚ ℚ) a) := by
+  rw [Derivation.map_algebraMap]
+  simp
+
+private theorem polynomial_commute : Function.Commute dxQ twiceDX :=
+  fun p => Derivation.map_smul dxQ (2 : ℚ) (dxQ p)
+
+-- The two strictly triangular operators have commutator diag(1,-1).
+private def upOp : Connection (0 : Derivation ℚ ℚ ℚ) WQ where
+  op := (LinearMap.inl ℚ ℚ ℚ).comp (LinearMap.snd ℚ ℚ ℚ)
+  leibniz _ _ := by simp
+
+private def downOp : Connection (0 : Derivation ℚ ℚ ℚ) WQ where
+  op := (LinearMap.inr ℚ ℚ ℚ).comp (LinearMap.fst ℚ ℚ ℚ)
+  leibniz _ _ := by simp
+
+private theorem signed_value : commutator upOp downOp (2, 3) = (2, -3) := by
+  rw [commutator_apply]
+  ext <;> simp [upOp, downOp]
+
+local notation "UP" => GLCAmitsurConnection.extend scalar_compat upOp
+local notation "DN" => GLCAmitsurConnection.extend twice_compat downOp
+local notation "coW" => canonical ℚ PolyQ WQ
+
+-- Both derivatives act nontrivially on X and both mixed terms cancel.
+example : commutator UP DN (Polynomial.X ⊗ₜ[ℚ] ((2, 3) : WQ)) =
+    Polynomial.X ⊗ₜ[ℚ] ((2, -3) : WQ) := by
+  rw [extend_commutator_tmul, polynomial_commute Polynomial.X, sub_self, zero_tmul,
+    zero_add, signed_value]
+
+-- Vanishing on the actual invariant equalizer would force vanishing
+-- upstairs by recovery and then on the original base by faithful flatness.
+example : commutator
+    (descend scalar_compat coW UP (canonical_horizontal scalar_compat upOp))
+    (descend twice_compat coW DN (canonical_horizontal twice_compat downOp)) ≠ 0 := by
+  intro h
+  have hb := (descend_commutator_zero_iff scalar_compat twice_compat coW UP DN
+    (canonical_horizontal scalar_compat upOp) (canonical_horizontal twice_compat downOp)
+    polynomial_commute).mp h
+  have ha := (extend_commutator_zero_iff scalar_compat twice_compat upOp downOp
+    polynomial_commute).mp hb
+  have hs := LinearMap.congr_fun ha ((2, 3) : WQ)
+  rw [signed_value, LinearMap.zero_apply] at hs
+  have : (2 : ℚ) = 0 := congrArg Prod.fst hs
+  norm_num at this
+
+section HorizontalDescentSmoke
+open GLCAmitsurHorizontalCategory
+
+private def rationalDirs : Directions ℚ ℚ := ⟨0, 0, fun _ => rfl⟩
+private def polyDirs : Directions ℚ PolyQ := ⟨dxQ, twiceDX, polynomial_commute⟩
+private theorem polyCompat : Compatible rationalDirs polyDirs := ⟨scalar_compat, twice_compat⟩
+
+-- The nilpotent operator commutes with the identity connection.
+private def plane : Base.{0,0,0} rationalDirs where
+  carrier := WQ
+  first := upOp
+  second := ⟨LinearMap.id, by intro a x; change a • x = (0 : ℚ) • x + a • x; simp⟩
+  comm := fun _ => rfl
+
+private def shearPart : BaseHom plane plane := ⟨upOp.op, fun _ => rfl, fun _ => rfl⟩
+
+local notation "mapPlane" => horizontalHomEquiv polyCompat plane plane
+
+-- A nonzero singular horizontal map on polynomial tensors.
+example : (mapPlane shearPart).hom.hom (Polynomial.X ⊗ₜ[ℚ] ((2, 3) : WQ)) =
+    Polynomial.X ⊗ₜ[ℚ] ((3, 0) : WQ) := rfl
+
+-- Descending that map through the equalizer gives the original value.
+example : ((mapPlane).symm (mapPlane shearPart)).hom ((2, 3) : WQ) = ((3, 0) : WQ) := by
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+-- The reverse triangular map cannot be a horizontal morphism.
+example : ¬ Function.Semiconj downOp.op plane.first.op plane.first.op := by
+  intro h
+  have hs := congrArg Prod.fst (h ((2, 3) : WQ))
+  change (0 : ℚ) = 2 at hs
+  norm_num at hs
+
+end HorizontalDescentSmoke
+
+end ConnectionCommutatorSmoke
+
+end AmitsurConnectionSmoke
+
 section TorusSmoke
 open GLC1.Torus MvPolynomial DualNumber
 
@@ -5914,6 +6164,43 @@ example : GLCAmitsurRoundTrip.mapInvariants ℚ KPoly
   coevaluation_descends tensorFactor 2
 
 end AmitsurDualSmoke
+
+section AmitsurSymmetrySmoke
+
+-- Tensor a rank-two extension with the rank-one scalar coaction.
+private noncomputable abbrev scalarFactor := GLCAmitsurTensor.scalar ℚ KPoly
+private noncomputable def projectivePair : GLCAmitsurMonoidal.Cover ℚ KPoly :=
+  ⟨tensorFactor, tensorRankTwo.property.1, tensorRankTwo.property.2.1⟩
+
+example : GLCFixedRankDescent.coverRank ℚ KPoly 1 scalarFactor := by
+  refine ⟨inferInstanceAs (Module.Finite KPoly KPoly),
+    inferInstanceAs (Module.Projective KPoly KPoly), fun p => ?_⟩
+  change Module.rankAtStalk KPoly p = 1
+  rw [GLCFiniteDescent.rankAtStalk_eq_fiber,
+    (AlgebraTensorModule.rid KPoly (Ideal.ResidueField p.asIdeal)
+      (Ideal.ResidueField p.asIdeal)).finrank_eq, Module.finrank_self]
+
+-- The bundled braiding sends the polynomial-weighted factors to the reverse order.
+example :
+    ((GLCAmitsurMonoidal.cover ℚ KPoly).ι.map
+      (β_ projectivePair (GLCAmitsurMonoidal.one ℚ KPoly)).hom).hom
+        (((Polynomial.X : KPoly) ⊗ₜ[ℚ] ((2, 3) : V)) ⊗ₜ[KPoly] ((Polynomial.X + 1) : KPoly)) =
+    ((Polynomial.X + 1) : KPoly) ⊗ₜ[KPoly] ((Polynomial.X : KPoly) ⊗ₜ[ℚ] ((2, 3) : V)) := by
+  rw [GLCAmitsurMonoidal.braiding_hom]
+  rfl
+
+-- On the equalizers the scalar returns in the first slot.
+example :
+    GLCAmitsurRoundTrip.mapInvariants ℚ KPoly (swapIso tensorFactor scalarFactor).hom.hom
+      (swapIso tensorFactor scalarFactor).hom.comm
+      (tensorIso tensorFactor scalarFactor (i₂ (2, 3) ⊗ₜ[ℚ] unitIso ℚ KPoly 5)) =
+      tensorIso scalarFactor tensorFactor (unitIso ℚ KPoly 5 ⊗ₜ[ℚ] i₂ (2, 3)) := by
+  rw [tensorIso_comm, TensorProduct.comm_tmul]
+
+noncomputable example : (GLCAmitsurMonoidal.descend ℚ KPoly).Braided := inferInstance
+example : (GLCAmitsurMonoidal.descend ℚ KPoly).IsEquivalence := inferInstance
+
+end AmitsurSymmetrySmoke
 
 end AmitsurTensorSmoke
 
@@ -8840,6 +9127,44 @@ expected = {
     "GLCAmitsurDual.coevaluation_descends",
     "GLCAmitsurDual.evaluation_triangle_module",
     "GLCAmitsurDual.evaluation_triangle_dual",
+    "GLCAmitsurTensor.rho_comm",
+    "GLCAmitsurTensor.swapIso",
+    "GLCAmitsurTensor.swapIso_tmul",
+    "GLCAmitsurTensor.swapIso_symm",
+    "GLCAmitsurTensor.swapIso_natural",
+    "GLCAmitsurTensor.recoverTensor_comm",
+    "GLCAmitsurTensor.tensorIso_comm",
+    "GLCAmitsurTensor.recover_comm",
+    "GLCAmitsurMonoidal.base",
+    "GLCAmitsurMonoidal.cover",
+    "GLCAmitsurMonoidal.Base",
+    "GLCAmitsurMonoidal.Cover",
+    "GLCAmitsurMonoidal.baseMonoidal",
+    "GLCAmitsurMonoidal.descend",
+    "GLCAmitsurMonoidal.descendFull",
+    "GLCAmitsurMonoidal.descendFaithful",
+    "GLCAmitsurMonoidal.product",
+    "GLCAmitsurMonoidal.productMap",
+    "GLCAmitsurMonoidal.one",
+    "GLCAmitsurMonoidal.mult",
+    "GLCAmitsurMonoidal.unit",
+    "GLCAmitsurMonoidal.map_product",
+    "GLCAmitsurMonoidal.structureOnCover",
+    "GLCAmitsurMonoidal.data",
+    "GLCAmitsurMonoidal.monoidalCover",
+    "GLCAmitsurMonoidal.monoidalDescend",
+    "GLCAmitsurMonoidal.swap",
+    "GLCAmitsurMonoidal.map_swap",
+    "GLCAmitsurMonoidal.braidedCover",
+    "GLCAmitsurMonoidal.braidedDescend",
+    "GLCAmitsurMonoidal.symmetricCover",
+    "GLCAmitsurMonoidal.braiding_hom",
+    "GLCAmitsurMonoidal.mult_hom",
+    "GLCAmitsurMonoidal.unit_hom",
+    "GLCAmitsurMonoidal.descendEquivalence",
+    "GLCAmitsurMonoidal.associator_hom",
+    "GLCAmitsurMonoidal.leftUnitor_hom",
+    "GLCAmitsurMonoidal.rightUnitor_hom",
     "GLCAffinePairing.tensorCompare",
     "GLCAffinePairing.tensorCompare_tmul",
     "GLCAffinePairing.tensorCompare_symm_tmul",
@@ -9115,6 +9440,60 @@ expected = {
     "GLCAmitsurRoundTrip.recover_natural",
     "GLCAmitsurRoundTrip.canonical_preserves",
     "GLCAmitsurRoundTrip.baseEquiv_natural",
+    "GLCAmitsurConnection.Connection",
+    "GLCAmitsurConnection.regular",
+    "GLCAmitsurConnection.extend",
+    "GLCAmitsurConnection.extend_tmul",
+    "GLCAmitsurConnection.restrict",
+    "GLCAmitsurConnection.Horizontal",
+    "GLCAmitsurConnection.invariant_stable",
+    "GLCAmitsurConnection.descend",
+    "GLCAmitsurConnection.descend_val",
+    "GLCAmitsurConnection.recover_horizontal",
+    "GLCAmitsurConnection.descend_unique",
+    "GLCAmitsurConnection.canonical_horizontal",
+    "GLCAmitsurConnection.base_horizontal",
+    "GLCAmitsurConnection.commutator",
+    "GLCAmitsurConnection.commutator_apply",
+    "GLCAmitsurConnection.commutator_eq_zero_iff",
+    "GLCAmitsurConnection.commutator_smul",
+    "GLCAmitsurConnection.curvature",
+    "GLCAmitsurConnection.curvature_apply",
+    "GLCAmitsurConnection.extend_comp_tmul",
+    "GLCAmitsurConnection.extend_commutator_tmul",
+    "GLCAmitsurConnection.curvature_extend",
+    "GLCAmitsurConnection.extend_commutator_zero",
+    "GLCAmitsurConnection.extend_commutator_zero_iff",
+    "GLCAmitsurConnection.descend_commutator_val",
+    "GLCAmitsurConnection.recover_commutator",
+    "GLCAmitsurConnection.recover_curvature",
+    "GLCAmitsurConnection.descend_commutator_zero_iff",
+    "GLCAmitsurConnection.descend_commute_iff",
+    "GLCAmitsurHorizontalCategory.Directions",
+    "GLCAmitsurHorizontalCategory.Base",
+    "GLCAmitsurHorizontalCategory.BaseHom",
+    "GLCAmitsurHorizontalCategory.baseCategory",
+    "GLCAmitsurHorizontalCategory.Compatible",
+    "GLCAmitsurHorizontalCategory.Cover",
+    "GLCAmitsurHorizontalCategory.CoverHom",
+    "GLCAmitsurHorizontalCategory.coverCategory",
+    "GLCAmitsurHorizontalCategory.extend_intertwines",
+    "GLCAmitsurHorizontalCategory.extendObj",
+    "GLCAmitsurHorizontalCategory.extendMap",
+    "GLCAmitsurHorizontalCategory.scalarExtension",
+    "GLCAmitsurHorizontalCategory.fixedObj",
+    "GLCAmitsurHorizontalCategory.fixedMap",
+    "GLCAmitsurHorizontalCategory.fixed",
+    "GLCAmitsurHorizontalCategory.symm_intertwines",
+    "GLCAmitsurHorizontalCategory.baseIso",
+    "GLCAmitsurHorizontalCategory.unitAt",
+    "GLCAmitsurHorizontalCategory.unitIso",
+    "GLCAmitsurHorizontalCategory.counitAt",
+    "GLCAmitsurHorizontalCategory.counitIso",
+    "GLCAmitsurHorizontalCategory.equivalence",
+    "GLCAmitsurHorizontalCategory.horizontalHomEquiv",
+    "GLCAmitsurHorizontalCategory.horizontalHomEquiv_apply",
+    "GLCAmitsurHorizontalCategory.horizontalHomEquiv_symm_apply",
     "GLCAmitsurEffective.canonical",
     "GLCAmitsurEffective.canonical_tmul",
     "GLCAmitsurEffective.equalizerBaseChange",
