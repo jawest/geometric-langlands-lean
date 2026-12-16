@@ -481,6 +481,67 @@ for every `z < 0`. The audit lifts `X² + X` to a nonzero section
 and checks vanishing at `−1`. These results concern the glued model.
 Comparison with Proj and its twisting sheaf remains open.
 
+[GLCProjectiveLineCech.lean](GLCProjectiveLineCech.lean) computes the
+first Čech quotient of this two-chart presentation. The difference
+`(p,q) ↦ p(X) − X^z q(X⁻¹)` has kernel `matching k z`. Its image
+`k[X] + X^z k[X⁻¹]` consists exactly of Laurent polynomials whose
+coefficients vanish for `z < m < 0`. Indeed the zero chart supplies
+every monomial with `m ≥ 0`, and the infinity chart supplies those
+with `m ≤ z`. The quotient has basis the remaining classes of `X^m`
+and dimension `max(−z−1, 0)`.
+
+[GLCProjectiveLineCechSections.lean](GLCProjectiveLineCechSections.lean)
+evaluates the two maps in the equalizer presentation on sections of
+the chart pushforwards. `Cech.sectionDifference_polynomial` uses the
+transition between the actual chart trivializations.
+`Cech.compare_difference` works for every pair of sections, and
+`Cech.sectionNormalForm` gives the base-linear coefficient comparison
+on their Čech quotient. The audit checks independence of the classes
+of `X⁻²` and `X⁻¹` in this section quotient at twist `−3` and checks
+dimension zero at `−1`. A comparison with derived sheaf cohomology
+would require an acyclicity or other comparison theorem.
+
+[GLCProjectiveLineResidue.lean](GLCProjectiveLineResidue.lean) proves
+Čech-level residue duality for every `n ≥ 0`. It pairs global sections
+of twist `n` with the first Čech quotient of twist `−n−2`.
+`Residue.pairing_mk` reads the coefficient of `X⁻¹` in the product of
+the zero-chart polynomial and a Laurent representative. The infinity
+chart gives the same result after changing frame. The coefficient
+vanishes separately on `k[X]` and `X^(−n−2) k[X⁻¹]` after multiplication
+by the global section. Adding an actual section boundary thus preserves
+the value. The dual bases pair `X^i` with the class of `X^(−1−i)`.
+`Residue.pairing` and `Residue.transpose` identify each space linearly
+with the dual of the other. At `n = 1` the audit pairs `2 + 3X` with
+`5X⁻¹ + 7X⁻² + 11X⁻³ + X⁴` and obtains `31`.
+
+[GLCProjectiveLineResolution.lean](GLCProjectiveLineResolution.lean)
+proves `Resolution.shortExact` in the abelian category of module
+sheaves on the glued scheme. For the two chart inclusions `j₀, j∞`
+and common open inclusion `i`, the sequence is
+
+```
+0 → L_z → j₀* O × j∞* O → i* O → 0.
+```
+
+Here the regular tilde lines give the chart frames and the zero frame
+identifies the overlap line. The differential subtracts the infinity
+restriction after the twist transition. Its kernel is the defining
+equalizer. For a germ at `x`, intersect a representative's open with
+a chart containing `x`. The opposite chart then restricts bijectively
+to the overlap there, giving a lift with the appropriate sign.
+`Resolution.stalk_surjective` records surjectivity on the underlying
+abelian-group stalks. At `z = −3` the audit checks this together with
+failure of surjectivity on global sections. The class of `X⁻¹`
+obstructs a global lift for every `z < −1`.
+
+The pin defines `CategoryTheory.Sheaf.H` via Ext in
+[`SheafCohomology/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean).
+To use this as an acyclic resolution one still needs vanishing of
+`Sheaf.H F q` for `q > 0` and `F` the underlying abelian sheaf of
+each of the chart and overlap direct images above. The pin supplies
+no such affine direct-image vanishing theorem. The short exact
+sequence alone does not identify the Čech quotient with sheaf cohomology.
+
 The following geometric steps remain open.
 
 * Construct derived de Rham local systems for the dual torus on the curve.

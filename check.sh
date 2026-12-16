@@ -129,6 +129,10 @@ import GLCProjectiveLineCharts
 import GLCProjectiveLineMatching
 import GLCProjectiveLineSections
 import GLCProjectiveLineBase
+import GLCProjectiveLineCech
+import GLCProjectiveLineCechSections
+import GLCProjectiveLineResidue
+import GLCProjectiveLineResolution
 import GLCSchemeModulePullback
 import GLCSchemeModuleScalar
 import GLCSchemeFrameChange
@@ -781,6 +785,66 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Sections.global_finrank
 #print axioms GLC1.ProjectiveLine.Sections.global_negative
 #print axioms GLC1.ProjectiveLine.Sections.globalDegreeEquiv_symm
+#print axioms GLC1.ProjectiveLine.Cech.difference
+#print axioms GLC1.ProjectiveLine.Cech.difference_apply
+#print axioms GLC1.ProjectiveLine.Cech.ker_difference
+#print axioms GLC1.ProjectiveLine.Cech.First
+#print axioms GLC1.ProjectiveLine.Cech.window
+#print axioms GLC1.ProjectiveLine.Cech.window_difference
+#print axioms GLC1.ProjectiveLine.Cech.outside
+#print axioms GLC1.ProjectiveLine.Cech.range_difference
+#print axioms GLC1.ProjectiveLine.Cech.window_T
+#print axioms GLC1.ProjectiveLine.Cech.window_surjective
+#print axioms GLC1.ProjectiveLine.Cech.normalForm
+#print axioms GLC1.ProjectiveLine.Cech.normalForm_mk
+#print axioms GLC1.ProjectiveLine.Cech.monomialBasis
+#print axioms GLC1.ProjectiveLine.Cech.monomialBasis_apply
+#print axioms GLC1.ProjectiveLine.Cech.first_finrank
+#print axioms GLC1.ProjectiveLine.Cech.Chart
+#print axioms GLC1.ProjectiveLine.Cech.Intersection
+#print axioms GLC1.ProjectiveLine.Cech.chartModule
+#print axioms GLC1.ProjectiveLine.Cech.intersectionModule
+#print axioms GLC1.ProjectiveLine.Cech.sectionDifference
+#print axioms GLC1.ProjectiveLine.Cech.sectionDifference_polynomial
+#print axioms GLC1.ProjectiveLine.Cech.overlapCoordinate
+#print axioms GLC1.ProjectiveLine.Cech.overlapCoordinate_difference
+#print axioms GLC1.ProjectiveLine.Cech.compare_difference
+#print axioms GLC1.ProjectiveLine.Cech.compare_range
+#print axioms GLC1.ProjectiveLine.Cech.SectionFirst
+#print axioms GLC1.ProjectiveLine.Cech.sectionComparison
+#print axioms GLC1.ProjectiveLine.Cech.sectionNormalForm
+#print axioms GLC1.ProjectiveLine.Cech.sectionNormalForm_mk
+#print axioms GLC1.ProjectiveLine.Cech.section_finrank
+#print axioms GLC1.ProjectiveLine.Residue.mode
+#print axioms GLC1.ProjectiveLine.Residue.coefficients
+#print axioms GLC1.ProjectiveLine.Residue.globalBasis
+#print axioms GLC1.ProjectiveLine.Residue.globalBasis_apply
+#print axioms GLC1.ProjectiveLine.Residue.quotientBasis
+#print axioms GLC1.ProjectiveLine.Residue.quotientBasis_apply
+#print axioms GLC1.ProjectiveLine.Residue.pairing
+#print axioms GLC1.ProjectiveLine.Residue.pairing_basis
+#print axioms GLC1.ProjectiveLine.Residue.pairing_globalBasis
+#print axioms GLC1.ProjectiveLine.Residue.transpose
+#print axioms GLC1.ProjectiveLine.Residue.transpose_apply
+#print axioms GLC1.ProjectiveLine.Residue.residue
+#print axioms GLC1.ProjectiveLine.Residue.pairing_mk
+#print axioms GLC1.ProjectiveLine.Residue.pairing_mk_infinity
+#print axioms GLC1.ProjectiveLine.Residue.residue_add_boundary
+#print axioms GLC1.ProjectiveLine.Residue.residue_difference
+#print axioms GLC1.ProjectiveLine.Residue.residue_subspaces
+#print axioms GLC1.ProjectiveLine.Charts.fromInfinity_bijective_on_zero
+#print axioms GLC1.ProjectiveLine.Charts.fromZero_bijective_on_infinity
+#print axioms GLC1.ProjectiveLine.Resolution.terms
+#print axioms GLC1.ProjectiveLine.Resolution.augmentation
+#print axioms GLC1.ProjectiveLine.Resolution.differential
+#print axioms GLC1.ProjectiveLine.Resolution.resolution
+#print axioms GLC1.ProjectiveLine.Resolution.differential_top
+#print axioms GLC1.ProjectiveLine.Resolution.chart_surjective
+#print axioms GLC1.ProjectiveLine.Resolution.locally_surjective
+#print axioms GLC1.ProjectiveLine.Resolution.stalk_surjective
+#print axioms GLC1.ProjectiveLine.Resolution.differential_epi
+#print axioms GLC1.ProjectiveLine.Resolution.shortExact
+#print axioms GLC1.ProjectiveLine.Resolution.not_surjective_top
 #print axioms GLCAffineTildeFunctor.atPoint_id
 #print axioms GLCAffineTildeFunctor.atPoint_comp
 #print axioms GLCAffineTildeFunctor.tildeFunctor
@@ -3980,6 +4044,65 @@ example : Module.finrank ℚ (Global ℚ 2) = 3 := global_finrank ℚ 2
 example (x : Global ℚ (-1)) : x = 0 := global_negative ℚ (by decide) x
 
 end ProjectiveLineBaseSmoke
+
+section ProjectiveLineCechSmoke
+open GLC1.ProjectiveLine.Cech
+open LaurentPolynomial (T)
+
+-- Independence of the actual overlap classes in the twist −3 quotient.
+example :
+    LinearIndependent ℚ ![
+      (Submodule.Quotient.mk ((overlapCoordinate ℚ).symm (T (-2))) : SectionFirst ℚ (-3)),
+      (Submodule.Quotient.mk ((overlapCoordinate ℚ).symm (T (-1))) : SectionFirst ℚ (-3))] := by
+  apply LinearIndependent.pair_iff.mpr
+  intro a b h
+  have e := congrArg (sectionNormalForm ℚ (-3)) h
+  rw [map_add, map_smul, map_smul, map_zero] at e
+  have h₂ := congrFun e (⟨-2, by decide⟩ : Set.Ioo (-3 : ℤ) 0)
+  have h₁ := congrFun e (⟨-1, by decide⟩ : Set.Ioo (-3 : ℤ) 0)
+  norm_num [sectionNormalForm_mk, LaurentPolynomial.T_apply] at h₂ h₁
+  exact ⟨h₂, h₁⟩
+
+example : Module.finrank ℚ (SectionFirst ℚ (-3)) = 2 := section_finrank ℚ (-3)
+example : Module.finrank ℚ (SectionFirst ℚ (-1)) = 0 := section_finrank ℚ (-1)
+
+end ProjectiveLineCechSmoke
+
+section ProjectiveLineResidueSmoke
+open GLC1.ProjectiveLine.Residue GLC1.ProjectiveLine.Cech
+open GLC1.ProjectiveLine.Sections
+open LaurentPolynomial (T)
+
+-- At n = 1, pair 2 + 3X with 5X⁻¹ + 7X⁻² + 11X⁻³ + X⁴.
+-- The last two terms are boundaries from opposite charts.
+example :
+    pairing ℚ 1 ((2 : ℚ) • globalBasis ℚ 1 0 + (3 : ℚ) • globalBasis ℚ 1 1)
+      (Submodule.Quotient.mk ((overlapCoordinate ℚ).symm
+        ((5 : ℚ) • T (-1) + (7 : ℚ) • T (-2) + (11 : ℚ) • T (-3) + T 4))) = 31 := by
+  rw [map_add, map_smul, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+    LinearMap.smul_apply, pairing_globalBasis, pairing_globalBasis,
+    sectionNormalForm_mk, sectionNormalForm_mk, LinearEquiv.apply_symm_apply]
+  have ha (f g : LaurentPolynomial ℚ) (m : ℤ) : (f + g) m = f m + g m := rfl
+  have hs (a : ℚ) (f : LaurentPolynomial ℚ) (m : ℤ) : (a • f) m = a * f m := rfl
+  norm_num [mode, ha, hs, LaurentPolynomial.T_apply]
+
+end ProjectiveLineResidueSmoke
+
+section ProjectiveLineResolutionSmoke
+open GLC1.ProjectiveLine.Resolution GLC1.ProjectiveLine.TwoChart Opposite
+
+-- At twist −3, the differential is surjective on stalks but fails on global sections.
+example :
+    (resolution ℚ (-3)).ShortExact ∧
+      ¬ Function.Surjective ((differential ℚ (-3)).val.app (op ⊤)) :=
+  ⟨shortExact ℚ (-3), not_surjective_top ℚ (-3) (by decide)⟩
+
+example (x : model ℚ) :
+    Function.Surjective ((TopCat.Presheaf.stalkFunctor AddCommGrp.{0} x).map
+      ((SheafOfModules.toSheaf (model ℚ).ringCatSheaf).map (differential ℚ (-3))).val) :=
+  stalk_surjective ℚ (-3) x
+
+end ProjectiveLineResolutionSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -7576,6 +7699,66 @@ expected = {
     "GLC1.ProjectiveLine.Sections.global_finrank",
     "GLC1.ProjectiveLine.Sections.global_negative",
     "GLC1.ProjectiveLine.Sections.globalDegreeEquiv_symm",
+    "GLC1.ProjectiveLine.Cech.difference",
+    "GLC1.ProjectiveLine.Cech.difference_apply",
+    "GLC1.ProjectiveLine.Cech.ker_difference",
+    "GLC1.ProjectiveLine.Cech.First",
+    "GLC1.ProjectiveLine.Cech.window",
+    "GLC1.ProjectiveLine.Cech.window_difference",
+    "GLC1.ProjectiveLine.Cech.outside",
+    "GLC1.ProjectiveLine.Cech.range_difference",
+    "GLC1.ProjectiveLine.Cech.window_T",
+    "GLC1.ProjectiveLine.Cech.window_surjective",
+    "GLC1.ProjectiveLine.Cech.normalForm",
+    "GLC1.ProjectiveLine.Cech.normalForm_mk",
+    "GLC1.ProjectiveLine.Cech.monomialBasis",
+    "GLC1.ProjectiveLine.Cech.monomialBasis_apply",
+    "GLC1.ProjectiveLine.Cech.first_finrank",
+    "GLC1.ProjectiveLine.Cech.Chart",
+    "GLC1.ProjectiveLine.Cech.Intersection",
+    "GLC1.ProjectiveLine.Cech.chartModule",
+    "GLC1.ProjectiveLine.Cech.intersectionModule",
+    "GLC1.ProjectiveLine.Cech.sectionDifference",
+    "GLC1.ProjectiveLine.Cech.sectionDifference_polynomial",
+    "GLC1.ProjectiveLine.Cech.overlapCoordinate",
+    "GLC1.ProjectiveLine.Cech.overlapCoordinate_difference",
+    "GLC1.ProjectiveLine.Cech.compare_difference",
+    "GLC1.ProjectiveLine.Cech.compare_range",
+    "GLC1.ProjectiveLine.Cech.SectionFirst",
+    "GLC1.ProjectiveLine.Cech.sectionComparison",
+    "GLC1.ProjectiveLine.Cech.sectionNormalForm",
+    "GLC1.ProjectiveLine.Cech.sectionNormalForm_mk",
+    "GLC1.ProjectiveLine.Cech.section_finrank",
+    "GLC1.ProjectiveLine.Residue.mode",
+    "GLC1.ProjectiveLine.Residue.coefficients",
+    "GLC1.ProjectiveLine.Residue.globalBasis",
+    "GLC1.ProjectiveLine.Residue.globalBasis_apply",
+    "GLC1.ProjectiveLine.Residue.quotientBasis",
+    "GLC1.ProjectiveLine.Residue.quotientBasis_apply",
+    "GLC1.ProjectiveLine.Residue.pairing",
+    "GLC1.ProjectiveLine.Residue.pairing_basis",
+    "GLC1.ProjectiveLine.Residue.pairing_globalBasis",
+    "GLC1.ProjectiveLine.Residue.transpose",
+    "GLC1.ProjectiveLine.Residue.transpose_apply",
+    "GLC1.ProjectiveLine.Residue.residue",
+    "GLC1.ProjectiveLine.Residue.pairing_mk",
+    "GLC1.ProjectiveLine.Residue.pairing_mk_infinity",
+    "GLC1.ProjectiveLine.Residue.residue_add_boundary",
+    "GLC1.ProjectiveLine.Residue.residue_difference",
+    "GLC1.ProjectiveLine.Residue.residue_subspaces",
+    "GLC1.ProjectiveLine.Charts.fromInfinity_bijective_on_zero",
+    "GLC1.ProjectiveLine.Charts.fromZero_bijective_on_infinity",
+    "GLC1.ProjectiveLine.Resolution.terms",
+    "GLC1.ProjectiveLine.Resolution.augmentation",
+    "GLC1.ProjectiveLine.Resolution.differential",
+    "GLC1.ProjectiveLine.Resolution.resolution",
+    "GLC1.ProjectiveLine.Resolution.differential_top",
+    "GLC1.ProjectiveLine.Resolution.chart_surjective",
+    "GLC1.ProjectiveLine.Resolution.locally_surjective",
+    "GLC1.ProjectiveLine.Resolution.stalk_surjective",
+    "GLC1.ProjectiveLine.Resolution.differential_epi",
+    "GLC1.ProjectiveLine.Resolution.shortExact",
+    "GLC1.ProjectiveLine.Resolution.not_surjective_top",
     "GLCAffineTildeFunctor.atPoint_id",
     "GLCAffineTildeFunctor.atPoint_comp",
     "GLCAffineTildeFunctor.tildeFunctor",

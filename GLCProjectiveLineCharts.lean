@@ -82,27 +82,33 @@ local notation "p₁" => projection k Side.infinity
 instance projection_open (i : Side.{u}) : IsOpenImmersion (projection k i) := by
   cases i <;> unfold projection <;> dsimp only <;> infer_instance
 
-theorem left_bijective (U : (Y₀).Opens) (hu : U ≤ (j₀).opensRange) :
-    Function.Bijective ((left k z).val.app (op U)) := by
+theorem fromInfinity_bijective_on_zero (U : (Y₀).Opens) (hu : U ≤ (j₀).opensRange) :
+    Function.Bijective ((fromInfinity k z).val.app (op U)) := by
   have hr : (p₁).opensRange = j₁ ⁻¹ᵁ (j₀).opensRange :=
     (Scheme.Hom.opensRange_comp_of_isIso (overlapIso k).hom (pullback.snd j₀ j₁)).trans
       (IsOpenImmersion.opensRange_pullback_snd_of_left j₀ j₁)
-  have hb : Function.Bijective ((fromInfinity k z).val.app (op U)) :=
-    boundary_bijective j₁ p₁ (inclusion k) (intersection k).w.symm (chartLine k)
+  exact boundary_bijective j₁ p₁ (inclusion k) (intersection k).w.symm (chartLine k)
       (restricted k Side.zero) GLCAffineTildeUnit.sheafIso
       ((twist k z).change Side.infinity Side.zero) U
       (((j₁).preimage_le_preimage_of_le hu).trans hr.ge)
+
+theorem left_bijective (U : (Y₀).Opens) (hu : U ≤ (j₀).opensRange) :
+    Function.Bijective ((left k z).val.app (op U)) := by
+  have hb := fromInfinity_bijective_on_zero k z U hu
   exact first_bijective (sections_iff k z U) (compatible k z U) hb
 
-theorem right_bijective (U : (Y₀).Opens) (hu : U ≤ (j₁).opensRange) :
-    Function.Bijective ((right k z).val.app (op U)) := by
+theorem fromZero_bijective_on_infinity (U : (Y₀).Opens) (hu : U ≤ (j₁).opensRange) :
+    Function.Bijective ((fromZero k).val.app (op U)) := by
   have hr : (p₀).opensRange = j₀ ⁻¹ᵁ (j₁).opensRange :=
     (Scheme.Hom.opensRange_comp_of_isIso (overlapIso k).hom (pullback.fst j₀ j₁)).trans
       (IsOpenImmersion.opensRange_pullback_fst_of_right j₁ j₀)
-  have hb : Function.Bijective ((fromZero k).val.app (op U)) :=
-    boundary_bijective j₀ p₀ (inclusion k) rfl (chartLine k) (restricted k Side.zero)
+  exact boundary_bijective j₀ p₀ (inclusion k) rfl (chartLine k) (restricted k Side.zero)
       GLCAffineTildeUnit.sheafIso (Iso.refl _) U
       (((j₀).preimage_le_preimage_of_le hu).trans hr.ge)
+
+theorem right_bijective (U : (Y₀).Opens) (hu : U ≤ (j₁).opensRange) :
+    Function.Bijective ((right k z).val.app (op U)) := by
+  have hb := fromZero_bijective_on_infinity k U hu
   refine first_bijective (b := (left k z).val.app (op U))
     (f := (fromInfinity k z).val.app (op U)) ?_ (fun x => (compatible k z U x).symm) hb
   intro s t
