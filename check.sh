@@ -476,6 +476,100 @@ import GLCProjectiveZeroTransport
 import GLCProjectiveZeroGroups
 import GLCProjectiveZeroClasses
 import GLCProjectiveZeroUnit
+import GLCProjectiveCupFrames
+import GLCProjectiveCupProduct
+import GLCProjectiveCupCochains
+import GLCProjectiveCupWedge
+import GLCProjectiveCupGrading
+import GLCProjectiveCupModes
+import GLCProjectiveCupCycles
+import GLCProjectiveCupQuotient
+import GLCProjectiveCupSign
+import GLCProjectiveCupCompare
+import GLCProjectiveInfDual
+import GLCProjectiveInfChart
+import GLCProjectiveInfRestrict
+import GLCProjectiveInfGauge
+import GLCProjectiveInfGroupoid
+import GLCProjectiveInfRaw
+import GLCProjectiveInfCompare
+import GLCProjectiveInfClassify
+import GLCProjectiveInfFrame
+import GLCProjectiveInfMixed
+import GLCProjectiveWeightCharts
+import GLCProjectiveWeightDifferential
+import GLCProjectiveWeightLift
+import GLCProjectiveWeightContract
+import GLCProjectiveWeightBlock
+import GLCProjectiveWeightBase
+import GLCProjectiveWeightNatural
+import GLCProjectiveWeightResidue
+import GLCProjectiveWeightCube
+import GLCProjectiveWeightAction
+import GLCProjectiveWeightModThree
+import GLCProjectiveWeightRules
+import GLCProjectiveWeightProduct
+import GLCProjectiveWeightModes
+import GLCProjectiveWeightExtension
+import GLCProjectiveWeightField
+import GLCProjectiveWeightTransport
+import GLCProjectiveWeightWindow
+import GLCProjectiveMatProduct
+import GLCProjectiveMatBracket
+import GLCProjectiveMatJacobi
+import GLCProjectiveMatSplit
+import GLCProjectiveMatContract
+import GLCProjectiveMatReduction
+import GLCProjectiveMatCohomology
+import GLCProjectiveMatAction
+import GLCProjectiveMatConjugate
+import GLCProjectiveMatExamples
+import GLCProjectiveMatRoot
+import GLCProjectiveMatTrace
+import GLCProjectiveMatClassProduct
+import GLCProjectiveMatClassAction
+import GLCProjectiveLiftBasis
+import GLCProjectiveLiftUnits
+import GLCProjectiveLiftConnection
+import GLCProjectiveLiftAtlas
+import GLCProjectiveLiftMaps
+import GLCProjectiveLiftPresent
+import GLCProjectiveLiftAlign
+import GLCProjectiveLiftFull
+import GLCProjectiveLiftStandard
+import GLCProjectiveLiftEquivalence
+import GLCProjectiveLiftPoint
+import GLCProjectiveLiftFramed
+import GLCProjectiveLiftExample
+import GLCProjectiveEffectiveOpen
+import GLCProjectiveEffectiveSpace
+import GLCProjectiveEffectiveEdge
+import GLCProjectiveEffectivePairs
+import GLCProjectiveEffectiveGlue
+import GLCProjectiveEffectiveCharts
+import GLCProjectiveEffectiveLocal
+import GLCProjectiveEffectiveLeibniz
+import GLCProjectiveEffectiveFormula
+import GLCProjectiveEffectiveAffine
+import GLCProjectiveEffectiveCovariance
+import GLCProjectiveEffectiveOperator
+import GLCProjectiveEffectiveTransport
+import GLCProjectiveEffectiveGlobal
+import GLCProjectiveEffectiveRecover
+import GLCProjectiveEffectiveScale
+import GLCProjectiveEffectiveMaps
+import GLCProjectiveEffectiveDirect
+import GLCProjectiveEffectiveGauge
+import GLCProjectiveEffectiveHorizontal
+import GLCProjectiveEffectiveRead
+import GLCProjectiveEffectiveExample
+import GLCProjectiveNilOrder
+import GLCProjectiveNilStep
+import GLCProjectiveNilFactor
+import GLCProjectiveNilUnique
+import GLCProjectiveNilQuadratic
+import GLCProjectiveNilDerivative
+import GLCProjectiveNilObstruction
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -2338,6 +2432,923 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.RegularDR.resolvedLog
 #print axioms GLC1.ProjectiveLine.RegularDR.resolved_log
 #print axioms GLC1.ProjectiveLine.RegularDR.resolved_trace
+#print axioms GLC1.ProjectiveLine.Cup.Cochains
+#print axioms GLC1.ProjectiveLine.Cup.Coordinates
+#print axioms GLC1.ProjectiveLine.Cup.charts
+#print axioms GLC1.ProjectiveLine.Cup.read
+#print axioms GLC1.ProjectiveLine.Cup.left
+#print axioms GLC1.ProjectiveLine.Cup.right
+#print axioms GLC1.ProjectiveLine.Cup.grad
+#print axioms GLC1.ProjectiveLine.Cup.deriv
+#print axioms GLC1.ProjectiveLine.Cup.grad_mul
+#print axioms GLC1.ProjectiveLine.Cup.deriv_mul
+#print axioms GLC1.ProjectiveLine.Cup.square_left
+#print axioms GLC1.ProjectiveLine.Cup.square_right
+#print axioms GLC1.ProjectiveLine.Cup.read_functions
+#print axioms GLC1.ProjectiveLine.Cup.read_forms
+#print axioms GLC1.ProjectiveLine.Cup.read_grad
+#print axioms GLC1.ProjectiveLine.Cup.read_deriv
+#print axioms GLC1.ProjectiveLine.Cup.multiply
+#print axioms GLC1.ProjectiveLine.Cup.multiply_assoc
+#print axioms GLC1.ProjectiveLine.Cup.multiply_add
+#print axioms GLC1.ProjectiveLine.Cup.add_multiply
+#print axioms GLC1.ProjectiveLine.Cup.multiply_smul
+#print axioms GLC1.ProjectiveLine.Cup.smul_multiply
+#print axioms GLC1.ProjectiveLine.Cup.product
+#print axioms GLC1.ProjectiveLine.Cup.sign
+#print axioms GLC1.ProjectiveLine.Cup.differential
+#print axioms GLC1.ProjectiveLine.Cup.signed_rule
+#print axioms GLC1.ProjectiveLine.Cup.d
+#print axioms GLC1.ProjectiveLine.Cup.parity
+#print axioms GLC1.ProjectiveLine.Cup.d_squared
+#print axioms GLC1.ProjectiveLine.Cup.d_parity
+#print axioms GLC1.ProjectiveLine.Cup.read_d
+#print axioms GLC1.ProjectiveLine.Cup.read_parity
+#print axioms GLC1.ProjectiveLine.Cup.cup
+#print axioms GLC1.ProjectiveLine.Cup.read_cup
+#print axioms GLC1.ProjectiveLine.Cup.associative
+#print axioms GLC1.ProjectiveLine.Cup.leibniz
+#print axioms GLC1.ProjectiveLine.Cup.augment_mul
+#print axioms GLC1.ProjectiveLine.Cup.wedge_zero
+#print axioms GLC1.ProjectiveLine.Cup.wedgePair
+#print axioms GLC1.ProjectiveLine.Cup.wedge_mul
+#print axioms GLC1.ProjectiveLine.Cup.chart_wedge
+#print axioms GLC1.ProjectiveLine.Cup.overlap_wedge
+#print axioms GLC1.ProjectiveLine.Cup.restricted
+#print axioms GLC1.ProjectiveLine.Cup.mixed
+#print axioms GLC1.ProjectiveLine.Cup.cup_mixed
+#print axioms GLC1.ProjectiveLine.Cup.Supported
+#print axioms GLC1.ProjectiveLine.Cup.Homogeneous
+#print axioms GLC1.ProjectiveLine.Cup.support_mul
+#print axioms GLC1.ProjectiveLine.Cup.graded
+#print axioms GLC1.ProjectiveLine.Cup.includeModes
+#print axioms GLC1.ProjectiveLine.Cup.coeff
+#print axioms GLC1.ProjectiveLine.Cup.coeff_d
+#print axioms GLC1.ProjectiveLine.Cup.closed
+#print axioms GLC1.ProjectiveLine.Cup.coeff_include
+#print axioms GLC1.ProjectiveLine.Cup.include_origin
+#print axioms GLC1.ProjectiveLine.Cup.read_modes
+#print axioms GLC1.ProjectiveLine.Cup.include_mul
+#print axioms GLC1.ProjectiveLine.Cup.unit
+#print axioms GLC1.ProjectiveLine.Cup.inclusion_components
+#print axioms GLC1.ProjectiveLine.Cup.inclusion_quasi
+#print axioms GLC1.ProjectiveLine.Cup.Cycles
+#print axioms GLC1.ProjectiveLine.Cup.represent
+#print axioms GLC1.ProjectiveLine.Cup.multiplyCycles
+#print axioms GLC1.ProjectiveLine.Cup.lower
+#print axioms GLC1.ProjectiveLine.Cup.normalize
+#print axioms GLC1.ProjectiveLine.Cup.correction
+#print axioms GLC1.ProjectiveLine.Cup.normalize_product
+#print axioms GLC1.ProjectiveLine.Cup.coeff_product
+#print axioms GLC1.ProjectiveLine.Cup.boundary
+#print axioms GLC1.ProjectiveLine.Cup.Cohomology
+#print axioms GLC1.ProjectiveLine.Cup.invariant
+#print axioms GLC1.ProjectiveLine.Cup.classify
+#print axioms GLC1.ProjectiveLine.Cup.classify_mk
+#print axioms GLC1.ProjectiveLine.Cup.times
+#print axioms GLC1.ProjectiveLine.Cup.classify_times
+#print axioms GLC1.ProjectiveLine.Cup.times_mk
+#print axioms GLC1.ProjectiveLine.Cup.constant
+#print axioms GLC1.ProjectiveLine.Cup.generator
+#print axioms GLC1.ProjectiveLine.Cup.generator_read
+#print axioms GLC1.ProjectiveLine.Cup.generator_form
+#print axioms GLC1.ProjectiveLine.Cup.generator_ne
+#print axioms GLC1.ProjectiveLine.Cup.generator_square
+#print axioms GLC1.ProjectiveLine.Cup.constant_mul
+#print axioms GLC1.ProjectiveLine.Cup.chartX
+#print axioms GLC1.ProjectiveLine.Cup.inverseX
+#print axioms GLC1.ProjectiveLine.Cup.logForm
+#print axioms GLC1.ProjectiveLine.Cup.chartX_read
+#print axioms GLC1.ProjectiveLine.Cup.inverseX_read
+#print axioms GLC1.ProjectiveLine.Cup.logForm_read
+#print axioms GLC1.ProjectiveLine.Cup.left_X
+#print axioms GLC1.ProjectiveLine.Cup.deriv_inverse
+#print axioms GLC1.ProjectiveLine.Cup.boundary_left
+#print axioms GLC1.ProjectiveLine.Cup.boundary_right
+#print axioms GLC1.ProjectiveLine.Cup.derivative_term
+#print axioms GLC1.ProjectiveLine.Cup.logForm_ne
+#print axioms GLC1.ProjectiveLine.Cup.boundary_ne
+#print axioms GLC1.ProjectiveLine.Cup.unpack
+#print axioms GLC1.ProjectiveLine.Cup.toGroups
+#print axioms GLC1.ProjectiveLine.Cup.read_groups
+#print axioms GLC1.ProjectiveLine.Cup.compare_product
+#print axioms GLC1.ProjectiveLine.Cup.compare_generator
+#print axioms GLC1.ProjectiveLine.Cup.compare_top
+#print axioms GLC1.ProjectiveLine.Cup.sign_asymmetry
+#print axioms GLC1.ProjectiveLine.InfLine.tiny
+#print axioms GLC1.ProjectiveLine.InfLine.tiny_mul
+#print axioms GLC1.ProjectiveLine.InfLine.tiny_all
+#print axioms GLC1.ProjectiveLine.InfLine.step
+#print axioms GLC1.ProjectiveLine.InfLine.step_formula
+#print axioms GLC1.ProjectiveLine.InfLine.step_add
+#print axioms GLC1.ProjectiveLine.InfLine.step_zero
+#print axioms GLC1.ProjectiveLine.InfLine.step_neg
+#print axioms GLC1.ProjectiveLine.InfLine.step_injective
+#print axioms GLC1.ProjectiveLine.InfLine.step_all
+#print axioms GLC1.ProjectiveLine.InfLine.extend
+#print axioms GLC1.ProjectiveLine.InfLine.extend_step
+#print axioms GLC1.ProjectiveLine.InfLine.extend_tiny
+#print axioms GLC1.ProjectiveLine.InfLine.connection
+#print axioms GLC1.ProjectiveLine.InfLine.Intertwines
+#print axioms GLC1.ProjectiveLine.InfLine.extended_leibniz
+#print axioms GLC1.ProjectiveLine.InfLine.connection_rule
+#print axioms GLC1.ProjectiveLine.InfLine.intertwines_iff
+#print axioms GLC1.ProjectiveLine.InfLine.transition
+#print axioms GLC1.ProjectiveLine.InfLine.forms
+#print axioms GLC1.ProjectiveLine.InfLine.gauge
+#print axioms GLC1.ProjectiveLine.InfLine.all_data
+#print axioms GLC1.ProjectiveLine.InfLine.all_gauges
+#print axioms GLC1.ProjectiveLine.InfLine.leftForm
+#print axioms GLC1.ProjectiveLine.InfLine.rightForm
+#print axioms GLC1.ProjectiveLine.InfLine.Compatible
+#print axioms GLC1.ProjectiveLine.InfLine.compatible_iff
+#print axioms GLC1.ProjectiveLine.InfLine.grad_add
+#print axioms GLC1.ProjectiveLine.InfLine.grad_one
+#print axioms GLC1.ProjectiveLine.InfLine.chart_connection
+#print axioms GLC1.ProjectiveLine.InfLine.connection_res
+#print axioms GLC1.ProjectiveLine.InfLine.zero_res
+#print axioms GLC1.ProjectiveLine.InfLine.infinity_res
+#print axioms GLC1.ProjectiveLine.InfLine.glue_sections
+#print axioms GLC1.ProjectiveLine.InfLine.Square
+#print axioms GLC1.ProjectiveLine.InfLine.square_iff
+#print axioms GLC1.ProjectiveLine.InfLine.chart_iff
+#print axioms GLC1.ProjectiveLine.InfLine.atOrigin
+#print axioms GLC1.ProjectiveLine.InfLine.evaluate
+#print axioms GLC1.ProjectiveLine.InfLine.fixed_iff
+#print axioms GLC1.ProjectiveLine.InfLine.Change
+#print axioms GLC1.ProjectiveLine.InfLine.Boundary
+#print axioms GLC1.ProjectiveLine.InfLine.change_iff
+#print axioms GLC1.ProjectiveLine.InfLine.Admissible
+#print axioms GLC1.ProjectiveLine.InfLine.Allows
+#print axioms GLC1.ProjectiveLine.InfLine.admissible_iff
+#print axioms GLC1.ProjectiveLine.InfLine.allows_iff
+#print axioms GLC1.ProjectiveLine.InfLine.Line
+#print axioms GLC1.ProjectiveLine.InfLine.closed
+#print axioms GLC1.ProjectiveLine.InfLine.Arrow
+#print axioms GLC1.ProjectiveLine.InfLine.arrow
+#print axioms GLC1.ProjectiveLine.InfLine.boundary
+#print axioms GLC1.ProjectiveLine.InfLine.compose
+#print axioms GLC1.ProjectiveLine.InfLine.reverse
+#print axioms GLC1.ProjectiveLine.InfLine.groupoid
+#print axioms GLC1.ProjectiveLine.InfLine.unitOf
+#print axioms GLC1.ProjectiveLine.InfLine.unit_id
+#print axioms GLC1.ProjectiveLine.InfLine.unit_comp
+#print axioms GLC1.ProjectiveLine.InfLine.unit_inv
+#print axioms GLC1.ProjectiveLine.InfLine.Raw
+#print axioms GLC1.ProjectiveLine.InfLine.realize
+#print axioms GLC1.ProjectiveLine.InfLine.objects
+#print axioms GLC1.ProjectiveLine.InfLine.RawMap
+#print axioms GLC1.ProjectiveLine.InfLine.realizeMap
+#print axioms GLC1.ProjectiveLine.InfLine.arrows
+#print axioms GLC1.ProjectiveLine.InfLine.readAs
+#print axioms GLC1.ProjectiveLine.InfLine.linearize
+#print axioms GLC1.ProjectiveLine.InfLine.read_arrow
+#print axioms GLC1.ProjectiveLine.InfLine.gauge_forget
+#print axioms GLC1.ProjectiveLine.InfLine.trivial
+#print axioms GLC1.ProjectiveLine.InfLine.normal
+#print axioms GLC1.ProjectiveLine.InfLine.normal_origin
+#print axioms GLC1.ProjectiveLine.InfLine.split
+#print axioms GLC1.ProjectiveLine.InfLine.hom_ext
+#print axioms GLC1.ProjectiveLine.InfLine.framedUnique
+#print axioms GLC1.ProjectiveLine.InfLine.homEquiv
+#print axioms GLC1.ProjectiveLine.InfLine.evaluation
+#print axioms GLC1.ProjectiveLine.InfLine.unframed
+#print axioms GLC1.ProjectiveLine.InfLine.framed
+#print axioms GLC1.ProjectiveLine.InfLine.forgetFrame
+#print axioms GLC1.ProjectiveLine.InfLine.framed_evaluation
+#print axioms GLC1.ProjectiveLine.InfLine.scalar
+#print axioms GLC1.ProjectiveLine.InfLine.scalar_unit
+#print axioms GLC1.ProjectiveLine.InfLine.scalar_origin
+#print axioms GLC1.ProjectiveLine.InfLine.all_aut
+#print axioms GLC1.ProjectiveLine.InfLine.nontrivial_aut
+#print axioms GLC1.ProjectiveLine.InfLine.WithFrame
+#print axioms GLC1.ProjectiveLine.InfLine.frameScalar
+#print axioms GLC1.ProjectiveLine.InfLine.frameUnit
+#print axioms GLC1.ProjectiveLine.InfLine.frame_equation
+#print axioms GLC1.ProjectiveLine.InfLine.frame_square
+#print axioms GLC1.ProjectiveLine.InfLine.frameUnique
+#print axioms GLC1.ProjectiveLine.InfLine.fixBasis
+#print axioms GLC1.ProjectiveLine.InfLine.normalizeFrame
+#print axioms GLC1.ProjectiveLine.InfLine.contractible
+#print axioms GLC1.ProjectiveLine.InfLine.mixedGauge
+#print axioms GLC1.ProjectiveLine.InfLine.mixed_chart
+#print axioms GLC1.ProjectiveLine.InfLine.mixed_based
+#print axioms GLC1.ProjectiveLine.InfLine.mixed
+#print axioms GLC1.ProjectiveLine.InfLine.undo
+#print axioms GLC1.ProjectiveLine.InfLine.undo_unit
+#print axioms GLC1.ProjectiveLine.InfLine.undo_nontrivial
+#print axioms GLC1.ProjectiveLine.InfLine.mixed_transition
+#print axioms GLC1.ProjectiveLine.InfLine.mixed_forms
+#print axioms GLC1.ProjectiveLine.InfLine.mixed_sign
+#print axioms GLC1.ProjectiveLine.Weight.Middle
+#print axioms GLC1.ProjectiveLine.Weight.anchor
+#print axioms GLC1.ProjectiveLine.Weight.res
+#print axioms GLC1.ProjectiveLine.Weight.pole
+#print axioms GLC1.ProjectiveLine.Weight.pole_apply
+#print axioms GLC1.ProjectiveLine.Weight.res_pole
+#print axioms GLC1.ProjectiveLine.Weight.diagonal
+#print axioms GLC1.ProjectiveLine.Weight.diagonal_apply
+#print axioms GLC1.ProjectiveLine.Weight.anchor_diagonal
+#print axioms GLC1.ProjectiveLine.Weight.delta
+#print axioms GLC1.ProjectiveLine.Weight.shift
+#print axioms GLC1.ProjectiveLine.Weight.forms
+#print axioms GLC1.ProjectiveLine.Weight.grad
+#print axioms GLC1.ProjectiveLine.Weight.delta_apply
+#print axioms GLC1.ProjectiveLine.Weight.forms_apply
+#print axioms GLC1.ProjectiveLine.Weight.grad_apply
+#print axioms GLC1.ProjectiveLine.Weight.nat_coeff
+#print axioms GLC1.ProjectiveLine.Weight.neg_coeff
+#print axioms GLC1.ProjectiveLine.Weight.delta_zero
+#print axioms GLC1.ProjectiveLine.Weight.delta_pos
+#print axioms GLC1.ProjectiveLine.Weight.delta_neg
+#print axioms GLC1.ProjectiveLine.Weight.forms_zero
+#print axioms GLC1.ProjectiveLine.Weight.forms_pos
+#print axioms GLC1.ProjectiveLine.Weight.forms_neg
+#print axioms GLC1.ProjectiveLine.Weight.euler
+#print axioms GLC1.ProjectiveLine.Weight.euler_T
+#print axioms GLC1.ProjectiveLine.Weight.euler_coeff
+#print axioms GLC1.ProjectiveLine.Weight.square
+#print axioms GLC1.ProjectiveLine.Weight.d₀
+#print axioms GLC1.ProjectiveLine.Weight.d₁
+#print axioms GLC1.ProjectiveLine.Weight.d₀_apply
+#print axioms GLC1.ProjectiveLine.Weight.d₁_apply
+#print axioms GLC1.ProjectiveLine.Weight.complex
+#print axioms GLC1.ProjectiveLine.Weight.diagonal_closed
+#print axioms GLC1.ProjectiveLine.Weight.trace_boundary
+#print axioms GLC1.ProjectiveLine.Weight.firstMode
+#print axioms GLC1.ProjectiveLine.Weight.secondMode
+#print axioms GLC1.ProjectiveLine.Weight.lift₀
+#print axioms GLC1.ProjectiveLine.Weight.lift₁
+#print axioms GLC1.ProjectiveLine.Weight.lift₀_T
+#print axioms GLC1.ProjectiveLine.Weight.lift₁_T
+#print axioms GLC1.ProjectiveLine.Weight.first_delta
+#print axioms GLC1.ProjectiveLine.Weight.first_anchor
+#print axioms GLC1.ProjectiveLine.Weight.second_shift
+#print axioms GLC1.ProjectiveLine.Weight.second_delta
+#print axioms GLC1.ProjectiveLine.Weight.split₀
+#print axioms GLC1.ProjectiveLine.Weight.split₁
+#print axioms GLC1.ProjectiveLine.Weight.detect
+#print axioms GLC1.ProjectiveLine.Weight.detect_forms
+#print axioms GLC1.ProjectiveLine.Weight.h₁
+#print axioms GLC1.ProjectiveLine.Weight.h₂
+#print axioms GLC1.ProjectiveLine.Weight.h₁_apply
+#print axioms GLC1.ProjectiveLine.Weight.h₂_apply
+#print axioms GLC1.ProjectiveLine.Weight.level₀
+#print axioms GLC1.ProjectiveLine.Weight.level₁
+#print axioms GLC1.ProjectiveLine.Weight.level₂
+#print axioms GLC1.ProjectiveLine.Weight.side
+#print axioms GLC1.ProjectiveLine.Weight.exact_middle
+#print axioms GLC1.ProjectiveLine.Weight.s
+#print axioms GLC1.ProjectiveLine.Weight.s_sq
+#print axioms GLC1.ProjectiveLine.Weight.fn
+#print axioms GLC1.ProjectiveLine.Weight.form
+#print axioms GLC1.ProjectiveLine.Weight.positive
+#print axioms GLC1.ProjectiveLine.Weight.negative
+#print axioms GLC1.ProjectiveLine.Weight.horizontal
+#print axioms GLC1.ProjectiveLine.Weight.vertical
+#print axioms GLC1.ProjectiveLine.Weight.first_block
+#print axioms GLC1.ProjectiveLine.Weight.second_block
+#print axioms GLC1.ProjectiveLine.Weight.first_h
+#print axioms GLC1.ProjectiveLine.Weight.second_h
+#print axioms GLC1.ProjectiveLine.Weight.weight_zero
+#print axioms GLC1.ProjectiveLine.Weight.coord
+#print axioms GLC1.ProjectiveLine.Weight.laurent
+#print axioms GLC1.ProjectiveLine.Weight.change_C
+#print axioms GLC1.ProjectiveLine.Weight.change_T
+#print axioms GLC1.ProjectiveLine.Weight.coeff_change
+#print axioms GLC1.ProjectiveLine.Weight.base₂
+#print axioms GLC1.ProjectiveLine.Weight.poly
+#print axioms GLC1.ProjectiveLine.Weight.base₀
+#print axioms GLC1.ProjectiveLine.Weight.base₁
+#print axioms GLC1.ProjectiveLine.Weight.change_chart
+#print axioms GLC1.ProjectiveLine.Weight.change_invert
+#print axioms GLC1.ProjectiveLine.Weight.change_anchor
+#print axioms GLC1.ProjectiveLine.Weight.change_res
+#print axioms GLC1.ProjectiveLine.Weight.change_diagonal
+#print axioms GLC1.ProjectiveLine.Weight.change_pole
+#print axioms GLC1.ProjectiveLine.Weight.base_pair
+#print axioms GLC1.ProjectiveLine.Weight.base_mid
+#print axioms GLC1.ProjectiveLine.Weight.base_top
+#print axioms GLC1.ProjectiveLine.Weight.change_delta
+#print axioms GLC1.ProjectiveLine.Weight.change_forms
+#print axioms GLC1.ProjectiveLine.Weight.change_grad
+#print axioms GLC1.ProjectiveLine.Weight.change_euler
+#print axioms GLC1.ProjectiveLine.Weight.change_d₀
+#print axioms GLC1.ProjectiveLine.Weight.change_d₁
+#print axioms GLC1.ProjectiveLine.Weight.change_lift₀
+#print axioms GLC1.ProjectiveLine.Weight.change_lift₁
+#print axioms GLC1.ProjectiveLine.Weight.change_h₁
+#print axioms GLC1.ProjectiveLine.Weight.change_h₂
+#print axioms GLC1.ProjectiveLine.Weight.base_id
+#print axioms GLC1.ProjectiveLine.Weight.base_comp
+#print axioms GLC1.ProjectiveLine.Weight.Top
+#print axioms GLC1.ProjectiveLine.Weight.trace
+#print axioms GLC1.ProjectiveLine.Weight.classOf
+#print axioms GLC1.ProjectiveLine.Weight.trace_class
+#print axioms GLC1.ProjectiveLine.Weight.class_boundary
+#print axioms GLC1.ProjectiveLine.Weight.residue
+#print axioms GLC1.ProjectiveLine.Weight.dlog
+#print axioms GLC1.ProjectiveLine.Weight.residue_dlog
+#print axioms GLC1.ProjectiveLine.Weight.dlog_ne
+#print axioms GLC1.ProjectiveLine.Weight.class_eq
+#print axioms GLC1.ProjectiveLine.Weight.changeTop
+#print axioms GLC1.ProjectiveLine.Weight.change_class
+#print axioms GLC1.ProjectiveLine.Weight.change_trace
+#print axioms GLC1.ProjectiveLine.Weight.change_dlog
+#print axioms GLC1.ProjectiveLine.Weight.cube
+#print axioms GLC1.ProjectiveLine.Weight.cube_T
+#print axioms GLC1.ProjectiveLine.Weight.cube_chart
+#print axioms GLC1.ProjectiveLine.Weight.cube_invert
+#print axioms GLC1.ProjectiveLine.Weight.cube₂
+#print axioms GLC1.ProjectiveLine.Weight.cube₂_apply
+#print axioms GLC1.ProjectiveLine.Weight.cube_euler
+#print axioms GLC1.ProjectiveLine.Weight.cube₀
+#print axioms GLC1.ProjectiveLine.Weight.cubeForm
+#print axioms GLC1.ProjectiveLine.Weight.cubeForms
+#print axioms GLC1.ProjectiveLine.Weight.cube₁
+#print axioms GLC1.ProjectiveLine.Weight.cube_delta
+#print axioms GLC1.ProjectiveLine.Weight.cubeForm_X
+#print axioms GLC1.ProjectiveLine.Weight.cube_forms
+#print axioms GLC1.ProjectiveLine.Weight.cube_grad
+#print axioms GLC1.ProjectiveLine.Weight.cube_d₀
+#print axioms GLC1.ProjectiveLine.Weight.cube_d₁
+#print axioms GLC1.ProjectiveLine.Weight.cube_pole
+#print axioms GLC1.ProjectiveLine.Weight.cubeTop
+#print axioms GLC1.ProjectiveLine.Weight.cube_class
+#print axioms GLC1.ProjectiveLine.Weight.cube_dlog
+#print axioms GLC1.ProjectiveLine.Weight.cube_all
+#print axioms GLC1.ProjectiveLine.Weight.cube_trace
+#print axioms GLC1.ProjectiveLine.Weight.cube_C
+#print axioms GLC1.ProjectiveLine.Weight.base_cube
+#print axioms GLC1.ProjectiveLine.Weight.base_cube₀
+#print axioms GLC1.ProjectiveLine.Weight.base_cube₂
+#print axioms GLC1.ProjectiveLine.Weight.base_cube₁
+#print axioms GLC1.ProjectiveLine.Weight.base_cubeTop
+#print axioms GLC1.ProjectiveLine.Weight.three_zero
+#print axioms GLC1.ProjectiveLine.Weight.not_flat
+#print axioms GLC1.ProjectiveLine.Weight.weight_three
+#print axioms GLC1.ProjectiveLine.Weight.reduce_three
+#print axioms GLC1.ProjectiveLine.Weight.cube_regression
+#print axioms GLC1.ProjectiveLine.Weight.left
+#print axioms GLC1.ProjectiveLine.Weight.right
+#print axioms GLC1.ProjectiveLine.Weight.delta_lr
+#print axioms GLC1.ProjectiveLine.Weight.forms_lr
+#print axioms GLC1.ProjectiveLine.Weight.euler_left
+#print axioms GLC1.ProjectiveLine.Weight.euler_right
+#print axioms GLC1.ProjectiveLine.Weight.grad_mul
+#print axioms GLC1.ProjectiveLine.Weight.euler_mul
+#print axioms GLC1.ProjectiveLine.Weight.Total
+#print axioms GLC1.ProjectiveLine.Weight.multiply
+#print axioms GLC1.ProjectiveLine.Weight.multiply_assoc
+#print axioms GLC1.ProjectiveLine.Weight.multiply_add
+#print axioms GLC1.ProjectiveLine.Weight.add_multiply
+#print axioms GLC1.ProjectiveLine.Weight.multiply_smul
+#print axioms GLC1.ProjectiveLine.Weight.smul_multiply
+#print axioms GLC1.ProjectiveLine.Weight.product
+#print axioms GLC1.ProjectiveLine.Weight.sign
+#print axioms GLC1.ProjectiveLine.Weight.differential
+#print axioms GLC1.ProjectiveLine.Weight.leibniz
+#print axioms GLC1.ProjectiveLine.Weight.includeModes
+#print axioms GLC1.ProjectiveLine.Weight.project
+#print axioms GLC1.ProjectiveLine.Weight.project_include
+#print axioms GLC1.ProjectiveLine.Weight.project_d
+#print axioms GLC1.ProjectiveLine.Weight.d_include
+#print axioms GLC1.ProjectiveLine.Weight.lower
+#print axioms GLC1.ProjectiveLine.Weight.retract
+#print axioms GLC1.ProjectiveLine.Weight.include_read
+#print axioms GLC1.ProjectiveLine.Weight.include_mul
+#print axioms GLC1.ProjectiveLine.Weight.unit
+#print axioms GLC1.ProjectiveLine.Weight.chartX
+#print axioms GLC1.ProjectiveLine.Weight.inverseForm
+#print axioms GLC1.ProjectiveLine.Weight.cross
+#print axioms GLC1.ProjectiveLine.Weight.projection_test
+#print axioms GLC1.ProjectiveLine.Weight.extend
+#print axioms GLC1.ProjectiveLine.Weight.coefficients
+#print axioms GLC1.ProjectiveLine.Weight.extend_include
+#print axioms GLC1.ProjectiveLine.Weight.extend_project
+#print axioms GLC1.ProjectiveLine.Weight.extend_d
+#print axioms GLC1.ProjectiveLine.Weight.extend_lower
+#print axioms GLC1.ProjectiveLine.Weight.extend_mul
+#print axioms GLC1.ProjectiveLine.Weight.chart
+#print axioms GLC1.ProjectiveLine.Weight.edge
+#print axioms GLC1.ProjectiveLine.Weight.edgeForm
+#print axioms GLC1.ProjectiveLine.Weight.mid
+#print axioms GLC1.ProjectiveLine.Weight.field_delta
+#print axioms GLC1.ProjectiveLine.Weight.field_forms
+#print axioms GLC1.ProjectiveLine.Weight.field_euler
+#print axioms GLC1.ProjectiveLine.Weight.field_overlap
+#print axioms GLC1.ProjectiveLine.Weight.field_grad
+#print axioms GLC1.ProjectiveLine.Weight.field_d₀
+#print axioms GLC1.ProjectiveLine.Weight.field_d₁
+#print axioms GLC1.ProjectiveLine.Weight.field_anchor
+#print axioms GLC1.ProjectiveLine.Weight.field_pole
+#print axioms GLC1.ProjectiveLine.Weight.field_trace
+#print axioms GLC1.ProjectiveLine.Weight.field_h₁
+#print axioms GLC1.ProjectiveLine.Weight.field_h₂
+#print axioms GLC1.ProjectiveLine.Weight.identify
+#print axioms GLC1.ProjectiveLine.Weight.transport_d
+#print axioms GLC1.ProjectiveLine.Weight.reframe
+#print axioms GLC1.ProjectiveLine.Weight.identify_read
+#print axioms GLC1.ProjectiveLine.Weight.frame_mul
+#print axioms GLC1.ProjectiveLine.Weight.transport_mul
+#print axioms GLC1.ProjectiveLine.Weight.total
+#print axioms GLC1.ProjectiveLine.Weight.nullModule
+#print axioms GLC1.ProjectiveLine.Weight.modes
+#print axioms GLC1.ProjectiveLine.Weight.projection
+#print axioms GLC1.ProjectiveLine.Weight.inclusion
+#print axioms GLC1.ProjectiveLine.Weight.section_retract
+#print axioms GLC1.ProjectiveLine.Weight.full
+#print axioms GLC1.ProjectiveLine.Weight.quasi
+#print axioms GLC1.ProjectiveLine.MatCup.Mat
+#print axioms GLC1.ProjectiveLine.MatCup.Cochains
+#print axioms GLC1.ProjectiveLine.MatCup.Modes
+#print axioms GLC1.ProjectiveLine.MatCup.star
+#print axioms GLC1.ProjectiveLine.MatCup.entry
+#print axioms GLC1.ProjectiveLine.MatCup.assoc
+#print axioms GLC1.ProjectiveLine.MatCup.product
+#print axioms GLC1.ProjectiveLine.MatCup.d
+#print axioms GLC1.ProjectiveLine.MatCup.includeModes
+#print axioms GLC1.ProjectiveLine.MatCup.coeff
+#print axioms GLC1.ProjectiveLine.MatCup.parity
+#print axioms GLC1.ProjectiveLine.MatCup.d_entry
+#print axioms GLC1.ProjectiveLine.MatCup.inc_entry
+#print axioms GLC1.ProjectiveLine.MatCup.coeff_entry
+#print axioms GLC1.ProjectiveLine.MatCup.d_squared
+#print axioms GLC1.ProjectiveLine.MatCup.closed
+#print axioms GLC1.ProjectiveLine.MatCup.coeff_d
+#print axioms GLC1.ProjectiveLine.MatCup.coeff_include
+#print axioms GLC1.ProjectiveLine.MatCup.include_mul
+#print axioms GLC1.ProjectiveLine.MatCup.leibniz
+#print axioms GLC1.ProjectiveLine.MatCup.Degree
+#print axioms GLC1.ProjectiveLine.MatCup.degree_add
+#print axioms GLC1.ProjectiveLine.MatCup.degree_smul
+#print axioms GLC1.ProjectiveLine.MatCup.graded
+#print axioms GLC1.ProjectiveLine.MatCup.degree_parity
+#print axioms GLC1.ProjectiveLine.MatCup.bracket
+#print axioms GLC1.ProjectiveLine.MatCup.bracket_degree
+#print axioms GLC1.ProjectiveLine.MatCup.sign_square
+#print axioms GLC1.ProjectiveLine.MatCup.skew
+#print axioms GLC1.ProjectiveLine.MatCup.inc_bracket
+#print axioms GLC1.ProjectiveLine.MatCup.assoc_linear
+#print axioms GLC1.ProjectiveLine.MatCup.jacobi
+#print axioms GLC1.ProjectiveLine.MatCup.d_product
+#print axioms GLC1.ProjectiveLine.MatCup.d_bracket
+#print axioms GLC1.ProjectiveLine.MatCup.constant
+#print axioms GLC1.ProjectiveLine.MatCup.origin
+#print axioms GLC1.ProjectiveLine.MatCup.pole
+#print axioms GLC1.ProjectiveLine.MatCup.residue
+#print axioms GLC1.ProjectiveLine.MatCup.evaluate
+#print axioms GLC1.ProjectiveLine.MatCup.sectionMap
+#print axioms GLC1.ProjectiveLine.MatCup.section_apply
+#print axioms GLC1.ProjectiveLine.MatCup.eval_entry
+#print axioms GLC1.ProjectiveLine.MatCup.origin_mul
+#print axioms GLC1.ProjectiveLine.MatCup.eval_mul
+#print axioms GLC1.ProjectiveLine.MatCup.eval_inc
+#print axioms GLC1.ProjectiveLine.MatCup.eval_d
+#print axioms GLC1.ProjectiveLine.MatCup.origin_const
+#print axioms GLC1.ProjectiveLine.MatCup.split
+#print axioms GLC1.ProjectiveLine.MatCup.origin_pole
+#print axioms GLC1.ProjectiveLine.MatCup.residue_pole
+#print axioms GLC1.ProjectiveLine.MatCup.zero_component
+#print axioms GLC1.ProjectiveLine.MatCup.pure
+#print axioms GLC1.ProjectiveLine.MatCup.poles_mul
+#print axioms GLC1.ProjectiveLine.MatCup.modeKernel
+#print axioms GLC1.ProjectiveLine.MatCup.strictKernel
+#print axioms GLC1.ProjectiveLine.MatCup.pureEquiv
+#print axioms GLC1.ProjectiveLine.MatCup.lowerOne
+#print axioms GLC1.ProjectiveLine.MatCup.lower
+#print axioms GLC1.ProjectiveLine.MatCup.lower_eval
+#print axioms GLC1.ProjectiveLine.MatCup.one_retract
+#print axioms GLC1.ProjectiveLine.MatCup.retract
+#print axioms GLC1.ProjectiveLine.MatCup.source
+#print axioms GLC1.ProjectiveLine.MatCup.target
+#print axioms GLC1.ProjectiveLine.MatCup.source_iff
+#print axioms GLC1.ProjectiveLine.MatCup.target_iff
+#print axioms GLC1.ProjectiveLine.MatCup.diff
+#print axioms GLC1.ProjectiveLine.MatCup.homotopy
+#print axioms GLC1.ProjectiveLine.MatCup.project
+#print axioms GLC1.ProjectiveLine.MatCup.embed
+#print axioms GLC1.ProjectiveLine.MatCup.sub_retract
+#print axioms GLC1.ProjectiveLine.MatCup.project_embed
+#print axioms GLC1.ProjectiveLine.MatCup.Z
+#print axioms GLC1.ProjectiveLine.MatCup.toCycles
+#print axioms GLC1.ProjectiveLine.MatCup.Classes
+#print axioms GLC1.ProjectiveLine.MatCup.classMk
+#print axioms GLC1.ProjectiveLine.MatCup.reduce
+#print axioms GLC1.ProjectiveLine.MatCup.comparison
+#print axioms GLC1.ProjectiveLine.MatCup.Cycles
+#print axioms GLC1.ProjectiveLine.MatCup.square
+#print axioms GLC1.ProjectiveLine.MatCup.Cohomology
+#print axioms GLC1.ProjectiveLine.MatCup.representative
+#print axioms GLC1.ProjectiveLine.MatCup.project_diff
+#print axioms GLC1.ProjectiveLine.MatCup.diff_embed
+#print axioms GLC1.ProjectiveLine.MatCup.classify
+#print axioms GLC1.ProjectiveLine.MatCup.classOf
+#print axioms GLC1.ProjectiveLine.MatCup.classify_mk
+#print axioms GLC1.ProjectiveLine.MatCup.classify_inc
+#print axioms GLC1.ProjectiveLine.MatCup.unframed
+#print axioms GLC1.ProjectiveLine.MatCup.framed
+#print axioms GLC1.ProjectiveLine.MatCup.cycle_eq
+#print axioms GLC1.ProjectiveLine.MatCup.component
+#print axioms GLC1.ProjectiveLine.MatCup.entry_class
+#print axioms GLC1.ProjectiveLine.MatCup.framed_entry
+#print axioms GLC1.ProjectiveLine.MatCup.GLtwo
+#print axioms GLC1.ProjectiveLine.MatCup.left
+#print axioms GLC1.ProjectiveLine.MatCup.right
+#print axioms GLC1.ProjectiveLine.MatCup.act
+#print axioms GLC1.ProjectiveLine.MatCup.natural
+#print axioms GLC1.ProjectiveLine.MatCup.act_sub
+#print axioms GLC1.ProjectiveLine.MatCup.act_smul
+#print axioms GLC1.ProjectiveLine.MatCup.act_zero
+#print axioms GLC1.ProjectiveLine.MatCup.act_mat
+#print axioms GLC1.ProjectiveLine.MatCup.act_modes
+#print axioms GLC1.ProjectiveLine.MatCup.act_inc
+#print axioms GLC1.ProjectiveLine.MatCup.act_coeff
+#print axioms GLC1.ProjectiveLine.MatCup.act_d
+#print axioms GLC1.ProjectiveLine.MatCup.act_origin
+#print axioms GLC1.ProjectiveLine.MatCup.act_eval
+#print axioms GLC1.ProjectiveLine.MatCup.const_entry
+#print axioms GLC1.ProjectiveLine.MatCup.const_left
+#print axioms GLC1.ProjectiveLine.MatCup.const_right
+#print axioms GLC1.ProjectiveLine.MatCup.section_mul
+#print axioms GLC1.ProjectiveLine.MatCup.section_one
+#print axioms GLC1.ProjectiveLine.MatCup.conjugate
+#print axioms GLC1.ProjectiveLine.MatCup.act_one
+#print axioms GLC1.ProjectiveLine.MatCup.act_comp
+#print axioms GLC1.ProjectiveLine.MatCup.act_star
+#print axioms GLC1.ProjectiveLine.MatCup.act_bracket
+#print axioms GLC1.ProjectiveLine.MatCup.const_pole
+#print axioms GLC1.ProjectiveLine.MatCup.pole_const
+#print axioms GLC1.ProjectiveLine.MatCup.logMatrix
+#print axioms GLC1.ProjectiveLine.MatCup.based_log
+#print axioms GLC1.ProjectiveLine.MatCup.act_log
+#print axioms GLC1.ProjectiveLine.MatCup.bracket_log
+#print axioms GLC1.ProjectiveLine.MatCup.log_log
+#print axioms GLC1.ProjectiveLine.MatCup.diagH
+#print axioms GLC1.ProjectiveLine.MatCup.upper
+#print axioms GLC1.ProjectiveLine.MatCup.lowerRoot
+#print axioms GLC1.ProjectiveLine.MatCup.dilation
+#print axioms GLC1.ProjectiveLine.MatCup.he
+#print axioms GLC1.ProjectiveLine.MatCup.scales
+#print axioms GLC1.ProjectiveLine.MatCup.scalar_degree
+#print axioms GLC1.ProjectiveLine.MatCup.log_degree
+#print axioms GLC1.ProjectiveLine.MatCup.degree_zero_kernel
+#print axioms GLC1.ProjectiveLine.MatCup.exclude_H
+#print axioms GLC1.ProjectiveLine.MatCup.upper_ne
+#print axioms GLC1.ProjectiveLine.MatCup.inverseLog
+#print axioms GLC1.ProjectiveLine.MatCup.inverse_read
+#print axioms GLC1.ProjectiveLine.MatCup.ordered
+#print axioms GLC1.ProjectiveLine.MatCup.ordered_residues
+#print axioms GLC1.ProjectiveLine.MatCup.cartan
+#print axioms GLC1.ProjectiveLine.MatCup.traceless
+#print axioms GLC1.ProjectiveLine.MatCup.cartan_degree
+#print axioms GLC1.ProjectiveLine.MatCup.test_degrees
+#print axioms GLC1.ProjectiveLine.MatCup.trace_product
+#print axioms GLC1.ProjectiveLine.MatCup.obstruction
+#print axioms GLC1.ProjectiveLine.MatCup.trace_ne
+#print axioms GLC1.ProjectiveLine.MatCup.cyclesMul
+#print axioms GLC1.ProjectiveLine.MatCup.cycle_product
+#print axioms GLC1.ProjectiveLine.MatCup.targetMul
+#print axioms GLC1.ProjectiveLine.MatCup.times
+#print axioms GLC1.ProjectiveLine.MatCup.times_mk
+#print axioms GLC1.ProjectiveLine.MatCup.framed_mul_zero
+#print axioms GLC1.ProjectiveLine.MatCup.act_lower
+#print axioms GLC1.ProjectiveLine.MatCup.actSource
+#print axioms GLC1.ProjectiveLine.MatCup.actTarget
+#print axioms GLC1.ProjectiveLine.MatCup.project_act
+#print axioms GLC1.ProjectiveLine.MatCup.embed_act
+#print axioms GLC1.ProjectiveLine.MatCup.actCycle
+#print axioms GLC1.ProjectiveLine.MatCup.actClass
+#print axioms GLC1.ProjectiveLine.MatCup.act_mk
+#print axioms GLC1.ProjectiveLine.MatCup.unframed_act
+#print axioms GLC1.ProjectiveLine.MatCup.framed_act
+#print axioms GLC1.ProjectiveLine.InfLine.Thickening
+#print axioms GLC1.ProjectiveLine.InfLine.Reduction
+#print axioms GLC1.ProjectiveLine.InfLine.fromQuotient
+#print axioms GLC1.ProjectiveLine.InfLine.nearOne
+#print axioms GLC1.ProjectiveLine.InfLine.Lift
+#print axioms GLC1.ProjectiveLine.InfLine.pick
+#print axioms GLC1.ProjectiveLine.InfLine.annihilate
+#print axioms GLC1.ProjectiveLine.InfLine.residual
+#print axioms GLC1.ProjectiveLine.InfLine.spans
+#print axioms GLC1.ProjectiveLine.InfLine.independent
+#print axioms GLC1.ProjectiveLine.InfLine.trivialize
+#print axioms GLC1.ProjectiveLine.InfLine.trivialize_apply
+#print axioms GLC1.ProjectiveLine.InfLine.singleBasis
+#print axioms GLC1.ProjectiveLine.InfLine.singleBasis_apply
+#print axioms GLC1.ProjectiveLine.InfLine.coord_read
+#print axioms GLC1.ProjectiveLine.InfLine.UnitsOne
+#print axioms GLC1.ProjectiveLine.InfLine.onePlus
+#print axioms GLC1.ProjectiveLine.InfLine.onePlus_apply
+#print axioms GLC1.ProjectiveLine.InfLine.onePlus_add
+#print axioms GLC1.ProjectiveLine.InfLine.regular
+#print axioms GLC1.ProjectiveLine.InfLine.move
+#print axioms GLC1.ProjectiveLine.InfLine.ratio
+#print axioms GLC1.ProjectiveLine.InfLine.transport
+#print axioms GLC1.ProjectiveLine.InfLine.ratio_unique
+#print axioms GLC1.ProjectiveLine.InfLine.choices
+#print axioms GLC1.ProjectiveLine.InfLine.ratio_id
+#print axioms GLC1.ProjectiveLine.InfLine.ratio_comp
+#print axioms GLC1.ProjectiveLine.InfLine.thick
+#print axioms GLC1.ProjectiveLine.InfLine.stepEquiv
+#print axioms GLC1.ProjectiveLine.InfLine.generators
+#print axioms GLC1.ProjectiveLine.InfLine.Operator
+#print axioms GLC1.ProjectiveLine.InfLine.potential
+#print axioms GLC1.ProjectiveLine.InfLine.potential_apply
+#print axioms GLC1.ProjectiveLine.InfLine.potential_zero
+#print axioms GLC1.ProjectiveLine.InfLine.in_basis
+#print axioms GLC1.ProjectiveLine.InfLine.transport_rule
+#print axioms GLC1.ProjectiveLine.InfLine.regularOp
+#print axioms GLC1.ProjectiveLine.InfLine.jac
+#print axioms GLC1.ProjectiveLine.InfLine.right_jac
+#print axioms GLC1.ProjectiveLine.InfLine.Atlas
+#print axioms GLC1.ProjectiveLine.InfLine.Generator
+#print axioms GLC1.ProjectiveLine.InfLine.atLeft
+#print axioms GLC1.ProjectiveLine.InfLine.atRight
+#print axioms GLC1.ProjectiveLine.InfLine.restrict_bases
+#print axioms GLC1.ProjectiveLine.InfLine.left_potential
+#print axioms GLC1.ProjectiveLine.InfLine.right_potential
+#print axioms GLC1.ProjectiveLine.InfLine.crossing
+#print axioms GLC1.ProjectiveLine.InfLine.cross_apply
+#print axioms GLC1.ProjectiveLine.InfLine.dataOf
+#print axioms GLC1.ProjectiveLine.InfLine.present
+#print axioms GLC1.ProjectiveLine.InfLine.present_spec
+#print axioms GLC1.ProjectiveLine.InfLine.Matching
+#print axioms GLC1.ProjectiveLine.InfLine.matching_ext
+#print axioms GLC1.ProjectiveLine.InfLine.ident
+#print axioms GLC1.ProjectiveLine.InfLine.followed
+#print axioms GLC1.ProjectiveLine.InfLine.back
+#print axioms GLC1.ProjectiveLine.InfLine.atlasGroupoid
+#print axioms GLC1.ProjectiveLine.InfLine.image
+#print axioms GLC1.ProjectiveLine.InfLine.factor
+#print axioms GLC1.ProjectiveLine.InfLine.factor_apply
+#print axioms GLC1.ProjectiveLine.InfLine.factor_id
+#print axioms GLC1.ProjectiveLine.InfLine.factor_comp
+#print axioms GLC1.ProjectiveLine.InfLine.factor_square
+#print axioms GLC1.ProjectiveLine.InfLine.factor_d
+#print axioms GLC1.ProjectiveLine.InfLine.showMap
+#print axioms GLC1.ProjectiveLine.InfLine.show_unit
+#print axioms GLC1.ProjectiveLine.InfLine.unit_ext
+#print axioms GLC1.ProjectiveLine.InfLine.show_id
+#print axioms GLC1.ProjectiveLine.InfLine.show_comp
+#print axioms GLC1.ProjectiveLine.InfLine.System
+#print axioms GLC1.ProjectiveLine.InfLine.chooseAll
+#print axioms GLC1.ProjectiveLine.InfLine.display
+#print axioms GLC1.ProjectiveLine.InfLine.switchBasis
+#print axioms GLC1.ProjectiveLine.InfLine.changeSystem
+#print axioms GLC1.ProjectiveLine.InfLine.systems_comp
+#print axioms GLC1.ProjectiveLine.InfLine.align
+#print axioms GLC1.ProjectiveLine.InfLine.align_smul
+#print axioms GLC1.ProjectiveLine.InfLine.align_basis
+#print axioms GLC1.ProjectiveLine.InfLine.align_red
+#print axioms GLC1.ProjectiveLine.InfLine.align_op
+#print axioms GLC1.ProjectiveLine.InfLine.identify
+#print axioms GLC1.ProjectiveLine.InfLine.determined
+#print axioms GLC1.ProjectiveLine.InfLine.show_injective
+#print axioms GLC1.ProjectiveLine.InfLine.same_source
+#print axioms GLC1.ProjectiveLine.InfLine.show_surjective
+#print axioms GLC1.ProjectiveLine.InfLine.liftArrows
+#print axioms GLC1.ProjectiveLine.InfLine.dualAlg
+#print axioms GLC1.ProjectiveLine.InfLine.leftMap
+#print axioms GLC1.ProjectiveLine.InfLine.infinity_reduced
+#print axioms GLC1.ProjectiveLine.InfLine.standard
+#print axioms GLC1.ProjectiveLine.InfLine.standardOne
+#print axioms GLC1.ProjectiveLine.InfLine.standard_crossing
+#print axioms GLC1.ProjectiveLine.InfLine.standard_potential
+#print axioms GLC1.ProjectiveLine.InfLine.recover
+#print axioms GLC1.ProjectiveLine.InfLine.atlasEquivalence
+#print axioms GLC1.ProjectiveLine.InfLine.unbasedClassification
+#print axioms GLC1.ProjectiveLine.InfLine.individual_chart
+#print axioms GLC1.ProjectiveLine.InfLine.originMap
+#print axioms GLC1.ProjectiveLine.InfLine.atPoint
+#print axioms GLC1.ProjectiveLine.InfLine.Pointed
+#print axioms GLC1.ProjectiveLine.InfLine.Normalized
+#print axioms GLC1.ProjectiveLine.InfLine.normalize
+#print axioms GLC1.ProjectiveLine.InfLine.fixedBasis
+#print axioms GLC1.ProjectiveLine.InfLine.Preserves
+#print axioms GLC1.ProjectiveLine.InfLine.preserves_iff
+#print axioms GLC1.ProjectiveLine.InfLine.preserves_origin
+#print axioms GLC1.ProjectiveLine.InfLine.marked
+#print axioms GLC1.ProjectiveLine.InfLine.PointMap
+#print axioms GLC1.ProjectiveLine.InfLine.pointedGroupoid
+#print axioms GLC1.ProjectiveLine.InfLine.pointUnique
+#print axioms GLC1.ProjectiveLine.InfLine.fixedObject
+#print axioms GLC1.ProjectiveLine.InfLine.fixedMap
+#print axioms GLC1.ProjectiveLine.InfLine.fixed_unit
+#print axioms GLC1.ProjectiveLine.InfLine.fixedDisplay
+#print axioms GLC1.ProjectiveLine.InfLine.normalIso
+#print axioms GLC1.ProjectiveLine.InfLine.fixedEquivalence
+#print axioms GLC1.ProjectiveLine.InfLine.basedClassification
+#print axioms GLC1.ProjectiveLine.InfLine.plane
+#print axioms GLC1.ProjectiveLine.InfLine.usual
+#print axioms GLC1.ProjectiveLine.InfLine.tilted
+#print axioms GLC1.ProjectiveLine.InfLine.returnMap
+#print axioms GLC1.ProjectiveLine.InfLine.return_unit
+#print axioms GLC1.ProjectiveLine.InfLine.new_basis
+#print axioms GLC1.ProjectiveLine.InfLine.return_parameter
+#print axioms GLC1.ProjectiveLine.InfLine.return_based
+#print axioms GLC1.ProjectiveLine.InfLine.tilted_data
+#print axioms GLC1.ProjectiveLine.InfLine.rational_lift
+#print axioms GLC1.ProjectiveLine.Effective.dual
+#print axioms GLC1.ProjectiveLine.Effective.res
+#print axioms GLC1.ProjectiveLine.Effective.coord
+#print axioms GLC1.ProjectiveLine.Effective.localizes
+#print axioms GLC1.ProjectiveLine.Effective.first_open
+#print axioms GLC1.ProjectiveLine.Effective.flipRing
+#print axioms GLC1.ProjectiveLine.Effective.flipIso
+#print axioms GLC1.ProjectiveLine.Effective.reversed
+#print axioms GLC1.ProjectiveLine.Effective.res_open
+#print axioms GLC1.ProjectiveLine.Effective.glue
+#print axioms GLC1.ProjectiveLine.Effective.space
+#print axioms GLC1.ProjectiveLine.Effective.chart
+#print axioms GLC1.ProjectiveLine.Effective.chart_open
+#print axioms GLC1.ProjectiveLine.Effective.covers
+#print axioms GLC1.ProjectiveLine.Effective.square
+#print axioms GLC1.ProjectiveLine.Effective.common
+#print axioms GLC1.ProjectiveLine.Effective.route
+#print axioms GLC1.ProjectiveLine.Effective.edgeIso
+#print axioms GLC1.ProjectiveLine.Effective.edge
+#print axioms GLC1.ProjectiveLine.Effective.edge_num
+#print axioms GLC1.ProjectiveLine.Effective.edge_bijective
+#print axioms GLC1.ProjectiveLine.Effective.pairs
+#print axioms GLC1.ProjectiveLine.Effective.pr
+#print axioms GLC1.ProjectiveLine.Effective.pb
+#print axioms GLC1.ProjectiveLine.Effective.matched
+#print axioms GLC1.ProjectiveLine.Effective.unique
+#print axioms GLC1.ProjectiveLine.Effective.Covariant
+#print axioms GLC1.ProjectiveLine.Effective.solution
+#print axioms GLC1.ProjectiveLine.Effective.operation
+#print axioms GLC1.ProjectiveLine.Effective.operation_chart
+#print axioms GLC1.ProjectiveLine.Effective.operation_res
+#print axioms GLC1.ProjectiveLine.Effective.Weights
+#print axioms GLC1.ProjectiveLine.Effective.arm
+#print axioms GLC1.ProjectiveLine.Effective.tip
+#print axioms GLC1.ProjectiveLine.Effective.boundary
+#print axioms GLC1.ProjectiveLine.Effective.glued
+#print axioms GLC1.ProjectiveLine.Effective.proj
+#print axioms GLC1.ProjectiveLine.Effective.along
+#print axioms GLC1.ProjectiveLine.Effective.bij
+#print axioms GLC1.ProjectiveLine.Effective.recover
+#print axioms GLC1.ProjectiveLine.Effective.onCommon
+#print axioms GLC1.ProjectiveLine.Effective.comparison
+#print axioms GLC1.ProjectiveLine.Effective.agrees
+#print axioms GLC1.ProjectiveLine.Effective.relative
+#print axioms GLC1.ProjectiveLine.Effective.relative_constant
+#print axioms GLC1.ProjectiveLine.Effective.localOp
+#print axioms GLC1.ProjectiveLine.Effective.local_num
+#print axioms GLC1.ProjectiveLine.Effective.order
+#print axioms GLC1.ProjectiveLine.Effective.scalarD
+#print axioms GLC1.ProjectiveLine.Effective.scalar_germ
+#print axioms GLC1.ProjectiveLine.Effective.leibniz
+#print axioms GLC1.ProjectiveLine.Effective.side
+#print axioms GLC1.ProjectiveLine.Effective.part
+#print axioms GLC1.ProjectiveLine.Effective.diagonalPair
+#print axioms GLC1.ProjectiveLine.Effective.part_diag
+#print axioms GLC1.ProjectiveLine.Effective.jacUnit
+#print axioms GLC1.ProjectiveLine.Effective.jac_val
+#print axioms GLC1.ProjectiveLine.Effective.lineUnit
+#print axioms GLC1.ProjectiveLine.Effective.formUnit
+#print axioms GLC1.ProjectiveLine.Effective.coeff
+#print axioms GLC1.ProjectiveLine.Effective.targetCoeff
+#print axioms GLC1.ProjectiveLine.Effective.formula
+#print axioms GLC1.ProjectiveLine.Effective.chartOp
+#print axioms GLC1.ProjectiveLine.Effective.commonOp
+#print axioms GLC1.ProjectiveLine.Effective.affineSquare
+#print axioms GLC1.ProjectiveLine.Effective.covariance
+#print axioms GLC1.ProjectiveLine.Effective.additive
+#print axioms GLC1.ProjectiveLine.Effective.descend
+#print axioms GLC1.ProjectiveLine.Effective.projected
+#print axioms GLC1.ProjectiveLine.Effective.transfer
+#print axioms GLC1.ProjectiveLine.Effective.Rule
+#print axioms GLC1.ProjectiveLine.Effective.rule
+#print axioms GLC1.ProjectiveLine.Effective.sectionsLine
+#print axioms GLC1.ProjectiveLine.Effective.sectionsForms
+#print axioms GLC1.ProjectiveLine.Effective.pieces
+#print axioms GLC1.ProjectiveLine.Effective.middle
+#print axioms GLC1.ProjectiveLine.Effective.horizontal
+#print axioms GLC1.ProjectiveLine.Effective.nabla
+#print axioms GLC1.ProjectiveLine.Effective.nabla_rule
+#print axioms GLC1.ProjectiveLine.Effective.opening
+#print axioms GLC1.ProjectiveLine.Effective.opening_open
+#print axioms GLC1.ProjectiveLine.Effective.toCommon
+#print axioms GLC1.ProjectiveLine.Effective.chartIso
+#print axioms GLC1.ProjectiveLine.Effective.readOverlap
+#print axioms GLC1.ProjectiveLine.Effective.recovery
+#print axioms GLC1.ProjectiveLine.Effective.recovered_line
+#print axioms GLC1.ProjectiveLine.Effective.recovered_forms
+#print axioms GLC1.ProjectiveLine.Effective.scale
+#print axioms GLC1.ProjectiveLine.Effective.scale_num
+#print axioms GLC1.ProjectiveLine.Effective.scale_one
+#print axioms GLC1.ProjectiveLine.Effective.scale_mul
+#print axioms GLC1.ProjectiveLine.Effective.scale_square
+#print axioms GLC1.ProjectiveLine.Effective.scale_op
+#print axioms GLC1.ProjectiveLine.Effective.CompatibleMap
+#print axioms GLC1.ProjectiveLine.Effective.liftMap
+#print axioms GLC1.ProjectiveLine.Effective.lift_pr
+#print axioms GLC1.ProjectiveLine.Effective.lift_id
+#print axioms GLC1.ProjectiveLine.Effective.lift_comp
+#print axioms GLC1.ProjectiveLine.Effective.lift_app
+#print axioms GLC1.ProjectiveLine.Effective.forgetMap
+#print axioms GLC1.ProjectiveLine.Effective.natural
+#print axioms GLC1.ProjectiveLine.Effective.aligned_push
+#print axioms GLC1.ProjectiveLine.Effective.Exchanges
+#print axioms GLC1.ProjectiveLine.Effective.direct_exchange
+#print axioms GLC1.ProjectiveLine.Effective.factor
+#print axioms GLC1.ProjectiveLine.Effective.commonFactor
+#print axioms GLC1.ProjectiveLine.Effective.squares
+#print axioms GLC1.ProjectiveLine.Effective.line_square
+#print axioms GLC1.ProjectiveLine.Effective.form_square
+#print axioms GLC1.ProjectiveLine.Effective.factor_connection
+#print axioms GLC1.ProjectiveLine.Effective.factor_all
+#print axioms GLC1.ProjectiveLine.Effective.factor_id
+#print axioms GLC1.ProjectiveLine.Effective.factor_comp
+#print axioms GLC1.ProjectiveLine.Effective.components
+#print axioms GLC1.ProjectiveLine.Effective.overlapMap
+#print axioms GLC1.ProjectiveLine.Effective.aligned
+#print axioms GLC1.ProjectiveLine.Effective.onLine
+#print axioms GLC1.ProjectiveLine.Effective.onForms
+#print axioms GLC1.ProjectiveLine.Effective.map_chart
+#print axioms GLC1.ProjectiveLine.Effective.exchange
+#print axioms GLC1.ProjectiveLine.Effective.naturality
+#print axioms GLC1.ProjectiveLine.Effective.components_id
+#print axioms GLC1.ProjectiveLine.Effective.components_comp
+#print axioms GLC1.ProjectiveLine.Effective.realization
+#print axioms GLC1.ProjectiveLine.Effective.baseSection
+#print axioms GLC1.ProjectiveLine.Effective.read_unit
+#print axioms GLC1.ProjectiveLine.Effective.read_chart
+#print axioms GLC1.ProjectiveLine.Effective.read_gauge
+#print axioms GLC1.ProjectiveLine.Effective.read_injective
+#print axioms GLC1.ProjectiveLine.Effective.frameSection
+#print axioms GLC1.ProjectiveLine.Effective.res_frame
+#print axioms GLC1.ProjectiveLine.Effective.undo_frame
+#print axioms GLC1.ProjectiveLine.Effective.read_mixed
+#print axioms GLC1.ProjectiveLine.Effective.rational_transition
+#print axioms GLC1.ProjectiveLine.NilGauge.Small
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.weaken
+#print axioms GLC1.ProjectiveLine.NilGauge.small_zero
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.add
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.mul
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.times
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.reflect
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.pow
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.vanish
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.nil
+#print axioms GLC1.ProjectiveLine.NilGauge.small_chart
+#print axioms GLC1.ProjectiveLine.NilGauge.chart_nil
+#print axioms GLC1.ProjectiveLine.NilGauge.Small.combine
+#print axioms GLC1.ProjectiveLine.NilGauge.Near
+#print axioms GLC1.ProjectiveLine.NilGauge.product
+#print axioms GLC1.ProjectiveLine.NilGauge.product_val
+#print axioms GLC1.ProjectiveLine.NilGauge.product_mul
+#print axioms GLC1.ProjectiveLine.NilGauge.Near.mul
+#print axioms GLC1.ProjectiveLine.NilGauge.near_one
+#print axioms GLC1.ProjectiveLine.NilGauge.separate
+#print axioms GLC1.ProjectiveLine.NilGauge.correction
+#print axioms GLC1.ProjectiveLine.NilGauge.lift
+#print axioms GLC1.ProjectiveLine.NilGauge.origin
+#print axioms GLC1.ProjectiveLine.NilGauge.const
+#print axioms GLC1.ProjectiveLine.NilGauge.normalized
+#print axioms GLC1.ProjectiveLine.NilGauge.origin_val
+#print axioms GLC1.ProjectiveLine.NilGauge.origin_const
+#print axioms GLC1.ProjectiveLine.NilGauge.origin_normalized
+#print axioms GLC1.ProjectiveLine.NilGauge.Near.origin_mem
+#print axioms GLC1.ProjectiveLine.NilGauge.near_const
+#print axioms GLC1.ProjectiveLine.NilGauge.Near.normalize
+#print axioms GLC1.ProjectiveLine.NilGauge.move_const
+#print axioms GLC1.ProjectiveLine.NilGauge.Displays
+#print axioms GLC1.ProjectiveLine.NilGauge.factor
+#print axioms GLC1.ProjectiveLine.NilGauge.product_trivial
+#print axioms GLC1.ProjectiveLine.NilGauge.product_injective
+#print axioms GLC1.ProjectiveLine.NilGauge.Displays.absorb
+#print axioms GLC1.ProjectiveLine.NilGauge.Displays.unique
+#print axioms GLC1.ProjectiveLine.NilGauge.unique_factorization
+#print axioms GLC1.ProjectiveLine.NilGauge.threeIdeal
+#print axioms GLC1.ProjectiveLine.NilGauge.mixed
+#print axioms GLC1.ProjectiveLine.NilGauge.cube_zero
+#print axioms GLC1.ProjectiveLine.NilGauge.mixed_small
+#print axioms GLC1.ProjectiveLine.NilGauge.linearGauge
+#print axioms GLC1.ProjectiveLine.NilGauge.quadraticGauge
+#print axioms GLC1.ProjectiveLine.NilGauge.linear_origin
+#print axioms GLC1.ProjectiveLine.NilGauge.extra_constant
+#print axioms GLC1.ProjectiveLine.NilGauge.corrected
+#print axioms GLC1.ProjectiveLine.NilGauge.quadratic_required
+#print axioms GLC1.ProjectiveLine.NilGauge.mixed_unique
+#print axioms GLC1.ProjectiveLine.NilGauge.relative
+#print axioms GLC1.ProjectiveLine.NilGauge.logarithmic
+#print axioms GLC1.ProjectiveLine.NilGauge.logarithmic_mul
+#print axioms GLC1.ProjectiveLine.NilGauge.Compatible
+#print axioms GLC1.ProjectiveLine.NilGauge.compatible_iff
+#print axioms GLC1.ProjectiveLine.NilGauge.regular_iff
+#print axioms GLC1.ProjectiveLine.NilGauge.twist
+#print axioms GLC1.ProjectiveLine.NilGauge.log_twist
+#print axioms GLC1.ProjectiveLine.NilGauge.residue_twist
+#print axioms GLC1.ProjectiveLine.NilGauge.twist_regular
+#print axioms GLC1.ProjectiveLine.NilGauge.twist_zero_forms
+#print axioms GLC1.ProjectiveLine.NilGauge.potentials
+#print axioms GLC1.ProjectiveLine.NilGauge.logarithmic_product
+#print axioms GLC1.ProjectiveLine.NilGauge.residue_small
+#print axioms GLC1.ProjectiveLine.NilGauge.perturbed_regular
+#print axioms GLC1.ProjectiveLine.NilGauge.mod_nine
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -14602,6 +15613,208 @@ example : (RegularDR.residue ℚ).hom (RegularDR.classOf ℚ ((3 : ℚ) • DeRh
   rw [RegularDR.residue_class, map_smul, DeRham.residue_dlog, smul_eq_mul, mul_one]
 end ProjectiveZeroSmoke
 
+noncomputable section ProjectiveCupSmoke
+open GLC1.ProjectiveLine
+attribute [local instance] HasDerivedCategory.standard
+
+example : QuasiIso (Cartier.Augmentation.chain (Rigid.includeModes ℚ)) :=
+  Cup.inclusion_quasi ℚ
+
+-- The ordered Leibniz terms are nonzero and have opposite signs.
+example : Cup.d ℚ (Cup.chartX ℚ) ≠ 0 ∧
+    Cup.cup ℚ (Cup.d ℚ (Cup.chartX ℚ)) (Cup.inverseX ℚ) = -Cup.logForm ℚ ∧
+    Cup.cup ℚ (Cup.chartX ℚ) (Cup.d ℚ (Cup.inverseX ℚ)) = Cup.logForm ℚ ∧
+    Cup.cup ℚ (Cup.inverseX ℚ) (Cup.d ℚ (Cup.chartX ℚ)) = 0 ∧ Cup.logForm ℚ ≠ 0 :=
+  ⟨Cup.boundary_ne ℚ, Cup.boundary_left ℚ, Cup.derivative_term ℚ,
+    Cup.boundary_right ℚ, Cup.logForm_ne ℚ⟩
+
+example : Cup.generator ℚ ≠ 0 ∧
+    Cup.times ℚ (Cup.generator ℚ) (Cup.generator ℚ) = 0 ∧
+    Cup.times ℚ (Cup.constant ℚ 3) (Cup.generator ℚ) = (3 : ℚ) • Cup.generator ℚ :=
+  ⟨Cup.generator_ne ℚ, Cup.generator_square ℚ, Cup.constant_mul ℚ 3 _⟩
+
+example : (RegularDR.residue ℚ).hom (Cup.toGroups ℚ (Cup.generator ℚ)).2 = (1 : ℚ) := by
+  rw [Cup.compare_generator, RegularDR.residue_logarithm]
+end ProjectiveCupSmoke
+
+noncomputable section ProjectiveInfLineSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.InfLine
+open LaurentPolynomial (T)
+
+example : Line ℚ .geometric false ≌ SingleObj (Multiplicative ℚ) := unframed ℚ
+example : WithFrame ℚ ≌ Discrete Unit := contractible ℚ
+example : Line ℚ .geometric true ≌ Line ℚ .linear true := linearize ℚ true
+
+example : scalar ℚ (trivial ℚ .geometric false) 1 ≠ Iso.refl _ := nontrivial_aut ℚ
+
+-- The nonconstant gauge has coefficients X and Y. Its inverse change
+-- of presentation is based at zero and both signed chart forms contribute.
+example : unitOf (undo ℚ) = step (Polynomial.X, Polynomial.X) ∧
+    unitOf (undo ℚ) ≠ 1 ∧ atOrigin ℚ (undo ℚ).val = 1 :=
+  ⟨undo_unit ℚ, undo_nontrivial ℚ, (fixed_iff ℚ _).mpr (mixed_based ℚ)⟩
+
+example : transition ℚ (mixed ℚ).data = step (T 1 - T (-1)) ∧
+    forms ℚ (mixed ℚ).data = tiny (1,-1) ∧
+    rightForm ℚ (forms ℚ (mixed ℚ).data) = tiny (-T (-2)) ∧
+    Cup.deriv ℚ ((transition ℚ (mixed ℚ).data).val.snd) = 1 + T (-2) :=
+  ⟨mixed_transition ℚ, mixed_forms ℚ, mixed_sign ℚ⟩
+
+example : Compatible ℚ (mixed ℚ).data ∧
+    Change ℚ true (mixed ℚ).data 0 (mixedGauge ℚ) :=
+  ⟨(mixed ℚ).valid, (undo ℚ).property⟩
+end ProjectiveInfLineSmoke
+
+noncomputable section ProjectiveWeightSmoke
+open GLC1.ProjectiveLine
+open LaurentPolynomial (T)
+local notation "F₃" => ZMod 3
+
+example : QuasiIso (Cartier.Augmentation.chain (Weight.inclusion ℤ)) := Weight.quasi ℤ
+
+example : ¬Module.Flat ℤ F₃ := Weight.not_flat
+
+-- The vertical differential vanishes on weight three. The two horizontal inverses survive.
+example : Weight.euler F₃ (T 3) = 0 ∧ (T 3 : LaurentPolynomial F₃) ≠ 0 ∧
+    Weight.h₁ F₃ (T 3,0) = (-Polynomial.X^3,0) ∧
+    Weight.d₀ F₃ (Weight.h₁ F₃ (T 3,0)) = (T 3,0) ∧
+    Weight.h₂ F₃ (T 3) = (0,-Polynomial.X^2,0) ∧
+    Weight.d₁ F₃ (Weight.h₂ F₃ (T 3)) = T 3 := Weight.weight_three
+
+example : Weight.base₀ (Int.castRingHom F₃) (Weight.h₁ ℤ (T 3,0)) = (-Polynomial.X^3,0) ∧
+    Weight.base₁ (Int.castRingHom F₃) (Weight.h₂ ℤ (T 3)) = (0,-Polynomial.X^2,0) :=
+  Weight.reduce_three
+
+example : Weight.residue ℤ (Weight.cubeTop ℤ (Weight.dlog ℤ)) = 3 ∧
+    Weight.changeTop (Int.castRingHom F₃) (Weight.cubeTop ℤ (Weight.dlog ℤ)) = 0 ∧
+    Weight.cubeTop F₃ (Weight.dlog F₃) = 0 ∧
+    Weight.residue F₃ (Weight.changeTop (Int.castRingHom F₃) (Weight.dlog ℤ)) = 1 ∧
+    Weight.dlog F₃ ≠ 0 := Weight.cube_regression
+
+example : Weight.project ℤ (Weight.multiply ℤ (Weight.chartX ℤ) (Weight.inverseForm ℤ)) ≠
+    Weight.project ℤ (Weight.chartX ℤ) * Weight.project ℤ (Weight.inverseForm ℤ) :=
+  Weight.projection_test ℤ
+
+example : Weight.edgeForm ℚ (Rigid.pole ℚ 1) = Weight.pole ℚ (-1) :=
+  Weight.field_pole ℚ 1
+end ProjectiveWeightSmoke
+
+noncomputable section ProjectiveMatSmoke
+open GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.MatCup
+open TwoChart Forms Cech DeRham Sections
+set_option maxHeartbeats 750000
+set_option synthInstance.maxHeartbeats 150000
+
+example : bracket ℚ 0 2 (sectionMap ℚ diagH) (logMatrix ℚ upper) =
+      (2 : ℚ) • logMatrix ℚ upper ∧
+    bracket ℚ 2 2 (logMatrix ℚ upper) (logMatrix ℚ lowerRoot) = 0 :=
+  ⟨he, log_log ℚ upper lowerRoot⟩
+
+-- Framing removes the internal constant cycles, but conjugation survives.
+example : sectionMap ℚ diagH ∉ strictKernel ℚ ∧
+    logMatrix ℚ upper ∈ strictKernel ℚ ∧ logMatrix ℚ upper ≠ 0 ∧
+    act ℚ dilation (logMatrix ℚ upper) = (2 : ℚ) • logMatrix ℚ upper :=
+  ⟨exclude_H, LinearMap.mem_ker.mpr (based_log ℚ upper), upper_ne, scales⟩
+
+example : (Cup.coeff ℚ (Cup.cup ℚ (Cup.chartX ℚ) (inverseLog ℚ))).snd = 1 ∧
+    (Cup.coeff ℚ (Cup.cup ℚ (inverseLog ℚ) (Cup.chartX ℚ))).snd = 0 :=
+  ordered_residues ℚ
+
+example : (cartan ℚ (Cup.chartX ℚ)).trace = 0 ∧
+    (cartan ℚ (inverseLog ℚ)).trace = 0 ∧
+    (bracket ℚ 0 2 (cartan ℚ (Cup.chartX ℚ)) (cartan ℚ (inverseLog ℚ))).trace ≠ 0 :=
+  ⟨traceless ℚ _, traceless ℚ _, trace_ne⟩
+
+example (x : Cohomology ℚ true) :
+    framed ℚ (actClass ℚ true dilation x) = dilation.val * framed ℚ x * dilation.inv :=
+  framed_act ℚ dilation x
+end ProjectiveMatSmoke
+
+noncomputable section ProjectiveLiftSmoke
+open GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.InfLine
+open Polynomial TwoChart Forms Cech DeRham Sections
+open LaurentPolynomial (T)
+set_option maxHeartbeats 900000
+set_option synthInstance.maxHeartbeats 150000
+
+example {A R M : Type} [CommRing A] [CommRing R] [AddCommGroup M]
+    [Module A M] [Module.Projective A M] {p : Thickening A R}
+    (q : Reduction p M) (x : Lift q) :
+    ∃ e : Basis Unit A M, e () = x.val :=
+  ⟨singleBasis q x, singleBasis_apply q x⟩
+
+example (U V : Atlas ℚ) (x : Generator U) (y : Generator V) :
+    (U ⟶ V) ≃ (present U false x ⟶ present V false y) := liftArrows x y
+
+example (s t : System ℚ) : display s ≅ display t := changeSystem s t
+
+example : Pointed ℚ ≌ Discrete Unit := basedClassification ℚ
+
+example :
+    tilted ℚ ≠ usual ℚ ∧ unitOf (returnMap ℚ) = step (X,X) ∧
+    atOrigin ℚ (returnMap ℚ).val = 1 ∧
+    (crossing (plane ℚ) (tilted ℚ)).val = step (T 1 - T (-1)) ∧
+    potential (plane ℚ).nabla (tilted ℚ) = tiny (1,-1) :=
+  rational_lift
+end ProjectiveLiftSmoke
+
+noncomputable section ProjectiveEffectiveSmoke
+open GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.InfLine
+open GLC1.ProjectiveLine.Effective
+open TwoChart Polynomial Opposite
+open LaurentPolynomial (T)
+open GLCAffineTildeHomUnique
+set_option maxHeartbeats 900000
+set_option synthInstance.maxHeartbeats 150000
+
+example {x y : Line ℚ .geometric true} (f : x ⟶ y) :
+    Effective.nabla x ≫ Effective.forgetMap (onForms f) =
+      Effective.forgetMap (onLine f) ≫ Effective.nabla y := Effective.naturality f
+
+example (i : Side.{0}) :
+    (Effective.edge (Effective.res ℚ i) (lineUnit (mixed ℚ) i)).val.app (op ⊤)
+      (frameSection ℚ) =
+    numerator (ModuleCat.of (DualNumber (LaurentPolynomial ℚ)) (DualNumber (LaurentPolynomial ℚ)))
+      ⊤ (step (-T (-1))).val := res_frame ℚ i
+
+example (i : Side.{0}) :
+    (Effective.scale (Effective.factor (undo ℚ) i)).val.app (op ⊤)
+      (frameSection ℚ) = baseSection (k := ℚ) := undo_frame ℚ i
+
+example :
+    (Effective.edge (Effective.res ℚ Side.zero) (lineUnit (mixed ℚ) Side.zero)).val.app (op ⊤)
+      (baseSection (k := ℚ)) =
+      numerator (ModuleCat.of (DualNumber (LaurentPolynomial ℚ)) (DualNumber (LaurentPolynomial ℚ)))
+        ⊤ (step (T 1 - T (-1))).val ∧ atOrigin ℚ (undo ℚ).val = 1 := rational_transition
+end ProjectiveEffectiveSmoke
+
+noncomputable section ProjectiveNilSmoke
+open GLC1.ProjectiveLine.NilGauge
+open Polynomial
+
+example {R : Type} [CommRing R] {I : Ideal R} (e : IsNilpotent I)
+    {x : LaurentPolynomial R} (h : Small I (x - 1)) :
+    ∃! f : R[X]ˣ × R[X]ˣ × Rˣ, Displays x f.1 f.2.1 f.2.2 :=
+  unique_factorization e h
+
+example :
+    (product linearGauge linearGauge).val = mixed + LaurentPolynomial.C 9 ∧
+    Displays mixed linearGauge linearGauge quadraticGauge ∧
+    quadraticGauge.val = 1 - 9 ∧ quadraticGauge ≠ 1 :=
+  ⟨extra_constant,corrected,(quadratic_required corrected).2.2⟩
+
+example : ∃! f : (ZMod 27)[X]ˣ × (ZMod 27)[X]ˣ × (ZMod 27)ˣ,
+    Displays mixed f.1 f.2.1 f.2.2 :=
+  unique_factorization ⟨3,cube_zero⟩ mixed_small
+
+example :
+    (¬∃ w, Compatible (twist (ZMod 9) 3) w) ∧
+    Compatible (twist (ZMod 9) 9) 0 :=
+  mod_nine.2
+end ProjectiveNilSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -24578,6 +25791,923 @@ expected = {
     "GLC1.ProjectiveLine.RegularDR.resolvedLog",
     "GLC1.ProjectiveLine.RegularDR.resolved_log",
     "GLC1.ProjectiveLine.RegularDR.resolved_trace",
+    "GLC1.ProjectiveLine.Cup.Cochains",
+    "GLC1.ProjectiveLine.Cup.Coordinates",
+    "GLC1.ProjectiveLine.Cup.charts",
+    "GLC1.ProjectiveLine.Cup.read",
+    "GLC1.ProjectiveLine.Cup.left",
+    "GLC1.ProjectiveLine.Cup.right",
+    "GLC1.ProjectiveLine.Cup.grad",
+    "GLC1.ProjectiveLine.Cup.deriv",
+    "GLC1.ProjectiveLine.Cup.grad_mul",
+    "GLC1.ProjectiveLine.Cup.deriv_mul",
+    "GLC1.ProjectiveLine.Cup.square_left",
+    "GLC1.ProjectiveLine.Cup.square_right",
+    "GLC1.ProjectiveLine.Cup.read_functions",
+    "GLC1.ProjectiveLine.Cup.read_forms",
+    "GLC1.ProjectiveLine.Cup.read_grad",
+    "GLC1.ProjectiveLine.Cup.read_deriv",
+    "GLC1.ProjectiveLine.Cup.multiply",
+    "GLC1.ProjectiveLine.Cup.multiply_assoc",
+    "GLC1.ProjectiveLine.Cup.multiply_add",
+    "GLC1.ProjectiveLine.Cup.add_multiply",
+    "GLC1.ProjectiveLine.Cup.multiply_smul",
+    "GLC1.ProjectiveLine.Cup.smul_multiply",
+    "GLC1.ProjectiveLine.Cup.product",
+    "GLC1.ProjectiveLine.Cup.sign",
+    "GLC1.ProjectiveLine.Cup.differential",
+    "GLC1.ProjectiveLine.Cup.signed_rule",
+    "GLC1.ProjectiveLine.Cup.d",
+    "GLC1.ProjectiveLine.Cup.parity",
+    "GLC1.ProjectiveLine.Cup.d_squared",
+    "GLC1.ProjectiveLine.Cup.d_parity",
+    "GLC1.ProjectiveLine.Cup.read_d",
+    "GLC1.ProjectiveLine.Cup.read_parity",
+    "GLC1.ProjectiveLine.Cup.cup",
+    "GLC1.ProjectiveLine.Cup.read_cup",
+    "GLC1.ProjectiveLine.Cup.associative",
+    "GLC1.ProjectiveLine.Cup.leibniz",
+    "GLC1.ProjectiveLine.Cup.augment_mul",
+    "GLC1.ProjectiveLine.Cup.wedge_zero",
+    "GLC1.ProjectiveLine.Cup.wedgePair",
+    "GLC1.ProjectiveLine.Cup.wedge_mul",
+    "GLC1.ProjectiveLine.Cup.chart_wedge",
+    "GLC1.ProjectiveLine.Cup.overlap_wedge",
+    "GLC1.ProjectiveLine.Cup.restricted",
+    "GLC1.ProjectiveLine.Cup.mixed",
+    "GLC1.ProjectiveLine.Cup.cup_mixed",
+    "GLC1.ProjectiveLine.Cup.Supported",
+    "GLC1.ProjectiveLine.Cup.Homogeneous",
+    "GLC1.ProjectiveLine.Cup.support_mul",
+    "GLC1.ProjectiveLine.Cup.graded",
+    "GLC1.ProjectiveLine.Cup.includeModes",
+    "GLC1.ProjectiveLine.Cup.coeff",
+    "GLC1.ProjectiveLine.Cup.coeff_d",
+    "GLC1.ProjectiveLine.Cup.closed",
+    "GLC1.ProjectiveLine.Cup.coeff_include",
+    "GLC1.ProjectiveLine.Cup.include_origin",
+    "GLC1.ProjectiveLine.Cup.read_modes",
+    "GLC1.ProjectiveLine.Cup.include_mul",
+    "GLC1.ProjectiveLine.Cup.unit",
+    "GLC1.ProjectiveLine.Cup.inclusion_components",
+    "GLC1.ProjectiveLine.Cup.inclusion_quasi",
+    "GLC1.ProjectiveLine.Cup.Cycles",
+    "GLC1.ProjectiveLine.Cup.represent",
+    "GLC1.ProjectiveLine.Cup.multiplyCycles",
+    "GLC1.ProjectiveLine.Cup.lower",
+    "GLC1.ProjectiveLine.Cup.normalize",
+    "GLC1.ProjectiveLine.Cup.correction",
+    "GLC1.ProjectiveLine.Cup.normalize_product",
+    "GLC1.ProjectiveLine.Cup.coeff_product",
+    "GLC1.ProjectiveLine.Cup.boundary",
+    "GLC1.ProjectiveLine.Cup.Cohomology",
+    "GLC1.ProjectiveLine.Cup.invariant",
+    "GLC1.ProjectiveLine.Cup.classify",
+    "GLC1.ProjectiveLine.Cup.classify_mk",
+    "GLC1.ProjectiveLine.Cup.times",
+    "GLC1.ProjectiveLine.Cup.classify_times",
+    "GLC1.ProjectiveLine.Cup.times_mk",
+    "GLC1.ProjectiveLine.Cup.constant",
+    "GLC1.ProjectiveLine.Cup.generator",
+    "GLC1.ProjectiveLine.Cup.generator_read",
+    "GLC1.ProjectiveLine.Cup.generator_form",
+    "GLC1.ProjectiveLine.Cup.generator_ne",
+    "GLC1.ProjectiveLine.Cup.generator_square",
+    "GLC1.ProjectiveLine.Cup.constant_mul",
+    "GLC1.ProjectiveLine.Cup.chartX",
+    "GLC1.ProjectiveLine.Cup.inverseX",
+    "GLC1.ProjectiveLine.Cup.logForm",
+    "GLC1.ProjectiveLine.Cup.chartX_read",
+    "GLC1.ProjectiveLine.Cup.inverseX_read",
+    "GLC1.ProjectiveLine.Cup.logForm_read",
+    "GLC1.ProjectiveLine.Cup.left_X",
+    "GLC1.ProjectiveLine.Cup.deriv_inverse",
+    "GLC1.ProjectiveLine.Cup.boundary_left",
+    "GLC1.ProjectiveLine.Cup.boundary_right",
+    "GLC1.ProjectiveLine.Cup.derivative_term",
+    "GLC1.ProjectiveLine.Cup.logForm_ne",
+    "GLC1.ProjectiveLine.Cup.boundary_ne",
+    "GLC1.ProjectiveLine.Cup.unpack",
+    "GLC1.ProjectiveLine.Cup.toGroups",
+    "GLC1.ProjectiveLine.Cup.read_groups",
+    "GLC1.ProjectiveLine.Cup.compare_product",
+    "GLC1.ProjectiveLine.Cup.compare_generator",
+    "GLC1.ProjectiveLine.Cup.compare_top",
+    "GLC1.ProjectiveLine.Cup.sign_asymmetry",
+    "GLC1.ProjectiveLine.InfLine.tiny",
+    "GLC1.ProjectiveLine.InfLine.tiny_mul",
+    "GLC1.ProjectiveLine.InfLine.tiny_all",
+    "GLC1.ProjectiveLine.InfLine.step",
+    "GLC1.ProjectiveLine.InfLine.step_formula",
+    "GLC1.ProjectiveLine.InfLine.step_add",
+    "GLC1.ProjectiveLine.InfLine.step_zero",
+    "GLC1.ProjectiveLine.InfLine.step_neg",
+    "GLC1.ProjectiveLine.InfLine.step_injective",
+    "GLC1.ProjectiveLine.InfLine.step_all",
+    "GLC1.ProjectiveLine.InfLine.extend",
+    "GLC1.ProjectiveLine.InfLine.extend_step",
+    "GLC1.ProjectiveLine.InfLine.extend_tiny",
+    "GLC1.ProjectiveLine.InfLine.connection",
+    "GLC1.ProjectiveLine.InfLine.Intertwines",
+    "GLC1.ProjectiveLine.InfLine.extended_leibniz",
+    "GLC1.ProjectiveLine.InfLine.connection_rule",
+    "GLC1.ProjectiveLine.InfLine.intertwines_iff",
+    "GLC1.ProjectiveLine.InfLine.transition",
+    "GLC1.ProjectiveLine.InfLine.forms",
+    "GLC1.ProjectiveLine.InfLine.gauge",
+    "GLC1.ProjectiveLine.InfLine.all_data",
+    "GLC1.ProjectiveLine.InfLine.all_gauges",
+    "GLC1.ProjectiveLine.InfLine.leftForm",
+    "GLC1.ProjectiveLine.InfLine.rightForm",
+    "GLC1.ProjectiveLine.InfLine.Compatible",
+    "GLC1.ProjectiveLine.InfLine.compatible_iff",
+    "GLC1.ProjectiveLine.InfLine.grad_add",
+    "GLC1.ProjectiveLine.InfLine.grad_one",
+    "GLC1.ProjectiveLine.InfLine.chart_connection",
+    "GLC1.ProjectiveLine.InfLine.connection_res",
+    "GLC1.ProjectiveLine.InfLine.zero_res",
+    "GLC1.ProjectiveLine.InfLine.infinity_res",
+    "GLC1.ProjectiveLine.InfLine.glue_sections",
+    "GLC1.ProjectiveLine.InfLine.Square",
+    "GLC1.ProjectiveLine.InfLine.square_iff",
+    "GLC1.ProjectiveLine.InfLine.chart_iff",
+    "GLC1.ProjectiveLine.InfLine.atOrigin",
+    "GLC1.ProjectiveLine.InfLine.evaluate",
+    "GLC1.ProjectiveLine.InfLine.fixed_iff",
+    "GLC1.ProjectiveLine.InfLine.Change",
+    "GLC1.ProjectiveLine.InfLine.Boundary",
+    "GLC1.ProjectiveLine.InfLine.change_iff",
+    "GLC1.ProjectiveLine.InfLine.Admissible",
+    "GLC1.ProjectiveLine.InfLine.Allows",
+    "GLC1.ProjectiveLine.InfLine.admissible_iff",
+    "GLC1.ProjectiveLine.InfLine.allows_iff",
+    "GLC1.ProjectiveLine.InfLine.Line",
+    "GLC1.ProjectiveLine.InfLine.closed",
+    "GLC1.ProjectiveLine.InfLine.Arrow",
+    "GLC1.ProjectiveLine.InfLine.arrow",
+    "GLC1.ProjectiveLine.InfLine.boundary",
+    "GLC1.ProjectiveLine.InfLine.compose",
+    "GLC1.ProjectiveLine.InfLine.reverse",
+    "GLC1.ProjectiveLine.InfLine.groupoid",
+    "GLC1.ProjectiveLine.InfLine.unitOf",
+    "GLC1.ProjectiveLine.InfLine.unit_id",
+    "GLC1.ProjectiveLine.InfLine.unit_comp",
+    "GLC1.ProjectiveLine.InfLine.unit_inv",
+    "GLC1.ProjectiveLine.InfLine.Raw",
+    "GLC1.ProjectiveLine.InfLine.realize",
+    "GLC1.ProjectiveLine.InfLine.objects",
+    "GLC1.ProjectiveLine.InfLine.RawMap",
+    "GLC1.ProjectiveLine.InfLine.realizeMap",
+    "GLC1.ProjectiveLine.InfLine.arrows",
+    "GLC1.ProjectiveLine.InfLine.readAs",
+    "GLC1.ProjectiveLine.InfLine.linearize",
+    "GLC1.ProjectiveLine.InfLine.read_arrow",
+    "GLC1.ProjectiveLine.InfLine.gauge_forget",
+    "GLC1.ProjectiveLine.InfLine.trivial",
+    "GLC1.ProjectiveLine.InfLine.normal",
+    "GLC1.ProjectiveLine.InfLine.normal_origin",
+    "GLC1.ProjectiveLine.InfLine.split",
+    "GLC1.ProjectiveLine.InfLine.hom_ext",
+    "GLC1.ProjectiveLine.InfLine.framedUnique",
+    "GLC1.ProjectiveLine.InfLine.homEquiv",
+    "GLC1.ProjectiveLine.InfLine.evaluation",
+    "GLC1.ProjectiveLine.InfLine.unframed",
+    "GLC1.ProjectiveLine.InfLine.framed",
+    "GLC1.ProjectiveLine.InfLine.forgetFrame",
+    "GLC1.ProjectiveLine.InfLine.framed_evaluation",
+    "GLC1.ProjectiveLine.InfLine.scalar",
+    "GLC1.ProjectiveLine.InfLine.scalar_unit",
+    "GLC1.ProjectiveLine.InfLine.scalar_origin",
+    "GLC1.ProjectiveLine.InfLine.all_aut",
+    "GLC1.ProjectiveLine.InfLine.nontrivial_aut",
+    "GLC1.ProjectiveLine.InfLine.WithFrame",
+    "GLC1.ProjectiveLine.InfLine.frameScalar",
+    "GLC1.ProjectiveLine.InfLine.frameUnit",
+    "GLC1.ProjectiveLine.InfLine.frame_equation",
+    "GLC1.ProjectiveLine.InfLine.frame_square",
+    "GLC1.ProjectiveLine.InfLine.frameUnique",
+    "GLC1.ProjectiveLine.InfLine.fixBasis",
+    "GLC1.ProjectiveLine.InfLine.normalizeFrame",
+    "GLC1.ProjectiveLine.InfLine.contractible",
+    "GLC1.ProjectiveLine.InfLine.mixedGauge",
+    "GLC1.ProjectiveLine.InfLine.mixed_chart",
+    "GLC1.ProjectiveLine.InfLine.mixed_based",
+    "GLC1.ProjectiveLine.InfLine.mixed",
+    "GLC1.ProjectiveLine.InfLine.undo",
+    "GLC1.ProjectiveLine.InfLine.undo_unit",
+    "GLC1.ProjectiveLine.InfLine.undo_nontrivial",
+    "GLC1.ProjectiveLine.InfLine.mixed_transition",
+    "GLC1.ProjectiveLine.InfLine.mixed_forms",
+    "GLC1.ProjectiveLine.InfLine.mixed_sign",
+    "GLC1.ProjectiveLine.Weight.Middle",
+    "GLC1.ProjectiveLine.Weight.anchor",
+    "GLC1.ProjectiveLine.Weight.res",
+    "GLC1.ProjectiveLine.Weight.pole",
+    "GLC1.ProjectiveLine.Weight.pole_apply",
+    "GLC1.ProjectiveLine.Weight.res_pole",
+    "GLC1.ProjectiveLine.Weight.diagonal",
+    "GLC1.ProjectiveLine.Weight.diagonal_apply",
+    "GLC1.ProjectiveLine.Weight.anchor_diagonal",
+    "GLC1.ProjectiveLine.Weight.delta",
+    "GLC1.ProjectiveLine.Weight.shift",
+    "GLC1.ProjectiveLine.Weight.forms",
+    "GLC1.ProjectiveLine.Weight.grad",
+    "GLC1.ProjectiveLine.Weight.delta_apply",
+    "GLC1.ProjectiveLine.Weight.forms_apply",
+    "GLC1.ProjectiveLine.Weight.grad_apply",
+    "GLC1.ProjectiveLine.Weight.nat_coeff",
+    "GLC1.ProjectiveLine.Weight.neg_coeff",
+    "GLC1.ProjectiveLine.Weight.delta_zero",
+    "GLC1.ProjectiveLine.Weight.delta_pos",
+    "GLC1.ProjectiveLine.Weight.delta_neg",
+    "GLC1.ProjectiveLine.Weight.forms_zero",
+    "GLC1.ProjectiveLine.Weight.forms_pos",
+    "GLC1.ProjectiveLine.Weight.forms_neg",
+    "GLC1.ProjectiveLine.Weight.euler",
+    "GLC1.ProjectiveLine.Weight.euler_T",
+    "GLC1.ProjectiveLine.Weight.euler_coeff",
+    "GLC1.ProjectiveLine.Weight.square",
+    "GLC1.ProjectiveLine.Weight.d₀",
+    "GLC1.ProjectiveLine.Weight.d₁",
+    "GLC1.ProjectiveLine.Weight.d₀_apply",
+    "GLC1.ProjectiveLine.Weight.d₁_apply",
+    "GLC1.ProjectiveLine.Weight.complex",
+    "GLC1.ProjectiveLine.Weight.diagonal_closed",
+    "GLC1.ProjectiveLine.Weight.trace_boundary",
+    "GLC1.ProjectiveLine.Weight.firstMode",
+    "GLC1.ProjectiveLine.Weight.secondMode",
+    "GLC1.ProjectiveLine.Weight.lift₀",
+    "GLC1.ProjectiveLine.Weight.lift₁",
+    "GLC1.ProjectiveLine.Weight.lift₀_T",
+    "GLC1.ProjectiveLine.Weight.lift₁_T",
+    "GLC1.ProjectiveLine.Weight.first_delta",
+    "GLC1.ProjectiveLine.Weight.first_anchor",
+    "GLC1.ProjectiveLine.Weight.second_shift",
+    "GLC1.ProjectiveLine.Weight.second_delta",
+    "GLC1.ProjectiveLine.Weight.split₀",
+    "GLC1.ProjectiveLine.Weight.split₁",
+    "GLC1.ProjectiveLine.Weight.detect",
+    "GLC1.ProjectiveLine.Weight.detect_forms",
+    "GLC1.ProjectiveLine.Weight.h₁",
+    "GLC1.ProjectiveLine.Weight.h₂",
+    "GLC1.ProjectiveLine.Weight.h₁_apply",
+    "GLC1.ProjectiveLine.Weight.h₂_apply",
+    "GLC1.ProjectiveLine.Weight.level₀",
+    "GLC1.ProjectiveLine.Weight.level₁",
+    "GLC1.ProjectiveLine.Weight.level₂",
+    "GLC1.ProjectiveLine.Weight.side",
+    "GLC1.ProjectiveLine.Weight.exact_middle",
+    "GLC1.ProjectiveLine.Weight.s",
+    "GLC1.ProjectiveLine.Weight.s_sq",
+    "GLC1.ProjectiveLine.Weight.fn",
+    "GLC1.ProjectiveLine.Weight.form",
+    "GLC1.ProjectiveLine.Weight.positive",
+    "GLC1.ProjectiveLine.Weight.negative",
+    "GLC1.ProjectiveLine.Weight.horizontal",
+    "GLC1.ProjectiveLine.Weight.vertical",
+    "GLC1.ProjectiveLine.Weight.first_block",
+    "GLC1.ProjectiveLine.Weight.second_block",
+    "GLC1.ProjectiveLine.Weight.first_h",
+    "GLC1.ProjectiveLine.Weight.second_h",
+    "GLC1.ProjectiveLine.Weight.weight_zero",
+    "GLC1.ProjectiveLine.Weight.coord",
+    "GLC1.ProjectiveLine.Weight.laurent",
+    "GLC1.ProjectiveLine.Weight.change_C",
+    "GLC1.ProjectiveLine.Weight.change_T",
+    "GLC1.ProjectiveLine.Weight.coeff_change",
+    "GLC1.ProjectiveLine.Weight.base₂",
+    "GLC1.ProjectiveLine.Weight.poly",
+    "GLC1.ProjectiveLine.Weight.base₀",
+    "GLC1.ProjectiveLine.Weight.base₁",
+    "GLC1.ProjectiveLine.Weight.change_chart",
+    "GLC1.ProjectiveLine.Weight.change_invert",
+    "GLC1.ProjectiveLine.Weight.change_anchor",
+    "GLC1.ProjectiveLine.Weight.change_res",
+    "GLC1.ProjectiveLine.Weight.change_diagonal",
+    "GLC1.ProjectiveLine.Weight.change_pole",
+    "GLC1.ProjectiveLine.Weight.base_pair",
+    "GLC1.ProjectiveLine.Weight.base_mid",
+    "GLC1.ProjectiveLine.Weight.base_top",
+    "GLC1.ProjectiveLine.Weight.change_delta",
+    "GLC1.ProjectiveLine.Weight.change_forms",
+    "GLC1.ProjectiveLine.Weight.change_grad",
+    "GLC1.ProjectiveLine.Weight.change_euler",
+    "GLC1.ProjectiveLine.Weight.change_d₀",
+    "GLC1.ProjectiveLine.Weight.change_d₁",
+    "GLC1.ProjectiveLine.Weight.change_lift₀",
+    "GLC1.ProjectiveLine.Weight.change_lift₁",
+    "GLC1.ProjectiveLine.Weight.change_h₁",
+    "GLC1.ProjectiveLine.Weight.change_h₂",
+    "GLC1.ProjectiveLine.Weight.base_id",
+    "GLC1.ProjectiveLine.Weight.base_comp",
+    "GLC1.ProjectiveLine.Weight.Top",
+    "GLC1.ProjectiveLine.Weight.trace",
+    "GLC1.ProjectiveLine.Weight.classOf",
+    "GLC1.ProjectiveLine.Weight.trace_class",
+    "GLC1.ProjectiveLine.Weight.class_boundary",
+    "GLC1.ProjectiveLine.Weight.residue",
+    "GLC1.ProjectiveLine.Weight.dlog",
+    "GLC1.ProjectiveLine.Weight.residue_dlog",
+    "GLC1.ProjectiveLine.Weight.dlog_ne",
+    "GLC1.ProjectiveLine.Weight.class_eq",
+    "GLC1.ProjectiveLine.Weight.changeTop",
+    "GLC1.ProjectiveLine.Weight.change_class",
+    "GLC1.ProjectiveLine.Weight.change_trace",
+    "GLC1.ProjectiveLine.Weight.change_dlog",
+    "GLC1.ProjectiveLine.Weight.cube",
+    "GLC1.ProjectiveLine.Weight.cube_T",
+    "GLC1.ProjectiveLine.Weight.cube_chart",
+    "GLC1.ProjectiveLine.Weight.cube_invert",
+    "GLC1.ProjectiveLine.Weight.cube₂",
+    "GLC1.ProjectiveLine.Weight.cube₂_apply",
+    "GLC1.ProjectiveLine.Weight.cube_euler",
+    "GLC1.ProjectiveLine.Weight.cube₀",
+    "GLC1.ProjectiveLine.Weight.cubeForm",
+    "GLC1.ProjectiveLine.Weight.cubeForms",
+    "GLC1.ProjectiveLine.Weight.cube₁",
+    "GLC1.ProjectiveLine.Weight.cube_delta",
+    "GLC1.ProjectiveLine.Weight.cubeForm_X",
+    "GLC1.ProjectiveLine.Weight.cube_forms",
+    "GLC1.ProjectiveLine.Weight.cube_grad",
+    "GLC1.ProjectiveLine.Weight.cube_d₀",
+    "GLC1.ProjectiveLine.Weight.cube_d₁",
+    "GLC1.ProjectiveLine.Weight.cube_pole",
+    "GLC1.ProjectiveLine.Weight.cubeTop",
+    "GLC1.ProjectiveLine.Weight.cube_class",
+    "GLC1.ProjectiveLine.Weight.cube_dlog",
+    "GLC1.ProjectiveLine.Weight.cube_all",
+    "GLC1.ProjectiveLine.Weight.cube_trace",
+    "GLC1.ProjectiveLine.Weight.cube_C",
+    "GLC1.ProjectiveLine.Weight.base_cube",
+    "GLC1.ProjectiveLine.Weight.base_cube₀",
+    "GLC1.ProjectiveLine.Weight.base_cube₂",
+    "GLC1.ProjectiveLine.Weight.base_cube₁",
+    "GLC1.ProjectiveLine.Weight.base_cubeTop",
+    "GLC1.ProjectiveLine.Weight.three_zero",
+    "GLC1.ProjectiveLine.Weight.not_flat",
+    "GLC1.ProjectiveLine.Weight.weight_three",
+    "GLC1.ProjectiveLine.Weight.reduce_three",
+    "GLC1.ProjectiveLine.Weight.cube_regression",
+    "GLC1.ProjectiveLine.Weight.left",
+    "GLC1.ProjectiveLine.Weight.right",
+    "GLC1.ProjectiveLine.Weight.delta_lr",
+    "GLC1.ProjectiveLine.Weight.forms_lr",
+    "GLC1.ProjectiveLine.Weight.euler_left",
+    "GLC1.ProjectiveLine.Weight.euler_right",
+    "GLC1.ProjectiveLine.Weight.grad_mul",
+    "GLC1.ProjectiveLine.Weight.euler_mul",
+    "GLC1.ProjectiveLine.Weight.Total",
+    "GLC1.ProjectiveLine.Weight.multiply",
+    "GLC1.ProjectiveLine.Weight.multiply_assoc",
+    "GLC1.ProjectiveLine.Weight.multiply_add",
+    "GLC1.ProjectiveLine.Weight.add_multiply",
+    "GLC1.ProjectiveLine.Weight.multiply_smul",
+    "GLC1.ProjectiveLine.Weight.smul_multiply",
+    "GLC1.ProjectiveLine.Weight.product",
+    "GLC1.ProjectiveLine.Weight.sign",
+    "GLC1.ProjectiveLine.Weight.differential",
+    "GLC1.ProjectiveLine.Weight.leibniz",
+    "GLC1.ProjectiveLine.Weight.includeModes",
+    "GLC1.ProjectiveLine.Weight.project",
+    "GLC1.ProjectiveLine.Weight.project_include",
+    "GLC1.ProjectiveLine.Weight.project_d",
+    "GLC1.ProjectiveLine.Weight.d_include",
+    "GLC1.ProjectiveLine.Weight.lower",
+    "GLC1.ProjectiveLine.Weight.retract",
+    "GLC1.ProjectiveLine.Weight.include_read",
+    "GLC1.ProjectiveLine.Weight.include_mul",
+    "GLC1.ProjectiveLine.Weight.unit",
+    "GLC1.ProjectiveLine.Weight.chartX",
+    "GLC1.ProjectiveLine.Weight.inverseForm",
+    "GLC1.ProjectiveLine.Weight.cross",
+    "GLC1.ProjectiveLine.Weight.projection_test",
+    "GLC1.ProjectiveLine.Weight.extend",
+    "GLC1.ProjectiveLine.Weight.coefficients",
+    "GLC1.ProjectiveLine.Weight.extend_include",
+    "GLC1.ProjectiveLine.Weight.extend_project",
+    "GLC1.ProjectiveLine.Weight.extend_d",
+    "GLC1.ProjectiveLine.Weight.extend_lower",
+    "GLC1.ProjectiveLine.Weight.extend_mul",
+    "GLC1.ProjectiveLine.Weight.chart",
+    "GLC1.ProjectiveLine.Weight.edge",
+    "GLC1.ProjectiveLine.Weight.edgeForm",
+    "GLC1.ProjectiveLine.Weight.mid",
+    "GLC1.ProjectiveLine.Weight.field_delta",
+    "GLC1.ProjectiveLine.Weight.field_forms",
+    "GLC1.ProjectiveLine.Weight.field_euler",
+    "GLC1.ProjectiveLine.Weight.field_overlap",
+    "GLC1.ProjectiveLine.Weight.field_grad",
+    "GLC1.ProjectiveLine.Weight.field_d₀",
+    "GLC1.ProjectiveLine.Weight.field_d₁",
+    "GLC1.ProjectiveLine.Weight.field_anchor",
+    "GLC1.ProjectiveLine.Weight.field_pole",
+    "GLC1.ProjectiveLine.Weight.field_trace",
+    "GLC1.ProjectiveLine.Weight.field_h₁",
+    "GLC1.ProjectiveLine.Weight.field_h₂",
+    "GLC1.ProjectiveLine.Weight.identify",
+    "GLC1.ProjectiveLine.Weight.transport_d",
+    "GLC1.ProjectiveLine.Weight.reframe",
+    "GLC1.ProjectiveLine.Weight.identify_read",
+    "GLC1.ProjectiveLine.Weight.frame_mul",
+    "GLC1.ProjectiveLine.Weight.transport_mul",
+    "GLC1.ProjectiveLine.Weight.total",
+    "GLC1.ProjectiveLine.Weight.nullModule",
+    "GLC1.ProjectiveLine.Weight.modes",
+    "GLC1.ProjectiveLine.Weight.projection",
+    "GLC1.ProjectiveLine.Weight.inclusion",
+    "GLC1.ProjectiveLine.Weight.section_retract",
+    "GLC1.ProjectiveLine.Weight.full",
+    "GLC1.ProjectiveLine.Weight.quasi",
+    "GLC1.ProjectiveLine.MatCup.Mat",
+    "GLC1.ProjectiveLine.MatCup.Cochains",
+    "GLC1.ProjectiveLine.MatCup.Modes",
+    "GLC1.ProjectiveLine.MatCup.star",
+    "GLC1.ProjectiveLine.MatCup.entry",
+    "GLC1.ProjectiveLine.MatCup.assoc",
+    "GLC1.ProjectiveLine.MatCup.product",
+    "GLC1.ProjectiveLine.MatCup.d",
+    "GLC1.ProjectiveLine.MatCup.includeModes",
+    "GLC1.ProjectiveLine.MatCup.coeff",
+    "GLC1.ProjectiveLine.MatCup.parity",
+    "GLC1.ProjectiveLine.MatCup.d_entry",
+    "GLC1.ProjectiveLine.MatCup.inc_entry",
+    "GLC1.ProjectiveLine.MatCup.coeff_entry",
+    "GLC1.ProjectiveLine.MatCup.d_squared",
+    "GLC1.ProjectiveLine.MatCup.closed",
+    "GLC1.ProjectiveLine.MatCup.coeff_d",
+    "GLC1.ProjectiveLine.MatCup.coeff_include",
+    "GLC1.ProjectiveLine.MatCup.include_mul",
+    "GLC1.ProjectiveLine.MatCup.leibniz",
+    "GLC1.ProjectiveLine.MatCup.Degree",
+    "GLC1.ProjectiveLine.MatCup.degree_add",
+    "GLC1.ProjectiveLine.MatCup.degree_smul",
+    "GLC1.ProjectiveLine.MatCup.graded",
+    "GLC1.ProjectiveLine.MatCup.degree_parity",
+    "GLC1.ProjectiveLine.MatCup.bracket",
+    "GLC1.ProjectiveLine.MatCup.bracket_degree",
+    "GLC1.ProjectiveLine.MatCup.sign_square",
+    "GLC1.ProjectiveLine.MatCup.skew",
+    "GLC1.ProjectiveLine.MatCup.inc_bracket",
+    "GLC1.ProjectiveLine.MatCup.assoc_linear",
+    "GLC1.ProjectiveLine.MatCup.jacobi",
+    "GLC1.ProjectiveLine.MatCup.d_product",
+    "GLC1.ProjectiveLine.MatCup.d_bracket",
+    "GLC1.ProjectiveLine.MatCup.constant",
+    "GLC1.ProjectiveLine.MatCup.origin",
+    "GLC1.ProjectiveLine.MatCup.pole",
+    "GLC1.ProjectiveLine.MatCup.residue",
+    "GLC1.ProjectiveLine.MatCup.evaluate",
+    "GLC1.ProjectiveLine.MatCup.sectionMap",
+    "GLC1.ProjectiveLine.MatCup.section_apply",
+    "GLC1.ProjectiveLine.MatCup.eval_entry",
+    "GLC1.ProjectiveLine.MatCup.origin_mul",
+    "GLC1.ProjectiveLine.MatCup.eval_mul",
+    "GLC1.ProjectiveLine.MatCup.eval_inc",
+    "GLC1.ProjectiveLine.MatCup.eval_d",
+    "GLC1.ProjectiveLine.MatCup.origin_const",
+    "GLC1.ProjectiveLine.MatCup.split",
+    "GLC1.ProjectiveLine.MatCup.origin_pole",
+    "GLC1.ProjectiveLine.MatCup.residue_pole",
+    "GLC1.ProjectiveLine.MatCup.zero_component",
+    "GLC1.ProjectiveLine.MatCup.pure",
+    "GLC1.ProjectiveLine.MatCup.poles_mul",
+    "GLC1.ProjectiveLine.MatCup.modeKernel",
+    "GLC1.ProjectiveLine.MatCup.strictKernel",
+    "GLC1.ProjectiveLine.MatCup.pureEquiv",
+    "GLC1.ProjectiveLine.MatCup.lowerOne",
+    "GLC1.ProjectiveLine.MatCup.lower",
+    "GLC1.ProjectiveLine.MatCup.lower_eval",
+    "GLC1.ProjectiveLine.MatCup.one_retract",
+    "GLC1.ProjectiveLine.MatCup.retract",
+    "GLC1.ProjectiveLine.MatCup.source",
+    "GLC1.ProjectiveLine.MatCup.target",
+    "GLC1.ProjectiveLine.MatCup.source_iff",
+    "GLC1.ProjectiveLine.MatCup.target_iff",
+    "GLC1.ProjectiveLine.MatCup.diff",
+    "GLC1.ProjectiveLine.MatCup.homotopy",
+    "GLC1.ProjectiveLine.MatCup.project",
+    "GLC1.ProjectiveLine.MatCup.embed",
+    "GLC1.ProjectiveLine.MatCup.sub_retract",
+    "GLC1.ProjectiveLine.MatCup.project_embed",
+    "GLC1.ProjectiveLine.MatCup.Z",
+    "GLC1.ProjectiveLine.MatCup.toCycles",
+    "GLC1.ProjectiveLine.MatCup.Classes",
+    "GLC1.ProjectiveLine.MatCup.classMk",
+    "GLC1.ProjectiveLine.MatCup.reduce",
+    "GLC1.ProjectiveLine.MatCup.comparison",
+    "GLC1.ProjectiveLine.MatCup.Cycles",
+    "GLC1.ProjectiveLine.MatCup.square",
+    "GLC1.ProjectiveLine.MatCup.Cohomology",
+    "GLC1.ProjectiveLine.MatCup.representative",
+    "GLC1.ProjectiveLine.MatCup.project_diff",
+    "GLC1.ProjectiveLine.MatCup.diff_embed",
+    "GLC1.ProjectiveLine.MatCup.classify",
+    "GLC1.ProjectiveLine.MatCup.classOf",
+    "GLC1.ProjectiveLine.MatCup.classify_mk",
+    "GLC1.ProjectiveLine.MatCup.classify_inc",
+    "GLC1.ProjectiveLine.MatCup.unframed",
+    "GLC1.ProjectiveLine.MatCup.framed",
+    "GLC1.ProjectiveLine.MatCup.cycle_eq",
+    "GLC1.ProjectiveLine.MatCup.component",
+    "GLC1.ProjectiveLine.MatCup.entry_class",
+    "GLC1.ProjectiveLine.MatCup.framed_entry",
+    "GLC1.ProjectiveLine.MatCup.GLtwo",
+    "GLC1.ProjectiveLine.MatCup.left",
+    "GLC1.ProjectiveLine.MatCup.right",
+    "GLC1.ProjectiveLine.MatCup.act",
+    "GLC1.ProjectiveLine.MatCup.natural",
+    "GLC1.ProjectiveLine.MatCup.act_sub",
+    "GLC1.ProjectiveLine.MatCup.act_smul",
+    "GLC1.ProjectiveLine.MatCup.act_zero",
+    "GLC1.ProjectiveLine.MatCup.act_mat",
+    "GLC1.ProjectiveLine.MatCup.act_modes",
+    "GLC1.ProjectiveLine.MatCup.act_inc",
+    "GLC1.ProjectiveLine.MatCup.act_coeff",
+    "GLC1.ProjectiveLine.MatCup.act_d",
+    "GLC1.ProjectiveLine.MatCup.act_origin",
+    "GLC1.ProjectiveLine.MatCup.act_eval",
+    "GLC1.ProjectiveLine.MatCup.const_entry",
+    "GLC1.ProjectiveLine.MatCup.const_left",
+    "GLC1.ProjectiveLine.MatCup.const_right",
+    "GLC1.ProjectiveLine.MatCup.section_mul",
+    "GLC1.ProjectiveLine.MatCup.section_one",
+    "GLC1.ProjectiveLine.MatCup.conjugate",
+    "GLC1.ProjectiveLine.MatCup.act_one",
+    "GLC1.ProjectiveLine.MatCup.act_comp",
+    "GLC1.ProjectiveLine.MatCup.act_star",
+    "GLC1.ProjectiveLine.MatCup.act_bracket",
+    "GLC1.ProjectiveLine.MatCup.const_pole",
+    "GLC1.ProjectiveLine.MatCup.pole_const",
+    "GLC1.ProjectiveLine.MatCup.logMatrix",
+    "GLC1.ProjectiveLine.MatCup.based_log",
+    "GLC1.ProjectiveLine.MatCup.act_log",
+    "GLC1.ProjectiveLine.MatCup.bracket_log",
+    "GLC1.ProjectiveLine.MatCup.log_log",
+    "GLC1.ProjectiveLine.MatCup.diagH",
+    "GLC1.ProjectiveLine.MatCup.upper",
+    "GLC1.ProjectiveLine.MatCup.lowerRoot",
+    "GLC1.ProjectiveLine.MatCup.dilation",
+    "GLC1.ProjectiveLine.MatCup.he",
+    "GLC1.ProjectiveLine.MatCup.scales",
+    "GLC1.ProjectiveLine.MatCup.scalar_degree",
+    "GLC1.ProjectiveLine.MatCup.log_degree",
+    "GLC1.ProjectiveLine.MatCup.degree_zero_kernel",
+    "GLC1.ProjectiveLine.MatCup.exclude_H",
+    "GLC1.ProjectiveLine.MatCup.upper_ne",
+    "GLC1.ProjectiveLine.MatCup.inverseLog",
+    "GLC1.ProjectiveLine.MatCup.inverse_read",
+    "GLC1.ProjectiveLine.MatCup.ordered",
+    "GLC1.ProjectiveLine.MatCup.ordered_residues",
+    "GLC1.ProjectiveLine.MatCup.cartan",
+    "GLC1.ProjectiveLine.MatCup.traceless",
+    "GLC1.ProjectiveLine.MatCup.cartan_degree",
+    "GLC1.ProjectiveLine.MatCup.test_degrees",
+    "GLC1.ProjectiveLine.MatCup.trace_product",
+    "GLC1.ProjectiveLine.MatCup.obstruction",
+    "GLC1.ProjectiveLine.MatCup.trace_ne",
+    "GLC1.ProjectiveLine.MatCup.cyclesMul",
+    "GLC1.ProjectiveLine.MatCup.cycle_product",
+    "GLC1.ProjectiveLine.MatCup.targetMul",
+    "GLC1.ProjectiveLine.MatCup.times",
+    "GLC1.ProjectiveLine.MatCup.times_mk",
+    "GLC1.ProjectiveLine.MatCup.framed_mul_zero",
+    "GLC1.ProjectiveLine.MatCup.act_lower",
+    "GLC1.ProjectiveLine.MatCup.actSource",
+    "GLC1.ProjectiveLine.MatCup.actTarget",
+    "GLC1.ProjectiveLine.MatCup.project_act",
+    "GLC1.ProjectiveLine.MatCup.embed_act",
+    "GLC1.ProjectiveLine.MatCup.actCycle",
+    "GLC1.ProjectiveLine.MatCup.actClass",
+    "GLC1.ProjectiveLine.MatCup.act_mk",
+    "GLC1.ProjectiveLine.MatCup.unframed_act",
+    "GLC1.ProjectiveLine.MatCup.framed_act",
+    "GLC1.ProjectiveLine.InfLine.Thickening",
+    "GLC1.ProjectiveLine.InfLine.Reduction",
+    "GLC1.ProjectiveLine.InfLine.fromQuotient",
+    "GLC1.ProjectiveLine.InfLine.nearOne",
+    "GLC1.ProjectiveLine.InfLine.Lift",
+    "GLC1.ProjectiveLine.InfLine.pick",
+    "GLC1.ProjectiveLine.InfLine.annihilate",
+    "GLC1.ProjectiveLine.InfLine.residual",
+    "GLC1.ProjectiveLine.InfLine.spans",
+    "GLC1.ProjectiveLine.InfLine.independent",
+    "GLC1.ProjectiveLine.InfLine.trivialize",
+    "GLC1.ProjectiveLine.InfLine.trivialize_apply",
+    "GLC1.ProjectiveLine.InfLine.singleBasis",
+    "GLC1.ProjectiveLine.InfLine.singleBasis_apply",
+    "GLC1.ProjectiveLine.InfLine.coord_read",
+    "GLC1.ProjectiveLine.InfLine.UnitsOne",
+    "GLC1.ProjectiveLine.InfLine.onePlus",
+    "GLC1.ProjectiveLine.InfLine.onePlus_apply",
+    "GLC1.ProjectiveLine.InfLine.onePlus_add",
+    "GLC1.ProjectiveLine.InfLine.regular",
+    "GLC1.ProjectiveLine.InfLine.move",
+    "GLC1.ProjectiveLine.InfLine.ratio",
+    "GLC1.ProjectiveLine.InfLine.transport",
+    "GLC1.ProjectiveLine.InfLine.ratio_unique",
+    "GLC1.ProjectiveLine.InfLine.choices",
+    "GLC1.ProjectiveLine.InfLine.ratio_id",
+    "GLC1.ProjectiveLine.InfLine.ratio_comp",
+    "GLC1.ProjectiveLine.InfLine.thick",
+    "GLC1.ProjectiveLine.InfLine.stepEquiv",
+    "GLC1.ProjectiveLine.InfLine.generators",
+    "GLC1.ProjectiveLine.InfLine.Operator",
+    "GLC1.ProjectiveLine.InfLine.potential",
+    "GLC1.ProjectiveLine.InfLine.potential_apply",
+    "GLC1.ProjectiveLine.InfLine.potential_zero",
+    "GLC1.ProjectiveLine.InfLine.in_basis",
+    "GLC1.ProjectiveLine.InfLine.transport_rule",
+    "GLC1.ProjectiveLine.InfLine.regularOp",
+    "GLC1.ProjectiveLine.InfLine.jac",
+    "GLC1.ProjectiveLine.InfLine.right_jac",
+    "GLC1.ProjectiveLine.InfLine.Atlas",
+    "GLC1.ProjectiveLine.InfLine.Generator",
+    "GLC1.ProjectiveLine.InfLine.atLeft",
+    "GLC1.ProjectiveLine.InfLine.atRight",
+    "GLC1.ProjectiveLine.InfLine.restrict_bases",
+    "GLC1.ProjectiveLine.InfLine.left_potential",
+    "GLC1.ProjectiveLine.InfLine.right_potential",
+    "GLC1.ProjectiveLine.InfLine.crossing",
+    "GLC1.ProjectiveLine.InfLine.cross_apply",
+    "GLC1.ProjectiveLine.InfLine.dataOf",
+    "GLC1.ProjectiveLine.InfLine.present",
+    "GLC1.ProjectiveLine.InfLine.present_spec",
+    "GLC1.ProjectiveLine.InfLine.Matching",
+    "GLC1.ProjectiveLine.InfLine.matching_ext",
+    "GLC1.ProjectiveLine.InfLine.ident",
+    "GLC1.ProjectiveLine.InfLine.followed",
+    "GLC1.ProjectiveLine.InfLine.back",
+    "GLC1.ProjectiveLine.InfLine.atlasGroupoid",
+    "GLC1.ProjectiveLine.InfLine.image",
+    "GLC1.ProjectiveLine.InfLine.factor",
+    "GLC1.ProjectiveLine.InfLine.factor_apply",
+    "GLC1.ProjectiveLine.InfLine.factor_id",
+    "GLC1.ProjectiveLine.InfLine.factor_comp",
+    "GLC1.ProjectiveLine.InfLine.factor_square",
+    "GLC1.ProjectiveLine.InfLine.factor_d",
+    "GLC1.ProjectiveLine.InfLine.showMap",
+    "GLC1.ProjectiveLine.InfLine.show_unit",
+    "GLC1.ProjectiveLine.InfLine.unit_ext",
+    "GLC1.ProjectiveLine.InfLine.show_id",
+    "GLC1.ProjectiveLine.InfLine.show_comp",
+    "GLC1.ProjectiveLine.InfLine.System",
+    "GLC1.ProjectiveLine.InfLine.chooseAll",
+    "GLC1.ProjectiveLine.InfLine.display",
+    "GLC1.ProjectiveLine.InfLine.switchBasis",
+    "GLC1.ProjectiveLine.InfLine.changeSystem",
+    "GLC1.ProjectiveLine.InfLine.systems_comp",
+    "GLC1.ProjectiveLine.InfLine.align",
+    "GLC1.ProjectiveLine.InfLine.align_smul",
+    "GLC1.ProjectiveLine.InfLine.align_basis",
+    "GLC1.ProjectiveLine.InfLine.align_red",
+    "GLC1.ProjectiveLine.InfLine.align_op",
+    "GLC1.ProjectiveLine.InfLine.identify",
+    "GLC1.ProjectiveLine.InfLine.determined",
+    "GLC1.ProjectiveLine.InfLine.show_injective",
+    "GLC1.ProjectiveLine.InfLine.same_source",
+    "GLC1.ProjectiveLine.InfLine.show_surjective",
+    "GLC1.ProjectiveLine.InfLine.liftArrows",
+    "GLC1.ProjectiveLine.InfLine.dualAlg",
+    "GLC1.ProjectiveLine.InfLine.leftMap",
+    "GLC1.ProjectiveLine.InfLine.infinity_reduced",
+    "GLC1.ProjectiveLine.InfLine.standard",
+    "GLC1.ProjectiveLine.InfLine.standardOne",
+    "GLC1.ProjectiveLine.InfLine.standard_crossing",
+    "GLC1.ProjectiveLine.InfLine.standard_potential",
+    "GLC1.ProjectiveLine.InfLine.recover",
+    "GLC1.ProjectiveLine.InfLine.atlasEquivalence",
+    "GLC1.ProjectiveLine.InfLine.unbasedClassification",
+    "GLC1.ProjectiveLine.InfLine.individual_chart",
+    "GLC1.ProjectiveLine.InfLine.originMap",
+    "GLC1.ProjectiveLine.InfLine.atPoint",
+    "GLC1.ProjectiveLine.InfLine.Pointed",
+    "GLC1.ProjectiveLine.InfLine.Normalized",
+    "GLC1.ProjectiveLine.InfLine.normalize",
+    "GLC1.ProjectiveLine.InfLine.fixedBasis",
+    "GLC1.ProjectiveLine.InfLine.Preserves",
+    "GLC1.ProjectiveLine.InfLine.preserves_iff",
+    "GLC1.ProjectiveLine.InfLine.preserves_origin",
+    "GLC1.ProjectiveLine.InfLine.marked",
+    "GLC1.ProjectiveLine.InfLine.PointMap",
+    "GLC1.ProjectiveLine.InfLine.pointedGroupoid",
+    "GLC1.ProjectiveLine.InfLine.pointUnique",
+    "GLC1.ProjectiveLine.InfLine.fixedObject",
+    "GLC1.ProjectiveLine.InfLine.fixedMap",
+    "GLC1.ProjectiveLine.InfLine.fixed_unit",
+    "GLC1.ProjectiveLine.InfLine.fixedDisplay",
+    "GLC1.ProjectiveLine.InfLine.normalIso",
+    "GLC1.ProjectiveLine.InfLine.fixedEquivalence",
+    "GLC1.ProjectiveLine.InfLine.basedClassification",
+    "GLC1.ProjectiveLine.InfLine.plane",
+    "GLC1.ProjectiveLine.InfLine.usual",
+    "GLC1.ProjectiveLine.InfLine.tilted",
+    "GLC1.ProjectiveLine.InfLine.returnMap",
+    "GLC1.ProjectiveLine.InfLine.return_unit",
+    "GLC1.ProjectiveLine.InfLine.new_basis",
+    "GLC1.ProjectiveLine.InfLine.return_parameter",
+    "GLC1.ProjectiveLine.InfLine.return_based",
+    "GLC1.ProjectiveLine.InfLine.tilted_data",
+    "GLC1.ProjectiveLine.InfLine.rational_lift",
+    "GLC1.ProjectiveLine.Effective.dual",
+    "GLC1.ProjectiveLine.Effective.res",
+    "GLC1.ProjectiveLine.Effective.coord",
+    "GLC1.ProjectiveLine.Effective.localizes",
+    "GLC1.ProjectiveLine.Effective.first_open",
+    "GLC1.ProjectiveLine.Effective.flipRing",
+    "GLC1.ProjectiveLine.Effective.flipIso",
+    "GLC1.ProjectiveLine.Effective.reversed",
+    "GLC1.ProjectiveLine.Effective.res_open",
+    "GLC1.ProjectiveLine.Effective.glue",
+    "GLC1.ProjectiveLine.Effective.space",
+    "GLC1.ProjectiveLine.Effective.chart",
+    "GLC1.ProjectiveLine.Effective.chart_open",
+    "GLC1.ProjectiveLine.Effective.covers",
+    "GLC1.ProjectiveLine.Effective.square",
+    "GLC1.ProjectiveLine.Effective.common",
+    "GLC1.ProjectiveLine.Effective.route",
+    "GLC1.ProjectiveLine.Effective.edgeIso",
+    "GLC1.ProjectiveLine.Effective.edge",
+    "GLC1.ProjectiveLine.Effective.edge_num",
+    "GLC1.ProjectiveLine.Effective.edge_bijective",
+    "GLC1.ProjectiveLine.Effective.pairs",
+    "GLC1.ProjectiveLine.Effective.pr",
+    "GLC1.ProjectiveLine.Effective.pb",
+    "GLC1.ProjectiveLine.Effective.matched",
+    "GLC1.ProjectiveLine.Effective.unique",
+    "GLC1.ProjectiveLine.Effective.Covariant",
+    "GLC1.ProjectiveLine.Effective.solution",
+    "GLC1.ProjectiveLine.Effective.operation",
+    "GLC1.ProjectiveLine.Effective.operation_chart",
+    "GLC1.ProjectiveLine.Effective.operation_res",
+    "GLC1.ProjectiveLine.Effective.Weights",
+    "GLC1.ProjectiveLine.Effective.arm",
+    "GLC1.ProjectiveLine.Effective.tip",
+    "GLC1.ProjectiveLine.Effective.boundary",
+    "GLC1.ProjectiveLine.Effective.glued",
+    "GLC1.ProjectiveLine.Effective.proj",
+    "GLC1.ProjectiveLine.Effective.along",
+    "GLC1.ProjectiveLine.Effective.bij",
+    "GLC1.ProjectiveLine.Effective.recover",
+    "GLC1.ProjectiveLine.Effective.onCommon",
+    "GLC1.ProjectiveLine.Effective.comparison",
+    "GLC1.ProjectiveLine.Effective.agrees",
+    "GLC1.ProjectiveLine.Effective.relative",
+    "GLC1.ProjectiveLine.Effective.relative_constant",
+    "GLC1.ProjectiveLine.Effective.localOp",
+    "GLC1.ProjectiveLine.Effective.local_num",
+    "GLC1.ProjectiveLine.Effective.order",
+    "GLC1.ProjectiveLine.Effective.scalarD",
+    "GLC1.ProjectiveLine.Effective.scalar_germ",
+    "GLC1.ProjectiveLine.Effective.leibniz",
+    "GLC1.ProjectiveLine.Effective.side",
+    "GLC1.ProjectiveLine.Effective.part",
+    "GLC1.ProjectiveLine.Effective.diagonalPair",
+    "GLC1.ProjectiveLine.Effective.part_diag",
+    "GLC1.ProjectiveLine.Effective.jacUnit",
+    "GLC1.ProjectiveLine.Effective.jac_val",
+    "GLC1.ProjectiveLine.Effective.lineUnit",
+    "GLC1.ProjectiveLine.Effective.formUnit",
+    "GLC1.ProjectiveLine.Effective.coeff",
+    "GLC1.ProjectiveLine.Effective.targetCoeff",
+    "GLC1.ProjectiveLine.Effective.formula",
+    "GLC1.ProjectiveLine.Effective.chartOp",
+    "GLC1.ProjectiveLine.Effective.commonOp",
+    "GLC1.ProjectiveLine.Effective.affineSquare",
+    "GLC1.ProjectiveLine.Effective.covariance",
+    "GLC1.ProjectiveLine.Effective.additive",
+    "GLC1.ProjectiveLine.Effective.descend",
+    "GLC1.ProjectiveLine.Effective.projected",
+    "GLC1.ProjectiveLine.Effective.transfer",
+    "GLC1.ProjectiveLine.Effective.Rule",
+    "GLC1.ProjectiveLine.Effective.rule",
+    "GLC1.ProjectiveLine.Effective.sectionsLine",
+    "GLC1.ProjectiveLine.Effective.sectionsForms",
+    "GLC1.ProjectiveLine.Effective.pieces",
+    "GLC1.ProjectiveLine.Effective.middle",
+    "GLC1.ProjectiveLine.Effective.horizontal",
+    "GLC1.ProjectiveLine.Effective.nabla",
+    "GLC1.ProjectiveLine.Effective.nabla_rule",
+    "GLC1.ProjectiveLine.Effective.opening",
+    "GLC1.ProjectiveLine.Effective.opening_open",
+    "GLC1.ProjectiveLine.Effective.toCommon",
+    "GLC1.ProjectiveLine.Effective.chartIso",
+    "GLC1.ProjectiveLine.Effective.readOverlap",
+    "GLC1.ProjectiveLine.Effective.recovery",
+    "GLC1.ProjectiveLine.Effective.recovered_line",
+    "GLC1.ProjectiveLine.Effective.recovered_forms",
+    "GLC1.ProjectiveLine.Effective.scale",
+    "GLC1.ProjectiveLine.Effective.scale_num",
+    "GLC1.ProjectiveLine.Effective.scale_one",
+    "GLC1.ProjectiveLine.Effective.scale_mul",
+    "GLC1.ProjectiveLine.Effective.scale_square",
+    "GLC1.ProjectiveLine.Effective.scale_op",
+    "GLC1.ProjectiveLine.Effective.CompatibleMap",
+    "GLC1.ProjectiveLine.Effective.liftMap",
+    "GLC1.ProjectiveLine.Effective.lift_pr",
+    "GLC1.ProjectiveLine.Effective.lift_id",
+    "GLC1.ProjectiveLine.Effective.lift_comp",
+    "GLC1.ProjectiveLine.Effective.lift_app",
+    "GLC1.ProjectiveLine.Effective.forgetMap",
+    "GLC1.ProjectiveLine.Effective.natural",
+    "GLC1.ProjectiveLine.Effective.aligned_push",
+    "GLC1.ProjectiveLine.Effective.Exchanges",
+    "GLC1.ProjectiveLine.Effective.direct_exchange",
+    "GLC1.ProjectiveLine.Effective.factor",
+    "GLC1.ProjectiveLine.Effective.commonFactor",
+    "GLC1.ProjectiveLine.Effective.squares",
+    "GLC1.ProjectiveLine.Effective.line_square",
+    "GLC1.ProjectiveLine.Effective.form_square",
+    "GLC1.ProjectiveLine.Effective.factor_connection",
+    "GLC1.ProjectiveLine.Effective.factor_all",
+    "GLC1.ProjectiveLine.Effective.factor_id",
+    "GLC1.ProjectiveLine.Effective.factor_comp",
+    "GLC1.ProjectiveLine.Effective.components",
+    "GLC1.ProjectiveLine.Effective.overlapMap",
+    "GLC1.ProjectiveLine.Effective.aligned",
+    "GLC1.ProjectiveLine.Effective.onLine",
+    "GLC1.ProjectiveLine.Effective.onForms",
+    "GLC1.ProjectiveLine.Effective.map_chart",
+    "GLC1.ProjectiveLine.Effective.exchange",
+    "GLC1.ProjectiveLine.Effective.naturality",
+    "GLC1.ProjectiveLine.Effective.components_id",
+    "GLC1.ProjectiveLine.Effective.components_comp",
+    "GLC1.ProjectiveLine.Effective.realization",
+    "GLC1.ProjectiveLine.Effective.baseSection",
+    "GLC1.ProjectiveLine.Effective.read_unit",
+    "GLC1.ProjectiveLine.Effective.read_chart",
+    "GLC1.ProjectiveLine.Effective.read_gauge",
+    "GLC1.ProjectiveLine.Effective.read_injective",
+    "GLC1.ProjectiveLine.Effective.frameSection",
+    "GLC1.ProjectiveLine.Effective.res_frame",
+    "GLC1.ProjectiveLine.Effective.undo_frame",
+    "GLC1.ProjectiveLine.Effective.read_mixed",
+    "GLC1.ProjectiveLine.Effective.rational_transition",
+    "GLC1.ProjectiveLine.NilGauge.Small",
+    "GLC1.ProjectiveLine.NilGauge.Small.weaken",
+    "GLC1.ProjectiveLine.NilGauge.small_zero",
+    "GLC1.ProjectiveLine.NilGauge.Small.add",
+    "GLC1.ProjectiveLine.NilGauge.Small.mul",
+    "GLC1.ProjectiveLine.NilGauge.Small.times",
+    "GLC1.ProjectiveLine.NilGauge.Small.reflect",
+    "GLC1.ProjectiveLine.NilGauge.Small.pow",
+    "GLC1.ProjectiveLine.NilGauge.Small.vanish",
+    "GLC1.ProjectiveLine.NilGauge.Small.nil",
+    "GLC1.ProjectiveLine.NilGauge.small_chart",
+    "GLC1.ProjectiveLine.NilGauge.chart_nil",
+    "GLC1.ProjectiveLine.NilGauge.Small.combine",
+    "GLC1.ProjectiveLine.NilGauge.Near",
+    "GLC1.ProjectiveLine.NilGauge.product",
+    "GLC1.ProjectiveLine.NilGauge.product_val",
+    "GLC1.ProjectiveLine.NilGauge.product_mul",
+    "GLC1.ProjectiveLine.NilGauge.Near.mul",
+    "GLC1.ProjectiveLine.NilGauge.near_one",
+    "GLC1.ProjectiveLine.NilGauge.separate",
+    "GLC1.ProjectiveLine.NilGauge.correction",
+    "GLC1.ProjectiveLine.NilGauge.lift",
+    "GLC1.ProjectiveLine.NilGauge.origin",
+    "GLC1.ProjectiveLine.NilGauge.const",
+    "GLC1.ProjectiveLine.NilGauge.normalized",
+    "GLC1.ProjectiveLine.NilGauge.origin_val",
+    "GLC1.ProjectiveLine.NilGauge.origin_const",
+    "GLC1.ProjectiveLine.NilGauge.origin_normalized",
+    "GLC1.ProjectiveLine.NilGauge.Near.origin_mem",
+    "GLC1.ProjectiveLine.NilGauge.near_const",
+    "GLC1.ProjectiveLine.NilGauge.Near.normalize",
+    "GLC1.ProjectiveLine.NilGauge.move_const",
+    "GLC1.ProjectiveLine.NilGauge.Displays",
+    "GLC1.ProjectiveLine.NilGauge.factor",
+    "GLC1.ProjectiveLine.NilGauge.product_trivial",
+    "GLC1.ProjectiveLine.NilGauge.product_injective",
+    "GLC1.ProjectiveLine.NilGauge.Displays.absorb",
+    "GLC1.ProjectiveLine.NilGauge.Displays.unique",
+    "GLC1.ProjectiveLine.NilGauge.unique_factorization",
+    "GLC1.ProjectiveLine.NilGauge.threeIdeal",
+    "GLC1.ProjectiveLine.NilGauge.mixed",
+    "GLC1.ProjectiveLine.NilGauge.cube_zero",
+    "GLC1.ProjectiveLine.NilGauge.mixed_small",
+    "GLC1.ProjectiveLine.NilGauge.linearGauge",
+    "GLC1.ProjectiveLine.NilGauge.quadraticGauge",
+    "GLC1.ProjectiveLine.NilGauge.linear_origin",
+    "GLC1.ProjectiveLine.NilGauge.extra_constant",
+    "GLC1.ProjectiveLine.NilGauge.corrected",
+    "GLC1.ProjectiveLine.NilGauge.quadratic_required",
+    "GLC1.ProjectiveLine.NilGauge.mixed_unique",
+    "GLC1.ProjectiveLine.NilGauge.relative",
+    "GLC1.ProjectiveLine.NilGauge.logarithmic",
+    "GLC1.ProjectiveLine.NilGauge.logarithmic_mul",
+    "GLC1.ProjectiveLine.NilGauge.Compatible",
+    "GLC1.ProjectiveLine.NilGauge.compatible_iff",
+    "GLC1.ProjectiveLine.NilGauge.regular_iff",
+    "GLC1.ProjectiveLine.NilGauge.twist",
+    "GLC1.ProjectiveLine.NilGauge.log_twist",
+    "GLC1.ProjectiveLine.NilGauge.residue_twist",
+    "GLC1.ProjectiveLine.NilGauge.twist_regular",
+    "GLC1.ProjectiveLine.NilGauge.twist_zero_forms",
+    "GLC1.ProjectiveLine.NilGauge.potentials",
+    "GLC1.ProjectiveLine.NilGauge.logarithmic_product",
+    "GLC1.ProjectiveLine.NilGauge.residue_small",
+    "GLC1.ProjectiveLine.NilGauge.perturbed_regular",
+    "GLC1.ProjectiveLine.NilGauge.mod_nine",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",

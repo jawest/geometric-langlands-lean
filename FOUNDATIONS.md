@@ -2503,6 +2503,221 @@ This computation concerns the specified complex on this model. It
 provides neither a general unbounded derived functor nor a comparison
 with the tangent complex of a moduli stack.
 
+### Signed cup product on the two-chart representative
+
+[The product](GLCProjectiveCupProduct.lean) uses the ordered charts
+(0, ∞). Write L and R for restriction of functions from these charts
+and L₁ and R₁ for restriction of forms in the signed frames dX and
+−dY. In the dX frame on the intersection, R₁ includes the factor X⁻².
+For a cochain (a, (f, ω), η), a and ω are chart pairs, f is an overlap
+function and η an overlap form. Its product with (b, (g, ν), θ) has
+components
+
+* ab in degree 0,
+* (L(a)g + fR(b), aν + ωb) in degree 1,
+* L(a)θ + ηR(b) + fR₁(ν) − L₁(ω)g in degree 2.
+
+The minus sign comes from moving a form past one Čech degree. [Exterior products](GLCProjectiveCupWedge.lean)
+of two one-forms vanish in the chart and Laurent Kähler modules. The
+mixed term agrees with the two Kähler pullbacks. The [bilinear operation on
+the actual cochains](GLCProjectiveCupCochains.lean) preserves total
+grading, is associative and unital, and satisfies the Leibniz identity
+for arbitrary sums, with the parity operator negating degree 1.
+Evaluation at X = 0 is multiplicative. In the [sign test](GLCProjectiveCupSign.lean)
+take a = (X, 0) and g = X⁻¹ on the overlap. Then Da ∪ g = −dX/X,
+a ∪ Dg = dX/X, and g ∪ Da = 0. This product depends on chart order.
+
+[The inclusion](GLCProjectiveCupModes.lean) sends (a, b) to the diagonal
+constant a and b dX/X. It preserves products and evaluation at zero.
+Its components form the previously checked quasi-isomorphism.
+[An explicit primitive](GLCProjectiveCupCycles.lean) compares products
+of cycles with products of their chosen representatives. On the
+[quotient by boundaries](GLCProjectiveCupQuotient.lean) the resulting
+algebra is k[ε]/(ε²) with ε = [dX/X] of degree 2. The
+[additive comparison](GLCProjectiveCupCompare.lean) identifies ε with
+the pointwise residue generator. The multiplication is proved on this
+representative. No multiplicative derived functor is constructed.
+
+### First-order lines with connection on the two charts
+
+Work over k[ε]/(ε²), relative to this coefficient ring. The ideal is
+the ordinary copy εk in degree zero. First choose bases on both affine
+charts lifting the fixed trivialization of the special fibre. In
+[the raw data](GLCProjectiveInfRaw.lean) an overlap unit reduces to 1
+and the regular chart forms reduce to zero. [Dual-number arithmetic](GLCProjectiveInfDual.lean)
+parametrizes these uniquely by 1 + εf and εA. The connection acts by
+s ↦ ds + εAs on all dual-number sections, differentiating the two
+coefficients separately. [Restriction](GLCProjectiveInfRestrict.lean)
+commutes with this operator in the signed frames dX and −dY.
+
+The transition sends a zero-chart coefficient to the infinity chart.
+[Intertwining](GLCProjectiveInfChart.lean) says exactly
+A₀(X) − X⁻²A∞(X⁻¹) = df/dX, the equation dOne(f,A) = 0.
+For an arrow x → y, the [two gauge equations](GLCProjectiveInfGauge.lean)
+on 1 + εa give dZero(a) = x − y. [Linearization](GLCProjectiveInfCompare.lean)
+is an equivalence of groupoids retaining the gauge parameter. The
+normalized primitive gives an arrow with a₀(0) = 0 between any two
+objects. Every other arrow differs by a unique diagonal constant.
+
+[Evaluation](GLCProjectiveInfClassify.lean) therefore identifies the
+unframed groupoid with the one-object groupoid of (k,+). The
+[framed category](GLCProjectiveInfFrame.lean) allows any lift of the
+frame at zero and is equivalent to a point. In the [mixed test](GLCProjectiveInfMixed.lean)
+the based gauge (X,Y) sends the object with f = X − X⁻¹ and A = (1,−1)
+to the trivial one. The signed overlap derivative is 1 + X⁻².
+
+### Removing the affine basis choices
+
+Let A → R be a surjective ring map with square-zero kernel I, and M
+a projective A-module with a specified basis of M/IM over R.
+[The lifting argument](GLCProjectiveLiftBasis.lean) assumes that this
+reduced basis has one element. Every lift of it spans M because I² = 0.
+Splitting the resulting surjection A → M by projectivity proves
+injectivity, since the splitting sends the lift to a unit reducing to 1.
+The [choices](GLCProjectiveLiftUnits.lean) form a torsor under 1 + I.
+For dual numbers the parameter is exactly the old ε coefficient.
+
+[The module groupoid](GLCProjectiveLiftMaps.lean) fixes reduced
+coordinates on projective modules over the dual numbers of the product
+k[X] × k[Y] and the Laurent overlap k[X,X⁻¹]. Its [objects](GLCProjectiveLiftAtlas.lean)
+include both semilinear restrictions, their specified reductions and
+compatible Leibniz operators reducing to the ordinary derivatives.
+There are no supplied lifted bases. In any lifted basis the restrictions
+give Laurent bases, with −dY = X⁻² dX. Changing lifts gives
+[natural isomorphisms](GLCProjectiveLiftPresent.lean) of the comparison
+functors satisfying the composition law. [Every gauge](GLCProjectiveLiftFull.lean)
+lifts uniquely, giving an [equivalence](GLCProjectiveLiftEquivalence.lean)
+with the unframed chart groupoid.
+
+A [frame at zero](GLCProjectiveLiftPoint.lean) specifies an evaluation
+functional over the dual-number origin reducing to ordinary evaluation.
+Normalizing by a constant gauge gives the [framed equivalence](GLCProjectiveLiftFramed.lean)
+and contractibility. In the [rational regression](GLCProjectiveLiftExample.lean)
+the lift 1 + ε(X,Y) of the trivial basis fixes the origin and recovers
+the mixed transition and signed forms above.
+
+This removes the chart basis hypothesis for these module data.
+
+### Effective first-order lines on the dual-number charts
+
+The [thickened scheme](GLCProjectiveEffectiveSpace.lean) glues two copies
+of Spec k[ε]/(ε²)[X] along the [Laurent open](GLCProjectiveEffectiveOpen.lean)
+by inversion fixing ε. For the presented geometric data, write t = 1 + εf.
+The [matching-pair sheaf](GLCProjectiveEffectivePairs.lean) is the pullback
+of the two maps from the chart direct images to the overlap direct image.
+Its sections on every open are pairs with matching images. In the infinity
+line frame the [two maps](GLCProjectiveEffectiveFormula.lean) carry weights
+(t, 1) for the line and (t, X⁻²) for its forms, since −dY = X⁻² dX.
+The [chart isomorphisms](GLCProjectiveEffectiveRecover.lean) recover both
+free associated modules and their prescribed overlap identifications.
+
+The coordinate derivatives kill the dual-number constants. Adding the
+chart potentials gives [compatible operators](GLCProjectiveEffectiveCovariance.lean)
+on arbitrary opens. The [glued connection](GLCProjectiveEffectiveGlobal.lean)
+is a morphism of abelian sheaves with the Leibniz rule checked after both
+jointly injective projections. [Gauges](GLCProjectiveEffectiveHorizontal.lean)
+act functorially on the line and intertwine the connections. Evaluation
+on the unit [recovers the presented data](GLCProjectiveEffectiveRead.lean)
+in the specified frames. In the [mixed example](GLCProjectiveEffectiveExample.lean)
+with t = 1 + ε(X − X⁻¹), the two frame sections 1 − εX and 1 − εY
+both restrict to 1 − εX⁻¹ in the common frame.
+
+The forms here have the explicit signed presentation. An intrinsic
+cotangent comparison on this thickening and recovery from arbitrary
+line sheaves with connection remain separate. No moduli-stack or
+derived tangent comparison is used.
+
+### Nilpotent Laurent transitions and the regular connection obstruction
+
+Let I be a nilpotent ideal of any commutative ring R. For a Laurent
+polynomial t with all coefficients of t − 1 in I, the
+[factorization](GLCProjectiveNilFactor.lean) is
+
+    t = a(X) b(X⁻¹) c,     a(0) = b(0) = 1.
+
+Here a and b are polynomial units, c is a unit of R, and all three
+reduce to 1 modulo I. The [coefficient filtration](GLCProjectiveNilOrder.lean)
+controls products by convolution. At order d ≥ 1 the additive chart
+split gives two [corrections](GLCProjectiveNilStep.lean) whose product
+error lies in I^(d+1). This terminates by finite induction without
+dividing coefficients. [Uniqueness](GLCProjectiveNilUnique.lean) follows
+by matching the ratios on the two charts. Over [ℤ/27](GLCProjectiveNilQuadratic.lean)
+the transition 1 + 3(X + X⁻¹) forces a = b = 1 + 3X and c = 1 − 9.
+
+For e∞ = t e₀ the infinity-minus-zero difference of the regular chart
+forms must equal the [relative logarithmic derivative](GLCProjectiveNilDerivative.lean)
+of t. The proof checks the operators on all Laurent coefficients in
+the dlog X frame. For Xⁿ times any such perturbation, the
+[obstruction](GLCProjectiveNilObstruction.lean) is exactly n in R.
+Over ℤ/9 this excludes degree 3, while degree 9 admits zero chart forms.
+These statements concern Laurent algebra and presented chart operators.
+
+### Integral two-chart complex and coefficient change
+
+For any commutative ring R the [chart model](GLCProjectiveWeightCharts.lean)
+uses pairs of polynomials in X and Y, with Y = X⁻¹ on the Laurent
+overlap. Use dX and −dY on the charts and dlog X on the overlap.
+In this section the Čech difference is infinity minus zero. Over a
+field the [comparison on sections](GLCProjectiveWeightField.lean)
+negates both overlap terms relative to the earlier convention. It
+preserves the differential and the contraction and sends the earlier
+oriented pole of coefficient c to the pole of coefficient −c.
+
+At nonzero weight n, let s = −1 for n > 0 and s = 1 for n < 0.
+Only one chart contributes. The [block equations](GLCProjectiveWeightBlock.lean)
+are f ↦ (sf,nf) and (g,a) ↦ sa − ng. The homotopies send (g,a) to sg
+and b to (0,sb). At weight zero the infinity constant lifts the
+overlap function. The remaining terms are diagonal constants in
+degree zero and the dlog X residue in degree two. The explicit
+[Laurent lifts](GLCProjectiveWeightLift.lean) divide by no coefficient.
+They give a [homotopy equivalence](GLCProjectiveWeightWindow.lean)
+of ℤ-indexed complexes of R-modules.
+
+The termwise [semilinear maps](GLCProjectiveWeightBase.lean) for any
+ring homomorphism commute with [both differentials and homotopies](GLCProjectiveWeightNatural.lean).
+The [ordered cup product](GLCProjectiveWeightProduct.lean) and the
+inclusion of the two surviving modes also commute with coefficient
+change. The [additive projection](GLCProjectiveWeightModes.lean) fails
+to preserve products on cochains over every nontrivial ring. The
+zero-chart function X projects to zero, but its product with the
+overlap form X⁻¹ dlog X has residue one.
+
+The ordinary [cube pullback](GLCProjectiveWeightCube.lean) multiplies
+the [top quotient](GLCProjectiveWeightAction.lean) by three. Under
+[non-flat reduction modulo three](GLCProjectiveWeightModThree.lean)
+the generator retains residue one and its pullback vanishes. Weight
+three still contracts when the vertical derivative vanishes. These
+are calculations on the polynomial and Laurent cochains. No inverse
+Cartier or geometric derived base-change comparison is asserted.
+
+### Matrix coefficients and the strict evaluation kernel
+
+[Matrix multiplication](GLCProjectiveMatProduct.lean) sums the
+ordered scalar cups over the intermediate index. Use all 2 × 2
+matrices over a field k. For cochains of degrees m and n the
+[bracket](GLCProjectiveMatBracket.lean) subtracts the reversed product
+with sign (−1)^(mn). The [graded Jacobi and differential identities](GLCProjectiveMatJacobi.lean)
+use the same signs. The multiplicative inclusion from matrices over
+k[u]/(u²), with u represented by dX/X in degree two, acts entrywise.
+
+[Evaluation at X = 0](GLCProjectiveMatSplit.lean) splits by constant
+matrices. Its strict kernel is preserved by the [contracting homotopy](GLCProjectiveMatContract.lean).
+On [cycles modulo boundaries](GLCProjectiveMatCohomology.lean) the
+full comparison reads the scalar classes entrywise. The framed
+comparison retains only degree-two residue matrices. Based degree-zero
+cochains still exist, but every closed one is zero. Constant GL₂ acts
+externally by [conjugation](GLCProjectiveMatConjugate.lean). Over ℚ,
+for H = diag(1,−1), E = e₁₂ and F = e₂₁, the [tests](GLCProjectiveMatExamples.lean)
+give [H,uE] = 2uE, [uE,uF] = 0 and diag(2,1) carrying uE to 2uE.
+
+The [trace obstruction](GLCProjectiveMatTrace.lean) occurs on cochains.
+Take a = (X,0) and b = X⁻¹ dlog X on the overlap. The two products
+a ⋆ b and b ⋆ a have residues 1 and 0. Thus Ha and Hb are traceless
+but the trace of their bracket has residue 2 over ℚ. This rules out
+restricting this ordered bracket to the strict traceless subspace.
+The calculation concerns this explicit complex only and makes no
+identification with the tangent complex of a moduli stack.
+
 ### Logarithmic class of a twist
 
 `GLCProjectiveLineLogClass` evaluates the actual infinity-to-zero
