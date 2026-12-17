@@ -393,6 +393,81 @@ import GLCProjectiveCohomologyOpen
 import GLCProjectiveCohomologyVanishing
 import GLCProjectiveCohomologyComparison
 import GLCProjectiveCohomologyResidue
+import GLCProjectiveAugmentWindow
+import GLCProjectiveAugmentAcyclic
+import GLCProjectiveAugmentTotal
+import GLCProjectiveAugmentEvaluate
+import GLCProjectiveAugmentOpen
+import GLCProjectiveAugmentRow
+import GLCProjectiveAugmentSections
+import GLCProjectiveAugmentExact
+import GLCProjectiveAugmentRead
+import GLCProjectiveAugmentPairs
+import GLCProjectiveAugmentCharts
+import GLCProjectiveAugmentResolution
+import GLCProjectiveAugmentGlobal
+import GLCProjectiveAugmentPushed
+import GLCProjectiveAugmentBicomplex
+import GLCProjectiveAugmentSign
+import GLCProjectiveRGammaCone
+import GLCProjectiveRGammaCycles
+import GLCProjectiveRGammaShift
+import GLCProjectiveRGammaPreserves
+import GLCProjectiveRGammaStage
+import GLCProjectiveRGammaMatrix
+import GLCProjectiveRGammaInjective
+import GLCProjectiveRGammaAlign
+import GLCProjectiveRGammaReplacement
+import GLCProjectiveRGammaNull
+import GLCProjectiveRGammaLocal
+import GLCProjectiveRGammaPointwise
+import GLCProjectiveRGammaCompute
+import GLCProjectiveRGammaProjective
+import GLCProjectiveSourcePush
+import GLCProjectiveSourceDerived
+import GLCProjectiveSourceSpace
+import GLCProjectiveSourceSum
+import GLCProjectiveSourceRows
+import GLCProjectiveSourceTotal
+import GLCProjectiveSourceSquare
+import GLCProjectiveSourceForms
+import GLCProjectiveSourceCompare
+import GLCProjectiveSourcePoint
+import Mathlib.Algebra.CharP.Algebra
+import GLCProjectiveRelativeChart
+import GLCProjectiveRelativeOverlap
+import GLCProjectiveRelativeGlue
+import GLCProjectiveRelativeCover
+import GLCProjectiveRelativeTwist
+import GLCProjectiveRelativePower
+import GLCProjectiveRelativeForms
+import GLCProjectiveRelativeResidue
+import GLCProjectiveRelativeCompare
+import GLCProjectiveRigidSplit
+import GLCProjectiveRigidContract
+import GLCProjectiveRigidWindow
+import GLCProjectiveRigidModel
+import GLCProjectiveRigidBased
+import GLCProjectiveRigidKernel
+import GLCProjectiveRigidShift
+import GLCProjectiveRigidWitness
+import GLCProjectiveRigidSquare
+import GLCProjectiveRigidPull
+import GLCProjectiveRigidScale
+import GLCProjectiveZeroFraction
+import GLCProjectiveZeroOrder
+import GLCProjectiveZeroCovariance
+import GLCProjectiveZeroChart
+import GLCProjectiveZeroGlued
+import GLCProjectiveZeroCoordinates
+import GLCProjectiveZeroCompare
+import GLCProjectiveZeroResolution
+import GLCProjectiveZeroSigned
+import GLCProjectiveZeroPoint
+import GLCProjectiveZeroTransport
+import GLCProjectiveZeroGroups
+import GLCProjectiveZeroClasses
+import GLCProjectiveZeroUnit
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -1741,6 +1816,513 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Cohomology.residueTrace
 #print axioms GLC1.ProjectiveLine.Cohomology.residueTrace_delta
 #print axioms GLC1.ProjectiveLine.Cohomology.residueTrace_dlog
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.term
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.diff
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.square
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.window
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.component
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.chain
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.acyclic_quotient
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.short_acyclic
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.quotient
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.quotientSplit
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.quotient_acyclic
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.input
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.total
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.includeRows
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.onto
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.resolution
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.with_extra
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.exact_resolution
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.quasi
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.evaluateAt
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.evaluate
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.res_injective
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.cut
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.restrict
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.cutMap
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.narrow
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.restrict_narrow
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.restrict_map
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.narrow_map
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.row
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.rows
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.sameOpen
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.pair
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.injective_app
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.local_epi
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.exact_on_sections
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.branches
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.difference
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.branch_onto
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.unique
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.row_exact
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.sections
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.sections_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.readCut
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.readPair
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.read_narrow
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.read_row
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.read_cutMap
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.read_rows
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.Below
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.below_of_map
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.below_cut
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.pairs_sum
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.pairs_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.covers
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.twist_below
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.power_below
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.functions
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.forms
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.source
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.target
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.augmentation
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.quasiIso
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.cut_meet
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.terms_acyclic
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.bounded
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.abMap
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.data
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.signed
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.forgetK
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.readZero
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.readOne
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.readMid
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.first_map
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.last_map
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.sectionIso
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.evaluated
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.globalIso
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.pushed
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.resolved
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.comparison
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.rows_exact
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.comparison_quasiIso
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.resolved_bounded
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.resolved_acyclic
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.derivedIso
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.cechIso
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.deRhamIso
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.doubleRows
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.vertical
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.double_exact
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.bicomplex
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.exact_rows
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.conjugate
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.sectionComplex
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.transportLast
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.transportLast_eq
+#print axioms GLC1.ProjectiveLine.Cartier.Augmentation.negative_dX
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.cone_iff
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.coneRow
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.coneSplit
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.cone_zero
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.cone_bound
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.cycleRow
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.epi_cycles
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.cycle_exact
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.cycles_zero
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.quotient_acyclic
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.middle_acyclic
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.onto_global
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Good
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.cycles_acyclic
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.gamma_additive
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.gamma
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.boundary
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.gamma_exact
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.good_cone
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.preserves
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Stage
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.initial
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Stage.J
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Stage.out
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Stage.kill
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Stage.step
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Stage.square
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Stage.next
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Stage.exact
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.stage
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.J
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.insert
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.arrow
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.out_arrow
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.arrow_arrow
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.insert_arrow
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.coordinates
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.matrix
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.object
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.differential
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.square
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.injectives
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.term_injective
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.nonnegative
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.component
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.unit
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.before
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.before_succ
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.align
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.out_zero
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.out_succ
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.aligned
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.below
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.at_start
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.at_nat
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.unit_quasi
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.Residual
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.extend
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.extend_eq
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.residual
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.backward
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.hom
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.hom_eq
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.null
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.split
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.lift_exists
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.lift_unique
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.representative
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.represents
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.point
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.point_leg
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.point_unit
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.universal
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.value
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.value_homotopy
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.sections_unit
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.sectionComparison
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.diagram
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.compute
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.computeUniversal
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.compute_unit
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.exists_at
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.lower
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.injectiveComparison
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.evaluatedCocone
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.evaluatedColimit
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.signedCocone
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.signed_value
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.signedColimit
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.signed_unit
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.hasRGamma
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.canonical
+#print axioms GLC1.ProjectiveLine.Cartier.RGamma.canonical_unit
+#print axioms GLC1.ProjectiveLine.Cartier.Original.direct
+#print axioms GLC1.ProjectiveLine.Cartier.Original.direct_add
+#print axioms GLC1.ProjectiveLine.Cartier.Original.equivalence
+#print axioms GLC1.ProjectiveLine.Cartier.Original.direct_equiv
+#print axioms GLC1.ProjectiveLine.Cartier.Original.onComplex
+#print axioms GLC1.ProjectiveLine.Cartier.Original.exact_push
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pushValue
+#print axioms GLC1.ProjectiveLine.Cartier.Original.push_homotopy
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pushComparison
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pushPoint
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pushUniversal
+#print axioms GLC1.ProjectiveLine.Cartier.Original.push_unit
+#print axioms GLC1.ProjectiveLine.Cartier.Original.affine_homeo
+#print axioms GLC1.ProjectiveLine.Cartier.Original.power_eq
+#print axioms GLC1.ProjectiveLine.Cartier.Original.homeo
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sumIso
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sum_fst
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sum_snd
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sum_inr
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pre
+#print axioms GLC1.ProjectiveLine.Cartier.Original.image
+#print axioms GLC1.ProjectiveLine.Cartier.Original.send
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pairIso
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pair_in
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pair_out
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pair_map
+#print axioms GLC1.ProjectiveLine.Cartier.Original.middle
+#print axioms GLC1.ProjectiveLine.Cartier.Original.middle_fst
+#print axioms GLC1.ProjectiveLine.Cartier.Original.middle_snd
+#print axioms GLC1.ProjectiveLine.Cartier.Original.totalIso
+#print axioms GLC1.ProjectiveLine.Cartier.Original.inputIso
+#print axioms GLC1.ProjectiveLine.Cartier.Original.short_square
+#print axioms GLC1.ProjectiveLine.Cartier.Original.evaluate_square
+#print axioms GLC1.ProjectiveLine.Cartier.Original.compareInput
+#print axioms GLC1.ProjectiveLine.Cartier.Original.compareTotal
+#print axioms GLC1.ProjectiveLine.Cartier.Original.compare_square
+#print axioms GLC1.ProjectiveLine.Cartier.Original.inverseOpen
+#print axioms GLC1.ProjectiveLine.Cartier.Original.differential
+#print axioms GLC1.ProjectiveLine.Cartier.Original.pushed_differential
+#print axioms GLC1.ProjectiveLine.Cartier.Original.original
+#print axioms GLC1.ProjectiveLine.Cartier.Original.replacement
+#print axioms GLC1.ProjectiveLine.Cartier.Original.augment
+#print axioms GLC1.ProjectiveLine.Cartier.Original.augment_quasi
+#print axioms GLC1.ProjectiveLine.Cartier.Original.chart_below
+#print axioms GLC1.ProjectiveLine.Cartier.Original.replacement_good
+#print axioms GLC1.ProjectiveLine.Cartier.Original.bound
+#print axioms GLC1.ProjectiveLine.Cartier.Original.original_bound
+#print axioms GLC1.ProjectiveLine.Cartier.Original.ordinary
+#print axioms GLC1.ProjectiveLine.Cartier.Original.resolutionIso
+#print axioms GLC1.ProjectiveLine.Cartier.Original.resolution_square
+#print axioms GLC1.ProjectiveLine.Cartier.Original.gammaLine
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sectionsInput
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sectionsTotal
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sections_square
+#print axioms GLC1.ProjectiveLine.Cartier.Original.signedChain
+#print axioms GLC1.ProjectiveLine.Cartier.Original.chain_square
+#print axioms GLC1.ProjectiveLine.Cartier.Original.directPoint
+#print axioms GLC1.ProjectiveLine.Cartier.Original.directColimit
+#print axioms GLC1.ProjectiveLine.Cartier.Original.direct_value
+#print axioms GLC1.ProjectiveLine.Cartier.Original.direct_unit
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sourcePoint
+#print axioms GLC1.ProjectiveLine.Cartier.Original.sourceColimit
+#print axioms GLC1.ProjectiveLine.Cartier.Original.bridge
+#print axioms GLC1.ProjectiveLine.Cartier.Original.bridge_unit
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.polynomial_pushout
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.affine_square
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.coordinateUnit
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.laurent
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.laurent_C
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.laurent_X
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.laurent_inverse
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.commute
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.chart_coeff
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.coefficients
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.chart_coefficients
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.common_coefficients
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.over_base
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.punctured_preimage
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.preimage
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.local_iso
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.cover_pullback
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.chart_cartesian
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.base_change
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.split
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.split_first
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.split_second
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.exp_field
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.exp_poly
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.chart_factor
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.absolute
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.chart_absolute
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.factor
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.absolute_base
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.twist
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.relative
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.identify
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.relative_eq
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.split_relative
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.distinct
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.relative_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.relative_overlap
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.chart_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.overlap_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.formMap
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.formMap_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.chart_function
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.overlap_function
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.powerPair
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.powerMiddle
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.square_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.square_one
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.pullChain
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.ordinaryTwo
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.ordinary_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.inverseTwo
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.inverse_dlog
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.inverse_residue
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.inverse_eq
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.inverse_residue_all
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.preserves_constants
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.signed_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.signedMap
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.last_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.onSections
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.section_square
+#print axioms GLC1.ProjectiveLine.Cartier.Relative.section_last_zero
+#print axioms GLC1.ProjectiveLine.Rigid.atZero
+#print axioms GLC1.ProjectiveLine.Rigid.atZero_apply
+#print axioms GLC1.ProjectiveLine.Rigid.augment
+#print axioms GLC1.ProjectiveLine.Rigid.Based
+#print axioms GLC1.ProjectiveLine.Rigid.normalized
+#print axioms GLC1.ProjectiveLine.Rigid.liftFunction
+#print axioms GLC1.ProjectiveLine.Rigid.lift_function
+#print axioms GLC1.ProjectiveLine.Rigid.lift_based
+#print axioms GLC1.ProjectiveLine.Rigid.pole
+#print axioms GLC1.ProjectiveLine.Rigid.pole_apply
+#print axioms GLC1.ProjectiveLine.Rigid.trace_pole
+#print axioms GLC1.ProjectiveLine.Rigid.regular
+#print axioms GLC1.ProjectiveLine.Rigid.liftForm
+#print axioms GLC1.ProjectiveLine.Rigid.lift_form
+#print axioms GLC1.ProjectiveLine.Rigid.hOne
+#print axioms GLC1.ProjectiveLine.Rigid.hTwo
+#print axioms GLC1.ProjectiveLine.Rigid.trace_boundary
+#print axioms GLC1.ProjectiveLine.Rigid.diagonal_difference
+#print axioms GLC1.ProjectiveLine.Rigid.level_zero
+#print axioms GLC1.ProjectiveLine.Rigid.level_one
+#print axioms GLC1.ProjectiveLine.Rigid.level_two
+#print axioms GLC1.ProjectiveLine.Rigid.side_conditions
+#print axioms GLC1.ProjectiveLine.Rigid.lower
+#print axioms GLC1.ProjectiveLine.Rigid.contraction
+#print axioms GLC1.ProjectiveLine.Rigid.retract
+#print axioms GLC1.ProjectiveLine.Rigid.equivalence
+#print axioms GLC1.ProjectiveLine.Rigid.nullModule
+#print axioms GLC1.ProjectiveLine.Rigid.modes
+#print axioms GLC1.ProjectiveLine.Rigid.project
+#print axioms GLC1.ProjectiveLine.Rigid.includeModes
+#print axioms GLC1.ProjectiveLine.Rigid.section_retract
+#print axioms GLC1.ProjectiveLine.Rigid.full
+#print axioms GLC1.ProjectiveLine.Rigid.based
+#print axioms GLC1.ProjectiveLine.Rigid.topLine
+#print axioms GLC1.ProjectiveLine.Rigid.traceMap
+#print axioms GLC1.ProjectiveLine.Rigid.poleMap
+#print axioms GLC1.ProjectiveLine.Rigid.pole_retract
+#print axioms GLC1.ProjectiveLine.Rigid.basedOne
+#print axioms GLC1.ProjectiveLine.Rigid.reduced
+#print axioms GLC1.ProjectiveLine.Rigid.point
+#print axioms GLC1.ProjectiveLine.Rigid.evaluation
+#print axioms GLC1.ProjectiveLine.Rigid.constants
+#print axioms GLC1.ProjectiveLine.Rigid.evaluation_split
+#print axioms GLC1.ProjectiveLine.Rigid.forgetFrame
+#print axioms GLC1.ProjectiveLine.Rigid.evaluation_zero
+#print axioms GLC1.ProjectiveLine.Rigid.liftBased
+#print axioms GLC1.ProjectiveLine.Rigid.kernelLimit
+#print axioms GLC1.ProjectiveLine.Rigid.line_d
+#print axioms GLC1.ProjectiveLine.Rigid.readLine
+#print axioms GLC1.ProjectiveLine.Rigid.coefficients
+#print axioms GLC1.ProjectiveLine.Rigid.separateShifts
+#print axioms GLC1.ProjectiveLine.Rigid.move
+#print axioms GLC1.ProjectiveLine.Rigid.testIso
+#print axioms GLC1.ProjectiveLine.Rigid.off_line
+#print axioms GLC1.ProjectiveLine.Rigid.vanishes
+#print axioms GLC1.ProjectiveLine.Rigid.survives
+#print axioms GLC1.ProjectiveLine.Rigid.ordinary
+#print axioms GLC1.ProjectiveLine.Rigid.obstruction
+#print axioms GLC1.ProjectiveLine.Rigid.shifted
+#print axioms GLC1.ProjectiveLine.Rigid.lastCycles
+#print axioms GLC1.ProjectiveLine.Rigid.classOf
+#print axioms GLC1.ProjectiveLine.Rigid.read_class
+#print axioms GLC1.ProjectiveLine.Rigid.shiftedClass
+#print axioms GLC1.ProjectiveLine.Rigid.read_shifted
+#print axioms GLC1.ProjectiveLine.Rigid.witness
+#print axioms GLC1.ProjectiveLine.Rigid.witness_ne
+#print axioms GLC1.ProjectiveLine.Rigid.euler_square
+#print axioms GLC1.ProjectiveLine.Rigid.function
+#print axioms GLC1.ProjectiveLine.Rigid.form
+#print axioms GLC1.ProjectiveLine.Rigid.laurent
+#print axioms GLC1.ProjectiveLine.Rigid.logForm
+#print axioms GLC1.ProjectiveLine.Rigid.function_read
+#print axioms GLC1.ProjectiveLine.Rigid.form_read
+#print axioms GLC1.ProjectiveLine.Rigid.laurent_read
+#print axioms GLC1.ProjectiveLine.Rigid.log_read
+#print axioms GLC1.ProjectiveLine.Rigid.overlap_square
+#print axioms GLC1.ProjectiveLine.Rigid.origin
+#print axioms GLC1.ProjectiveLine.Rigid.log_dlog
+#print axioms GLC1.ProjectiveLine.Rigid.pair
+#print axioms GLC1.ProjectiveLine.Rigid.forms
+#print axioms GLC1.ProjectiveLine.Rigid.middle
+#print axioms GLC1.ProjectiveLine.Rigid.pull_zero
+#print axioms GLC1.ProjectiveLine.Rigid.functions_square
+#print axioms GLC1.ProjectiveLine.Rigid.forms_square
+#print axioms GLC1.ProjectiveLine.Rigid.chart_square
+#print axioms GLC1.ProjectiveLine.Rigid.first_square
+#print axioms GLC1.ProjectiveLine.Rigid.second_square
+#print axioms GLC1.ProjectiveLine.Rigid.squareMap
+#print axioms GLC1.ProjectiveLine.Rigid.square_eval
+#print axioms GLC1.ProjectiveLine.Rigid.squareBased
+#print axioms GLC1.ProjectiveLine.Rigid.square_forget
+#print axioms GLC1.ProjectiveLine.Rigid.action
+#print axioms GLC1.ProjectiveLine.Rigid.class_natural
+#print axioms GLC1.ProjectiveLine.Rigid.last_map
+#print axioms GLC1.ProjectiveLine.Rigid.shift_class_natural
+#print axioms GLC1.ProjectiveLine.Rigid.shifted_natural
+#print axioms GLC1.ProjectiveLine.Rigid.scale
+#print axioms GLC1.ProjectiveLine.Rigid.scale_test
+#print axioms GLC1.ProjectiveLine.RegularDR.germ
+#print axioms GLC1.ProjectiveLine.RegularDR.germ_base
+#print axioms GLC1.ProjectiveLine.RegularDR.quotient_rule
+#print axioms GLC1.ProjectiveLine.RegularDR.differentiate
+#print axioms GLC1.ProjectiveLine.RegularDR.read_germ
+#print axioms GLC1.ProjectiveLine.RegularDR.affine
+#print axioms GLC1.ProjectiveLine.RegularDR.on_numerator
+#print axioms GLC1.ProjectiveLine.RegularDR.scalar_rule
+#print axioms GLC1.ProjectiveLine.RegularDR.equation
+#print axioms GLC1.ProjectiveLine.RegularDR.FirstOrder
+#print axioms GLC1.ProjectiveLine.RegularDR.affine_order
+#print axioms GLC1.ProjectiveLine.RegularDR.transfer
+#print axioms GLC1.ProjectiveLine.RegularDR.direct_order
+#print axioms GLC1.ProjectiveLine.RegularDR.numerator_square
+#print axioms GLC1.ProjectiveLine.RegularDR.chartDer
+#print axioms GLC1.ProjectiveLine.RegularDR.logDer
+#print axioms GLC1.ProjectiveLine.RegularDR.onChart
+#print axioms GLC1.ProjectiveLine.RegularDR.onCommon
+#print axioms GLC1.ProjectiveLine.RegularDR.onChart_res
+#print axioms GLC1.ProjectiveLine.RegularDR.derivative
+#print axioms GLC1.ProjectiveLine.RegularDR.derivative_chart
+#print axioms GLC1.ProjectiveLine.RegularDR.derivative_res
+#print axioms GLC1.ProjectiveLine.RegularDR.readPair
+#print axioms GLC1.ProjectiveLine.RegularDR.readEdge
+#print axioms GLC1.ProjectiveLine.RegularDR.read_square
+#print axioms GLC1.ProjectiveLine.RegularDR.read_proj
+#print axioms GLC1.ProjectiveLine.RegularDR.differentiatePair
+#print axioms GLC1.ProjectiveLine.RegularDR.derivative_at
+#print axioms GLC1.ProjectiveLine.RegularDR.derivative_square
+#print axioms GLC1.ProjectiveLine.RegularDR.chart_comparison
+#print axioms GLC1.ProjectiveLine.RegularDR.edge_comparison
+#print axioms GLC1.ProjectiveLine.RegularDR.differential
+#print axioms GLC1.ProjectiveLine.RegularDR.original
+#print axioms GLC1.ProjectiveLine.RegularDR.replacement
+#print axioms GLC1.ProjectiveLine.RegularDR.augment
+#print axioms GLC1.ProjectiveLine.RegularDR.rows_exact
+#print axioms GLC1.ProjectiveLine.RegularDR.augment_quasi
+#print axioms GLC1.ProjectiveLine.RegularDR.chart_below
+#print axioms GLC1.ProjectiveLine.RegularDR.replacement_good
+#print axioms GLC1.ProjectiveLine.RegularDR.bound
+#print axioms GLC1.ProjectiveLine.RegularDR.first
+#print axioms GLC1.ProjectiveLine.RegularDR.middle
+#print axioms GLC1.ProjectiveLine.RegularDR.last
+#print axioms GLC1.ProjectiveLine.RegularDR.first_map
+#print axioms GLC1.ProjectiveLine.RegularDR.last_map
+#print axioms GLC1.ProjectiveLine.RegularDR.shortIso
+#print axioms GLC1.ProjectiveLine.RegularDR.signedChain
+#print axioms GLC1.ProjectiveLine.RegularDR.injectiveComparison
+#print axioms GLC1.ProjectiveLine.RegularDR.evaluatedCocone
+#print axioms GLC1.ProjectiveLine.RegularDR.evaluatedColimit
+#print axioms GLC1.ProjectiveLine.RegularDR.signedCocone
+#print axioms GLC1.ProjectiveLine.RegularDR.signed_value
+#print axioms GLC1.ProjectiveLine.RegularDR.signedColimit
+#print axioms GLC1.ProjectiveLine.RegularDR.signed_unit
+#print axioms GLC1.ProjectiveLine.RegularDR.hasRGamma
+#print axioms GLC1.ProjectiveLine.RegularDR.canonical
+#print axioms GLC1.ProjectiveLine.RegularDR.canonical_unit
+#print axioms GLC1.ProjectiveLine.RegularDR.globalSections
+#print axioms GLC1.ProjectiveLine.RegularDR.transport
+#print axioms GLC1.ProjectiveLine.RegularDR.contract
+#print axioms GLC1.ProjectiveLine.RegularDR.eval_component
+#print axioms GLC1.ProjectiveLine.RegularDR.trace_component
+#print axioms GLC1.ProjectiveLine.RegularDR.readout
+#print axioms GLC1.ProjectiveLine.RegularDR.read_at_zero
+#print axioms GLC1.ProjectiveLine.RegularDR.read_residue
+#print axioms GLC1.ProjectiveLine.RegularDR.pointProjection
+#print axioms GLC1.ProjectiveLine.RegularDR.projected_unit
+#print axioms GLC1.ProjectiveLine.RegularDR.modes_zero
+#print axioms GLC1.ProjectiveLine.RegularDR.readModes
+#print axioms GLC1.ProjectiveLine.RegularDR.group
+#print axioms GLC1.ProjectiveLine.RegularDR.compareGroup
+#print axioms GLC1.ProjectiveLine.RegularDR.readGroup
+#print axioms GLC1.ProjectiveLine.RegularDR.evaluation
+#print axioms GLC1.ProjectiveLine.RegularDR.residue
+#print axioms GLC1.ProjectiveLine.RegularDR.other_degrees
+#print axioms GLC1.ProjectiveLine.RegularDR.fromCycles
+#print axioms GLC1.ProjectiveLine.RegularDR.read_cycle
+#print axioms GLC1.ProjectiveLine.RegularDR.evaluation_cycle
+#print axioms GLC1.ProjectiveLine.RegularDR.terminalCycles
+#print axioms GLC1.ProjectiveLine.RegularDR.classOf
+#print axioms GLC1.ProjectiveLine.RegularDR.read_class
+#print axioms GLC1.ProjectiveLine.RegularDR.residue_class
+#print axioms GLC1.ProjectiveLine.RegularDR.logarithm
+#print axioms GLC1.ProjectiveLine.RegularDR.residue_logarithm
+#print axioms GLC1.ProjectiveLine.RegularDR.logarithm_ne
+#print axioms GLC1.ProjectiveLine.RegularDR.restrict_pair
+#print axioms GLC1.ProjectiveLine.RegularDR.chartValues
+#print axioms GLC1.ProjectiveLine.RegularDR.unit_pair
+#print axioms GLC1.ProjectiveLine.RegularDR.unit_origin
+#print axioms GLC1.ProjectiveLine.RegularDR.resolvedLog
+#print axioms GLC1.ProjectiveLine.RegularDR.resolved_log
+#print axioms GLC1.ProjectiveLine.RegularDR.resolved_trace
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -12208,6 +12790,180 @@ example : ¬ Subsingleton (twistH F₃ (-2) 1) :=
 example : Subsingleton (twistH F₃ (-3) 2) := higher_zero F₃ (-3) 0
 end TwistSheafCohomologySmoke
 
+noncomputable section CartierAugmentationSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Cartier.Augmentation
+local notation "F₃" => ZMod 3
+set_option maxHeartbeats 450000
+
+example : QuasiIso (comparison F₃ 3) := comparison_quasiIso F₃ 3
+example (j i : ℤ) : ((bicomplex F₃ 3).X j).ExactAt i := exact_rows F₃ 3 j i
+example (i : ℤ) : Cohomology.Acyclic ((resolved F₃ 3).X i) := resolved_acyclic F₃ 3 i
+
+-- Move (X,0) to the actual evaluated replacement, take its differential
+-- and return. In the dX frame this gives −1, distinct from 0 and +1.
+example :
+    let a := Cech.overlapCoordinate F₃
+      (transportLast F₃ 3 ((Cech.overlapCoordinate F₃).symm (LaurentPolynomial.T 1), 0))
+    a = -1 ∧ a ≠ 0 ∧ a ≠ 1 := by
+  dsimp only
+  rw [negative_dX]
+  refine ⟨rfl, neg_ne_zero.mpr one_ne_zero, ?_⟩
+  intro h
+  have e := congrArg (fun f : LaurentPolynomial F₃ => f (0 : ℤ)) h
+  change -((1 : LaurentPolynomial F₃) 0) = (1 : LaurentPolynomial F₃) 0 at e
+  have a : (1 : LaurentPolynomial F₃) 0 = 1 := by
+    rw [← LaurentPolynomial.T_zero, LaurentPolynomial.T_apply]
+    simp
+  rw [a] at e
+  exact (by decide : -(1 : F₃) ≠ 1) e
+end CartierAugmentationSmoke
+
+noncomputable section CartierRGammaSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Cartier
+open CategoryTheory.Limits
+attribute [local instance] HasDerivedCategory.standard
+local notation "F₃" => ZMod 3
+set_option maxHeartbeats 550000
+
+-- The actual pointwise diagram lives over the unbounded derived localization.
+example : IsColimit (RGamma.signedCocone F₃ 3) := RGamma.signedColimit F₃ 3
+
+example (s : Cocone (RGamma.diagram (Augmentation.pushed F₃ 3))) (h : IsColimit s) :
+    DerivedCategory.Q.obj (Augmentation.window
+      ((DeRham.total F₃).map (Augmentation.forgetK F₃))) ≅ s.pt :=
+  RGamma.canonical F₃ 3 h
+
+-- The chosen representative retains the signed differential. Read the
+-- constant coefficient of the boundary of (X,0) in the dX frame.
+example : Cech.overlapCoordinate F₃ (Augmentation.transportLast F₃ 3
+    ((Cech.overlapCoordinate F₃).symm (LaurentPolynomial.T 1), 0)) 0 = (2 : F₃) := by
+  rw [Augmentation.negative_dX]
+  change -((1 : LaurentPolynomial F₃) 0) = 2
+  rw [← LaurentPolynomial.T_zero, LaurentPolynomial.T_apply, if_pos rfl]
+  decide
+end CartierRGammaSmoke
+
+noncomputable section CartierSourceSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Cartier CategoryTheory.Limits
+open DerivedCategory
+attribute [local instance] HasDerivedCategory.standard
+local notation "F₃" => ZMod 3
+set_option maxHeartbeats 650000
+
+example : IsColimit (Original.directPoint F₃ 3) := Original.directColimit F₃ 3
+example : IsColimit (Original.sourcePoint F₃ 3) := Original.sourceColimit F₃ 3
+
+example :
+    (Original.sourcePoint F₃ 3).ι.app
+        (CostructuredArrow.mk (𝟙 (Q.obj (Original.original F₃ 3)))) ≫ (Original.bridge F₃ 3).hom =
+      Q.map (Original.sectionsInput F₃ 3).hom ≫ (RGamma.signedCocone F₃ 3).ι.app
+        (CostructuredArrow.mk (𝟙 (Q.obj (Augmentation.pushed F₃ 3)))) :=
+  Original.bridge_unit F₃ 3
+
+-- Conjugate the boundary on sections of the source replacement itself.
+example :
+    let e := Original.signedChain F₃ 3
+    let K := (Original.gammaLine F₃).obj (Original.replacement F₃ 3)
+    let x : DeRham.Middle F₃ :=
+      ((Cech.overlapCoordinate F₃).symm (LaurentPolynomial.T 1), 0)
+    Cech.overlapCoordinate F₃ (e.hom.f 2 (K.d 1 2 (e.inv.f 1 x))) 0 = (2 : F₃) := by
+  intro e K x
+  have h := Augmentation.conjugate (T := (DeRham.total F₃).map
+    (Augmentation.forgetK F₃)) e x
+  change e.hom.f 2 (K.d 1 2 (e.inv.f 1 x)) = DeRham.dOne F₃ x at h
+  rw [h, ← Augmentation.transportLast_eq F₃ 3]
+  unfold x
+  rw [Augmentation.negative_dX]
+  change -((1 : LaurentPolynomial F₃) 0) = 2
+  rw [← LaurentPolynomial.T_zero, LaurentPolynomial.T_apply, if_pos rfl]
+  decide
+end CartierSourceSmoke
+
+noncomputable section CartierRelativeSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Cartier Polynomial
+open GLC1.ProjectiveLine.Cech GLC1.ProjectiveLine.Sections
+local notation "F₃" => ZMod 3
+local notation "R₃" => Polynomial F₃
+local notation "K₃" => FractionRing R₃
+local instance fieldChar : CharP K₃ 3 :=
+  charP_of_injective_algebraMap (IsFractionRing.injective R₃ K₃) 3
+
+-- Over the imperfect field F₃(T), absolute Frobenius moves T.
+example : Relative.absolute K₃ 3 ≠ Global.power K₃ 3 := by
+  apply Relative.distinct _ _ (algebraMap R₃ K₃ X)
+  rw [← map_pow]
+  intro h
+  have e := congrArg natDegree (IsFractionRing.injective R₃ K₃ h)
+  rw [natDegree_X_pow, natDegree_X] at e
+  contradiction
+
+example : Relative.relative K₃ 3 ≫ (Relative.identify K₃ 3).inv = Global.power K₃ 3 :=
+  Relative.split_relative K₃ 3
+
+example : (Relative.onSections F₃ 3).f 2 = 0 := Relative.section_last_zero F₃ 3
+
+example :
+    DeRham.degreeTwo F₃ (Relative.ordinaryTwo F₃ 3
+      (Submodule.Quotient.mk (DeRham.dlog F₃))) = 0 ∧
+    DeRham.degreeTwo F₃ (Relative.inverseTwo F₃ 3
+      (Submodule.Quotient.mk (DeRham.dlog F₃))) = 1 := by
+  rw [Relative.ordinary_zero, LinearMap.zero_apply, map_zero]
+  exact ⟨rfl, Relative.inverse_residue F₃ 3⟩
+end CartierRelativeSmoke
+
+noncomputable section CartierRigidSmoke
+open GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.Cech GLC1.ProjectiveLine.Sections
+
+-- Compare the same based complex for a square-zero line in degree 0 and −1.
+example : CategoryTheory.Limits.IsZero ((Rigid.coefficients ℚ 0).homology 0) :=
+  Rigid.ordinary ℚ
+
+example : (Rigid.coefficients ℚ 0).homology 1 ≅ ModuleCat.of ℚ ℚ :=
+  Rigid.obstruction ℚ
+
+example : CategoryTheory.Limits.IsZero ((Rigid.coefficients ℚ (-1)).homology 1) :=
+  Rigid.vanishes ℚ (-1) 1 (by decide)
+
+example :
+    Rigid.shiftedClass ℚ (DeRham.dlog ℚ) ≠ 0 ∧
+    (Rigid.shifted ℚ).hom (Rigid.shiftedClass ℚ (DeRham.dlog ℚ)) = (1 : ℚ) ∧
+    (Rigid.shifted ℚ).hom (Rigid.action ℚ (Rigid.shiftedClass ℚ (DeRham.dlog ℚ))) = (2 : ℚ) :=
+  ⟨Rigid.witness_ne ℚ, Rigid.witness ℚ, Rigid.scale_test ℚ⟩
+
+example : Rigid.action ℚ (Rigid.shiftedClass ℚ (DeRham.dlog ℚ)) ≠
+    Rigid.shiftedClass ℚ (DeRham.dlog ℚ) := by
+  intro h
+  have e := Rigid.scale_test ℚ
+  rw [h, Rigid.witness] at e
+  exact (by decide : (1 : ℚ) ≠ 2) e
+end CartierRigidSmoke
+
+noncomputable section ProjectiveZeroSmoke
+open GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.Cech GLC1.ProjectiveLine.Sections
+attribute [local instance] HasDerivedCategory.standard
+
+example : QuasiIso (RegularDR.augment ℚ) := RegularDR.augment_quasi ℚ
+
+example : CategoryTheory.Limits.IsColimit (RegularDR.signedCocone ℚ) :=
+  RegularDR.signedColimit ℚ
+
+example : CategoryTheory.Limits.IsZero (RegularDR.group ℚ 1) :=
+  RegularDR.other_degrees ℚ 1 (by decide) (by decide)
+
+example : (RegularDR.readout ℚ).f 2 (RegularDR.resolvedLog ℚ) = (1 : ℚ) :=
+  RegularDR.resolved_trace ℚ
+
+example :
+    RegularDR.logarithm ℚ ≠ 0 ∧
+      (RegularDR.residue ℚ).hom (RegularDR.logarithm ℚ) = (1 : ℚ) :=
+  ⟨RegularDR.logarithm_ne ℚ, RegularDR.residue_logarithm ℚ⟩
+
+example : (RegularDR.residue ℚ).hom (RegularDR.classOf ℚ ((3 : ℚ) • DeRham.dlog ℚ)) = (3 : ℚ) := by
+  rw [RegularDR.residue_class, map_smul, DeRham.residue_dlog, smul_eq_mul, mul_one]
+end ProjectiveZeroSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -21123,6 +21879,513 @@ expected = {
     "GLC1.ProjectiveLine.Cohomology.residueTrace",
     "GLC1.ProjectiveLine.Cohomology.residueTrace_delta",
     "GLC1.ProjectiveLine.Cohomology.residueTrace_dlog",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.term",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.diff",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.square",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.window",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.component",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.chain",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.acyclic_quotient",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.short_acyclic",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.quotient",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.quotientSplit",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.quotient_acyclic",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.input",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.total",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.includeRows",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.onto",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.resolution",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.with_extra",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.exact_resolution",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.quasi",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.evaluateAt",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.evaluate",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.res_injective",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.cut",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.restrict",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.cutMap",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.narrow",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.restrict_narrow",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.restrict_map",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.narrow_map",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.row",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.rows",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.sameOpen",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.pair",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.injective_app",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.local_epi",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.exact_on_sections",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.branches",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.difference",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.branch_onto",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.unique",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.row_exact",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.sections",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.sections_zero",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.readCut",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.readPair",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.read_narrow",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.read_row",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.read_cutMap",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.read_rows",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.Below",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.below_of_map",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.below_cut",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.pairs_sum",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.pairs_zero",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.covers",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.twist_below",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.power_below",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.functions",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.forms",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.source",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.target",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.augmentation",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.quasiIso",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.cut_meet",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.terms_acyclic",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.bounded",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.abMap",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.data",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.signed",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.forgetK",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.readZero",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.readOne",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.readMid",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.first_map",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.last_map",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.sectionIso",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.evaluated",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.globalIso",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.pushed",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.resolved",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.comparison",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.rows_exact",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.comparison_quasiIso",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.resolved_bounded",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.resolved_acyclic",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.derivedIso",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.cechIso",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.deRhamIso",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.doubleRows",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.vertical",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.double_exact",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.bicomplex",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.exact_rows",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.conjugate",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.sectionComplex",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.transportLast",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.transportLast_eq",
+    "GLC1.ProjectiveLine.Cartier.Augmentation.negative_dX",
+    "GLC1.ProjectiveLine.Cartier.RGamma.cone_iff",
+    "GLC1.ProjectiveLine.Cartier.RGamma.coneRow",
+    "GLC1.ProjectiveLine.Cartier.RGamma.coneSplit",
+    "GLC1.ProjectiveLine.Cartier.RGamma.cone_zero",
+    "GLC1.ProjectiveLine.Cartier.RGamma.cone_bound",
+    "GLC1.ProjectiveLine.Cartier.RGamma.cycleRow",
+    "GLC1.ProjectiveLine.Cartier.RGamma.epi_cycles",
+    "GLC1.ProjectiveLine.Cartier.RGamma.cycle_exact",
+    "GLC1.ProjectiveLine.Cartier.RGamma.cycles_zero",
+    "GLC1.ProjectiveLine.Cartier.RGamma.quotient_acyclic",
+    "GLC1.ProjectiveLine.Cartier.RGamma.middle_acyclic",
+    "GLC1.ProjectiveLine.Cartier.RGamma.onto_global",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Good",
+    "GLC1.ProjectiveLine.Cartier.RGamma.cycles_acyclic",
+    "GLC1.ProjectiveLine.Cartier.RGamma.gamma_additive",
+    "GLC1.ProjectiveLine.Cartier.RGamma.gamma",
+    "GLC1.ProjectiveLine.Cartier.RGamma.boundary",
+    "GLC1.ProjectiveLine.Cartier.RGamma.gamma_exact",
+    "GLC1.ProjectiveLine.Cartier.RGamma.good_cone",
+    "GLC1.ProjectiveLine.Cartier.RGamma.preserves",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Stage",
+    "GLC1.ProjectiveLine.Cartier.RGamma.initial",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Stage.J",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Stage.out",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Stage.kill",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Stage.step",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Stage.square",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Stage.next",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Stage.exact",
+    "GLC1.ProjectiveLine.Cartier.RGamma.stage",
+    "GLC1.ProjectiveLine.Cartier.RGamma.J",
+    "GLC1.ProjectiveLine.Cartier.RGamma.insert",
+    "GLC1.ProjectiveLine.Cartier.RGamma.arrow",
+    "GLC1.ProjectiveLine.Cartier.RGamma.out_arrow",
+    "GLC1.ProjectiveLine.Cartier.RGamma.arrow_arrow",
+    "GLC1.ProjectiveLine.Cartier.RGamma.insert_arrow",
+    "GLC1.ProjectiveLine.Cartier.RGamma.coordinates",
+    "GLC1.ProjectiveLine.Cartier.RGamma.matrix",
+    "GLC1.ProjectiveLine.Cartier.RGamma.object",
+    "GLC1.ProjectiveLine.Cartier.RGamma.differential",
+    "GLC1.ProjectiveLine.Cartier.RGamma.square",
+    "GLC1.ProjectiveLine.Cartier.RGamma.injectives",
+    "GLC1.ProjectiveLine.Cartier.RGamma.term_injective",
+    "GLC1.ProjectiveLine.Cartier.RGamma.nonnegative",
+    "GLC1.ProjectiveLine.Cartier.RGamma.component",
+    "GLC1.ProjectiveLine.Cartier.RGamma.unit",
+    "GLC1.ProjectiveLine.Cartier.RGamma.before",
+    "GLC1.ProjectiveLine.Cartier.RGamma.before_succ",
+    "GLC1.ProjectiveLine.Cartier.RGamma.align",
+    "GLC1.ProjectiveLine.Cartier.RGamma.out_zero",
+    "GLC1.ProjectiveLine.Cartier.RGamma.out_succ",
+    "GLC1.ProjectiveLine.Cartier.RGamma.aligned",
+    "GLC1.ProjectiveLine.Cartier.RGamma.below",
+    "GLC1.ProjectiveLine.Cartier.RGamma.at_start",
+    "GLC1.ProjectiveLine.Cartier.RGamma.at_nat",
+    "GLC1.ProjectiveLine.Cartier.RGamma.unit_quasi",
+    "GLC1.ProjectiveLine.Cartier.RGamma.Residual",
+    "GLC1.ProjectiveLine.Cartier.RGamma.extend",
+    "GLC1.ProjectiveLine.Cartier.RGamma.extend_eq",
+    "GLC1.ProjectiveLine.Cartier.RGamma.residual",
+    "GLC1.ProjectiveLine.Cartier.RGamma.backward",
+    "GLC1.ProjectiveLine.Cartier.RGamma.hom",
+    "GLC1.ProjectiveLine.Cartier.RGamma.hom_eq",
+    "GLC1.ProjectiveLine.Cartier.RGamma.null",
+    "GLC1.ProjectiveLine.Cartier.RGamma.split",
+    "GLC1.ProjectiveLine.Cartier.RGamma.lift_exists",
+    "GLC1.ProjectiveLine.Cartier.RGamma.lift_unique",
+    "GLC1.ProjectiveLine.Cartier.RGamma.representative",
+    "GLC1.ProjectiveLine.Cartier.RGamma.represents",
+    "GLC1.ProjectiveLine.Cartier.RGamma.point",
+    "GLC1.ProjectiveLine.Cartier.RGamma.point_leg",
+    "GLC1.ProjectiveLine.Cartier.RGamma.point_unit",
+    "GLC1.ProjectiveLine.Cartier.RGamma.universal",
+    "GLC1.ProjectiveLine.Cartier.RGamma.value",
+    "GLC1.ProjectiveLine.Cartier.RGamma.value_homotopy",
+    "GLC1.ProjectiveLine.Cartier.RGamma.sections_unit",
+    "GLC1.ProjectiveLine.Cartier.RGamma.sectionComparison",
+    "GLC1.ProjectiveLine.Cartier.RGamma.diagram",
+    "GLC1.ProjectiveLine.Cartier.RGamma.compute",
+    "GLC1.ProjectiveLine.Cartier.RGamma.computeUniversal",
+    "GLC1.ProjectiveLine.Cartier.RGamma.compute_unit",
+    "GLC1.ProjectiveLine.Cartier.RGamma.exists_at",
+    "GLC1.ProjectiveLine.Cartier.RGamma.lower",
+    "GLC1.ProjectiveLine.Cartier.RGamma.injectiveComparison",
+    "GLC1.ProjectiveLine.Cartier.RGamma.evaluatedCocone",
+    "GLC1.ProjectiveLine.Cartier.RGamma.evaluatedColimit",
+    "GLC1.ProjectiveLine.Cartier.RGamma.signedCocone",
+    "GLC1.ProjectiveLine.Cartier.RGamma.signed_value",
+    "GLC1.ProjectiveLine.Cartier.RGamma.signedColimit",
+    "GLC1.ProjectiveLine.Cartier.RGamma.signed_unit",
+    "GLC1.ProjectiveLine.Cartier.RGamma.hasRGamma",
+    "GLC1.ProjectiveLine.Cartier.RGamma.canonical",
+    "GLC1.ProjectiveLine.Cartier.RGamma.canonical_unit",
+    "GLC1.ProjectiveLine.Cartier.Original.direct",
+    "GLC1.ProjectiveLine.Cartier.Original.direct_add",
+    "GLC1.ProjectiveLine.Cartier.Original.equivalence",
+    "GLC1.ProjectiveLine.Cartier.Original.direct_equiv",
+    "GLC1.ProjectiveLine.Cartier.Original.onComplex",
+    "GLC1.ProjectiveLine.Cartier.Original.exact_push",
+    "GLC1.ProjectiveLine.Cartier.Original.pushValue",
+    "GLC1.ProjectiveLine.Cartier.Original.push_homotopy",
+    "GLC1.ProjectiveLine.Cartier.Original.pushComparison",
+    "GLC1.ProjectiveLine.Cartier.Original.pushPoint",
+    "GLC1.ProjectiveLine.Cartier.Original.pushUniversal",
+    "GLC1.ProjectiveLine.Cartier.Original.push_unit",
+    "GLC1.ProjectiveLine.Cartier.Original.affine_homeo",
+    "GLC1.ProjectiveLine.Cartier.Original.power_eq",
+    "GLC1.ProjectiveLine.Cartier.Original.homeo",
+    "GLC1.ProjectiveLine.Cartier.Original.sumIso",
+    "GLC1.ProjectiveLine.Cartier.Original.sum_fst",
+    "GLC1.ProjectiveLine.Cartier.Original.sum_snd",
+    "GLC1.ProjectiveLine.Cartier.Original.sum_inr",
+    "GLC1.ProjectiveLine.Cartier.Original.pre",
+    "GLC1.ProjectiveLine.Cartier.Original.image",
+    "GLC1.ProjectiveLine.Cartier.Original.send",
+    "GLC1.ProjectiveLine.Cartier.Original.pairIso",
+    "GLC1.ProjectiveLine.Cartier.Original.pair_in",
+    "GLC1.ProjectiveLine.Cartier.Original.pair_out",
+    "GLC1.ProjectiveLine.Cartier.Original.pair_map",
+    "GLC1.ProjectiveLine.Cartier.Original.middle",
+    "GLC1.ProjectiveLine.Cartier.Original.middle_fst",
+    "GLC1.ProjectiveLine.Cartier.Original.middle_snd",
+    "GLC1.ProjectiveLine.Cartier.Original.totalIso",
+    "GLC1.ProjectiveLine.Cartier.Original.inputIso",
+    "GLC1.ProjectiveLine.Cartier.Original.short_square",
+    "GLC1.ProjectiveLine.Cartier.Original.evaluate_square",
+    "GLC1.ProjectiveLine.Cartier.Original.compareInput",
+    "GLC1.ProjectiveLine.Cartier.Original.compareTotal",
+    "GLC1.ProjectiveLine.Cartier.Original.compare_square",
+    "GLC1.ProjectiveLine.Cartier.Original.inverseOpen",
+    "GLC1.ProjectiveLine.Cartier.Original.differential",
+    "GLC1.ProjectiveLine.Cartier.Original.pushed_differential",
+    "GLC1.ProjectiveLine.Cartier.Original.original",
+    "GLC1.ProjectiveLine.Cartier.Original.replacement",
+    "GLC1.ProjectiveLine.Cartier.Original.augment",
+    "GLC1.ProjectiveLine.Cartier.Original.augment_quasi",
+    "GLC1.ProjectiveLine.Cartier.Original.chart_below",
+    "GLC1.ProjectiveLine.Cartier.Original.replacement_good",
+    "GLC1.ProjectiveLine.Cartier.Original.bound",
+    "GLC1.ProjectiveLine.Cartier.Original.original_bound",
+    "GLC1.ProjectiveLine.Cartier.Original.ordinary",
+    "GLC1.ProjectiveLine.Cartier.Original.resolutionIso",
+    "GLC1.ProjectiveLine.Cartier.Original.resolution_square",
+    "GLC1.ProjectiveLine.Cartier.Original.gammaLine",
+    "GLC1.ProjectiveLine.Cartier.Original.sectionsInput",
+    "GLC1.ProjectiveLine.Cartier.Original.sectionsTotal",
+    "GLC1.ProjectiveLine.Cartier.Original.sections_square",
+    "GLC1.ProjectiveLine.Cartier.Original.signedChain",
+    "GLC1.ProjectiveLine.Cartier.Original.chain_square",
+    "GLC1.ProjectiveLine.Cartier.Original.directPoint",
+    "GLC1.ProjectiveLine.Cartier.Original.directColimit",
+    "GLC1.ProjectiveLine.Cartier.Original.direct_value",
+    "GLC1.ProjectiveLine.Cartier.Original.direct_unit",
+    "GLC1.ProjectiveLine.Cartier.Original.sourcePoint",
+    "GLC1.ProjectiveLine.Cartier.Original.sourceColimit",
+    "GLC1.ProjectiveLine.Cartier.Original.bridge",
+    "GLC1.ProjectiveLine.Cartier.Original.bridge_unit",
+    "GLC1.ProjectiveLine.Cartier.Relative.polynomial_pushout",
+    "GLC1.ProjectiveLine.Cartier.Relative.affine_square",
+    "GLC1.ProjectiveLine.Cartier.Relative.coordinateUnit",
+    "GLC1.ProjectiveLine.Cartier.Relative.laurent",
+    "GLC1.ProjectiveLine.Cartier.Relative.laurent_C",
+    "GLC1.ProjectiveLine.Cartier.Relative.laurent_X",
+    "GLC1.ProjectiveLine.Cartier.Relative.laurent_inverse",
+    "GLC1.ProjectiveLine.Cartier.Relative.commute",
+    "GLC1.ProjectiveLine.Cartier.Relative.chart_coeff",
+    "GLC1.ProjectiveLine.Cartier.Relative.coefficients",
+    "GLC1.ProjectiveLine.Cartier.Relative.chart_coefficients",
+    "GLC1.ProjectiveLine.Cartier.Relative.common_coefficients",
+    "GLC1.ProjectiveLine.Cartier.Relative.over_base",
+    "GLC1.ProjectiveLine.Cartier.Relative.punctured_preimage",
+    "GLC1.ProjectiveLine.Cartier.Relative.preimage",
+    "GLC1.ProjectiveLine.Cartier.Relative.local_iso",
+    "GLC1.ProjectiveLine.Cartier.Relative.cover_pullback",
+    "GLC1.ProjectiveLine.Cartier.Relative.chart_cartesian",
+    "GLC1.ProjectiveLine.Cartier.Relative.base_change",
+    "GLC1.ProjectiveLine.Cartier.Relative.split",
+    "GLC1.ProjectiveLine.Cartier.Relative.split_first",
+    "GLC1.ProjectiveLine.Cartier.Relative.split_second",
+    "GLC1.ProjectiveLine.Cartier.Relative.exp_field",
+    "GLC1.ProjectiveLine.Cartier.Relative.exp_poly",
+    "GLC1.ProjectiveLine.Cartier.Relative.chart_factor",
+    "GLC1.ProjectiveLine.Cartier.Relative.absolute",
+    "GLC1.ProjectiveLine.Cartier.Relative.chart_absolute",
+    "GLC1.ProjectiveLine.Cartier.Relative.factor",
+    "GLC1.ProjectiveLine.Cartier.Relative.absolute_base",
+    "GLC1.ProjectiveLine.Cartier.Relative.twist",
+    "GLC1.ProjectiveLine.Cartier.Relative.relative",
+    "GLC1.ProjectiveLine.Cartier.Relative.identify",
+    "GLC1.ProjectiveLine.Cartier.Relative.relative_eq",
+    "GLC1.ProjectiveLine.Cartier.Relative.split_relative",
+    "GLC1.ProjectiveLine.Cartier.Relative.distinct",
+    "GLC1.ProjectiveLine.Cartier.Relative.relative_chart",
+    "GLC1.ProjectiveLine.Cartier.Relative.relative_overlap",
+    "GLC1.ProjectiveLine.Cartier.Relative.chart_zero",
+    "GLC1.ProjectiveLine.Cartier.Relative.overlap_zero",
+    "GLC1.ProjectiveLine.Cartier.Relative.formMap",
+    "GLC1.ProjectiveLine.Cartier.Relative.formMap_zero",
+    "GLC1.ProjectiveLine.Cartier.Relative.chart_function",
+    "GLC1.ProjectiveLine.Cartier.Relative.overlap_function",
+    "GLC1.ProjectiveLine.Cartier.Relative.powerPair",
+    "GLC1.ProjectiveLine.Cartier.Relative.powerMiddle",
+    "GLC1.ProjectiveLine.Cartier.Relative.square_zero",
+    "GLC1.ProjectiveLine.Cartier.Relative.square_one",
+    "GLC1.ProjectiveLine.Cartier.Relative.pullChain",
+    "GLC1.ProjectiveLine.Cartier.Relative.ordinaryTwo",
+    "GLC1.ProjectiveLine.Cartier.Relative.ordinary_zero",
+    "GLC1.ProjectiveLine.Cartier.Relative.inverseTwo",
+    "GLC1.ProjectiveLine.Cartier.Relative.inverse_dlog",
+    "GLC1.ProjectiveLine.Cartier.Relative.inverse_residue",
+    "GLC1.ProjectiveLine.Cartier.Relative.inverse_eq",
+    "GLC1.ProjectiveLine.Cartier.Relative.inverse_residue_all",
+    "GLC1.ProjectiveLine.Cartier.Relative.preserves_constants",
+    "GLC1.ProjectiveLine.Cartier.Relative.signed_chart",
+    "GLC1.ProjectiveLine.Cartier.Relative.signedMap",
+    "GLC1.ProjectiveLine.Cartier.Relative.last_zero",
+    "GLC1.ProjectiveLine.Cartier.Relative.onSections",
+    "GLC1.ProjectiveLine.Cartier.Relative.section_square",
+    "GLC1.ProjectiveLine.Cartier.Relative.section_last_zero",
+    "GLC1.ProjectiveLine.Rigid.atZero",
+    "GLC1.ProjectiveLine.Rigid.atZero_apply",
+    "GLC1.ProjectiveLine.Rigid.augment",
+    "GLC1.ProjectiveLine.Rigid.Based",
+    "GLC1.ProjectiveLine.Rigid.normalized",
+    "GLC1.ProjectiveLine.Rigid.liftFunction",
+    "GLC1.ProjectiveLine.Rigid.lift_function",
+    "GLC1.ProjectiveLine.Rigid.lift_based",
+    "GLC1.ProjectiveLine.Rigid.pole",
+    "GLC1.ProjectiveLine.Rigid.pole_apply",
+    "GLC1.ProjectiveLine.Rigid.trace_pole",
+    "GLC1.ProjectiveLine.Rigid.regular",
+    "GLC1.ProjectiveLine.Rigid.liftForm",
+    "GLC1.ProjectiveLine.Rigid.lift_form",
+    "GLC1.ProjectiveLine.Rigid.hOne",
+    "GLC1.ProjectiveLine.Rigid.hTwo",
+    "GLC1.ProjectiveLine.Rigid.trace_boundary",
+    "GLC1.ProjectiveLine.Rigid.diagonal_difference",
+    "GLC1.ProjectiveLine.Rigid.level_zero",
+    "GLC1.ProjectiveLine.Rigid.level_one",
+    "GLC1.ProjectiveLine.Rigid.level_two",
+    "GLC1.ProjectiveLine.Rigid.side_conditions",
+    "GLC1.ProjectiveLine.Rigid.lower",
+    "GLC1.ProjectiveLine.Rigid.contraction",
+    "GLC1.ProjectiveLine.Rigid.retract",
+    "GLC1.ProjectiveLine.Rigid.equivalence",
+    "GLC1.ProjectiveLine.Rigid.nullModule",
+    "GLC1.ProjectiveLine.Rigid.modes",
+    "GLC1.ProjectiveLine.Rigid.project",
+    "GLC1.ProjectiveLine.Rigid.includeModes",
+    "GLC1.ProjectiveLine.Rigid.section_retract",
+    "GLC1.ProjectiveLine.Rigid.full",
+    "GLC1.ProjectiveLine.Rigid.based",
+    "GLC1.ProjectiveLine.Rigid.topLine",
+    "GLC1.ProjectiveLine.Rigid.traceMap",
+    "GLC1.ProjectiveLine.Rigid.poleMap",
+    "GLC1.ProjectiveLine.Rigid.pole_retract",
+    "GLC1.ProjectiveLine.Rigid.basedOne",
+    "GLC1.ProjectiveLine.Rigid.reduced",
+    "GLC1.ProjectiveLine.Rigid.point",
+    "GLC1.ProjectiveLine.Rigid.evaluation",
+    "GLC1.ProjectiveLine.Rigid.constants",
+    "GLC1.ProjectiveLine.Rigid.evaluation_split",
+    "GLC1.ProjectiveLine.Rigid.forgetFrame",
+    "GLC1.ProjectiveLine.Rigid.evaluation_zero",
+    "GLC1.ProjectiveLine.Rigid.liftBased",
+    "GLC1.ProjectiveLine.Rigid.kernelLimit",
+    "GLC1.ProjectiveLine.Rigid.line_d",
+    "GLC1.ProjectiveLine.Rigid.readLine",
+    "GLC1.ProjectiveLine.Rigid.coefficients",
+    "GLC1.ProjectiveLine.Rigid.separateShifts",
+    "GLC1.ProjectiveLine.Rigid.move",
+    "GLC1.ProjectiveLine.Rigid.testIso",
+    "GLC1.ProjectiveLine.Rigid.off_line",
+    "GLC1.ProjectiveLine.Rigid.vanishes",
+    "GLC1.ProjectiveLine.Rigid.survives",
+    "GLC1.ProjectiveLine.Rigid.ordinary",
+    "GLC1.ProjectiveLine.Rigid.obstruction",
+    "GLC1.ProjectiveLine.Rigid.shifted",
+    "GLC1.ProjectiveLine.Rigid.lastCycles",
+    "GLC1.ProjectiveLine.Rigid.classOf",
+    "GLC1.ProjectiveLine.Rigid.read_class",
+    "GLC1.ProjectiveLine.Rigid.shiftedClass",
+    "GLC1.ProjectiveLine.Rigid.read_shifted",
+    "GLC1.ProjectiveLine.Rigid.witness",
+    "GLC1.ProjectiveLine.Rigid.witness_ne",
+    "GLC1.ProjectiveLine.Rigid.euler_square",
+    "GLC1.ProjectiveLine.Rigid.function",
+    "GLC1.ProjectiveLine.Rigid.form",
+    "GLC1.ProjectiveLine.Rigid.laurent",
+    "GLC1.ProjectiveLine.Rigid.logForm",
+    "GLC1.ProjectiveLine.Rigid.function_read",
+    "GLC1.ProjectiveLine.Rigid.form_read",
+    "GLC1.ProjectiveLine.Rigid.laurent_read",
+    "GLC1.ProjectiveLine.Rigid.log_read",
+    "GLC1.ProjectiveLine.Rigid.overlap_square",
+    "GLC1.ProjectiveLine.Rigid.origin",
+    "GLC1.ProjectiveLine.Rigid.log_dlog",
+    "GLC1.ProjectiveLine.Rigid.pair",
+    "GLC1.ProjectiveLine.Rigid.forms",
+    "GLC1.ProjectiveLine.Rigid.middle",
+    "GLC1.ProjectiveLine.Rigid.pull_zero",
+    "GLC1.ProjectiveLine.Rigid.functions_square",
+    "GLC1.ProjectiveLine.Rigid.forms_square",
+    "GLC1.ProjectiveLine.Rigid.chart_square",
+    "GLC1.ProjectiveLine.Rigid.first_square",
+    "GLC1.ProjectiveLine.Rigid.second_square",
+    "GLC1.ProjectiveLine.Rigid.squareMap",
+    "GLC1.ProjectiveLine.Rigid.square_eval",
+    "GLC1.ProjectiveLine.Rigid.squareBased",
+    "GLC1.ProjectiveLine.Rigid.square_forget",
+    "GLC1.ProjectiveLine.Rigid.action",
+    "GLC1.ProjectiveLine.Rigid.class_natural",
+    "GLC1.ProjectiveLine.Rigid.last_map",
+    "GLC1.ProjectiveLine.Rigid.shift_class_natural",
+    "GLC1.ProjectiveLine.Rigid.shifted_natural",
+    "GLC1.ProjectiveLine.Rigid.scale",
+    "GLC1.ProjectiveLine.Rigid.scale_test",
+    "GLC1.ProjectiveLine.RegularDR.germ",
+    "GLC1.ProjectiveLine.RegularDR.germ_base",
+    "GLC1.ProjectiveLine.RegularDR.quotient_rule",
+    "GLC1.ProjectiveLine.RegularDR.differentiate",
+    "GLC1.ProjectiveLine.RegularDR.read_germ",
+    "GLC1.ProjectiveLine.RegularDR.affine",
+    "GLC1.ProjectiveLine.RegularDR.on_numerator",
+    "GLC1.ProjectiveLine.RegularDR.scalar_rule",
+    "GLC1.ProjectiveLine.RegularDR.equation",
+    "GLC1.ProjectiveLine.RegularDR.FirstOrder",
+    "GLC1.ProjectiveLine.RegularDR.affine_order",
+    "GLC1.ProjectiveLine.RegularDR.transfer",
+    "GLC1.ProjectiveLine.RegularDR.direct_order",
+    "GLC1.ProjectiveLine.RegularDR.numerator_square",
+    "GLC1.ProjectiveLine.RegularDR.chartDer",
+    "GLC1.ProjectiveLine.RegularDR.logDer",
+    "GLC1.ProjectiveLine.RegularDR.onChart",
+    "GLC1.ProjectiveLine.RegularDR.onCommon",
+    "GLC1.ProjectiveLine.RegularDR.onChart_res",
+    "GLC1.ProjectiveLine.RegularDR.derivative",
+    "GLC1.ProjectiveLine.RegularDR.derivative_chart",
+    "GLC1.ProjectiveLine.RegularDR.derivative_res",
+    "GLC1.ProjectiveLine.RegularDR.readPair",
+    "GLC1.ProjectiveLine.RegularDR.readEdge",
+    "GLC1.ProjectiveLine.RegularDR.read_square",
+    "GLC1.ProjectiveLine.RegularDR.read_proj",
+    "GLC1.ProjectiveLine.RegularDR.differentiatePair",
+    "GLC1.ProjectiveLine.RegularDR.derivative_at",
+    "GLC1.ProjectiveLine.RegularDR.derivative_square",
+    "GLC1.ProjectiveLine.RegularDR.chart_comparison",
+    "GLC1.ProjectiveLine.RegularDR.edge_comparison",
+    "GLC1.ProjectiveLine.RegularDR.differential",
+    "GLC1.ProjectiveLine.RegularDR.original",
+    "GLC1.ProjectiveLine.RegularDR.replacement",
+    "GLC1.ProjectiveLine.RegularDR.augment",
+    "GLC1.ProjectiveLine.RegularDR.rows_exact",
+    "GLC1.ProjectiveLine.RegularDR.augment_quasi",
+    "GLC1.ProjectiveLine.RegularDR.chart_below",
+    "GLC1.ProjectiveLine.RegularDR.replacement_good",
+    "GLC1.ProjectiveLine.RegularDR.bound",
+    "GLC1.ProjectiveLine.RegularDR.first",
+    "GLC1.ProjectiveLine.RegularDR.middle",
+    "GLC1.ProjectiveLine.RegularDR.last",
+    "GLC1.ProjectiveLine.RegularDR.first_map",
+    "GLC1.ProjectiveLine.RegularDR.last_map",
+    "GLC1.ProjectiveLine.RegularDR.shortIso",
+    "GLC1.ProjectiveLine.RegularDR.signedChain",
+    "GLC1.ProjectiveLine.RegularDR.injectiveComparison",
+    "GLC1.ProjectiveLine.RegularDR.evaluatedCocone",
+    "GLC1.ProjectiveLine.RegularDR.evaluatedColimit",
+    "GLC1.ProjectiveLine.RegularDR.signedCocone",
+    "GLC1.ProjectiveLine.RegularDR.signed_value",
+    "GLC1.ProjectiveLine.RegularDR.signedColimit",
+    "GLC1.ProjectiveLine.RegularDR.signed_unit",
+    "GLC1.ProjectiveLine.RegularDR.hasRGamma",
+    "GLC1.ProjectiveLine.RegularDR.canonical",
+    "GLC1.ProjectiveLine.RegularDR.canonical_unit",
+    "GLC1.ProjectiveLine.RegularDR.globalSections",
+    "GLC1.ProjectiveLine.RegularDR.transport",
+    "GLC1.ProjectiveLine.RegularDR.contract",
+    "GLC1.ProjectiveLine.RegularDR.eval_component",
+    "GLC1.ProjectiveLine.RegularDR.trace_component",
+    "GLC1.ProjectiveLine.RegularDR.readout",
+    "GLC1.ProjectiveLine.RegularDR.read_at_zero",
+    "GLC1.ProjectiveLine.RegularDR.read_residue",
+    "GLC1.ProjectiveLine.RegularDR.pointProjection",
+    "GLC1.ProjectiveLine.RegularDR.projected_unit",
+    "GLC1.ProjectiveLine.RegularDR.modes_zero",
+    "GLC1.ProjectiveLine.RegularDR.readModes",
+    "GLC1.ProjectiveLine.RegularDR.group",
+    "GLC1.ProjectiveLine.RegularDR.compareGroup",
+    "GLC1.ProjectiveLine.RegularDR.readGroup",
+    "GLC1.ProjectiveLine.RegularDR.evaluation",
+    "GLC1.ProjectiveLine.RegularDR.residue",
+    "GLC1.ProjectiveLine.RegularDR.other_degrees",
+    "GLC1.ProjectiveLine.RegularDR.fromCycles",
+    "GLC1.ProjectiveLine.RegularDR.read_cycle",
+    "GLC1.ProjectiveLine.RegularDR.evaluation_cycle",
+    "GLC1.ProjectiveLine.RegularDR.terminalCycles",
+    "GLC1.ProjectiveLine.RegularDR.classOf",
+    "GLC1.ProjectiveLine.RegularDR.read_class",
+    "GLC1.ProjectiveLine.RegularDR.residue_class",
+    "GLC1.ProjectiveLine.RegularDR.logarithm",
+    "GLC1.ProjectiveLine.RegularDR.residue_logarithm",
+    "GLC1.ProjectiveLine.RegularDR.logarithm_ne",
+    "GLC1.ProjectiveLine.RegularDR.restrict_pair",
+    "GLC1.ProjectiveLine.RegularDR.chartValues",
+    "GLC1.ProjectiveLine.RegularDR.unit_pair",
+    "GLC1.ProjectiveLine.RegularDR.unit_origin",
+    "GLC1.ProjectiveLine.RegularDR.resolvedLog",
+    "GLC1.ProjectiveLine.RegularDR.resolved_log",
+    "GLC1.ProjectiveLine.RegularDR.resolved_trace",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",

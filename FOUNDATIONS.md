@@ -1776,8 +1776,8 @@ coefficient of X⁻¹ in the dX frame. The F₃ tests check trace one for
 dX/X and the signed pair (1, −1) at z = −3.
 
 These are additive isomorphisms for individual sheaf cohomology groups.
-A comparison of complexes representing derived global sections and a
-calculation of de Rham hypercohomology remain separate steps.
+The bounded resolution below uses the same vanishing criterion for
+the two terms of the ordinary pushed complex in characteristic p.
 
 ### Differential line on the two charts
 
@@ -2004,8 +2004,262 @@ is a k-linear isomorphism of short complexes to `DeRham.total`.
 It uses the [fixed inverse-image opens](GLCProjectiveCartierTotalPower.lean),
 the signed derivatives in dX and −dY, and surjectivity of the function
 difference to check the derivative on all overlap sections.
-These computations are for the specified Čech cover. A comparison with
-derived global hypercohomology would require a separate argument.
+
+### Acyclic replacement of the ordinary pushed complex
+
+For this characteristic-p model, `Cartier.Augmentation.pushed` uses the
+underlying abelian sheaves of the two ordinary direct images, with
+`Global.pushD` in degrees 0 and 1. On a space covered by U and V, write
+F[U](W) = F(W ∩ U). The [two-open row](GLCProjectiveAugmentRow.lean) is
+
+```
+0 → F → F[U] ⊕ F[V] → F[U ∩ V] → 0.
+```
+
+[Unique gluing and local lifts](GLCProjectiveAugmentExact.lean) prove
+exactness for any abelian sheaf. The map induced by the differential
+between the two rows gives an [augmented bicomplex](GLCProjectiveAugmentBicomplex.lean).
+The inner index starts at 0 for the augmentation. Dropping this column
+and starting the chart index at 0 gives the explicit
+[signed total](GLCProjectiveAugmentTotal.lean) in degrees 0, 1 and 2.
+Its middle term lists overlap functions before chart forms.
+
+The [augmentation](GLCProjectiveAugmentResolution.lean) sends a function
+to its two restrictions and a form to the pair (0, restrictions).
+Writing A and B for the overlap sheaves and v for their differential,
+the quotient complex is A → A ⊕ B → B, with arrows x ↦ (x, vx)
+and (x, y) ↦ y − vx. Its [splitting](GLCProjectiveAugmentAcyclic.lean)
+makes it acyclic. The homology sequence proves `comparison_quasiIso`,
+giving [`derivedIso`](GLCProjectiveAugmentPushed.lean) in the derived
+category of abelian sheaves before taking global sections.
+
+Both [pushed terms](GLCProjectiveAugmentCharts.lean) satisfy the
+two-open difference criterion inside each chart. This uses preservation
+of the chart opens by the power map, the actual trivializations of
+twists 0 and −2, and the partial fractions proof above.
+`resolved_acyclic` gives vanishing of positive `Sheaf.H` for each
+term of the replacement. [Evaluation at the terminal open](GLCProjectiveAugmentGlobal.lean)
+gives isomorphisms of ℤ-indexed additive cochain complexes to the
+earlier pushed Čech total and to the signed Čech–de Rham model.
+The [F₃ check](GLCProjectiveAugmentSign.lean) transports (X, 0) back
+to the evaluated replacement, applies its last differential and reads
+−1 in the dX frame, distinct from 0 and 1.
+
+### Pointwise RΓ on the signed two-chart model
+
+Let Q denote localization of ℤ-indexed cochain complexes at
+quasi-isomorphisms, in each of the categories of abelian sheaves and
+abelian groups. At a complex K we use the pointwise left Kan extension
+of degreewise Γ followed by Q along the source localization Q. Its
+diagram has objects (A, t) for all complexes A and derived arrows
+t : Q(A) → Q(K). A chain map A → B must commute with the given arrows
+after localization. The diagram sends (A, t) to Q(ΓA). This uses
+[Mathlib's pointwise definition](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/CategoryTheory/Functor/KanExtension/Pointwise.lean)
+in the standard localization universes.
+
+* [`RGamma.preserves`](GLCProjectiveRGammaPreserves.lean) proves that
+  Γ preserves quasi-isomorphisms between bounded-below complexes of
+  Γ-acyclic abelian sheaves. The lower bounds may differ.
+  [Dimension shifting](GLCProjectiveRGammaShift.lean) on consecutive
+  cycles starts below the bound. It gives vanishing of positive
+  `Sheaf.H` for each cycle of an exact complex with Γ-acyclic terms.
+  The cycle sequences then stay exact on sections. Apply this to the
+  [mapping cone](GLCProjectiveRGammaCone.lean), whose terms are split
+  extensions and whose formation commutes with additive functors.
+* In an abelian category with enough injectives, a complex L strictly
+  zero below degree zero admits an explicit quasi-isomorphism L → I
+  with I nonnegative and termwise injective. Each
+  [step](GLCProjectiveRGammaStage.lean) embeds the cokernel of the
+  preceding cone differential into an injective Iⁿ. With cone terms
+  Lⁿ ⊕ Iⁿ⁻¹, the resulting differential has components −d and the
+  quotient map followed by that embedding.
+  [Checking the signs](GLCProjectiveRGammaAlign.lean) identifies this
+  recursion with the actual mapping cone, including degree −1.
+  [`unit_quasi`](GLCProjectiveRGammaReplacement.lean) proves exactness
+  of the cone and the required quasi-isomorphism.
+* Every map from an arbitrary exact complex into I is
+  [null-homotopic](GLCProjectiveRGammaNull.lean). Thus a
+  quasi-isomorphism out of I splits in the homotopy category.
+  [Calculus of fractions](GLCProjectiveRGammaLocal.lean) gives a chain
+  representative, unique up to homotopy, for any derived arrow into Q(I).
+  Given a quasi-isomorphism K → I these lifts define a
+  [colimit cocone](GLCProjectiveRGammaPointwise.lean) with point Q(ΓI).
+  Every competing cocone factors uniquely via its leg at
+  (I, Q(I) → Q(K)), using the inverse of Q(K) → Q(I).
+* For a quasi-isomorphism K → L with L nonnegative and termwise
+  Γ-acyclic, [`computeUniversal`](GLCProjectiveRGammaCompute.lean)
+  transports the colimit to Q(ΓL). Its leg over the identity is the
+  image of the given map. The proof uses the actual injective
+  replacement of L and the preceding preservation theorem.
+
+On the characteristic-p projective-line model K is the ordinary
+pushed two-term complex and L is the checked Čech replacement.
+[`signedColimit`](GLCProjectiveRGammaProjective.lean) gives the
+pointwise RΓ value as the image of the signed Čech–de Rham complex in
+the derived category of abelian groups. `signed_unit` identifies the
+unit with the augmentation on sections followed by the signed chain
+comparison. `canonical_unit` verifies compatibility with every other
+colimit of this diagram. The F₃ tests check the universal comparison
+and the constant coefficient 2 of the boundary of (X, 0).
+
+Here the input is the ordinary pushed complex. The pointwise theorem
+allows unbounded A in its diagram and constructs values for inputs with
+the specified nonnegative replacements. It leaves the construction of
+a total right-derived functor on all unbounded inputs open.
+
+### From the source de Rham complex to its power-map image
+
+Fix a field k of characteristic p > 0. Let f be the coefficient-preserving
+power map of the glued two-chart line. All derived comparisons here are on
+underlying abelian sheaves. The charts use the signed infinity frame.
+
+* [Original.differential](GLCProjectiveSourceForms.lean) is the additive
+  derivative on the source sheaves. On each target open W, its value on
+  f⁻¹W agrees with the ordinary pushed differential by `Global.pushD_app`.
+  The source augmentation uses the actual inverse images of the two chart
+  opens. Its terms are Γ-acyclic by the two-open lifting criterion applied
+  to the original twist 0 and signed twist −2, using the verified equalities
+  of the inverse images with the charts.
+* [Original.compare_square](GLCProjectiveSourceSquare.lean) compares the
+  two augmentations by chain isomorphisms on abelian sheaves. For any
+  continuous map the open cuts agree by inverse image of intersections.
+  The two biproduct comparisons preserve the alternating difference and
+  the negative overlap differential. On taking sections, f⁻¹⊤ = ⊤ gives
+  [Original.chain_square](GLCProjectiveSourceCompare.lean).
+* [Original.homeo](GLCProjectiveSourceSpace.lean) proves f is a
+  homeomorphism of underlying spaces. On each polynomial chart expansion
+  is injective and every qᵖ lies in its image by applying Frobenius to the
+  coefficients of q before expansion. The spectrum criterion
+  [PrimeSpectrum.isHomeomorph_comap](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/RingTheory/Spectrum/Prime/Homeomorph.lean)
+  applies even over imperfect k. Chart coverage and the preimage
+  equalities give the assertion on the whole line. Consequently direct
+  image of abelian sheaves is an [equivalence](GLCProjectiveSourcePush.lean)
+  and preserves quasi-isomorphisms. This argument uses more than finiteness.
+* [Original.directColimit](GLCProjectiveSourcePoint.lean) computes
+  pointwise Rf_* at the source complex by the ordinary pushed complex.
+  `direct_unit` is the localized chain isomorphism. Independently,
+  `sourceColimit` computes pointwise RΓ by the source Čech resolution.
+  `bridge` identifies its value with pointwise RΓ of the ordinary pushed
+  complex, and `bridge_unit` proves the square with the two comparison
+  maps commutes. Over F₃ the source resolution sends the overlap X with
+  zero chart forms to −dX, with coefficient 2.
+
+These are pointwise calculations. They require no identification of f
+with absolute Frobenius or with a scheme isomorphism. They do not construct
+a total derived functor on all unbounded complexes or assert such exactness
+for arbitrary finite morphisms.
+
+### Relative Frobenius and residue on the split line
+
+Write Z for the glued line, S for Spec k, b for the structure map and
+φ for a field endomorphism. The pinned scheme library has pullbacks but
+no dedicated relative Frobenius interface. The calculation uses the
+actual scheme pullback Z ×_{S,Spec φ} S.
+
+* On k[X], apply φ to coefficients and keep X fixed.
+  [Polynomial evaluation](GLCProjectiveRelativeChart.lean) exhibits the
+  ring pushout, so the affine square is cartesian. The Laurent map fixes
+  X and X⁻¹ and commutes with both restrictions. This gives a
+  [glued coefficient map](GLCProjectiveRelativeGlue.lean) c : Z → Z
+  over Spec φ, with the original two charts as inverse images.
+* [Relative.base_change](GLCProjectiveRelativeTwist.lean) proves that
+  (c, b) identifies Z with the pullback. Its proof checks the comparison
+  isomorphism on the pulled-back open cover by
+  [pasting the chart squares](GLCProjectiveRelativeCover.lean).
+* For characteristic p > 0 take φ(a) = aᵖ. Glue absolute Frobenius
+  by its polynomial chart maps q ↦ qᵖ. The relative map is the unique
+  lift of absolute Frobenius and b into the twist.
+  [Relative.split_relative](GLCProjectiveRelativePower.lean) identifies
+  it with `Global.power`, which sends X to Xᵖ and fixes coefficients.
+  The regression over the imperfect field 𝔽₃(T) distinguishes these
+  scheme maps using T³ ≠ T.
+* The [Kähler pullbacks](GLCProjectiveRelativeForms.lean) vanish on
+  both affine charts and the Laurent intersection. The ordinary map
+  [Relative.pullChain](GLCProjectiveRelativeResidue.lean) uses the
+  substitution on functions and these vanishing maps on forms, with
+  the signed total differential δω − df. Its degree-two map is zero.
+  The Cartier inverse from the twist −2 Čech quotient to the degree-two
+  quotient uses the overlap map in the dX/X frame. It respects the
+  chart differences and agrees on the quotient with the canonical
+  identification given by `DeRham.range_dOne`. In particular the
+  two images of dX/X have residues 0 and 1 respectively.
+* [Relative.onSections](GLCProjectiveRelativeCompare.lean) transports
+  the ordinary chain map along the two checked section isomorphisms
+  for the pointwise RΓ representatives. This calculation is on those
+  chain models. It does not assert naturality of a derived functor on
+  arbitrary schemes.
+
+### Rigidification at zero and the shifted coefficient test
+
+Over a characteristic-zero field k, use the [signed Čech–de Rham
+complex](GLCProjectiveLineDeRham.lean) on the given two charts. The
+linear identities below work over any field.
+
+* [Rigid.full](GLCProjectiveRigidModel.lean) retracts the complex onto
+  k in degrees 0 and 2, using evaluation at X = 0 and residue. The
+  inclusion uses diagonal constants and dX/X. The [normalized
+  lifts](GLCProjectiveRigidSplit.lean) invert the function difference
+  with zero value at the origin and the form difference after removing
+  the residue. For the signed differential δω − df, the homotopy sends
+  (f, ω) to the function lift of f and η to (0, form lift of η).
+  [The three identities and side conditions](GLCProjectiveRigidContract.lean)
+  give id − inclusion ∘ projection = dh + hd, h² = 0, projection ∘ h = 0
+  and h ∘ inclusion = 0.
+* [Evaluation splits](GLCProjectiveRigidKernel.lean). Its strict kernel
+  K [retracts](GLCProjectiveRigidBased.lean) onto the residue line in
+  degree 2. A square-zero coefficient line in degree m contributes a
+  shift [−m]. Including the tangent shift [1], the [linear test](GLCProjectiveRigidShift.lean)
+  K[1−m] has k in degree 1+m and vanishes in every other degree.
+  For m = 0 this gives H⁰ = 0 and H¹ = k. For m = −1 it gives H⁰ = k
+  and H¹ = 0. The [actual class](GLCProjectiveRigidWitness.lean) of dX/X
+  maps to 1 under this H⁰ identification.
+* [Squaring](GLCProjectiveRigidSquare.lean) uses the chart and Laurent
+  substitutions of `Cartier.Global.power k 2`. The chart form coefficient
+  transforms as 2X f(X²) in each local variable, with the −dY frame at
+  infinity. The [chain map](GLCProjectiveRigidPull.lean) preserves the
+  augmentation and its [shifted action](GLCProjectiveRigidScale.lean)
+  doubles the residue generator, tested over ℚ.
+
+These groups are computed on the specified Čech total complex. A
+deformation interpretation for rigidified local systems would require
+a separate tangent-complex comparison with this based model.
+
+### Pointwise derived sections of the ordinary signed complex
+
+[RegularDR.original](GLCProjectiveZeroResolution.lean) is the two-term
+complex of underlying abelian sheaves on the split two-chart line. The
+construction works in characteristic zero and in fact over any field.
+It uses no Frobenius morphism or choice of prime.
+
+* The functions and forms are the glued regular modules in the
+  existing presentations of twists 0 and −2. In the frames dX and −dY
+  the Kähler derivatives are the two signed polynomial derivatives.
+  The overlap uses dX/X, with −dY/Y = dX/X. At each prime the
+  [quotient rule](GLCProjectiveZeroFraction.lean) differentiates b/s
+  as (s db − b ds)/s². For [first-order operators](GLCProjectiveZeroOrder.lean),
+  knowledge of the overlap square on sx and s²x determines it on x
+  when s is invertible. This [numerator test](GLCProjectiveZeroCovariance.lean)
+  proves [compatibility](GLCProjectiveZeroChart.lean) on arbitrary opens.
+  The [glued derivative](GLCProjectiveZeroGlued.lean) respects restriction.
+* The exact two-open rows give a quasi-isomorphic replacement in degrees
+  0 through 2. The twist lifting results on each chart also apply below
+  their intersection, so all three terms are Γ-acyclic. The
+  [section isomorphism](GLCProjectiveZeroSigned.lean) reads the second
+  differential as δω − df. [RegularDR.signedColimit](GLCProjectiveZeroPoint.lean)
+  computes the pointwise right-derived value on the original complex,
+  represented by the signed Čech complex after forgetting k-scalars.
+  Its canonical comparison leg is the localization of the augmentation
+  on sections followed by that isomorphism.
+* [Transporting the contraction](GLCProjectiveZeroTransport.lean) gives
+  [cohomology](GLCProjectiveZeroGroups.lean) k in degrees 0 and 2 as
+  additive groups and zero elsewhere. The [unit](GLCProjectiveZeroUnit.lean)
+  reads a global function at the origin of the zero chart. The
+  [class of dX/X](GLCProjectiveZeroClasses.lean) has residue 1 in the
+  pointwise object, with a nonzero regression over ℚ.
+
+This computation concerns the specified complex on this model. It
+provides neither a general unbounded derived functor nor a comparison
+with the tangent complex of a moduli stack.
 
 ### Logarithmic class of a twist
 
