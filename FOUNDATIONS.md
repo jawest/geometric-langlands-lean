@@ -2674,6 +2674,52 @@ No dependency or toolchain upgrade is required for the former.
    results above hold for every family in the stated universe without
    further replacement hypotheses. These are ordinary localization
    statements for this algebra.
+
+   The [degree-two self-map](GLCSpectralFirstCell.lean) s : P → P[2]
+   drops coefficient zero of the augmentation resolution P. It is
+   surjective with kernel the first free cell A. Its [signed cone](GLCSpectralPeriodCone.lean)
+   deformation retracts onto A[1]. In coordinates (y,x) ∈ P[2] ⊕ P[1],
+   the differential is (dy + sx, −dx), the projection is x₀ + εy₀,
+   and the homotopy is (0,ty), where t inserts a leading zero.
+
+   The [degree-zero fractions](GLCSpectralPeriodic.lean) of a target X
+   form the direct limit of homotopy classes [P,X[2n]] under
+   precomposition by s with the corresponding shift. This set-valued
+   functor inverts quasi-isomorphisms and s. Its value on the
+   [augmentation](GLCSpectralPeriodValue.lean) is equivalent to k,
+   and its values on [free shifts and the cone](GLCSpectralPeriodicFree.lean)
+   are singletons. In the [ordinary localization](GLCSpectralPeriodLocalization.lean)
+   at quasi-isomorphisms and this one arrow s, the augmentation becomes
+   isomorphic to its two-degree shift. Its identity remains distinct from
+   the image of the zero map, and it is nonisomorphic to the cone and to
+   every free shift.
+
+   A [signed cone contraction](GLCSpectralConeInverse.lean) gives a
+   strict inverse up to dg homotopy by taking its lower-left block.
+   With K-projective endpoints an acyclic cone suffices.
+   [Cone realizations](GLCSpectralExact.lean) are functors to a
+   pretriangulated category that invert quasi-isomorphisms, have natural
+   shift comparisons, and take each signed cone diagram with its actual
+   boundary to a distinguished triangle. Postcomposition by a Mathlib
+   triangulated functor preserves these conditions.
+
+   For such realizations, inverting s is equivalent to killing A,
+   equivalently all its shifts. [Finite constructions](GLCSpectralFiniteCells.lean)
+   start with A and close under shifts, signed cones and retracts in
+   the quasi-isomorphism localization. This includes finite filtrations
+   by finite batches of the cells above. [Factorization](GLCSpectralCellInversion.lean)
+   through the ordinary period localization is equivalent, for these
+   realizations, to killing all finite constructions and to inverting
+   all maps whose cones have finite constructions.
+
+   [Degree −1 cohomology](GLCSpectralPeriodObstruction.lean) shows
+   the ordinary period localization itself cannot preserve the cone
+   triangle of s. It inverts s between two objects with vanishing H⁻¹,
+   while ε on A and 1 on A[1] survive. In contrast, [ordinary localization
+   at quasi-isomorphisms and all finite-construction cone maps](GLCSpectralCellLocalization.lean)
+   kills these finite constructions. The canonical comparison from the
+   period localization is not faithful. No triangulation of the latter
+   construction or identification with a Verdier quotient is claimed.
 4. **Test external code before merging.** DerivedAlgGeo is the first
    candidate for replacing overlapping DG machinery; compare on the same
    complexes and require agreement on identities, composition and signed

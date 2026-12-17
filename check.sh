@@ -167,6 +167,8 @@ import GLCSpectralDerivedTest
 import GLCSpectralContrast
 import GLCSpectralCompactTest
 import GLCSpectralReplacement
+import GLCSpectralPeriodLocalization
+import GLCSpectralCellLocalization
 import GLCAffineCartierSheaf
 import GLCAffineCartierIntersection
 import GLCAffineCartierOpenUnit
@@ -3071,6 +3073,148 @@ set_option warningAsError true
 #print axioms GLCSpectral.replacement_source
 #print axioms GLCSpectral.localizedSum
 #print axioms GLCSpectral.compact_all
+#print axioms GLCSpectral.periodMap
+#print axioms GLCSpectral.period_represents
+#print axioms GLCSpectral.firstIn
+#print axioms GLCSpectral.firstIn_apply
+#print axioms GLCSpectral.firstIn_injective
+#print axioms GLCSpectral.step_first
+#print axioms GLCSpectral.first_of_step_zero
+#print axioms GLCSpectral.first_kernel
+#print axioms GLCSpectral.first_factor
+#print axioms GLCSpectral.insertZero
+#print axioms GLCSpectral.insert_degree
+#print axioms GLCSpectral.insert_eps
+#print axioms GLCSpectral.step_insert
+#print axioms GLCSpectral.insert_step
+#print axioms GLCSpectral.period_surjective
+#print axioms GLCSpectral.insert_defect
+#print axioms GLCSpectral.periodCone
+#print axioms GLCSpectral.firstShift
+#print axioms GLCSpectral.period_d
+#print axioms GLCSpectral.period_act
+#print axioms GLCSpectral.firstShift_act
+#print axioms GLCSpectral.firstShift_d
+#print axioms GLCSpectral.kernelLeg
+#print axioms GLCSpectral.kernelRead
+#print axioms GLCSpectral.kernelRead_apply
+#print axioms GLCSpectral.kernel_retract
+#print axioms GLCSpectral.periodHomotopy
+#print axioms GLCSpectral.period_ht
+#print axioms GLCSpectral.period_deformation
+#print axioms GLCSpectral.kernelLeg_qis
+#print axioms GLCSpectral.periodConeIso
+#print axioms GLCSpectral.evenProbe
+#print axioms GLCSpectral.advanceRep
+#print axioms GLCSpectral.advance
+#print axioms GLCSpectral.probeMap
+#print axioms GLCSpectral.advance_natural
+#print axioms GLCSpectral.fractionRel
+#print axioms GLCSpectral.fractions
+#print axioms GLCSpectral.fraction
+#print axioms GLCSpectral.fraction_next
+#print axioms GLCSpectral.fractionLift
+#print axioms GLCSpectral.fraction_ext
+#print axioms GLCSpectral.fractionMap
+#print axioms GLCSpectral.fractionMap_apply
+#print axioms GLCSpectral.periodic
+#print axioms GLCSpectral.periodic_bijective
+#print axioms GLCSpectral.periodic_inverts
+#print axioms GLCSpectral.probe_point_degree
+#print axioms GLCSpectral.pointProbeRep
+#print axioms GLCSpectral.pointProbe
+#print axioms GLCSpectral.point_advance
+#print axioms GLCSpectral.readFraction
+#print axioms GLCSpectral.fraction_point_zero
+#print axioms GLCSpectral.periodicPoint
+#print axioms GLCSpectral.period_coefficient
+#print axioms GLCSpectral.period_probe
+#print axioms GLCSpectral.periodic_period
+#print axioms GLCSpectral.epsStrip
+#print axioms GLCSpectral.epsStrip_law
+#print axioms GLCSpectral.epsStrip_degree
+#print axioms GLCSpectral.sourceStrip
+#print axioms GLCSpectral.sourceStrip_law
+#print axioms GLCSpectral.sourceStrip_degree
+#print axioms GLCSpectral.SplitAction
+#print axioms GLCSpectral.regularSplit
+#print axioms GLCSpectral.translatedSplit
+#print axioms GLCSpectral.zeroProbeRep
+#print axioms GLCSpectral.advance_null
+#print axioms GLCSpectral.split_fractions
+#print axioms GLCSpectral.periodic_free
+#print axioms GLCSpectral.periodic_cone
+#print axioms GLCSpectral.period_not_qis
+#print axioms GLCSpectral.periodSystem
+#print axioms GLCSpectral.periodic_inverts_system
+#print axioms GLCSpectral.dgZero
+#print axioms GLCSpectral.first_unitLift
+#print axioms GLCSpectral.period_iso
+#print axioms GLCSpectral.pointPeriodIso
+#print axioms GLCSpectral.first_after_inversion
+#print axioms GLCSpectral.aug_after_inversion
+#print axioms GLCSpectral.periodTest
+#print axioms GLCSpectral.periodTestEquiv
+#print axioms GLCSpectral.point_distinct
+#print axioms GLCSpectral.period_contrast
+#print axioms GLCSpectral.point_survives
+#print axioms GLCSpectral.coneInverse
+#print axioms GLCSpectral.coneInverse_left
+#print axioms GLCSpectral.coneInverse_right
+#print axioms GLCSpectral.contractible_cone_inverse
+#print axioms GLCSpectral.acyclic_cone_inverse
+#print axioms GLCSpectral.coneBoundary
+#print axioms GLCSpectral.imageTriangle
+#print axioms GLCSpectral.ConeRealization
+#print axioms GLCSpectral.ConeRealization.post
+#print axioms GLCSpectral.cone_zero_iff
+#print axioms GLCSpectral.cone_zero
+#print axioms GLCSpectral.translate_zero_iff
+#print axioms GLCSpectral.period_iff_free
+#print axioms GLCSpectral.period_iff_shifts
+#print axioms GLCSpectral.periodSystem_iff_free
+#print axioms GLCSpectral.FiniteConstruction
+#print axioms GLCSpectral.empty_finite
+#print axioms GLCSpectral.splitCone
+#print axioms GLCSpectral.splitRight
+#print axioms GLCSpectral.splitDesc
+#print axioms GLCSpectral.splitLeft_fac
+#print axioms GLCSpectral.splitRight_fac
+#print axioms GLCSpectral.finite_sum
+#print axioms GLCSpectral.CellFiltration
+#print axioms GLCSpectral.filtration_finite
+#print axioms GLCSpectral.periodCone_finite
+#print axioms GLCSpectral.factors_iff
+#print axioms GLCSpectral.factors_unique
+#print axioms GLCSpectral.cellSystem
+#print axioms GLCSpectral.derived_retract_zero
+#print axioms GLCSpectral.finite_zero
+#print axioms GLCSpectral.filtration_retract_zero
+#print axioms GLCSpectral.period_iff_finite
+#print axioms GLCSpectral.period_iff_cellSystem
+#print axioms GLCSpectral.systems_agree
+#print axioms GLCSpectral.factors_iff_free
+#print axioms GLCSpectral.factors_iff_cells
+#print axioms GLCSpectral.minusOne
+#print axioms GLCSpectral.minusOne_qis
+#print axioms GLCSpectral.minusOne_point
+#print axioms GLCSpectral.minusOne_period
+#print axioms GLCSpectral.minusOne_system
+#print axioms GLCSpectral.minusOne_detect
+#print axioms GLCSpectral.period_detect
+#print axioms GLCSpectral.regular_survives
+#print axioms GLCSpectral.firstShift_survives
+#print axioms GLCSpectral.regular_not_zero
+#print axioms GLCSpectral.periodCone_not_zero
+#print axioms GLCSpectral.period_not_cellSystem
+#print axioms GLCSpectral.period_triangle_not_distinguished
+#print axioms GLCSpectral.period_not_exact
+#print axioms GLCSpectral.localized_zero_iff
+#print axioms GLCSpectral.cell_localized_zero
+#print axioms GLCSpectral.cell_inverts_period
+#print axioms GLCSpectral.periodToCells
+#print axioms GLCSpectral.periodToCells_fac
+#print axioms GLCSpectral.periodToCells_not_faithful
 #print axioms GLC1.ProjectiveLine.Equalizer.product_equalizer
 #print axioms GLC1.ProjectiveLine.Equalizer.lift_on_open
 #print axioms GLC1.ProjectiveLine.Charts.first_bijective
@@ -9720,6 +9864,91 @@ example : KSource (replacement target) ∧ qis ℚ (replacementMap target) :=
 end
 end SpectralCellSmoke
 
+namespace SpectralPeriodSmoke
+open CategoryTheory DualNumber GLCSpectral
+noncomputable section
+
+-- The shifted differential has the negative ε term. The correction
+-- in the retraction is nonzero even when the second input vanishes.
+example :
+    (periodCone ℚ).M.diff (0,gen ℚ 1) =
+      (gen ℚ 0,-((ε : ℚ[ε]) • gen ℚ 0)) ∧
+    (periodCone ℚ).M.diff (0,gen ℚ 1) ≠
+      (gen ℚ 0,(ε : ℚ[ε]) • gen ℚ 0) ∧
+    (kernelRead ℚ).val (gen ℚ 0,0) = ε ∧
+    (kernelRead ℚ).val (gen ℚ 0,0) ≠ 0 := by
+  have hd : (periodCone ℚ).M.diff (0,gen ℚ 1) =
+      (gen ℚ 0,-((ε : ℚ[ε]) • gen ℚ 0)) := by
+    rw [period_d,map_zero,zero_add,step_gen ℚ 0,(d_gen ℚ).2 0]
+  have hr : (kernelRead ℚ).val (gen ℚ 0,0) = ε := by
+    rw [kernelRead_apply]
+    simp [gen]
+  refine ⟨hd,?_,hr,hr.symm ▸ (generators ℚ).2.2.1⟩
+  rw [hd]
+  intro e
+  have h := DFunLike.congr_fun (congrArg Prod.snd e) 0
+  have hc := congrArg TrivSqZeroExt.snd h
+  norm_num [gen] at hc
+
+example : ¬qis ℚ (periodMap ℚ) ∧
+    IsIso ((periodSystem ℚ).Q.map (periodMap ℚ)) ∧
+    (periodSystem ℚ).Q.map (𝟙 (point ℚ 0)) ≠
+      (periodSystem ℚ).Q.map (dgZero ℚ (point ℚ 0) (point ℚ 0)) ∧
+    ¬Nonempty ((periodSystem ℚ).Q.obj (point ℚ 0) ≅ (periodSystem ℚ).Q.obj (periodCone ℚ)) :=
+  ⟨period_not_qis ℚ,period_iso ℚ _,point_survives ℚ _,(period_contrast ℚ _).2.1⟩
+
+end
+end SpectralPeriodSmoke
+
+namespace SpectralExactSmoke
+open CategoryTheory CategoryTheory.Limits GLCSpectral
+noncomputable section
+
+-- On the resolution with its nonzero differential, the cone of −id
+-- has contraction (y,x) ↦ (0,−y). Its lower-left block remembers the sign.
+private def negP : resolved ℚ ⟶ resolved ℚ :=
+  ⟨-LinearMap.id,fun _ _ h => Submodule.neg_mem _ h,by simp,by simp⟩
+
+private def negContraction : Primitive (𝟙 (dgCone negP)) where
+  h := (0 : P ℚ × P ℚ →ₗ[ℚ] P ℚ).prod (-LinearMap.fst ℚ _ _)
+  degree j p hp := by
+    refine ⟨Submodule.zero_mem _,?_⟩
+    change -p.1 ∈ piece ℚ (j-1+1)
+    rw [sub_add_cancel]
+    exact Submodule.neg_mem _ hp.1
+  act p := by
+    let a := (resolved ℚ).M.act
+    change (0,-a p.1) = -(a 0,-a (-p.1))
+    rw [map_neg,map_zero,Prod.neg_mk,neg_zero,neg_neg]
+  eqn p := by
+    change (d ℚ 0 + - -p.1,-d ℚ (-p.1)) + (0,-(d ℚ p.1 + -p.2)) = p
+    rw [map_zero,zero_add,neg_neg,map_neg,neg_neg]
+    apply Prod.ext
+    · simp
+    · change d ℚ p.1 + -(d ℚ p.1 + -p.2) = p.2
+      abel
+
+example :
+    DGht (negP ≫ coneInverse negP negContraction) (𝟙 (resolved ℚ)) ∧
+    DGht (coneInverse negP negContraction ≫ negP) (𝟙 (resolved ℚ)) ∧
+    coeff ℚ 1 ((coneInverse negP negContraction).val (gen ℚ 1)) ≠ 1 := by
+  refine ⟨coneInverse_left _ _,coneInverse_right _ _,?_⟩
+  change coeff ℚ 1 (-gen ℚ 1) ≠ 1
+  rw [map_neg,coeff_gen]
+  norm_num
+
+example :
+    IsIso ((periodSystem ℚ).Q.map (periodMap ℚ)) ∧
+    ¬IsZero ((periodSystem ℚ).Q.obj (regular ℚ)) ∧
+    ¬IsZero ((periodSystem ℚ).Q.obj (periodCone ℚ)) ∧
+    IsZero ((cellSystem ℚ).Q.obj (periodCone ℚ)) ∧
+    ¬(periodToCells ℚ).Faithful :=
+  ⟨period_iso ℚ _,regular_not_zero ℚ _,periodCone_not_zero ℚ _,
+   cell_localized_zero ℚ _ (periodCone_finite ℚ),periodToCells_not_faithful ℚ⟩
+
+end
+end SpectralExactSmoke
+
 noncomputable section CartierSheafSmoke
 open GLCAffineCartier.Geometry GLCAffineCartier.TwoChart
 open GLCAffineOperator Polynomial GLCAffineTildeHomUnique Opposite
@@ -15501,7 +15730,8 @@ example (E F G : CochainComplex (ModuleCat ℚ) ℤ) :
     ← precompose_comp, biprod.inl_snd, precompose_zero, HomologicalComplex.zero_f]
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
-lake env lean --tstack=65536 "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
+# The combined audit needs a larger Lean worker stack (KiB).
+lake env lean --tstack=131072 "$tmp/Audit.lean" > "$tmp/result" 2>&1 || {
     cat "$tmp/result"
     exit 1
 }
@@ -16372,6 +16602,148 @@ expected = {
     "GLCSpectral.replacement_source",
     "GLCSpectral.localizedSum",
     "GLCSpectral.compact_all",
+    "GLCSpectral.periodMap",
+    "GLCSpectral.period_represents",
+    "GLCSpectral.firstIn",
+    "GLCSpectral.firstIn_apply",
+    "GLCSpectral.firstIn_injective",
+    "GLCSpectral.step_first",
+    "GLCSpectral.first_of_step_zero",
+    "GLCSpectral.first_kernel",
+    "GLCSpectral.first_factor",
+    "GLCSpectral.insertZero",
+    "GLCSpectral.insert_degree",
+    "GLCSpectral.insert_eps",
+    "GLCSpectral.step_insert",
+    "GLCSpectral.insert_step",
+    "GLCSpectral.period_surjective",
+    "GLCSpectral.insert_defect",
+    "GLCSpectral.periodCone",
+    "GLCSpectral.firstShift",
+    "GLCSpectral.period_d",
+    "GLCSpectral.period_act",
+    "GLCSpectral.firstShift_act",
+    "GLCSpectral.firstShift_d",
+    "GLCSpectral.kernelLeg",
+    "GLCSpectral.kernelRead",
+    "GLCSpectral.kernelRead_apply",
+    "GLCSpectral.kernel_retract",
+    "GLCSpectral.periodHomotopy",
+    "GLCSpectral.period_ht",
+    "GLCSpectral.period_deformation",
+    "GLCSpectral.kernelLeg_qis",
+    "GLCSpectral.periodConeIso",
+    "GLCSpectral.evenProbe",
+    "GLCSpectral.advanceRep",
+    "GLCSpectral.advance",
+    "GLCSpectral.probeMap",
+    "GLCSpectral.advance_natural",
+    "GLCSpectral.fractionRel",
+    "GLCSpectral.fractions",
+    "GLCSpectral.fraction",
+    "GLCSpectral.fraction_next",
+    "GLCSpectral.fractionLift",
+    "GLCSpectral.fraction_ext",
+    "GLCSpectral.fractionMap",
+    "GLCSpectral.fractionMap_apply",
+    "GLCSpectral.periodic",
+    "GLCSpectral.periodic_bijective",
+    "GLCSpectral.periodic_inverts",
+    "GLCSpectral.probe_point_degree",
+    "GLCSpectral.pointProbeRep",
+    "GLCSpectral.pointProbe",
+    "GLCSpectral.point_advance",
+    "GLCSpectral.readFraction",
+    "GLCSpectral.fraction_point_zero",
+    "GLCSpectral.periodicPoint",
+    "GLCSpectral.period_coefficient",
+    "GLCSpectral.period_probe",
+    "GLCSpectral.periodic_period",
+    "GLCSpectral.epsStrip",
+    "GLCSpectral.epsStrip_law",
+    "GLCSpectral.epsStrip_degree",
+    "GLCSpectral.sourceStrip",
+    "GLCSpectral.sourceStrip_law",
+    "GLCSpectral.sourceStrip_degree",
+    "GLCSpectral.SplitAction",
+    "GLCSpectral.regularSplit",
+    "GLCSpectral.translatedSplit",
+    "GLCSpectral.zeroProbeRep",
+    "GLCSpectral.advance_null",
+    "GLCSpectral.split_fractions",
+    "GLCSpectral.periodic_free",
+    "GLCSpectral.periodic_cone",
+    "GLCSpectral.period_not_qis",
+    "GLCSpectral.periodSystem",
+    "GLCSpectral.periodic_inverts_system",
+    "GLCSpectral.dgZero",
+    "GLCSpectral.first_unitLift",
+    "GLCSpectral.period_iso",
+    "GLCSpectral.pointPeriodIso",
+    "GLCSpectral.first_after_inversion",
+    "GLCSpectral.aug_after_inversion",
+    "GLCSpectral.periodTest",
+    "GLCSpectral.periodTestEquiv",
+    "GLCSpectral.point_distinct",
+    "GLCSpectral.period_contrast",
+    "GLCSpectral.point_survives",
+    "GLCSpectral.coneInverse",
+    "GLCSpectral.coneInverse_left",
+    "GLCSpectral.coneInverse_right",
+    "GLCSpectral.contractible_cone_inverse",
+    "GLCSpectral.acyclic_cone_inverse",
+    "GLCSpectral.coneBoundary",
+    "GLCSpectral.imageTriangle",
+    "GLCSpectral.ConeRealization",
+    "GLCSpectral.ConeRealization.post",
+    "GLCSpectral.cone_zero_iff",
+    "GLCSpectral.cone_zero",
+    "GLCSpectral.translate_zero_iff",
+    "GLCSpectral.period_iff_free",
+    "GLCSpectral.period_iff_shifts",
+    "GLCSpectral.periodSystem_iff_free",
+    "GLCSpectral.FiniteConstruction",
+    "GLCSpectral.empty_finite",
+    "GLCSpectral.splitCone",
+    "GLCSpectral.splitRight",
+    "GLCSpectral.splitDesc",
+    "GLCSpectral.splitLeft_fac",
+    "GLCSpectral.splitRight_fac",
+    "GLCSpectral.finite_sum",
+    "GLCSpectral.CellFiltration",
+    "GLCSpectral.filtration_finite",
+    "GLCSpectral.periodCone_finite",
+    "GLCSpectral.factors_iff",
+    "GLCSpectral.factors_unique",
+    "GLCSpectral.cellSystem",
+    "GLCSpectral.derived_retract_zero",
+    "GLCSpectral.finite_zero",
+    "GLCSpectral.filtration_retract_zero",
+    "GLCSpectral.period_iff_finite",
+    "GLCSpectral.period_iff_cellSystem",
+    "GLCSpectral.systems_agree",
+    "GLCSpectral.factors_iff_free",
+    "GLCSpectral.factors_iff_cells",
+    "GLCSpectral.minusOne",
+    "GLCSpectral.minusOne_qis",
+    "GLCSpectral.minusOne_point",
+    "GLCSpectral.minusOne_period",
+    "GLCSpectral.minusOne_system",
+    "GLCSpectral.minusOne_detect",
+    "GLCSpectral.period_detect",
+    "GLCSpectral.regular_survives",
+    "GLCSpectral.firstShift_survives",
+    "GLCSpectral.regular_not_zero",
+    "GLCSpectral.periodCone_not_zero",
+    "GLCSpectral.period_not_cellSystem",
+    "GLCSpectral.period_triangle_not_distinguished",
+    "GLCSpectral.period_not_exact",
+    "GLCSpectral.localized_zero_iff",
+    "GLCSpectral.cell_localized_zero",
+    "GLCSpectral.cell_inverts_period",
+    "GLCSpectral.periodToCells",
+    "GLCSpectral.periodToCells_fac",
+    "GLCSpectral.periodToCells_not_faithful",
     "GLCAffineTaylor.scalars",
     "GLCAffineTaylor.scalars_closed",
     "GLCAffineTaylor.operator",
