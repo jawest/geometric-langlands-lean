@@ -576,6 +576,31 @@ import GLCProjectiveNilUnique
 import GLCProjectiveNilQuadratic
 import GLCProjectiveNilDerivative
 import GLCProjectiveNilObstruction
+import GLCProjectiveDualBase
+import GLCProjectiveDualLift
+import GLCProjectiveDualPull
+import GLCProjectiveDualFrames
+import GLCProjectiveDualOverlap
+import GLCProjectiveDualPairs
+import GLCProjectiveDualSheaf
+import GLCProjectiveDualTransport
+import GLCProjectiveDualBoundary
+import GLCProjectiveDualOperator
+import GLCProjectiveDualGlue
+import GLCProjectiveDualGlobal
+import GLCProjectiveKUnivFraction
+import GLCProjectiveKUnivUnit
+import GLCProjectiveKUnivScalar
+import GLCProjectiveKUnivRelative
+import GLCProjectiveKUnivLift
+import GLCProjectiveKUnivLocal
+import GLCProjectiveKUnivGlue
+import GLCProjectiveKUnivChange
+import GLCProjectiveKUnivRead
+import GLCProjectiveKUnivDerivation
+import GLCProjectiveKUnivGlobal
+import GLCProjectiveKUnivNumerator
+import GLCProjectiveKUnivExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -3410,6 +3435,139 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.NilGauge.residue_small
 #print axioms GLC1.ProjectiveLine.NilGauge.perturbed_regular
 #print axioms GLC1.ProjectiveLine.NilGauge.mod_nine
+#print axioms GLC1.ProjectiveLine.DualForms.dualAlgebra
+#print axioms GLC1.ProjectiveLine.DualForms.dualTower
+#print axioms GLC1.ProjectiveLine.DualForms.dualSelf
+#print axioms GLC1.ProjectiveLine.DualForms.dualComm
+#print axioms GLC1.ProjectiveLine.DualForms.eps
+#print axioms GLC1.ProjectiveLine.DualForms.D_eps
+#print axioms GLC1.ProjectiveLine.DualForms.baseDer
+#print axioms GLC1.ProjectiveLine.DualForms.expand
+#print axioms GLC1.ProjectiveLine.DualForms.includeForm
+#print axioms GLC1.ProjectiveLine.DualForms.include_D
+#print axioms GLC1.ProjectiveLine.DualForms.inl_D
+#print axioms GLC1.ProjectiveLine.DualForms.expansion_D
+#print axioms GLC1.ProjectiveLine.DualForms.lifted
+#print axioms GLC1.ProjectiveLine.DualForms.lifted_D
+#print axioms GLC1.ProjectiveLine.DualForms.lifted_symm
+#print axioms GLC1.ProjectiveLine.DualForms.pullK
+#print axioms GLC1.ProjectiveLine.DualForms.pullK_D
+#print axioms GLC1.ProjectiveLine.DualForms.pullK_smul
+#print axioms GLC1.ProjectiveLine.DualForms.extendAlg
+#print axioms GLC1.ProjectiveLine.DualForms.restrictAlg
+#print axioms GLC1.ProjectiveLine.DualForms.inversion
+#print axioms GLC1.ProjectiveLine.DualForms.t
+#print axioms GLC1.ProjectiveLine.DualForms.t_mul
+#print axioms GLC1.ProjectiveLine.DualForms.inverse_D
+#print axioms GLC1.ProjectiveLine.DualForms.invert_D
+#print axioms GLC1.ProjectiveLine.DualForms.restrict_coord
+#print axioms GLC1.ProjectiveLine.DualForms.unsigned
+#print axioms GLC1.ProjectiveLine.DualForms.chartFrame
+#print axioms GLC1.ProjectiveLine.DualForms.overlapFrame
+#print axioms GLC1.ProjectiveLine.DualForms.chart_D
+#print axioms GLC1.ProjectiveLine.DualForms.overlap_D
+#print axioms GLC1.ProjectiveLine.DualForms.zero_frame
+#print axioms GLC1.ProjectiveLine.DualForms.infinity_frame
+#print axioms GLC1.ProjectiveLine.DualForms.common_frame
+#print axioms GLC1.ProjectiveLine.DualForms.epsilon_coord
+#print axioms GLC1.ProjectiveLine.DualForms.epsilon_nonzero
+#print axioms GLC1.ProjectiveLine.DualForms.rational_epsilon
+#print axioms GLC1.ProjectiveLine.DualForms.weight
+#print axioms GLC1.ProjectiveLine.DualForms.frame_pull
+#print axioms GLC1.ProjectiveLine.DualForms.pull_coordinate
+#print axioms GLC1.ProjectiveLine.DualForms.total_weight
+#print axioms GLC1.ProjectiveLine.DualForms.twisted_pull
+#print axioms GLC1.ProjectiveLine.DualForms.forward
+#print axioms GLC1.ProjectiveLine.DualForms.forward_pr
+#print axioms GLC1.ProjectiveLine.DualForms.backward_square
+#print axioms GLC1.ProjectiveLine.DualForms.pairsIso
+#print axioms GLC1.ProjectiveLine.DualForms.realize
+#print axioms GLC1.ProjectiveLine.DualForms.realize_num
+#print axioms GLC1.ProjectiveLine.DualForms.transferEdge
+#print axioms GLC1.ProjectiveLine.DualForms.transfer_square
+#print axioms GLC1.ProjectiveLine.DualForms.transfer_num
+#print axioms GLC1.ProjectiveLine.DualForms.converted
+#print axioms GLC1.ProjectiveLine.DualForms.converted_chart
+#print axioms GLC1.ProjectiveLine.DualForms.kEdge
+#print axioms GLC1.ProjectiveLine.DualForms.kEdge_num
+#print axioms GLC1.ProjectiveLine.DualForms.chartIsoK
+#print axioms GLC1.ProjectiveLine.DualForms.commonIsoK
+#print axioms GLC1.ProjectiveLine.DualForms.chartK
+#print axioms GLC1.ProjectiveLine.DualForms.commonK
+#print axioms GLC1.ProjectiveLine.DualForms.chart_numerator
+#print axioms GLC1.ProjectiveLine.DualForms.common_numerator
+#print axioms GLC1.ProjectiveLine.DualForms.chart_leibniz
+#print axioms GLC1.ProjectiveLine.DualForms.chartPush
+#print axioms GLC1.ProjectiveLine.DualForms.commonPush
+#print axioms GLC1.ProjectiveLine.DualForms.chartChange
+#print axioms GLC1.ProjectiveLine.DualForms.commonChange
+#print axioms GLC1.ProjectiveLine.DualForms.kBoundary
+#print axioms GLC1.ProjectiveLine.DualForms.edge_square
+#print axioms GLC1.ProjectiveLine.DualForms.commutes
+#print axioms GLC1.ProjectiveLine.DualForms.target
+#print axioms GLC1.ProjectiveLine.DualForms.comparison
+#print axioms GLC1.ProjectiveLine.DualForms.comparison_pr
+#print axioms GLC1.ProjectiveLine.DualForms.chartRestriction
+#print axioms GLC1.ProjectiveLine.DualForms.connectionK
+#print axioms GLC1.ProjectiveLine.DualForms.connection_chart
+#print axioms GLC1.ProjectiveLine.DualForms.connection_overlap
+#print axioms GLC1.ProjectiveLine.KUniversal.reduce
+#print axioms GLC1.ProjectiveLine.KUniversal.samePoint
+#print axioms GLC1.ProjectiveLine.KUniversal.principal
+#print axioms GLC1.ProjectiveLine.KUniversal.poly
+#print axioms GLC1.ProjectiveLine.KUniversal.fraction
+#print axioms GLC1.ProjectiveLine.KUniversal.base
+#print axioms GLC1.ProjectiveLine.KUniversal.line_one
+#print axioms GLC1.ProjectiveLine.KUniversal.coeff_zero
+#print axioms GLC1.ProjectiveLine.KUniversal.bring_top
+#print axioms GLC1.ProjectiveLine.KUniversal.boundary_one
+#print axioms GLC1.ProjectiveLine.KUniversal.top_pair
+#print axioms GLC1.ProjectiveLine.KUniversal.unitSection
+#print axioms GLC1.ProjectiveLine.KUniversal.unit_read
+#print axioms GLC1.ProjectiveLine.KUniversal.extract
+#print axioms GLC1.ProjectiveLine.KUniversal.extract_num
+#print axioms GLC1.ProjectiveLine.KUniversal.extract_one
+#print axioms GLC1.ProjectiveLine.KUniversal.extract_op
+#print axioms GLC1.ProjectiveLine.KUniversal.scalar_num
+#print axioms GLC1.ProjectiveLine.KUniversal.scalar_mul
+#print axioms GLC1.ProjectiveLine.KUniversal.atlas
+#print axioms GLC1.ProjectiveLine.KUniversal.ringChart
+#print axioms GLC1.ProjectiveLine.KUniversal.param
+#print axioms GLC1.ProjectiveLine.KUniversal.param_read
+#print axioms GLC1.ProjectiveLine.KUniversal.fractions
+#print axioms GLC1.ProjectiveLine.KUniversal.Relative
+#print axioms GLC1.ProjectiveLine.KUniversal.lift_numerators
+#print axioms GLC1.ProjectiveLine.KUniversal.derivative_formula
+#print axioms GLC1.ProjectiveLine.KUniversal.Free
+#print axioms GLC1.ProjectiveLine.KUniversal.chart_formula
+#print axioms GLC1.ProjectiveLine.KUniversal.local_factor
+#print axioms GLC1.ProjectiveLine.KUniversal.generator
+#print axioms GLC1.ProjectiveLine.KUniversal.glue_unique
+#print axioms GLC1.ProjectiveLine.KUniversal.Relative.map
+#print axioms GLC1.ProjectiveLine.KUniversal.Free.transport
+#print axioms GLC1.ProjectiveLine.KUniversal.differentiate
+#print axioms GLC1.ProjectiveLine.KUniversal.unit_res
+#print axioms GLC1.ProjectiveLine.KUniversal.diff_res
+#print axioms GLC1.ProjectiveLine.KUniversal.read
+#print axioms GLC1.ProjectiveLine.KUniversal.read_add
+#print axioms GLC1.ProjectiveLine.KUniversal.read_smul
+#print axioms GLC1.ProjectiveLine.KUniversal.read_d
+#print axioms GLC1.ProjectiveLine.KUniversal.read_bijective
+#print axioms GLC1.ProjectiveLine.KUniversal.diff_num
+#print axioms GLC1.ProjectiveLine.KUniversal.signedD
+#print axioms GLC1.ProjectiveLine.KUniversal.frame_unit
+#print axioms GLC1.ProjectiveLine.KUniversal.signed_free
+#print axioms GLC1.ProjectiveLine.KUniversal.omega
+#print axioms GLC1.ProjectiveLine.KUniversal.differential
+#print axioms GLC1.ProjectiveLine.KUniversal.connection_value
+#print axioms GLC1.ProjectiveLine.KUniversal.coordinate_basis
+#print axioms GLC1.ProjectiveLine.KUniversal.universal
+#print axioms GLC1.ProjectiveLine.KUniversal.signed_numerator
+#print axioms GLC1.ProjectiveLine.KUniversal.numerator_D
+#print axioms GLC1.ProjectiveLine.KUniversal.originChart
+#print axioms GLC1.ProjectiveLine.KUniversal.epsilonX
+#print axioms GLC1.ProjectiveLine.KUniversal.eps_detected
+#print axioms GLC1.ProjectiveLine.KUniversal.rational_test
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -16278,6 +16436,52 @@ example :
   mod_nine.2
 end ProjectiveNilSmoke
 
+noncomputable section ProjectiveDualSmoke
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.DualForms
+open GLC1.ProjectiveLine.InfLine GLC1.ProjectiveLine.Effective
+open CategoryTheory Polynomial KaehlerDifferential
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 180000
+local notation "K₀" => DualNumber ℚ
+local notation "A₀" => DualNumber ℚ[X]
+local notation "B₀" => DualNumber (LaurentPolynomial ℚ)
+
+example : D K₀ A₀ (tiny 1) = 0 ∧
+    D K₀ A₀ (tiny 1 * coord ℚ) = (tiny 1 : A₀) • D K₀ A₀ (coord ℚ) ∧
+    D K₀ A₀ (tiny 1 * coord ℚ) ≠ 0 :=
+  ⟨rational_epsilon.1, epsilon_coord ℚ, rational_epsilon.2⟩
+
+example : pullK (inversion ℚ) (D K₀ B₀ (DualForms.t ℚ 1)) =
+    -(DualForms.t ℚ (-2)) • D K₀ B₀ (DualForms.t ℚ 1) := invert_D ℚ
+
+example : pullK (restrictAlg ℚ TwoChart.Side.infinity)
+    ((chartFrame ℚ TwoChart.Side.infinity).symm 1) =
+    DualForms.t ℚ (-2) • (overlapFrame ℚ).symm 1 :=
+  frame_pull ℚ TwoChart.Side.infinity
+
+example : sectionsForms (InfLine.mixed ℚ) ≅ DualForms.target (InfLine.mixed ℚ) :=
+  DualForms.comparison _
+end ProjectiveDualSmoke
+
+noncomputable section ProjectiveKUnivSmoke
+open CategoryTheory Opposite AlgebraicGeometry Polynomial
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.KUniversal
+set_option maxHeartbeats 900000
+set_option synthInstance.maxHeartbeats 180000
+
+example (N : (Effective.space ℚ).Modules) (δ : KUniversal.Relative ℚ N) :
+    ∃! u : KUniversal.omega ℚ ⟶ N, ∀ U a,
+      u.val.app (op U) ((KUniversal.differential ℚ).app U a) = δ.app U a :=
+  KUniversal.universal ℚ δ
+
+example :
+    ∃ u : KUniversal.omega ℚ ⟶ Effective.sectionsForms (KUniversal.base ℚ),
+      (∀ U a, u.val.app (op U) ((KUniversal.differential ℚ).app U a) = (signedD ℚ).app U a) ∧
+      u.val.app (op (originChart ℚ))
+        ((KUniversal.differential ℚ).app (originChart ℚ) (epsilonX ℚ)) ≠ 0 :=
+  KUniversal.rational_test
+end ProjectiveKUnivSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -27403,6 +27607,139 @@ expected = {
     "GLC1.ProjectiveLine.NilGauge.residue_small",
     "GLC1.ProjectiveLine.NilGauge.perturbed_regular",
     "GLC1.ProjectiveLine.NilGauge.mod_nine",
+    "GLC1.ProjectiveLine.DualForms.dualAlgebra",
+    "GLC1.ProjectiveLine.DualForms.dualTower",
+    "GLC1.ProjectiveLine.DualForms.dualSelf",
+    "GLC1.ProjectiveLine.DualForms.dualComm",
+    "GLC1.ProjectiveLine.DualForms.eps",
+    "GLC1.ProjectiveLine.DualForms.D_eps",
+    "GLC1.ProjectiveLine.DualForms.baseDer",
+    "GLC1.ProjectiveLine.DualForms.expand",
+    "GLC1.ProjectiveLine.DualForms.includeForm",
+    "GLC1.ProjectiveLine.DualForms.include_D",
+    "GLC1.ProjectiveLine.DualForms.inl_D",
+    "GLC1.ProjectiveLine.DualForms.expansion_D",
+    "GLC1.ProjectiveLine.DualForms.lifted",
+    "GLC1.ProjectiveLine.DualForms.lifted_D",
+    "GLC1.ProjectiveLine.DualForms.lifted_symm",
+    "GLC1.ProjectiveLine.DualForms.pullK",
+    "GLC1.ProjectiveLine.DualForms.pullK_D",
+    "GLC1.ProjectiveLine.DualForms.pullK_smul",
+    "GLC1.ProjectiveLine.DualForms.extendAlg",
+    "GLC1.ProjectiveLine.DualForms.restrictAlg",
+    "GLC1.ProjectiveLine.DualForms.inversion",
+    "GLC1.ProjectiveLine.DualForms.t",
+    "GLC1.ProjectiveLine.DualForms.t_mul",
+    "GLC1.ProjectiveLine.DualForms.inverse_D",
+    "GLC1.ProjectiveLine.DualForms.invert_D",
+    "GLC1.ProjectiveLine.DualForms.restrict_coord",
+    "GLC1.ProjectiveLine.DualForms.unsigned",
+    "GLC1.ProjectiveLine.DualForms.chartFrame",
+    "GLC1.ProjectiveLine.DualForms.overlapFrame",
+    "GLC1.ProjectiveLine.DualForms.chart_D",
+    "GLC1.ProjectiveLine.DualForms.overlap_D",
+    "GLC1.ProjectiveLine.DualForms.zero_frame",
+    "GLC1.ProjectiveLine.DualForms.infinity_frame",
+    "GLC1.ProjectiveLine.DualForms.common_frame",
+    "GLC1.ProjectiveLine.DualForms.epsilon_coord",
+    "GLC1.ProjectiveLine.DualForms.epsilon_nonzero",
+    "GLC1.ProjectiveLine.DualForms.rational_epsilon",
+    "GLC1.ProjectiveLine.DualForms.weight",
+    "GLC1.ProjectiveLine.DualForms.frame_pull",
+    "GLC1.ProjectiveLine.DualForms.pull_coordinate",
+    "GLC1.ProjectiveLine.DualForms.total_weight",
+    "GLC1.ProjectiveLine.DualForms.twisted_pull",
+    "GLC1.ProjectiveLine.DualForms.forward",
+    "GLC1.ProjectiveLine.DualForms.forward_pr",
+    "GLC1.ProjectiveLine.DualForms.backward_square",
+    "GLC1.ProjectiveLine.DualForms.pairsIso",
+    "GLC1.ProjectiveLine.DualForms.realize",
+    "GLC1.ProjectiveLine.DualForms.realize_num",
+    "GLC1.ProjectiveLine.DualForms.transferEdge",
+    "GLC1.ProjectiveLine.DualForms.transfer_square",
+    "GLC1.ProjectiveLine.DualForms.transfer_num",
+    "GLC1.ProjectiveLine.DualForms.converted",
+    "GLC1.ProjectiveLine.DualForms.converted_chart",
+    "GLC1.ProjectiveLine.DualForms.kEdge",
+    "GLC1.ProjectiveLine.DualForms.kEdge_num",
+    "GLC1.ProjectiveLine.DualForms.chartIsoK",
+    "GLC1.ProjectiveLine.DualForms.commonIsoK",
+    "GLC1.ProjectiveLine.DualForms.chartK",
+    "GLC1.ProjectiveLine.DualForms.commonK",
+    "GLC1.ProjectiveLine.DualForms.chart_numerator",
+    "GLC1.ProjectiveLine.DualForms.common_numerator",
+    "GLC1.ProjectiveLine.DualForms.chart_leibniz",
+    "GLC1.ProjectiveLine.DualForms.chartPush",
+    "GLC1.ProjectiveLine.DualForms.commonPush",
+    "GLC1.ProjectiveLine.DualForms.chartChange",
+    "GLC1.ProjectiveLine.DualForms.commonChange",
+    "GLC1.ProjectiveLine.DualForms.kBoundary",
+    "GLC1.ProjectiveLine.DualForms.edge_square",
+    "GLC1.ProjectiveLine.DualForms.commutes",
+    "GLC1.ProjectiveLine.DualForms.target",
+    "GLC1.ProjectiveLine.DualForms.comparison",
+    "GLC1.ProjectiveLine.DualForms.comparison_pr",
+    "GLC1.ProjectiveLine.DualForms.chartRestriction",
+    "GLC1.ProjectiveLine.DualForms.connectionK",
+    "GLC1.ProjectiveLine.DualForms.connection_chart",
+    "GLC1.ProjectiveLine.DualForms.connection_overlap",
+    "GLC1.ProjectiveLine.KUniversal.reduce",
+    "GLC1.ProjectiveLine.KUniversal.samePoint",
+    "GLC1.ProjectiveLine.KUniversal.principal",
+    "GLC1.ProjectiveLine.KUniversal.poly",
+    "GLC1.ProjectiveLine.KUniversal.fraction",
+    "GLC1.ProjectiveLine.KUniversal.base",
+    "GLC1.ProjectiveLine.KUniversal.line_one",
+    "GLC1.ProjectiveLine.KUniversal.coeff_zero",
+    "GLC1.ProjectiveLine.KUniversal.bring_top",
+    "GLC1.ProjectiveLine.KUniversal.boundary_one",
+    "GLC1.ProjectiveLine.KUniversal.top_pair",
+    "GLC1.ProjectiveLine.KUniversal.unitSection",
+    "GLC1.ProjectiveLine.KUniversal.unit_read",
+    "GLC1.ProjectiveLine.KUniversal.extract",
+    "GLC1.ProjectiveLine.KUniversal.extract_num",
+    "GLC1.ProjectiveLine.KUniversal.extract_one",
+    "GLC1.ProjectiveLine.KUniversal.extract_op",
+    "GLC1.ProjectiveLine.KUniversal.scalar_num",
+    "GLC1.ProjectiveLine.KUniversal.scalar_mul",
+    "GLC1.ProjectiveLine.KUniversal.atlas",
+    "GLC1.ProjectiveLine.KUniversal.ringChart",
+    "GLC1.ProjectiveLine.KUniversal.param",
+    "GLC1.ProjectiveLine.KUniversal.param_read",
+    "GLC1.ProjectiveLine.KUniversal.fractions",
+    "GLC1.ProjectiveLine.KUniversal.Relative",
+    "GLC1.ProjectiveLine.KUniversal.lift_numerators",
+    "GLC1.ProjectiveLine.KUniversal.derivative_formula",
+    "GLC1.ProjectiveLine.KUniversal.Free",
+    "GLC1.ProjectiveLine.KUniversal.chart_formula",
+    "GLC1.ProjectiveLine.KUniversal.local_factor",
+    "GLC1.ProjectiveLine.KUniversal.generator",
+    "GLC1.ProjectiveLine.KUniversal.glue_unique",
+    "GLC1.ProjectiveLine.KUniversal.Relative.map",
+    "GLC1.ProjectiveLine.KUniversal.Free.transport",
+    "GLC1.ProjectiveLine.KUniversal.differentiate",
+    "GLC1.ProjectiveLine.KUniversal.unit_res",
+    "GLC1.ProjectiveLine.KUniversal.diff_res",
+    "GLC1.ProjectiveLine.KUniversal.read",
+    "GLC1.ProjectiveLine.KUniversal.read_add",
+    "GLC1.ProjectiveLine.KUniversal.read_smul",
+    "GLC1.ProjectiveLine.KUniversal.read_d",
+    "GLC1.ProjectiveLine.KUniversal.read_bijective",
+    "GLC1.ProjectiveLine.KUniversal.diff_num",
+    "GLC1.ProjectiveLine.KUniversal.signedD",
+    "GLC1.ProjectiveLine.KUniversal.frame_unit",
+    "GLC1.ProjectiveLine.KUniversal.signed_free",
+    "GLC1.ProjectiveLine.KUniversal.omega",
+    "GLC1.ProjectiveLine.KUniversal.differential",
+    "GLC1.ProjectiveLine.KUniversal.connection_value",
+    "GLC1.ProjectiveLine.KUniversal.coordinate_basis",
+    "GLC1.ProjectiveLine.KUniversal.universal",
+    "GLC1.ProjectiveLine.KUniversal.signed_numerator",
+    "GLC1.ProjectiveLine.KUniversal.numerator_D",
+    "GLC1.ProjectiveLine.KUniversal.originChart",
+    "GLC1.ProjectiveLine.KUniversal.epsilonX",
+    "GLC1.ProjectiveLine.KUniversal.eps_detected",
+    "GLC1.ProjectiveLine.KUniversal.rational_test",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",

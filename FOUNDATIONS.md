@@ -2751,10 +2751,49 @@ in the specified frames. In the [mixed example](GLCProjectiveEffectiveExample.le
 with t = 1 + ε(X − X⁻¹), the two frame sections 1 − εX and 1 − εY
 both restrict to 1 − εX⁻¹ in the common frame.
 
-The forms here have the explicit signed presentation. An intrinsic
-cotangent comparison on this thickening and recovery from arbitrary
-line sheaves with connection remain separate. No moduli-stack or
-derived tangent comparison is used.
+### Relative Kähler forms on the thickened charts
+
+Write K = k[ε]/(ε²). For the polynomial and Laurent k-algebras R, use
+the two-component ring R[ε]/(ε²) with its [K-algebra structure](GLCProjectiveDualBase.lean).
+The [frame comparison](GLCProjectiveDualLift.lean) computes Mathlib's
+relative Kähler module over K on both components. For the [signed
+frames](GLCProjectiveDualFrames.lean) dX and −dY it recovers the
+coefficientwise ELine derivatives. In particular dε = 0 and
+d(εX) = ε dX ≠ 0, also checked over ℚ. The [inversion pullback](GLCProjectiveDualPull.lean)
+gives d(X⁻¹) = −X⁻² dX. Hence −dY contributes X⁻² dX in the common frame.
+
+The two [associated-module restrictions](GLCProjectiveDualBoundary.lean)
+act on every numerator by Kähler pullback times the line transition on
+that side. Their [matching-pair sheaf](GLCProjectiveDualGlue.lean) is
+isomorphic to the signed form target. The [transported connection](GLCProjectiveDualGlobal.lean)
+recovers the chart operators and commutes with both overlap restrictions
+on arbitrary opens. On [regular numerators](GLCProjectiveDualOperator.lean)
+it gives ds + sα for the specified potential α.
+
+### Universal relative derivation on the thickened line
+
+For the trivial ELine with zero potentials, the [two unit numerators](GLCProjectiveKUnivUnit.lean)
+match. Applying the connection to a function times this section
+defines a [relative sheaf derivation](GLCProjectiveKUnivGlobal.lean)
+into the glued Kähler module. Its [chart projections](GLCProjectiveKUnivNumerator.lean)
+send each numerator a to the actual Kähler differential da.
+
+For any module sheaf N on this scheme, [relative derivations](GLCProjectiveKUnivRelative.lean)
+are additive on each open, commute with restriction, satisfy Leibniz
+and kill the images of K on subopens of both charts. Every such
+derivation factors uniquely through the glued differential by a
+scheme-module morphism. No presentation or quasi-coherence of N is
+required. Each [chart open is principal](GLCProjectiveKUnivFraction.lean).
+The [affine Kähler lift](GLCProjectiveKUnivLift.lean) gives the formula
+on numerators. Clearing denominators gives the [local factors](GLCProjectiveKUnivLocal.lean)
+on arbitrary chart subopens. Since the coordinate differential freely
+generates there, the factors [glue uniquely](GLCProjectiveKUnivGlue.lean)
+even when successive opens use different charts.
+
+Over ℚ the [factorization to the signed form sheaf](GLCProjectiveKUnivExample.lean)
+detects ε dX on the zero chart. This universal property is specific to the
+two-chart model and the indicated K-actions. It supplies no general
+scheme differentials API or derived tangent comparison.
 
 ### Nilpotent Laurent transitions and the regular connection obstruction
 
