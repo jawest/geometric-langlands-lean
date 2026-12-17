@@ -111,6 +111,9 @@ import GLCSeqTest
 import GLCLimitTest
 import GLCLayerTest
 import GLCUnionTest
+import GLCReedyTest
+import GLCSpacesTest
+import GLCStraightTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -11080,6 +11083,312 @@ set_option warningAsError true
 #print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.after
 #print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.crossing
 #print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.regression
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.disk
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.past
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.stage
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.proj
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.node
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cell
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.transition
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.project_step
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.attach
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.mono_step
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.projection
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.empty_disk
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.empty_past
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.proj_node
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cylinder
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cylinder_end
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.history
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.out
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.node_out
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cell_out
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.out_step
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cocone
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.out_quotient
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.maps
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.mono_maps
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.diagram
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cofibration
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.regular
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.enter
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.enter_erase
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.enter_evaluate
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.iso_proj
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.projectionIso
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.effect_comp
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.normalized_erase
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.normalized_evaluate
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.iso_evaluate
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.start
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.shells
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.connect
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.rep
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.rep_π
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.retract
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.realize
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.value
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.absorb
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.eqv
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.add
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.exact_kernel
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Deforms
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.atTime
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.adjust
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.deform
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.BasedEquiv
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.equivalence
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.vertex
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.still
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide_start
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide_end
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.move
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.move_start
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.move_read
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide_proj
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide_path
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.film
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.film_end
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.post_apply
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.film_post
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.film_still
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.track
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.step_enter
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.start_track
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.end_track
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase_track
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate_track
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.augmented
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.pointwise
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cofibrant
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.kan_stage
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase_equiv
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate_equiv
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.pre
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.natural
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase_natural
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.sequential
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.split_covers
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.lifts
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.lifting_property
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.lines
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.stop
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.E
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.link_iff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.arrow
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.atStage
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.delayed
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.strict_path
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate_strict
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.moving
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.positive
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.survives
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.projects
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.regression
+#print axioms GLCFoundations.Spaces.kan_of_horns
+#print axioms GLCFoundations.Spaces.reflect
+#print axioms GLCFoundations.Spaces.reflect_map
+#print axioms GLCFoundations.Spaces.reflect_twice
+#print axioms GLCFoundations.Spaces.reflect_horn
+#print axioms GLCFoundations.Spaces.reverse_kan
+#print axioms GLCFoundations.Spaces.opposite
+#print axioms GLCFoundations.Spaces.flip
+#print axioms GLCFoundations.Spaces.unflip
+#print axioms GLCFoundations.Spaces.forward
+#print axioms GLCFoundations.Spaces.backward
+#print axioms GLCFoundations.Spaces.box
+#print axioms GLCFoundations.Spaces.apex_mem
+#print axioms GLCFoundations.Spaces.swing
+#print axioms GLCFoundations.Spaces.swing_mem
+#print axioms GLCFoundations.Spaces.tilt
+#print axioms GLCFoundations.Spaces.apex
+#print axioms GLCFoundations.Spaces.extend_box
+#print axioms GLCFoundations.Spaces.image
+#print axioms GLCFoundations.Spaces.product_lift
+#print axioms GLCFoundations.Spaces.absolute
+#print axioms GLCFoundations.Spaces.closed
+#print axioms GLCFoundations.Spaces.maps
+#print axioms GLCFoundations.Spaces.restrict
+#print axioms GLCFoundations.Spaces.internal_kan
+#print axioms GLCFoundations.Spaces.restriction_fibration
+#print axioms GLCFoundations.Spaces.eval
+#print axioms GLCFoundations.Spaces.comp_eval
+#print axioms GLCFoundations.Spaces.eval_comp
+#print axioms GLCFoundations.Spaces.Kan
+#print axioms GLCFoundations.Spaces.category
+#print axioms GLCFoundations.Spaces.enrichment
+#print axioms GLCFoundations.Spaces.locally_kan
+#print axioms GLCFoundations.Spaces.nerve
+#print axioms GLCFoundations.Spaces.quasicategory
+#print axioms GLCFoundations.Spaces.onNerve
+#print axioms GLCFoundations.Spaces.action
+#print axioms GLCFoundations.Spaces.evaluate
+#print axioms GLCFoundations.Spaces.action_id
+#print axioms GLCFoundations.Spaces.action_comp
+#print axioms GLCFoundations.Spaces.represent
+#print axioms GLCFoundations.Spaces.representNerve
+#print axioms GLCFoundations.Spaces.atId
+#print axioms GLCFoundations.Spaces.action_atId
+#print axioms GLCFoundations.Spaces.applyMixed
+#print axioms GLCFoundations.Spaces.applyCone
+#print axioms GLCFoundations.Spaces.push
+#print axioms GLCFoundations.Spaces.push_target
+#print axioms GLCFoundations.Spaces.path_image
+#print axioms GLCFoundations.Spaces.move_image
+#print axioms GLCFoundations.Spaces.fromSource
+#print axioms GLCFoundations.Spaces.toSpaces
+#print axioms GLCFoundations.Spaces.post
+#print axioms GLCFoundations.Spaces.arrow_post
+#print axioms GLCFoundations.Spaces.edge_post
+#print axioms GLCFoundations.Spaces.diagram
+#print axioms GLCFoundations.Spaces.cocone
+#print axioms GLCFoundations.Spaces.tip
+#print axioms GLCFoundations.Spaces.diagram_arrow
+#print axioms GLCFoundations.Spaces.leg_post
+#print axioms GLCFoundations.Spaces.triangle
+#print axioms GLCFoundations.Spaces.path
+#print axioms GLCFoundations.Spaces.path_post
+#print axioms GLCFoundations.Spaces.spine_eq
+#print axioms GLCFoundations.Spaces.spine_iff
+#print axioms GLCFoundations.Spaces.film
+#print axioms GLCFoundations.Spaces.film_eq
+#print axioms GLCFoundations.Spaces.consecutive
+#print axioms GLCFoundations.Spaces.stage_fibration
+#print axioms GLCFoundations.Spaces.Rational.source
+#print axioms GLCFoundations.Spaces.Rational.target
+#print axioms GLCFoundations.Spaces.Rational.moving
+#print axioms GLCFoundations.Spaces.Rational.read
+#print axioms GLCFoundations.Spaces.Rational.recovers
+#print axioms GLCFoundations.Spaces.Rational.regression
+#print axioms GLCFoundations.Spaces.Straight.Family
+#print axioms GLCFoundations.Spaces.Straight.space
+#print axioms GLCFoundations.Spaces.Straight.coord
+#print axioms GLCFoundations.Spaces.Straight.watch
+#print axioms GLCFoundations.Spaces.Straight.leg
+#print axioms GLCFoundations.Spaces.Straight.seam
+#print axioms GLCFoundations.Spaces.Straight.watch_pre
+#print axioms GLCFoundations.Spaces.Straight.family_ext
+#print axioms GLCFoundations.Spaces.Straight.pack
+#print axioms GLCFoundations.Spaces.Straight.watch_pack
+#print axioms GLCFoundations.Spaces.Straight.fst
+#print axioms GLCFoundations.Spaces.Straight.Fixed
+#print axioms GLCFoundations.Spaces.Straight.wall
+#print axioms GLCFoundations.Spaces.Straight.square
+#print axioms GLCFoundations.Spaces.Straight.left
+#print axioms GLCFoundations.Spaces.Straight.Good
+#print axioms GLCFoundations.Spaces.Straight.Tile
+#print axioms GLCFoundations.Spaces.Straight.advance
+#print axioms GLCFoundations.Spaces.Straight.assemble
+#print axioms GLCFoundations.Spaces.Straight.Strict
+#print axioms GLCFoundations.Spaces.Straight.strict_iff
+#print axioms GLCFoundations.Spaces.Straight.Strict.compatible
+#print axioms GLCFoundations.Spaces.Straight.relative
+#print axioms GLCFoundations.Spaces.Straight.step
+#print axioms GLCFoundations.Spaces.Straight.tower
+#print axioms GLCFoundations.Spaces.Straight.families
+#print axioms GLCFoundations.Spaces.Straight.swap
+#print axioms GLCFoundations.Spaces.Straight.read
+#print axioms GLCFoundations.Spaces.Straight.write
+#print axioms GLCFoundations.Spaces.Straight.read_write
+#print axioms GLCFoundations.Spaces.Straight.write_read
+#print axioms GLCFoundations.Spaces.Straight.read_inj
+#print axioms GLCFoundations.Spaces.Straight.read_restrict
+#print axioms GLCFoundations.Spaces.Straight.read_pre
+#print axioms GLCFoundations.Spaces.Straight.nat_steps
+#print axioms GLCFoundations.Spaces.Straight.asCocone
+#print axioms GLCFoundations.Spaces.Straight.descend
+#print axioms GLCFoundations.Spaces.Straight.descend_leg
+#print axioms GLCFoundations.Spaces.Straight.joint
+#print axioms GLCFoundations.Spaces.Straight.restrict_comp
+#print axioms GLCFoundations.Spaces.Straight.includeMap
+#print axioms GLCFoundations.Spaces.Straight.watch_include
+#print axioms GLCFoundations.Spaces.Straight.leg_include
+#print axioms GLCFoundations.Spaces.Straight.include_mono
+#print axioms GLCFoundations.Spaces.Straight.strict_desc
+#print axioms GLCFoundations.Spaces.Straight.strict_image
+#print axioms GLCFoundations.Spaces.Straight.deformation
+#print axioms GLCFoundations.Spaces.Straight.Rim
+#print axioms GLCFoundations.Spaces.Straight.ends
+#print axioms GLCFoundations.Spaces.Straight.side
+#print axioms GLCFoundations.Spaces.Straight.side_ends
+#print axioms GLCFoundations.Spaces.Straight.side_ext
+#print axioms GLCFoundations.Spaces.Straight.Hom
+#print axioms GLCFoundations.Spaces.Straight.Hom.pre
+#print axioms GLCFoundations.Spaces.Straight.Hom.post
+#print axioms GLCFoundations.Spaces.Straight.Hom.fork
+#print axioms GLCFoundations.Spaces.Straight.Hom.symm
+#print axioms GLCFoundations.Spaces.Straight.Hom.trans
+#print axioms GLCFoundations.Spaces.Straight.exchange
+#print axioms GLCFoundations.Spaces.Straight.extend_paths
+#print axioms GLCFoundations.Spaces.Straight.space_kan
+#print axioms GLCFoundations.Spaces.Straight.families_kan
+#print axioms GLCFoundations.Spaces.Straight.frame
+#print axioms GLCFoundations.Spaces.Straight.row
+#print axioms GLCFoundations.Spaces.Straight.col
+#print axioms GLCFoundations.Spaces.Straight.frame_ext
+#print axioms GLCFoundations.Spaces.Straight.paste
+#print axioms GLCFoundations.Spaces.Straight.turn
+#print axioms GLCFoundations.Spaces.Straight.adjust
+#print axioms GLCFoundations.Spaces.Straight.pull
+#print axioms GLCFoundations.Spaces.Straight.watch_pull
+#print axioms GLCFoundations.Spaces.Straight.leg_pull
+#print axioms GLCFoundations.Spaces.Straight.leg_pre
+#print axioms GLCFoundations.Spaces.Straight.vary
+#print axioms GLCFoundations.Spaces.Straight.vary_end
+#print axioms GLCFoundations.Spaces.Straight.vary_pre
+#print axioms GLCFoundations.Spaces.Straight.vary_restrict
+#print axioms GLCFoundations.Spaces.Straight.vary_post
+#print axioms GLCFoundations.Spaces.Straight.vary_constant
+#print axioms GLCFoundations.Spaces.Straight.Replacement
+#print axioms GLCFoundations.Spaces.Straight.Replacement.trial
+#print axioms GLCFoundations.Spaces.Straight.Replacement.correction
+#print axioms GLCFoundations.Spaces.Straight.Replacement.correction_start
+#print axioms GLCFoundations.Spaces.Straight.Replacement.trial_end
+#print axioms GLCFoundations.Spaces.Straight.Replacement.correction_fixed
+#print axioms GLCFoundations.Spaces.Straight.Replacement.reflect_aux
+#print axioms GLCFoundations.Spaces.Straight.Replacement.reflect
+#print axioms GLCFoundations.Spaces.Straight.Replacement.shrink
+#print axioms GLCFoundations.Spaces.Straight.Replacement.deform
+#print axioms GLCFoundations.Spaces.Straight.Replacement.tile
+#print axioms GLCFoundations.Spaces.Straight.Tracks
+#print axioms GLCFoundations.Spaces.Straight.Tracks.compare
+#print axioms GLCFoundations.Spaces.Straight.Tracks.watch_compare
+#print axioms GLCFoundations.Spaces.Straight.Tracks.post
+#print axioms GLCFoundations.Spaces.Straight.Tracks.compare_post
+#print axioms GLCFoundations.Spaces.Straight.varySquare
+#print axioms GLCFoundations.Spaces.Straight.vary_row
+#print axioms GLCFoundations.Spaces.Straight.vary_col
+#print axioms GLCFoundations.Spaces.Straight.Replacement.tracks
+#print axioms GLCFoundations.Spaces.Straight.Replacement.compare_pull
+#print axioms GLCFoundations.Spaces.Straight.EquivMap
+#print axioms GLCFoundations.Spaces.Straight.EquivMap.comp
+#print axioms GLCFoundations.Spaces.Straight.restrict_equiv
+#print axioms GLCFoundations.Spaces.Straight.Replacement.equivalence
+#print axioms GLCFoundations.Spaces.Straight.Replacement.equivalence_post
+#print axioms GLCFoundations.Spaces.Straight.original
+#print axioms GLCFoundations.Spaces.Straight.unionCone
+#print axioms GLCFoundations.Spaces.Straight.step_value
+#print axioms GLCFoundations.Spaces.Straight.replacement
+#print axioms GLCFoundations.Spaces.Straight.based
+#print axioms GLCFoundations.Spaces.Straight.signed
+#print axioms GLCFoundations.Spaces.Straight.signed_at
+#print axioms GLCFoundations.Spaces.Straight.signed_equiv
+#print axioms GLCFoundations.Spaces.Straight.sample
+#print axioms GLCFoundations.Spaces.Straight.sample_eq
+#print axioms GLCFoundations.Spaces.Straight.signed_film
+#print axioms GLCFoundations.Spaces.Straight.imageTracks
+#print axioms GLCFoundations.Spaces.Straight.tracks_eq
+#print axioms GLCFoundations.Spaces.Straight.image_leg
+#print axioms GLCFoundations.Spaces.Straight.coherent
+#print axioms GLCFoundations.Spaces.Straight.Example.observed
+#print axioms GLCFoundations.Spaces.Straight.Example.reads
+#print axioms GLCFoundations.Spaces.Straight.Example.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -20049,6 +20358,153 @@ example : Assembly.HasColimit actual := by
   obtain ⟨x,hx,_⟩ := regression.2.2.2
   exact ⟨x,hx⟩
 end UnionSmoke
+
+noncomputable section ReedySmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.FieldStages.Weights
+open GLCFoundations.FieldStages.Weights.Telescope
+open scoped GLCFoundations.FieldStages.Weights
+open Simplicial Opposite MonoidalCategory SimplicialModule
+open CategoryTheory.Limits
+open SSet.modelCategoryQuillen
+universe uReedy
+variable {k : Type uReedy} [Field k] {F : ℕ → Ch k} (f : ∀ j, F j ⟶ F (j+1))
+  {A B : Ch k} (i n : ℕ)
+open Compact (effect)
+open Compact.Reedy
+
+example : HomotopicalAlgebra.Cofibration ((Compact.Reedy.diagram f A).map
+    (homOfLE (Nat.le_succ i))) := cofibrant f A i
+
+example {K L : SSet.{uReedy}} (b : K ⟶ L) [Mono b] :
+    HasLiftingProperty b ((augmented f A).app i) := lifting_property f A i b
+
+example : SSet.KanComplex ((Compact.Reedy.diagram f A).obj i) := kan_stage f A i
+
+example : BasedEquiv (erase f A) := erase_equiv f A
+
+example (a : PerfectNerve.Good A) : BasedEquiv (evaluate f A) := evaluate_equiv f a
+
+example (a : PerfectNerve.Good A) :
+    effect n (evaluate f A) = effect n (erase f A) ≫ (Compact.afterColimit f n a).hom :=
+  normalized_evaluate f n a
+
+example (g : A ⟶ B) : colimMap (Compact.onSource (transition f) g) ≫ evaluate f A =
+    evaluate f B ≫ (Compact.Reedy.pre g).app (telescope f) := Compact.Reedy.natural f g
+
+example : PathExtension.endpoint _ 0 ≫ track f A i = underlyingMap (leg f A i) :=
+  start_track f A i
+
+example : PathExtension.endpoint _ 1 ≫ track f A i =
+    underlyingMap ((Compact.Reedy.maps A).map (f i)) ≫ underlyingMap (leg f A (i+1)) :=
+  end_track f A i
+
+example (D : naturals ⟶ ambient k) :
+    track (Coherent.stepMap D) A i ≫ underlyingMap (evaluate (Coherent.stepMap D) A) =
+      film A (Coherent.path D (Nat.le_succ i)) := evaluate_track A D i
+
+example : positive i ≠ 0 := (regression i).2.1
+
+example (d : ℕ) : ∃ x : Moore.basedEdges Delay.E,
+    Moore.edgeClass Delay.E x = Compact.Example.generator ∧
+    ∀ j, (∃ t : Delay.E _⦋2⦌, (Delay.E.δ 0).hom t = (Delay.atStage d j x).val ∧
+      (Delay.E.δ 1).hom t = 0 ∧ (Delay.E.δ 2).hom t = 0) ↔ d < j := by
+  obtain ⟨x,h,r,_⟩ := Delay.delayed d
+  exact ⟨x,h,r⟩
+end ReedySmoke
+
+noncomputable section SpacesSmoke
+open GLCFoundations GLCFoundations.Spaces
+open GLCFoundations.FieldStages.Weights GLCFoundations.FieldStages.Weights.Telescope
+open scoped GLCFoundations.FieldStages.Weights
+open Simplicial Opposite MonoidalCategory SimplicialCategory
+open SSet.modelCategoryQuillen
+universe uSpaces
+variable {X Y Z : SSet.{uSpaces}} [SSet.KanComplex Y]
+
+example (n : ℕ) (i : Fin (n+2)) (j : Z ⟶ X) [Mono j]
+    (a : X ⊗ (Λ[n+1,i] : SSet) ⟶ Y) (b : Z ⊗ Δ[n+1] ⟶ Y)
+    (h : j ▷ (Λ[n+1,i] : SSet) ≫ a = Z ◁ Λ[n+1,i].ι ≫ b) :
+    ∃ g : X ⊗ Δ[n+1] ⟶ Y, X ◁ Λ[n+1,i].ι ≫ g = a ∧ j ▷ (Δ[n+1] : SSet) ≫ g = b :=
+  product_lift j i a b h
+
+example : SSet.KanComplex ((ihom X).obj Y) := internal_kan X Y
+
+example (j : Z ⟶ X) [Mono j] :
+    HomotopicalAlgebra.Fibration ((MonoidalClosed.pre j).app Y) := restriction_fibration j Y
+
+example (U V : Spaces.Kan.{uSpaces}) : SSet.KanComplex (sHom U V) := locally_kan U V
+
+example : SSet.Quasicategory (SimplicialNerve Spaces.Kan.{uSpaces}) := Spaces.quasicategory
+
+variable {k : Type uSpaces} [Field k] (A B : Ch k) (D : naturals ⟶ ambient k) (i : ℕ)
+
+example : action A A B ≫ atId A B = 𝟙 _ := action_atId A B
+
+example : (Spaces.cocone A D).tip = CoherentNerve.Right.point
+    ((fromSource A).obj (Coherent.apex D)) := Spaces.tip A D
+
+example : (Spaces.cocone A D).cells.app _ (Coherent.node i) =
+    CoherentNerve.edge (Spaces.post A (Coherent.leg D i)) := leg_post A D i
+
+example : Compact.Reedy.track (Coherent.stepMap D) A i ≫
+    SimplicialModule.underlyingMap (Compact.Reedy.evaluate (Coherent.stepMap D) A) =
+      Spaces.film A D (Nat.le_succ i) := consecutive A D i
+
+example : Test.coeff i (Spaces.Rational.read.app (op ⦋1⦌) (Spaces.Rational.moving i)) = -1 :=
+  (Spaces.Rational.regression i).1
+
+example : ¬ ∃ x, (sHom Spaces.Rational.source Spaces.Rational.target).σ 0 x =
+    Spaces.Rational.moving i := (Spaces.Rational.regression i).2
+end SpacesSmoke
+
+noncomputable section StraightSmoke
+open GLCFoundations GLCFoundations.Spaces GLCFoundations.Spaces.Straight
+open GLCFoundations.FieldStages.Weights GLCFoundations.FieldStages.Weights.Telescope
+open scoped GLCFoundations.FieldStages.Weights SSet.modelCategoryQuillen
+open Simplicial Opposite MonoidalCategory SimplicialCategory CategoryTheory.Limits
+open GLCFoundations.PathExtension (endpoint)
+universe uStraight
+variable {D E : ℕ ⥤ SSet.{uStraight}} {P Y : SSet.{uStraight}} [SSet.KanComplex Y]
+
+example : SSet.KanComplex (families D Y) := families_kan D Y
+
+example (m : ∀ i, Mono (Straight.step D i)) (B : P.Subcomplex)
+    (a : P ⟶ families D Y) (e : Strict (B.ι ≫ a)) :
+    ∃ H : P ⊗ Δ[1] ⟶ families D Y, endpoint _ 0 ≫ H = a ∧
+      Strict (endpoint _ 1 ≫ H) ∧ Fixed B H := by
+  have h (i) : HomotopicalAlgebra.Fibration (tower D Y i) := by
+    letI := m i
+    exact restriction_fibration _ _
+  exact relative (fun i => internal_kan (D.obj i) Y) h B a e
+
+example {c : Cocone D} (hc : IsColimit c) (m : ∀ i, Mono (Straight.step D i)) :
+    ∃ (s : families D Y ⟶ Spaces.maps c.pt Y) (H : families D Y ⊗ Δ[1] ⟶ families D Y),
+      includeMap c Y ≫ s = 𝟙 _ ∧ endpoint _ 0 ≫ H = 𝟙 _ ∧
+      endpoint _ 1 ≫ H = s ≫ includeMap c Y ∧
+      includeMap c Y ▷ Δ[1] ≫ H = Straight.fst _ ≫ includeMap c Y :=
+  deformation hc m Y
+
+example (R : Replacement D E) {a b : P ⟶ families D Y}
+    (h : Straight.Hom (a ≫ Straight.pull R.p Y) (b ≫ Straight.pull R.p Y)) :
+    Straight.Hom a b := R.reflect h
+
+example (R : Replacement D E) {q : Cocone E} (hq : IsColimit q) :
+    EquivMap ((R.tracks q).compare Y) := R.equivalence hq Y
+
+variable {k : Type uStraight} [Field k] (A : Ch k) (d : naturals ⟶ ambient k) (i : ℕ)
+
+example (h : PerfectNerve.Good A) : EquivMap ((imageTracks A d).compare Y) :=
+  (Straight.coherent A d h Y).1
+
+example : sample (imageTracks A d) i = Spaces.film A d (Nat.le_succ i) :=
+  sample_eq _ _
+
+example : Test.coeff i (Straight.Example.observed i) = -1 :=
+  (Straight.Example.regression i).2.1
+
+example : ¬ ∃ x, (sHom (Test.lines i) (telescope Test.maps)).σ 0 x =
+    Straight.Example.observed i := (Straight.Example.regression i).2.2
+end StraightSmoke
 
 noncomputable section LimitSmoke
 open CategoryTheory.Limits
@@ -30712,6 +31168,312 @@ expected = {
     "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.after",
     "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.crossing",
     "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.regression",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.disk",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.past",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.stage",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.proj",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.node",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cell",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.transition",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.project_step",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.attach",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.mono_step",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.projection",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.empty_disk",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.empty_past",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.proj_node",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cylinder",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cylinder_end",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.history",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.out",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.node_out",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cell_out",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.out_step",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cocone",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.out_quotient",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.maps",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.mono_maps",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.diagram",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cofibration",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.regular",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.enter",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.enter_erase",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.enter_evaluate",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.iso_proj",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.projectionIso",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.effect_comp",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.normalized_erase",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.normalized_evaluate",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.iso_evaluate",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.start",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.shells",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.connect",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.rep",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.rep_π",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.retract",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.realize",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.value",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Split.absorb",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.eqv",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.add",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.exact_kernel",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Deforms",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.atTime",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.adjust",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.deform",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.BasedEquiv",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.equivalence",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.vertex",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.still",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide_start",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide_end",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.move",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.move_start",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.move_read",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide_proj",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.slide_path",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.film",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.film_end",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.post_apply",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.film_post",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.film_still",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.track",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.step_enter",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.start_track",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.end_track",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase_track",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate_track",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.augmented",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.pointwise",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.cofibrant",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.kan_stage",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase_equiv",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate_equiv",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.pre",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.natural",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.erase_natural",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.sequential",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.split_covers",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.lifts",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.lifting_property",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.lines",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.stop",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.E",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.link_iff",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.arrow",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.atStage",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.Delay.delayed",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.strict_path",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.evaluate_strict",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.moving",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.positive",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.survives",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.projects",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Reedy.regression",
+    "GLCFoundations.Spaces.kan_of_horns",
+    "GLCFoundations.Spaces.reflect",
+    "GLCFoundations.Spaces.reflect_map",
+    "GLCFoundations.Spaces.reflect_twice",
+    "GLCFoundations.Spaces.reflect_horn",
+    "GLCFoundations.Spaces.reverse_kan",
+    "GLCFoundations.Spaces.opposite",
+    "GLCFoundations.Spaces.flip",
+    "GLCFoundations.Spaces.unflip",
+    "GLCFoundations.Spaces.forward",
+    "GLCFoundations.Spaces.backward",
+    "GLCFoundations.Spaces.box",
+    "GLCFoundations.Spaces.apex_mem",
+    "GLCFoundations.Spaces.swing",
+    "GLCFoundations.Spaces.swing_mem",
+    "GLCFoundations.Spaces.tilt",
+    "GLCFoundations.Spaces.apex",
+    "GLCFoundations.Spaces.extend_box",
+    "GLCFoundations.Spaces.image",
+    "GLCFoundations.Spaces.product_lift",
+    "GLCFoundations.Spaces.absolute",
+    "GLCFoundations.Spaces.closed",
+    "GLCFoundations.Spaces.maps",
+    "GLCFoundations.Spaces.restrict",
+    "GLCFoundations.Spaces.internal_kan",
+    "GLCFoundations.Spaces.restriction_fibration",
+    "GLCFoundations.Spaces.eval",
+    "GLCFoundations.Spaces.comp_eval",
+    "GLCFoundations.Spaces.eval_comp",
+    "GLCFoundations.Spaces.Kan",
+    "GLCFoundations.Spaces.category",
+    "GLCFoundations.Spaces.enrichment",
+    "GLCFoundations.Spaces.locally_kan",
+    "GLCFoundations.Spaces.nerve",
+    "GLCFoundations.Spaces.quasicategory",
+    "GLCFoundations.Spaces.onNerve",
+    "GLCFoundations.Spaces.action",
+    "GLCFoundations.Spaces.evaluate",
+    "GLCFoundations.Spaces.action_id",
+    "GLCFoundations.Spaces.action_comp",
+    "GLCFoundations.Spaces.represent",
+    "GLCFoundations.Spaces.representNerve",
+    "GLCFoundations.Spaces.atId",
+    "GLCFoundations.Spaces.action_atId",
+    "GLCFoundations.Spaces.applyMixed",
+    "GLCFoundations.Spaces.applyCone",
+    "GLCFoundations.Spaces.push",
+    "GLCFoundations.Spaces.push_target",
+    "GLCFoundations.Spaces.path_image",
+    "GLCFoundations.Spaces.move_image",
+    "GLCFoundations.Spaces.fromSource",
+    "GLCFoundations.Spaces.toSpaces",
+    "GLCFoundations.Spaces.post",
+    "GLCFoundations.Spaces.arrow_post",
+    "GLCFoundations.Spaces.edge_post",
+    "GLCFoundations.Spaces.diagram",
+    "GLCFoundations.Spaces.cocone",
+    "GLCFoundations.Spaces.tip",
+    "GLCFoundations.Spaces.diagram_arrow",
+    "GLCFoundations.Spaces.leg_post",
+    "GLCFoundations.Spaces.triangle",
+    "GLCFoundations.Spaces.path",
+    "GLCFoundations.Spaces.path_post",
+    "GLCFoundations.Spaces.spine_eq",
+    "GLCFoundations.Spaces.spine_iff",
+    "GLCFoundations.Spaces.film",
+    "GLCFoundations.Spaces.film_eq",
+    "GLCFoundations.Spaces.consecutive",
+    "GLCFoundations.Spaces.stage_fibration",
+    "GLCFoundations.Spaces.Rational.source",
+    "GLCFoundations.Spaces.Rational.target",
+    "GLCFoundations.Spaces.Rational.moving",
+    "GLCFoundations.Spaces.Rational.read",
+    "GLCFoundations.Spaces.Rational.recovers",
+    "GLCFoundations.Spaces.Rational.regression",
+    "GLCFoundations.Spaces.Straight.Family",
+    "GLCFoundations.Spaces.Straight.space",
+    "GLCFoundations.Spaces.Straight.coord",
+    "GLCFoundations.Spaces.Straight.watch",
+    "GLCFoundations.Spaces.Straight.leg",
+    "GLCFoundations.Spaces.Straight.seam",
+    "GLCFoundations.Spaces.Straight.watch_pre",
+    "GLCFoundations.Spaces.Straight.family_ext",
+    "GLCFoundations.Spaces.Straight.pack",
+    "GLCFoundations.Spaces.Straight.watch_pack",
+    "GLCFoundations.Spaces.Straight.fst",
+    "GLCFoundations.Spaces.Straight.Fixed",
+    "GLCFoundations.Spaces.Straight.wall",
+    "GLCFoundations.Spaces.Straight.square",
+    "GLCFoundations.Spaces.Straight.left",
+    "GLCFoundations.Spaces.Straight.Good",
+    "GLCFoundations.Spaces.Straight.Tile",
+    "GLCFoundations.Spaces.Straight.advance",
+    "GLCFoundations.Spaces.Straight.assemble",
+    "GLCFoundations.Spaces.Straight.Strict",
+    "GLCFoundations.Spaces.Straight.strict_iff",
+    "GLCFoundations.Spaces.Straight.Strict.compatible",
+    "GLCFoundations.Spaces.Straight.relative",
+    "GLCFoundations.Spaces.Straight.step",
+    "GLCFoundations.Spaces.Straight.tower",
+    "GLCFoundations.Spaces.Straight.families",
+    "GLCFoundations.Spaces.Straight.swap",
+    "GLCFoundations.Spaces.Straight.read",
+    "GLCFoundations.Spaces.Straight.write",
+    "GLCFoundations.Spaces.Straight.read_write",
+    "GLCFoundations.Spaces.Straight.write_read",
+    "GLCFoundations.Spaces.Straight.read_inj",
+    "GLCFoundations.Spaces.Straight.read_restrict",
+    "GLCFoundations.Spaces.Straight.read_pre",
+    "GLCFoundations.Spaces.Straight.nat_steps",
+    "GLCFoundations.Spaces.Straight.asCocone",
+    "GLCFoundations.Spaces.Straight.descend",
+    "GLCFoundations.Spaces.Straight.descend_leg",
+    "GLCFoundations.Spaces.Straight.joint",
+    "GLCFoundations.Spaces.Straight.restrict_comp",
+    "GLCFoundations.Spaces.Straight.includeMap",
+    "GLCFoundations.Spaces.Straight.watch_include",
+    "GLCFoundations.Spaces.Straight.leg_include",
+    "GLCFoundations.Spaces.Straight.include_mono",
+    "GLCFoundations.Spaces.Straight.strict_desc",
+    "GLCFoundations.Spaces.Straight.strict_image",
+    "GLCFoundations.Spaces.Straight.deformation",
+    "GLCFoundations.Spaces.Straight.Rim",
+    "GLCFoundations.Spaces.Straight.ends",
+    "GLCFoundations.Spaces.Straight.side",
+    "GLCFoundations.Spaces.Straight.side_ends",
+    "GLCFoundations.Spaces.Straight.side_ext",
+    "GLCFoundations.Spaces.Straight.Hom",
+    "GLCFoundations.Spaces.Straight.Hom.pre",
+    "GLCFoundations.Spaces.Straight.Hom.post",
+    "GLCFoundations.Spaces.Straight.Hom.fork",
+    "GLCFoundations.Spaces.Straight.Hom.symm",
+    "GLCFoundations.Spaces.Straight.Hom.trans",
+    "GLCFoundations.Spaces.Straight.exchange",
+    "GLCFoundations.Spaces.Straight.extend_paths",
+    "GLCFoundations.Spaces.Straight.space_kan",
+    "GLCFoundations.Spaces.Straight.families_kan",
+    "GLCFoundations.Spaces.Straight.frame",
+    "GLCFoundations.Spaces.Straight.row",
+    "GLCFoundations.Spaces.Straight.col",
+    "GLCFoundations.Spaces.Straight.frame_ext",
+    "GLCFoundations.Spaces.Straight.paste",
+    "GLCFoundations.Spaces.Straight.turn",
+    "GLCFoundations.Spaces.Straight.adjust",
+    "GLCFoundations.Spaces.Straight.pull",
+    "GLCFoundations.Spaces.Straight.watch_pull",
+    "GLCFoundations.Spaces.Straight.leg_pull",
+    "GLCFoundations.Spaces.Straight.leg_pre",
+    "GLCFoundations.Spaces.Straight.vary",
+    "GLCFoundations.Spaces.Straight.vary_end",
+    "GLCFoundations.Spaces.Straight.vary_pre",
+    "GLCFoundations.Spaces.Straight.vary_restrict",
+    "GLCFoundations.Spaces.Straight.vary_post",
+    "GLCFoundations.Spaces.Straight.vary_constant",
+    "GLCFoundations.Spaces.Straight.Replacement",
+    "GLCFoundations.Spaces.Straight.Replacement.trial",
+    "GLCFoundations.Spaces.Straight.Replacement.correction",
+    "GLCFoundations.Spaces.Straight.Replacement.correction_start",
+    "GLCFoundations.Spaces.Straight.Replacement.trial_end",
+    "GLCFoundations.Spaces.Straight.Replacement.correction_fixed",
+    "GLCFoundations.Spaces.Straight.Replacement.reflect_aux",
+    "GLCFoundations.Spaces.Straight.Replacement.reflect",
+    "GLCFoundations.Spaces.Straight.Replacement.shrink",
+    "GLCFoundations.Spaces.Straight.Replacement.deform",
+    "GLCFoundations.Spaces.Straight.Replacement.tile",
+    "GLCFoundations.Spaces.Straight.Tracks",
+    "GLCFoundations.Spaces.Straight.Tracks.compare",
+    "GLCFoundations.Spaces.Straight.Tracks.watch_compare",
+    "GLCFoundations.Spaces.Straight.Tracks.post",
+    "GLCFoundations.Spaces.Straight.Tracks.compare_post",
+    "GLCFoundations.Spaces.Straight.varySquare",
+    "GLCFoundations.Spaces.Straight.vary_row",
+    "GLCFoundations.Spaces.Straight.vary_col",
+    "GLCFoundations.Spaces.Straight.Replacement.tracks",
+    "GLCFoundations.Spaces.Straight.Replacement.compare_pull",
+    "GLCFoundations.Spaces.Straight.EquivMap",
+    "GLCFoundations.Spaces.Straight.EquivMap.comp",
+    "GLCFoundations.Spaces.Straight.restrict_equiv",
+    "GLCFoundations.Spaces.Straight.Replacement.equivalence",
+    "GLCFoundations.Spaces.Straight.Replacement.equivalence_post",
+    "GLCFoundations.Spaces.Straight.original",
+    "GLCFoundations.Spaces.Straight.unionCone",
+    "GLCFoundations.Spaces.Straight.step_value",
+    "GLCFoundations.Spaces.Straight.replacement",
+    "GLCFoundations.Spaces.Straight.based",
+    "GLCFoundations.Spaces.Straight.signed",
+    "GLCFoundations.Spaces.Straight.signed_at",
+    "GLCFoundations.Spaces.Straight.signed_equiv",
+    "GLCFoundations.Spaces.Straight.sample",
+    "GLCFoundations.Spaces.Straight.sample_eq",
+    "GLCFoundations.Spaces.Straight.signed_film",
+    "GLCFoundations.Spaces.Straight.imageTracks",
+    "GLCFoundations.Spaces.Straight.tracks_eq",
+    "GLCFoundations.Spaces.Straight.image_leg",
+    "GLCFoundations.Spaces.Straight.coherent",
+    "GLCFoundations.Spaces.Straight.Example.observed",
+    "GLCFoundations.Spaces.Straight.Example.reads",
+    "GLCFoundations.Spaces.Straight.Example.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

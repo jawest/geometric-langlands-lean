@@ -1068,8 +1068,102 @@ DG or geometric hypotheses of either part.
    every step. Each step contributes an H₁ class missed at the previous
    stage. Taking the telescope itself as source, [even the identity
    class](GLCLimitFailure.lean) in H₀ fails to factor through any stage.
-   The homology isomorphisms do not establish a comparison of coherent
-   colimits in spaces with the right mapping space into T.
+
+   **A cofibrant model for sequential mapping spaces.** For the same
+   D, let Fᵢ be its vertices and fᵢ the chain maps of the consecutive
+   edges. The [replacement](GLCReedyStages.lean) at i is the sum of Fᵢ
+   and one identity cone for each earlier Fⱼ. Keep the old cones and
+   send x in Fᵢ to (inr x, fᵢ x) in the new cone and Fᵢ₊₁. After
+   applying M(A,−), the transitions are [cofibrations](GLCReedyComparison.lean)
+   of Kan complexes. The natural projection back to the given sequence
+   [lifts against every simplicial monomorphism](GLCReedyLifts.lean)
+   at each index and is a based simplicial homotopy equivalence there.
+
+   Take the ordinary simplicial colimit R of this cofibrant replacement
+   as the sequential homotopy colimit model. Two [actual comparison
+   maps](GLCReedyMono.lean) give
+
+       colimᵢ M(A,Fᵢ) ← R → M(A,T).
+
+   Both maps are natural in A. The left one is a based simplicial
+   homotopy equivalence for all A. The right one is such an equivalence
+   for perfect A. On normalized homology the right map equals the left
+   map followed by [the earlier comparison](GLCReedyCompare.lean).
+   To obtain [actual homotopy inverses](GLCReedyEquiv.lean), choose a
+   generalized inverse on normalized chains over the field. Contract
+   the acyclic complements by boundary filling and [keep zero fixed](GLCReedyContract.lean)
+   throughout the simplicial homotopies.
+
+   The legs into R carry [interval homotopies](GLCReedyCocone.lean)
+   between each leg and the next leg composed with the step. Projection
+   makes them constant. Evaluation gives precisely postcomposition by
+   the [signed adjacent triangle paths](GLCReedyTrack.lean) of the
+   original full-ordinal cocone, in every input simplicial degree.
+   The [rational tests](GLCReedyTest.lean) detect coefficient −1 and a
+   surviving class in H₁. Another [based edge](GLCReedyDelay.lean) first
+   bounds a null triangle at stage d+1 and also bounds one in R.
+
+   **Mapping into the coherent nerve of Kan complexes.** For simplicial
+   sets X and Y in universe u, use the pinned presheaf exponential Yˣ.
+   With Y Kan, [restriction along any monomorphism](GLCSpacesInternal.lean)
+   Z → X is a Kan fibration Yˣ → Yᶻ. In particular Yˣ is Kan. To prove
+   the [horn extension](GLCSpacesProduct.lean), transport the relative
+   cylinder lift through [simplex reversal](GLCSpacesReverse.lean)
+   so either endpoint may be prescribed. On Δ[n] with missing vertex
+   i, the two homotopies from min(i,x) to i and x preserve Λ[n,i].
+   They preserve [the union](GLCSpacesBox.lean) of X × Λ[n,i] with
+   Z × Δ[n] as well. Extend first backwards from the constant vertex
+   and then forwards to the identity.
+
+   Restrict the closed self-enrichment to Kan complexes. The resulting
+   [coherent nerve](GLCSpacesNerve.lean) is a quasicategory in universe
+   u+1. For any field complex A, [enriched postcomposition](GLCSpacesFunctor.lean)
+   gives a simplicial map from the field-complex nerve to this nerve.
+   It sends the entire telescope cocone to a [cocone of spaces](GLCSpacesSequence.lean)
+   on the image of D. Its legs are postcomposition by the telescope
+   legs. For each i ≤ j the uncurried path from the image triangle
+   acts by composition with the original path. For j = i+1 this is
+   exactly the [evaluated homotopy through R](GLCSpacesComparison.lean).
+   [Evaluation at the identity](GLCSpacesTest.lean) reads coefficient
+   −1 from a nondegenerate internal-Hom edge over the rational sequence.
+
+   **Straightening compatible paths.** For a sequence of simplicial
+   sets Xᵢ with steps uᵢ, take a Kan target Y. A simplex of the
+   [family space](GLCStraightFamily.lean) consists of a path in
+   each Y^(Xᵢ) with that simplex as parameter. Its starting point is
+   the i-th leg. Its endpoint is the next leg restricted along uᵢ.
+   This [space is Kan](GLCStraightKan.lean). When the steps are monic,
+   a family over any simplicial parameter P can be [straightened
+   relative to any subcomplex](GLCStraightRelative.lean) where the paths
+   are already constant. Fill a square with stationary top and lift
+   its remaining side along the restriction fibration. Repeating this
+   for successive steps gives the simultaneous homotopy. A strict
+   family descends uniquely to the ordinary union by the cartesian
+   adjunction. Restriction from maps out of the union therefore
+   exhibits a [strong deformation retract](GLCStraightRetract.lean).
+
+   For the original sequence of mapping spaces, the chosen stage sections
+   commute with steps via the signed slides. Their projections are
+   constant. This gives [reflection of homotopies](GLCStraightReflect.lean)
+   after pulling families back to the cofibrant sequence. The stage
+   projections lift against the whole [boundary of a square](GLCStraightLift.lean),
+   producing a homotopy from the pulled-back [comparison with slides](GLCStraightEvaluate.lean)
+   to strict restriction. Composing with the equivalence from R to
+   M(A,T) for perfect A gives the following [simplicial homotopy
+   equivalence](GLCStraightCoherent.lean) for every Kan Y
+
+       Y^M(A,T) → families(i ↦ M(A,Fᵢ), Y).
+
+   The comparison uses precisely the adjacent triangle paths in the
+   image of the full-ordinal cocone. Testing with the identity map and
+   then the identity of the [rational line](GLCStraightTest.lean)
+   detects coefficient −1 and a nondegenerate edge.
+
+   By `Spaces.spine_iff` the remaining universal property is initiality
+   of that image cocone on the consecutive-edge diagram. The calculation
+   above still needs a comparison with the join-defined cocone category,
+   including its outgoing right mapping spaces with prescribed target
+   cocone. Arbitrary filtered compactness and Ind-completion remain open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
