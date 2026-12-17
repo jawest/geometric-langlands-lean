@@ -1611,8 +1611,8 @@ transition between the actual chart trivializations.
 `Cech.sectionNormalForm` gives the base-linear coefficient comparison
 on their Čech quotient. The audit checks independence of the classes
 of `X⁻²` and `X⁻¹` in this section quotient at twist `−3` and checks
-dimension zero at `−1`. A comparison with derived sheaf cohomology
-would require an acyclicity or other comparison theorem.
+dimension zero at `−1`. The comparison below uses the connecting
+map associated to the actual two-chart resolution.
 
 [GLCProjectiveLineResidue.lean](GLCProjectiveLineResidue.lean) proves
 Čech-level residue duality for every `n ≥ 0`. It pairs global sections
@@ -1647,13 +1647,50 @@ abelian-group stalks. At `z = −3` the audit checks this together with
 failure of surjectivity on global sections. The class of `X⁻¹`
 obstructs a global lift for every `z < −1`.
 
-The pin defines `CategoryTheory.Sheaf.H` via Ext in
-[`SheafCohomology/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean).
-To use this as an acyclic resolution one still needs vanishing of
-`Sheaf.H F q` for `q > 0` and `F` the underlying abelian sheaf of
-each of the chart and overlap direct images above. The pin supplies
-no such affine direct-image vanishing theorem. The short exact
-sequence alone does not identify the Čech quotient with sheaf cohomology.
+### Sheaf cohomology of the twists
+
+The pin defines [`CategoryTheory.Sheaf.H`](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean)
+by Ext from the constant integer sheaf. We take the underlying abelian
+sheaves, using the standard Ext universe. [`short_exact`](GLCProjectiveCohomologyResolution.lean)
+checks exactness there, including local surjectivity. The general
+[connecting map](GLCProjectiveCohomologyConnecting.lean) composes a
+section with the extension class. Its kernel is the image on sections.
+Surjectivity follows if the middle term has vanishing H¹, and
+`vanish_next` gives the higher-degree criterion.
+
+The acyclicity inputs are proved in this model.
+
+* For an abelian sheaf on a Noetherian space, suppose the difference
+  from sections on U and V onto sections on U ∩ V is surjective for
+  every pair of opens. For a short exact sequence with this sheaf as
+  kernel, [adjusting and gluing lifts](GLCProjectiveCohomologyGlue.lean)
+  makes the last map surjective on every open. We construct
+  [enough injectives](GLCProjectiveCohomologyInjectives.lean) and
+  prove [surjectivity of restrictions](GLCProjectiveCohomologyFlasque.lean)
+  for injective sheaves. The cokernel of an embedding into an injective
+  therefore has surjective restrictions too. [`acyclic_of_pairs`](GLCProjectiveCohomologyAcyclic.lean)
+  uses dimension shifting to prove vanishing in all positive degrees.
+* On the affine line every open is principal. [Partial fractions](GLCProjectiveCohomologyFractions.lean)
+  split a section on D(fg) between D(f) and D(g), allowing common
+  factors via the identity a x² + b y² = x y for suitable a, b in k[X].
+  The difference property [passes to open restrictions and ordinary
+  direct images](GLCProjectiveCohomologyOpen.lean). This proves
+  [`charts_acyclic` and `overlap_acyclic`](GLCProjectiveCohomologyVanishing.lean)
+  for the two actual terms of the resolution on the glued model.
+
+[The comparison](GLCProjectiveCohomologyComparison.lean) identifies H⁰
+with matching sections and H¹ with the first Čech quotient, additively.
+The coordinates of the connecting class of a section are exactly its
+Laurent coefficients at z < m < 0. All degrees ≥ 2 vanish.
+[The section and residue formulas](GLCProjectiveCohomologyResidue.lean)
+give H⁰ as polynomials of degree ≤ z for z ≥ 0 and zero otherwise.
+H¹ vanishes exactly for z ≥ −1. At z = −2 the trace reads the
+coefficient of X⁻¹ in the dX frame. The F₃ tests check trace one for
+dX/X and the signed pair (1, −1) at z = −3.
+
+These are additive isomorphisms for individual sheaf cohomology groups.
+A comparison of complexes representing derived global sections and a
+calculation of de Rham hypercohomology remain separate steps.
 
 ### Differential line on the two charts
 
@@ -1800,6 +1837,88 @@ chart uses Yⁱ = X⁻ⁱ. Both keep 1 fixed. For 0 < i < p the latter gives
 X^(p−i) times the inverse **target** coordinate, acting upstairs by X⁻ᵖ.
 Only the differential frame uses the sign in −dY. No assumption on
 the characteristic or perfection of the field is needed here.
+
+### Splitting of the ordinary direct image of 𝒪
+
+For every positive exponent p the [scheme-module isomorphism
+`PowerSum.splitting`](GLCProjectiveCartierSummandSum.lean) identifies the
+ordinary direct image of 𝒪 with the finite biproduct indexed by Fin p.
+Index 0 contributes 𝒪(0), and each of the p−1 other indices contributes
+𝒪(−1). These are the [original twist equalizers](GLCProjectiveLineEqualizer.lean).
+In the convention f(X) = X^z g(X⁻¹), the infinity generator for mode i > 0
+is Y^(p−i) = X⁻ᵖ Xⁱ. Thus its scalar in the target chart is the inverse
+coordinate. [Reindexing](GLCProjectiveCartierSummandBasis.lean) fixes
+the constant generator.
+
+The [mode inclusions and projections](GLCProjectiveCartierSummandMaps.lean)
+respect the Laurent restriction maps. Their composites are orthogonal
+and [sum to the identity](GLCProjectiveCartierSummandTotal.lean) on the
+glued sheaf. The proof compares this sheaf to the [actual pushforward](GLCProjectiveCartierSummandPush.lean)
+on the target cover and transports both [twist boundaries](GLCProjectiveCartierSummandTwist.lean)
+along the isomorphism of the two overlap schemes. On [global sections](GLCProjectiveCartierSummandSections.lean),
+the weight-zero projection is an additive equivalence with inverse
+given by its inclusion. This calculation uses only ordinary module sheaves
+on the two-chart model.
+
+### Signed forms and the matrix of the differential
+
+For the same power map with p > 0, [FormSum.splitting](GLCProjectiveCartierFormSumSplit.lean)
+identifies the ordinary pushforward of the signed form sheaf with
+𝒪(−2) ⊕ 𝒪(−1)^(p−1). The summands are the twist equalizers on the
+two-chart model. [signedLine](GLCProjectiveCartierFormSumLine.lean)
+changes the overlap frame from dX/X to dX by multiplying coefficients
+by X⁻¹. The resulting isomorphism with 𝒪(−2) gives `twistSplitting`
+on its actual pushforward.
+
+In the [form bases](GLCProjectiveCartierFormSumBasis.lean) the zero mode
+has generators X^(p−1) dX and Y^(p−1) (−dY). In the common dX/X frame
+their coefficients are Xᵖ and X⁻ᵖ, giving transition X^(−2p).
+For 0 < i < p the coefficients are Xⁱ and X^(i−p), giving transition
+X⁻ᵖ. These have degrees −2 and −1 in the target coordinate Xᵖ.
+The shared [mode maps](GLCProjectiveCartierSummandMaps.lean) turn these
+computations into inclusions and projections of sheaves.
+
+In characteristic p, [derivative_basis](GLCProjectiveCartierFormSumDerivative.lean)
+gives the same coefficient i on each chart since −(p−i) = i in k.
+[FormSum.differential_matrix](GLCProjectiveCartierFormSumMatrix.lean)
+identifies the previously constructed `Global.pushD` with the biproduct
+map whose first entry 𝒪(0) → 𝒪(−2) is zero and whose other entries
+act by i on 𝒪(−1). The theorem `twist_matrix` expresses the same
+identity on the structure and twist direct images. The [first positive
+entry](GLCProjectiveCartierFormSumComponent.lean) is nonzero on the
+zero chart. These are ordinary sheaf maps on the specified model.
+
+### Čech total of the ordinary pushed differential
+
+Over a field of positive characteristic p,
+[Pushed.pushedTotal](GLCProjectiveCartierTotalContraction.lean) evaluates
+the ordinary direct images and `Global.pushD` on the two actual chart
+opens and their intersection. With zero-chart restriction minus
+infinity-chart restriction as δ, the arrows are
+s ↦ (δs, ds) and (f, ω) ↦ δω − df.
+
+The two biproduct splittings and `FormSum.differential_matrix` give
+a [partial inverse](GLCProjectiveCartierTotalInverse.lean) h. It is
+zero on the resonant form mode and multiplies mode i > 0 by the
+representative of i⁻¹ in ℤ/p. The remaining vertical map is zero
+from 𝒪(0) to 𝒪(−2). The [chain maps](GLCProjectiveCartierTotalComplex.lean)
+include and project those rows. The homotopy sends (f, ω) to hω and
+η to (−hη, 0). The identities `contract₀`, `contract₁`, `contract₂`
+prove that dH + Hd is the identity
+minus the projection followed by inclusion. The [mode test](GLCProjectiveCartierTotalModes.lean)
+checks the minus sign on each nonzero mode.
+
+[The twist rows](GLCProjectiveCartierTotalTwists.lean) identify the
+remaining differences with `Cech.sectionDifference`. This yields
+constants in degree zero, exactness in the middle and residue in
+degree two, normalized to one on the lift of dX/X in the surviving row.
+Independently, [Pushed.comparison](GLCProjectiveCartierTotalComparison.lean)
+is a k-linear isomorphism of short complexes to `DeRham.total`.
+It uses the [fixed inverse-image opens](GLCProjectiveCartierTotalPower.lean),
+the signed derivatives in dX and −dY, and surjectivity of the function
+difference to check the derivative on all overlap sections.
+These computations are for the specified Čech cover. A comparison with
+derived global hypercohomology would require a separate argument.
 
 ### Logarithmic class of a twist
 
