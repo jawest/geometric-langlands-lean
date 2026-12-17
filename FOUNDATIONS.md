@@ -2639,3 +2639,24 @@ comparison isolates the eventual coconnectivity estimate rather than
 proving it. At the other end, the triangle shortcut avoids using the
 category of modules at the final implication, but not the geometric
 proof of the tensor description or of invertibility of the algebra unit.
+
+### Multiplication on the affine Laurent torus
+
+[Multiplication](GLCLaurentProduct.lean) acts by n ↦ (n,n) in k[ℤ²].
+Its Kähler pullback takes dlog X to dlog X₁ + dlog X₂. Evaluation at
+one kills the form. [Restriction to the diagonal](GLCLaurentProductPower.lean)
+recovers the existing power map for p = 2 and doubles dlog X.
+The inclusion of constant logarithmic forms commutes with these
+pullbacks before passing to cohomology. The diagonal also sends
+X₁/X₂ to 1, so projecting onto weight zero need not commute.
+
+[The logarithmic frame](GLCLaurentProductForms.lean) identifies the
+Kähler module with two copies of the Laurent ring. The determinant
+realizes its exterior square by the alternating universal property.
+In the [three-term de Rham complex](GLCLaurentProductDeRham.lean),
+d(a,b) = E₁ b − E₂ a for the Euler derivations. In characteristic zero
+contraction on each nonzero weight uses the reciprocal of its first
+nonzero coordinate. The three homotopy identities reduce closed forms
+to their constant coefficients. The audit checks weights (2,−3) and
+(0,3), including the minus sign of the second interior product.
+This calculation concerns the affine torus only.

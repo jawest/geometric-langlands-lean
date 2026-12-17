@@ -307,6 +307,7 @@ import GLCProjectiveLineLogClass
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
+import GLCLaurentProductPower
 import GLCProjectiveLinePowerTwist
 import GLCProjectiveLinePowerComparison
 import GLCProjectiveLinePowerSections
@@ -1151,6 +1152,82 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Horizontal.basis_apply
 #print axioms GLC1.ProjectiveLine.Horizontal.basis_pair
 #print axioms GLC1.ProjectiveLine.Power.laurent
+#print axioms GLCLaurentProduct.R
+#print axioms GLCLaurentProduct.χ
+#print axioms GLCLaurentProduct.χ_add
+#print axioms GLCLaurentProduct.χ_zero
+#print axioms GLCLaurentProduct.mu
+#print axioms GLCLaurentProduct.first
+#print axioms GLCLaurentProduct.second
+#print axioms GLCLaurentProduct.diag
+#print axioms GLCLaurentProduct.atOne
+#print axioms GLCLaurentProduct.mu_T
+#print axioms GLCLaurentProduct.first_T
+#print axioms GLCLaurentProduct.second_T
+#print axioms GLCLaurentProduct.diag_χ
+#print axioms GLCLaurentProduct.atOne_T
+#print axioms GLCLaurentProduct.logX
+#print axioms GLCLaurentProduct.logWeight
+#print axioms GLCLaurentProduct.logWeight_apply
+#print axioms GLCLaurentProduct.first_log
+#print axioms GLCLaurentProduct.second_log
+#print axioms GLCLaurentProduct.mu_log
+#print axioms GLCLaurentProduct.atOne_log
+#print axioms GLCLaurentProduct.diag_log
+#print axioms GLCLaurentProduct.scale
+#print axioms GLCLaurentProduct.scale_χ
+#print axioms GLCLaurentProduct.scale_coeff
+#print axioms GLCLaurentProduct.euler
+#print axioms GLCLaurentProduct.euler_χ
+#print axioms GLCLaurentProduct.euler_coeff
+#print axioms GLCLaurentProduct.coords
+#print axioms GLCLaurentProduct.coords_D
+#print axioms GLCLaurentProduct.coords_log
+#print axioms GLCLaurentProduct.assemble
+#print axioms GLCLaurentProduct.assemble_pair
+#print axioms GLCLaurentProduct.assemble_log
+#print axioms GLCLaurentProduct.D_χ
+#print axioms GLCLaurentProduct.frame
+#print axioms GLCLaurentProduct.expand
+#print axioms GLCLaurentProduct.wedge
+#print axioms GLCLaurentProduct.wedge_basis
+#print axioms GLCLaurentProduct.wedge_self
+#print axioms GLCLaurentProduct.wedge_universal
+#print axioms GLCLaurentProduct.left
+#print axioms GLCLaurentProduct.right
+#print axioms GLCLaurentProduct.curl
+#print axioms GLCLaurentProduct.curl_eq
+#print axioms GLCLaurentProduct.curl_D
+#print axioms GLCLaurentProduct.curl_leibniz
+#print axioms GLCLaurentProduct.curl_exact
+#print axioms GLCLaurentProduct.curl_log
+#print axioms GLCLaurentProduct.invariant
+#print axioms GLCLaurentProduct.invariant_closed
+#print axioms GLCLaurentProduct.coords_invariant
+#print axioms GLCLaurentProduct.ix
+#print axioms GLCLaurentProduct.iy
+#print axioms GLCLaurentProduct.hOne
+#print axioms GLCLaurentProduct.hTwo
+#print axioms GLCLaurentProduct.hOne_coeff
+#print axioms GLCLaurentProduct.hTwo_coords
+#print axioms GLCLaurentProduct.const_coeff
+#print axioms GLCLaurentProduct.wedgeMap
+#print axioms GLCLaurentProduct.wedgeMap_apply
+#print axioms GLCLaurentProduct.wedge_invariant
+#print axioms GLCLaurentProduct.exact_coeff
+#print axioms GLCLaurentProduct.curl_coeff
+#print axioms GLCLaurentProduct.interior
+#print axioms GLCLaurentProduct.retract_zero
+#print axioms GLCLaurentProduct.retract_one
+#print axioms GLCLaurentProduct.retract_two
+#print axioms GLCLaurentProduct.closed_iff
+#print axioms GLCLaurentProduct.exact_iff
+#print axioms GLCLaurentProduct.top_exact_iff
+#print axioms GLCLaurentProduct.diag_mu
+#print axioms GLCLaurentProduct.square_log
+#print axioms GLCLaurentProduct.invariant_pull
+#print axioms GLCLaurentProduct.alternating_zero
+#print axioms GLCLaurentProduct.diag_collision
 #print axioms GLC1.ProjectiveLine.Power.laurent_T
 #print axioms GLC1.ProjectiveLine.Power.laurent_C
 #print axioms GLC1.ProjectiveLine.Power.laurent_chart
@@ -10613,6 +10690,37 @@ example :
 
 end ProjectiveLinePowerSmoke
 
+section LaurentProductSmoke
+
+open GLCLaurentProduct KaehlerDifferential GLC1.ProjectiveLine.Forms
+
+example : pullForm ℚ (mu ℚ) (logX ℚ) =
+    logWeight ℚ (1, 0) + logWeight ℚ (0, 1) := mu_log ℚ
+
+example : pullForm ℚ (GLC1.ProjectiveLine.Power.laurent ℚ 2) (logX ℚ) ≠ 0 := by
+  rw [square_log]
+  intro h
+  have e := congrArg (laurentFrame ℚ) h
+  rw [map_add, map_zero, logX, map_smul, laurentFrame_dX, smul_eq_mul, mul_one] at e
+  have bad := congrArg (atOne ℚ) e
+  rw [map_add, atOne_T, map_zero] at bad
+  norm_num at bad
+
+-- The mixed weight (2, −3) has both Euler derivatives nonzero.
+example :
+    (coords ℚ (D ℚ (R ℚ) (χ ℚ (2, -3)))).1 (2, -3) = 2 ∧
+    (coords ℚ (D ℚ (R ℚ) (χ ℚ (2, -3)))).2 (2, -3) = -3 ∧
+    (coords ℚ (hTwo ℚ (χ ℚ (2, -3)))).2 (2, -3) = 1/2 := by
+  rw [coords_D, hTwo_coords]
+  norm_num [euler_coeff, scale_coeff, ix, χ, Finsupp.single_apply]
+
+-- On the second axis, ι₂(e₁ ∧ e₂) = −e₁.
+example : (coords ℚ (hTwo ℚ (χ ℚ (0, 3)))).1 (0, 3) = -(1/3) := by
+  rw [hTwo_coords, Finsupp.neg_apply, scale_coeff]
+  norm_num [iy, χ, Finsupp.single_apply]
+
+end LaurentProductSmoke
+
 section AmitsurSmoke
 open TensorProduct
 
@@ -17382,6 +17490,82 @@ expected = {
     "GLC1.ProjectiveLine.Horizontal.basis_apply",
     "GLC1.ProjectiveLine.Horizontal.basis_pair",
     "GLC1.ProjectiveLine.Power.laurent",
+    "GLCLaurentProduct.R",
+    "GLCLaurentProduct.χ",
+    "GLCLaurentProduct.χ_add",
+    "GLCLaurentProduct.χ_zero",
+    "GLCLaurentProduct.mu",
+    "GLCLaurentProduct.first",
+    "GLCLaurentProduct.second",
+    "GLCLaurentProduct.diag",
+    "GLCLaurentProduct.atOne",
+    "GLCLaurentProduct.mu_T",
+    "GLCLaurentProduct.first_T",
+    "GLCLaurentProduct.second_T",
+    "GLCLaurentProduct.diag_χ",
+    "GLCLaurentProduct.atOne_T",
+    "GLCLaurentProduct.logX",
+    "GLCLaurentProduct.logWeight",
+    "GLCLaurentProduct.logWeight_apply",
+    "GLCLaurentProduct.first_log",
+    "GLCLaurentProduct.second_log",
+    "GLCLaurentProduct.mu_log",
+    "GLCLaurentProduct.atOne_log",
+    "GLCLaurentProduct.diag_log",
+    "GLCLaurentProduct.scale",
+    "GLCLaurentProduct.scale_χ",
+    "GLCLaurentProduct.scale_coeff",
+    "GLCLaurentProduct.euler",
+    "GLCLaurentProduct.euler_χ",
+    "GLCLaurentProduct.euler_coeff",
+    "GLCLaurentProduct.coords",
+    "GLCLaurentProduct.coords_D",
+    "GLCLaurentProduct.coords_log",
+    "GLCLaurentProduct.assemble",
+    "GLCLaurentProduct.assemble_pair",
+    "GLCLaurentProduct.assemble_log",
+    "GLCLaurentProduct.D_χ",
+    "GLCLaurentProduct.frame",
+    "GLCLaurentProduct.expand",
+    "GLCLaurentProduct.wedge",
+    "GLCLaurentProduct.wedge_basis",
+    "GLCLaurentProduct.wedge_self",
+    "GLCLaurentProduct.wedge_universal",
+    "GLCLaurentProduct.left",
+    "GLCLaurentProduct.right",
+    "GLCLaurentProduct.curl",
+    "GLCLaurentProduct.curl_eq",
+    "GLCLaurentProduct.curl_D",
+    "GLCLaurentProduct.curl_leibniz",
+    "GLCLaurentProduct.curl_exact",
+    "GLCLaurentProduct.curl_log",
+    "GLCLaurentProduct.invariant",
+    "GLCLaurentProduct.invariant_closed",
+    "GLCLaurentProduct.coords_invariant",
+    "GLCLaurentProduct.ix",
+    "GLCLaurentProduct.iy",
+    "GLCLaurentProduct.hOne",
+    "GLCLaurentProduct.hTwo",
+    "GLCLaurentProduct.hOne_coeff",
+    "GLCLaurentProduct.hTwo_coords",
+    "GLCLaurentProduct.const_coeff",
+    "GLCLaurentProduct.wedgeMap",
+    "GLCLaurentProduct.wedgeMap_apply",
+    "GLCLaurentProduct.wedge_invariant",
+    "GLCLaurentProduct.exact_coeff",
+    "GLCLaurentProduct.curl_coeff",
+    "GLCLaurentProduct.interior",
+    "GLCLaurentProduct.retract_zero",
+    "GLCLaurentProduct.retract_one",
+    "GLCLaurentProduct.retract_two",
+    "GLCLaurentProduct.closed_iff",
+    "GLCLaurentProduct.exact_iff",
+    "GLCLaurentProduct.top_exact_iff",
+    "GLCLaurentProduct.diag_mu",
+    "GLCLaurentProduct.square_log",
+    "GLCLaurentProduct.invariant_pull",
+    "GLCLaurentProduct.alternating_zero",
+    "GLCLaurentProduct.diag_collision",
     "GLC1.ProjectiveLine.Power.laurent_T",
     "GLC1.ProjectiveLine.Power.laurent_C",
     "GLC1.ProjectiveLine.Power.laurent_chart",
