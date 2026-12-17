@@ -106,6 +106,7 @@ import GLCApexLiftTest
 import GLCRepTest
 import GLCSumTest
 import GLCTelTest
+import GLCOrdTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -9320,6 +9321,105 @@ set_option warningAsError true
 #print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.trace
 #print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.moving
 #print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.increasing
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Word
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.startVal
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.endVal
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.width
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.nodes
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.tile
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.mem_nodes
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.start_mem
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.end_mem
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.contained
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.bounds
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.tile_bounds
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Closed
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.narrow
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.spine_closed
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.monotone_nodes
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.exists_sorted
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Gap
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.firstGap
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Gap.old
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Gap.avoid
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.old
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.avoid
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.cover
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.unique
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.grow
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.closed
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Inner
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.horn
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.solve
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.add
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.upper
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.extend
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.spine_lifting
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.inner_of_horn
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.inner_anodyne
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.joinedFront
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.leftFace
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_omits
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_ordered
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_meet
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.front_mono
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.emptyFace
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.vertexConditions
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.rightFace
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_omits
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_ordered
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_meet
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.shellConditions
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.choices
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.forget
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.select
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.inner
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.extend
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.base_from_face
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.covers
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_lifting
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.trivial_fibration
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.proj
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.over_base
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.comparison
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.initial_iff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.colimit_iff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.telescope_covers
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.telescope_colimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.chosen
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.chosen_restrict
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.universal
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.tip_eq
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.adjacent
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.same_triangle
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.adjacent_faces
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.interval
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.adjacent_index
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.chain
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.triangle
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.on_adjacent
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.front_edge
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_vertex
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_vertex
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.edge_value
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.edge_comp
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.move_edge_comp
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.src
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.mid
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.dst
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.path
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.path_start
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.path_end
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.path_adjacent
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.sequential
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.strict_of_degenerate
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.distinct
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.moving
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -17746,6 +17846,54 @@ example (j : ℕ) :
         Telescope.actualTrack maps j :=
   (Telescope.Test.increasing.2 j).2
 end TelSmoke
+
+noncomputable section OrdSmoke
+open GLCFoundations GLCFoundations.FieldStages GLCFoundations.FieldStages.Weights
+open GLCFoundations.CoherentNerve Simplicial Opposite SimplicialCategory
+universe uOrd
+variable {K E S B : SSet.{uOrd}}
+example (p : E ⟶ K) (h : ∀ (n : ℕ) (i : Fin (n+3)), 0 < i → i < Fin.last (n+2) →
+    HasLiftingProperty (Λ[n+2,i]).ι p) : HasLiftingProperty Telescope.inclusion p :=
+  Telescope.Ordinal.inner_anodyne h
+
+example [SSet.Quasicategory S] (d : Telescope.naturals ⟶ S) (i : K ⟶ B) [Mono i] :
+    HasLiftingProperty i (Cocones.restrict Telescope.inclusion (d := d) rfl) :=
+  Telescope.Ordinal.trivial_fibration rfl i
+
+example [SSet.Quasicategory S] (d : Telescope.naturals ⟶ S) :
+    (∃ x, Cocones.IsColimitVertex d x) ↔
+    ∃ x, Cocones.IsColimitVertex (Telescope.inclusion ≫ d) x :=
+  Telescope.Ordinal.colimit_iff rfl
+
+variable {k : Type uOrd} [Field k] {F : ℕ → Ch k} (f : ∀ j, F j ⟶ F (j+1))
+
+example : Cocones.Assembly.Covers (Telescope.forgetComposites f) :=
+  Telescope.Ordinal.telescope_covers f
+
+example : Cocones.IsColimitVertex (Telescope.extended f) (Telescope.Ordinal.chosen f) ∧
+    (Telescope.Ordinal.chosen f).tip = Right.point (CochainComplex.mappingCone (Telescope.diff f)) ∧
+    (Telescope.forgetComposites f).app _ (Telescope.Ordinal.chosen f) = Telescope.cocone f :=
+  ⟨(Telescope.Ordinal.sequential f).1,Telescope.Ordinal.tip_eq f,Telescope.Ordinal.chosen_restrict f⟩
+
+example (y : (Cocones.under (Telescope.extended f)) _⦋0⦌) :
+    Reflection.contracts (Right.space (Telescope.Ordinal.chosen f) y) :=
+  (Telescope.Ordinal.universal f).2 y
+
+example (a b : ℕ) (h : a ≤ b) :
+    (sHom _ _).δ 0 (Telescope.Ordinal.path f h) =
+    homEquiv' _ _ (Telescope.Ordinal.chain f h ≫ Telescope.legMap f b) :=
+  Telescope.Ordinal.path_end f h
+
+example (j : ℕ) : Telescope.Ordinal.path f (Nat.le_add_right j 1) = Telescope.actualTrack f j :=
+  Telescope.Ordinal.path_adjacent f j
+
+example (j : ℕ) :
+    Telescope.Test.coeff j (Telescope.Ordinal.path Telescope.Test.maps (Nat.le_add_right j 1)) = -1 ∧
+    (¬ ∃ z, Telescope.inclusion.app _ z = Telescope.Ordinal.interval.{1} (Nat.le_add_right j 2)) ∧
+    ¬ ∃ x, (sHom SignedSpan.Rational.line (Telescope.telescope Telescope.Test.maps)).σ 0 x =
+      Telescope.Ordinal.path Telescope.Test.maps (Nat.le_add_right j 2) :=
+  (Telescope.Ordinal.Rational.regression j).2
+end OrdSmoke
 
 open GLCFoundations in
 example :
@@ -26688,6 +26836,105 @@ expected = {
     "GLCFoundations.FieldStages.Weights.Telescope.Test.trace",
     "GLCFoundations.FieldStages.Weights.Telescope.Test.moving",
     "GLCFoundations.FieldStages.Weights.Telescope.Test.increasing",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Word",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.startVal",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.endVal",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.width",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.nodes",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.tile",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.mem_nodes",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.start_mem",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.end_mem",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.contained",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.bounds",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.tile_bounds",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Closed",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.narrow",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.spine_closed",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.monotone_nodes",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.exists_sorted",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Gap",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.firstGap",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Gap.old",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Gap.avoid",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.old",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.avoid",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.cover",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.unique",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.grow",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.closed",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Inner",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.horn",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.solve",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Attachment.add",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.upper",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.extend",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.spine_lifting",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.inner_of_horn",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.inner_anodyne",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.joinedFront",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.leftFace",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_omits",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_ordered",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_meet",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.front_mono",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.emptyFace",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.vertexConditions",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.rightFace",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_omits",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_ordered",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_meet",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.shellConditions",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.choices",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.forget",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.select",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.inner",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Conditions.extend",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.base_from_face",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.covers",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_lifting",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.trivial_fibration",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.proj",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.over_base",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.comparison",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.initial_iff",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.colimit_iff",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.telescope_covers",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.telescope_colimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.chosen",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.chosen_restrict",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.universal",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.tip_eq",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.adjacent",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.same_triangle",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.adjacent_faces",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.interval",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.adjacent_index",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.chain",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.triangle",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.on_adjacent",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.front_edge",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_vertex",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_vertex",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.left_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.right_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.edge_value",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.edge_comp",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.move_edge_comp",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.src",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.mid",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.dst",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.path",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.path_start",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.path_end",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.path_adjacent",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.sequential",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.strict_of_degenerate",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.distinct",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.moving",
+    "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

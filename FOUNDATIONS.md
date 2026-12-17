@@ -983,13 +983,41 @@ DG or geometric hypotheses of either part.
    The [spine inclusion](GLCTelNerve.lean) into the ordinal nerve
    picks out exactly the strings supported on an adjacent pair. The
    strict diagram of all composites restricts to this spine diagram.
-   [Restriction of cocones](GLCTelRestriction.lean) lifts non-final
-   horns. Transferring the result to the full ordinal nerve by
-   `ordinal_of_covers` still requires boundary lifting, including
-   surjectivity on vertices. The [rational test](GLCTelTest.lean)
-   takes multiplication by `j+2` at step `j`. It checks the two
-   difference coefficients `1` and `−(j+2)`, and the [normalized
-   track](GLCTelSign.lean) has coefficient `−1` at every step.
+
+   **Sequences on the full ordinal nerve.** The same telescope is a
+   [colimit of the strict diagram of all composites](GLCOrdTransfer.lean).
+   The chosen extension has the specified tip and restricts exactly
+   to the spine cocone. Its [triangle at any comparable pair](GLCOrdIntervals.lean)
+   has the composite chain map as front edge and the original legs at
+   its two vertices. The [path of this triangle](GLCOrdTracks.lean)
+   runs from the earlier leg to the composite with the later leg.
+   Higher simplices are chosen by lifting. The adjacent tracks are
+   unchanged.
+
+   The spine inclusion has [left lifting against every map with
+   all inner horn lifts](GLCOrdNative.lean). The [construction](GLCOrdSpine.lean)
+   orders missing strings by interval length and then by the size of
+   their support after adjoining the successor of the minimum.
+   The [simplex on this enlarged support](GLCOrdAttach.lean) meets the
+   old domain exactly in the horn missing that successor. One inner
+   horn lift extends over the simplex and the missing face together.
+   Unions of chains preserve the closure condition used in the proof.
+
+   For any quasicategory, restriction of full cocone spaces along the
+   spine lifts [all boundaries](GLCOrdCovers.lean), including the empty
+   boundary. Given compatible boundary data, the [space of choices](GLCOrdChoices.lean)
+   over the indexing simplicial set lifts inner horns by [joining the
+   indexing horn to the parameter block](GLCOrdJoin.lean). Restriction
+   therefore [lifts against every monomorphism](GLCOrdComparison.lean)
+   and has a section with a simplicial homotopy over the base.
+   It preserves and reflects the colimit criterion via contractions
+   of the actual right mapping spaces.
+
+   For multiplication by `j+2` on rational lines, the [full ordinal
+   test](GLCOrdTest.lean) retains the normalized coefficient `−1`
+   from the [signed spine calculation](GLCTelTest.lean). Every strict
+   interval carries a nondegenerate path, including the two-step arrows
+   outside the spine.
 
    General coherent filtered colimits, a stable Ind-completion universal
    property, and a native Mathlib stability interface remain open.
