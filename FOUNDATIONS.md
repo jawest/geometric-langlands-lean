@@ -932,6 +932,65 @@ DG or geometric hypotheses of either part.
    sets on the mapping side. Identifying it by a coherent universal
    property in spaces and extending the tests to arbitrary filtered
    diagrams remain separate steps.
+
+   **Arbitrary discrete diagrams.** Let `F : J → Ch k` with the labels
+   and the field in the same universe. The [ordinary direct sum](GLCSumProduct.lean)
+   with its [actual summand inclusions](GLCSumLegs.lean) gives a coherent
+   coproduct, including for an empty or infinite family. The diagram
+   uses the constant simplicial set on the lifted labels.
+
+   There is a stronger [isomorphism of full cocone simplicial sets](GLCSumIso.lean)
+   over the ambient nerve. It identifies a cocone on the single direct
+   sum with a cocone on the family. The [forward map](GLCSumSlice.lean)
+   precomposes every mixed interval by the appropriate inclusion.
+   The [inverse](GLCSumCombine.lean) uses the product decomposition of
+   outgoing mapping modules to assemble compatible paths, preserving
+   the entire parameter simplex. This carries initiality of the identity
+   cocone to the stated coproduct.
+
+   For each target cocone, the [outgoing right mapping space](GLCSumActual.lean)
+   contracts. Its [endpoint-path comparison](GLCSumFiber.lean) is a
+   simplicial homotopy equivalence to the path fiber of the
+   [right mapping-space product](GLCSumRight.lean) over the prescribed
+   legs. The forward map projects to the actual apex map, and its path
+   goes from the prescribed legs to the restrictions of that map.
+   The inverse is constant at the chosen center. The [countable rational
+   example](GLCSumTest.lean) takes the degree-zero line in every summand
+   and a target line in degree −1. An endpoint-fiber vertex has a loop
+   carrying the same nonzero normalized class on every summand.
+
+   **Sequences on the countable spine.** For chain maps
+   `f j : F j ⟶ F (j+1)`, [glue the consecutive edges](GLCTelSequence.lean)
+   at their common vertices. The [signed telescope](GLCTelShift.lean)
+   is the mapping cone of `id − advance` on the countable direct sum.
+   On summand `j`, advance applies `f j` and includes the result in
+   summand `j+1`. The [universal cocone](GLCTelInitial.lean) has this
+   telescope as its tip. Its legs are the summand inclusions followed
+   by the right cone inclusion. Each [mixed triangle](GLCTelLeg.lean)
+   tracks leg `j` to `f j` followed by leg `j+1`. Its track subtracts
+   the restriction of the cone path from the constant path at leg `j`.
+
+   In every parameter dimension [read the cocone](GLCTelCocone.lean)
+   as compatible simplices on consecutive edges. A [simplicial
+   retraction](GLCTelRetract.lean) embeds this full cocone space in
+   the full span undercategory for the difference map and the zero
+   arrow. [Projection](GLCTelProject.lean) subtracts the two span
+   tracks to cancel their common start. The [section](GLCTelSection.lean)
+   assembles the signed differences on all summands. Their composite
+   on the span side fixes the canonical cone. This transfers actual
+   simplicial contractions of all outgoing right mapping spaces.
+
+   The [spine inclusion](GLCTelNerve.lean) into the ordinal nerve
+   picks out exactly the strings supported on an adjacent pair. The
+   strict diagram of all composites restricts to this spine diagram.
+   [Restriction of cocones](GLCTelRestriction.lean) lifts non-final
+   horns. Transferring the result to the full ordinal nerve by
+   `ordinal_of_covers` still requires boundary lifting, including
+   surjectivity on vertices. The [rational test](GLCTelTest.lean)
+   takes multiplication by `j+2` at step `j`. It checks the two
+   difference coefficients `1` and `−(j+2)`, and the [normalized
+   track](GLCTelSign.lean) has coefficient `−1` at every step.
+
    General coherent filtered colimits, a stable Ind-completion universal
    property, and a native Mathlib stability interface remain open.
 

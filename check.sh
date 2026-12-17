@@ -104,6 +104,8 @@ import GLCWeightTest
 import GLCSweepOver
 import GLCApexLiftTest
 import GLCRepTest
+import GLCSumTest
+import GLCTelTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -8987,6 +8989,337 @@ set_option warningAsError true
 #print axioms GLCFoundations.FieldStages.Weights.Presentation.Test.nonzero
 #print axioms GLCFoundations.FieldStages.Weights.Presentation.Test.not_strict
 #print axioms GLCFoundations.FieldStages.Weights.Presentation.Test.genuine
+#print axioms GLCFoundations.FieldStages.Weights.Sums.link
+#print axioms GLCFoundations.FieldStages.Weights.Sums.atPt
+#print axioms GLCFoundations.FieldStages.Weights.Sums.pad
+#print axioms GLCFoundations.FieldStages.Weights.Sums.tail_pad
+#print axioms GLCFoundations.FieldStages.Weights.Sums.bumped
+#print axioms GLCFoundations.FieldStages.Weights.Sums.onTail
+#print axioms GLCFoundations.FieldStages.Weights.Sums.shifted
+#print axioms GLCFoundations.FieldStages.Weights.Sums.tail_surj
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.node
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.terminal
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.read
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.unmove
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.injective
+#print axioms GLCFoundations.FieldStages.Weights.Sums.casesHead
+#print axioms GLCFoundations.FieldStages.Weights.Sums.tail_identity
+#print axioms GLCFoundations.FieldStages.Weights.Sums.tail_join
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.label
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.impossible
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.table
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.table_id
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.assemble
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.tail
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.build
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.build_read
+#print axioms GLCFoundations.FieldStages.Weights.Sums.total
+#print axioms GLCFoundations.FieldStages.Weights.Sums.inj
+#print axioms GLCFoundations.FieldStages.Weights.Sums.pre
+#print axioms GLCFoundations.FieldStages.Weights.Sums.pre_comp
+#print axioms GLCFoundations.FieldStages.Weights.Sums.glue
+#print axioms GLCFoundations.FieldStages.Weights.Sums.detect
+#print axioms GLCFoundations.FieldStages.Weights.Sums.merge
+#print axioms GLCFoundations.FieldStages.Weights.Sums.merge_pre
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.restrict
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.combine
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.combine_restrict
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Port.joint
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.via
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.via_read
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.unique
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.together
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.together_via
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.pull
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.pushed
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.pull_read
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Cell.via_pull
+#print axioms GLCFoundations.FieldStages.Weights.Sums.tail_index
+#print axioms GLCFoundations.FieldStages.Weights.Sums.source_of
+#print axioms GLCFoundations.FieldStages.Weights.Sums.discrete
+#print axioms GLCFoundations.FieldStages.Weights.Sums.diagram
+#print axioms GLCFoundations.FieldStages.Weights.Sums.full
+#print axioms GLCFoundations.FieldStages.Weights.Sums.targetMap
+#print axioms GLCFoundations.FieldStages.Weights.Sums.piece
+#print axioms GLCFoundations.FieldStages.Weights.Sums.piece_pull
+#print axioms GLCFoundations.FieldStages.Weights.Sums.spread
+#print axioms GLCFoundations.FieldStages.Weights.Sums.piece_spread
+#print axioms GLCFoundations.FieldStages.Weights.Sums.spread_piece
+#print axioms GLCFoundations.FieldStages.Weights.Sums.one
+#print axioms GLCFoundations.FieldStages.Weights.Sums.singleCell
+#print axioms GLCFoundations.FieldStages.Weights.Sums.single_pull
+#print axioms GLCFoundations.FieldStages.Weights.Sums.singlePack
+#print axioms GLCFoundations.FieldStages.Weights.Sums.packed
+#print axioms GLCFoundations.FieldStages.Weights.Sums.packed_tip
+#print axioms GLCFoundations.FieldStages.Weights.Sums.expandAt
+#print axioms GLCFoundations.FieldStages.Weights.Sums.expand_pull
+#print axioms GLCFoundations.FieldStages.Weights.Sums.expand
+#print axioms GLCFoundations.FieldStages.Weights.Sums.expand_target
+#print axioms GLCFoundations.FieldStages.Weights.Sums.mixed_path
+#print axioms GLCFoundations.FieldStages.Weights.Sums.gatherAt
+#print axioms GLCFoundations.FieldStages.Weights.Sums.gather_expand
+#print axioms GLCFoundations.FieldStages.Weights.Sums.expand_congr
+#print axioms GLCFoundations.FieldStages.Weights.Sums.expand_gather
+#print axioms GLCFoundations.FieldStages.Weights.Sums.sliceIso
+#print axioms GLCFoundations.FieldStages.Weights.Sums.canonical
+#print axioms GLCFoundations.FieldStages.Weights.Sums.canonical_target
+#print axioms GLCFoundations.FieldStages.Weights.Sums.colimit
+#print axioms GLCFoundations.FieldStages.Weights.Sums.unite
+#print axioms GLCFoundations.FieldStages.Weights.Sums.unite_proj
+#print axioms GLCFoundations.FieldStages.Weights.Sums.unite_unique
+#print axioms GLCFoundations.FieldStages.Weights.Sums.project
+#print axioms GLCFoundations.FieldStages.Weights.Sums.project_read
+#print axioms GLCFoundations.FieldStages.Weights.Sums.right_unique
+#print axioms GLCFoundations.FieldStages.Weights.Sums.collect
+#print axioms GLCFoundations.FieldStages.Weights.Sums.collect_project
+#print axioms GLCFoundations.FieldStages.Weights.Sums.tuple
+#print axioms GLCFoundations.FieldStages.Weights.Sums.coord
+#print axioms GLCFoundations.FieldStages.Weights.Sums.rightProduct
+#print axioms GLCFoundations.FieldStages.Weights.Sums.rightLimit
+#print axioms GLCFoundations.FieldStages.Weights.Sums.compare
+#print axioms GLCFoundations.FieldStages.Weights.Sums.rightIsoProduct
+#print axioms GLCFoundations.FieldStages.Weights.Sums.coordinates
+#print axioms GLCFoundations.FieldStages.Weights.Sums.asVertex
+#print axioms GLCFoundations.FieldStages.Weights.Sums.via_vertex
+#print axioms GLCFoundations.FieldStages.Weights.Sums.targetAt
+#print axioms GLCFoundations.FieldStages.Weights.Sums.target_eq
+#print axioms GLCFoundations.FieldStages.Weights.Sums.legs
+#print axioms GLCFoundations.FieldStages.Weights.Sums.joint
+#print axioms GLCFoundations.FieldStages.Weights.Sums.joined
+#print axioms GLCFoundations.FieldStages.Weights.Sums.actualEdge
+#print axioms GLCFoundations.FieldStages.Weights.Sums.on_identity
+#print axioms GLCFoundations.FieldStages.Weights.Sums.single_identity
+#print axioms GLCFoundations.FieldStages.Weights.Sums.canonical_leg
+#print axioms GLCFoundations.FieldStages.Weights.Sums.coproduct
+#print axioms GLCFoundations.FieldStages.Weights.Sums.absorb
+#print axioms GLCFoundations.FieldStages.Weights.Sums.fixed_center
+#print axioms GLCFoundations.FieldStages.Weights.Sums.center_tip
+#print axioms GLCFoundations.FieldStages.Weights.Sums.actual
+#print axioms GLCFoundations.FieldStages.Weights.Sums.simple
+#print axioms GLCFoundations.FieldStages.Weights.Sums.outIso
+#print axioms GLCFoundations.FieldStages.Weights.Sums.projection
+#print axioms GLCFoundations.FieldStages.Weights.Sums.chosen
+#print axioms GLCFoundations.FieldStages.Weights.Sums.track
+#print axioms GLCFoundations.FieldStages.Weights.Sums.chosen_projection
+#print axioms GLCFoundations.FieldStages.Weights.Sums.track_start
+#print axioms GLCFoundations.FieldStages.Weights.Sums.track_end
+#print axioms GLCFoundations.FieldStages.Weights.Sums.track_chosen
+#print axioms GLCFoundations.FieldStages.Weights.Sums.actual_contractible
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.P
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.readPath
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.from_start
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.ext
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.trim
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.trim_start
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.trim_end
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.contract
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.finish
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Shorten.start
+#print axioms GLCFoundations.FieldStages.Weights.Sums.q
+#print axioms GLCFoundations.FieldStages.Weights.Sums.endpointFiber
+#print axioms GLCFoundations.FieldStages.Weights.Sums.apexMap
+#print axioms GLCFoundations.FieldStages.Weights.Sums.follow
+#print axioms GLCFoundations.FieldStages.Weights.Sums.prescribed
+#print axioms GLCFoundations.FieldStages.Weights.Sums.movie
+#print axioms GLCFoundations.FieldStages.Weights.Sums.movie_start
+#print axioms GLCFoundations.FieldStages.Weights.Sums.movie_end
+#print axioms GLCFoundations.FieldStages.Weights.Sums.comparison
+#print axioms GLCFoundations.FieldStages.Weights.Sums.comparison_projection
+#print axioms GLCFoundations.FieldStages.Weights.Sums.comparison_path
+#print axioms GLCFoundations.FieldStages.Weights.Sums.inverse
+#print axioms GLCFoundations.FieldStages.Weights.Sums.compress
+#print axioms GLCFoundations.FieldStages.Weights.Sums.reverse_path
+#print axioms GLCFoundations.FieldStages.Weights.Sums.comparison_equivalence
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.line
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.lower
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.seq
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.K
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.embed
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.moduleQ
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.base
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.leg
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.vertex
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.all_zero
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.Loop
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.pathAt
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.tuplePath
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.ends
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.moving
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.film
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.film_endpoint
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.witness
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.trace
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.trace_witness
+#print axioms GLCFoundations.FieldStages.Weights.Sums.Test.infinite
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.upPath
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.lift_tail
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Film
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.start
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.finish
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.lift_tail_all
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.move_twice
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.col
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.row
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.diag
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.film
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.initial
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.stem_val
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.final
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.Ends
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.assembleRun
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.loop_first
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.assembleRow
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.make
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.make_col
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.make_film
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.eq_of_row
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.unique
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.pull_col
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.pull_diag
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.pull_film
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.lower
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.flat
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.flat_col
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.flat_diag
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Panel.flat_pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.el
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.minus
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.nilAt
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.comp_minus
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.comp_nil
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.pre_minus
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.cancel
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.minus_nil
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.minus_self
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.emptyMap
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.blank
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.emptyFilm
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Film.sub
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Film.via
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Film.gather
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.family
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.sum
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.inc
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.advance
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.diff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.telescope
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.legMap
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.step
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.restrict_diff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.joined
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.decode
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.diag_eq
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.node
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.track
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.initial
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.ends
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.part
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.source
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.dest
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.project
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.node_pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.project_pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.quiet
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.quiet_film
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.quiet_col
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.column
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.ribbon
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.sheet
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.column_pre
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.sheet_pre
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.ends
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.embed
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.embed_col
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.embed_film
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.embed_node
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.retract
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.empty_source
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.quiet_pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Train.embed_pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Pairing.centered
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Segment
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Segment.place
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Segment.atIndex
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Segment.one
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Segment.place_val
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Segment.determine
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Segment.cut
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Segment.at_cut
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.spine
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.generator
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.meeting
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.attach
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.attach_place
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.assemble
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.assemble_gen
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.spine_ext
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.sequence
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.sequence_gen
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.back_one
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.both_left
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.both_right
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.extract
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.boundary
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.unpack
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.knit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.knit_gen
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.unpack_knit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.knit_unpack
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.unpack_pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.knit_pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.SpanSpace
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.CoconeSpace
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.reduce
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.reduce_joined
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.toSequence
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.toSpan
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.retraction
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.initial_of_retract
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.seed
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.edge_zero
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.seed_empty
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.cocone
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.image
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.colimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.arrowCell
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.via_edge
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.seed_col
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.node_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.triangleAt
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.triangle_eq
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.triangle_faces
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.actualTrack
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.track_formula
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.naturals
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.string
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.inclusion
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.inclusion_mono
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.extended
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.restriction
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.spine_colimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.normalized
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.normalized_component
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.range_iff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.forgetComposites
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.restriction_lifts
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.ordinal_of_covers
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.lines
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.maps
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.proj
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.entry
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.signs
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.coeff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.trace
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.moving
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Test.increasing
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -17335,6 +17668,84 @@ example : Cocones.IsColimitVertex (strictStages W) (Presentation.apex W).val ∧
     ¬ Nonempty (Homotopy (𝟙 W) 0) ∧ Presentation.Tests W ∧ ¬ Presentation.Tests FieldStages.Rational.U :=
   Presentation.Test.genuine
 end RepSmoke
+
+noncomputable section SumSmoke
+open GLCFoundations GLCFoundations.FieldStages GLCFoundations.FieldStages.Weights
+open GLCFoundations.CoherentNerve GLCFoundations.PathExtension GLCFoundations.EndpointPath
+open Simplicial Opposite MonoidalCategory SimplicialCategory
+universe uSum
+variable {k : Type uSum} [Field k] {J : Type uSum} (F : J → Ch k)
+variable (T : Ch k) (v : (Sums.full F) _⦋0⦌)
+
+example : Sums.expand F ≫ Sums.targetMap F = Cocones.target (Sums.one (Sums.total F)) :=
+  Sums.expand_target F
+
+example : Cocones.under (Sums.one (Sums.total F)) ≅ Sums.full F :=
+  Sums.sliceIso F
+
+example : Cocones.IsColimitVertex (Sums.diagram F) (Sums.canonical F) ∧
+    (Sums.targetMap F).app _ (Sums.canonical F) = Right.point (Sums.total F) ∧
+    ∀ j, (Sums.piece F (Sums.canonical F) j).val = edge (Limits.Sigma.ι F j) :=
+  Sums.coproduct F
+
+example : Limits.IsLimit (Sums.rightProduct F T) := Sums.rightLimit F T
+
+example (j : J) : Sums.compare F T ≫ Sums.coord F T j =
+    Right.whisker (Sums.inj F j) (𝟙 T) := Sums.coordinates F T j
+
+example : Reflection.contracts (Right.space (Sums.canonical F) v) :=
+  Sums.actual_contractible F v
+
+example : Sums.comparison F v ≫ Sums.apexMap F v = Sums.projection F v ∧
+    endpoint _ 0 ≫ Sums.track F v = Sums.comparison F v ≫ Sums.inverse F v ∧
+    endpoint _ 1 ≫ Sums.track F v = 𝟙 _ ∧
+    endpoint _ 0 ≫ Sums.compress F v = Sums.inverse F v ≫ Sums.comparison F v ∧
+    endpoint _ 1 ≫ Sums.compress F v = 𝟙 _ := Sums.comparison_equivalence F v
+
+open Sums.Test
+example : ∃ (r : 𝟙_ SSet.{1} ⟶ Sums.endpointFiber seq Sums.Test.vertex) (e : Loop),
+      Moore.edgeClass moduleQ e = normalizedFieldMappingClass ℚ ∧
+      (∀ i, (Sums.tuple seq lower).δ i (trace r) = Sums.legs seq Sums.Test.vertex) ∧
+      ∀ j, trace r j = pathAt e ∧ ¬ ∃ z, K.σ 0 z = trace r j := Sums.Test.infinite.2
+end SumSmoke
+
+noncomputable section TelSmoke
+open GLCFoundations GLCFoundations.FieldStages GLCFoundations.FieldStages.Weights
+open GLCFoundations.CoherentNerve Simplicial Opposite SimplicialCategory
+universe uTel
+variable {k : Type uTel} [Field k] {F : ℕ → Ch k} (f : ∀ j, F j ⟶ F (j+1))
+
+example : Telescope.inclusion ≫ Telescope.extended f = Telescope.sequence f :=
+  Telescope.restriction f
+
+example : Telescope.toSpan f ≫ Telescope.toSequence f = 𝟙 _ :=
+  Telescope.retraction f
+
+example : Cocones.IsColimitVertex (Telescope.sequence f) (Telescope.cocone f) ∧
+    (Telescope.cocone f).tip = Right.point (CochainComplex.mappingCone (Telescope.diff f)) :=
+  ⟨(Telescope.spine_colimit f).1,(Telescope.spine_colimit f).2.1⟩
+
+example (v : (Telescope.CoconeSpace f) _⦋0⦌) :
+    Reflection.contracts (Right.space (Telescope.cocone f) v) := (Telescope.colimit f).2 v
+
+example (j : ℕ) : (ambient k).δ 2 (Telescope.triangleAt f j) = edge (f j) ∧
+    (ambient k).δ 0 (Telescope.triangleAt f j) = edge (Telescope.legMap f (j+1)) ∧
+    (ambient k).δ 1 (Telescope.triangleAt f j) = edge (Telescope.legMap f j) :=
+  Telescope.triangle_faces f j
+
+example (j : ℕ) : Telescope.actualTrack f j =
+    Telescope.minus ((eHomEquiv SSet (Telescope.legMap f j)).app (op ⦋1⦌) PUnit.unit)
+      ((Sums.pre (Telescope.inc F j) _).app (op ⦋1⦌) (ConeTrack.conePath k (Telescope.diff f))) :=
+  Telescope.track_formula f j
+
+open Telescope.Test
+example (j : ℕ) :
+    SignedSpan.Rational.value (Telescope.inc lines j ≫ Telescope.diff maps ≫ proj (j+1)) =
+      -((j : ℚ)+2) ∧ coeff j (Telescope.actualTrack maps j) = -1 ∧
+      ¬ ∃ x, (sHom SignedSpan.Rational.line (Telescope.telescope maps)).σ 0 x =
+        Telescope.actualTrack maps j :=
+  (Telescope.Test.increasing.2 j).2
+end TelSmoke
 
 open GLCFoundations in
 example :
@@ -25946,6 +26357,337 @@ expected = {
     "GLCFoundations.FieldStages.Weights.Presentation.Test.nonzero",
     "GLCFoundations.FieldStages.Weights.Presentation.Test.not_strict",
     "GLCFoundations.FieldStages.Weights.Presentation.Test.genuine",
+    "GLCFoundations.FieldStages.Weights.Sums.link",
+    "GLCFoundations.FieldStages.Weights.Sums.atPt",
+    "GLCFoundations.FieldStages.Weights.Sums.pad",
+    "GLCFoundations.FieldStages.Weights.Sums.tail_pad",
+    "GLCFoundations.FieldStages.Weights.Sums.bumped",
+    "GLCFoundations.FieldStages.Weights.Sums.onTail",
+    "GLCFoundations.FieldStages.Weights.Sums.shifted",
+    "GLCFoundations.FieldStages.Weights.Sums.tail_surj",
+    "GLCFoundations.FieldStages.Weights.Sums.Port",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.node",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.terminal",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.read",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.unmove",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.injective",
+    "GLCFoundations.FieldStages.Weights.Sums.casesHead",
+    "GLCFoundations.FieldStages.Weights.Sums.tail_identity",
+    "GLCFoundations.FieldStages.Weights.Sums.tail_join",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.label",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.impossible",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.table",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.table_id",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.assemble",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.tail",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.build",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.build_read",
+    "GLCFoundations.FieldStages.Weights.Sums.total",
+    "GLCFoundations.FieldStages.Weights.Sums.inj",
+    "GLCFoundations.FieldStages.Weights.Sums.pre",
+    "GLCFoundations.FieldStages.Weights.Sums.pre_comp",
+    "GLCFoundations.FieldStages.Weights.Sums.glue",
+    "GLCFoundations.FieldStages.Weights.Sums.detect",
+    "GLCFoundations.FieldStages.Weights.Sums.merge",
+    "GLCFoundations.FieldStages.Weights.Sums.merge_pre",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.restrict",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.combine",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.combine_restrict",
+    "GLCFoundations.FieldStages.Weights.Sums.Port.joint",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.via",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.via_read",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.unique",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.together",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.together_via",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.pull",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.pushed",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.pull_read",
+    "GLCFoundations.FieldStages.Weights.Sums.Cell.via_pull",
+    "GLCFoundations.FieldStages.Weights.Sums.tail_index",
+    "GLCFoundations.FieldStages.Weights.Sums.source_of",
+    "GLCFoundations.FieldStages.Weights.Sums.discrete",
+    "GLCFoundations.FieldStages.Weights.Sums.diagram",
+    "GLCFoundations.FieldStages.Weights.Sums.full",
+    "GLCFoundations.FieldStages.Weights.Sums.targetMap",
+    "GLCFoundations.FieldStages.Weights.Sums.piece",
+    "GLCFoundations.FieldStages.Weights.Sums.piece_pull",
+    "GLCFoundations.FieldStages.Weights.Sums.spread",
+    "GLCFoundations.FieldStages.Weights.Sums.piece_spread",
+    "GLCFoundations.FieldStages.Weights.Sums.spread_piece",
+    "GLCFoundations.FieldStages.Weights.Sums.one",
+    "GLCFoundations.FieldStages.Weights.Sums.singleCell",
+    "GLCFoundations.FieldStages.Weights.Sums.single_pull",
+    "GLCFoundations.FieldStages.Weights.Sums.singlePack",
+    "GLCFoundations.FieldStages.Weights.Sums.packed",
+    "GLCFoundations.FieldStages.Weights.Sums.packed_tip",
+    "GLCFoundations.FieldStages.Weights.Sums.expandAt",
+    "GLCFoundations.FieldStages.Weights.Sums.expand_pull",
+    "GLCFoundations.FieldStages.Weights.Sums.expand",
+    "GLCFoundations.FieldStages.Weights.Sums.expand_target",
+    "GLCFoundations.FieldStages.Weights.Sums.mixed_path",
+    "GLCFoundations.FieldStages.Weights.Sums.gatherAt",
+    "GLCFoundations.FieldStages.Weights.Sums.gather_expand",
+    "GLCFoundations.FieldStages.Weights.Sums.expand_congr",
+    "GLCFoundations.FieldStages.Weights.Sums.expand_gather",
+    "GLCFoundations.FieldStages.Weights.Sums.sliceIso",
+    "GLCFoundations.FieldStages.Weights.Sums.canonical",
+    "GLCFoundations.FieldStages.Weights.Sums.canonical_target",
+    "GLCFoundations.FieldStages.Weights.Sums.colimit",
+    "GLCFoundations.FieldStages.Weights.Sums.unite",
+    "GLCFoundations.FieldStages.Weights.Sums.unite_proj",
+    "GLCFoundations.FieldStages.Weights.Sums.unite_unique",
+    "GLCFoundations.FieldStages.Weights.Sums.project",
+    "GLCFoundations.FieldStages.Weights.Sums.project_read",
+    "GLCFoundations.FieldStages.Weights.Sums.right_unique",
+    "GLCFoundations.FieldStages.Weights.Sums.collect",
+    "GLCFoundations.FieldStages.Weights.Sums.collect_project",
+    "GLCFoundations.FieldStages.Weights.Sums.tuple",
+    "GLCFoundations.FieldStages.Weights.Sums.coord",
+    "GLCFoundations.FieldStages.Weights.Sums.rightProduct",
+    "GLCFoundations.FieldStages.Weights.Sums.rightLimit",
+    "GLCFoundations.FieldStages.Weights.Sums.compare",
+    "GLCFoundations.FieldStages.Weights.Sums.rightIsoProduct",
+    "GLCFoundations.FieldStages.Weights.Sums.coordinates",
+    "GLCFoundations.FieldStages.Weights.Sums.asVertex",
+    "GLCFoundations.FieldStages.Weights.Sums.via_vertex",
+    "GLCFoundations.FieldStages.Weights.Sums.targetAt",
+    "GLCFoundations.FieldStages.Weights.Sums.target_eq",
+    "GLCFoundations.FieldStages.Weights.Sums.legs",
+    "GLCFoundations.FieldStages.Weights.Sums.joint",
+    "GLCFoundations.FieldStages.Weights.Sums.joined",
+    "GLCFoundations.FieldStages.Weights.Sums.actualEdge",
+    "GLCFoundations.FieldStages.Weights.Sums.on_identity",
+    "GLCFoundations.FieldStages.Weights.Sums.single_identity",
+    "GLCFoundations.FieldStages.Weights.Sums.canonical_leg",
+    "GLCFoundations.FieldStages.Weights.Sums.coproduct",
+    "GLCFoundations.FieldStages.Weights.Sums.absorb",
+    "GLCFoundations.FieldStages.Weights.Sums.fixed_center",
+    "GLCFoundations.FieldStages.Weights.Sums.center_tip",
+    "GLCFoundations.FieldStages.Weights.Sums.actual",
+    "GLCFoundations.FieldStages.Weights.Sums.simple",
+    "GLCFoundations.FieldStages.Weights.Sums.outIso",
+    "GLCFoundations.FieldStages.Weights.Sums.projection",
+    "GLCFoundations.FieldStages.Weights.Sums.chosen",
+    "GLCFoundations.FieldStages.Weights.Sums.track",
+    "GLCFoundations.FieldStages.Weights.Sums.chosen_projection",
+    "GLCFoundations.FieldStages.Weights.Sums.track_start",
+    "GLCFoundations.FieldStages.Weights.Sums.track_end",
+    "GLCFoundations.FieldStages.Weights.Sums.track_chosen",
+    "GLCFoundations.FieldStages.Weights.Sums.actual_contractible",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.P",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.readPath",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.from_start",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.ext",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.trim",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.trim_start",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.trim_end",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.contract",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.finish",
+    "GLCFoundations.FieldStages.Weights.Sums.Shorten.start",
+    "GLCFoundations.FieldStages.Weights.Sums.q",
+    "GLCFoundations.FieldStages.Weights.Sums.endpointFiber",
+    "GLCFoundations.FieldStages.Weights.Sums.apexMap",
+    "GLCFoundations.FieldStages.Weights.Sums.follow",
+    "GLCFoundations.FieldStages.Weights.Sums.prescribed",
+    "GLCFoundations.FieldStages.Weights.Sums.movie",
+    "GLCFoundations.FieldStages.Weights.Sums.movie_start",
+    "GLCFoundations.FieldStages.Weights.Sums.movie_end",
+    "GLCFoundations.FieldStages.Weights.Sums.comparison",
+    "GLCFoundations.FieldStages.Weights.Sums.comparison_projection",
+    "GLCFoundations.FieldStages.Weights.Sums.comparison_path",
+    "GLCFoundations.FieldStages.Weights.Sums.inverse",
+    "GLCFoundations.FieldStages.Weights.Sums.compress",
+    "GLCFoundations.FieldStages.Weights.Sums.reverse_path",
+    "GLCFoundations.FieldStages.Weights.Sums.comparison_equivalence",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.line",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.lower",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.seq",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.K",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.embed",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.moduleQ",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.base",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.leg",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.vertex",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.all_zero",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.Loop",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.pathAt",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.tuplePath",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.ends",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.moving",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.film",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.film_endpoint",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.witness",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.trace",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.trace_witness",
+    "GLCFoundations.FieldStages.Weights.Sums.Test.infinite",
+    "GLCFoundations.FieldStages.Weights.Telescope.upPath",
+    "GLCFoundations.FieldStages.Weights.Telescope.lift_tail",
+    "GLCFoundations.FieldStages.Weights.Telescope.Film",
+    "GLCFoundations.FieldStages.Weights.Telescope.start",
+    "GLCFoundations.FieldStages.Weights.Telescope.finish",
+    "GLCFoundations.FieldStages.Weights.Telescope.lift_tail_all",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel",
+    "GLCFoundations.FieldStages.Weights.Telescope.move_twice",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.col",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.row",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.diag",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.film",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.initial",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.stem_val",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.final",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.Ends",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.assembleRun",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.loop_first",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.assembleRow",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.make",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.make_col",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.make_film",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.eq_of_row",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.unique",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.pull_col",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.pull_diag",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.pull_film",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.lower",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.flat",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.flat_col",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.flat_diag",
+    "GLCFoundations.FieldStages.Weights.Telescope.Panel.flat_pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.el",
+    "GLCFoundations.FieldStages.Weights.Telescope.minus",
+    "GLCFoundations.FieldStages.Weights.Telescope.nilAt",
+    "GLCFoundations.FieldStages.Weights.Telescope.comp_minus",
+    "GLCFoundations.FieldStages.Weights.Telescope.comp_nil",
+    "GLCFoundations.FieldStages.Weights.Telescope.pre_minus",
+    "GLCFoundations.FieldStages.Weights.Telescope.cancel",
+    "GLCFoundations.FieldStages.Weights.Telescope.minus_nil",
+    "GLCFoundations.FieldStages.Weights.Telescope.minus_self",
+    "GLCFoundations.FieldStages.Weights.Telescope.emptyMap",
+    "GLCFoundations.FieldStages.Weights.Telescope.blank",
+    "GLCFoundations.FieldStages.Weights.Telescope.emptyFilm",
+    "GLCFoundations.FieldStages.Weights.Telescope.Film.sub",
+    "GLCFoundations.FieldStages.Weights.Telescope.Film.via",
+    "GLCFoundations.FieldStages.Weights.Telescope.Film.gather",
+    "GLCFoundations.FieldStages.Weights.Telescope.family",
+    "GLCFoundations.FieldStages.Weights.Telescope.sum",
+    "GLCFoundations.FieldStages.Weights.Telescope.inc",
+    "GLCFoundations.FieldStages.Weights.Telescope.advance",
+    "GLCFoundations.FieldStages.Weights.Telescope.diff",
+    "GLCFoundations.FieldStages.Weights.Telescope.telescope",
+    "GLCFoundations.FieldStages.Weights.Telescope.legMap",
+    "GLCFoundations.FieldStages.Weights.Telescope.step",
+    "GLCFoundations.FieldStages.Weights.Telescope.restrict_diff",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.joined",
+    "GLCFoundations.FieldStages.Weights.Telescope.decode",
+    "GLCFoundations.FieldStages.Weights.Telescope.diag_eq",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.node",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.track",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.initial",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.ends",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.part",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.source",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.dest",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.project",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.node_pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.project_pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.quiet",
+    "GLCFoundations.FieldStages.Weights.Telescope.quiet_film",
+    "GLCFoundations.FieldStages.Weights.Telescope.quiet_col",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.column",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.ribbon",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.sheet",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.column_pre",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.sheet_pre",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.ends",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.embed",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.embed_col",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.embed_film",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.embed_node",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.retract",
+    "GLCFoundations.FieldStages.Weights.Telescope.empty_source",
+    "GLCFoundations.FieldStages.Weights.Telescope.quiet_pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.Train.embed_pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.Pairing.centered",
+    "GLCFoundations.FieldStages.Weights.Telescope.Segment",
+    "GLCFoundations.FieldStages.Weights.Telescope.Segment.place",
+    "GLCFoundations.FieldStages.Weights.Telescope.Segment.atIndex",
+    "GLCFoundations.FieldStages.Weights.Telescope.Segment.one",
+    "GLCFoundations.FieldStages.Weights.Telescope.Segment.place_val",
+    "GLCFoundations.FieldStages.Weights.Telescope.Segment.determine",
+    "GLCFoundations.FieldStages.Weights.Telescope.Segment.cut",
+    "GLCFoundations.FieldStages.Weights.Telescope.Segment.at_cut",
+    "GLCFoundations.FieldStages.Weights.Telescope.spine",
+    "GLCFoundations.FieldStages.Weights.Telescope.generator",
+    "GLCFoundations.FieldStages.Weights.Telescope.meeting",
+    "GLCFoundations.FieldStages.Weights.Telescope.attach",
+    "GLCFoundations.FieldStages.Weights.Telescope.attach_place",
+    "GLCFoundations.FieldStages.Weights.Telescope.assemble",
+    "GLCFoundations.FieldStages.Weights.Telescope.assemble_gen",
+    "GLCFoundations.FieldStages.Weights.Telescope.spine_ext",
+    "GLCFoundations.FieldStages.Weights.Telescope.sequence",
+    "GLCFoundations.FieldStages.Weights.Telescope.sequence_gen",
+    "GLCFoundations.FieldStages.Weights.Telescope.back_one",
+    "GLCFoundations.FieldStages.Weights.Telescope.both_left",
+    "GLCFoundations.FieldStages.Weights.Telescope.both_right",
+    "GLCFoundations.FieldStages.Weights.Telescope.extract",
+    "GLCFoundations.FieldStages.Weights.Telescope.boundary",
+    "GLCFoundations.FieldStages.Weights.Telescope.unpack",
+    "GLCFoundations.FieldStages.Weights.Telescope.knit",
+    "GLCFoundations.FieldStages.Weights.Telescope.knit_gen",
+    "GLCFoundations.FieldStages.Weights.Telescope.unpack_knit",
+    "GLCFoundations.FieldStages.Weights.Telescope.knit_unpack",
+    "GLCFoundations.FieldStages.Weights.Telescope.unpack_pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.knit_pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.SpanSpace",
+    "GLCFoundations.FieldStages.Weights.Telescope.CoconeSpace",
+    "GLCFoundations.FieldStages.Weights.Telescope.reduce",
+    "GLCFoundations.FieldStages.Weights.Telescope.reduce_joined",
+    "GLCFoundations.FieldStages.Weights.Telescope.toSequence",
+    "GLCFoundations.FieldStages.Weights.Telescope.toSpan",
+    "GLCFoundations.FieldStages.Weights.Telescope.retraction",
+    "GLCFoundations.FieldStages.Weights.Telescope.initial_of_retract",
+    "GLCFoundations.FieldStages.Weights.Telescope.seed",
+    "GLCFoundations.FieldStages.Weights.Telescope.edge_zero",
+    "GLCFoundations.FieldStages.Weights.Telescope.seed_empty",
+    "GLCFoundations.FieldStages.Weights.Telescope.cocone",
+    "GLCFoundations.FieldStages.Weights.Telescope.image",
+    "GLCFoundations.FieldStages.Weights.Telescope.colimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.arrowCell",
+    "GLCFoundations.FieldStages.Weights.Telescope.via_edge",
+    "GLCFoundations.FieldStages.Weights.Telescope.seed_col",
+    "GLCFoundations.FieldStages.Weights.Telescope.node_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.triangleAt",
+    "GLCFoundations.FieldStages.Weights.Telescope.triangle_eq",
+    "GLCFoundations.FieldStages.Weights.Telescope.triangle_faces",
+    "GLCFoundations.FieldStages.Weights.Telescope.actualTrack",
+    "GLCFoundations.FieldStages.Weights.Telescope.track_formula",
+    "GLCFoundations.FieldStages.Weights.Telescope.naturals",
+    "GLCFoundations.FieldStages.Weights.Telescope.string",
+    "GLCFoundations.FieldStages.Weights.Telescope.inclusion",
+    "GLCFoundations.FieldStages.Weights.Telescope.inclusion_mono",
+    "GLCFoundations.FieldStages.Weights.Telescope.extended",
+    "GLCFoundations.FieldStages.Weights.Telescope.restriction",
+    "GLCFoundations.FieldStages.Weights.Telescope.spine_colimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.normalized",
+    "GLCFoundations.FieldStages.Weights.Telescope.normalized_component",
+    "GLCFoundations.FieldStages.Weights.Telescope.range_iff",
+    "GLCFoundations.FieldStages.Weights.Telescope.forgetComposites",
+    "GLCFoundations.FieldStages.Weights.Telescope.restriction_lifts",
+    "GLCFoundations.FieldStages.Weights.Telescope.ordinal_of_covers",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.lines",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.maps",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.proj",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.entry",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.signs",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.coeff",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.trace",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.moving",
+    "GLCFoundations.FieldStages.Weights.Telescope.Test.increasing",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
