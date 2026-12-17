@@ -107,6 +107,10 @@ import GLCRepTest
 import GLCSumTest
 import GLCTelTest
 import GLCOrdTest
+import GLCSeqTest
+import GLCLimitTest
+import GLCLayerTest
+import GLCUnionTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -10002,6 +10006,371 @@ set_option warningAsError true
 #print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.distinct
 #print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.moving
 #print axioms GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.regression
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.node
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.obj
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.vertex_eq
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.image
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.source
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.targetObj
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.arrowAt
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.edge_cast
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.image_eq
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.stepMap
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.spine_eq
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.same_spine
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.forget
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.covers
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.colimit_iff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift_forget
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift_tip
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift_colimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.apex
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.chosen
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.chosen_restrict
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.universal
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.tip_eq
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.all_lifts
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.contractible
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.same_triangle
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.actualLeg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.cell
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.adjacent
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.front_edge
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.left_face
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.right_face
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.leg_eq
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.faces
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.src
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.mid
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.dst
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.path
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.path_start
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.path_end
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.path_adjacent
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.signed_track
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.sequential
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.extensions
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.center
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.center_vertex
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift_universal
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.contraction
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.choices_contractible
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.tetra
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.front_three
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.tetra_input
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.tetra_face
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.side_index
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.tetra_faces
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.clip
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.firstThree
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.clip_first
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.beyond_spine
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.repeatLast
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.first_value
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.same_edges
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.diagram
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.flat
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.agreement
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.spine_agreement
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.moving
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.no_strict
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.changes_track
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.not_extended
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.tetra
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.tetra_front
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.tetra_sides
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.regression
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.series
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.partialInverse
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.partial_on
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.on_diff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.partial_recovers
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.link
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.link_step
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.foldTo
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.fold_on
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.fold_diff
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.shifted_support
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.finite
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.inject
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.kill_fold
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.relation
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.commute
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.onto
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.factors
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.eventually_equal
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.push
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.pull
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.shifted
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.adj
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.encode
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.decode_encode
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.encode_push
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.encode_zero
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.push_comp
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.push_id
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.homology
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.stages
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.over
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.cone
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.represent
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.detect
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.isColimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.comparison
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.on_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.interchange
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.sourceMap
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.natural
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.finite_fields
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.diagonal
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.faceIndex
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.transitive
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.actual
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.stage_map
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.equality
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.sequentialIso
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.sequential
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.sequential_natural
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.push_apply
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.push_zero
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.split_injective
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.inject_stage
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.inject_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.source
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.L
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.generator
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.line_good
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.tower
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.addLine
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.fresh
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.tower_good
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.T
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.next
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.witness
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.detect_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.outside
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.nonzero
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.no_retract
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.infinite
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.no_homotopy
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.missed_id
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.fails_colimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.erase
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.level
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.underlying
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.realize
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.lift
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.meet
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.cyclesColimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.H
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.fromCycles
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.descendCycles
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.desc_fac
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.boundaries
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.descend
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.desc_pi
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.desc_on
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.homologyColimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.spaces
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.direct
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.hom
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.effect
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.sourceCone
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.sourceColimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.afterColimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.after_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.onSource
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.before_leg
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.after_natural
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.consecutive
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.compare
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.erasedColimit
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.fromStage
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.fromStage_value
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.fromStage_ne
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.image
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.image_value
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.image_ne
+#print axioms GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.regression
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.copies
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.tag
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.gather
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.tag_gather
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.coproduct
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.repeatMap
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.repeat_mono
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.image
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.section_image
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.fresh
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.same_section
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.unique
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.next
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.includes
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.old
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.cells
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.wall
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.rim
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.cover
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.value
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.left
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.right
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.desc
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.pushout
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Common
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.bundle
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.proj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.send
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.liftAt
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.covers_send
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.out_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.part
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.targets
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.split
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.joinAt
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.join
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.decompose
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.points
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.projections
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.front_index
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.readPoint
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.separate
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.combine
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.separate_combine
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.combine_separate
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.pointIso
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.base
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.tips
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.forgetStart
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.keepTips
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.forget_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.tips_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.assemble
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.discrete_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.union_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.attach
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.attach_in
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.contains
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.nondegenerate
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.below
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.empty
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.through
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.minimal
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.outside_iff
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.layer
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.layer_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.skeleton_pushout
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.successor
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.skeleton_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.bounded_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.range_bound
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.range_below
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.rim_range_finite
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.rim_range_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.Label
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.old
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.genuine
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.distinct
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.same
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.tracks
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.infinite
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.common_wall
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.repeats
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.all
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.regression
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.part
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.U
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.view
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.inc
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.step
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.families
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.read
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.tip_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.agree
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.cell
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.cell_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.glue
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.read_glue
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.glue_read
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.comparison
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.project
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.comparison_view
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.detection
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.limit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.natural
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.steps
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.Witness
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.Witness.pull
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.bridge
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tile
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.leg
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tails
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.toUnion
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tail_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.anchor
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.join_tips
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.union_point
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tile_based
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.leg_based
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tile_source
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.step_match
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.union_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.p
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.edgeAt
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.meet
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.seq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.panel
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.raw
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.diag
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.boundary
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.overlap
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.front_eq
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.raw_tail
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.detect
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.projected
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.projected_meet
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.assemble
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.raw_assemble
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.toSpine
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.same_tip
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.propagate
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.step_lifts
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.spine_point
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.panel_match
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.lift_diagonal
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.spine_covers
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.transfer
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.initial_iff_spine
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.from_ordinal
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.ordinal_iff
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.obj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.start_obj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.end_obj
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.change
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.edge_change
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.apices
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.on_spine
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.apex_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.union_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.skeleta
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.small_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.lifted_colimit
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.actual
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.stages
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.word
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.fresh
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.on_vertices
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.before
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.triangle
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.after
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.crossing
+#print axioms GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -18650,6 +19019,185 @@ example (j : ℕ) :
       Telescope.Ordinal.path Telescope.Test.maps (Nat.le_add_right j 2) :=
   (Telescope.Ordinal.Rational.regression j).2
 end OrdSmoke
+
+noncomputable section SeqSmoke
+open GLCFoundations GLCFoundations.FieldStages GLCFoundations.FieldStages.Weights
+open GLCFoundations.CoherentNerve Simplicial Opposite SimplicialCategory
+universe uSeq
+variable {k : Type uSeq} [Field k] (D : Telescope.naturals ⟶ ambient k)
+example : Telescope.inclusion ≫ D = Telescope.sequence (Telescope.Coherent.stepMap D) :=
+  Telescope.Coherent.spine_eq D
+
+example : Cocones.IsColimitVertex D (Telescope.Coherent.chosen D) ∧
+    (Telescope.Coherent.chosen D).tip =
+      Right.point (CochainComplex.mappingCone (Telescope.diff (Telescope.Coherent.stepMap D))) ∧
+    (Telescope.Coherent.forget D).app _ (Telescope.Coherent.chosen D) =
+      Telescope.cocone (Telescope.Coherent.stepMap D) :=
+  ⟨(Telescope.Coherent.sequential D).1,Telescope.Coherent.tip_eq D,Telescope.Coherent.chosen_restrict D⟩
+
+example (y : (Cocones.under D) _⦋0⦌) :
+    Reflection.contracts (Right.space (Telescope.Coherent.chosen D) y) :=
+  Telescope.Coherent.contractible D y
+
+example : Reflection.contracts (Telescope.Coherent.extensions D : SSet) :=
+  Telescope.Coherent.choices_contractible D
+
+example (v : (Telescope.Coherent.extensions D : SSet) _⦋0⦌) :
+    Cocones.IsColimitVertex D v.val :=
+  Telescope.Coherent.lift_universal D v
+
+example (a b : ℕ) (h : a ≤ b) :
+    (sHom _ _).δ 0 (Telescope.Coherent.path D h) =
+      homEquiv' _ _ (Telescope.Coherent.arrowAt D h ≫ Telescope.Coherent.leg D b) :=
+  Telescope.Coherent.path_end D h
+
+example (j : ℕ) : Telescope.Coherent.path D (Nat.le_add_right j 1) =
+    Telescope.actualTrack (Telescope.Coherent.stepMap D) j :=
+  Telescope.Coherent.path_adjacent D j
+
+open Telescope.Coherent.Example
+example {F : ℕ → Ch ℚ} (f : ∀ j, F j ⟶ F (j+1)) :
+    Telescope.Coherent.Example.diagram ≠ Telescope.extended f := not_extended f
+
+example : (ambient ℚ).δ 3 tetra = Square.Rational.side 1 ∧ Square.Rational.coefficient 1 = 1 ∧
+    (ambient ℚ).δ 0 tetra = Telescope.triangleAt (Telescope.Coherent.stepMap
+      Telescope.Coherent.Example.diagram) 1 := ⟨tetra_front,regression.2.2.2.1,tetra_sides.1⟩
+end SeqSmoke
+
+noncomputable section LayerSmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.CoherentNerve.Cocones.Assembly
+open CategoryTheory.Limits Simplicial Opposite
+universe uLayer
+variable {k : Type uLayer} [Field k] {K : SSet.{uLayer+1}} {J : Type uLayer}
+  {A : K.Subcomplex} {n : ℕ} (c : Layer.Cells A n J) (d : K ⟶ Square.FieldNerve k)
+
+example {t : SimplexCategoryᵒᵖ} {j l : J} {θ ψ : t.unop ⟶ ⦋n⦌}
+    (h : c.image j θ ∉ A.obj t) (e : c.image j θ = c.image l ψ) :
+    j = l ∧ θ = ψ := c.unique h e
+
+example : IsPushout c.wall (Layer.Cells.rim J n) c.old c.cells := c.pushout
+
+example (D : Layer.copies J K ⟶ Square.FieldNerve k)
+    (h : ∀ j, Assembly.HasColimit (Layer.part D j)) :
+    Assembly.HasColimit D := Layer.union_colimit D h
+
+example (h : Assembly.HasColimit (A.ι ≫ d)) :
+    Assembly.HasColimit (c.next.ι ≫ d) := c.attach_in d h
+
+example (e : J ≃ K.nonDegenerate n) (h : Assembly.HasColimit ((Layer.below K n).ι ≫ d)) :
+    Assembly.HasColimit ((Layer.below K (n+1)).ι ≫ d) := Layer.successor d e h
+
+example (size : ∀ m < n, Small.{uLayer} (K.nonDegenerate m))
+    (bound : ∀ m, ∀ _ : K.nonDegenerate m, m < n) :
+    Assembly.HasColimit d := Layer.bounded_colimit d n size bound
+
+example : Assembly.HasColimit Layer.Example.tracks.next.ι :=
+  Layer.Example.regression.2.2.1
+
+example (p q : Layer.Example.Label) (i j : Fin 3) :
+    Square.Rational.N.σ i (Square.Rational.side p.val) =
+      Square.Rational.N.σ j (Square.Rational.side q.val) ↔ p = q ∧ i = j :=
+  Layer.Example.repeats p q i j
+end LayerSmoke
+
+noncomputable section UnionSmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.CoherentNerve.Cocones.Assembly
+open GLCFoundations.CoherentNerve.Cocones.Assembly.Union
+open scoped FieldStages.Weights
+open FieldStages.Weights.Telescope (inclusion naturals telescope)
+open Simplicial Opposite
+universe uUnion
+variable {k : Type uUnion} [Field k] {K : SSet.{uUnion+1}}
+  (T : Tower K) (d : K ⟶ Square.FieldNerve k) (F : T.Steps d)
+
+example : under d ≅ T.families d := T.comparison d
+
+example (i : ℕ) : (T.comparison d).hom ≫ T.project d i = T.view d i :=
+  T.comparison_view d i
+
+example : Covers F.toUnion := F.union_covers
+
+example : Covers F.toSpine := by
+  letI := (StableSquare.criterion k).quasi
+  exact F.spine_covers
+
+example : inclusion ≫ F.apices = F.seq := F.on_spine
+
+example (c : naturals ⟶ Square.FieldNerve k) (h : inclusion ≫ c = F.seq)
+    (a : Square.FieldNerve k _⦋0⦌) :
+    (∃ v, IsColimitVertex c v ∧ v.tip = a) ↔ ∃ v, IsColimitVertex d v ∧ v.tip = a := by
+  letI := (StableSquare.criterion k).quasi
+  exact F.ordinal_iff h a
+
+example : ∃ v, IsColimitVertex d v ∧ v.tip = Right.point (telescope F.change) := by
+  obtain ⟨z,h,p,_⟩ := F.apex_colimit
+  exact ⟨_,h,p⟩
+
+example (size : ∀ i, Small.{uUnion} (K.nonDegenerate i)) :
+    Assembly.HasColimit d := Tower.small_colimit d size
+
+example {L : SSet.{uUnion}} (a : SSet.uliftFunctor.{uUnion+1}.obj L ⟶ Square.FieldNerve k) :
+    Assembly.HasColimit a := Tower.lifted_colimit a
+
+open Tower.Example
+example (n : ℕ) : word n ∉ (stages.dom n).obj _ := regression.1 n
+example : stages.part actual 2 = stages.part FieldStages.Weights.Telescope.Coherent.Example.flat 2 ∧
+    stages.part actual 3 ≠ stages.part FieldStages.Weights.Telescope.Coherent.Example.flat 3 :=
+  ⟨before,after⟩
+example : Assembly.HasColimit actual := by
+  obtain ⟨x,hx,_⟩ := regression.2.2.2
+  exact ⟨x,hx⟩
+end UnionSmoke
+
+noncomputable section LimitSmoke
+open CategoryTheory.Limits
+open GLCFoundations GLCFoundations.FieldStages GLCFoundations.FieldStages.Weights
+open GLCFoundations.CoherentNerve Simplicial Opposite SimplicialCategory
+universe uLimit
+variable {k : Type uLimit} [Field k] (D : Telescope.naturals ⟶ ambient k)
+variable {A B : Ch k} (n : ℕ) (a : PerfectNerve.Good A) (b : PerfectNerve.Good B)
+open Telescope.Compact
+local notation "steps" => Telescope.Coherent.stepMap D
+
+example : CategoryTheory.Limits.colimit (Telescope.Compact.stages steps n A) ≅
+    mappingHomology k n A (Telescope.Coherent.apex D) :=
+  sequentialIso n D a
+
+example {I : Type uLimit} [Finite I] (d : I → ℤ) :
+    IsColimit (Telescope.Compact.cone steps n (∐ fun i => fieldTerm k (d i))) :=
+  Telescope.Compact.isColimit _ _ (finite_fields k d)
+
+example (x : mappingHomology k n A (Telescope.Coherent.apex D)) :
+    ∃ i, ∃ y : mappingHomology k n A (Telescope.Coherent.obj D i),
+      (Telescope.Compact.push n A (Telescope.Coherent.leg D i)).hom y = x :=
+  represent steps n a x
+
+example (i j : ℕ) (h : i ≤ j) :
+    (Telescope.Compact.stages steps n A).map (homOfLE h) =
+      Telescope.Compact.push n A (Telescope.Coherent.arrowAt D h) :=
+  stage_map n D A h
+
+example : Cocones.IsColimitVertex D (Telescope.Coherent.chosen D) :=
+  (Telescope.Compact.sequential n D a).1
+
+example (i : ℕ) :
+    effect n (colimit.ι (spaces steps A) i) ≫ (afterColimit steps n a).hom =
+    Telescope.Compact.push n A (Telescope.Coherent.leg D i) :=
+  after_leg steps n a i
+
+example (g : A ⟶ B) :
+    effect n (colimMap (onSource steps g)) ≫ (afterColimit steps n a).hom =
+      (afterColimit steps n b).hom ≫ Telescope.Compact.pull n g (Telescope.Coherent.apex D) :=
+  after_natural steps n a b g
+
+example (i : ℕ) : Telescope.Compact.Example.image i ≠ 0 :=
+  (Telescope.Compact.Example.regression.2.2.1 i).1
+
+example : ¬ Nonempty (IsColimit (Telescope.Compact.cone Telescope.Compact.Example.addLine
+    0 Telescope.Compact.Example.T)) := Telescope.Compact.Example.fails_colimit
+end LimitSmoke
 
 open GLCFoundations in
 example :
@@ -28198,6 +28746,371 @@ expected = {
     "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.distinct",
     "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.moving",
     "GLCFoundations.FieldStages.Weights.Telescope.Ordinal.Rational.regression",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.node",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.obj",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.vertex_eq",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.image",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.source",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.targetObj",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.arrowAt",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.edge_cast",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.image_eq",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.stepMap",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.spine_eq",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.same_spine",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.forget",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.covers",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.colimit_iff",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift_forget",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift_tip",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift_colimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.apex",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.chosen",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.chosen_restrict",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.universal",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.tip_eq",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.all_lifts",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.contractible",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.same_triangle",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.actualLeg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.cell",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.adjacent",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.front_edge",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.left_face",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.right_face",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.leg_eq",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.faces",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.src",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.mid",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.dst",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.path",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.path_start",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.path_end",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.path_adjacent",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.signed_track",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.sequential",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.extensions",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.center",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.center_vertex",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.lift_universal",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.contraction",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.choices_contractible",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.tetra",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.front_three",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.tetra_input",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.tetra_face",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.side_index",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.tetra_faces",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.clip",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.firstThree",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.clip_first",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.beyond_spine",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.repeatLast",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.first_value",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.same_edges",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.diagram",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.flat",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.agreement",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.spine_agreement",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.moving",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.no_strict",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.changes_track",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.not_extended",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.tetra",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.tetra_front",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.tetra_sides",
+    "GLCFoundations.FieldStages.Weights.Telescope.Coherent.Example.regression",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.series",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.partialInverse",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.partial_on",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.on_diff",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.partial_recovers",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.link",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.link_step",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.foldTo",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.fold_on",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.fold_diff",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.shifted_support",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.finite",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.inject",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.kill_fold",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.relation",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.commute",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.onto",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.factors",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.eventually_equal",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.push",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.pull",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.shifted",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.adj",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.encode",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.decode_encode",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.encode_push",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.encode_zero",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.push_comp",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.push_id",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.homology",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.stages",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.over",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.cone",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.represent",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.detect",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.isColimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.comparison",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.on_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.interchange",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.sourceMap",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.natural",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.finite_fields",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.diagonal",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.faceIndex",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.transitive",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.actual",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.stage_map",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.equality",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.sequentialIso",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.sequential",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.sequential_natural",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.push_apply",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.push_zero",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.split_injective",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.inject_stage",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.inject_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.source",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.L",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.generator",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.line_good",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.tower",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.addLine",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.fresh",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.tower_good",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.T",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.next",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.witness",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.detect_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.outside",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.nonzero",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.no_retract",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.infinite",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.no_homotopy",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.missed_id",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.fails_colimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.erase",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.level",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.underlying",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.realize",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.lift",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.meet",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.cyclesColimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.H",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.fromCycles",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.descendCycles",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.desc_fac",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.boundaries",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.descend",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.desc_pi",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.desc_on",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Filtered.homologyColimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.spaces",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.direct",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.hom",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.effect",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.sourceCone",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.sourceColimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.afterColimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.after_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.onSource",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.before_leg",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.after_natural",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.consecutive",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.compare",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.erasedColimit",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.fromStage",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.fromStage_value",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.fromStage_ne",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.image",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.image_value",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.image_ne",
+    "GLCFoundations.FieldStages.Weights.Telescope.Compact.Example.regression",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.copies",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.tag",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.gather",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.tag_gather",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.coproduct",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.repeatMap",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.repeat_mono",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.image",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.pull",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.section_image",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.fresh",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.same_section",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.unique",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.next",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.includes",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.old",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.cells",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.wall",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.rim",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.cover",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.value",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.left",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.right",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.desc",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.pushout",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Common",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.bundle",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.proj",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.send",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.liftAt",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.covers_send",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.out_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.part",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.targets",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.split",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.joinAt",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.join",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.decompose",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.points",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.projections",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.front_index",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.readPoint",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.separate",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.combine",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.separate_combine",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.combine_separate",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.pointIso",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.base",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.tips",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.forgetStart",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.keepTips",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.forget_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.tips_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.assemble",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.discrete_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.union_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.attach",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.attach_in",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.contains",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Cells.nondegenerate",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.below",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.empty",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.through",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.minimal",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.outside_iff",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.layer",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.layer_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.skeleton_pushout",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.successor",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.skeleton_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.bounded_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.range_bound",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.range_below",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.rim_range_finite",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.rim_range_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.Label",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.old",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.genuine",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.distinct",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.same",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.tracks",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.infinite",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.common_wall",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.repeats",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.all",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Layer.Example.regression",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.part",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.U",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.view",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.inc",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.step",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.families",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.read",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.tip_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.agree",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.cell",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.cell_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Family.glue",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.read_glue",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.glue_read",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.comparison",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.project",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.comparison_view",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.detection",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.limit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.natural",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.steps",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.Witness",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.Witness.pull",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.bridge",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tile",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.leg",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tails",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.toUnion",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tail_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.anchor",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.join_tips",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.union_point",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tile_based",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.leg_based",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.tile_source",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.step_match",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.union_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.p",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.edgeAt",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.meet",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.seq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.panel",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.raw",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.diag",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.boundary",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.overlap",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.front_eq",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.raw_tail",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.detect",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.projected",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.projected_meet",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.assemble",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.raw_assemble",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.toSpine",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.same_tip",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.propagate",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.step_lifts",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.spine_point",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.panel_match",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.lift_diagonal",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.spine_covers",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.transfer",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.initial_iff_spine",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.from_ordinal",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.ordinal_iff",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.obj",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.start_obj",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.end_obj",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.change",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.edge_change",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.apices",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.on_spine",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Steps.apex_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.union_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.skeleta",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.small_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.lifted_colimit",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.actual",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.stages",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.word",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.fresh",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.on_vertices",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.before",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.triangle",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.after",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.crossing",
+    "GLCFoundations.CoherentNerve.Cocones.Assembly.Union.Tower.Example.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
