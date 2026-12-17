@@ -1159,11 +1159,49 @@ DG or geometric hypotheses of either part.
    then the identity of the [rational line](GLCStraightTest.lean)
    detects coefficient −1 and a nondegenerate edge.
 
-   By `Spaces.spine_iff` the remaining universal property is initiality
-   of that image cocone on the consecutive-edge diagram. The calculation
-   above still needs a comparison with the join-defined cocone category,
-   including its outgoing right mapping spaces with prescribed target
-   cocone. Arbitrary filtered compactness and Ind-completion remain open.
+   **Sequential compactness in the Kan-space nerve.** For any coherent
+   diagram D on the nerve of ℕ and any perfect field complex A,
+   [`Spaces.Bridge.sequential`](GLCBridgeSequential.lean) proves
+   `Cocones.IsColimitVertex (Spaces.diagram A D) (Spaces.cocone A D)`.
+   This uses the chosen signed telescope cocone, including its coherent
+   extension over the given D. The proof restricts to consecutive edges
+   and transfers initiality back along `Ordinal.initial_iff`. The
+   `restricted` theorem also gives the exact `Spaces.spine_iff` form.
+
+   Here is how the full cocone category enters the argument.
+
+   * [Each joined simplex](GLCBridgeTrain.lean) gives one panel for
+     every consecutive arrow. The panels share a whole face.
+     [Splitting off an interval](GLCBridgeIndex.lean) records whether
+     an intermediate vertex is present in a flag. In a left mapping
+     simplex from b to d, the two bits record the adjacent arrow's
+     second vertex and the apex of b. The resulting
+     [square](GLCBridgeDisplay.lean) starts at the track of d and
+     ends at the track of b postcomposed with the apex map.
+   * [`charts` and `chart_map`](GLCBridgeChart.lean) identify all
+     left mapping simplices, compatibly with all parameter maps,
+     with compatible flags in the endpoint-path pullback at d.
+     [`track_film`](GLCBridgeIdentify.lean) identifies the cut
+     with the signed comparison above. Its homotopy equivalence
+     gives an [actual fiber contraction](GLCBridgeContract.lean).
+     The earliest vertex present in a flag supplies the reversed
+     [interval parameter](GLCBridgeTime.lean) for contracting the
+     left mapping space.
+   * The left contractions for all d give boundary lifts for the
+     outgoing slice and hence contract the actual right mapping
+     spaces. [`right_fiber`](GLCBridgeRight.lean) gives a simplicial
+     homotopy equivalence between each right mapping space and the
+     universe lift of its endpoint fiber. Its vertex bijection reads
+     the actual apex map and squares in the joined edge. The extensions
+     in higher degrees use lifting choices after contractibility has
+     been proved. No naturality of these choices is asserted.
+   * The [rational regression](GLCBridgeTest.lean) maps the non-strict
+     triangle of `Coherent.Example.diagram` into spaces. Evaluating
+     its track at the identity recovers coefficient 1, even though
+     every edge agrees with the strict diagram.
+
+   This proves preservation of the specified sequential colimits.
+   Arbitrary filtered compactness and Ind-completion remain open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate

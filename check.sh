@@ -114,6 +114,7 @@ import GLCUnionTest
 import GLCReedyTest
 import GLCSpacesTest
 import GLCStraightTest
+import GLCBridgeTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -11389,6 +11390,255 @@ set_option warningAsError true
 #print axioms GLCFoundations.Spaces.Straight.Example.observed
 #print axioms GLCFoundations.Spaces.Straight.Example.reads
 #print axioms GLCFoundations.Spaces.Straight.Example.regression
+#print axioms GLCFoundations.Spaces.Bridge.atPt
+#print axioms GLCFoundations.Spaces.Bridge.pad
+#print axioms GLCFoundations.Spaces.Bridge.tail_pad
+#print axioms GLCFoundations.Spaces.Bridge.bumped
+#print axioms GLCFoundations.Spaces.Bridge.onTail
+#print axioms GLCFoundations.Spaces.Bridge.Port
+#print axioms GLCFoundations.Spaces.Bridge.Cell
+#print axioms GLCFoundations.Spaces.Bridge.Cell.node
+#print axioms GLCFoundations.Spaces.Bridge.Cell.terminal
+#print axioms GLCFoundations.Spaces.Bridge.Cell.read
+#print axioms GLCFoundations.Spaces.Bridge.Cell.unmove
+#print axioms GLCFoundations.Spaces.Bridge.Cell.injective
+#print axioms GLCFoundations.Spaces.Bridge.tail_identity
+#print axioms GLCFoundations.Spaces.Bridge.tail_join
+#print axioms GLCFoundations.Spaces.Bridge.Port.label
+#print axioms GLCFoundations.Spaces.Bridge.Port.impossible
+#print axioms GLCFoundations.Spaces.Bridge.Port.table
+#print axioms GLCFoundations.Spaces.Bridge.Port.table_id
+#print axioms GLCFoundations.Spaces.Bridge.Port.assemble
+#print axioms GLCFoundations.Spaces.Bridge.Port.tail
+#print axioms GLCFoundations.Spaces.Bridge.Port.build
+#print axioms GLCFoundations.Spaces.Bridge.Port.build_read
+#print axioms GLCFoundations.Spaces.Bridge.Cell.pull
+#print axioms GLCFoundations.Spaces.Bridge.Cell.pushed
+#print axioms GLCFoundations.Spaces.Bridge.Cell.pull_read
+#print axioms GLCFoundations.Spaces.Bridge.pre
+#print axioms GLCFoundations.Spaces.Bridge.precomp
+#print axioms GLCFoundations.Spaces.Bridge.lift_tail
+#print axioms GLCFoundations.Spaces.Bridge.Film
+#print axioms GLCFoundations.Spaces.Bridge.lift_tail_all
+#print axioms GLCFoundations.Spaces.Bridge.Panel
+#print axioms GLCFoundations.Spaces.Bridge.move_twice
+#print axioms GLCFoundations.Spaces.Bridge.Panel.col
+#print axioms GLCFoundations.Spaces.Bridge.Panel.row
+#print axioms GLCFoundations.Spaces.Bridge.Panel.diag
+#print axioms GLCFoundations.Spaces.Bridge.Panel.film
+#print axioms GLCFoundations.Spaces.Bridge.Panel.initial
+#print axioms GLCFoundations.Spaces.Bridge.Panel.stem_val
+#print axioms GLCFoundations.Spaces.Bridge.Panel.final
+#print axioms GLCFoundations.Spaces.Bridge.Panel.Ends
+#print axioms GLCFoundations.Spaces.Bridge.Panel.assembleRun
+#print axioms GLCFoundations.Spaces.Bridge.Panel.loop_first
+#print axioms GLCFoundations.Spaces.Bridge.Panel.assembleRow
+#print axioms GLCFoundations.Spaces.Bridge.Panel.make
+#print axioms GLCFoundations.Spaces.Bridge.Panel.make_col
+#print axioms GLCFoundations.Spaces.Bridge.Panel.make_film
+#print axioms GLCFoundations.Spaces.Bridge.Panel.eq_of_row
+#print axioms GLCFoundations.Spaces.Bridge.Panel.unique
+#print axioms GLCFoundations.Spaces.Bridge.Panel.pull
+#print axioms GLCFoundations.Spaces.Bridge.Panel.pull_col
+#print axioms GLCFoundations.Spaces.Bridge.Panel.pull_diag
+#print axioms GLCFoundations.Spaces.Bridge.Panel.pull_film
+#print axioms GLCFoundations.Spaces.Bridge.Train
+#print axioms GLCFoundations.Spaces.Bridge.sequence
+#print axioms GLCFoundations.Spaces.Bridge.sequence_gen
+#print axioms GLCFoundations.Spaces.Bridge.Train.pull
+#print axioms GLCFoundations.Spaces.Bridge.extract
+#print axioms GLCFoundations.Spaces.Bridge.boundary
+#print axioms GLCFoundations.Spaces.Bridge.unpack
+#print axioms GLCFoundations.Spaces.Bridge.knit
+#print axioms GLCFoundations.Spaces.Bridge.knit_gen
+#print axioms GLCFoundations.Spaces.Bridge.unpack_knit
+#print axioms GLCFoundations.Spaces.Bridge.knit_unpack
+#print axioms GLCFoundations.Spaces.Bridge.unpack_pull
+#print axioms GLCFoundations.Spaces.Bridge.knit_pull
+#print axioms GLCFoundations.Spaces.Bridge.bump_inj
+#print axioms GLCFoundations.Spaces.Bridge.first_ne
+#print axioms GLCFoundations.Spaces.Bridge.push_mem
+#print axioms GLCFoundations.Spaces.Bridge.high_mem
+#print axioms GLCFoundations.Spaces.Bridge.insert
+#print axioms GLCFoundations.Spaces.Bridge.ins
+#print axioms GLCFoundations.Spaces.Bridge.ins_mid
+#print axioms GLCFoundations.Spaces.Bridge.ins_bump
+#print axioms GLCFoundations.Spaces.Bridge.link_ext
+#print axioms GLCFoundations.Spaces.Bridge.ins_ext
+#print axioms GLCFoundations.Spaces.Bridge.erase
+#print axioms GLCFoundations.Spaces.Bridge.erase_mem
+#print axioms GLCFoundations.Spaces.Bridge.recover
+#print axioms GLCFoundations.Spaces.Bridge.erase_ins
+#print axioms GLCFoundations.Spaces.Bridge.bit_ins
+#print axioms GLCFoundations.Spaces.Bridge.ins_start
+#print axioms GLCFoundations.Spaces.Bridge.ins_finish
+#print axioms GLCFoundations.Spaces.Bridge.ins_join
+#print axioms GLCFoundations.Spaces.Bridge.ins_push
+#print axioms GLCFoundations.Spaces.Bridge.separate
+#print axioms GLCFoundations.Spaces.Bridge.Grid
+#print axioms GLCFoundations.Spaces.Bridge.Train.grid
+#print axioms GLCFoundations.Spaces.Bridge.Grid.port
+#print axioms GLCFoundations.Spaces.Bridge.Grid.film
+#print axioms GLCFoundations.Spaces.Bridge.Grid.film_ins
+#print axioms GLCFoundations.Spaces.Bridge.Grid.car
+#print axioms GLCFoundations.Spaces.Bridge.Grid.diag
+#print axioms GLCFoundations.Spaces.Bridge.Grid.train
+#print axioms GLCFoundations.Spaces.Bridge.Grid.train_grid
+#print axioms GLCFoundations.Spaces.Bridge.grid_injective
+#print axioms GLCFoundations.Spaces.Bridge.Data
+#print axioms GLCFoundations.Spaces.Bridge.view
+#print axioms GLCFoundations.Spaces.Bridge.apex
+#print axioms GLCFoundations.Spaces.Bridge.zero
+#print axioms GLCFoundations.Spaces.Bridge.frontPt
+#print axioms GLCFoundations.Spaces.Bridge.drop
+#print axioms GLCFoundations.Spaces.Bridge.peak
+#print axioms GLCFoundations.Spaces.Bridge.peak_unit
+#print axioms GLCFoundations.Spaces.Bridge.view_pull
+#print axioms GLCFoundations.Spaces.Bridge.data_ext
+#print axioms GLCFoundations.Spaces.Bridge.view_eq
+#print axioms GLCFoundations.Spaces.Bridge.single
+#print axioms GLCFoundations.Spaces.Bridge.track
+#print axioms GLCFoundations.Spaces.Bridge.Display
+#print axioms GLCFoundations.Spaces.Bridge.Out
+#print axioms GLCFoundations.Spaces.Bridge.Out.raw
+#print axioms GLCFoundations.Spaces.Bridge.Out.front
+#print axioms GLCFoundations.Spaces.Bridge.Out.tail
+#print axioms GLCFoundations.Spaces.Bridge.Out.cell
+#print axioms GLCFoundations.Spaces.Bridge.Out.top
+#print axioms GLCFoundations.Spaces.Bridge.Out.low
+#print axioms GLCFoundations.Spaces.Bridge.Out.high
+#print axioms GLCFoundations.Spaces.Bridge.move_pre
+#print axioms GLCFoundations.Spaces.Bridge.right_unit
+#print axioms GLCFoundations.Spaces.Bridge.Out.display
+#print axioms GLCFoundations.Spaces.Bridge.Display.port
+#print axioms GLCFoundations.Spaces.Bridge.Display.line
+#print axioms GLCFoundations.Spaces.Bridge.Display.line_ins
+#print axioms GLCFoundations.Spaces.Bridge.Display.grid
+#print axioms GLCFoundations.Spaces.Bridge.Display.data
+#print axioms GLCFoundations.Spaces.Bridge.Display.seen
+#print axioms GLCFoundations.Spaces.Bridge.Display.realize
+#print axioms GLCFoundations.Spaces.Bridge.Display.realize_display
+#print axioms GLCFoundations.Spaces.Bridge.Out.injective
+#print axioms GLCFoundations.Spaces.Bridge.Out.x_map
+#print axioms GLCFoundations.Spaces.Bridge.Out.sq_map
+#print axioms GLCFoundations.Spaces.Bridge.Factor.total
+#print axioms GLCFoundations.Spaces.Bridge.Factor.proj
+#print axioms GLCFoundations.Spaces.Bridge.Factor.path
+#print axioms GLCFoundations.Spaces.Bridge.Factor.src
+#print axioms GLCFoundations.Spaces.Bridge.Factor.film
+#print axioms GLCFoundations.Spaces.Bridge.Factor.end_one
+#print axioms GLCFoundations.Spaces.Bridge.Factor.end_zero
+#print axioms GLCFoundations.Spaces.Bridge.Factor.lift
+#print axioms GLCFoundations.Spaces.Bridge.Factor.lift_proj
+#print axioms GLCFoundations.Spaces.Bridge.Factor.lift_film
+#print axioms GLCFoundations.Spaces.Bridge.Factor.lift_ext
+#print axioms GLCFoundations.Spaces.Bridge.Factor.film_pre
+#print axioms GLCFoundations.Spaces.Bridge.Factor.left
+#print axioms GLCFoundations.Spaces.Bridge.Factor.lift_hom
+#print axioms GLCFoundations.Spaces.Bridge.Factor.relative
+#print axioms GLCFoundations.Spaces.Bridge.Factor.start_value
+#print axioms GLCFoundations.Spaces.Bridge.Factor.end_value
+#print axioms GLCFoundations.Spaces.Bridge.Factor.includePath
+#print axioms GLCFoundations.Spaces.Bridge.Factor.include_src
+#print axioms GLCFoundations.Spaces.Bridge.Factor.detect
+#print axioms GLCFoundations.Spaces.Bridge.Factor.based
+#print axioms GLCFoundations.Spaces.Bridge.Factor.based_include
+#print axioms GLCFoundations.Spaces.Bridge.Factor.contracts
+#print axioms GLCFoundations.Spaces.Bridge.res
+#print axioms GLCFoundations.Spaces.Bridge.Fam
+#print axioms GLCFoundations.Spaces.Bridge.track_end
+#print axioms GLCFoundations.Spaces.Bridge.family
+#print axioms GLCFoundations.Spaces.Bridge.target
+#print axioms GLCFoundations.Spaces.Bridge.at_target
+#print axioms GLCFoundations.Spaces.Bridge.watch_target
+#print axioms GLCFoundations.Spaces.Bridge.pre_post
+#print axioms GLCFoundations.Spaces.Bridge.image
+#print axioms GLCFoundations.Spaces.Bridge.watch_image
+#print axioms GLCFoundations.Spaces.Bridge.Fiber
+#print axioms GLCFoundations.Spaces.Bridge.proj
+#print axioms GLCFoundations.Spaces.Bridge.routeMap
+#print axioms GLCFoundations.Spaces.Bridge.movie
+#print axioms GLCFoundations.Spaces.Bridge.screen
+#print axioms GLCFoundations.Spaces.Bridge.screen_pre
+#print axioms GLCFoundations.Spaces.Bridge.screen_ext
+#print axioms GLCFoundations.Spaces.Bridge.screen_zero
+#print axioms GLCFoundations.Spaces.Bridge.screen_one
+#print axioms GLCFoundations.Spaces.Bridge.Display.family
+#print axioms GLCFoundations.Spaces.Bridge.Display.window
+#print axioms GLCFoundations.Spaces.Bridge.Display.window_proj
+#print axioms GLCFoundations.Spaces.Bridge.Display.window_screen
+#print axioms GLCFoundations.Spaces.Bridge.Display.window_ext
+#print axioms GLCFoundations.Spaces.Bridge.Display.along
+#print axioms GLCFoundations.Spaces.Bridge.pair
+#print axioms GLCFoundations.Spaces.Bridge.shorter
+#print axioms GLCFoundations.Spaces.Bridge.concat
+#print axioms GLCFoundations.Spaces.Bridge.Chart
+#print axioms GLCFoundations.Spaces.Bridge.Display.chart
+#print axioms GLCFoundations.Spaces.Bridge.Chart.display
+#print axioms GLCFoundations.Spaces.Bridge.Chart.display_chart
+#print axioms GLCFoundations.Spaces.Bridge.charts
+#print axioms GLCFoundations.Spaces.Bridge.reindex
+#print axioms GLCFoundations.Spaces.Bridge.chart_map
+#print axioms GLCFoundations.Spaces.Bridge.Time
+#print axioms GLCFoundations.Spaces.Bridge.lit
+#print axioms GLCFoundations.Spaces.Bridge.tick
+#print axioms GLCFoundations.Spaces.Bridge.tick_eq
+#print axioms GLCFoundations.Spaces.Bridge.tick_join
+#print axioms GLCFoundations.Spaces.Bridge.tick_push
+#print axioms GLCFoundations.Spaces.Bridge.tick_const
+#print axioms GLCFoundations.Spaces.Bridge.moveChart
+#print axioms GLCFoundations.Spaces.Bridge.constant
+#print axioms GLCFoundations.Spaces.Bridge.center
+#print axioms GLCFoundations.Spaces.Bridge.deformation
+#print axioms GLCFoundations.Spaces.Bridge.shrinks
+#print axioms GLCFoundations.Spaces.Bridge.fiber_kan
+#print axioms GLCFoundations.Spaces.Bridge.large
+#print axioms GLCFoundations.Spaces.Bridge.large_kan
+#print axioms GLCFoundations.Spaces.Bridge.large_contract
+#print axioms GLCFoundations.Spaces.Bridge.Extensible
+#print axioms GLCFoundations.Spaces.Bridge.extensible
+#print axioms GLCFoundations.Spaces.Bridge.vertices
+#print axioms GLCFoundations.Spaces.Bridge.firstVertex
+#print axioms GLCFoundations.Spaces.Bridge.first_point
+#print axioms GLCFoundations.Spaces.Bridge.prescribed
+#print axioms GLCFoundations.Spaces.Bridge.extend_vertices
+#print axioms GLCFoundations.Spaces.Bridge.any_hom
+#print axioms GLCFoundations.Spaces.Bridge.Maps
+#print axioms GLCFoundations.Spaces.Bridge.asLeft
+#print axioms GLCFoundations.Spaces.Bridge.asRight
+#print axioms GLCFoundations.Spaces.Bridge.vertex
+#print axioms GLCFoundations.Spaces.Bridge.Universal
+#print axioms GLCFoundations.Spaces.Bridge.family_kan
+#print axioms GLCFoundations.Spaces.Bridge.fiber_contract
+#print axioms GLCFoundations.Spaces.Bridge.initiality
+#print axioms GLCFoundations.Spaces.Bridge.right_fiber
+#print axioms GLCFoundations.Spaces.Bridge.vary
+#print axioms GLCFoundations.Spaces.Bridge.stages
+#print axioms GLCFoundations.Spaces.Bridge.steps
+#print axioms GLCFoundations.Spaces.Bridge.step_eq
+#print axioms GLCFoundations.Spaces.Bridge.spine_diagram
+#print axioms GLCFoundations.Spaces.Bridge.root
+#print axioms GLCFoundations.Spaces.Bridge.root_apex
+#print axioms GLCFoundations.Spaces.Bridge.ins_flag
+#print axioms GLCFoundations.Spaces.Bridge.read_flag
+#print axioms GLCFoundations.Spaces.Bridge.triangle_eq
+#print axioms GLCFoundations.Spaces.Bridge.track_path
+#print axioms GLCFoundations.Spaces.Bridge.curry_path
+#print axioms GLCFoundations.Spaces.Bridge.track_film
+#print axioms GLCFoundations.Spaces.Bridge.match_image
+#print axioms GLCFoundations.Spaces.Bridge.universal_of_tracks
+#print axioms GLCFoundations.Spaces.Bridge.universal
+#print axioms GLCFoundations.Spaces.Bridge.spine_initial
+#print axioms GLCFoundations.Spaces.Bridge.compare_right
+#print axioms GLCFoundations.Spaces.Bridge.sequential
+#print axioms GLCFoundations.Spaces.Bridge.restricted
+#print axioms GLCFoundations.Spaces.Bridge.Example.input
+#print axioms GLCFoundations.Spaces.Bridge.Example.diagram
+#print axioms GLCFoundations.Spaces.Bridge.Example.first
+#print axioms GLCFoundations.Spaces.Bridge.Example.path
+#print axioms GLCFoundations.Spaces.Bridge.Example.read
+#print axioms GLCFoundations.Spaces.Bridge.Example.moving
+#print axioms GLCFoundations.Spaces.Bridge.Example.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -20505,6 +20755,45 @@ example : Test.coeff i (Straight.Example.observed i) = -1 :=
 example : ¬ ∃ x, (sHom (Test.lines i) (telescope Test.maps)).σ 0 x =
     Straight.Example.observed i := (Straight.Example.regression i).2.2
 end StraightSmoke
+
+noncomputable section BridgeSmoke
+open GLCFoundations GLCFoundations.Spaces GLCFoundations.CoherentNerve
+open GLCFoundations.FieldStages.Weights GLCFoundations.FieldStages.Weights.Telescope
+open scoped GLCFoundations.FieldStages.Weights
+open Simplicial Opposite MonoidalCategory SimplicialCategory
+universe uBridge
+variable {k : Type uBridge} [Field k] (A : Ch k) (D : naturals ⟶ ambient k)
+variable (h : PerfectNerve.Good A) (d : Bridge.Data (Bridge.steps A D) 0)
+
+example {X Y : SSet.{uBridge}} [SSet.KanComplex X] [SSet.KanComplex Y]
+    (g : X ⟶ Y) (y : Y _⦋0⦌) (e : Straight.EquivMap g) :
+    Reflection.contracts (Span.Under.pathFiber g y) := Bridge.Factor.contracts g y e
+
+example (n : ℕ) : (Bridge.Out (Bridge.root A D) d) _⦋n⦌ ≃
+    Bridge.Chart (Bridge.Fiber (Bridge.root A D) d) n := Bridge.charts _ _ _
+
+example (l : ℕ) :
+    MonoidalClosed.uncurry (Bridge.track (Bridge.root A D) l ≫ relabel rfl (Bridge.root_apex A D)) =
+    Spaces.film A D (Nat.le_succ l) := Bridge.track_film A D l
+
+include h in
+example : ∃ u : Bridge.Maps (Bridge.root A D) d ⟶ Bridge.large (Bridge.Fiber (Bridge.root A D) d),
+    (∀ z, u.app (op ⦋0⦌) z = Bridge.vertex (Bridge.root A D) d z) ∧ Straight.EquivMap u :=
+  Bridge.compare_right A D h d
+
+include h in
+example : Cocones.IsColimitVertex (Bridge.sequence (Bridge.steps A D)) (Bridge.root A D) :=
+  Bridge.spine_initial A D h
+
+include h in
+example : Cocones.IsColimitVertex (Spaces.diagram A D) (Spaces.cocone A D) :=
+  Bridge.sequential A D h
+
+example : Cocones.IsColimitVertex Bridge.Example.diagram
+    (Spaces.cocone FiberCone.Cospan.line Bridge.Example.input) := Bridge.Example.regression.1
+
+example : ¬ ∃ a, Bridge.Example.path = (sHom _ _).σ 0 a := Bridge.Example.moving
+end BridgeSmoke
 
 noncomputable section LimitSmoke
 open CategoryTheory.Limits
@@ -31474,6 +31763,255 @@ expected = {
     "GLCFoundations.Spaces.Straight.Example.observed",
     "GLCFoundations.Spaces.Straight.Example.reads",
     "GLCFoundations.Spaces.Straight.Example.regression",
+    "GLCFoundations.Spaces.Bridge.atPt",
+    "GLCFoundations.Spaces.Bridge.pad",
+    "GLCFoundations.Spaces.Bridge.tail_pad",
+    "GLCFoundations.Spaces.Bridge.bumped",
+    "GLCFoundations.Spaces.Bridge.onTail",
+    "GLCFoundations.Spaces.Bridge.Port",
+    "GLCFoundations.Spaces.Bridge.Cell",
+    "GLCFoundations.Spaces.Bridge.Cell.node",
+    "GLCFoundations.Spaces.Bridge.Cell.terminal",
+    "GLCFoundations.Spaces.Bridge.Cell.read",
+    "GLCFoundations.Spaces.Bridge.Cell.unmove",
+    "GLCFoundations.Spaces.Bridge.Cell.injective",
+    "GLCFoundations.Spaces.Bridge.tail_identity",
+    "GLCFoundations.Spaces.Bridge.tail_join",
+    "GLCFoundations.Spaces.Bridge.Port.label",
+    "GLCFoundations.Spaces.Bridge.Port.impossible",
+    "GLCFoundations.Spaces.Bridge.Port.table",
+    "GLCFoundations.Spaces.Bridge.Port.table_id",
+    "GLCFoundations.Spaces.Bridge.Port.assemble",
+    "GLCFoundations.Spaces.Bridge.Port.tail",
+    "GLCFoundations.Spaces.Bridge.Port.build",
+    "GLCFoundations.Spaces.Bridge.Port.build_read",
+    "GLCFoundations.Spaces.Bridge.Cell.pull",
+    "GLCFoundations.Spaces.Bridge.Cell.pushed",
+    "GLCFoundations.Spaces.Bridge.Cell.pull_read",
+    "GLCFoundations.Spaces.Bridge.pre",
+    "GLCFoundations.Spaces.Bridge.precomp",
+    "GLCFoundations.Spaces.Bridge.lift_tail",
+    "GLCFoundations.Spaces.Bridge.Film",
+    "GLCFoundations.Spaces.Bridge.lift_tail_all",
+    "GLCFoundations.Spaces.Bridge.Panel",
+    "GLCFoundations.Spaces.Bridge.move_twice",
+    "GLCFoundations.Spaces.Bridge.Panel.col",
+    "GLCFoundations.Spaces.Bridge.Panel.row",
+    "GLCFoundations.Spaces.Bridge.Panel.diag",
+    "GLCFoundations.Spaces.Bridge.Panel.film",
+    "GLCFoundations.Spaces.Bridge.Panel.initial",
+    "GLCFoundations.Spaces.Bridge.Panel.stem_val",
+    "GLCFoundations.Spaces.Bridge.Panel.final",
+    "GLCFoundations.Spaces.Bridge.Panel.Ends",
+    "GLCFoundations.Spaces.Bridge.Panel.assembleRun",
+    "GLCFoundations.Spaces.Bridge.Panel.loop_first",
+    "GLCFoundations.Spaces.Bridge.Panel.assembleRow",
+    "GLCFoundations.Spaces.Bridge.Panel.make",
+    "GLCFoundations.Spaces.Bridge.Panel.make_col",
+    "GLCFoundations.Spaces.Bridge.Panel.make_film",
+    "GLCFoundations.Spaces.Bridge.Panel.eq_of_row",
+    "GLCFoundations.Spaces.Bridge.Panel.unique",
+    "GLCFoundations.Spaces.Bridge.Panel.pull",
+    "GLCFoundations.Spaces.Bridge.Panel.pull_col",
+    "GLCFoundations.Spaces.Bridge.Panel.pull_diag",
+    "GLCFoundations.Spaces.Bridge.Panel.pull_film",
+    "GLCFoundations.Spaces.Bridge.Train",
+    "GLCFoundations.Spaces.Bridge.sequence",
+    "GLCFoundations.Spaces.Bridge.sequence_gen",
+    "GLCFoundations.Spaces.Bridge.Train.pull",
+    "GLCFoundations.Spaces.Bridge.extract",
+    "GLCFoundations.Spaces.Bridge.boundary",
+    "GLCFoundations.Spaces.Bridge.unpack",
+    "GLCFoundations.Spaces.Bridge.knit",
+    "GLCFoundations.Spaces.Bridge.knit_gen",
+    "GLCFoundations.Spaces.Bridge.unpack_knit",
+    "GLCFoundations.Spaces.Bridge.knit_unpack",
+    "GLCFoundations.Spaces.Bridge.unpack_pull",
+    "GLCFoundations.Spaces.Bridge.knit_pull",
+    "GLCFoundations.Spaces.Bridge.bump_inj",
+    "GLCFoundations.Spaces.Bridge.first_ne",
+    "GLCFoundations.Spaces.Bridge.push_mem",
+    "GLCFoundations.Spaces.Bridge.high_mem",
+    "GLCFoundations.Spaces.Bridge.insert",
+    "GLCFoundations.Spaces.Bridge.ins",
+    "GLCFoundations.Spaces.Bridge.ins_mid",
+    "GLCFoundations.Spaces.Bridge.ins_bump",
+    "GLCFoundations.Spaces.Bridge.link_ext",
+    "GLCFoundations.Spaces.Bridge.ins_ext",
+    "GLCFoundations.Spaces.Bridge.erase",
+    "GLCFoundations.Spaces.Bridge.erase_mem",
+    "GLCFoundations.Spaces.Bridge.recover",
+    "GLCFoundations.Spaces.Bridge.erase_ins",
+    "GLCFoundations.Spaces.Bridge.bit_ins",
+    "GLCFoundations.Spaces.Bridge.ins_start",
+    "GLCFoundations.Spaces.Bridge.ins_finish",
+    "GLCFoundations.Spaces.Bridge.ins_join",
+    "GLCFoundations.Spaces.Bridge.ins_push",
+    "GLCFoundations.Spaces.Bridge.separate",
+    "GLCFoundations.Spaces.Bridge.Grid",
+    "GLCFoundations.Spaces.Bridge.Train.grid",
+    "GLCFoundations.Spaces.Bridge.Grid.port",
+    "GLCFoundations.Spaces.Bridge.Grid.film",
+    "GLCFoundations.Spaces.Bridge.Grid.film_ins",
+    "GLCFoundations.Spaces.Bridge.Grid.car",
+    "GLCFoundations.Spaces.Bridge.Grid.diag",
+    "GLCFoundations.Spaces.Bridge.Grid.train",
+    "GLCFoundations.Spaces.Bridge.Grid.train_grid",
+    "GLCFoundations.Spaces.Bridge.grid_injective",
+    "GLCFoundations.Spaces.Bridge.Data",
+    "GLCFoundations.Spaces.Bridge.view",
+    "GLCFoundations.Spaces.Bridge.apex",
+    "GLCFoundations.Spaces.Bridge.zero",
+    "GLCFoundations.Spaces.Bridge.frontPt",
+    "GLCFoundations.Spaces.Bridge.drop",
+    "GLCFoundations.Spaces.Bridge.peak",
+    "GLCFoundations.Spaces.Bridge.peak_unit",
+    "GLCFoundations.Spaces.Bridge.view_pull",
+    "GLCFoundations.Spaces.Bridge.data_ext",
+    "GLCFoundations.Spaces.Bridge.view_eq",
+    "GLCFoundations.Spaces.Bridge.single",
+    "GLCFoundations.Spaces.Bridge.track",
+    "GLCFoundations.Spaces.Bridge.Display",
+    "GLCFoundations.Spaces.Bridge.Out",
+    "GLCFoundations.Spaces.Bridge.Out.raw",
+    "GLCFoundations.Spaces.Bridge.Out.front",
+    "GLCFoundations.Spaces.Bridge.Out.tail",
+    "GLCFoundations.Spaces.Bridge.Out.cell",
+    "GLCFoundations.Spaces.Bridge.Out.top",
+    "GLCFoundations.Spaces.Bridge.Out.low",
+    "GLCFoundations.Spaces.Bridge.Out.high",
+    "GLCFoundations.Spaces.Bridge.move_pre",
+    "GLCFoundations.Spaces.Bridge.right_unit",
+    "GLCFoundations.Spaces.Bridge.Out.display",
+    "GLCFoundations.Spaces.Bridge.Display.port",
+    "GLCFoundations.Spaces.Bridge.Display.line",
+    "GLCFoundations.Spaces.Bridge.Display.line_ins",
+    "GLCFoundations.Spaces.Bridge.Display.grid",
+    "GLCFoundations.Spaces.Bridge.Display.data",
+    "GLCFoundations.Spaces.Bridge.Display.seen",
+    "GLCFoundations.Spaces.Bridge.Display.realize",
+    "GLCFoundations.Spaces.Bridge.Display.realize_display",
+    "GLCFoundations.Spaces.Bridge.Out.injective",
+    "GLCFoundations.Spaces.Bridge.Out.x_map",
+    "GLCFoundations.Spaces.Bridge.Out.sq_map",
+    "GLCFoundations.Spaces.Bridge.Factor.total",
+    "GLCFoundations.Spaces.Bridge.Factor.proj",
+    "GLCFoundations.Spaces.Bridge.Factor.path",
+    "GLCFoundations.Spaces.Bridge.Factor.src",
+    "GLCFoundations.Spaces.Bridge.Factor.film",
+    "GLCFoundations.Spaces.Bridge.Factor.end_one",
+    "GLCFoundations.Spaces.Bridge.Factor.end_zero",
+    "GLCFoundations.Spaces.Bridge.Factor.lift",
+    "GLCFoundations.Spaces.Bridge.Factor.lift_proj",
+    "GLCFoundations.Spaces.Bridge.Factor.lift_film",
+    "GLCFoundations.Spaces.Bridge.Factor.lift_ext",
+    "GLCFoundations.Spaces.Bridge.Factor.film_pre",
+    "GLCFoundations.Spaces.Bridge.Factor.left",
+    "GLCFoundations.Spaces.Bridge.Factor.lift_hom",
+    "GLCFoundations.Spaces.Bridge.Factor.relative",
+    "GLCFoundations.Spaces.Bridge.Factor.start_value",
+    "GLCFoundations.Spaces.Bridge.Factor.end_value",
+    "GLCFoundations.Spaces.Bridge.Factor.includePath",
+    "GLCFoundations.Spaces.Bridge.Factor.include_src",
+    "GLCFoundations.Spaces.Bridge.Factor.detect",
+    "GLCFoundations.Spaces.Bridge.Factor.based",
+    "GLCFoundations.Spaces.Bridge.Factor.based_include",
+    "GLCFoundations.Spaces.Bridge.Factor.contracts",
+    "GLCFoundations.Spaces.Bridge.res",
+    "GLCFoundations.Spaces.Bridge.Fam",
+    "GLCFoundations.Spaces.Bridge.track_end",
+    "GLCFoundations.Spaces.Bridge.family",
+    "GLCFoundations.Spaces.Bridge.target",
+    "GLCFoundations.Spaces.Bridge.at_target",
+    "GLCFoundations.Spaces.Bridge.watch_target",
+    "GLCFoundations.Spaces.Bridge.pre_post",
+    "GLCFoundations.Spaces.Bridge.image",
+    "GLCFoundations.Spaces.Bridge.watch_image",
+    "GLCFoundations.Spaces.Bridge.Fiber",
+    "GLCFoundations.Spaces.Bridge.proj",
+    "GLCFoundations.Spaces.Bridge.routeMap",
+    "GLCFoundations.Spaces.Bridge.movie",
+    "GLCFoundations.Spaces.Bridge.screen",
+    "GLCFoundations.Spaces.Bridge.screen_pre",
+    "GLCFoundations.Spaces.Bridge.screen_ext",
+    "GLCFoundations.Spaces.Bridge.screen_zero",
+    "GLCFoundations.Spaces.Bridge.screen_one",
+    "GLCFoundations.Spaces.Bridge.Display.family",
+    "GLCFoundations.Spaces.Bridge.Display.window",
+    "GLCFoundations.Spaces.Bridge.Display.window_proj",
+    "GLCFoundations.Spaces.Bridge.Display.window_screen",
+    "GLCFoundations.Spaces.Bridge.Display.window_ext",
+    "GLCFoundations.Spaces.Bridge.Display.along",
+    "GLCFoundations.Spaces.Bridge.pair",
+    "GLCFoundations.Spaces.Bridge.shorter",
+    "GLCFoundations.Spaces.Bridge.concat",
+    "GLCFoundations.Spaces.Bridge.Chart",
+    "GLCFoundations.Spaces.Bridge.Display.chart",
+    "GLCFoundations.Spaces.Bridge.Chart.display",
+    "GLCFoundations.Spaces.Bridge.Chart.display_chart",
+    "GLCFoundations.Spaces.Bridge.charts",
+    "GLCFoundations.Spaces.Bridge.reindex",
+    "GLCFoundations.Spaces.Bridge.chart_map",
+    "GLCFoundations.Spaces.Bridge.Time",
+    "GLCFoundations.Spaces.Bridge.lit",
+    "GLCFoundations.Spaces.Bridge.tick",
+    "GLCFoundations.Spaces.Bridge.tick_eq",
+    "GLCFoundations.Spaces.Bridge.tick_join",
+    "GLCFoundations.Spaces.Bridge.tick_push",
+    "GLCFoundations.Spaces.Bridge.tick_const",
+    "GLCFoundations.Spaces.Bridge.moveChart",
+    "GLCFoundations.Spaces.Bridge.constant",
+    "GLCFoundations.Spaces.Bridge.center",
+    "GLCFoundations.Spaces.Bridge.deformation",
+    "GLCFoundations.Spaces.Bridge.shrinks",
+    "GLCFoundations.Spaces.Bridge.fiber_kan",
+    "GLCFoundations.Spaces.Bridge.large",
+    "GLCFoundations.Spaces.Bridge.large_kan",
+    "GLCFoundations.Spaces.Bridge.large_contract",
+    "GLCFoundations.Spaces.Bridge.Extensible",
+    "GLCFoundations.Spaces.Bridge.extensible",
+    "GLCFoundations.Spaces.Bridge.vertices",
+    "GLCFoundations.Spaces.Bridge.firstVertex",
+    "GLCFoundations.Spaces.Bridge.first_point",
+    "GLCFoundations.Spaces.Bridge.prescribed",
+    "GLCFoundations.Spaces.Bridge.extend_vertices",
+    "GLCFoundations.Spaces.Bridge.any_hom",
+    "GLCFoundations.Spaces.Bridge.Maps",
+    "GLCFoundations.Spaces.Bridge.asLeft",
+    "GLCFoundations.Spaces.Bridge.asRight",
+    "GLCFoundations.Spaces.Bridge.vertex",
+    "GLCFoundations.Spaces.Bridge.Universal",
+    "GLCFoundations.Spaces.Bridge.family_kan",
+    "GLCFoundations.Spaces.Bridge.fiber_contract",
+    "GLCFoundations.Spaces.Bridge.initiality",
+    "GLCFoundations.Spaces.Bridge.right_fiber",
+    "GLCFoundations.Spaces.Bridge.vary",
+    "GLCFoundations.Spaces.Bridge.stages",
+    "GLCFoundations.Spaces.Bridge.steps",
+    "GLCFoundations.Spaces.Bridge.step_eq",
+    "GLCFoundations.Spaces.Bridge.spine_diagram",
+    "GLCFoundations.Spaces.Bridge.root",
+    "GLCFoundations.Spaces.Bridge.root_apex",
+    "GLCFoundations.Spaces.Bridge.ins_flag",
+    "GLCFoundations.Spaces.Bridge.read_flag",
+    "GLCFoundations.Spaces.Bridge.triangle_eq",
+    "GLCFoundations.Spaces.Bridge.track_path",
+    "GLCFoundations.Spaces.Bridge.curry_path",
+    "GLCFoundations.Spaces.Bridge.track_film",
+    "GLCFoundations.Spaces.Bridge.match_image",
+    "GLCFoundations.Spaces.Bridge.universal_of_tracks",
+    "GLCFoundations.Spaces.Bridge.universal",
+    "GLCFoundations.Spaces.Bridge.spine_initial",
+    "GLCFoundations.Spaces.Bridge.compare_right",
+    "GLCFoundations.Spaces.Bridge.sequential",
+    "GLCFoundations.Spaces.Bridge.restricted",
+    "GLCFoundations.Spaces.Bridge.Example.input",
+    "GLCFoundations.Spaces.Bridge.Example.diagram",
+    "GLCFoundations.Spaces.Bridge.Example.first",
+    "GLCFoundations.Spaces.Bridge.Example.path",
+    "GLCFoundations.Spaces.Bridge.Example.read",
+    "GLCFoundations.Spaces.Bridge.Example.moving",
+    "GLCFoundations.Spaces.Bridge.Example.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
