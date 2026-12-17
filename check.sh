@@ -164,6 +164,9 @@ import GLCAffineCartierPairLine
 import GLCSpectralClasses
 import GLCSpectralNoncompact
 import GLCSpectralDerivedTest
+import GLCSpectralContrast
+import GLCSpectralCompactTest
+import GLCSpectralReplacement
 import GLCAffineCartierSheaf
 import GLCAffineCartierIntersection
 import GLCAffineCartierOpenUnit
@@ -2870,6 +2873,204 @@ set_option warningAsError true
 #print axioms GLCSpectral.no_finite_factor
 #print axioms GLCSpectral.derived_missed
 #print axioms GLCSpectral.no_finite_sum
+#print axioms GLCSpectral.regular
+#print axioms GLCSpectral.z0
+#print axioms GLCSpectral.b0
+#print axioms GLCSpectral.Hzero
+#print axioms GLCSpectral.cycleMap
+#print axioms GLCSpectral.hzeroMap
+#print axioms GLCSpectral.evalOne
+#print axioms GLCSpectral.cell_degree
+#print axioms GLCSpectral.freeMap
+#print axioms GLCSpectral.freeMap_one
+#print axioms GLCSpectral.evaluate_formula
+#print axioms GLCSpectral.unitCycles
+#print axioms GLCSpectral.regular_ht
+#print axioms GLCSpectral.regular_lifts
+#print axioms GLCSpectral.hzeroFunctor
+#print axioms GLCSpectral.hzero_inverts
+#print axioms GLCSpectral.unitClass
+#print axioms GLCSpectral.evalLocalized
+#print axioms GLCSpectral.eval_map
+#print axioms GLCSpectral.eval_comp
+#print axioms GLCSpectral.eval_naturality
+#print axioms GLCSpectral.freeEquiv
+#print axioms GLCSpectral.freeEquiv_map
+#print axioms GLCSpectral.shifted_hzero_vanish
+#print axioms GLCSpectral.points_supported
+#print axioms GLCSpectral.point_retract
+#print axioms GLCSpectral.points_retract
+#print axioms GLCSpectral.freeSum
+#print axioms GLCSpectral.freeIn
+#print axioms GLCSpectral.freeComparison
+#print axioms GLCSpectral.freeComparison_in
+#print axioms GLCSpectral.freeSumEquiv
+#print axioms GLCSpectral.localizedFreeSum
+#print axioms GLCSpectral.localizedFreeSum_leg
+#print axioms GLCSpectral.free_factor
+#print axioms GLCSpectral.unitLift
+#print axioms GLCSpectral.regularAug
+#print axioms GLCSpectral.lift_unit
+#print axioms GLCSpectral.regularAug_one
+#print axioms GLCSpectral.regularAug_apply
+#print axioms GLCSpectral.diagonal_on_free
+#print axioms GLCSpectral.diagonal_free_nonzero
+#print axioms GLCSpectral.totalSum
+#print axioms GLCSpectral.sumGr
+#print axioms GLCSpectral.enter
+#print axioms GLCSpectral.enter_gr
+#print axioms GLCSpectral.dgSum
+#print axioms GLCSpectral.dgIn
+#print axioms GLCSpectral.dgOut
+#print axioms GLCSpectral.enter_act
+#print axioms GLCSpectral.enter_diff
+#print axioms GLCSpectral.collectMaps
+#print axioms GLCSpectral.collect_enter
+#print axioms GLCSpectral.collect_degree
+#print axioms GLCSpectral.dgDesc
+#print axioms GLCSpectral.dg_fac
+#print axioms GLCSpectral.dg_ext
+#print axioms GLCSpectral.dgSumColimit
+#print axioms GLCSpectral.dgSum_ht
+#print axioms GLCSpectral.sign_sq
+#print axioms GLCSpectral.sign_neg
+#print axioms GLCSpectral.sign_twice
+#print axioms GLCSpectral.translated
+#print axioms GLCSpectral.translateFunctor
+#print axioms GLCSpectral.translate_qis
+#print axioms GLCSpectral.Hdeg
+#print axioms GLCSpectral.hdegMap
+#print axioms GLCSpectral.zdeg_iff
+#print axioms GLCSpectral.bdeg_iff
+#print axioms GLCSpectral.freeAt
+#print axioms GLCSpectral.adjointMap
+#print axioms GLCSpectral.fromAdjoint
+#print axioms GLCSpectral.adjoint_ht
+#print axioms GLCSpectral.freeAt_lifts
+#print axioms GLCSpectral.cohomSum
+#print axioms GLCSpectral.cohomCompare
+#print axioms GLCSpectral.cohomCompare_leg
+#print axioms GLCSpectral.cohomCompare_component
+#print axioms GLCSpectral.cohomCompare_bijective
+#print axioms GLCSpectral.cohomSumEquiv
+#print axioms GLCSpectral.qis_of_hdeg
+#print axioms GLCSpectral.dgSumMap
+#print axioms GLCSpectral.dgSumMap_square
+#print axioms GLCSpectral.cohomCompare_natural
+#print axioms GLCSpectral.dgSum_qis
+#print axioms GLCSpectral.KSource
+#print axioms GLCSpectral.resolved_source
+#print axioms GLCSpectral.dgRelation
+#print axioms GLCSpectral.dgPost
+#print axioms GLCSpectral.dgClasses
+#print axioms GLCSpectral.dg_inverts
+#print axioms GLCSpectral.source_detect
+#print axioms GLCSpectral.dgSum_lifts
+#print axioms GLCSpectral.dgSum_local_ext
+#print axioms GLCSpectral.dgSum_local_square
+#print axioms GLCSpectral.dgSum_ext
+#print axioms GLCSpectral.dgSum_desc
+#print axioms GLCSpectral.dgSumLocalized
+#print axioms GLCSpectral.evalAt
+#print axioms GLCSpectral.evalAt_natural
+#print axioms GLCSpectral.evalAt_ht
+#print axioms GLCSpectral.freeAt_source
+#print axioms GLCSpectral.degreeRep
+#print axioms GLCSpectral.evalAt_rep
+#print axioms GLCSpectral.fromCohom
+#print axioms GLCSpectral.fromCohom_eval
+#print axioms GLCSpectral.shiftedFreeEquiv
+#print axioms GLCSpectral.shiftedFree_leg
+#print axioms GLCSpectral.freeFamilyEquiv
+#print axioms GLCSpectral.freeFamily_leg
+#print axioms GLCSpectral.shifted_finite
+#print axioms GLCSpectral.finiteIn
+#print axioms GLCSpectral.finiteIn_fac
+#print axioms GLCSpectral.finite_cycle
+#print axioms GLCSpectral.shifted_factor
+#print axioms GLCSpectral.compact_family
+#print axioms GLCSpectral.dgCone
+#print axioms GLCSpectral.coneLeg
+#print axioms GLCSpectral.Attachment
+#print axioms GLCSpectral.sources
+#print axioms GLCSpectral.attachMap
+#print axioms GLCSpectral.attachMap_apply
+#print axioms GLCSpectral.attached
+#print axioms GLCSpectral.oldLeg
+#print axioms GLCSpectral.newGen
+#print axioms GLCSpectral.newGen_degree
+#print axioms GLCSpectral.newGen_diff
+#print axioms GLCSpectral.newGen_diff_act
+#print axioms GLCSpectral.attachHomotopy
+#print axioms GLCSpectral.attachHomotopy_apply
+#print axioms GLCSpectral.attachHomotopy_degree
+#print axioms GLCSpectral.attachHomotopy_act
+#print axioms GLCSpectral.attachHomotopy_diff
+#print axioms GLCSpectral.attachDesc
+#print axioms GLCSpectral.attachDesc_old
+#print axioms GLCSpectral.attachDesc_new
+#print axioms GLCSpectral.stepCells
+#print axioms GLCSpectral.nextStage
+#print axioms GLCSpectral.stepIn
+#print axioms GLCSpectral.stepMap
+#print axioms GLCSpectral.step_triangle
+#print axioms GLCSpectral.step_injective
+#print axioms GLCSpectral.step_cycles
+#print axioms GLCSpectral.step_surjective
+#print axioms GLCSpectral.step_kill
+#print axioms GLCSpectral.step_kernel
+#print axioms GLCSpectral.Primitive
+#print axioms GLCSpectral.nullTest
+#print axioms GLCSpectral.attached_induction
+#print axioms GLCSpectral.extend_primitive
+#print axioms GLCSpectral.attached_null
+#print axioms GLCSpectral.shifted_acyclic
+#print axioms GLCSpectral.null_lifts
+#print axioms GLCSpectral.null_source
+#print axioms GLCSpectral.DGSequence
+#print axioms GLCSpectral.seqTrans
+#print axioms GLCSpectral.seq_self
+#print axioms GLCSpectral.seq_succ
+#print axioms GLCSpectral.seq_degree
+#print axioms GLCSpectral.seqSpace
+#print axioms GLCSpectral.seqOf
+#print axioms GLCSpectral.seqOf_next
+#print axioms GLCSpectral.seqLift
+#print axioms GLCSpectral.seqLift_of
+#print axioms GLCSpectral.seqBack
+#print axioms GLCSpectral.seqBack_le
+#print axioms GLCSpectral.seqBack_comp
+#print axioms GLCSpectral.seqBack_degree
+#print axioms GLCSpectral.seqProj
+#print axioms GLCSpectral.seqProj_of
+#print axioms GLCSpectral.seqOf_injective
+#print axioms GLCSpectral.seqGr
+#print axioms GLCSpectral.seqD
+#print axioms GLCSpectral.seqA
+#print axioms GLCSpectral.seqD_of
+#print axioms GLCSpectral.seqA_of
+#print axioms GLCSpectral.dgUnion
+#print axioms GLCSpectral.unionIn
+#print axioms GLCSpectral.union_next
+#print axioms GLCSpectral.unionDesc
+#print axioms GLCSpectral.unionDesc_of
+#print axioms GLCSpectral.union_ext
+#print axioms GLCSpectral.union_null
+#print axioms GLCSpectral.union_qis
+#print axioms GLCSpectral.emptyDG
+#print axioms GLCSpectral.empty_null
+#print axioms GLCSpectral.startMap
+#print axioms GLCSpectral.cellTower
+#print axioms GLCSpectral.cellSequence
+#print axioms GLCSpectral.stageMap
+#print axioms GLCSpectral.stage_compat
+#print axioms GLCSpectral.replacement
+#print axioms GLCSpectral.replacementMap
+#print axioms GLCSpectral.replacement_qis
+#print axioms GLCSpectral.replacement_null
+#print axioms GLCSpectral.replacement_source
+#print axioms GLCSpectral.localizedSum
+#print axioms GLCSpectral.compact_all
 #print axioms GLC1.ProjectiveLine.Equalizer.product_equalizer
 #print axioms GLC1.ProjectiveLine.Equalizer.lift_on_open
 #print axioms GLC1.ProjectiveLine.Charts.first_bijective
@@ -9399,6 +9600,126 @@ example : ¬ ∃ s : finiteMaps ℚ, derivedEquiv ((qis ℚ).Q) _
 end
 end SpectralLocalizationSmoke
 
+namespace SpectralFreeSmoke
+open CategoryTheory GLCSpectral
+noncomputable section
+
+-- The very same diagonal is detected in component 70 out of k, yet
+-- after precomposition with A → k it has only its nonzero zeroth component.
+example :
+    diagonalArrow (qis ℚ).Q ≫ (qis ℚ).Q.map (testOut ℚ 70) ≠
+      diagonalArrow (qis ℚ).Q ≫ (qis ℚ).Q.map (testZero ℚ 70) ∧
+    (qis ℚ).Q.map (regularAug ℚ) ≫ diagonalArrow (qis ℚ).Q =
+      (qis ℚ).Q.map (regularAug ℚ) ≫ (qis ℚ).Q.map (pointIn ℚ 0) ∧
+    freeEquiv (qis ℚ).Q _ ((qis ℚ).Q.map (regularAug ℚ) ≫ diagonalArrow (qis ℚ).Q) ≠ 0 :=
+  ⟨detected_in_localization _ 70, diagonal_on_free _, diagonal_free_nonzero _⟩
+
+example : localizedFreeSum (qis ℚ).Q
+    (freeIn ℚ 0 (freeEquiv (qis ℚ).Q _ ((qis ℚ).Q.map (regularAug ℚ)))) =
+      (qis ℚ).Q.map (regularAug ℚ) ≫ diagonalArrow (qis ℚ).Q := by
+  rw [localizedFreeSum_leg, diagonal_on_free]
+
+end
+end SpectralFreeSmoke
+
+namespace SpectralFamilySmoke
+open CategoryTheory CategoryTheory.Limits GLCSpectral
+noncomputable section
+
+private def family : ℕ → DG ℚ
+  | 0 => resolved ℚ
+  | _+1 => freeAt (-1) ℚ
+
+private theorem familyK (i : ℕ) : KSource (family i) := by
+  cases i with
+  | zero => exact resolved_source ℚ
+  | succ _ => exact freeAt_source (-1) ℚ
+
+private theorem id_qis (X : DG ℚ) : qis ℚ (𝟙 X) := by
+  constructor
+  · intro j y hy hd
+    exact ⟨y,hy,hd,0,Submodule.zero_mem _,by rw [map_zero, zero_add]; rfl⟩
+  · intro j x _ _ h
+    exact h
+
+example : IsColimit (Cofan.mk ((qis ℚ).Q.obj (dgSum family))
+    (fun i => (qis ℚ).Q.map (dgIn family i))) :=
+  dgSumLocalized (qis ℚ).Q (F := family) (R := family) familyK
+    (fun i => 𝟙 (family i)) (fun _ => id_qis _)
+
+example : (dgSum family).M.diff (enter family 0 (gen ℚ 1)) ≠ 0 := by
+  intro h
+  rw [enter_diff, enter, DirectSum.lof_eq_of] at h
+  have e := DFunLike.congr_fun h 0
+  rw [DirectSum.of_eq_same] at e
+  change d ℚ (gen ℚ 1) = 0 at e
+  have h1 := DFunLike.congr_fun e 0
+  apply (generators ℚ).2.2.1
+  simpa only [d_apply, gen, Finsupp.single_eq_same, mul_one, Finsupp.zero_apply] using h1
+
+example : evalAt (-1) (𝟙 (freeAt (-1) ℚ)) ≠ 0 := by
+  intro h
+  obtain ⟨y,_,he⟩ := (bdeg_iff (-1) _).mp ((Submodule.Quotient.mk_eq_zero _).mp h)
+  have hz : (freeAt (-1) ℚ).M.diff y = 0 := by
+    change (GLCSpectral.sign ℚ (1 : ℤ) • GLCSpectral.dA ℚ) y = 0
+    simp [GLCSpectral.dA]
+  rw [hz] at he
+  exact zero_ne_one (show (0 : DualNumber ℚ) = 1 from he)
+
+example (f : (qis ℚ).Q.obj (freeAt (-1) ℚ) ⟶ (qis ℚ).Q.obj (dgSum family)) :
+    ∃ S : Finset ℕ, ∃ g : (qis ℚ).Q.obj (freeAt (-1) ℚ) ⟶
+      (qis ℚ).Q.obj (dgSum (fun i : S => family i.val)),
+        g ≫ (qis ℚ).Q.map (finiteIn family S) = f :=
+  shifted_factor (-1) (qis ℚ).Q family f
+
+end
+end SpectralFamilySmoke
+
+namespace SpectralCellSmoke
+open CategoryTheory DualNumber GLCSpectral
+noncomputable section
+
+-- Shift the old resolution so its boundary d(g₁) has degree zero.
+private abbrev target := translated (-1) (resolved ℚ)
+private def y : target.V := -(gen ℚ 1)
+private theorem hy : y ∈ target.M.gr (-1) := by
+  apply Submodule.neg_mem
+  simpa using gen_degree ℚ 1
+
+private def z : z0 target :=
+  ⟨target.M.diff y,target.M.up (-1) _ hy,target.M.dd y⟩
+
+private def c (_ : Unit) : Attachment (freeMap z) :=
+  ⟨-1,1,by rw [neg_add_cancel]; exact (generators ℚ).1,rfl,y,hy,
+    (congrArg Subtype.val (freeMap_one z)).symm⟩
+
+-- The prescribed primitive maps to a non-cycle. The old unit becomes
+-- a boundary and the differential on its new ε-multiple has negative sign.
+example :
+    target.M.diff ((attachDesc c).val (newGen c ())) ≠ 0 ∧
+    (attached c).M.diff (newGen c ()) = (oldLeg c).val 1 ∧
+    (attached c).M.diff ((attached c).M.act (newGen c ())) ≠ (oldLeg c).val ε := by
+  refine ⟨?_,newGen_diff c (),?_⟩
+  · rw [attachDesc_new]
+    change sign ℚ (-1) • d ℚ (-gen ℚ 1) ≠ 0
+    rw [map_neg]
+    simp only [sign, zpow_neg_one, inv_neg, inv_one, neg_one_smul, neg_neg]
+    intro e
+    have h := DFunLike.congr_fun e 0
+    apply (generators ℚ).2.2.1
+    simpa only [d_apply, gen, Finsupp.single_eq_same, mul_one, Finsupp.zero_apply] using h
+  · rw [newGen_diff_act]
+    intro e
+    have h : -((ε : ℚ[ε]) * 1) = ε := congrArg Prod.fst e
+    have s := congrArg TrivSqZeroExt.snd h
+    norm_num at s
+
+example : KSource (replacement target) ∧ qis ℚ (replacementMap target) :=
+  ⟨replacement_source _,replacement_qis _⟩
+
+end
+end SpectralCellSmoke
+
 noncomputable section CartierSheafSmoke
 open GLCAffineCartier.Geometry GLCAffineCartier.TwoChart
 open GLCAffineOperator Polynomial GLCAffineTildeHomUnique Opposite
@@ -15853,6 +16174,204 @@ expected = {
     "GLCSpectral.no_finite_factor",
     "GLCSpectral.derived_missed",
     "GLCSpectral.no_finite_sum",
+    "GLCSpectral.regular",
+    "GLCSpectral.z0",
+    "GLCSpectral.b0",
+    "GLCSpectral.Hzero",
+    "GLCSpectral.cycleMap",
+    "GLCSpectral.hzeroMap",
+    "GLCSpectral.evalOne",
+    "GLCSpectral.cell_degree",
+    "GLCSpectral.freeMap",
+    "GLCSpectral.freeMap_one",
+    "GLCSpectral.evaluate_formula",
+    "GLCSpectral.unitCycles",
+    "GLCSpectral.regular_ht",
+    "GLCSpectral.regular_lifts",
+    "GLCSpectral.hzeroFunctor",
+    "GLCSpectral.hzero_inverts",
+    "GLCSpectral.unitClass",
+    "GLCSpectral.evalLocalized",
+    "GLCSpectral.eval_map",
+    "GLCSpectral.eval_comp",
+    "GLCSpectral.eval_naturality",
+    "GLCSpectral.freeEquiv",
+    "GLCSpectral.freeEquiv_map",
+    "GLCSpectral.shifted_hzero_vanish",
+    "GLCSpectral.points_supported",
+    "GLCSpectral.point_retract",
+    "GLCSpectral.points_retract",
+    "GLCSpectral.freeSum",
+    "GLCSpectral.freeIn",
+    "GLCSpectral.freeComparison",
+    "GLCSpectral.freeComparison_in",
+    "GLCSpectral.freeSumEquiv",
+    "GLCSpectral.localizedFreeSum",
+    "GLCSpectral.localizedFreeSum_leg",
+    "GLCSpectral.free_factor",
+    "GLCSpectral.unitLift",
+    "GLCSpectral.regularAug",
+    "GLCSpectral.lift_unit",
+    "GLCSpectral.regularAug_one",
+    "GLCSpectral.regularAug_apply",
+    "GLCSpectral.diagonal_on_free",
+    "GLCSpectral.diagonal_free_nonzero",
+    "GLCSpectral.totalSum",
+    "GLCSpectral.sumGr",
+    "GLCSpectral.enter",
+    "GLCSpectral.enter_gr",
+    "GLCSpectral.dgSum",
+    "GLCSpectral.dgIn",
+    "GLCSpectral.dgOut",
+    "GLCSpectral.enter_act",
+    "GLCSpectral.enter_diff",
+    "GLCSpectral.collectMaps",
+    "GLCSpectral.collect_enter",
+    "GLCSpectral.collect_degree",
+    "GLCSpectral.dgDesc",
+    "GLCSpectral.dg_fac",
+    "GLCSpectral.dg_ext",
+    "GLCSpectral.dgSumColimit",
+    "GLCSpectral.dgSum_ht",
+    "GLCSpectral.sign_sq",
+    "GLCSpectral.sign_neg",
+    "GLCSpectral.sign_twice",
+    "GLCSpectral.translated",
+    "GLCSpectral.translateFunctor",
+    "GLCSpectral.translate_qis",
+    "GLCSpectral.Hdeg",
+    "GLCSpectral.hdegMap",
+    "GLCSpectral.zdeg_iff",
+    "GLCSpectral.bdeg_iff",
+    "GLCSpectral.freeAt",
+    "GLCSpectral.adjointMap",
+    "GLCSpectral.fromAdjoint",
+    "GLCSpectral.adjoint_ht",
+    "GLCSpectral.freeAt_lifts",
+    "GLCSpectral.cohomSum",
+    "GLCSpectral.cohomCompare",
+    "GLCSpectral.cohomCompare_leg",
+    "GLCSpectral.cohomCompare_component",
+    "GLCSpectral.cohomCompare_bijective",
+    "GLCSpectral.cohomSumEquiv",
+    "GLCSpectral.qis_of_hdeg",
+    "GLCSpectral.dgSumMap",
+    "GLCSpectral.dgSumMap_square",
+    "GLCSpectral.cohomCompare_natural",
+    "GLCSpectral.dgSum_qis",
+    "GLCSpectral.KSource",
+    "GLCSpectral.resolved_source",
+    "GLCSpectral.dgRelation",
+    "GLCSpectral.dgPost",
+    "GLCSpectral.dgClasses",
+    "GLCSpectral.dg_inverts",
+    "GLCSpectral.source_detect",
+    "GLCSpectral.dgSum_lifts",
+    "GLCSpectral.dgSum_local_ext",
+    "GLCSpectral.dgSum_local_square",
+    "GLCSpectral.dgSum_ext",
+    "GLCSpectral.dgSum_desc",
+    "GLCSpectral.dgSumLocalized",
+    "GLCSpectral.evalAt",
+    "GLCSpectral.evalAt_natural",
+    "GLCSpectral.evalAt_ht",
+    "GLCSpectral.freeAt_source",
+    "GLCSpectral.degreeRep",
+    "GLCSpectral.evalAt_rep",
+    "GLCSpectral.fromCohom",
+    "GLCSpectral.fromCohom_eval",
+    "GLCSpectral.shiftedFreeEquiv",
+    "GLCSpectral.shiftedFree_leg",
+    "GLCSpectral.freeFamilyEquiv",
+    "GLCSpectral.freeFamily_leg",
+    "GLCSpectral.shifted_finite",
+    "GLCSpectral.finiteIn",
+    "GLCSpectral.finiteIn_fac",
+    "GLCSpectral.finite_cycle",
+    "GLCSpectral.shifted_factor",
+    "GLCSpectral.compact_family",
+    "GLCSpectral.dgCone",
+    "GLCSpectral.coneLeg",
+    "GLCSpectral.Attachment",
+    "GLCSpectral.sources",
+    "GLCSpectral.attachMap",
+    "GLCSpectral.attachMap_apply",
+    "GLCSpectral.attached",
+    "GLCSpectral.oldLeg",
+    "GLCSpectral.newGen",
+    "GLCSpectral.newGen_degree",
+    "GLCSpectral.newGen_diff",
+    "GLCSpectral.newGen_diff_act",
+    "GLCSpectral.attachHomotopy",
+    "GLCSpectral.attachHomotopy_apply",
+    "GLCSpectral.attachHomotopy_degree",
+    "GLCSpectral.attachHomotopy_act",
+    "GLCSpectral.attachHomotopy_diff",
+    "GLCSpectral.attachDesc",
+    "GLCSpectral.attachDesc_old",
+    "GLCSpectral.attachDesc_new",
+    "GLCSpectral.stepCells",
+    "GLCSpectral.nextStage",
+    "GLCSpectral.stepIn",
+    "GLCSpectral.stepMap",
+    "GLCSpectral.step_triangle",
+    "GLCSpectral.step_injective",
+    "GLCSpectral.step_cycles",
+    "GLCSpectral.step_surjective",
+    "GLCSpectral.step_kill",
+    "GLCSpectral.step_kernel",
+    "GLCSpectral.Primitive",
+    "GLCSpectral.nullTest",
+    "GLCSpectral.attached_induction",
+    "GLCSpectral.extend_primitive",
+    "GLCSpectral.attached_null",
+    "GLCSpectral.shifted_acyclic",
+    "GLCSpectral.null_lifts",
+    "GLCSpectral.null_source",
+    "GLCSpectral.DGSequence",
+    "GLCSpectral.seqTrans",
+    "GLCSpectral.seq_self",
+    "GLCSpectral.seq_succ",
+    "GLCSpectral.seq_degree",
+    "GLCSpectral.seqSpace",
+    "GLCSpectral.seqOf",
+    "GLCSpectral.seqOf_next",
+    "GLCSpectral.seqLift",
+    "GLCSpectral.seqLift_of",
+    "GLCSpectral.seqBack",
+    "GLCSpectral.seqBack_le",
+    "GLCSpectral.seqBack_comp",
+    "GLCSpectral.seqBack_degree",
+    "GLCSpectral.seqProj",
+    "GLCSpectral.seqProj_of",
+    "GLCSpectral.seqOf_injective",
+    "GLCSpectral.seqGr",
+    "GLCSpectral.seqD",
+    "GLCSpectral.seqA",
+    "GLCSpectral.seqD_of",
+    "GLCSpectral.seqA_of",
+    "GLCSpectral.dgUnion",
+    "GLCSpectral.unionIn",
+    "GLCSpectral.union_next",
+    "GLCSpectral.unionDesc",
+    "GLCSpectral.unionDesc_of",
+    "GLCSpectral.union_ext",
+    "GLCSpectral.union_null",
+    "GLCSpectral.union_qis",
+    "GLCSpectral.emptyDG",
+    "GLCSpectral.empty_null",
+    "GLCSpectral.startMap",
+    "GLCSpectral.cellTower",
+    "GLCSpectral.cellSequence",
+    "GLCSpectral.stageMap",
+    "GLCSpectral.stage_compat",
+    "GLCSpectral.replacement",
+    "GLCSpectral.replacementMap",
+    "GLCSpectral.replacement_qis",
+    "GLCSpectral.replacement_null",
+    "GLCSpectral.replacement_source",
+    "GLCSpectral.localizedSum",
+    "GLCSpectral.compact_all",
     "GLCAffineTaylor.scalars",
     "GLCAffineTaylor.scalars_closed",
     "GLCAffineTaylor.operator",

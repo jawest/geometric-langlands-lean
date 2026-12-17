@@ -2625,6 +2625,55 @@ No dependency or toolchain upgrade is required for the former.
    it cannot factor through any finite subcoproduct. In a preadditive
    localization it also has no finite sum expression in the legs.
    This concerns this exterior algebra and this countable family only.
+
+   For the [regular dg module A](GLCSpectralFree.lean), a strict map
+   is specified by the image of 1, a degree-zero cycle. Homotopies
+   correspond to differences by boundaries. [Localized evaluation](GLCSpectralFreeLocalization.lean)
+   therefore identifies maps out of A with H⁰, naturally in the target.
+   For the [same countable coproduct](GLCSpectralContrast.lean) of k[2n],
+   the direct sum comparison in these H⁰ coordinates is an equivalence
+   and each leg acts by postcomposition. Every map from A factors uniquely
+   through the zeroth leg. Precomposing the infinite-support diagonal
+   with A → k gives that leg composed with A → k, a nonzero class.
+
+   For families indexed in the field universe, [dg direct sums](GLCSpectralDirectSum.lean)
+   are strict coproducts. [Signed shifts](GLCSpectralShift.lean) realize
+   Hⁿ as H⁰ after translation. The [cohomology comparison](GLCSpectralSumCohomology.lean)
+   identifies Hⁿ of each sum with the direct sum of the Hⁿ of the terms,
+   naturally for componentwise maps. In particular, sums preserve
+   quasi-isomorphisms.
+
+   The [localized coproduct theorem](GLCSpectralSumLocalization.lean)
+   takes a quasi-isomorphism Rᵢ → Fᵢ for each term, with postcomposition
+   by any quasi-isomorphism inducing a bijection on homotopy classes out
+   of Rᵢ. The strict sum injections then exhibit an ordinary localized
+   coproduct. [Evaluation on A[−n]](GLCSpectralCompactTest.lean) identifies
+   maps to X with Hⁿ(X). For every family, maps to the localized dg sum
+   have finite support and factor through the image of a finite subsum.
+   With the supplied replacements, both sums are coproducts in the
+   localization, giving the finite-factorization compactness test for
+   every shift of A.
+
+   [Semifree attachments](GLCSpectralAttachment.lean) adjoin a family
+   of generators e of degrees n with de = z and image y, given dz = 0
+   and dy = f(z). The signed cone gives d(εe) = −εz. The [all-cells
+   step](GLCSpectralCellStep.lean) hits every target cycle, and on
+   cohomology the kernel of the inclusion from the old stage equals
+   the kernel of its map to the target. [Null-homotopies into acyclic
+   modules](GLCSpectralCellLift.lean) extend with their previous values
+   fixed. The [cone and its shift](GLCSpectralNullTest.lean) turn this
+   null-homotopy test into lifting and reflection across quasi-isomorphisms.
+
+   Starting at zero, the [sequential union](GLCSpectralUnion.lean)
+   uses the module direct limit with injective stage maps. The resulting
+   [K-projective replacement](GLCSpectralReplacement.lean) is a
+   quasi-isomorphism for every exterior dg module. A kernel cycle has
+   a finite-stage representative and acquires a primitive one stage
+   later. Recursive extension of null-homotopies gives K-projectivity
+   at the union. Thus the localized coproduct and finite-factorization
+   results above hold for every family in the stated universe without
+   further replacement hypotheses. These are ordinary localization
+   statements for this algebra.
 4. **Test external code before merging.** DerivedAlgGeo is the first
    candidate for replacing overlapping DG machinery; compare on the same
    complexes and require agreement on identities, composition and signed
