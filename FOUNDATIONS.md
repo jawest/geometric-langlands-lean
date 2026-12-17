@@ -1326,11 +1326,41 @@ DG or geometric hypotheses of either part.
      line sees [a nondegenerate edge supported exactly at j](GLCSupportTest.lean),
      absent from every stage of that sequence.
 
-   The remaining step is to compare strictly compatible families with
-   the full coherent cocone data, including their mapping spaces, and
-   prove initiality of `imageCone` in that cocone category. The strict
-   extension result alone gives neither this initiality nor general
-   filtered compactness or stable Ind-completion.
+   **Strict and coherent maps out of the Kan union.** For the same
+   finite-subset poset, a path crossing from a stage string to an
+   apex simplex [splits into two flags](GLCFlagSplit.lean). The first
+   flag records intermediate stages and the second records apex
+   vertices. [Prefix and suffix composition](GLCFlagGrid.lean) and
+   reindexing give [inverse constructions](GLCFlagAssembly.lean) for
+   actual join cocones. They give [simplicial isomorphisms](GLCFlagParameters.lean)
+   on the entire cocone category and on its outgoing right mapping
+   spaces, in all dimensions.
+
+   * Call a cell strict when all its maps are independent of the first
+     flag. This tests nonconstant flags too. For every simplex of
+     apexes, such data [glue uniquely](GLCFlagLift.lean) to a coherent
+     extension by the Kan union U. This identifies the
+     [simplicial subset of strict cells](GLCFlagSubcomplex.lean) with
+     the slice under U in the nerve of Kan spaces. It includes higher
+     simplices and need not contain every cell between its vertices.
+   * The identity of U gives an initial vertex in this subset. For
+     perfect A, [the two inverse triangles](GLCFlagWitness.lean) for
+     U → M(∞) let us [transport initiality](GLCFlagTransfer.lean)
+     there. The resulting vertex is [exactly the original image
+     cocone](GLCFlagMatch.lean) after identifying the base diagrams.
+     [The rational edge test](GLCFlagTest.lean) evaluates its actual
+     mixed cell and still detects a missing label for every countable
+     sequence of stages.
+   * For strict endpoints, the [injection of right mapping spaces](GLCFlagCriterion.lean)
+     has image exactly the simplices whose **last** vertex track is
+     independent of the first flag. The initial face already forces
+     the earlier tracks. To prove initiality in the full cocone
+     category it remains to contract the unrestricted flag space
+     from the union vertex to **every** target cocone, allowing
+     flag-dependent tracks. `union_criterion` states this equivalence
+     and `full_of_flags` transfers that hypothesis to the original
+     perfect-source cocone. General filtered compactness and stable
+     Ind-completion remain open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate

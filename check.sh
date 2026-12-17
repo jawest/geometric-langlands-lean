@@ -119,6 +119,7 @@ import GLCIdemTest
 import GLCTransferTest
 import GLCProjectorTest
 import GLCSupportTest
+import GLCFlagTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -13375,6 +13376,179 @@ set_option warningAsError true
 #print axioms GLCFoundations.FieldStages.Weights.FiniteSupport.Rational.unit_nonzero
 #print axioms GLCFoundations.FieldStages.Weights.FiniteSupport.Rational.support_iff
 #print axioms GLCFoundations.FieldStages.Weights.FiniteSupport.Rational.regression
+#print axioms GLCFoundations.Spaces.Subsets.splice
+#print axioms GLCFoundations.Spaces.Subsets.spliceL
+#print axioms GLCFoundations.Spaces.Subsets.spliceR
+#print axioms GLCFoundations.Spaces.Subsets.sides
+#print axioms GLCFoundations.Spaces.Subsets.old_inj
+#print axioms GLCFoundations.Spaces.Subsets.splice_sides
+#print axioms GLCFoundations.Spaces.Subsets.sides_splice
+#print axioms GLCFoundations.Spaces.Subsets.splitIso
+#print axioms GLCFoundations.Spaces.Subsets.send
+#print axioms GLCFoundations.Spaces.Subsets.send_old
+#print axioms GLCFoundations.Spaces.Subsets.splice_map
+#print axioms GLCFoundations.Spaces.Subsets.before
+#print axioms GLCFoundations.Spaces.Subsets.lo
+#print axioms GLCFoundations.Spaces.Subsets.hi
+#print axioms GLCFoundations.Spaces.Subsets.splice_pre
+#print axioms GLCFoundations.Spaces.Subsets.splice_post
+#print axioms GLCFoundations.Spaces.Subsets.Index
+#print axioms GLCFoundations.Spaces.Subsets.Word
+#print axioms GLCFoundations.Spaces.Subsets.res
+#print axioms GLCFoundations.Spaces.Subsets.atD
+#print axioms GLCFoundations.Spaces.Subsets.diagram
+#print axioms GLCFoundations.Spaces.Subsets.Data
+#print axioms GLCFoundations.Spaces.Subsets.arrow
+#print axioms GLCFoundations.Spaces.Subsets.Tracks
+#print axioms GLCFoundations.Spaces.Subsets.Grid
+#print axioms GLCFoundations.Spaces.Subsets.raw
+#print axioms GLCFoundations.Spaces.Subsets.pureL
+#print axioms GLCFoundations.Spaces.Subsets.pureR
+#print axioms GLCFoundations.Spaces.Subsets.src
+#print axioms GLCFoundations.Spaces.Subsets.dst
+#print axioms GLCFoundations.Spaces.Subsets.read
+#print axioms GLCFoundations.Spaces.Subsets.read_apply
+#print axioms GLCFoundations.Spaces.Subsets.read_pre
+#print axioms GLCFoundations.Spaces.Subsets.read_post
+#print axioms GLCFoundations.Spaces.Subsets.push_read
+#print axioms GLCFoundations.Spaces.Subsets.read_natural
+#print axioms GLCFoundations.Spaces.Subsets.send_id
+#print axioms GLCFoundations.Spaces.Subsets.pushed_id
+#print axioms GLCFoundations.Spaces.Subsets.view
+#print axioms GLCFoundations.Spaces.Subsets.baseArrow
+#print axioms GLCFoundations.Spaces.Subsets.baseValue
+#print axioms GLCFoundations.Spaces.Subsets.baseMap
+#print axioms GLCFoundations.Spaces.Subsets.obj
+#print axioms GLCFoundations.Spaces.Subsets.lab
+#print axioms GLCFoundations.Spaces.Subsets.labL
+#print axioms GLCFoundations.Spaces.Subsets.labR
+#print axioms GLCFoundations.Spaces.Subsets.mid
+#print axioms GLCFoundations.Spaces.Subsets.attach
+#print axioms GLCFoundations.Spaces.Subsets.attach_splice
+#print axioms GLCFoundations.Spaces.Subsets.tailVal
+#print axioms GLCFoundations.Spaces.Subsets.grid
+#print axioms GLCFoundations.Spaces.Subsets.gridL
+#print axioms GLCFoundations.Spaces.Subsets.gridR
+#print axioms GLCFoundations.Spaces.Subsets.gridCross
+#print axioms GLCFoundations.Spaces.Subsets.base_base
+#print axioms GLCFoundations.Spaces.Subsets.tail_join
+#print axioms GLCFoundations.Spaces.Subsets.suffix
+#print axioms GLCFoundations.Spaces.Subsets.attach_prefix
+#print axioms GLCFoundations.Spaces.Subsets.gridId
+#print axioms GLCFoundations.Spaces.Subsets.realize
+#print axioms GLCFoundations.Spaces.Subsets.front_eq
+#print axioms GLCFoundations.Spaces.Subsets.back_eq
+#print axioms GLCFoundations.Spaces.Subsets.undo
+#print axioms GLCFoundations.Spaces.Subsets.lab_map
+#print axioms GLCFoundations.Spaces.Subsets.moved_grid
+#print axioms GLCFoundations.Spaces.Subsets.realize_map
+#print axioms GLCFoundations.Spaces.Subsets.build
+#print axioms GLCFoundations.Spaces.Subsets.view_build
+#print axioms GLCFoundations.Spaces.Subsets.labels
+#print axioms GLCFoundations.Spaces.Subsets.build_view
+#print axioms GLCFoundations.Spaces.Subsets.encode
+#print axioms GLCFoundations.Spaces.Subsets.Entry
+#print axioms GLCFoundations.Spaces.Subsets.restrictEntry
+#print axioms GLCFoundations.Spaces.Subsets.restrict_run
+#print axioms GLCFoundations.Spaces.Subsets.restrict_encode
+#print axioms GLCFoundations.Spaces.Subsets.entries
+#print axioms GLCFoundations.Spaces.Subsets.flagIso
+#print axioms GLCFoundations.Spaces.Subsets.Maps
+#print axioms GLCFoundations.Spaces.Subsets.Flags
+#print axioms GLCFoundations.Spaces.Subsets.comparison
+#print axioms GLCFoundations.Spaces.Subsets.stages
+#print axioms GLCFoundations.Spaces.Subsets.union
+#print axioms GLCFoundations.Spaces.Subsets.whole
+#print axioms GLCFoundations.Spaces.Subsets.action_post
+#print axioms GLCFoundations.Spaces.Subsets.diagram_eq
+#print axioms GLCFoundations.Spaces.Subsets.asDiagram
+#print axioms GLCFoundations.Spaces.Subsets.image
+#print axioms GLCFoundations.Spaces.Subsets.seed
+#print axioms GLCFoundations.Spaces.Subsets.focus
+#print axioms GLCFoundations.Spaces.Subsets.startAt
+#print axioms GLCFoundations.Spaces.Subsets.Tracks.Flat
+#print axioms GLCFoundations.Spaces.Subsets.Tracks.sample
+#print axioms GLCFoundations.Spaces.Subsets.Tracks.at_start
+#print axioms GLCFoundations.Spaces.Subsets.Tracks.constant_value
+#print axioms GLCFoundations.Spaces.Subsets.Tracks.compatible
+#print axioms GLCFoundations.Spaces.Subsets.into
+#print axioms GLCFoundations.Spaces.Subsets.total
+#print axioms GLCFoundations.Spaces.Subsets.pre_twice
+#print axioms GLCFoundations.Spaces.Subsets.restrictMaps
+#print axioms GLCFoundations.Spaces.Subsets.flat
+#print axioms GLCFoundations.Spaces.Subsets.sample_restrict
+#print axioms GLCFoundations.Spaces.Subsets.flat_ext
+#print axioms GLCFoundations.Spaces.Subsets.image_flat
+#print axioms GLCFoundations.Spaces.Subsets.image_value
+#print axioms GLCFoundations.Spaces.Subsets.members
+#print axioms GLCFoundations.Spaces.Subsets.members_compatible
+#print axioms GLCFoundations.Spaces.Subsets.match_iff
+#print axioms GLCFoundations.Spaces.Subsets.adjoint_unique
+#print axioms GLCFoundations.Spaces.Subsets.glue
+#print axioms GLCFoundations.Spaces.Subsets.extend
+#print axioms GLCFoundations.Spaces.Subsets.onTail
+#print axioms GLCFoundations.Spaces.Subsets.via
+#print axioms GLCFoundations.Spaces.Subsets.Flat
+#print axioms GLCFoundations.Spaces.Subsets.flat_via
+#print axioms GLCFoundations.Spaces.Subsets.detect
+#print axioms GLCFoundations.Spaces.Subsets.via_inj
+#print axioms GLCFoundations.Spaces.Subsets.port_law
+#print axioms GLCFoundations.Spaces.Subsets.lift
+#print axioms GLCFoundations.Spaces.Subsets.flat_iff
+#print axioms GLCFoundations.Spaces.Subsets.source_of
+#print axioms GLCFoundations.Spaces.Subsets.one
+#print axioms GLCFoundations.Spaces.Subsets.singleCell
+#print axioms GLCFoundations.Spaces.Subsets.single_pull
+#print axioms GLCFoundations.Spaces.Subsets.singlePack
+#print axioms GLCFoundations.Spaces.Subsets.packed
+#print axioms GLCFoundations.Spaces.Subsets.packed_tip
+#print axioms GLCFoundations.Spaces.Subsets.spread
+#print axioms GLCFoundations.Spaces.Subsets.spread_pull
+#print axioms GLCFoundations.Spaces.Subsets.expand
+#print axioms GLCFoundations.Spaces.Subsets.spread_congr
+#print axioms GLCFoundations.Spaces.Subsets.factor
+#print axioms GLCFoundations.Spaces.Subsets.spread_inj
+#print axioms GLCFoundations.Spaces.Subsets.strictPart
+#print axioms GLCFoundations.Spaces.Subsets.equivalence
+#print axioms GLCFoundations.Spaces.Subsets.sliceIso
+#print axioms GLCFoundations.Spaces.Subsets.canonical
+#print axioms GLCFoundations.Spaces.Subsets.initial_strict
+#print axioms GLCFoundations.Spaces.Subsets.atTime
+#print axioms GLCFoundations.Spaces.Subsets.atTime_eq
+#print axioms GLCFoundations.Spaces.Subsets.hom_edge
+#print axioms GLCFoundations.Spaces.Subsets.inclusion
+#print axioms GLCFoundations.Spaces.Subsets.witness
+#print axioms GLCFoundations.Spaces.Subsets.overEdge
+#print axioms GLCFoundations.Spaces.Subsets.through
+#print axioms GLCFoundations.Spaces.Subsets.through_projection
+#print axioms GLCFoundations.Spaces.Subsets.through_start
+#print axioms GLCFoundations.Spaces.Subsets.through_end
+#print axioms GLCFoundations.Spaces.Subsets.apply_pre
+#print axioms GLCFoundations.Spaces.Subsets.overEdge_read
+#print axioms GLCFoundations.Spaces.Subsets.same_entry
+#print axioms GLCFoundations.Spaces.Subsets.image_eq
+#print axioms GLCFoundations.Spaces.Subsets.transfer
+#print axioms GLCFoundations.Spaces.Subsets.chosen
+#print axioms GLCFoundations.Spaces.Subsets.chosen_val
+#print axioms GLCFoundations.Spaces.Subsets.initial_image_strict
+#print axioms GLCFoundations.Spaces.Subsets.to_original
+#print axioms GLCFoundations.Spaces.Subsets.full_of_union
+#print axioms GLCFoundations.Spaces.Subsets.surj_old
+#print axioms GLCFoundations.Spaces.Subsets.old_flat
+#print axioms GLCFoundations.Spaces.Subsets.last_ext
+#print axioms GLCFoundations.Spaces.Subsets.reindex_flat
+#print axioms GLCFoundations.Spaces.Subsets.StrictCone
+#print axioms GLCFoundations.Spaces.Subsets.forget
+#print axioms GLCFoundations.Spaces.Subsets.allFlags
+#print axioms GLCFoundations.Spaces.Subsets.strict_injective
+#print axioms GLCFoundations.Spaces.Subsets.image_flags
+#print axioms GLCFoundations.Spaces.Subsets.union_criterion
+#print axioms GLCFoundations.Spaces.Subsets.full_of_flags
+#print axioms GLCFoundations.Spaces.Subsets.eval_arrow
+#print axioms GLCFoundations.Spaces.Subsets.Check.test
+#print axioms GLCFoundations.Spaces.Subsets.Check.run
+#print axioms GLCFoundations.Spaces.Subsets.Check.run_eq
+#print axioms GLCFoundations.Spaces.Subsets.Check.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -22985,6 +23159,43 @@ example (c : ℕ → Finset (Set ℕ)) :
       ∀ n, ¬ ∃ x, (put copies line (c n)).app (op ⦋1⦌) x = moving j :=
   (FiniteSupport.Rational.regression c).2
 end SupportSmoke
+
+noncomputable section FlagSmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FieldStages.Weights
+open GLCFoundations.Spaces.Subsets
+open Simplicial SimplicialCategory MonoidalCategory Opposite
+universe uFlag
+variable {k : Type uFlag} [Field k] {A : FieldStages.Weights.Ch k} {J : Type uFlag}
+variable (F : J → FieldStages.Weights.Ch k) {P : SSet.{uFlag}} {Y : Spaces.Kan.{uFlag}}
+variable {D : Finset J ⥤ Spaces.Kan.{uFlag}} {n : ℕ}
+example (c : Data D n) : build (view c) = c := build_view c
+example {a : Spaces.nerve.{uFlag} _⦋n⦌} (w : Grid D a) : view (build w) = w := view_build w
+example (b z : Data D 0) : Maps b z ≅ Flags b z := Spaces.Subsets.comparison b z
+example (A : FieldStages.Weights.Ch k) :
+    FiniteSupport.imageDiagram F A = Spaces.Subsets.diagram (stages F A) := diagram_eq F A
+example (w : Tracks (stages F A) Y P) (h : w.Flat) :
+    ∃! f : P ⟶ sHom (Spaces.Subsets.union F A) Y, restrictMaps (into F A) f = w :=
+  glue F A w h
+example (A : FieldStages.Weights.Ch k) :
+    under (one (Spaces.Subsets.union F A)) ≅ StrictCone F A := sliceIso F A
+example (a : PerfectNerve.Good A) :
+    Cylinder.Witness Spaces.nerve (edge (inclusion F A)) := witness F A a
+example (a : PerfectNerve.Good A) :
+    Span.Under.RightInitial (X := StrictCone F A) (chosen F A) := initial_image_strict F A a
+example (b z : (StrictCone F A) _⦋0⦌) (w : (Flags b.val z.val) _⦋n⦌) :
+    (∃ x, (allFlags F A b z).app _ x = w) ↔ (w.val.2.atVertex (Right.endPt n)).Flat :=
+  image_flags F A b z w
+example (a : PerfectNerve.Good A)
+    (h : ∀ z : Data (stages F A) 0, Reflection.contracts (Flags (canonical F A).val z)) :
+    IsColimitVertex (FiniteSupport.imageDiagram F A) (FiniteSupport.imageCone F A) :=
+  full_of_flags F A a h
+open FiniteSupport.Rational in
+example (c : ℕ → Finset (Set ℕ)) :
+    ∃ j : Set ℕ, (¬ ∃ x, FiniteSupport.Rational.whole.σ 0 x = moving j) ∧
+      (∃ x, Check.run {j} x = moving j) ∧ ∀ n, ¬ ∃ x, Check.run (c n) x = moving j :=
+  (Check.regression c).2
+end FlagSmoke
 
 noncomputable section TransferSmoke
 open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
@@ -35847,6 +36058,179 @@ expected = {
     "GLCFoundations.FieldStages.Weights.FiniteSupport.Rational.unit_nonzero",
     "GLCFoundations.FieldStages.Weights.FiniteSupport.Rational.support_iff",
     "GLCFoundations.FieldStages.Weights.FiniteSupport.Rational.regression",
+    "GLCFoundations.Spaces.Subsets.splice",
+    "GLCFoundations.Spaces.Subsets.spliceL",
+    "GLCFoundations.Spaces.Subsets.spliceR",
+    "GLCFoundations.Spaces.Subsets.sides",
+    "GLCFoundations.Spaces.Subsets.old_inj",
+    "GLCFoundations.Spaces.Subsets.splice_sides",
+    "GLCFoundations.Spaces.Subsets.sides_splice",
+    "GLCFoundations.Spaces.Subsets.splitIso",
+    "GLCFoundations.Spaces.Subsets.send",
+    "GLCFoundations.Spaces.Subsets.send_old",
+    "GLCFoundations.Spaces.Subsets.splice_map",
+    "GLCFoundations.Spaces.Subsets.before",
+    "GLCFoundations.Spaces.Subsets.lo",
+    "GLCFoundations.Spaces.Subsets.hi",
+    "GLCFoundations.Spaces.Subsets.splice_pre",
+    "GLCFoundations.Spaces.Subsets.splice_post",
+    "GLCFoundations.Spaces.Subsets.Index",
+    "GLCFoundations.Spaces.Subsets.Word",
+    "GLCFoundations.Spaces.Subsets.res",
+    "GLCFoundations.Spaces.Subsets.atD",
+    "GLCFoundations.Spaces.Subsets.diagram",
+    "GLCFoundations.Spaces.Subsets.Data",
+    "GLCFoundations.Spaces.Subsets.arrow",
+    "GLCFoundations.Spaces.Subsets.Tracks",
+    "GLCFoundations.Spaces.Subsets.Grid",
+    "GLCFoundations.Spaces.Subsets.raw",
+    "GLCFoundations.Spaces.Subsets.pureL",
+    "GLCFoundations.Spaces.Subsets.pureR",
+    "GLCFoundations.Spaces.Subsets.src",
+    "GLCFoundations.Spaces.Subsets.dst",
+    "GLCFoundations.Spaces.Subsets.read",
+    "GLCFoundations.Spaces.Subsets.read_apply",
+    "GLCFoundations.Spaces.Subsets.read_pre",
+    "GLCFoundations.Spaces.Subsets.read_post",
+    "GLCFoundations.Spaces.Subsets.push_read",
+    "GLCFoundations.Spaces.Subsets.read_natural",
+    "GLCFoundations.Spaces.Subsets.send_id",
+    "GLCFoundations.Spaces.Subsets.pushed_id",
+    "GLCFoundations.Spaces.Subsets.view",
+    "GLCFoundations.Spaces.Subsets.baseArrow",
+    "GLCFoundations.Spaces.Subsets.baseValue",
+    "GLCFoundations.Spaces.Subsets.baseMap",
+    "GLCFoundations.Spaces.Subsets.obj",
+    "GLCFoundations.Spaces.Subsets.lab",
+    "GLCFoundations.Spaces.Subsets.labL",
+    "GLCFoundations.Spaces.Subsets.labR",
+    "GLCFoundations.Spaces.Subsets.mid",
+    "GLCFoundations.Spaces.Subsets.attach",
+    "GLCFoundations.Spaces.Subsets.attach_splice",
+    "GLCFoundations.Spaces.Subsets.tailVal",
+    "GLCFoundations.Spaces.Subsets.grid",
+    "GLCFoundations.Spaces.Subsets.gridL",
+    "GLCFoundations.Spaces.Subsets.gridR",
+    "GLCFoundations.Spaces.Subsets.gridCross",
+    "GLCFoundations.Spaces.Subsets.base_base",
+    "GLCFoundations.Spaces.Subsets.tail_join",
+    "GLCFoundations.Spaces.Subsets.suffix",
+    "GLCFoundations.Spaces.Subsets.attach_prefix",
+    "GLCFoundations.Spaces.Subsets.gridId",
+    "GLCFoundations.Spaces.Subsets.realize",
+    "GLCFoundations.Spaces.Subsets.front_eq",
+    "GLCFoundations.Spaces.Subsets.back_eq",
+    "GLCFoundations.Spaces.Subsets.undo",
+    "GLCFoundations.Spaces.Subsets.lab_map",
+    "GLCFoundations.Spaces.Subsets.moved_grid",
+    "GLCFoundations.Spaces.Subsets.realize_map",
+    "GLCFoundations.Spaces.Subsets.build",
+    "GLCFoundations.Spaces.Subsets.view_build",
+    "GLCFoundations.Spaces.Subsets.labels",
+    "GLCFoundations.Spaces.Subsets.build_view",
+    "GLCFoundations.Spaces.Subsets.encode",
+    "GLCFoundations.Spaces.Subsets.Entry",
+    "GLCFoundations.Spaces.Subsets.restrictEntry",
+    "GLCFoundations.Spaces.Subsets.restrict_run",
+    "GLCFoundations.Spaces.Subsets.restrict_encode",
+    "GLCFoundations.Spaces.Subsets.entries",
+    "GLCFoundations.Spaces.Subsets.flagIso",
+    "GLCFoundations.Spaces.Subsets.Maps",
+    "GLCFoundations.Spaces.Subsets.Flags",
+    "GLCFoundations.Spaces.Subsets.comparison",
+    "GLCFoundations.Spaces.Subsets.stages",
+    "GLCFoundations.Spaces.Subsets.union",
+    "GLCFoundations.Spaces.Subsets.whole",
+    "GLCFoundations.Spaces.Subsets.action_post",
+    "GLCFoundations.Spaces.Subsets.diagram_eq",
+    "GLCFoundations.Spaces.Subsets.asDiagram",
+    "GLCFoundations.Spaces.Subsets.image",
+    "GLCFoundations.Spaces.Subsets.seed",
+    "GLCFoundations.Spaces.Subsets.focus",
+    "GLCFoundations.Spaces.Subsets.startAt",
+    "GLCFoundations.Spaces.Subsets.Tracks.Flat",
+    "GLCFoundations.Spaces.Subsets.Tracks.sample",
+    "GLCFoundations.Spaces.Subsets.Tracks.at_start",
+    "GLCFoundations.Spaces.Subsets.Tracks.constant_value",
+    "GLCFoundations.Spaces.Subsets.Tracks.compatible",
+    "GLCFoundations.Spaces.Subsets.into",
+    "GLCFoundations.Spaces.Subsets.total",
+    "GLCFoundations.Spaces.Subsets.pre_twice",
+    "GLCFoundations.Spaces.Subsets.restrictMaps",
+    "GLCFoundations.Spaces.Subsets.flat",
+    "GLCFoundations.Spaces.Subsets.sample_restrict",
+    "GLCFoundations.Spaces.Subsets.flat_ext",
+    "GLCFoundations.Spaces.Subsets.image_flat",
+    "GLCFoundations.Spaces.Subsets.image_value",
+    "GLCFoundations.Spaces.Subsets.members",
+    "GLCFoundations.Spaces.Subsets.members_compatible",
+    "GLCFoundations.Spaces.Subsets.match_iff",
+    "GLCFoundations.Spaces.Subsets.adjoint_unique",
+    "GLCFoundations.Spaces.Subsets.glue",
+    "GLCFoundations.Spaces.Subsets.extend",
+    "GLCFoundations.Spaces.Subsets.onTail",
+    "GLCFoundations.Spaces.Subsets.via",
+    "GLCFoundations.Spaces.Subsets.Flat",
+    "GLCFoundations.Spaces.Subsets.flat_via",
+    "GLCFoundations.Spaces.Subsets.detect",
+    "GLCFoundations.Spaces.Subsets.via_inj",
+    "GLCFoundations.Spaces.Subsets.port_law",
+    "GLCFoundations.Spaces.Subsets.lift",
+    "GLCFoundations.Spaces.Subsets.flat_iff",
+    "GLCFoundations.Spaces.Subsets.source_of",
+    "GLCFoundations.Spaces.Subsets.one",
+    "GLCFoundations.Spaces.Subsets.singleCell",
+    "GLCFoundations.Spaces.Subsets.single_pull",
+    "GLCFoundations.Spaces.Subsets.singlePack",
+    "GLCFoundations.Spaces.Subsets.packed",
+    "GLCFoundations.Spaces.Subsets.packed_tip",
+    "GLCFoundations.Spaces.Subsets.spread",
+    "GLCFoundations.Spaces.Subsets.spread_pull",
+    "GLCFoundations.Spaces.Subsets.expand",
+    "GLCFoundations.Spaces.Subsets.spread_congr",
+    "GLCFoundations.Spaces.Subsets.factor",
+    "GLCFoundations.Spaces.Subsets.spread_inj",
+    "GLCFoundations.Spaces.Subsets.strictPart",
+    "GLCFoundations.Spaces.Subsets.equivalence",
+    "GLCFoundations.Spaces.Subsets.sliceIso",
+    "GLCFoundations.Spaces.Subsets.canonical",
+    "GLCFoundations.Spaces.Subsets.initial_strict",
+    "GLCFoundations.Spaces.Subsets.atTime",
+    "GLCFoundations.Spaces.Subsets.atTime_eq",
+    "GLCFoundations.Spaces.Subsets.hom_edge",
+    "GLCFoundations.Spaces.Subsets.inclusion",
+    "GLCFoundations.Spaces.Subsets.witness",
+    "GLCFoundations.Spaces.Subsets.overEdge",
+    "GLCFoundations.Spaces.Subsets.through",
+    "GLCFoundations.Spaces.Subsets.through_projection",
+    "GLCFoundations.Spaces.Subsets.through_start",
+    "GLCFoundations.Spaces.Subsets.through_end",
+    "GLCFoundations.Spaces.Subsets.apply_pre",
+    "GLCFoundations.Spaces.Subsets.overEdge_read",
+    "GLCFoundations.Spaces.Subsets.same_entry",
+    "GLCFoundations.Spaces.Subsets.image_eq",
+    "GLCFoundations.Spaces.Subsets.transfer",
+    "GLCFoundations.Spaces.Subsets.chosen",
+    "GLCFoundations.Spaces.Subsets.chosen_val",
+    "GLCFoundations.Spaces.Subsets.initial_image_strict",
+    "GLCFoundations.Spaces.Subsets.to_original",
+    "GLCFoundations.Spaces.Subsets.full_of_union",
+    "GLCFoundations.Spaces.Subsets.surj_old",
+    "GLCFoundations.Spaces.Subsets.old_flat",
+    "GLCFoundations.Spaces.Subsets.last_ext",
+    "GLCFoundations.Spaces.Subsets.reindex_flat",
+    "GLCFoundations.Spaces.Subsets.StrictCone",
+    "GLCFoundations.Spaces.Subsets.forget",
+    "GLCFoundations.Spaces.Subsets.allFlags",
+    "GLCFoundations.Spaces.Subsets.strict_injective",
+    "GLCFoundations.Spaces.Subsets.image_flags",
+    "GLCFoundations.Spaces.Subsets.union_criterion",
+    "GLCFoundations.Spaces.Subsets.full_of_flags",
+    "GLCFoundations.Spaces.Subsets.eval_arrow",
+    "GLCFoundations.Spaces.Subsets.Check.test",
+    "GLCFoundations.Spaces.Subsets.Check.run",
+    "GLCFoundations.Spaces.Subsets.Check.run_eq",
+    "GLCFoundations.Spaces.Subsets.Check.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
