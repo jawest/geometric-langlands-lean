@@ -564,6 +564,7 @@ import GLCProjectiveEffectiveHorizontal
 import GLCProjectiveEffectiveRead
 import GLCProjectiveEffectiveExample
 import GLCProjectiveEffectiveInverse
+import GLCProjectiveEffectiveFrameChange
 import GLCProjectiveNilOrder
 import GLCProjectiveNilStep
 import GLCProjectiveNilFactor
@@ -3319,6 +3320,26 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Effective.realize_presented
 #print axioms GLC1.ProjectiveLine.Effective.reread_transition
 #print axioms GLC1.ProjectiveLine.Effective.rational_reread
+#print axioms GLC1.ProjectiveLine.Effective.chartRing
+#print axioms GLC1.ProjectiveLine.Effective.ProjectiveChart
+#print axioms GLC1.ProjectiveLine.Effective.projectiveChartOfQuotient
+#print axioms GLC1.ProjectiveLine.Effective.liftedCoordinate
+#print axioms GLC1.ProjectiveLine.Effective.liftedCoordinate_reduces
+#print axioms GLC1.ProjectiveLine.Effective.liftedChartFrame
+#print axioms GLC1.ProjectiveLine.Effective.liftedChartFrame_change
+#print axioms GLC1.ProjectiveLine.Effective.liftRatio
+#print axioms GLC1.ProjectiveLine.Effective.liftedCoordinate_ratio
+#print axioms GLC1.ProjectiveLine.Effective.liftedChartFrame_change_scale
+#print axioms GLC1.ProjectiveLine.Effective.inferredFrames
+#print axioms GLC1.ProjectiveLine.Effective.reconstructProjective
+#print axioms GLC1.ProjectiveLine.Effective.reconstructProjective_chart
+#print axioms GLC1.ProjectiveLine.Effective.horizontal_change
+#print axioms GLC1.ProjectiveLine.Effective.actual_horizontal_change
+#print axioms GLC1.ProjectiveLine.Effective.reconstructionChange
+#print axioms GLC1.ProjectiveLine.Effective.reconstructionChange_chart
+#print axioms GLC1.ProjectiveLine.Effective.liftedReconstructionChange_chart
+#print axioms GLC1.ProjectiveLine.Effective.scalarOrigin_common
+#print axioms GLC1.ProjectiveLine.Effective.scalarOrigin_distinguishes
 #print axioms GLC1.ProjectiveLine.NilGauge.Small
 #print axioms GLC1.ProjectiveLine.NilGauge.Small.weaken
 #print axioms GLC1.ProjectiveLine.NilGauge.small_zero
@@ -15831,6 +15852,12 @@ example :
       (lineUnit (GLC1.ProjectiveLine.InfLine.mixed ℚ)))).val.snd (1 : ℤ) = 1 :=
   rational_reread
 
+open GLC1.ProjectiveLine.InfLine GLC1.ProjectiveLine.Effective in
+example : extend (fun p : Polynomial ℚ => p.eval 0)
+    (step (Polynomial.C (1 : ℚ))).val ≠ 1 :=
+  (scalarOrigin_distinguishes (1 : ℚ) (by norm_num)).2.1
+
+
 end ProjectiveEffectiveSmoke
 
 noncomputable section ProjectiveNilSmoke
@@ -26720,6 +26747,26 @@ expected = {
     "GLC1.ProjectiveLine.Effective.realize_presented",
     "GLC1.ProjectiveLine.Effective.reread_transition",
     "GLC1.ProjectiveLine.Effective.rational_reread",
+    "GLC1.ProjectiveLine.Effective.chartRing",
+    "GLC1.ProjectiveLine.Effective.ProjectiveChart",
+    "GLC1.ProjectiveLine.Effective.projectiveChartOfQuotient",
+    "GLC1.ProjectiveLine.Effective.liftedCoordinate",
+    "GLC1.ProjectiveLine.Effective.liftedCoordinate_reduces",
+    "GLC1.ProjectiveLine.Effective.liftedChartFrame",
+    "GLC1.ProjectiveLine.Effective.liftedChartFrame_change",
+    "GLC1.ProjectiveLine.Effective.liftRatio",
+    "GLC1.ProjectiveLine.Effective.liftedCoordinate_ratio",
+    "GLC1.ProjectiveLine.Effective.liftedChartFrame_change_scale",
+    "GLC1.ProjectiveLine.Effective.inferredFrames",
+    "GLC1.ProjectiveLine.Effective.reconstructProjective",
+    "GLC1.ProjectiveLine.Effective.reconstructProjective_chart",
+    "GLC1.ProjectiveLine.Effective.horizontal_change",
+    "GLC1.ProjectiveLine.Effective.actual_horizontal_change",
+    "GLC1.ProjectiveLine.Effective.reconstructionChange",
+    "GLC1.ProjectiveLine.Effective.reconstructionChange_chart",
+    "GLC1.ProjectiveLine.Effective.liftedReconstructionChange_chart",
+    "GLC1.ProjectiveLine.Effective.scalarOrigin_common",
+    "GLC1.ProjectiveLine.Effective.scalarOrigin_distinguishes",
     "GLC1.ProjectiveLine.NilGauge.Small",
     "GLC1.ProjectiveLine.NilGauge.Small.weaken",
     "GLC1.ProjectiveLine.NilGauge.small_zero",
