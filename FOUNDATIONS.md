@@ -1203,6 +1203,135 @@ DG or geometric hypotheses of either part.
    This proves preservation of the specified sequential colimits.
    Arbitrary filtered compactness and Ind-completion remain open.
 
+   **Strict idempotents and signed telescopes.** For a field complex X
+   and chain map p with p² = p, [the diagram](GLCIdemIndex.lean) sends
+   the two distinct arrows 1 and e of the one-object category to the
+   identity and p. Its [restriction](GLCIdemRestriction.lean) along
+   ℕ sends every strict step to p. Equality with the ordinal diagram
+   holds on all simplices. The colimit of this restriction has apex
+   Cone(id − shift) and the prescribed signed triangles.
+
+   * The [finite prefix operator](GLCIdemSum.lean) and the
+     [image splitting](GLCIdemSplit.lean) give a [chain homotopy
+     equivalence](GLCIdemHomotopy.lean) from the telescope to im(p).
+     In [every degree](GLCIdemImage.lean), the cohomology of each
+     stage inclusion becomes the canonical map onto im Hⁿ(p).
+   * For the [projection](GLCIdemRational.lean) (x,y,z) ↦ (x,y,0),
+     the head induces (x,y,z) ↦ (x,y) in H⁰. The [kernel and rank
+     calculation](GLCIdemRank.lean) detects every nonzero class in
+     the plane. The [first track](GLCIdemTest.lean) still has
+     coefficient −1 on the complementary line.
+   * The indexing functor is [final in the ordinary categorical
+     sense](GLCIdemFinal.lean). For its [comma nerve](GLCIdemComma.lean),
+     precomposition with collapse to a point is a simplicial homotopy
+     equivalence on internal Homs into any Kan target.
+
+   **Coherent transfer for the strict diagram.** For every cocone
+   on the full diagram defined by p, [`Transfer.along_iff`](GLCTransferRestriction.lean)
+   proves that it is a colimit exactly when its restriction along
+   the ordinal is a colimit. Both criteria use contractions of all
+   outgoing right mapping spaces in the respective cocone categories.
+
+   * [Evaluate the forward comma homotopy](GLCTransferComma.lean)
+     to get a common successor. [Appending its arrow](GLCTransferExtra.lean)
+     commutes with faces and degeneracies. [Reassociating the join](GLCTransferJoin.lean)
+     gives an [edge to every cocone](GLCTransferFaces.lean) whose
+     apex edge is that cocone’s leg.
+   * An initial full cocone exists by the small-colimit theorem.
+     The edge just constructed and initiality [split the idempotent](GLCTransferUniversal.lean)
+     in the homotopy category. The [signed telescope head](GLCTransferHead.lean)
+     splits the same idempotent. Hence the apex comparison is invertible.
+     Lifting through the cocone projection transports initiality,
+     and restriction preserves the apex edge.
+   * [`Transfer.image`](GLCTransferImage.lean) gives a colimit
+     with apex im(p). Its leg is chain-homotopic to the image projection.
+     From the signed telescope to the restriction there is an
+     [actual equivalence of cocones](GLCTransferComparison.lean).
+     A [relative horn lift](GLCTransferAdjust.lean) fixes the apex
+     map to be exactly the chain projection. The [rational test](GLCTransferTest.lean)
+     reads −1 from a face of the comparison tetrahedron and checks
+     (x,y,z) ↦ (x,y) on H⁰ of the full leg.
+
+   **Projection up to chain homotopy.** Given a homotopy f² ≃ f on
+   a field complex X, [transport to the split cohomology model](GLCProjectorModel.lean)
+   yields a strict chain projection with degree-i component Hⁱ(f).
+   Write P for its image. The maps X → P → X compose to f up to
+   a specified homotopy, and P → X → P is the identity strictly.
+   [The same cohomological bounds](GLCProjectorPerfect.lean) work for
+   the retract. [`Projector.ordinary`](GLCProjectorQuotient.lean)
+   proves Mathlib's ordinary `IsIdempotentComplete` for the homotopy
+   category of field complexes. The splitting of an idempotent on
+   a perfect object stays perfect.
+
+   * [The strict diagram](GLCProjectorCoherence.lean) uses the
+     signed telescope comparison above. If a full coherent diagram
+     D with generator f is supplied, [its mixed simplices](GLCProjectorSupplied.lean)
+     give a colimit with the same apex P. Here the triangle of D
+     supplies f² ≃ f.
+   * Full simplicial embeddings induce [full embeddings on cocone
+     categories](GLCProjectorReflect.lean) for any indexing shape.
+     [`walking_colimit`](GLCProjectorDiagram.lean) checks the colimit
+     criterion inside the perfect nerve for each supplied map from
+     the entire walking-idempotent nerve. [`compare`](GLCProjectorParallel.lean)
+     chooses both perfect colimits with a common apex and compares
+     their legs up to chain homotopy after the model projection.
+     This gives no natural transformation between the diagrams.
+     A single homotopy f² ≃ f does not supply D in these statements.
+   * The [rational endomorphism](GLCProjectorDisk.lean) acts by
+     (x,y,z) ↦ (x,y,0) on the cube and by doubling on a nonzero
+     contractible disk. Its square [reads 4 instead of 2](GLCProjectorDefect.lean)
+     on the disk. The disk contraction gives the specified homotopy.
+     The image [identifies with the plane](GLCProjectorPlane.lean)
+     up to chain homotopy, with [coordinates (x,y)](GLCProjectorTest.lean)
+     on H⁰.
+
+   General coherent idempotent completeness, arbitrary filtered
+   compactness and stable Ind-completion remain outside these results.
+
+   **Finite subsets of an arbitrary small family.** For a family F of
+   field complexes indexed by J in the field universe, write D(s) for
+   the coproduct on a finite subset s of J and D(∞) for the whole
+   coproduct. [Adjoining a formal top](GLCSupportTop.lean) gives
+   [a join-defined cocone](GLCSupportCone.lean) on the nerve of the
+   inclusion poset. [Its image](GLCSupportImage.lean) under mapping
+   from A has actual Kan spaces M(s) = Map(A,D(s)) and apex M(∞).
+   The edge at s is postcomposition by the coproduct inclusion.
+
+   * If A has bounded finite-dimensional terms, [cochain support](GLCSupportTerms.lean)
+     and [good truncation followed by inverse Dold–Kan](GLCSupportColimit.lean)
+     give an ordinary simplicial-module colimit. For a parameter K with
+     finitely many nondegenerate simplices in total, every K → M(∞)
+     [factors through one M(s)](GLCSupportUniform.lean). Any prescribed
+     restriction from an earlier stage survives on enlarging s. Equality
+     descends to the union of the two supports for arbitrary K and A.
+   * For arbitrary A the [literal union](GLCSupportUnion.lean) of the
+     M(s) is their ordinary simplicial-set colimit. [Every horn](GLCSupportKan.lean)
+     there fills at a finite stage. For A with bounded finite-dimensional
+     cohomology the inclusion of that union in M(∞) is a
+     [simplicial homotopy equivalence](GLCSupportPerfect.lean). One
+     homotopy moves a finite parameter to a finite stage and preserves
+     every stage on which it already lands. Strict support can fail for
+     [an unbounded contractible representative](GLCSimplexStageTest.lean).
+   * [Coordinate projections multiply by intersection](GLCSupportIntersection.lean).
+     Hence the [latching map](GLCSupportLatching.lean) from the colimit
+     on all proper subsets of b to M(b) is monic. For a Kan target Y,
+     [relative horn lifting](GLCSupportParameter.lean) retains the
+     prescribed maps on every proper subset simultaneously.
+     For perfect A, [restriction to the union](GLCSupportExtension.lean)
+     lifts parameter subcomplexes. Thus any strictly compatible family
+     M(s) × P → Y [extends to M(∞) × P](GLCSupportStrict.lean) relative
+     to prescribed data on a subcomplex of P.
+   * For J = Set ℕ, [diagonalization](GLCSupportDiagonal.lean) misses
+     a label j in any countable sequence of finite subsets. The rational
+     line sees [a nondegenerate edge supported exactly at j](GLCSupportTest.lean),
+     absent from every stage of that sequence.
+
+   The remaining step is to compare strictly compatible families with
+   the full coherent cocone data, including their mapping spaces, and
+   prove initiality of `imageCone` in that cocone category. The strict
+   extension result alone gives neither this initiality nor general
+   filtered compactness or stable Ind-completion.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate
