@@ -831,10 +831,108 @@ DG or geometric hypotheses of either part.
    larger flags recovers a prescribed nondegenerate edge at every
    basis label.
 
-   A bridge from this weighted end to the join-based space of
-   cocones on the corresponding diagram in the coherent nerve
-   remains to be proved.
-   Coherent filtered colimits, a stable Ind-completion universal
+   The [strict stage diagram](GLCWeightDiagram.lean) in the actual
+   coherent nerve now has an all-dimensional [comparison](GLCWeightComparison.lean)
+   from its fixed-target cocone fiber to the Bousfield–Kan end, with
+   a [simplicial section](GLCWeightAssemble.lean). The parameter in
+   the join is in its original order. For each label, the descending
+   flag of supersets is read backwards as a string of inclusions.
+   A [mirrored path](GLCWeightMirror.lean) visits the same nested
+   subsets in both blocks, in opposite orders. After restriction
+   to that basis label and flag integration, [signed reversal](GLCWeightSign.lean)
+   multiplies normalized chains by (−1)^(n(n+1)/2). Reversing twice
+   gives the [identity](GLCWeightTwice.lean), including degeneracies.
+
+   Conversely, nested mixed paths determine a growing last base
+   vertex and a shrinking first parameter vertex. Their [cuts](GLCWeightCuts.lean)
+   read backwards supply a descending flag and a parameter simplex
+   [for evaluation](GLCWeightEvaluate.lean). The resulting enriched
+   functor has the specified pure faces. [Retraction](GLCWeightRetraction.lean)
+   proves that comparison after this section recovers every weighted
+   family exactly. On the [canonical cocone](GLCWeightCanonical.lean)
+   all mixed maps are the actual stage inclusions, and the comparison
+   gives the strict augmentation of the identity. The [rational test](GLCWeightTest.lean)
+   detects a nondegenerate internal edge even with constant parameter.
+
+   The [two-cut prism](GLCSweepSwitch.lean) deforms a mixed path
+   from its full flag to its endpoints and the two cuts at each
+   selected index. The first parameter vertex of the path determines
+   when to switch. This gives a [simplicial homotopy](GLCSweepEnd.lean)
+   on the fixed-target join fiber from the identity to the composite
+   of comparison followed by section. An [affine correction](GLCSweepOver.lean)
+   subtracts the projected motion so the Bousfield–Kan family stays
+   constant throughout. The homotopy fixes the entire section,
+   including every degeneracy of the canonical cocone. On a
+   [rational two-simplex](GLCSweepTest.lean) two mixed paths with
+   identical cuts initially read a nonzero degree −2 cochain and
+   zero, respectively. After the deformation they agree at every label.
+
+   Combining the prism with the [Bousfield–Kan contraction](GLCSweepContract.lean)
+   gives a deformation retraction onto the strict families. For every
+   target, [mapping_out](GLCSweepReadout.lean) compares the coherent
+   nerve's right mapping space out of the split representative with
+   this fixed-target cocone fiber by explicit simplicial homotopy
+   inverses. On a chain map the forward map gives its cocone, and
+   on all mixed paths the strict formula uses enriched composition
+   with the stage inclusion and signed parameter reversal.
+
+   For this finite-subset diagram, the [canonical cocone is initial](GLCApexLiftInitial.lean)
+   in the full join-defined cocone category. Its apex is the split
+   representative. Thus the filtered poset of [perfect stages](GLCStagePresentation.lean)
+   presents this representative as a coherent colimit under the project's
+   right mapping-space criterion.
+
+   The [slice section](GLCApexLiftExtension.lean) collapses the stage
+   block to the leading vertex and precomposes with each inclusion.
+   Reflection turns left maps into right maps in the opposite nerve.
+   The [reflected cut](GLCApexLiftPaths.lean) reverses the first
+   parameter cut, giving [exact agreement](GLCApexLiftStrict.lean)
+   with the signed strict family on the outgoing face. Relative square
+   lifts [straighten](GLCApexLiftStraighten.lean) the projection and
+   [contract](GLCApexLiftRelative.lean) the slice over strict targets.
+   An affine [retraction triangle](GLCApexLiftTransfer.lean) transfers
+   this to each target cocone. Boundary lifting then contracts the
+   actual outgoing right mapping spaces.
+
+   The [endpoint comparison](GLCApexLiftComparison.lean) sends a right
+   map to its apex map and a path from the specified target cocone to
+   the image of that map under `Sweep.toCocones`. Its forward projection
+   is exact. The path uses a chosen contraction, with the [center](GLCApexLiftCenter.lean)
+   lifted at a prescribed apex. The inverse is constant at that center
+   and the two homotopies are ordinary simplicial homotopies. For the
+   [rational target](GLCApexLiftTest.lean) outside the strict image,
+   every resulting vertex path is nondegenerate.
+
+   The [transported cocone](GLCRepColimit.lean) presents every field
+   complex `X` itself. An [edge of the full cocone category](GLCRepEdge.lean)
+   projects to the quasi-isomorphism from split cohomology to `X`.
+   [Transport of initiality](GLCRepTransfer.lean) uses lifted triangles
+   and contractions in that category. On every mixed interval the
+   resulting leg is the stage inclusion followed by the chosen map to
+   `X`. The indexing poset and its diagram of perfect stages stay fixed.
+
+   For a source `A`, take the [ordinary simplicial-set colimit](GLCRepUnion.lean)
+   of the right mapping spaces from `A` to these stages. Each simplex
+   is a compatible family on [finite path cubes](GLCRepFinite.lean),
+   so [one stage](GLCRepSupport.lean) suffices for the entire family.
+   On each stage the comparison into the right mapping space from `A`
+   to `X` is whiskering by the prescribed leg. For perfect `A` this
+   comparison has a [simplicial homotopy inverse](GLCRepRight.lean).
+   Conversely, [testing these presentations](GLCRepCriterion.lean)
+   characterizes perfect sources. The identity of `A` must factor up
+   to homotopy through a perfect stage of its own presentation.
+
+   The [rational example](GLCRepTest.lean) adds an unbounded contractible
+   summand to the degree-zero line. Its identity survives up to homotopy,
+   and it passes the mapping tests even though its cocone fails the
+   strict chain-complex colimit criterion. The zero-differential object
+   with a rational line in every degree fails the mapping tests.
+
+   This comparison uses the ordinary filtered colimit of simplicial
+   sets on the mapping side. Identifying it by a coherent universal
+   property in spaces and extending the tests to arbitrary filtered
+   diagrams remain separate steps.
+   General coherent filtered colimits, a stable Ind-completion universal
    property, and a native Mathlib stability interface remain open.
 
    An inverse over the projection for M → Ex B and comparison with a

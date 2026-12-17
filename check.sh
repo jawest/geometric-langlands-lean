@@ -100,6 +100,10 @@ import GLCStageTest
 import GLCSimplexStageTest
 import GLCOutgoingTest
 import GLCBKTest
+import GLCWeightTest
+import GLCSweepOver
+import GLCApexLiftTest
+import GLCRepTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -8037,6 +8041,631 @@ set_option warningAsError true
 #print axioms GLCFoundations.FieldStages.BK.Rational.all_edges
 #print axioms GLCFoundations.FieldStages.BK.Rational.moving
 #print axioms GLCFoundations.FieldStages.BK.Rational.outside_image
+#print axioms GLCFoundations.FieldStages.Weights.left
+#print axioms GLCFoundations.FieldStages.Weights.right
+#print axioms GLCFoundations.FieldStages.Weights.across
+#print axioms GLCFoundations.FieldStages.Weights.anti
+#print axioms GLCFoundations.FieldStages.Weights.mirror
+#print axioms GLCFoundations.FieldStages.Weights.diag
+#print axioms GLCFoundations.FieldStages.Weights.diag_left
+#print axioms GLCFoundations.FieldStages.Weights.diag_right
+#print axioms GLCFoundations.FieldStages.Weights.mirror_push
+#print axioms GLCFoundations.FieldStages.Weights.ahead
+#print axioms GLCFoundations.FieldStages.Weights.start
+#print axioms GLCFoundations.FieldStages.Weights.finish
+#print axioms GLCFoundations.FieldStages.Weights.mirror_join
+#print axioms GLCFoundations.FieldStages.Weights.Ch
+#print axioms GLCFoundations.FieldStages.Weights.enrichment
+#print axioms GLCFoundations.FieldStages.Weights.shape
+#print axioms GLCFoundations.FieldStages.Weights.ambient
+#print axioms GLCFoundations.FieldStages.Weights.strictStages
+#print axioms GLCFoundations.FieldStages.Weights.peak
+#print axioms GLCFoundations.FieldStages.Weights.fiber
+#print axioms GLCFoundations.FieldStages.Weights.chain
+#print axioms GLCFoundations.FieldStages.Weights.mixedCell
+#print axioms GLCFoundations.FieldStages.Weights.baseCell
+#print axioms GLCFoundations.FieldStages.Weights.tailCell
+#print axioms GLCFoundations.FieldStages.Weights.chain_map
+#print axioms GLCFoundations.FieldStages.Weights.mixed_map
+#print axioms GLCFoundations.FieldStages.Weights.node
+#print axioms GLCFoundations.FieldStages.Weights.elt
+#print axioms GLCFoundations.FieldStages.Weights.atLeft
+#print axioms GLCFoundations.FieldStages.Weights.atRight
+#print axioms GLCFoundations.FieldStages.Weights.step
+#print axioms GLCFoundations.FieldStages.Weights.onLeft
+#print axioms GLCFoundations.FieldStages.Weights.onRight
+#print axioms GLCFoundations.FieldStages.Weights.readPath
+#print axioms GLCFoundations.FieldStages.Weights.comp_id_apply
+#print axioms GLCFoundations.FieldStages.Weights.read_join
+#print axioms GLCFoundations.FieldStages.Weights.diagonalFamily
+#print axioms GLCFoundations.FieldStages.Weights.oppositeModule
+#print axioms GLCFoundations.FieldStages.Weights.sign
+#print axioms GLCFoundations.FieldStages.Weights.signed
+#print axioms GLCFoundations.FieldStages.Weights.signed_d
+#print axioms GLCFoundations.FieldStages.Weights.signedChain
+#print axioms GLCFoundations.FieldStages.Weights.normalization
+#print axioms GLCFoundations.FieldStages.Weights.orient
+#print axioms GLCFoundations.FieldStages.Weights.orient_normalized
+#print axioms GLCFoundations.FieldStages.Weights.node_map
+#print axioms GLCFoundations.FieldStages.Weights.transfer
+#print axioms GLCFoundations.FieldStages.Weights.family_map
+#print axioms GLCFoundations.FieldStages.Weights.raw
+#print axioms GLCFoundations.FieldStages.Weights.oriented
+#print axioms GLCFoundations.FieldStages.Weights.oriented_map
+#print axioms GLCFoundations.FieldStages.Weights.weighted
+#print axioms GLCFoundations.FieldStages.Weights.toEnd
+#print axioms GLCFoundations.FieldStages.Weights.get_toEnd
+#print axioms GLCFoundations.FieldStages.Weights.sample_toEnd
+#print axioms GLCFoundations.FieldStages.Weights.compare
+#print axioms GLCFoundations.FieldStages.Weights.other_project
+#print axioms GLCFoundations.FieldStages.Weights.orient_project
+#print axioms GLCFoundations.FieldStages.Weights.sign_sq
+#print axioms GLCFoundations.FieldStages.Weights.undo
+#print axioms GLCFoundations.FieldStages.Weights.involution
+#print axioms GLCFoundations.FieldStages.Weights.opMap
+#print axioms GLCFoundations.FieldStages.Weights.undo_map
+#print axioms GLCFoundations.FieldStages.Weights.L
+#print axioms GLCFoundations.FieldStages.Weights.R
+#print axioms GLCFoundations.FieldStages.Weights.split
+#print axioms GLCFoundations.FieldStages.Weights.sep
+#print axioms GLCFoundations.FieldStages.Weights.L_le
+#print axioms GLCFoundations.FieldStages.Weights.R_le
+#print axioms GLCFoundations.FieldStages.Weights.Cross
+#print axioms GLCFoundations.FieldStages.Weights.existsCuts
+#print axioms GLCFoundations.FieldStages.Weights.cuts
+#print axioms GLCFoundations.FieldStages.Weights.cuts_spec
+#print axioms GLCFoundations.FieldStages.Weights.cuts_left
+#print axioms GLCFoundations.FieldStages.Weights.cuts_right
+#print axioms GLCFoundations.FieldStages.Weights.moveL
+#print axioms GLCFoundations.FieldStages.Weights.moveR
+#print axioms GLCFoundations.FieldStages.Weights.cuts_map
+#print axioms GLCFoundations.FieldStages.Weights.cuts_mirror
+#print axioms GLCFoundations.FieldStages.Weights.StringOf
+#print axioms GLCFoundations.FieldStages.Weights.atStage
+#print axioms GLCFoundations.FieldStages.Weights.M
+#print axioms GLCFoundations.FieldStages.Weights.cross
+#print axioms GLCFoundations.FieldStages.Weights.descent
+#print axioms GLCFoundations.FieldStages.Weights.time
+#print axioms GLCFoundations.FieldStages.Weights.readEnd
+#print axioms GLCFoundations.FieldStages.Weights.flag_ext
+#print axioms GLCFoundations.FieldStages.Weights.readEnd_map
+#print axioms GLCFoundations.FieldStages.Weights.readEnd_tail
+#print axioms GLCFoundations.FieldStages.Weights.readEnd_base
+#print axioms GLCFoundations.FieldStages.Weights.uniqueL
+#print axioms GLCFoundations.FieldStages.Weights.uniqueR
+#print axioms GLCFoundations.FieldStages.Weights.casesLR
+#print axioms GLCFoundations.FieldStages.Weights.casesL
+#print axioms GLCFoundations.FieldStages.Weights.casesR
+#print axioms GLCFoundations.FieldStages.Weights.relabel
+#print axioms GLCFoundations.FieldStages.Weights.moved
+#print axioms GLCFoundations.FieldStages.Weights.strictComp
+#print axioms GLCFoundations.FieldStages.Weights.stage
+#print axioms GLCFoundations.FieldStages.Weights.label
+#print axioms GLCFoundations.FieldStages.Weights.labelL
+#print axioms GLCFoundations.FieldStages.Weights.labelR
+#print axioms GLCFoundations.FieldStages.Weights.arrow
+#print axioms GLCFoundations.FieldStages.Weights.baseValue
+#print axioms GLCFoundations.FieldStages.Weights.baseMap
+#print axioms GLCFoundations.FieldStages.Weights.crossMap
+#print axioms GLCFoundations.FieldStages.Weights.noMap
+#print axioms GLCFoundations.FieldStages.Weights.grid
+#print axioms GLCFoundations.FieldStages.Weights.gridL
+#print axioms GLCFoundations.FieldStages.Weights.gridR
+#print axioms GLCFoundations.FieldStages.Weights.gridCross
+#print axioms GLCFoundations.FieldStages.Weights.gridId
+#print axioms GLCFoundations.FieldStages.Weights.base_cross
+#print axioms GLCFoundations.FieldStages.Weights.base_base
+#print axioms GLCFoundations.FieldStages.Weights.realize
+#print axioms GLCFoundations.FieldStages.Weights.realize_front
+#print axioms GLCFoundations.FieldStages.Weights.realize_back
+#print axioms GLCFoundations.FieldStages.Weights.res
+#print axioms GLCFoundations.FieldStages.Weights.read_reindex
+#print axioms GLCFoundations.FieldStages.Weights.label_map
+#print axioms GLCFoundations.FieldStages.Weights.moved_grid
+#print axioms GLCFoundations.FieldStages.Weights.cancel_move
+#print axioms GLCFoundations.FieldStages.Weights.realize_map
+#print axioms GLCFoundations.FieldStages.Weights.fromEnd
+#print axioms GLCFoundations.FieldStages.Weights.sectionMap
+#print axioms GLCFoundations.FieldStages.Weights.piece
+#print axioms GLCFoundations.FieldStages.Weights.read_part
+#print axioms GLCFoundations.FieldStages.Weights.mirrored_flag
+#print axioms GLCFoundations.FieldStages.Weights.mirrored_time
+#print axioms GLCFoundations.FieldStages.Weights.sample
+#print axioms GLCFoundations.FieldStages.Weights.mirrored_value
+#print axioms GLCFoundations.FieldStages.Weights.diagonal_fromEnd
+#print axioms GLCFoundations.FieldStages.Weights.oriented_fromEnd
+#print axioms GLCFoundations.FieldStages.Weights.resize_fromEnd
+#print axioms GLCFoundations.FieldStages.Weights.to_from
+#print axioms GLCFoundations.FieldStages.Weights.retraction
+#print axioms GLCFoundations.FieldStages.Weights.strictFamily
+#print axioms GLCFoundations.FieldStages.Weights.compare_strict
+#print axioms GLCFoundations.FieldStages.Weights.orient_zero
+#print axioms GLCFoundations.FieldStages.Weights.undo_const
+#print axioms GLCFoundations.FieldStages.Weights.ordinary
+#print axioms GLCFoundations.FieldStages.Weights.cone
+#print axioms GLCFoundations.FieldStages.Weights.canonical
+#print axioms GLCFoundations.FieldStages.Weights.canonical_image
+#print axioms GLCFoundations.FieldStages.Weights.on_strict
+#print axioms GLCFoundations.FieldStages.Weights.cone_paths
+#print axioms GLCFoundations.FieldStages.Weights.staircase
+#print axioms GLCFoundations.FieldStages.Weights.cut_staircase
+#print axioms GLCFoundations.FieldStages.Weights.trace
+#print axioms GLCFoundations.FieldStages.Weights.trace_fromEnd
+#print axioms GLCFoundations.FieldStages.Weights.orient_degenerate
+#print axioms GLCFoundations.FieldStages.Weights.Rational.vertex
+#print axioms GLCFoundations.FieldStages.Weights.Rational.path
+#print axioms GLCFoundations.FieldStages.Weights.Rational.moving
+#print axioms GLCFoundations.FieldStages.Weights.Rational.transitionFlag
+#print axioms GLCFoundations.FieldStages.Weights.Rational.detects
+#print axioms GLCFoundations.FieldStages.Weights.Rational.internal_edge
+#print axioms GLCFoundations.FieldStages.Weights.Rational.outside
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.cell
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.pureL
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.pureR
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.src
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.dst
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_section
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.cell_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.push_read
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_reindex
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.persists
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.pre
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.post
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.core
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.factor
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.lift_path
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.pure_left
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.pure_right
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_tail
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_base
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_core
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.middle_equal
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.agree
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.lo
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.hi
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.atCut
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.grows_cut
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.index
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Keep
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.inside
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.sweep
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.keep_iff
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.sweep_cuts
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.sweep_zero
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.sweep_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.sweep_send
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.sendBoth
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.send_cuts
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.send_sweep
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.shared
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.inner
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.outerL
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.outerR
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Recipe
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.eval
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Compatible
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.object_labels
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.ext
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.sampled
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.value
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.sampled_pull
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.value_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.value_tail
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.push_integration
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.value_base
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.value_reindex
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.grid
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.gridL
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.gridR
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.gridCross
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.gridId
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.base_cross
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.realize
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.realize_front
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.realize_back
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.moved_grid
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.realize_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.build
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_build
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.build_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.signed_inverse
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.recipe
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.compat
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.self
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.atTime
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.atTime_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_time
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.cylinder
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.value_zero
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.zero
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.start
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.read_cuts
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.section_sweep
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.value_section
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.fixed
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.relative
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.relative_strict
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.relative_cone
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.lastBase
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.firstTip
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.tip_flip
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.short
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.frontPath
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.backPath
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.center
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.center_mem
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.last_sweep
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.weightFlag
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.chain_flag
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.tipCell
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.center_value
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.part_value
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.part_end
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.parts
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.value_one
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.one
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.finish
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.deformation
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.combine
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.combine_pull
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.combine_self
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.affine
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.affine_pull
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.affine_read
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.first_cancel
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.second_cancel
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.maps
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.recover
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.recover_strict
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.slide
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.slide_zero
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.slide_one
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.contract
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.contract_zero
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.contract_one
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.contract_relative
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.send
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.send_vertex
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.send_read
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.strict_deformation
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.outgoing
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.toCocones
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.toMaps
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.on_image
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.mapping_out
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.v
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.color
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.paint
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_base
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_send
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_tail
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_zero
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.Vals
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.painted
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.painted_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.vanish
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.painted_tail
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.recipe
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.compatible
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.test
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.read_test
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.startPt
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.endTag
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.testPath
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.same_cuts
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_full
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_thin
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.cochain
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.nonzero
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.iso
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.full
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.full_read
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.whole
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.triangle
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.triangle_face
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.triangle_read
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.source
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.target
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.single
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.observe
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.before
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.before_true
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.before_false
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.after
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.changed
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.moves
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.Fam
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.sub
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.integral
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.natural
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.map_sub
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.pair
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.pair_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.first
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.second
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.both
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Linear.integral_sub
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.diagonal_affine
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.oriented_affine
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.agree_compare
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.affine_over
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.project
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.project_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.corrected
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.corrected_map
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.over
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.over_start
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.over_end
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.over_fixed
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.constant
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.over_deformation
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.canonical_fixed
+#print axioms GLCFoundations.FieldStages.Weights.Sweep.Detector.over_changes
+#print axioms GLCFoundations.FieldStages.Weights.Transport.crush
+#print axioms GLCFoundations.FieldStages.Weights.Transport.crushL
+#print axioms GLCFoundations.FieldStages.Weights.Transport.crushR
+#print axioms GLCFoundations.FieldStages.Weights.Transport.square
+#print axioms GLCFoundations.FieldStages.Weights.Transport.short
+#print axioms GLCFoundations.FieldStages.Weights.Transport.leg
+#print axioms GLCFoundations.FieldStages.Weights.Transport.leg_prefix
+#print axioms GLCFoundations.FieldStages.Weights.Transport.attach
+#print axioms GLCFoundations.FieldStages.Weights.Transport.attach_prefix
+#print axioms GLCFoundations.FieldStages.Weights.Transport.obj
+#print axioms GLCFoundations.FieldStages.Weights.Transport.lab
+#print axioms GLCFoundations.FieldStages.Weights.Transport.labL
+#print axioms GLCFoundations.FieldStages.Weights.Transport.labR
+#print axioms GLCFoundations.FieldStages.Weights.Transport.mid
+#print axioms GLCFoundations.FieldStages.Weights.Transport.tailVal
+#print axioms GLCFoundations.FieldStages.Weights.Transport.grid
+#print axioms GLCFoundations.FieldStages.Weights.Transport.gridL
+#print axioms GLCFoundations.FieldStages.Weights.Transport.gridR
+#print axioms GLCFoundations.FieldStages.Weights.Transport.gridCross
+#print axioms GLCFoundations.FieldStages.Weights.Transport.tail_join
+#print axioms GLCFoundations.FieldStages.Weights.Transport.suffix
+#print axioms GLCFoundations.FieldStages.Weights.Transport.gridId
+#print axioms GLCFoundations.FieldStages.Weights.Transport.realize
+#print axioms GLCFoundations.FieldStages.Weights.Transport.front_eq
+#print axioms GLCFoundations.FieldStages.Weights.Transport.back_eq
+#print axioms GLCFoundations.FieldStages.Weights.Transport.pull
+#print axioms GLCFoundations.FieldStages.Weights.Transport.start
+#print axioms GLCFoundations.FieldStages.Weights.Transport.leg_map
+#print axioms GLCFoundations.FieldStages.Weights.Transport.short_map
+#print axioms GLCFoundations.FieldStages.Weights.Transport.lab_map
+#print axioms GLCFoundations.FieldStages.Weights.Transport.push_eval
+#print axioms GLCFoundations.FieldStages.Weights.Transport.moved_grid
+#print axioms GLCFoundations.FieldStages.Weights.Transport.realize_map
+#print axioms GLCFoundations.FieldStages.Weights.Transport.full
+#print axioms GLCFoundations.FieldStages.Weights.Transport.root
+#print axioms GLCFoundations.FieldStages.Weights.Transport.proj
+#print axioms GLCFoundations.FieldStages.Weights.Transport.pull_self
+#print axioms GLCFoundations.FieldStages.Weights.Transport.same
+#print axioms GLCFoundations.FieldStages.Weights.Transport.splice_nat
+#print axioms GLCFoundations.FieldStages.Weights.Transport.splice
+#print axioms GLCFoundations.FieldStages.Weights.Transport.lift_map
+#print axioms GLCFoundations.FieldStages.Weights.Transport.lift_root
+#print axioms GLCFoundations.FieldStages.Weights.Transport.H
+#print axioms GLCFoundations.FieldStages.Weights.Transport.LMap
+#print axioms GLCFoundations.FieldStages.Weights.Transport.OE
+#print axioms GLCFoundations.FieldStages.Weights.Transport.oppositeIso
+#print axioms GLCFoundations.FieldStages.Weights.Transport.reflectIso
+#print axioms GLCFoundations.FieldStages.Weights.Transport.flagAt
+#print axioms GLCFoundations.FieldStages.Weights.Transport.flagAt_map
+#print axioms GLCFoundations.FieldStages.Weights.Transport.unfoldMap
+#print axioms GLCFoundations.FieldStages.Weights.Transport.foldMap
+#print axioms GLCFoundations.FieldStages.Weights.Transport.decode
+#print axioms GLCFoundations.FieldStages.Weights.Transport.encode
+#print axioms GLCFoundations.FieldStages.Weights.Transport.base
+#print axioms GLCFoundations.FieldStages.Weights.Transport.root_proj
+#print axioms GLCFoundations.FieldStages.Weights.Transport.first_obj
+#print axioms GLCFoundations.FieldStages.Weights.Transport.at_root
+#print axioms GLCFoundations.FieldStages.Weights.Transport.extendSlice
+#print axioms GLCFoundations.FieldStages.Weights.Transport.projectSlice
+#print axioms GLCFoundations.FieldStages.Weights.Transport.splitSlice
+#print axioms GLCFoundations.FieldStages.Weights.Transport.quasi
+#print axioms GLCFoundations.FieldStages.Weights.Transport.quasi_full
+#print axioms GLCFoundations.FieldStages.Weights.Transport.slice_covers
+#print axioms GLCFoundations.FieldStages.Weights.Transport.reverseH
+#print axioms GLCFoundations.FieldStages.Weights.Transport.shrink
+#print axioms GLCFoundations.FieldStages.Weights.Transport.shrink_zero
+#print axioms GLCFoundations.FieldStages.Weights.Transport.shrink_one
+#print axioms GLCFoundations.FieldStages.Weights.Transport.encode_read
+#print axioms GLCFoundations.FieldStages.Weights.Transport.skip
+#print axioms GLCFoundations.FieldStages.Weights.Transport.raisePath
+#print axioms GLCFoundations.FieldStages.Weights.Transport.through
+#print axioms GLCFoundations.FieldStages.Weights.Transport.through_mem
+#print axioms GLCFoundations.FieldStages.Weights.Transport.flip_skip
+#print axioms GLCFoundations.FieldStages.Weights.Transport.flip_start
+#print axioms GLCFoundations.FieldStages.Weights.Transport.reflected
+#print axioms GLCFoundations.FieldStages.Weights.Transport.reflected_set
+#print axioms GLCFoundations.FieldStages.Weights.Transport.reflected_mem
+#print axioms GLCFoundations.FieldStages.Weights.Transport.cut_reflected
+#print axioms GLCFoundations.FieldStages.Weights.Transport.arrowAt
+#print axioms GLCFoundations.FieldStages.Weights.Transport.fin_obj
+#print axioms GLCFoundations.FieldStages.Weights.Transport.move_op
+#print axioms GLCFoundations.FieldStages.Weights.Transport.read_mirror
+#print axioms GLCFoundations.FieldStages.Weights.Transport.read_flag
+#print axioms GLCFoundations.FieldStages.Weights.Transport.read_encode
+#print axioms GLCFoundations.FieldStages.Weights.Transport.family
+#print axioms GLCFoundations.FieldStages.Weights.Transport.peel
+#print axioms GLCFoundations.FieldStages.Weights.Transport.move_tail
+#print axioms GLCFoundations.FieldStages.Weights.Transport.family_read
+#print axioms GLCFoundations.FieldStages.Weights.Transport.strict_app
+#print axioms GLCFoundations.FieldStages.Weights.Transport.strict_eval
+#print axioms GLCFoundations.FieldStages.Weights.Transport.film
+#print axioms GLCFoundations.FieldStages.Weights.Transport.meet
+#print axioms GLCFoundations.FieldStages.Weights.Transport.meet_zero
+#print axioms GLCFoundations.FieldStages.Weights.Transport.meet_one
+#print axioms GLCFoundations.FieldStages.Weights.Transport.meet_swap
+#print axioms GLCFoundations.FieldStages.Weights.Transport.loop
+#print axioms GLCFoundations.FieldStages.Weights.Transport.loop_zero
+#print axioms GLCFoundations.FieldStages.Weights.Transport.loop_one
+#print axioms GLCFoundations.FieldStages.Weights.Transport.loop_left
+#print axioms GLCFoundations.FieldStages.Weights.Transport.joinMap
+#print axioms GLCFoundations.FieldStages.Weights.Transport.incl
+#print axioms GLCFoundations.FieldStages.Weights.Transport.direct
+#print axioms GLCFoundations.FieldStages.Weights.Transport.join_out
+#print axioms GLCFoundations.FieldStages.Weights.Transport.join_project
+#print axioms GLCFoundations.FieldStages.Weights.Transport.joins
+#print axioms GLCFoundations.FieldStages.Weights.Transport.stationary
+#print axioms GLCFoundations.FieldStages.Weights.Transport.straighten
+#print axioms GLCFoundations.FieldStages.Weights.Transport.relative
+#print axioms GLCFoundations.FieldStages.Weights.Transport.strict_shrinks
+#print axioms GLCFoundations.FieldStages.Weights.Transport.triangle
+#print axioms GLCFoundations.FieldStages.Weights.Transport.affine_face
+#print axioms GLCFoundations.FieldStages.Weights.Transport.middle
+#print axioms GLCFoundations.FieldStages.Weights.Transport.leading
+#print axioms GLCFoundations.FieldStages.Weights.Transport.link
+#print axioms GLCFoundations.FieldStages.Weights.Transport.path
+#print axioms GLCFoundations.FieldStages.Weights.Transport.endpoints
+#print axioms GLCFoundations.FieldStages.Weights.Transport.fixed_target
+#print axioms GLCFoundations.FieldStages.Weights.Transport.covers_out
+#print axioms GLCFoundations.FieldStages.Weights.Transport.unit_contracts
+#print axioms GLCFoundations.FieldStages.Weights.Transport.right_out
+#print axioms GLCFoundations.FieldStages.Weights.Transport.initial_of_left
+#print axioms GLCFoundations.FieldStages.Weights.Transport.every
+#print axioms GLCFoundations.FieldStages.Weights.Transport.colimit
+#print axioms GLCFoundations.FieldStages.Weights.Transport.right_contractible
+#print axioms GLCFoundations.FieldStages.Weights.Transport.addition
+#print axioms GLCFoundations.FieldStages.Weights.Transport.retract
+#print axioms GLCFoundations.FieldStages.Weights.Transport.split
+#print axioms GLCFoundations.FieldStages.Weights.Transport.small
+#print axioms GLCFoundations.FieldStages.Weights.Transport.pathsAt
+#print axioms GLCFoundations.FieldStages.Weights.Transport.small_contracts
+#print axioms GLCFoundations.FieldStages.Weights.Transport.flagModel
+#print axioms GLCFoundations.FieldStages.Weights.Transport.onFlags
+#print axioms GLCFoundations.FieldStages.Weights.Transport.onRight
+#print axioms GLCFoundations.FieldStages.Weights.Transport.red
+#print axioms GLCFoundations.FieldStages.Weights.Transport.ins
+#print axioms GLCFoundations.FieldStages.Weights.Transport.from_op
+#print axioms GLCFoundations.FieldStages.Weights.Transport.outMap
+#print axioms GLCFoundations.FieldStages.Weights.Transport.j
+#print axioms GLCFoundations.FieldStages.Weights.Transport.top
+#print axioms GLCFoundations.FieldStages.Weights.Transport.thin
+#print axioms GLCFoundations.FieldStages.Weights.Transport.forget
+#print axioms GLCFoundations.FieldStages.Weights.Transport.forget_top
+#print axioms GLCFoundations.FieldStages.Weights.Transport.adjust
+#print axioms GLCFoundations.FieldStages.Weights.Transport.adjusted
+#print axioms GLCFoundations.FieldStages.Weights.Transport.rectify
+#print axioms GLCFoundations.FieldStages.Weights.Transport.rect_top
+#print axioms GLCFoundations.FieldStages.Weights.Transport.rect_forget
+#print axioms GLCFoundations.FieldStages.Weights.Transport.detect
+#print axioms GLCFoundations.FieldStages.Weights.Transport.paths_pointed
+#print axioms GLCFoundations.FieldStages.Weights.Transport.paths_contractible
+#print axioms GLCFoundations.FieldStages.Weights.Transport.turnVertex
+#print axioms GLCFoundations.FieldStages.Weights.Transport.turn_flag
+#print axioms GLCFoundations.FieldStages.Weights.Transport.turn_ins
+#print axioms GLCFoundations.FieldStages.Weights.Transport.actual
+#print axioms GLCFoundations.FieldStages.Weights.Transport.target_proj
+#print axioms GLCFoundations.FieldStages.Weights.Transport.projection
+#print axioms GLCFoundations.FieldStages.Weights.Transport.vertex
+#print axioms GLCFoundations.FieldStages.Weights.Transport.chosen
+#print axioms GLCFoundations.FieldStages.Weights.Transport.backtrack
+#print axioms GLCFoundations.FieldStages.Weights.Transport.lift_back
+#print axioms GLCFoundations.FieldStages.Weights.Transport.prescribed
+#print axioms GLCFoundations.FieldStages.Weights.Transport.center
+#print axioms GLCFoundations.FieldStages.Weights.Transport.central
+#print axioms GLCFoundations.FieldStages.Weights.Transport.collapse
+#print axioms GLCFoundations.FieldStages.Weights.Transport.timed
+#print axioms GLCFoundations.FieldStages.Weights.Transport.track
+#print axioms GLCFoundations.FieldStages.Weights.Transport.center_image
+#print axioms GLCFoundations.FieldStages.Weights.Transport.route
+#print axioms GLCFoundations.FieldStages.Weights.Transport.atCenter
+#print axioms GLCFoundations.FieldStages.Weights.Transport.back
+#print axioms GLCFoundations.FieldStages.Weights.Transport.based
+#print axioms GLCFoundations.FieldStages.Weights.Transport.follow
+#print axioms GLCFoundations.FieldStages.Weights.Transport.startPath
+#print axioms GLCFoundations.FieldStages.Weights.Transport.startPath_zero
+#print axioms GLCFoundations.FieldStages.Weights.Transport.startPath_one
+#print axioms GLCFoundations.FieldStages.Weights.Transport.rootTrack
+#print axioms GLCFoundations.FieldStages.Weights.Transport.congr_op
+#print axioms GLCFoundations.FieldStages.Weights.Transport.movie
+#print axioms GLCFoundations.FieldStages.Weights.Transport.movie_left
+#print axioms GLCFoundations.FieldStages.Weights.Transport.movie_right
+#print axioms GLCFoundations.FieldStages.Weights.Transport.comparison
+#print axioms GLCFoundations.FieldStages.Weights.Transport.comparison_base
+#print axioms GLCFoundations.FieldStages.Weights.Transport.comparison_path
+#print axioms GLCFoundations.FieldStages.Weights.Transport.comparison_center
+#print axioms GLCFoundations.FieldStages.Weights.Transport.comparison_equivalence
+#print axioms GLCFoundations.FieldStages.Weights.Transport.coherent_colimit
+#print axioms GLCFoundations.FieldStages.Weights.Transport.Test.target
+#print axioms GLCFoundations.FieldStages.Weights.Transport.Test.maps
+#print axioms GLCFoundations.FieldStages.Weights.Transport.Test.trace
+#print axioms GLCFoundations.FieldStages.Weights.Transport.Test.trace_face
+#print axioms GLCFoundations.FieldStages.Weights.Transport.Test.nondegenerate
+#print axioms GLCFoundations.FieldStages.Weights.Transport.Test.witness
+#print axioms GLCFoundations.Cylinder.flipProjection
+#print axioms GLCFoundations.Cylinder.flipProjection_two
+#print axioms GLCFoundations.Cylinder.push_initial
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.vertexEdge
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.into_edge
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.lifted
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.lifted_source
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.lifted_target
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.lifted_projection
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.transport
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.apex
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.presentation
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.mixed
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.pathFinite
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.size
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.size_detect
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.bounded
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.finite_cube
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.D
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.unionSpace
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.put
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.takeAt
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.put_take
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.step
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.supported
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.uniform
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.flags_supported
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.outgoing
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.whiskering
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.diagram
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.families
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.identify
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.embedAt
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.projectAt
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.retract_at
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.compatible
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.familyCocone
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.family_support
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.family_eventual
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.familyColimit
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.send
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.applyApex
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.induced
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.on_stage
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.induced_leg
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.prescribed
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.targetCylinder
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.target_endpoint
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.target_transport
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.undoApex
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.split_target
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.affine_join
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.apex_equivalence
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.inverse
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.compactness
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.compact_presentation
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.readVertex
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.read_post
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.read_path
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.identityPoint
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.read_identity
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.Tests
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.atId
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.atId_face
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.detects
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.perfect_iff_tests
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.Test.W
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.Test.nonzero
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.Test.not_strict
+#print axioms GLCFoundations.FieldStages.Weights.Presentation.Test.genuine
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -16088,6 +16717,155 @@ example : (¬ ∃ y, (BK.total U U).σ 0 y = BK.Rational.path) ∧
   ⟨BK.Rational.moving,BK.Rational.outside_image⟩
 end BKSmoke
 
+noncomputable section WeightSmoke
+open GLCFoundations GLCFoundations.FieldStages Simplicial Opposite
+universe uWT
+variable {k : Type uWT} [Field k] (T X : CochainComplex (ModuleCat.{uWT} k) ℤ)
+example : Weights.shape X ⟶ mappingNerve (A := ModuleCat.{uWT} k) k := Weights.strictStages X
+example : Weights.sectionMap T X ≫ Weights.compare T X = 𝟙 _ := Weights.retraction T X
+example (n : ℕ) (z : (BK.total T X) _⦋n⦌) (l : vectors X) (a : (BK.flag X l) _⦋n⦌) :
+    Weights.oriented T X (Weights.fromEnd T X z) l a =
+      (BK.get T X z l).app (op ⦋n⦌) (a,ULift.up (𝟙 ⦋n⦌)) :=
+  Weights.oriented_fromEnd T X z l a
+example : Weights.toEnd (model X) X (Weights.canonical X) =
+    (BK.forward (model X) X).app (op ⦋0⦌) (Weights.ordinary (model X) X (𝟙 _)) :=
+  Weights.canonical_image X
+example : Weights.strictFamily T X ≫ Weights.compare T X =
+    SSet.uliftFunctor.{uWT+1}.map (BK.forward T X) := Weights.compare_strict T X
+open FieldStages.Rational (U)
+example (j : vectors U) : ∃ a : BK.node U j, a.left.unop ≠ {j} ∧
+    ¬ ∃ y, (BK.coord U U j).σ 0 y =
+      Weights.trace U U ((Weights.fiber U U).σ 0 Weights.Rational.vertex) j
+        (Weights.Rational.transitionFlag j a) :=
+  Weights.Rational.internal_edge j
+example : ¬ ∃ y, (Weights.fiber U U).σ 0 y = Weights.Rational.path := Weights.Rational.moving
+example : ¬ ∃ x, (Weights.strictFamily U U).app (op ⦋0⦌) x = Weights.Rational.vertex :=
+  Weights.Rational.outside
+end WeightSmoke
+
+noncomputable section SweepSmoke
+open GLCFoundations GLCFoundations.FieldStages GLCFoundations.FieldStages.Weights
+open GLCFoundations.PathExtension GLCFoundations.EndpointPath
+open Simplicial Opposite MonoidalCategory
+universe uSW
+variable {k : Type uSW} [Field k] (T X : CochainComplex (ModuleCat.{uSW} k) ℤ)
+
+example : endpoint _ 0 ≫ Sweep.over T X = 𝟙 _ ∧
+    endpoint _ 1 ≫ Sweep.over T X = Weights.compare T X ≫ sectionMap T X ∧
+    (sectionMap T X ▷ I) ≫ Sweep.over T X = hold _ ≫ sectionMap T X ∧
+    Sweep.over T X ≫ Weights.compare T X = hold _ ≫ Weights.compare T X :=
+  (Sweep.over_deformation T X).2
+
+example {n : ℕ} (τ : ⦋n⦌ ⟶ ⦋1⦌) (θ : ⦋n⦌ ⟶ ⦋0⦌) :
+    Sweep.corrected (model X) X ((Weights.fiber (model X) X).map θ.op (Weights.canonical X)) τ =
+      (Weights.fiber (model X) X).map θ.op (Weights.canonical X) :=
+  Sweep.canonical_fixed X τ θ
+
+example : strictFamily T X ≫ Sweep.recover T X = 𝟙 _ ∧
+    endpoint _ 0 ≫ Sweep.contract T X = 𝟙 _ ∧
+    endpoint _ 1 ≫ Sweep.contract T X = Sweep.recover T X ≫ strictFamily T X ∧
+    (strictFamily T X ▷ I) ≫ Sweep.contract T X = hold _ ≫ strictFamily T X :=
+  Sweep.strict_deformation T X
+
+example : endpoint _ 0 ≫ ConeTrack.rightDeformation k (model X) T =
+      Sweep.toCocones T X ≫ Sweep.toMaps T X ∧
+    endpoint _ 1 ≫ ConeTrack.rightDeformation k (model X) T = 𝟙 _ ∧
+    endpoint _ 0 ≫ Sweep.contract T X = 𝟙 _ ∧
+    endpoint _ 1 ≫ Sweep.contract T X = Sweep.toMaps T X ≫ Sweep.toCocones T X :=
+  Sweep.mapping_out T X
+
+open FieldStages.Rational (U)
+open GLCFoundations.FieldStages.Weights.Sweep.Detector
+example : Sweep.Detector.source ≠ Sweep.Detector.target := Sweep.Detector.moves
+example (j : vectors U) :
+    ∃ b, observe (Sweep.corrected U U Sweep.Detector.source (SimplexCategory.const _ _ 0)) j b ≠
+      observe (Sweep.corrected U U Sweep.Detector.source (SimplexCategory.const _ _ 1)) j b :=
+  over_changes j
+end SweepSmoke
+
+noncomputable section ApexLiftSmoke
+open GLCFoundations GLCFoundations.FieldStages GLCFoundations.FieldStages.Weights
+open GLCFoundations.CoherentNerve GLCFoundations.PathExtension GLCFoundations.EndpointPath
+open Simplicial Opposite MonoidalCategory
+universe uAL
+variable {k : Type uAL} [Field k] (T X : CochainComplex (ModuleCat.{uAL} k) ℤ)
+variable (v : (Weights.fiber T X) _⦋0⦌)
+
+example : Transport.encode T X ≫ Transport.family T X = strictFamily T X :=
+  Transport.strict_eval T X
+
+example : IsFiltered (Finset (vectors X)) ∧
+    (∀ s, PerfectNerve.Good ((stages X).obj s)) ∧
+    Cocones.IsColimitVertex (strictStages X) (Weights.canonical X).val :=
+  ⟨(stage_data X).1,(stage_data X).2.1,Transport.colimit X⟩
+
+example (y : (Cocones.under (strictStages X)) _⦋0⦌) :
+    Reflection.contracts (Right.space (Weights.canonical X).val y) :=
+  Transport.right_contractible X y
+
+example : Reflection.contracts (Span.Under.pathFiber (Sweep.toCocones T X) v) :=
+  Transport.paths_contractible T X v
+
+example : Transport.comparison T X v ≫ Span.Under.baseMap (Sweep.toCocones T X) v =
+    Transport.projection T X v := Transport.comparison_base T X v
+
+example : run (Transport.comparison T X v ≫ Span.Under.pathMap (Sweep.toCocones T X) v) =
+    Transport.movie T X v := Transport.comparison_path T X v
+
+example : endpoint _ 0 ≫ Transport.track T X v =
+      Transport.comparison T X v ≫ Transport.back T X v ∧
+    endpoint _ 1 ≫ Transport.track T X v = 𝟙 _ ∧
+    ∃ G : Transport.pathsAt T X v ⊗ I ⟶ Transport.pathsAt T X v,
+      endpoint _ 0 ≫ G = Transport.back T X v ≫ Transport.comparison T X v ∧
+      endpoint _ 1 ≫ G = 𝟙 _ :=
+  (Transport.comparison_equivalence T X v).2
+
+open FieldStages.Rational (U)
+example : ∃ a : Transport.Test.maps _⦋0⦌,
+    ¬ ∃ z, (Weights.fiber U U).σ 0 z = Transport.Test.trace a :=
+  Transport.Test.witness
+end ApexLiftSmoke
+
+noncomputable section RepSmoke
+open GLCFoundations GLCFoundations.FieldStages GLCFoundations.FieldStages.Weights
+open GLCFoundations.CoherentNerve GLCFoundations.PathExtension GLCFoundations.EndpointPath
+open Simplicial Opposite MonoidalCategory
+universe uRP
+variable {k : Type uRP} [Field k] (X A : CochainComplex (ModuleCat.{uRP} k) ℤ)
+
+example : (Transport.proj X).app _ (Presentation.lifted X (fieldCohomologyModelMap X)) =
+    edge (fieldCohomologyModelMap X) := Presentation.lifted_projection X _
+
+example : Cocones.IsColimitVertex (strictStages X) (Presentation.apex X).val :=
+  (Presentation.presentation X).2.2.2
+
+example (y : (Cocones.under (strictStages X)) _⦋0⦌) :
+    Reflection.contracts (Right.space (Presentation.apex X).val y) :=
+  (Presentation.presentation X).2.2.2.2 y
+
+example : Limits.IsColimit (Presentation.familyCocone X A) :=
+  Presentation.familyColimit X A
+
+example (b : Finset (vectors X)) :
+    Presentation.embedAt X A b ≫ Presentation.induced X A =
+      Right.whisker (𝟙 A) ((FieldStages.comparison X).ι.app b) :=
+  Presentation.prescribed X A b
+
+example (a : PerfectNerve.Good A) :
+    ∃ H : ConeTrack.rightMaps k X A ⊗ I ⟶ ConeTrack.rightMaps k X A,
+      endpoint _ 0 ≫ H = 𝟙 _ ∧
+      endpoint _ 1 ≫ H = Presentation.inverse X a ≫ Presentation.induced X A :=
+  (Presentation.compactness X a).2
+
+example : PerfectNerve.Good A ↔ Presentation.Tests A := Presentation.perfect_iff_tests A
+
+open Presentation.Test (W)
+example : Cocones.IsColimitVertex (strictStages W) (Presentation.apex W).val ∧
+    ¬ Nonempty (Limits.IsColimit (FieldStages.comparison W)) ∧
+    ¬ Nonempty (Homotopy (𝟙 W) 0) ∧ Presentation.Tests W ∧ ¬ Presentation.Tests FieldStages.Rational.U :=
+  Presentation.Test.genuine
+end RepSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -23797,6 +24575,631 @@ expected = {
     "GLCFoundations.FieldStages.BK.Rational.all_edges",
     "GLCFoundations.FieldStages.BK.Rational.moving",
     "GLCFoundations.FieldStages.BK.Rational.outside_image",
+    "GLCFoundations.FieldStages.Weights.left",
+    "GLCFoundations.FieldStages.Weights.right",
+    "GLCFoundations.FieldStages.Weights.across",
+    "GLCFoundations.FieldStages.Weights.anti",
+    "GLCFoundations.FieldStages.Weights.mirror",
+    "GLCFoundations.FieldStages.Weights.diag",
+    "GLCFoundations.FieldStages.Weights.diag_left",
+    "GLCFoundations.FieldStages.Weights.diag_right",
+    "GLCFoundations.FieldStages.Weights.mirror_push",
+    "GLCFoundations.FieldStages.Weights.ahead",
+    "GLCFoundations.FieldStages.Weights.start",
+    "GLCFoundations.FieldStages.Weights.finish",
+    "GLCFoundations.FieldStages.Weights.mirror_join",
+    "GLCFoundations.FieldStages.Weights.Ch",
+    "GLCFoundations.FieldStages.Weights.enrichment",
+    "GLCFoundations.FieldStages.Weights.shape",
+    "GLCFoundations.FieldStages.Weights.ambient",
+    "GLCFoundations.FieldStages.Weights.strictStages",
+    "GLCFoundations.FieldStages.Weights.peak",
+    "GLCFoundations.FieldStages.Weights.fiber",
+    "GLCFoundations.FieldStages.Weights.chain",
+    "GLCFoundations.FieldStages.Weights.mixedCell",
+    "GLCFoundations.FieldStages.Weights.baseCell",
+    "GLCFoundations.FieldStages.Weights.tailCell",
+    "GLCFoundations.FieldStages.Weights.chain_map",
+    "GLCFoundations.FieldStages.Weights.mixed_map",
+    "GLCFoundations.FieldStages.Weights.node",
+    "GLCFoundations.FieldStages.Weights.elt",
+    "GLCFoundations.FieldStages.Weights.atLeft",
+    "GLCFoundations.FieldStages.Weights.atRight",
+    "GLCFoundations.FieldStages.Weights.step",
+    "GLCFoundations.FieldStages.Weights.onLeft",
+    "GLCFoundations.FieldStages.Weights.onRight",
+    "GLCFoundations.FieldStages.Weights.readPath",
+    "GLCFoundations.FieldStages.Weights.comp_id_apply",
+    "GLCFoundations.FieldStages.Weights.read_join",
+    "GLCFoundations.FieldStages.Weights.diagonalFamily",
+    "GLCFoundations.FieldStages.Weights.oppositeModule",
+    "GLCFoundations.FieldStages.Weights.sign",
+    "GLCFoundations.FieldStages.Weights.signed",
+    "GLCFoundations.FieldStages.Weights.signed_d",
+    "GLCFoundations.FieldStages.Weights.signedChain",
+    "GLCFoundations.FieldStages.Weights.normalization",
+    "GLCFoundations.FieldStages.Weights.orient",
+    "GLCFoundations.FieldStages.Weights.orient_normalized",
+    "GLCFoundations.FieldStages.Weights.node_map",
+    "GLCFoundations.FieldStages.Weights.transfer",
+    "GLCFoundations.FieldStages.Weights.family_map",
+    "GLCFoundations.FieldStages.Weights.raw",
+    "GLCFoundations.FieldStages.Weights.oriented",
+    "GLCFoundations.FieldStages.Weights.oriented_map",
+    "GLCFoundations.FieldStages.Weights.weighted",
+    "GLCFoundations.FieldStages.Weights.toEnd",
+    "GLCFoundations.FieldStages.Weights.get_toEnd",
+    "GLCFoundations.FieldStages.Weights.sample_toEnd",
+    "GLCFoundations.FieldStages.Weights.compare",
+    "GLCFoundations.FieldStages.Weights.other_project",
+    "GLCFoundations.FieldStages.Weights.orient_project",
+    "GLCFoundations.FieldStages.Weights.sign_sq",
+    "GLCFoundations.FieldStages.Weights.undo",
+    "GLCFoundations.FieldStages.Weights.involution",
+    "GLCFoundations.FieldStages.Weights.opMap",
+    "GLCFoundations.FieldStages.Weights.undo_map",
+    "GLCFoundations.FieldStages.Weights.L",
+    "GLCFoundations.FieldStages.Weights.R",
+    "GLCFoundations.FieldStages.Weights.split",
+    "GLCFoundations.FieldStages.Weights.sep",
+    "GLCFoundations.FieldStages.Weights.L_le",
+    "GLCFoundations.FieldStages.Weights.R_le",
+    "GLCFoundations.FieldStages.Weights.Cross",
+    "GLCFoundations.FieldStages.Weights.existsCuts",
+    "GLCFoundations.FieldStages.Weights.cuts",
+    "GLCFoundations.FieldStages.Weights.cuts_spec",
+    "GLCFoundations.FieldStages.Weights.cuts_left",
+    "GLCFoundations.FieldStages.Weights.cuts_right",
+    "GLCFoundations.FieldStages.Weights.moveL",
+    "GLCFoundations.FieldStages.Weights.moveR",
+    "GLCFoundations.FieldStages.Weights.cuts_map",
+    "GLCFoundations.FieldStages.Weights.cuts_mirror",
+    "GLCFoundations.FieldStages.Weights.StringOf",
+    "GLCFoundations.FieldStages.Weights.atStage",
+    "GLCFoundations.FieldStages.Weights.M",
+    "GLCFoundations.FieldStages.Weights.cross",
+    "GLCFoundations.FieldStages.Weights.descent",
+    "GLCFoundations.FieldStages.Weights.time",
+    "GLCFoundations.FieldStages.Weights.readEnd",
+    "GLCFoundations.FieldStages.Weights.flag_ext",
+    "GLCFoundations.FieldStages.Weights.readEnd_map",
+    "GLCFoundations.FieldStages.Weights.readEnd_tail",
+    "GLCFoundations.FieldStages.Weights.readEnd_base",
+    "GLCFoundations.FieldStages.Weights.uniqueL",
+    "GLCFoundations.FieldStages.Weights.uniqueR",
+    "GLCFoundations.FieldStages.Weights.casesLR",
+    "GLCFoundations.FieldStages.Weights.casesL",
+    "GLCFoundations.FieldStages.Weights.casesR",
+    "GLCFoundations.FieldStages.Weights.relabel",
+    "GLCFoundations.FieldStages.Weights.moved",
+    "GLCFoundations.FieldStages.Weights.strictComp",
+    "GLCFoundations.FieldStages.Weights.stage",
+    "GLCFoundations.FieldStages.Weights.label",
+    "GLCFoundations.FieldStages.Weights.labelL",
+    "GLCFoundations.FieldStages.Weights.labelR",
+    "GLCFoundations.FieldStages.Weights.arrow",
+    "GLCFoundations.FieldStages.Weights.baseValue",
+    "GLCFoundations.FieldStages.Weights.baseMap",
+    "GLCFoundations.FieldStages.Weights.crossMap",
+    "GLCFoundations.FieldStages.Weights.noMap",
+    "GLCFoundations.FieldStages.Weights.grid",
+    "GLCFoundations.FieldStages.Weights.gridL",
+    "GLCFoundations.FieldStages.Weights.gridR",
+    "GLCFoundations.FieldStages.Weights.gridCross",
+    "GLCFoundations.FieldStages.Weights.gridId",
+    "GLCFoundations.FieldStages.Weights.base_cross",
+    "GLCFoundations.FieldStages.Weights.base_base",
+    "GLCFoundations.FieldStages.Weights.realize",
+    "GLCFoundations.FieldStages.Weights.realize_front",
+    "GLCFoundations.FieldStages.Weights.realize_back",
+    "GLCFoundations.FieldStages.Weights.res",
+    "GLCFoundations.FieldStages.Weights.read_reindex",
+    "GLCFoundations.FieldStages.Weights.label_map",
+    "GLCFoundations.FieldStages.Weights.moved_grid",
+    "GLCFoundations.FieldStages.Weights.cancel_move",
+    "GLCFoundations.FieldStages.Weights.realize_map",
+    "GLCFoundations.FieldStages.Weights.fromEnd",
+    "GLCFoundations.FieldStages.Weights.sectionMap",
+    "GLCFoundations.FieldStages.Weights.piece",
+    "GLCFoundations.FieldStages.Weights.read_part",
+    "GLCFoundations.FieldStages.Weights.mirrored_flag",
+    "GLCFoundations.FieldStages.Weights.mirrored_time",
+    "GLCFoundations.FieldStages.Weights.sample",
+    "GLCFoundations.FieldStages.Weights.mirrored_value",
+    "GLCFoundations.FieldStages.Weights.diagonal_fromEnd",
+    "GLCFoundations.FieldStages.Weights.oriented_fromEnd",
+    "GLCFoundations.FieldStages.Weights.resize_fromEnd",
+    "GLCFoundations.FieldStages.Weights.to_from",
+    "GLCFoundations.FieldStages.Weights.retraction",
+    "GLCFoundations.FieldStages.Weights.strictFamily",
+    "GLCFoundations.FieldStages.Weights.compare_strict",
+    "GLCFoundations.FieldStages.Weights.orient_zero",
+    "GLCFoundations.FieldStages.Weights.undo_const",
+    "GLCFoundations.FieldStages.Weights.ordinary",
+    "GLCFoundations.FieldStages.Weights.cone",
+    "GLCFoundations.FieldStages.Weights.canonical",
+    "GLCFoundations.FieldStages.Weights.canonical_image",
+    "GLCFoundations.FieldStages.Weights.on_strict",
+    "GLCFoundations.FieldStages.Weights.cone_paths",
+    "GLCFoundations.FieldStages.Weights.staircase",
+    "GLCFoundations.FieldStages.Weights.cut_staircase",
+    "GLCFoundations.FieldStages.Weights.trace",
+    "GLCFoundations.FieldStages.Weights.trace_fromEnd",
+    "GLCFoundations.FieldStages.Weights.orient_degenerate",
+    "GLCFoundations.FieldStages.Weights.Rational.vertex",
+    "GLCFoundations.FieldStages.Weights.Rational.path",
+    "GLCFoundations.FieldStages.Weights.Rational.moving",
+    "GLCFoundations.FieldStages.Weights.Rational.transitionFlag",
+    "GLCFoundations.FieldStages.Weights.Rational.detects",
+    "GLCFoundations.FieldStages.Weights.Rational.internal_edge",
+    "GLCFoundations.FieldStages.Weights.Rational.outside",
+    "GLCFoundations.FieldStages.Weights.Sweep.cell",
+    "GLCFoundations.FieldStages.Weights.Sweep.pureL",
+    "GLCFoundations.FieldStages.Weights.Sweep.pureR",
+    "GLCFoundations.FieldStages.Weights.Sweep.src",
+    "GLCFoundations.FieldStages.Weights.Sweep.dst",
+    "GLCFoundations.FieldStages.Weights.Sweep.read",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_section",
+    "GLCFoundations.FieldStages.Weights.Sweep.cell_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.push_read",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_reindex",
+    "GLCFoundations.FieldStages.Weights.Sweep.persists",
+    "GLCFoundations.FieldStages.Weights.Sweep.pre",
+    "GLCFoundations.FieldStages.Weights.Sweep.post",
+    "GLCFoundations.FieldStages.Weights.Sweep.core",
+    "GLCFoundations.FieldStages.Weights.Sweep.factor",
+    "GLCFoundations.FieldStages.Weights.Sweep.lift_path",
+    "GLCFoundations.FieldStages.Weights.Sweep.pure_left",
+    "GLCFoundations.FieldStages.Weights.Sweep.pure_right",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_tail",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_base",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_core",
+    "GLCFoundations.FieldStages.Weights.Sweep.middle_equal",
+    "GLCFoundations.FieldStages.Weights.Sweep.agree",
+    "GLCFoundations.FieldStages.Weights.Sweep.lo",
+    "GLCFoundations.FieldStages.Weights.Sweep.hi",
+    "GLCFoundations.FieldStages.Weights.Sweep.atCut",
+    "GLCFoundations.FieldStages.Weights.Sweep.grows_cut",
+    "GLCFoundations.FieldStages.Weights.Sweep.index",
+    "GLCFoundations.FieldStages.Weights.Sweep.Keep",
+    "GLCFoundations.FieldStages.Weights.Sweep.inside",
+    "GLCFoundations.FieldStages.Weights.Sweep.sweep",
+    "GLCFoundations.FieldStages.Weights.Sweep.keep_iff",
+    "GLCFoundations.FieldStages.Weights.Sweep.sweep_cuts",
+    "GLCFoundations.FieldStages.Weights.Sweep.sweep_zero",
+    "GLCFoundations.FieldStages.Weights.Sweep.sweep_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.sweep_send",
+    "GLCFoundations.FieldStages.Weights.Sweep.sendBoth",
+    "GLCFoundations.FieldStages.Weights.Sweep.send_cuts",
+    "GLCFoundations.FieldStages.Weights.Sweep.send_sweep",
+    "GLCFoundations.FieldStages.Weights.Sweep.shared",
+    "GLCFoundations.FieldStages.Weights.Sweep.inner",
+    "GLCFoundations.FieldStages.Weights.Sweep.outerL",
+    "GLCFoundations.FieldStages.Weights.Sweep.outerR",
+    "GLCFoundations.FieldStages.Weights.Sweep.Recipe",
+    "GLCFoundations.FieldStages.Weights.Sweep.eval",
+    "GLCFoundations.FieldStages.Weights.Sweep.Compatible",
+    "GLCFoundations.FieldStages.Weights.Sweep.object_labels",
+    "GLCFoundations.FieldStages.Weights.Sweep.ext",
+    "GLCFoundations.FieldStages.Weights.Sweep.sampled",
+    "GLCFoundations.FieldStages.Weights.Sweep.value",
+    "GLCFoundations.FieldStages.Weights.Sweep.sampled_pull",
+    "GLCFoundations.FieldStages.Weights.Sweep.value_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.value_tail",
+    "GLCFoundations.FieldStages.Weights.Sweep.push_integration",
+    "GLCFoundations.FieldStages.Weights.Sweep.value_base",
+    "GLCFoundations.FieldStages.Weights.Sweep.value_reindex",
+    "GLCFoundations.FieldStages.Weights.Sweep.grid",
+    "GLCFoundations.FieldStages.Weights.Sweep.gridL",
+    "GLCFoundations.FieldStages.Weights.Sweep.gridR",
+    "GLCFoundations.FieldStages.Weights.Sweep.gridCross",
+    "GLCFoundations.FieldStages.Weights.Sweep.gridId",
+    "GLCFoundations.FieldStages.Weights.Sweep.base_cross",
+    "GLCFoundations.FieldStages.Weights.Sweep.realize",
+    "GLCFoundations.FieldStages.Weights.Sweep.realize_front",
+    "GLCFoundations.FieldStages.Weights.Sweep.realize_back",
+    "GLCFoundations.FieldStages.Weights.Sweep.moved_grid",
+    "GLCFoundations.FieldStages.Weights.Sweep.realize_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.build",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_build",
+    "GLCFoundations.FieldStages.Weights.Sweep.build_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.signed_inverse",
+    "GLCFoundations.FieldStages.Weights.Sweep.recipe",
+    "GLCFoundations.FieldStages.Weights.Sweep.compat",
+    "GLCFoundations.FieldStages.Weights.Sweep.self",
+    "GLCFoundations.FieldStages.Weights.Sweep.atTime",
+    "GLCFoundations.FieldStages.Weights.Sweep.atTime_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_time",
+    "GLCFoundations.FieldStages.Weights.Sweep.cylinder",
+    "GLCFoundations.FieldStages.Weights.Sweep.value_zero",
+    "GLCFoundations.FieldStages.Weights.Sweep.zero",
+    "GLCFoundations.FieldStages.Weights.Sweep.start",
+    "GLCFoundations.FieldStages.Weights.Sweep.read_cuts",
+    "GLCFoundations.FieldStages.Weights.Sweep.section_sweep",
+    "GLCFoundations.FieldStages.Weights.Sweep.value_section",
+    "GLCFoundations.FieldStages.Weights.Sweep.fixed",
+    "GLCFoundations.FieldStages.Weights.Sweep.relative",
+    "GLCFoundations.FieldStages.Weights.Sweep.relative_strict",
+    "GLCFoundations.FieldStages.Weights.Sweep.relative_cone",
+    "GLCFoundations.FieldStages.Weights.Sweep.lastBase",
+    "GLCFoundations.FieldStages.Weights.Sweep.firstTip",
+    "GLCFoundations.FieldStages.Weights.Sweep.tip_flip",
+    "GLCFoundations.FieldStages.Weights.Sweep.short",
+    "GLCFoundations.FieldStages.Weights.Sweep.frontPath",
+    "GLCFoundations.FieldStages.Weights.Sweep.backPath",
+    "GLCFoundations.FieldStages.Weights.Sweep.center",
+    "GLCFoundations.FieldStages.Weights.Sweep.center_mem",
+    "GLCFoundations.FieldStages.Weights.Sweep.last_sweep",
+    "GLCFoundations.FieldStages.Weights.Sweep.weightFlag",
+    "GLCFoundations.FieldStages.Weights.Sweep.chain_flag",
+    "GLCFoundations.FieldStages.Weights.Sweep.tipCell",
+    "GLCFoundations.FieldStages.Weights.Sweep.center_value",
+    "GLCFoundations.FieldStages.Weights.Sweep.part_value",
+    "GLCFoundations.FieldStages.Weights.Sweep.part_end",
+    "GLCFoundations.FieldStages.Weights.Sweep.parts",
+    "GLCFoundations.FieldStages.Weights.Sweep.value_one",
+    "GLCFoundations.FieldStages.Weights.Sweep.one",
+    "GLCFoundations.FieldStages.Weights.Sweep.finish",
+    "GLCFoundations.FieldStages.Weights.Sweep.deformation",
+    "GLCFoundations.FieldStages.Weights.Sweep.combine",
+    "GLCFoundations.FieldStages.Weights.Sweep.combine_pull",
+    "GLCFoundations.FieldStages.Weights.Sweep.combine_self",
+    "GLCFoundations.FieldStages.Weights.Sweep.affine",
+    "GLCFoundations.FieldStages.Weights.Sweep.affine_pull",
+    "GLCFoundations.FieldStages.Weights.Sweep.affine_read",
+    "GLCFoundations.FieldStages.Weights.Sweep.first_cancel",
+    "GLCFoundations.FieldStages.Weights.Sweep.second_cancel",
+    "GLCFoundations.FieldStages.Weights.Sweep.maps",
+    "GLCFoundations.FieldStages.Weights.Sweep.recover",
+    "GLCFoundations.FieldStages.Weights.Sweep.recover_strict",
+    "GLCFoundations.FieldStages.Weights.Sweep.slide",
+    "GLCFoundations.FieldStages.Weights.Sweep.slide_zero",
+    "GLCFoundations.FieldStages.Weights.Sweep.slide_one",
+    "GLCFoundations.FieldStages.Weights.Sweep.contract",
+    "GLCFoundations.FieldStages.Weights.Sweep.contract_zero",
+    "GLCFoundations.FieldStages.Weights.Sweep.contract_one",
+    "GLCFoundations.FieldStages.Weights.Sweep.contract_relative",
+    "GLCFoundations.FieldStages.Weights.Sweep.send",
+    "GLCFoundations.FieldStages.Weights.Sweep.send_vertex",
+    "GLCFoundations.FieldStages.Weights.Sweep.send_read",
+    "GLCFoundations.FieldStages.Weights.Sweep.strict_deformation",
+    "GLCFoundations.FieldStages.Weights.Sweep.outgoing",
+    "GLCFoundations.FieldStages.Weights.Sweep.toCocones",
+    "GLCFoundations.FieldStages.Weights.Sweep.toMaps",
+    "GLCFoundations.FieldStages.Weights.Sweep.on_image",
+    "GLCFoundations.FieldStages.Weights.Sweep.mapping_out",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.v",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.color",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.paint",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_base",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_send",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_tail",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_zero",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.Vals",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.painted",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.painted_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.vanish",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.painted_tail",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.recipe",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.compatible",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.test",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.read_test",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.startPt",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.endTag",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.testPath",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.same_cuts",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_full",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.paint_thin",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.cochain",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.nonzero",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.iso",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.full",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.full_read",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.whole",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.triangle",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.triangle_face",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.triangle_read",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.source",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.target",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.single",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.observe",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.before",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.before_true",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.before_false",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.after",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.changed",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.moves",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.Fam",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.sub",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.map",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.integral",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.natural",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.map_sub",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.pair",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.pair_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.first",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.second",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.both",
+    "GLCFoundations.FieldStages.Weights.Sweep.Linear.integral_sub",
+    "GLCFoundations.FieldStages.Weights.Sweep.diagonal_affine",
+    "GLCFoundations.FieldStages.Weights.Sweep.oriented_affine",
+    "GLCFoundations.FieldStages.Weights.Sweep.agree_compare",
+    "GLCFoundations.FieldStages.Weights.Sweep.affine_over",
+    "GLCFoundations.FieldStages.Weights.Sweep.project",
+    "GLCFoundations.FieldStages.Weights.Sweep.project_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.corrected",
+    "GLCFoundations.FieldStages.Weights.Sweep.corrected_map",
+    "GLCFoundations.FieldStages.Weights.Sweep.over",
+    "GLCFoundations.FieldStages.Weights.Sweep.over_start",
+    "GLCFoundations.FieldStages.Weights.Sweep.over_end",
+    "GLCFoundations.FieldStages.Weights.Sweep.over_fixed",
+    "GLCFoundations.FieldStages.Weights.Sweep.constant",
+    "GLCFoundations.FieldStages.Weights.Sweep.over_deformation",
+    "GLCFoundations.FieldStages.Weights.Sweep.canonical_fixed",
+    "GLCFoundations.FieldStages.Weights.Sweep.Detector.over_changes",
+    "GLCFoundations.FieldStages.Weights.Transport.crush",
+    "GLCFoundations.FieldStages.Weights.Transport.crushL",
+    "GLCFoundations.FieldStages.Weights.Transport.crushR",
+    "GLCFoundations.FieldStages.Weights.Transport.square",
+    "GLCFoundations.FieldStages.Weights.Transport.short",
+    "GLCFoundations.FieldStages.Weights.Transport.leg",
+    "GLCFoundations.FieldStages.Weights.Transport.leg_prefix",
+    "GLCFoundations.FieldStages.Weights.Transport.attach",
+    "GLCFoundations.FieldStages.Weights.Transport.attach_prefix",
+    "GLCFoundations.FieldStages.Weights.Transport.obj",
+    "GLCFoundations.FieldStages.Weights.Transport.lab",
+    "GLCFoundations.FieldStages.Weights.Transport.labL",
+    "GLCFoundations.FieldStages.Weights.Transport.labR",
+    "GLCFoundations.FieldStages.Weights.Transport.mid",
+    "GLCFoundations.FieldStages.Weights.Transport.tailVal",
+    "GLCFoundations.FieldStages.Weights.Transport.grid",
+    "GLCFoundations.FieldStages.Weights.Transport.gridL",
+    "GLCFoundations.FieldStages.Weights.Transport.gridR",
+    "GLCFoundations.FieldStages.Weights.Transport.gridCross",
+    "GLCFoundations.FieldStages.Weights.Transport.tail_join",
+    "GLCFoundations.FieldStages.Weights.Transport.suffix",
+    "GLCFoundations.FieldStages.Weights.Transport.gridId",
+    "GLCFoundations.FieldStages.Weights.Transport.realize",
+    "GLCFoundations.FieldStages.Weights.Transport.front_eq",
+    "GLCFoundations.FieldStages.Weights.Transport.back_eq",
+    "GLCFoundations.FieldStages.Weights.Transport.pull",
+    "GLCFoundations.FieldStages.Weights.Transport.start",
+    "GLCFoundations.FieldStages.Weights.Transport.leg_map",
+    "GLCFoundations.FieldStages.Weights.Transport.short_map",
+    "GLCFoundations.FieldStages.Weights.Transport.lab_map",
+    "GLCFoundations.FieldStages.Weights.Transport.push_eval",
+    "GLCFoundations.FieldStages.Weights.Transport.moved_grid",
+    "GLCFoundations.FieldStages.Weights.Transport.realize_map",
+    "GLCFoundations.FieldStages.Weights.Transport.full",
+    "GLCFoundations.FieldStages.Weights.Transport.root",
+    "GLCFoundations.FieldStages.Weights.Transport.proj",
+    "GLCFoundations.FieldStages.Weights.Transport.pull_self",
+    "GLCFoundations.FieldStages.Weights.Transport.same",
+    "GLCFoundations.FieldStages.Weights.Transport.splice_nat",
+    "GLCFoundations.FieldStages.Weights.Transport.splice",
+    "GLCFoundations.FieldStages.Weights.Transport.lift_map",
+    "GLCFoundations.FieldStages.Weights.Transport.lift_root",
+    "GLCFoundations.FieldStages.Weights.Transport.H",
+    "GLCFoundations.FieldStages.Weights.Transport.LMap",
+    "GLCFoundations.FieldStages.Weights.Transport.OE",
+    "GLCFoundations.FieldStages.Weights.Transport.oppositeIso",
+    "GLCFoundations.FieldStages.Weights.Transport.reflectIso",
+    "GLCFoundations.FieldStages.Weights.Transport.flagAt",
+    "GLCFoundations.FieldStages.Weights.Transport.flagAt_map",
+    "GLCFoundations.FieldStages.Weights.Transport.unfoldMap",
+    "GLCFoundations.FieldStages.Weights.Transport.foldMap",
+    "GLCFoundations.FieldStages.Weights.Transport.decode",
+    "GLCFoundations.FieldStages.Weights.Transport.encode",
+    "GLCFoundations.FieldStages.Weights.Transport.base",
+    "GLCFoundations.FieldStages.Weights.Transport.root_proj",
+    "GLCFoundations.FieldStages.Weights.Transport.first_obj",
+    "GLCFoundations.FieldStages.Weights.Transport.at_root",
+    "GLCFoundations.FieldStages.Weights.Transport.extendSlice",
+    "GLCFoundations.FieldStages.Weights.Transport.projectSlice",
+    "GLCFoundations.FieldStages.Weights.Transport.splitSlice",
+    "GLCFoundations.FieldStages.Weights.Transport.quasi",
+    "GLCFoundations.FieldStages.Weights.Transport.quasi_full",
+    "GLCFoundations.FieldStages.Weights.Transport.slice_covers",
+    "GLCFoundations.FieldStages.Weights.Transport.reverseH",
+    "GLCFoundations.FieldStages.Weights.Transport.shrink",
+    "GLCFoundations.FieldStages.Weights.Transport.shrink_zero",
+    "GLCFoundations.FieldStages.Weights.Transport.shrink_one",
+    "GLCFoundations.FieldStages.Weights.Transport.encode_read",
+    "GLCFoundations.FieldStages.Weights.Transport.skip",
+    "GLCFoundations.FieldStages.Weights.Transport.raisePath",
+    "GLCFoundations.FieldStages.Weights.Transport.through",
+    "GLCFoundations.FieldStages.Weights.Transport.through_mem",
+    "GLCFoundations.FieldStages.Weights.Transport.flip_skip",
+    "GLCFoundations.FieldStages.Weights.Transport.flip_start",
+    "GLCFoundations.FieldStages.Weights.Transport.reflected",
+    "GLCFoundations.FieldStages.Weights.Transport.reflected_set",
+    "GLCFoundations.FieldStages.Weights.Transport.reflected_mem",
+    "GLCFoundations.FieldStages.Weights.Transport.cut_reflected",
+    "GLCFoundations.FieldStages.Weights.Transport.arrowAt",
+    "GLCFoundations.FieldStages.Weights.Transport.fin_obj",
+    "GLCFoundations.FieldStages.Weights.Transport.move_op",
+    "GLCFoundations.FieldStages.Weights.Transport.read_mirror",
+    "GLCFoundations.FieldStages.Weights.Transport.read_flag",
+    "GLCFoundations.FieldStages.Weights.Transport.read_encode",
+    "GLCFoundations.FieldStages.Weights.Transport.family",
+    "GLCFoundations.FieldStages.Weights.Transport.peel",
+    "GLCFoundations.FieldStages.Weights.Transport.move_tail",
+    "GLCFoundations.FieldStages.Weights.Transport.family_read",
+    "GLCFoundations.FieldStages.Weights.Transport.strict_app",
+    "GLCFoundations.FieldStages.Weights.Transport.strict_eval",
+    "GLCFoundations.FieldStages.Weights.Transport.film",
+    "GLCFoundations.FieldStages.Weights.Transport.meet",
+    "GLCFoundations.FieldStages.Weights.Transport.meet_zero",
+    "GLCFoundations.FieldStages.Weights.Transport.meet_one",
+    "GLCFoundations.FieldStages.Weights.Transport.meet_swap",
+    "GLCFoundations.FieldStages.Weights.Transport.loop",
+    "GLCFoundations.FieldStages.Weights.Transport.loop_zero",
+    "GLCFoundations.FieldStages.Weights.Transport.loop_one",
+    "GLCFoundations.FieldStages.Weights.Transport.loop_left",
+    "GLCFoundations.FieldStages.Weights.Transport.joinMap",
+    "GLCFoundations.FieldStages.Weights.Transport.incl",
+    "GLCFoundations.FieldStages.Weights.Transport.direct",
+    "GLCFoundations.FieldStages.Weights.Transport.join_out",
+    "GLCFoundations.FieldStages.Weights.Transport.join_project",
+    "GLCFoundations.FieldStages.Weights.Transport.joins",
+    "GLCFoundations.FieldStages.Weights.Transport.stationary",
+    "GLCFoundations.FieldStages.Weights.Transport.straighten",
+    "GLCFoundations.FieldStages.Weights.Transport.relative",
+    "GLCFoundations.FieldStages.Weights.Transport.strict_shrinks",
+    "GLCFoundations.FieldStages.Weights.Transport.triangle",
+    "GLCFoundations.FieldStages.Weights.Transport.affine_face",
+    "GLCFoundations.FieldStages.Weights.Transport.middle",
+    "GLCFoundations.FieldStages.Weights.Transport.leading",
+    "GLCFoundations.FieldStages.Weights.Transport.link",
+    "GLCFoundations.FieldStages.Weights.Transport.path",
+    "GLCFoundations.FieldStages.Weights.Transport.endpoints",
+    "GLCFoundations.FieldStages.Weights.Transport.fixed_target",
+    "GLCFoundations.FieldStages.Weights.Transport.covers_out",
+    "GLCFoundations.FieldStages.Weights.Transport.unit_contracts",
+    "GLCFoundations.FieldStages.Weights.Transport.right_out",
+    "GLCFoundations.FieldStages.Weights.Transport.initial_of_left",
+    "GLCFoundations.FieldStages.Weights.Transport.every",
+    "GLCFoundations.FieldStages.Weights.Transport.colimit",
+    "GLCFoundations.FieldStages.Weights.Transport.right_contractible",
+    "GLCFoundations.FieldStages.Weights.Transport.addition",
+    "GLCFoundations.FieldStages.Weights.Transport.retract",
+    "GLCFoundations.FieldStages.Weights.Transport.split",
+    "GLCFoundations.FieldStages.Weights.Transport.small",
+    "GLCFoundations.FieldStages.Weights.Transport.pathsAt",
+    "GLCFoundations.FieldStages.Weights.Transport.small_contracts",
+    "GLCFoundations.FieldStages.Weights.Transport.flagModel",
+    "GLCFoundations.FieldStages.Weights.Transport.onFlags",
+    "GLCFoundations.FieldStages.Weights.Transport.onRight",
+    "GLCFoundations.FieldStages.Weights.Transport.red",
+    "GLCFoundations.FieldStages.Weights.Transport.ins",
+    "GLCFoundations.FieldStages.Weights.Transport.from_op",
+    "GLCFoundations.FieldStages.Weights.Transport.outMap",
+    "GLCFoundations.FieldStages.Weights.Transport.j",
+    "GLCFoundations.FieldStages.Weights.Transport.top",
+    "GLCFoundations.FieldStages.Weights.Transport.thin",
+    "GLCFoundations.FieldStages.Weights.Transport.forget",
+    "GLCFoundations.FieldStages.Weights.Transport.forget_top",
+    "GLCFoundations.FieldStages.Weights.Transport.adjust",
+    "GLCFoundations.FieldStages.Weights.Transport.adjusted",
+    "GLCFoundations.FieldStages.Weights.Transport.rectify",
+    "GLCFoundations.FieldStages.Weights.Transport.rect_top",
+    "GLCFoundations.FieldStages.Weights.Transport.rect_forget",
+    "GLCFoundations.FieldStages.Weights.Transport.detect",
+    "GLCFoundations.FieldStages.Weights.Transport.paths_pointed",
+    "GLCFoundations.FieldStages.Weights.Transport.paths_contractible",
+    "GLCFoundations.FieldStages.Weights.Transport.turnVertex",
+    "GLCFoundations.FieldStages.Weights.Transport.turn_flag",
+    "GLCFoundations.FieldStages.Weights.Transport.turn_ins",
+    "GLCFoundations.FieldStages.Weights.Transport.actual",
+    "GLCFoundations.FieldStages.Weights.Transport.target_proj",
+    "GLCFoundations.FieldStages.Weights.Transport.projection",
+    "GLCFoundations.FieldStages.Weights.Transport.vertex",
+    "GLCFoundations.FieldStages.Weights.Transport.chosen",
+    "GLCFoundations.FieldStages.Weights.Transport.backtrack",
+    "GLCFoundations.FieldStages.Weights.Transport.lift_back",
+    "GLCFoundations.FieldStages.Weights.Transport.prescribed",
+    "GLCFoundations.FieldStages.Weights.Transport.center",
+    "GLCFoundations.FieldStages.Weights.Transport.central",
+    "GLCFoundations.FieldStages.Weights.Transport.collapse",
+    "GLCFoundations.FieldStages.Weights.Transport.timed",
+    "GLCFoundations.FieldStages.Weights.Transport.track",
+    "GLCFoundations.FieldStages.Weights.Transport.center_image",
+    "GLCFoundations.FieldStages.Weights.Transport.route",
+    "GLCFoundations.FieldStages.Weights.Transport.atCenter",
+    "GLCFoundations.FieldStages.Weights.Transport.back",
+    "GLCFoundations.FieldStages.Weights.Transport.based",
+    "GLCFoundations.FieldStages.Weights.Transport.follow",
+    "GLCFoundations.FieldStages.Weights.Transport.startPath",
+    "GLCFoundations.FieldStages.Weights.Transport.startPath_zero",
+    "GLCFoundations.FieldStages.Weights.Transport.startPath_one",
+    "GLCFoundations.FieldStages.Weights.Transport.rootTrack",
+    "GLCFoundations.FieldStages.Weights.Transport.congr_op",
+    "GLCFoundations.FieldStages.Weights.Transport.movie",
+    "GLCFoundations.FieldStages.Weights.Transport.movie_left",
+    "GLCFoundations.FieldStages.Weights.Transport.movie_right",
+    "GLCFoundations.FieldStages.Weights.Transport.comparison",
+    "GLCFoundations.FieldStages.Weights.Transport.comparison_base",
+    "GLCFoundations.FieldStages.Weights.Transport.comparison_path",
+    "GLCFoundations.FieldStages.Weights.Transport.comparison_center",
+    "GLCFoundations.FieldStages.Weights.Transport.comparison_equivalence",
+    "GLCFoundations.FieldStages.Weights.Transport.coherent_colimit",
+    "GLCFoundations.FieldStages.Weights.Transport.Test.target",
+    "GLCFoundations.FieldStages.Weights.Transport.Test.maps",
+    "GLCFoundations.FieldStages.Weights.Transport.Test.trace",
+    "GLCFoundations.FieldStages.Weights.Transport.Test.trace_face",
+    "GLCFoundations.FieldStages.Weights.Transport.Test.nondegenerate",
+    "GLCFoundations.FieldStages.Weights.Transport.Test.witness",
+    "GLCFoundations.Cylinder.flipProjection",
+    "GLCFoundations.Cylinder.flipProjection_two",
+    "GLCFoundations.Cylinder.push_initial",
+    "GLCFoundations.FieldStages.Weights.Presentation.vertexEdge",
+    "GLCFoundations.FieldStages.Weights.Presentation.into_edge",
+    "GLCFoundations.FieldStages.Weights.Presentation.lifted",
+    "GLCFoundations.FieldStages.Weights.Presentation.lifted_source",
+    "GLCFoundations.FieldStages.Weights.Presentation.lifted_target",
+    "GLCFoundations.FieldStages.Weights.Presentation.lifted_projection",
+    "GLCFoundations.FieldStages.Weights.Presentation.transport",
+    "GLCFoundations.FieldStages.Weights.Presentation.apex",
+    "GLCFoundations.FieldStages.Weights.Presentation.presentation",
+    "GLCFoundations.FieldStages.Weights.Presentation.mixed",
+    "GLCFoundations.FieldStages.Weights.Presentation.pathFinite",
+    "GLCFoundations.FieldStages.Weights.Presentation.size",
+    "GLCFoundations.FieldStages.Weights.Presentation.size_detect",
+    "GLCFoundations.FieldStages.Weights.Presentation.bounded",
+    "GLCFoundations.FieldStages.Weights.Presentation.finite_cube",
+    "GLCFoundations.FieldStages.Weights.Presentation.D",
+    "GLCFoundations.FieldStages.Weights.Presentation.unionSpace",
+    "GLCFoundations.FieldStages.Weights.Presentation.put",
+    "GLCFoundations.FieldStages.Weights.Presentation.takeAt",
+    "GLCFoundations.FieldStages.Weights.Presentation.put_take",
+    "GLCFoundations.FieldStages.Weights.Presentation.step",
+    "GLCFoundations.FieldStages.Weights.Presentation.supported",
+    "GLCFoundations.FieldStages.Weights.Presentation.uniform",
+    "GLCFoundations.FieldStages.Weights.Presentation.flags_supported",
+    "GLCFoundations.FieldStages.Weights.Presentation.outgoing",
+    "GLCFoundations.FieldStages.Weights.Presentation.whiskering",
+    "GLCFoundations.FieldStages.Weights.Presentation.diagram",
+    "GLCFoundations.FieldStages.Weights.Presentation.families",
+    "GLCFoundations.FieldStages.Weights.Presentation.identify",
+    "GLCFoundations.FieldStages.Weights.Presentation.embedAt",
+    "GLCFoundations.FieldStages.Weights.Presentation.projectAt",
+    "GLCFoundations.FieldStages.Weights.Presentation.retract_at",
+    "GLCFoundations.FieldStages.Weights.Presentation.compatible",
+    "GLCFoundations.FieldStages.Weights.Presentation.familyCocone",
+    "GLCFoundations.FieldStages.Weights.Presentation.family_support",
+    "GLCFoundations.FieldStages.Weights.Presentation.family_eventual",
+    "GLCFoundations.FieldStages.Weights.Presentation.familyColimit",
+    "GLCFoundations.FieldStages.Weights.Presentation.send",
+    "GLCFoundations.FieldStages.Weights.Presentation.applyApex",
+    "GLCFoundations.FieldStages.Weights.Presentation.induced",
+    "GLCFoundations.FieldStages.Weights.Presentation.on_stage",
+    "GLCFoundations.FieldStages.Weights.Presentation.induced_leg",
+    "GLCFoundations.FieldStages.Weights.Presentation.prescribed",
+    "GLCFoundations.FieldStages.Weights.Presentation.targetCylinder",
+    "GLCFoundations.FieldStages.Weights.Presentation.target_endpoint",
+    "GLCFoundations.FieldStages.Weights.Presentation.target_transport",
+    "GLCFoundations.FieldStages.Weights.Presentation.undoApex",
+    "GLCFoundations.FieldStages.Weights.Presentation.split_target",
+    "GLCFoundations.FieldStages.Weights.Presentation.affine_join",
+    "GLCFoundations.FieldStages.Weights.Presentation.apex_equivalence",
+    "GLCFoundations.FieldStages.Weights.Presentation.inverse",
+    "GLCFoundations.FieldStages.Weights.Presentation.compactness",
+    "GLCFoundations.FieldStages.Weights.Presentation.compact_presentation",
+    "GLCFoundations.FieldStages.Weights.Presentation.readVertex",
+    "GLCFoundations.FieldStages.Weights.Presentation.read_post",
+    "GLCFoundations.FieldStages.Weights.Presentation.read_path",
+    "GLCFoundations.FieldStages.Weights.Presentation.identityPoint",
+    "GLCFoundations.FieldStages.Weights.Presentation.read_identity",
+    "GLCFoundations.FieldStages.Weights.Presentation.Tests",
+    "GLCFoundations.FieldStages.Weights.Presentation.atId",
+    "GLCFoundations.FieldStages.Weights.Presentation.atId_face",
+    "GLCFoundations.FieldStages.Weights.Presentation.detects",
+    "GLCFoundations.FieldStages.Weights.Presentation.perfect_iff_tests",
+    "GLCFoundations.FieldStages.Weights.Presentation.Test.W",
+    "GLCFoundations.FieldStages.Weights.Presentation.Test.nonzero",
+    "GLCFoundations.FieldStages.Weights.Presentation.Test.not_strict",
+    "GLCFoundations.FieldStages.Weights.Presentation.Test.genuine",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
