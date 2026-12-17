@@ -95,6 +95,11 @@ import GLCCoconeAttachment
 import GLCJoinLiftTest
 import GLCAssembleTest
 import GLCDualTest
+import GLCPerfTest
+import GLCStageTest
+import GLCSimplexStageTest
+import GLCOutgoingTest
+import GLCBKTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -6916,6 +6921,409 @@ set_option warningAsError true
 #print axioms GLCFoundations.CoherentNerve.Cones.Triangles.distinguish
 #print axioms GLCFoundations.CoherentNerve.Cones.Triangles.regression
 #print axioms GLCFoundations.CoherentNerve.Cones.Triangles.track_test
+#print axioms GLCFoundations.PerfectNerve.Good
+#print axioms GLCFoundations.PerfectNerve.derived
+#print axioms GLCFoundations.PerfectNerve.compact
+#print axioms GLCFoundations.PerfectNerve.small
+#print axioms GLCFoundations.PerfectNerve.middle
+#print axioms GLCFoundations.PerfectNerve.bounded
+#print axioms GLCFoundations.PerfectNerve.translate
+#print axioms GLCFoundations.PerfectNerve.zero
+#print axioms GLCFoundations.PerfectNerve.shifted
+#print axioms GLCFoundations.PerfectNerve.pair
+#print axioms GLCFoundations.PerfectNerve.segment
+#print axioms GLCFoundations.PerfectNerve.exact_segment
+#print axioms GLCFoundations.PerfectNerve.cone
+#print axioms GLCFoundations.PerfectNerve.span
+#print axioms GLCFoundations.PerfectNerve.cospan
+#print axioms GLCFoundations.PerfectNerve.pt
+#print axioms GLCFoundations.PerfectNerve.atV
+#print axioms GLCFoundations.PerfectNerve.point_map
+#print axioms GLCFoundations.PerfectNerve.point_nat
+#print axioms GLCFoundations.PerfectNerve.full
+#print axioms GLCFoundations.PerfectNerve.Emb
+#print axioms GLCFoundations.PerfectNerve.full_emb
+#print axioms GLCFoundations.PerfectNerve.Emb.opposite
+#print axioms GLCFoundations.PerfectNerve.Emb.inner
+#print axioms GLCFoundations.PerfectNerve.Emb.onto
+#print axioms GLCFoundations.PerfectNerve.Emb.maps
+#print axioms GLCFoundations.PerfectNerve.Emb.initial
+#print axioms GLCFoundations.PerfectNerve.Emb.terminal
+#print axioms GLCFoundations.PerfectNerve.post
+#print axioms GLCFoundations.PerfectNerve.pre
+#print axioms GLCFoundations.PerfectNerve.Emb.wing
+#print axioms GLCFoundations.PerfectNerve.Emb.post_emb
+#print axioms GLCFoundations.PerfectNerve.Emb.pre_emb
+#print axioms GLCFoundations.PerfectNerve.Emb.push
+#print axioms GLCFoundations.PerfectNerve.Emb.pull
+#print axioms GLCFoundations.PerfectNerve.Emb.starts
+#print axioms GLCFoundations.PerfectNerve.Emb.ends
+#print axioms GLCFoundations.PerfectNerve.edge_face
+#print axioms GLCFoundations.PerfectNerve.preserve_initial
+#print axioms GLCFoundations.PerfectNerve.preserve_final
+#print axioms GLCFoundations.PerfectNerve.panel
+#print axioms GLCFoundations.PerfectNerve.pair_ext
+#print axioms GLCFoundations.PerfectNerve.four
+#print axioms GLCFoundations.PerfectNerve.factor
+#print axioms GLCFoundations.PerfectNerve.lift_square
+#print axioms GLCFoundations.PerfectNerve.eligible
+#print axioms GLCFoundations.PerfectNerve.nerve
+#print axioms GLCFoundations.PerfectNerve.inclusion
+#print axioms GLCFoundations.PerfectNerve.embedding
+#print axioms GLCFoundations.PerfectNerve.quasi
+#print axioms GLCFoundations.PerfectNerve.object
+#print axioms GLCFoundations.PerfectNerve.pointed
+#print axioms GLCFoundations.PerfectNerve.lift_span
+#print axioms GLCFoundations.PerfectNerve.lift_cospan
+#print axioms GLCFoundations.PerfectNerve.endpoints
+#print axioms GLCFoundations.PerfectNerve.pushout
+#print axioms GLCFoundations.PerfectNerve.pullback
+#print axioms GLCFoundations.PerfectNerve.pushout_iff
+#print axioms GLCFoundations.PerfectNerve.pullback_iff
+#print axioms GLCFoundations.PerfectNerve.bicartesian
+#print axioms GLCFoundations.PerfectNerve.criterion
+#print axioms GLCFoundations.PerfectNerve.finite
+#print axioms GLCFoundations.PerfectNerve.vertex_iff
+#print axioms GLCFoundations.PerfectNerve.hom_iso
+#print axioms GLCFoundations.PerfectNerve.acyclic
+#print axioms GLCFoundations.PerfectNerve.Rational.allDegrees
+#print axioms GLCFoundations.PerfectNerve.Rational.everywhere
+#print axioms GLCFoundations.PerfectNerve.Rational.unbounded
+#print axioms GLCFoundations.PerfectNerve.invariant
+#print axioms GLCFoundations.PerfectNerve.replete
+#print axioms GLCFoundations.PerfectNerve.middle_corner
+#print axioms GLCFoundations.PerfectNerve.edgeTriangle
+#print axioms GLCFoundations.PerfectNerve.ambient_pushout
+#print axioms GLCFoundations.PerfectNerve.ambient_pullback
+#print axioms GLCFoundations.PerfectNerve.Rational.perfect_line
+#print axioms GLCFoundations.PerfectNerve.Rational.span_test
+#print axioms GLCFoundations.PerfectNerve.Rational.cospan_test
+#print axioms GLCFoundations.FieldStages.filtered
+#print axioms GLCFoundations.FieldStages.family
+#print axioms GLCFoundations.FieldStages.diagram
+#print axioms GLCFoundations.FieldStages.leg
+#print axioms GLCFoundations.FieldStages.transition
+#print axioms GLCFoundations.FieldStages.union
+#print axioms GLCFoundations.FieldStages.include_leg
+#print axioms GLCFoundations.FieldStages.retract
+#print axioms GLCFoundations.FieldStages.split
+#print axioms GLCFoundations.FieldStages.mono
+#print axioms GLCFoundations.FieldStages.image
+#print axioms GLCFoundations.FieldStages.imageColimit
+#print axioms GLCFoundations.FieldStages.component
+#print axioms GLCFoundations.FieldStages.component_at
+#print axioms GLCFoundations.FieldStages.mappedColimit
+#print axioms GLCFoundations.FieldStages.unionColimit
+#print axioms GLCFoundations.FieldStages.factor
+#print axioms GLCFoundations.FieldStages.mappedMono
+#print axioms GLCFoundations.FieldStages.transition_mono
+#print axioms GLCFoundations.FieldStages.agree
+#print axioms GLCFoundations.FieldStages.left
+#print axioms GLCFoundations.FieldStages.right
+#print axioms GLCFoundations.FieldStages.eventual
+#print axioms GLCFoundations.FieldStages.Mod
+#print axioms GLCFoundations.FieldStages.localization
+#print axioms GLCFoundations.FieldStages.quotient_sums
+#print axioms GLCFoundations.FieldStages.support
+#print axioms GLCFoundations.FieldStages.term
+#print axioms GLCFoundations.FieldStages.pieces
+#print axioms GLCFoundations.FieldStages.basisCocone
+#print axioms GLCFoundations.FieldStages.basisColimit
+#print axioms GLCFoundations.FieldStages.generator
+#print axioms GLCFoundations.FieldStages.inclusion
+#print axioms GLCFoundations.FieldStages.pieces_mono
+#print axioms GLCFoundations.FieldStages.degreeColimit
+#print axioms GLCFoundations.FieldStages.exhaust
+#print axioms GLCFoundations.FieldStages.perfect
+#print axioms GLCFoundations.FieldStages.eventual_chain
+#print axioms GLCFoundations.FieldStages.index
+#print axioms GLCFoundations.FieldStages.vectors
+#print axioms GLCFoundations.FieldStages.basis
+#print axioms GLCFoundations.FieldStages.model
+#print axioms GLCFoundations.FieldStages.stages
+#print axioms GLCFoundations.FieldStages.splitCocone
+#print axioms GLCFoundations.FieldStages.comparison
+#print axioms GLCFoundations.FieldStages.comparison_leg
+#print axioms GLCFoundations.FieldStages.strictColimit
+#print axioms GLCFoundations.FieldStages.stageVertex
+#print axioms GLCFoundations.FieldStages.stage_data
+#print axioms GLCFoundations.FieldStages.quotientColimit
+#print axioms GLCFoundations.FieldStages.derivedColimit
+#print axioms GLCFoundations.FieldStages.Flat
+#print axioms GLCFoundations.FieldStages.rigid
+#print axioms GLCFoundations.FieldStages.strict_iff
+#print axioms GLCFoundations.FieldStages.stages_flat
+#print axioms GLCFoundations.FieldStages.factor_class
+#print axioms GLCFoundations.FieldStages.factor_homotopy
+#print axioms GLCFoundations.FieldStages.factor_strict
+#print axioms GLCFoundations.FieldStages.factor_bounded
+#print axioms GLCFoundations.FieldStages.eventual_class
+#print axioms GLCFoundations.FieldStages.eventual_homotopy
+#print axioms GLCFoundations.FieldStages.fromObject
+#print axioms GLCFoundations.FieldStages.hom_colimit
+#print axioms GLCFoundations.FieldStages.perfect_iff_retract
+#print axioms GLCFoundations.FieldStages.perfect_iff_preserves
+#print axioms GLCFoundations.FieldStages.Rational.U
+#print axioms GLCFoundations.FieldStages.Rational.T
+#print axioms GLCFoundations.FieldStages.Rational.unbounded_union
+#print axioms GLCFoundations.FieldStages.Rational.one
+#print axioms GLCFoundations.FieldStages.Rational.strict_failure
+#print axioms GLCFoundations.FieldStages.Mapping.inc
+#print axioms GLCFoundations.FieldStages.Mapping.cut
+#print axioms GLCFoundations.FieldStages.Mapping.chains
+#print axioms GLCFoundations.FieldStages.Mapping.maps
+#print axioms GLCFoundations.FieldStages.Mapping.maps_push
+#print axioms GLCFoundations.FieldStages.Mapping.cochain_support
+#print axioms GLCFoundations.FieldStages.Mapping.chain_factor
+#print axioms GLCFoundations.FieldStages.Mapping.eventual_element
+#print axioms GLCFoundations.FieldStages.Mapping.type_colimit
+#print axioms GLCFoundations.FieldStages.Mapping.chainsColimit
+#print axioms GLCFoundations.FieldStages.Mapping.moduleColimit
+#print axioms GLCFoundations.FieldStages.Mapping.level
+#print axioms GLCFoundations.FieldStages.Mapping.simplex_factor
+#print axioms GLCFoundations.FieldStages.Mapping.simplex_eventual
+#print axioms GLCFoundations.FieldStages.Mapping.comparisonIso
+#print axioms GLCFoundations.FieldStages.Mapping.comparison_leg
+#print axioms GLCFoundations.FieldStages.Mapping.act
+#print axioms GLCFoundations.FieldStages.Mapping.act_app
+#print axioms GLCFoundations.FieldStages.Mapping.natural
+#print axioms GLCFoundations.FieldStages.Mapping.perfectColimit
+#print axioms GLCFoundations.FieldStages.Mapping.Space
+#print axioms GLCFoundations.FieldStages.Mapping.cylinder
+#print axioms GLCFoundations.FieldStages.Mapping.cylinder_endpoint
+#print axioms GLCFoundations.FieldStages.Mapping.push_apply
+#print axioms GLCFoundations.FieldStages.Mapping.cylinder_natural
+#print axioms GLCFoundations.FieldStages.Mapping.total
+#print axioms GLCFoundations.FieldStages.Mapping.leg
+#print axioms GLCFoundations.FieldStages.Mapping.compareMap
+#print axioms GLCFoundations.FieldStages.Mapping.compare_leg
+#print axioms GLCFoundations.FieldStages.Mapping.change
+#print axioms GLCFoundations.FieldStages.Mapping.change_leg
+#print axioms GLCFoundations.FieldStages.Mapping.compare_natural
+#print axioms GLCFoundations.FieldStages.Mapping.project
+#print axioms GLCFoundations.FieldStages.Mapping.back
+#print axioms GLCFoundations.FieldStages.Mapping.restrict_project
+#print axioms GLCFoundations.FieldStages.Mapping.back_compare
+#print axioms GLCFoundations.FieldStages.Mapping.compare_back
+#print axioms GLCFoundations.FieldStages.Mapping.erased
+#print axioms GLCFoundations.FieldStages.Mapping.erasedColimit
+#print axioms GLCFoundations.FieldStages.Mapping.stagePath
+#print axioms GLCFoundations.FieldStages.Mapping.totalCylinder
+#print axioms GLCFoundations.FieldStages.Mapping.total_endpoint
+#print axioms GLCFoundations.FieldStages.Mapping.totalCylinder_leg
+#print axioms GLCFoundations.FieldStages.Mapping.cylinder_compare
+#print axioms GLCFoundations.FieldStages.Mapping.restrict_id
+#print axioms GLCFoundations.FieldStages.Mapping.change_id
+#print axioms GLCFoundations.FieldStages.Mapping.perfect_transport
+#print axioms GLCFoundations.FieldStages.Mapping.read_push
+#print axioms GLCFoundations.FieldStages.Mapping.Rational.finite_line
+#print axioms GLCFoundations.FieldStages.Mapping.Rational.unitCoordinate
+#print axioms GLCFoundations.FieldStages.Mapping.Rational.unitEdge
+#print axioms GLCFoundations.FieldStages.Mapping.Rational.positive
+#print axioms GLCFoundations.FieldStages.Mapping.Rational.allCoordinates
+#print axioms GLCFoundations.FieldStages.Mapping.Rational.no_support
+#print axioms GLCFoundations.FieldStages.Mapping.Rational.large
+#print axioms GLCFoundations.FieldStages.Mapping.Rational.strict_failure
+#print axioms GLCFoundations.FieldStages.Outgoing.pull
+#print axioms GLCFoundations.FieldStages.Outgoing.graded_ext
+#print axioms GLCFoundations.FieldStages.Outgoing.graded_glue
+#print axioms GLCFoundations.FieldStages.Outgoing.glue_closed
+#print axioms GLCFoundations.FieldStages.Outgoing.chains
+#print axioms GLCFoundations.FieldStages.Outgoing.maps
+#print axioms GLCFoundations.FieldStages.Outgoing.entry
+#print axioms GLCFoundations.FieldStages.Outgoing.restrictChain
+#print axioms GLCFoundations.FieldStages.Outgoing.raw
+#print axioms GLCFoundations.FieldStages.Outgoing.restrict_read
+#print axioms GLCFoundations.FieldStages.Outgoing.closed
+#print axioms GLCFoundations.FieldStages.Outgoing.lift_zero
+#print axioms GLCFoundations.FieldStages.Outgoing.chain_glue
+#print axioms GLCFoundations.FieldStages.Outgoing.maps_restrict
+#print axioms GLCFoundations.FieldStages.Outgoing.chainsLimit
+#print axioms GLCFoundations.FieldStages.Outgoing.moduleLimit
+#print axioms GLCFoundations.FieldStages.Outgoing.simplex
+#print axioms GLCFoundations.FieldStages.Outgoing.res
+#print axioms GLCFoundations.FieldStages.Outgoing.simplex_glue
+#print axioms GLCFoundations.FieldStages.Outgoing.interchange
+#print axioms GLCFoundations.FieldStages.Outgoing.post
+#print axioms GLCFoundations.FieldStages.Outgoing.tower
+#print axioms GLCFoundations.FieldStages.Outgoing.stageIso
+#print axioms GLCFoundations.FieldStages.Outgoing.stage_π
+#print axioms GLCFoundations.FieldStages.Outgoing.stage_natural
+#print axioms GLCFoundations.FieldStages.Outgoing.stage_glue
+#print axioms GLCFoundations.FieldStages.Outgoing.sum_glue
+#print axioms GLCFoundations.FieldStages.Outgoing.factors
+#print axioms GLCFoundations.FieldStages.Outgoing.familyCone
+#print axioms GLCFoundations.FieldStages.Outgoing.familyFan
+#print axioms GLCFoundations.FieldStages.Outgoing.familyLimit
+#print axioms GLCFoundations.FieldStages.Outgoing.productIso
+#print axioms GLCFoundations.FieldStages.Outgoing.product_π
+#print axioms GLCFoundations.FieldStages.Outgoing.product_natural
+#print axioms GLCFoundations.FieldStages.Outgoing.cell
+#print axioms GLCFoundations.FieldStages.Outgoing.attach
+#print axioms GLCFoundations.FieldStages.Outgoing.cellIso
+#print axioms GLCFoundations.FieldStages.Outgoing.cell_π
+#print axioms GLCFoundations.FieldStages.Outgoing.cell_natural
+#print axioms GLCFoundations.FieldStages.Outgoing.cell_glue
+#print axioms GLCFoundations.FieldStages.Outgoing.restrict_comp
+#print axioms GLCFoundations.FieldStages.Outgoing.cell_at
+#print axioms GLCFoundations.FieldStages.Outgoing.cell_at_apply
+#print axioms GLCFoundations.FieldStages.Outgoing.agree_iff
+#print axioms GLCFoundations.FieldStages.Outgoing.split_restrict
+#print axioms GLCFoundations.FieldStages.Outgoing.moore_surjective
+#print axioms GLCFoundations.FieldStages.Outgoing.restriction_fibration
+#print axioms GLCFoundations.FieldStages.Outgoing.stage_split
+#print axioms GLCFoundations.FieldStages.Outgoing.stage_fibration
+#print axioms GLCFoundations.FieldStages.Outgoing.sectionMap
+#print axioms GLCFoundations.FieldStages.Outgoing.transition_split
+#print axioms GLCFoundations.FieldStages.Outgoing.transition_fibration
+#print axioms GLCFoundations.FieldStages.Outgoing.transition_horn
+#print axioms GLCFoundations.FieldStages.Outgoing.Proper
+#print axioms GLCFoundations.FieldStages.Outgoing.inclusion
+#print axioms GLCFoundations.FieldStages.Outgoing.visible
+#print axioms GLCFoundations.FieldStages.Outgoing.visible_le
+#print axioms GLCFoundations.FieldStages.Outgoing.le_visible
+#print axioms GLCFoundations.FieldStages.Outgoing.visible_eq
+#print axioms GLCFoundations.FieldStages.Outgoing.point
+#print axioms GLCFoundations.FieldStages.Outgoing.cover
+#print axioms GLCFoundations.FieldStages.Outgoing.boundary
+#print axioms GLCFoundations.FieldStages.Outgoing.boundaryLeg
+#print axioms GLCFoundations.FieldStages.Outgoing.boundary_at
+#print axioms GLCFoundations.FieldStages.Outgoing.boundaryColimit
+#print axioms GLCFoundations.FieldStages.Outgoing.matchingDiagram
+#print axioms GLCFoundations.FieldStages.Outgoing.matchingIso
+#print axioms GLCFoundations.FieldStages.Outgoing.matching_π
+#print axioms GLCFoundations.FieldStages.Outgoing.matchingMap
+#print axioms GLCFoundations.FieldStages.Outgoing.matchingMap_π
+#print axioms GLCFoundations.FieldStages.Outgoing.matchingSection
+#print axioms GLCFoundations.FieldStages.Outgoing.matching_split
+#print axioms GLCFoundations.FieldStages.Outgoing.matching_fibration
+#print axioms GLCFoundations.FieldStages.Outgoing.matching_isIso
+#print axioms GLCFoundations.FieldStages.Outgoing.forgetLimit
+#print axioms GLCFoundations.FieldStages.Outgoing.towerSpaceLimit
+#print axioms GLCFoundations.FieldStages.Outgoing.matchingSpaceLimit
+#print axioms GLCFoundations.FieldStages.Outgoing.Rational.coordinate
+#print axioms GLCFoundations.FieldStages.Outgoing.Rational.edge
+#print axioms GLCFoundations.FieldStages.Outgoing.Rational.nondegenerate
+#print axioms GLCFoundations.FieldStages.Outgoing.Rational.outside
+#print axioms GLCFoundations.FieldStages.Outgoing.Rational.infinite_tuple
+#print axioms GLCFoundations.FieldStages.Outgoing.Rational.opposite_direction
+#print axioms GLCFoundations.FieldStages.BK.weight
+#print axioms GLCFoundations.FieldStages.BK.param
+#print axioms GLCFoundations.FieldStages.BK.domain
+#print axioms GLCFoundations.FieldStages.BK.resize
+#print axioms GLCFoundations.FieldStages.BK.holim
+#print axioms GLCFoundations.FieldStages.BK.change
+#print axioms GLCFoundations.FieldStages.BK.snd
+#print axioms GLCFoundations.FieldStages.BK.constant
+#print axioms GLCFoundations.FieldStages.BK.augment
+#print axioms GLCFoundations.FieldStages.BK.augment_natural
+#print axioms GLCFoundations.FieldStages.BK.flags
+#print axioms GLCFoundations.FieldStages.BK.last
+#print axioms GLCFoundations.FieldStages.BK.tip
+#print axioms GLCFoundations.FieldStages.BK.thin
+#print axioms GLCFoundations.FieldStages.BK.contains
+#print axioms GLCFoundations.FieldStages.BK.slide
+#print axioms GLCFoundations.FieldStages.BK.contract
+#print axioms GLCFoundations.FieldStages.BK.start
+#print axioms GLCFoundations.FieldStages.BK.finish
+#print axioms GLCFoundations.FieldStages.BK.fixed
+#print axioms GLCFoundations.FieldStages.BK.Idx
+#print axioms GLCFoundations.FieldStages.BK.spaces
+#print axioms GLCFoundations.FieldStages.BK.strictCone
+#print axioms GLCFoundations.FieldStages.BK.whole
+#print axioms GLCFoundations.FieldStages.BK.coord
+#print axioms GLCFoundations.FieldStages.BK.proj
+#print axioms GLCFoundations.FieldStages.BK.part
+#print axioms GLCFoundations.FieldStages.BK.part_inc
+#print axioms GLCFoundations.FieldStages.BK.part_map
+#print axioms GLCFoundations.FieldStages.BK.parts
+#print axioms GLCFoundations.FieldStages.BK.partLimit
+#print axioms GLCFoundations.FieldStages.BK.part_ext
+#print axioms GLCFoundations.FieldStages.BK.joinParts
+#print axioms GLCFoundations.FieldStages.BK.joinParts_proj
+#print axioms GLCFoundations.FieldStages.BK.atom
+#print axioms GLCFoundations.FieldStages.BK.member
+#print axioms GLCFoundations.FieldStages.BK.toAtom
+#print axioms GLCFoundations.FieldStages.BK.read
+#print axioms GLCFoundations.FieldStages.BK.read_pre
+#print axioms GLCFoundations.FieldStages.BK.at_cell
+#print axioms GLCFoundations.FieldStages.BK.read_ext
+#print axioms GLCFoundations.FieldStages.BK.pack
+#print axioms GLCFoundations.FieldStages.BK.read_pack
+#print axioms GLCFoundations.FieldStages.BK.decompose
+#print axioms GLCFoundations.FieldStages.BK.total
+#print axioms GLCFoundations.FieldStages.BK.forward
+#print axioms GLCFoundations.FieldStages.BK.flag
+#print axioms GLCFoundations.FieldStages.BK.get
+#print axioms GLCFoundations.FieldStages.BK.get_map
+#print axioms GLCFoundations.FieldStages.BK.get_forward
+#print axioms GLCFoundations.FieldStages.BK.proj_ext
+#print axioms GLCFoundations.FieldStages.BK.assemble
+#print axioms GLCFoundations.FieldStages.BK.assemble_proj
+#print axioms GLCFoundations.FieldStages.BK.value
+#print axioms GLCFoundations.FieldStages.BK.value_map
+#print axioms GLCFoundations.FieldStages.BK.back
+#print axioms GLCFoundations.FieldStages.BK.back_proj
+#print axioms GLCFoundations.FieldStages.BK.forward_back
+#print axioms GLCFoundations.FieldStages.BK.time
+#print axioms GLCFoundations.FieldStages.BK.prism
+#print axioms GLCFoundations.FieldStages.BK.prism_natural
+#print axioms GLCFoundations.FieldStages.BK.prism_start
+#print axioms GLCFoundations.FieldStages.BK.prism_end
+#print axioms GLCFoundations.FieldStages.BK.prism_snd
+#print axioms GLCFoundations.FieldStages.BK.prism_tip
+#print axioms GLCFoundations.FieldStages.BK.get_ext
+#print axioms GLCFoundations.FieldStages.BK.move
+#print axioms GLCFoundations.FieldStages.BK.get_move
+#print axioms GLCFoundations.FieldStages.BK.cylinder
+#print axioms GLCFoundations.FieldStages.BK.cylinder_zero
+#print axioms GLCFoundations.FieldStages.BK.cylinder_one
+#print axioms GLCFoundations.FieldStages.BK.relative
+#print axioms GLCFoundations.FieldStages.BK.over
+#print axioms GLCFoundations.FieldStages.BK.deformation
+#print axioms GLCFoundations.FieldStages.BK.postStages
+#print axioms GLCFoundations.FieldStages.BK.postWhole
+#print axioms GLCFoundations.FieldStages.BK.postCell
+#print axioms GLCFoundations.FieldStages.BK.stage_square
+#print axioms GLCFoundations.FieldStages.BK.forward_natural
+#print axioms GLCFoundations.FieldStages.BK.part_post
+#print axioms GLCFoundations.FieldStages.BK.read_change
+#print axioms GLCFoundations.FieldStages.BK.get_change
+#print axioms GLCFoundations.FieldStages.BK.back_natural
+#print axioms GLCFoundations.FieldStages.BK.move_change
+#print axioms GLCFoundations.FieldStages.BK.param_ext
+#print axioms GLCFoundations.FieldStages.BK.cylinder_natural
+#print axioms GLCFoundations.FieldStages.BK.stage_kan
+#print axioms GLCFoundations.FieldStages.BK.strictIso
+#print axioms GLCFoundations.FieldStages.BK.strict_π
+#print axioms GLCFoundations.FieldStages.BK.canonical
+#print axioms GLCFoundations.FieldStages.BK.canonical_natural
+#print axioms GLCFoundations.FieldStages.BK.strict_augmentation
+#print axioms GLCFoundations.FieldStages.BK.fromEnd
+#print axioms GLCFoundations.FieldStages.BK.strict_comparison
+#print axioms GLCFoundations.FieldStages.BK.coordFan
+#print axioms GLCFoundations.FieldStages.BK.coordLimit
+#print axioms GLCFoundations.FieldStages.BK.product
+#print axioms GLCFoundations.FieldStages.BK.product_proj
+#print axioms GLCFoundations.FieldStages.BK.intoEnd
+#print axioms GLCFoundations.FieldStages.BK.toProduct
+#print axioms GLCFoundations.FieldStages.BK.product_comparison
+#print axioms GLCFoundations.FieldStages.BK.atObject
+#print axioms GLCFoundations.FieldStages.BK.detect
+#print axioms GLCFoundations.FieldStages.BK.detect_slide
+#print axioms GLCFoundations.FieldStages.BK.node
+#print axioms GLCFoundations.FieldStages.BK.probe
+#print axioms GLCFoundations.FieldStages.BK.fst
+#print axioms GLCFoundations.FieldStages.BK.sample
+#print axioms GLCFoundations.FieldStages.BK.sample_get
+#print axioms GLCFoundations.FieldStages.BK.track
+#print axioms GLCFoundations.FieldStages.BK.track_probe
+#print axioms GLCFoundations.FieldStages.BK.Rational.vertex
+#print axioms GLCFoundations.FieldStages.BK.Rational.path
+#print axioms GLCFoundations.FieldStages.BK.Rational.larger
+#print axioms GLCFoundations.FieldStages.BK.Rational.all_edges
+#print axioms GLCFoundations.FieldStages.BK.Rational.moving
+#print axioms GLCFoundations.FieldStages.BK.Rational.outside_image
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -14321,6 +14729,272 @@ example : value 1 2 = -1 ∧ Square.IsPushout (Cones.flipSquare (square 1 2)) �
     ¬ Square.IsPushout (Cones.flipSquare (square 1 1)) := Cones.Triangles.track_test.2.2
 end DualLimitSmoke
 
+section PerfectNerveSmoke
+open GLCFoundations GLCFoundations.CoherentNerve Simplicial Opposite
+universe uPN
+variable {k : Type uPN} [Field k]
+
+example [HasDerivedCategory.{uPN} (ModuleCat.{uPN} k)] (A : SquareTotal.Ch k) :
+    (∃ x : (PerfectNerve.nerve k) _⦋0⦌, (PerfectNerve.inclusion k).app _ x =
+      StableSquare.vertex k A) ↔ FieldPerfect (DerivedCategory.Q.obj A) :=
+  (PerfectNerve.vertex_iff A).trans (PerfectNerve.derived A)
+
+example (Q : Square.Diagram (PerfectNerve.nerve k)) :
+    (Square.IsPushout Q ↔ Square.IsPushout (Q ≫ PerfectNerve.inclusion k)) ∧
+    (Square.IsPullback Q ↔ Square.IsPullback (Q ≫ PerfectNerve.inclusion k)) ∧
+    (Square.IsPushout Q ↔ Square.IsPullback Q) :=
+  ⟨PerfectNerve.pushout_iff Q,PerfectNerve.pullback_iff Q,PerfectNerve.bicartesian Q⟩
+
+example {a b : (PerfectNerve.nerve k) _⦋1⦌} {Q : Square.Diagram (Square.FieldNerve k)}
+    (s : Square.Starts Q ((PerfectNerve.inclusion k).app _ a) ((PerfectNerve.inclusion k).app _ b))
+    (q : Square.IsPushout Q) :
+    ∃ R : Square.Diagram (PerfectNerve.nerve k), R ≫ PerfectNerve.inclusion k = Q ∧
+      Square.IsPushout R := PerfectNerve.ambient_pushout s q
+
+example {a b : (PerfectNerve.nerve k) _⦋1⦌} {Q : Square.Diagram (Square.FieldNerve k)}
+    (s : Square.Ends Q ((PerfectNerve.inclusion k).app _ a) ((PerfectNerve.inclusion k).app _ b))
+    (q : Square.IsPullback Q) :
+    ∃ R : Square.Diagram (PerfectNerve.nerve k), R ≫ PerfectNerve.inclusion k = Q ∧
+      Square.IsPullback R := PerfectNerve.ambient_pullback s q
+
+example {T : SSet.{uPN+1}} (d : T ⟶ PerfectNerve.nerve k)
+    (h : Finite (Σ n, T.nonDegenerate n)) :
+    Cones.HasLimit d ∧ Cocones.Assembly.HasColimit d :=
+  ⟨(PerfectNerve.finite k).limits d h,(PerfectNerve.finite k).colimits d h⟩
+
+open GLCFoundations.PerfectNerve.Rational
+example : ¬ PerfectNerve.Good allDegrees ∧
+    PerfectNerve.Good (CochainComplex.mappingCone (𝟙 allDegrees)) ∧
+    ∀ i, ¬ CategoryTheory.Limits.IsZero ((CochainComplex.mappingCone (𝟙 allDegrees)).X i) := unbounded
+
+open GLCFoundations.SignedSpan.Rational (a b)
+example : ∃ R : Square.Diagram (PerfectNerve.nerve ℚ), Square.IsPushout R ∧
+    Square.lo (R ≫ PerfectNerve.inclusion ℚ) = SignedSpan.triL ℚ a b ∧
+    Square.hi (R ≫ PerfectNerve.inclusion ℚ) = SignedSpan.triR ℚ a b := by
+  obtain ⟨R,h,_,l,r,_⟩ := span_test
+  exact ⟨R,h,l,r⟩
+
+example : ∃ R : Square.Diagram (PerfectNerve.nerve ℚ), Square.IsPullback R ∧
+    Square.lo (R ≫ PerfectNerve.inclusion ℚ) = SignedCospan.triL ℚ a b ∧
+    Square.hi (R ≫ PerfectNerve.inclusion ℚ) = SignedCospan.triR ℚ a b := by
+  obtain ⟨R,h,_,l,r,_⟩ := cospan_test
+  exact ⟨R,h,l,r⟩
+end PerfectNerveSmoke
+
+noncomputable section FiniteBasisSmoke
+open GLCFoundations GLCFoundations.FieldStages Simplicial Opposite
+universe uSG
+variable {k : Type uSG} [Field k] (X A : CochainComplex (ModuleCat.{uSG} k) ℤ)
+
+example : IsFiltered (Finset (vectors X)) ∧
+    (∀ s, PerfectNerve.Good ((stages X).obj s)) ∧
+    ∀ {s t}, ∀ i : s ⟶ t, Mono ((stages X).map i) := stage_data X
+
+example (n : ℤ) (x : X.homology n) :
+    ∃ s, ∃ y : ((stages X).obj s).X n,
+      (((splitCocone X).ι.app s).f n).hom y = x := exhaust (basis X) n x
+
+example : Limits.IsColimit (splitCocone X) := strictColimit X
+
+example : Limits.IsColimit ((HomotopyCategory.quotient (ModuleCat k) (ComplexShape.up ℤ)).mapCocone
+    (comparison X)) := quotientColimit X
+
+example [HasDerivedCategory.{uSG} (ModuleCat.{uSG} k)] :
+    Limits.IsColimit (DerivedCategory.Q.mapCocone (comparison X)) := derivedColimit X
+
+example (a : BoundedFiniteFieldGrading A.X) (f : A ⟶ model X) :
+    ∃ s, ∃ g : A ⟶ (stages X).obj s, g ≫ (splitCocone X).ι.app s = f :=
+  factor_bounded X a f
+
+example (a : PerfectNerve.Good A) (f : A ⟶ X) :
+    ∃ s, ∃ g : A ⟶ (stages X).obj s,
+      Nonempty (Homotopy (g ≫ (comparison X).ι.app s) f) := factor_homotopy X a f
+
+example {s t : Finset (vectors X)} (f : A ⟶ (stages X).obj s) (g : A ⟶ (stages X).obj t) :
+    Nonempty (Homotopy (f ≫ (comparison X).ι.app s) (g ≫ (comparison X).ι.app t)) ↔
+    Nonempty (Homotopy (f ≫ (stages X).map (FieldStages.left s t))
+      (g ≫ (stages X).map (FieldStages.right s t))) := eventual_homotopy X f g
+
+example : PerfectNerve.Good X ↔ ∀ Y : CochainComplex (ModuleCat.{uSG} k) ℤ,
+    Limits.PreservesColimit (stages Y ⋙ HomotopyCategory.quotient (ModuleCat k)
+      (ComplexShape.up ℤ)) (fromObject X) := perfect_iff_preserves X
+
+example : ∃ s, ∃ y : ((stages FieldStages.Rational.U).obj s).X (-17),
+    (((comparison FieldStages.Rational.U).ι.app s).f (-17)).hom y = (1 : ℚ) :=
+  FieldStages.Rational.one (-17)
+
+example : PerfectNerve.Good FieldStages.Rational.T ∧
+    ¬ Nonempty (Limits.IsColimit (comparison FieldStages.Rational.T)) :=
+  ⟨FieldStages.Rational.strict_failure.1,FieldStages.Rational.strict_failure.2.1⟩
+end FiniteBasisSmoke
+
+noncomputable section SimplexStageSmoke
+open GLCFoundations GLCFoundations.FieldStages Simplicial Opposite MonoidalCategory
+open GLCFoundations.SimplicialModule GLCFoundations.EndpointPath GLCFoundations.PathExtension
+universe uSS
+variable {k : Type uSS} [Field k] (X A B : CochainComplex (ModuleCat.{uSS} k) ℤ)
+
+example (a : BoundedFiniteFieldGrading A.X) :
+    Limits.IsColimit ((Mapping.maps A).mapCocone (splitCocone X)) :=
+  Mapping.moduleColimit X a
+
+example (a : BoundedFiniteFieldGrading A.X) (n : ℕ)
+    (x : (mappingModule k A (model X)) _⦋n⦌) :
+    ∃ s, ∃ y : (mappingModule k A ((stages X).obj s)) _⦋n⦌,
+      ((FiberCone.push k A (Mapping.inc X s)).app (op ⦋n⦌)).hom y = x :=
+  Mapping.simplex_factor X a n x
+
+example (n : ℕ) {s t : Finset (vectors X)}
+    (f : (mappingModule k A ((stages X).obj s)) _⦋n⦌)
+    (g : (mappingModule k A ((stages X).obj t)) _⦋n⦌) :
+    ((FiberCone.push k A (Mapping.inc X s)).app (op ⦋n⦌)).hom f =
+      ((FiberCone.push k A (Mapping.inc X t)).app (op ⦋n⦌)).hom g ↔
+    ((FiberCone.push k A ((stages X).map (FieldStages.left s t))).app (op ⦋n⦌)).hom f =
+      ((FiberCone.push k A ((stages X).map (FieldStages.right s t))).app (op ⦋n⦌)).hom g :=
+  Mapping.simplex_eventual X n f g
+
+example (a : BoundedFiniteFieldGrading A.X) (b : BoundedFiniteFieldGrading B.X)
+    (f : A ⟶ B) :
+    Limits.colimMap (whiskerLeft (stages X) (Mapping.act f)) ≫ (Mapping.comparisonIso X a).hom =
+      (Mapping.comparisonIso X b).hom ≫ MappingFiber.restrict k (model X) f :=
+  Mapping.natural X a b f
+
+example (a : PerfectNerve.Good A) :
+    ∃ H : underlying (Mapping.total X A) ⊗ I ⟶ underlying (Mapping.total X A),
+    ∃ K : Mapping.Space A (model X) ⊗ I ⟶ Mapping.Space A (model X),
+      endpoint _ 0 ≫ H = 𝟙 _ ∧
+      endpoint _ 1 ≫ H = underlyingMap (Mapping.compareMap X A) ≫ underlyingMap (Mapping.back X a) ∧
+      endpoint _ 0 ≫ K = 𝟙 _ ∧
+      endpoint _ 1 ≫ K = underlyingMap (Mapping.back X a) ≫ underlyingMap (Mapping.compareMap X A) ∧
+      (underlyingMap (Mapping.compareMap X A) ▷ I) ≫ K = H ≫ underlyingMap (Mapping.compareMap X A) :=
+  Mapping.perfect_transport X a
+
+open FieldStages.Rational SignedSpan.Rational in
+example : (∃ s, ∃ y : (mappingModule ℚ line ((stages U).obj s)) _⦋1⦌,
+      ((FiberCone.push ℚ line (Mapping.inc U s)).app (op ⦋1⦌)).hom y = Mapping.Rational.unitEdge) ∧
+    ¬ ∃ z, ((mappingModule ℚ line (model U)).σ 0).hom z = Mapping.Rational.unitEdge :=
+  Mapping.Rational.positive
+
+open FieldStages.Rational in
+example : PerfectNerve.Good T ∧
+    ¬ ∃ s, ∃ y : (mappingModule ℚ T ((stages U).obj s)) _⦋1⦌,
+      ((FiberCone.push ℚ T (Mapping.inc U s)).app (op ⦋1⦌)).hom y =
+        cochainEdge ℚ T (model U) Mapping.Rational.large :=
+  Mapping.Rational.strict_failure
+end SimplexStageSmoke
+
+noncomputable section OutgoingSmoke
+open GLCFoundations GLCFoundations.FieldStages Simplicial Opposite
+open GLCFoundations.SimplicialModule GLCFoundations.MappingFiber
+open scoped SSet.modelCategoryQuillen
+universe uOut
+variable {k : Type uOut} [Field k] (X T B : CochainComplex (ModuleCat.{uOut} k) ℤ)
+
+example : mappingModule k (model X) T ≅ Limits.limit ((stages X).op ⋙ Outgoing.maps T) :=
+  Outgoing.stageIso T X
+
+example (s : Finset (vectors X)) :
+    (Outgoing.stageIso T X).hom ≫ Limits.limit.π (Outgoing.tower T X) (op s) =
+      restrict k T (Mapping.inc X s) := Outgoing.stage_π T X s
+
+example (f : T ⟶ B) :
+    FiberCone.push k (model X) f ≫ (Outgoing.stageIso B X).hom =
+      (Outgoing.stageIso T X).hom ≫ Limits.limMap
+        (whiskerLeft (stages X).op (Outgoing.post T f)) := Outgoing.stage_natural T X f
+
+example (n : ℕ) (z : ∀ s, Outgoing.simplex T ((stages X).obj s) n)
+    (e : ∀ s t (f : s ⟶ t), (Outgoing.res T ((stages X).map f) n).hom (z t) = z s) :
+    ∃! x : Outgoing.simplex T (model X) n, ∀ s, (Outgoing.res T (Mapping.inc X s) n).hom x = z s :=
+  Outgoing.stage_glue T X n z e
+
+example : mappingModule k (model X) T ≅
+    ∏ᶜ (fun j : vectors X => mappingModule k (fieldTerm k j.1) T) :=
+  Outgoing.cellIso T X
+
+example (j : vectors X) :
+    (Outgoing.cellIso T X).hom ≫ Limits.Pi.π (Outgoing.factors T (Outgoing.cell X)) j =
+      restrict k T (fieldBasisLeg (basis X) j) := Outgoing.cell_π T X j
+
+example {s t : Finset (vectors X)} (f : s ⟶ t) {n : ℕ} (r : Fin (n+2))
+    (a : (Λ[n+1,r] : SSet) ⟶ Mapping.Space ((stages X).obj t) T)
+    (b : Δ[n+1] ⟶ Mapping.Space ((stages X).obj s) T)
+    (sq : CommSq a Λ[n+1,r].ι (underlyingMap (restrict k T ((stages X).map f))) b) :
+    ∃ l : Δ[n+1] ⟶ Mapping.Space ((stages X).obj t) T,
+      Λ[n+1,r].ι ≫ l = a ∧ l ≫ underlyingMap (restrict k T ((stages X).map f)) = b :=
+  Outgoing.transition_horn T X f r a b sq
+
+example (s : Finset (vectors X)) :
+    HomotopicalAlgebra.Fibration (underlyingMap (Outgoing.matchingMap T X s)) :=
+  Outgoing.matching_fibration T X s
+
+example (s : Finset (vectors X)) (h : 1 < s.card) :
+    IsIso (Outgoing.matchingMap T X s) := Outgoing.matching_isIso T X s h
+
+open FieldStages.Rational in
+example : ∃ x : Outgoing.simplex U (model U) 1,
+      (∀ j, (Outgoing.res U (Outgoing.attach U j) 1).hom x = Outgoing.Rational.edge j) ∧
+      ∀ s : Finset (vectors U), ∃ y : Outgoing.simplex U (model U) 1,
+        (Outgoing.res U (Mapping.inc U s) 1).hom y = (Outgoing.res U (Mapping.inc U s) 1).hom x ∧
+        y ≠ x ∧ ∀ j, j ∉ s → (Outgoing.res U (Outgoing.attach U j) 1).hom y = 0 :=
+  Outgoing.Rational.infinite_tuple
+
+open FieldStages.Rational in
+example (j : vectors U) :
+    ¬ ∃ z, ((mappingModule ℚ (Outgoing.cell U j) U).σ 0).hom z = Outgoing.Rational.edge j :=
+  Outgoing.Rational.nondegenerate j
+end OutgoingSmoke
+
+noncomputable section BKSmoke
+open GLCFoundations GLCFoundations.FieldStages Simplicial Opposite MonoidalCategory
+open GLCFoundations.PathExtension
+universe uBK
+variable {k : Type uBK} [Field k] (X T B : CochainComplex (ModuleCat.{uBK} k) ℤ)
+
+example (s : BK.Idx X) : SSet.KanComplex ((BK.spaces T X).obj s) := BK.stage_kan T X s
+
+example (n : ℕ) :
+    (BK.total T X) _⦋n⦌ ≃
+      (∀ j, CategoryTheory.nerve (Over (op ({j} : Finset (vectors X)))) ⊗ Δ[n] ⟶ BK.coord T X j) :=
+  BK.decompose T X (BK.domain (BK.Idx X) (op ⦋n⦌))
+
+example (f : T ⟶ B) :
+    BK.canonical T X ≫ BK.change (BK.postStages T X f) =
+      Limits.limMap (BK.postStages T X f) ≫ BK.canonical B X :=
+  BK.canonical_natural T X f
+
+example : BK.canonical T X ≫ BK.fromEnd T X = 𝟙 (Limits.limit (BK.spaces T X)) ∧
+    endpoint (BK.total T X) 0 ≫ BK.cylinder T X = 𝟙 _ ∧
+    endpoint (BK.total T X) 1 ≫ BK.cylinder T X = BK.fromEnd T X ≫ BK.canonical T X :=
+  BK.strict_comparison T X
+
+example : BK.intoEnd T X ≫ BK.toProduct T X = 𝟙 (∏ᶜ BK.coord T X) ∧
+    endpoint (BK.total T X) 0 ≫ BK.cylinder T X = 𝟙 _ ∧
+    endpoint (BK.total T X) 1 ≫ BK.cylinder T X = BK.toProduct T X ≫ BK.intoEnd T X :=
+  BK.product_comparison T X
+
+example : (BK.forward T X ▷ (Δ[1] : SSet.{uBK})) ≫ BK.cylinder T X =
+      EndpointPath.hold (BK.whole T X) ≫ BK.forward T X ∧
+    BK.cylinder T X ≫ BK.back T X = EndpointPath.hold (BK.total T X) ≫ BK.back T X :=
+  (BK.deformation T X).2.2.2
+
+example (f : T ⟶ B) :
+    BK.cylinder T X ≫ BK.change (BK.postStages T X f) =
+      (BK.change (BK.postStages T X f) ▷ (Δ[1] : SSet.{uBK})) ≫ BK.cylinder B X :=
+  BK.cylinder_natural T X f
+
+open FieldStages.Rational in
+example (j : vectors U) :
+    ∃ a : BK.node U j, a.left.unop ≠ {j} ∧
+      (BK.probe U U j a).app (op ⦋1⦌) BK.Rational.path = Outgoing.Rational.edge j ∧
+      ¬ ∃ z, (BK.coord U U j).σ 0 z =
+        (BK.probe U U j a).app (op ⦋1⦌) BK.Rational.path := BK.Rational.all_edges j
+
+open FieldStages.Rational in
+example : (¬ ∃ y, (BK.total U U).σ 0 y = BK.Rational.path) ∧
+    ¬ ∃ x, (BK.forward U U).app (op ⦋0⦌) x = BK.Rational.vertex :=
+  ⟨BK.Rational.moving,BK.Rational.outside_image⟩
+end BKSmoke
+
 open GLCFoundations in
 example :
     ∃ z : ((cochainDgModel (A := ModuleCat ℚ) ℚ).hom
@@ -20951,6 +21625,409 @@ expected = {
     "GLCFoundations.CoherentNerve.Cones.Triangles.distinguish",
     "GLCFoundations.CoherentNerve.Cones.Triangles.regression",
     "GLCFoundations.CoherentNerve.Cones.Triangles.track_test",
+    "GLCFoundations.PerfectNerve.Good",
+    "GLCFoundations.PerfectNerve.derived",
+    "GLCFoundations.PerfectNerve.compact",
+    "GLCFoundations.PerfectNerve.small",
+    "GLCFoundations.PerfectNerve.middle",
+    "GLCFoundations.PerfectNerve.bounded",
+    "GLCFoundations.PerfectNerve.translate",
+    "GLCFoundations.PerfectNerve.zero",
+    "GLCFoundations.PerfectNerve.shifted",
+    "GLCFoundations.PerfectNerve.pair",
+    "GLCFoundations.PerfectNerve.segment",
+    "GLCFoundations.PerfectNerve.exact_segment",
+    "GLCFoundations.PerfectNerve.cone",
+    "GLCFoundations.PerfectNerve.span",
+    "GLCFoundations.PerfectNerve.cospan",
+    "GLCFoundations.PerfectNerve.pt",
+    "GLCFoundations.PerfectNerve.atV",
+    "GLCFoundations.PerfectNerve.point_map",
+    "GLCFoundations.PerfectNerve.point_nat",
+    "GLCFoundations.PerfectNerve.full",
+    "GLCFoundations.PerfectNerve.Emb",
+    "GLCFoundations.PerfectNerve.full_emb",
+    "GLCFoundations.PerfectNerve.Emb.opposite",
+    "GLCFoundations.PerfectNerve.Emb.inner",
+    "GLCFoundations.PerfectNerve.Emb.onto",
+    "GLCFoundations.PerfectNerve.Emb.maps",
+    "GLCFoundations.PerfectNerve.Emb.initial",
+    "GLCFoundations.PerfectNerve.Emb.terminal",
+    "GLCFoundations.PerfectNerve.post",
+    "GLCFoundations.PerfectNerve.pre",
+    "GLCFoundations.PerfectNerve.Emb.wing",
+    "GLCFoundations.PerfectNerve.Emb.post_emb",
+    "GLCFoundations.PerfectNerve.Emb.pre_emb",
+    "GLCFoundations.PerfectNerve.Emb.push",
+    "GLCFoundations.PerfectNerve.Emb.pull",
+    "GLCFoundations.PerfectNerve.Emb.starts",
+    "GLCFoundations.PerfectNerve.Emb.ends",
+    "GLCFoundations.PerfectNerve.edge_face",
+    "GLCFoundations.PerfectNerve.preserve_initial",
+    "GLCFoundations.PerfectNerve.preserve_final",
+    "GLCFoundations.PerfectNerve.panel",
+    "GLCFoundations.PerfectNerve.pair_ext",
+    "GLCFoundations.PerfectNerve.four",
+    "GLCFoundations.PerfectNerve.factor",
+    "GLCFoundations.PerfectNerve.lift_square",
+    "GLCFoundations.PerfectNerve.eligible",
+    "GLCFoundations.PerfectNerve.nerve",
+    "GLCFoundations.PerfectNerve.inclusion",
+    "GLCFoundations.PerfectNerve.embedding",
+    "GLCFoundations.PerfectNerve.quasi",
+    "GLCFoundations.PerfectNerve.object",
+    "GLCFoundations.PerfectNerve.pointed",
+    "GLCFoundations.PerfectNerve.lift_span",
+    "GLCFoundations.PerfectNerve.lift_cospan",
+    "GLCFoundations.PerfectNerve.endpoints",
+    "GLCFoundations.PerfectNerve.pushout",
+    "GLCFoundations.PerfectNerve.pullback",
+    "GLCFoundations.PerfectNerve.pushout_iff",
+    "GLCFoundations.PerfectNerve.pullback_iff",
+    "GLCFoundations.PerfectNerve.bicartesian",
+    "GLCFoundations.PerfectNerve.criterion",
+    "GLCFoundations.PerfectNerve.finite",
+    "GLCFoundations.PerfectNerve.vertex_iff",
+    "GLCFoundations.PerfectNerve.hom_iso",
+    "GLCFoundations.PerfectNerve.acyclic",
+    "GLCFoundations.PerfectNerve.Rational.allDegrees",
+    "GLCFoundations.PerfectNerve.Rational.everywhere",
+    "GLCFoundations.PerfectNerve.Rational.unbounded",
+    "GLCFoundations.PerfectNerve.invariant",
+    "GLCFoundations.PerfectNerve.replete",
+    "GLCFoundations.PerfectNerve.middle_corner",
+    "GLCFoundations.PerfectNerve.edgeTriangle",
+    "GLCFoundations.PerfectNerve.ambient_pushout",
+    "GLCFoundations.PerfectNerve.ambient_pullback",
+    "GLCFoundations.PerfectNerve.Rational.perfect_line",
+    "GLCFoundations.PerfectNerve.Rational.span_test",
+    "GLCFoundations.PerfectNerve.Rational.cospan_test",
+    "GLCFoundations.FieldStages.filtered",
+    "GLCFoundations.FieldStages.family",
+    "GLCFoundations.FieldStages.diagram",
+    "GLCFoundations.FieldStages.leg",
+    "GLCFoundations.FieldStages.transition",
+    "GLCFoundations.FieldStages.union",
+    "GLCFoundations.FieldStages.include_leg",
+    "GLCFoundations.FieldStages.retract",
+    "GLCFoundations.FieldStages.split",
+    "GLCFoundations.FieldStages.mono",
+    "GLCFoundations.FieldStages.image",
+    "GLCFoundations.FieldStages.imageColimit",
+    "GLCFoundations.FieldStages.component",
+    "GLCFoundations.FieldStages.component_at",
+    "GLCFoundations.FieldStages.mappedColimit",
+    "GLCFoundations.FieldStages.unionColimit",
+    "GLCFoundations.FieldStages.factor",
+    "GLCFoundations.FieldStages.mappedMono",
+    "GLCFoundations.FieldStages.transition_mono",
+    "GLCFoundations.FieldStages.agree",
+    "GLCFoundations.FieldStages.left",
+    "GLCFoundations.FieldStages.right",
+    "GLCFoundations.FieldStages.eventual",
+    "GLCFoundations.FieldStages.Mod",
+    "GLCFoundations.FieldStages.localization",
+    "GLCFoundations.FieldStages.quotient_sums",
+    "GLCFoundations.FieldStages.support",
+    "GLCFoundations.FieldStages.term",
+    "GLCFoundations.FieldStages.pieces",
+    "GLCFoundations.FieldStages.basisCocone",
+    "GLCFoundations.FieldStages.basisColimit",
+    "GLCFoundations.FieldStages.generator",
+    "GLCFoundations.FieldStages.inclusion",
+    "GLCFoundations.FieldStages.pieces_mono",
+    "GLCFoundations.FieldStages.degreeColimit",
+    "GLCFoundations.FieldStages.exhaust",
+    "GLCFoundations.FieldStages.perfect",
+    "GLCFoundations.FieldStages.eventual_chain",
+    "GLCFoundations.FieldStages.index",
+    "GLCFoundations.FieldStages.vectors",
+    "GLCFoundations.FieldStages.basis",
+    "GLCFoundations.FieldStages.model",
+    "GLCFoundations.FieldStages.stages",
+    "GLCFoundations.FieldStages.splitCocone",
+    "GLCFoundations.FieldStages.comparison",
+    "GLCFoundations.FieldStages.comparison_leg",
+    "GLCFoundations.FieldStages.strictColimit",
+    "GLCFoundations.FieldStages.stageVertex",
+    "GLCFoundations.FieldStages.stage_data",
+    "GLCFoundations.FieldStages.quotientColimit",
+    "GLCFoundations.FieldStages.derivedColimit",
+    "GLCFoundations.FieldStages.Flat",
+    "GLCFoundations.FieldStages.rigid",
+    "GLCFoundations.FieldStages.strict_iff",
+    "GLCFoundations.FieldStages.stages_flat",
+    "GLCFoundations.FieldStages.factor_class",
+    "GLCFoundations.FieldStages.factor_homotopy",
+    "GLCFoundations.FieldStages.factor_strict",
+    "GLCFoundations.FieldStages.factor_bounded",
+    "GLCFoundations.FieldStages.eventual_class",
+    "GLCFoundations.FieldStages.eventual_homotopy",
+    "GLCFoundations.FieldStages.fromObject",
+    "GLCFoundations.FieldStages.hom_colimit",
+    "GLCFoundations.FieldStages.perfect_iff_retract",
+    "GLCFoundations.FieldStages.perfect_iff_preserves",
+    "GLCFoundations.FieldStages.Rational.U",
+    "GLCFoundations.FieldStages.Rational.T",
+    "GLCFoundations.FieldStages.Rational.unbounded_union",
+    "GLCFoundations.FieldStages.Rational.one",
+    "GLCFoundations.FieldStages.Rational.strict_failure",
+    "GLCFoundations.FieldStages.Mapping.inc",
+    "GLCFoundations.FieldStages.Mapping.cut",
+    "GLCFoundations.FieldStages.Mapping.chains",
+    "GLCFoundations.FieldStages.Mapping.maps",
+    "GLCFoundations.FieldStages.Mapping.maps_push",
+    "GLCFoundations.FieldStages.Mapping.cochain_support",
+    "GLCFoundations.FieldStages.Mapping.chain_factor",
+    "GLCFoundations.FieldStages.Mapping.eventual_element",
+    "GLCFoundations.FieldStages.Mapping.type_colimit",
+    "GLCFoundations.FieldStages.Mapping.chainsColimit",
+    "GLCFoundations.FieldStages.Mapping.moduleColimit",
+    "GLCFoundations.FieldStages.Mapping.level",
+    "GLCFoundations.FieldStages.Mapping.simplex_factor",
+    "GLCFoundations.FieldStages.Mapping.simplex_eventual",
+    "GLCFoundations.FieldStages.Mapping.comparisonIso",
+    "GLCFoundations.FieldStages.Mapping.comparison_leg",
+    "GLCFoundations.FieldStages.Mapping.act",
+    "GLCFoundations.FieldStages.Mapping.act_app",
+    "GLCFoundations.FieldStages.Mapping.natural",
+    "GLCFoundations.FieldStages.Mapping.perfectColimit",
+    "GLCFoundations.FieldStages.Mapping.Space",
+    "GLCFoundations.FieldStages.Mapping.cylinder",
+    "GLCFoundations.FieldStages.Mapping.cylinder_endpoint",
+    "GLCFoundations.FieldStages.Mapping.push_apply",
+    "GLCFoundations.FieldStages.Mapping.cylinder_natural",
+    "GLCFoundations.FieldStages.Mapping.total",
+    "GLCFoundations.FieldStages.Mapping.leg",
+    "GLCFoundations.FieldStages.Mapping.compareMap",
+    "GLCFoundations.FieldStages.Mapping.compare_leg",
+    "GLCFoundations.FieldStages.Mapping.change",
+    "GLCFoundations.FieldStages.Mapping.change_leg",
+    "GLCFoundations.FieldStages.Mapping.compare_natural",
+    "GLCFoundations.FieldStages.Mapping.project",
+    "GLCFoundations.FieldStages.Mapping.back",
+    "GLCFoundations.FieldStages.Mapping.restrict_project",
+    "GLCFoundations.FieldStages.Mapping.back_compare",
+    "GLCFoundations.FieldStages.Mapping.compare_back",
+    "GLCFoundations.FieldStages.Mapping.erased",
+    "GLCFoundations.FieldStages.Mapping.erasedColimit",
+    "GLCFoundations.FieldStages.Mapping.stagePath",
+    "GLCFoundations.FieldStages.Mapping.totalCylinder",
+    "GLCFoundations.FieldStages.Mapping.total_endpoint",
+    "GLCFoundations.FieldStages.Mapping.totalCylinder_leg",
+    "GLCFoundations.FieldStages.Mapping.cylinder_compare",
+    "GLCFoundations.FieldStages.Mapping.restrict_id",
+    "GLCFoundations.FieldStages.Mapping.change_id",
+    "GLCFoundations.FieldStages.Mapping.perfect_transport",
+    "GLCFoundations.FieldStages.Mapping.read_push",
+    "GLCFoundations.FieldStages.Mapping.Rational.finite_line",
+    "GLCFoundations.FieldStages.Mapping.Rational.unitCoordinate",
+    "GLCFoundations.FieldStages.Mapping.Rational.unitEdge",
+    "GLCFoundations.FieldStages.Mapping.Rational.positive",
+    "GLCFoundations.FieldStages.Mapping.Rational.allCoordinates",
+    "GLCFoundations.FieldStages.Mapping.Rational.no_support",
+    "GLCFoundations.FieldStages.Mapping.Rational.large",
+    "GLCFoundations.FieldStages.Mapping.Rational.strict_failure",
+    "GLCFoundations.FieldStages.Outgoing.pull",
+    "GLCFoundations.FieldStages.Outgoing.graded_ext",
+    "GLCFoundations.FieldStages.Outgoing.graded_glue",
+    "GLCFoundations.FieldStages.Outgoing.glue_closed",
+    "GLCFoundations.FieldStages.Outgoing.chains",
+    "GLCFoundations.FieldStages.Outgoing.maps",
+    "GLCFoundations.FieldStages.Outgoing.entry",
+    "GLCFoundations.FieldStages.Outgoing.restrictChain",
+    "GLCFoundations.FieldStages.Outgoing.raw",
+    "GLCFoundations.FieldStages.Outgoing.restrict_read",
+    "GLCFoundations.FieldStages.Outgoing.closed",
+    "GLCFoundations.FieldStages.Outgoing.lift_zero",
+    "GLCFoundations.FieldStages.Outgoing.chain_glue",
+    "GLCFoundations.FieldStages.Outgoing.maps_restrict",
+    "GLCFoundations.FieldStages.Outgoing.chainsLimit",
+    "GLCFoundations.FieldStages.Outgoing.moduleLimit",
+    "GLCFoundations.FieldStages.Outgoing.simplex",
+    "GLCFoundations.FieldStages.Outgoing.res",
+    "GLCFoundations.FieldStages.Outgoing.simplex_glue",
+    "GLCFoundations.FieldStages.Outgoing.interchange",
+    "GLCFoundations.FieldStages.Outgoing.post",
+    "GLCFoundations.FieldStages.Outgoing.tower",
+    "GLCFoundations.FieldStages.Outgoing.stageIso",
+    "GLCFoundations.FieldStages.Outgoing.stage_π",
+    "GLCFoundations.FieldStages.Outgoing.stage_natural",
+    "GLCFoundations.FieldStages.Outgoing.stage_glue",
+    "GLCFoundations.FieldStages.Outgoing.sum_glue",
+    "GLCFoundations.FieldStages.Outgoing.factors",
+    "GLCFoundations.FieldStages.Outgoing.familyCone",
+    "GLCFoundations.FieldStages.Outgoing.familyFan",
+    "GLCFoundations.FieldStages.Outgoing.familyLimit",
+    "GLCFoundations.FieldStages.Outgoing.productIso",
+    "GLCFoundations.FieldStages.Outgoing.product_π",
+    "GLCFoundations.FieldStages.Outgoing.product_natural",
+    "GLCFoundations.FieldStages.Outgoing.cell",
+    "GLCFoundations.FieldStages.Outgoing.attach",
+    "GLCFoundations.FieldStages.Outgoing.cellIso",
+    "GLCFoundations.FieldStages.Outgoing.cell_π",
+    "GLCFoundations.FieldStages.Outgoing.cell_natural",
+    "GLCFoundations.FieldStages.Outgoing.cell_glue",
+    "GLCFoundations.FieldStages.Outgoing.restrict_comp",
+    "GLCFoundations.FieldStages.Outgoing.cell_at",
+    "GLCFoundations.FieldStages.Outgoing.cell_at_apply",
+    "GLCFoundations.FieldStages.Outgoing.agree_iff",
+    "GLCFoundations.FieldStages.Outgoing.split_restrict",
+    "GLCFoundations.FieldStages.Outgoing.moore_surjective",
+    "GLCFoundations.FieldStages.Outgoing.restriction_fibration",
+    "GLCFoundations.FieldStages.Outgoing.stage_split",
+    "GLCFoundations.FieldStages.Outgoing.stage_fibration",
+    "GLCFoundations.FieldStages.Outgoing.sectionMap",
+    "GLCFoundations.FieldStages.Outgoing.transition_split",
+    "GLCFoundations.FieldStages.Outgoing.transition_fibration",
+    "GLCFoundations.FieldStages.Outgoing.transition_horn",
+    "GLCFoundations.FieldStages.Outgoing.Proper",
+    "GLCFoundations.FieldStages.Outgoing.inclusion",
+    "GLCFoundations.FieldStages.Outgoing.visible",
+    "GLCFoundations.FieldStages.Outgoing.visible_le",
+    "GLCFoundations.FieldStages.Outgoing.le_visible",
+    "GLCFoundations.FieldStages.Outgoing.visible_eq",
+    "GLCFoundations.FieldStages.Outgoing.point",
+    "GLCFoundations.FieldStages.Outgoing.cover",
+    "GLCFoundations.FieldStages.Outgoing.boundary",
+    "GLCFoundations.FieldStages.Outgoing.boundaryLeg",
+    "GLCFoundations.FieldStages.Outgoing.boundary_at",
+    "GLCFoundations.FieldStages.Outgoing.boundaryColimit",
+    "GLCFoundations.FieldStages.Outgoing.matchingDiagram",
+    "GLCFoundations.FieldStages.Outgoing.matchingIso",
+    "GLCFoundations.FieldStages.Outgoing.matching_π",
+    "GLCFoundations.FieldStages.Outgoing.matchingMap",
+    "GLCFoundations.FieldStages.Outgoing.matchingMap_π",
+    "GLCFoundations.FieldStages.Outgoing.matchingSection",
+    "GLCFoundations.FieldStages.Outgoing.matching_split",
+    "GLCFoundations.FieldStages.Outgoing.matching_fibration",
+    "GLCFoundations.FieldStages.Outgoing.matching_isIso",
+    "GLCFoundations.FieldStages.Outgoing.forgetLimit",
+    "GLCFoundations.FieldStages.Outgoing.towerSpaceLimit",
+    "GLCFoundations.FieldStages.Outgoing.matchingSpaceLimit",
+    "GLCFoundations.FieldStages.Outgoing.Rational.coordinate",
+    "GLCFoundations.FieldStages.Outgoing.Rational.edge",
+    "GLCFoundations.FieldStages.Outgoing.Rational.nondegenerate",
+    "GLCFoundations.FieldStages.Outgoing.Rational.outside",
+    "GLCFoundations.FieldStages.Outgoing.Rational.infinite_tuple",
+    "GLCFoundations.FieldStages.Outgoing.Rational.opposite_direction",
+    "GLCFoundations.FieldStages.BK.weight",
+    "GLCFoundations.FieldStages.BK.param",
+    "GLCFoundations.FieldStages.BK.domain",
+    "GLCFoundations.FieldStages.BK.resize",
+    "GLCFoundations.FieldStages.BK.holim",
+    "GLCFoundations.FieldStages.BK.change",
+    "GLCFoundations.FieldStages.BK.snd",
+    "GLCFoundations.FieldStages.BK.constant",
+    "GLCFoundations.FieldStages.BK.augment",
+    "GLCFoundations.FieldStages.BK.augment_natural",
+    "GLCFoundations.FieldStages.BK.flags",
+    "GLCFoundations.FieldStages.BK.last",
+    "GLCFoundations.FieldStages.BK.tip",
+    "GLCFoundations.FieldStages.BK.thin",
+    "GLCFoundations.FieldStages.BK.contains",
+    "GLCFoundations.FieldStages.BK.slide",
+    "GLCFoundations.FieldStages.BK.contract",
+    "GLCFoundations.FieldStages.BK.start",
+    "GLCFoundations.FieldStages.BK.finish",
+    "GLCFoundations.FieldStages.BK.fixed",
+    "GLCFoundations.FieldStages.BK.Idx",
+    "GLCFoundations.FieldStages.BK.spaces",
+    "GLCFoundations.FieldStages.BK.strictCone",
+    "GLCFoundations.FieldStages.BK.whole",
+    "GLCFoundations.FieldStages.BK.coord",
+    "GLCFoundations.FieldStages.BK.proj",
+    "GLCFoundations.FieldStages.BK.part",
+    "GLCFoundations.FieldStages.BK.part_inc",
+    "GLCFoundations.FieldStages.BK.part_map",
+    "GLCFoundations.FieldStages.BK.parts",
+    "GLCFoundations.FieldStages.BK.partLimit",
+    "GLCFoundations.FieldStages.BK.part_ext",
+    "GLCFoundations.FieldStages.BK.joinParts",
+    "GLCFoundations.FieldStages.BK.joinParts_proj",
+    "GLCFoundations.FieldStages.BK.atom",
+    "GLCFoundations.FieldStages.BK.member",
+    "GLCFoundations.FieldStages.BK.toAtom",
+    "GLCFoundations.FieldStages.BK.read",
+    "GLCFoundations.FieldStages.BK.read_pre",
+    "GLCFoundations.FieldStages.BK.at_cell",
+    "GLCFoundations.FieldStages.BK.read_ext",
+    "GLCFoundations.FieldStages.BK.pack",
+    "GLCFoundations.FieldStages.BK.read_pack",
+    "GLCFoundations.FieldStages.BK.decompose",
+    "GLCFoundations.FieldStages.BK.total",
+    "GLCFoundations.FieldStages.BK.forward",
+    "GLCFoundations.FieldStages.BK.flag",
+    "GLCFoundations.FieldStages.BK.get",
+    "GLCFoundations.FieldStages.BK.get_map",
+    "GLCFoundations.FieldStages.BK.get_forward",
+    "GLCFoundations.FieldStages.BK.proj_ext",
+    "GLCFoundations.FieldStages.BK.assemble",
+    "GLCFoundations.FieldStages.BK.assemble_proj",
+    "GLCFoundations.FieldStages.BK.value",
+    "GLCFoundations.FieldStages.BK.value_map",
+    "GLCFoundations.FieldStages.BK.back",
+    "GLCFoundations.FieldStages.BK.back_proj",
+    "GLCFoundations.FieldStages.BK.forward_back",
+    "GLCFoundations.FieldStages.BK.time",
+    "GLCFoundations.FieldStages.BK.prism",
+    "GLCFoundations.FieldStages.BK.prism_natural",
+    "GLCFoundations.FieldStages.BK.prism_start",
+    "GLCFoundations.FieldStages.BK.prism_end",
+    "GLCFoundations.FieldStages.BK.prism_snd",
+    "GLCFoundations.FieldStages.BK.prism_tip",
+    "GLCFoundations.FieldStages.BK.get_ext",
+    "GLCFoundations.FieldStages.BK.move",
+    "GLCFoundations.FieldStages.BK.get_move",
+    "GLCFoundations.FieldStages.BK.cylinder",
+    "GLCFoundations.FieldStages.BK.cylinder_zero",
+    "GLCFoundations.FieldStages.BK.cylinder_one",
+    "GLCFoundations.FieldStages.BK.relative",
+    "GLCFoundations.FieldStages.BK.over",
+    "GLCFoundations.FieldStages.BK.deformation",
+    "GLCFoundations.FieldStages.BK.postStages",
+    "GLCFoundations.FieldStages.BK.postWhole",
+    "GLCFoundations.FieldStages.BK.postCell",
+    "GLCFoundations.FieldStages.BK.stage_square",
+    "GLCFoundations.FieldStages.BK.forward_natural",
+    "GLCFoundations.FieldStages.BK.part_post",
+    "GLCFoundations.FieldStages.BK.read_change",
+    "GLCFoundations.FieldStages.BK.get_change",
+    "GLCFoundations.FieldStages.BK.back_natural",
+    "GLCFoundations.FieldStages.BK.move_change",
+    "GLCFoundations.FieldStages.BK.param_ext",
+    "GLCFoundations.FieldStages.BK.cylinder_natural",
+    "GLCFoundations.FieldStages.BK.stage_kan",
+    "GLCFoundations.FieldStages.BK.strictIso",
+    "GLCFoundations.FieldStages.BK.strict_π",
+    "GLCFoundations.FieldStages.BK.canonical",
+    "GLCFoundations.FieldStages.BK.canonical_natural",
+    "GLCFoundations.FieldStages.BK.strict_augmentation",
+    "GLCFoundations.FieldStages.BK.fromEnd",
+    "GLCFoundations.FieldStages.BK.strict_comparison",
+    "GLCFoundations.FieldStages.BK.coordFan",
+    "GLCFoundations.FieldStages.BK.coordLimit",
+    "GLCFoundations.FieldStages.BK.product",
+    "GLCFoundations.FieldStages.BK.product_proj",
+    "GLCFoundations.FieldStages.BK.intoEnd",
+    "GLCFoundations.FieldStages.BK.toProduct",
+    "GLCFoundations.FieldStages.BK.product_comparison",
+    "GLCFoundations.FieldStages.BK.atObject",
+    "GLCFoundations.FieldStages.BK.detect",
+    "GLCFoundations.FieldStages.BK.detect_slide",
+    "GLCFoundations.FieldStages.BK.node",
+    "GLCFoundations.FieldStages.BK.probe",
+    "GLCFoundations.FieldStages.BK.fst",
+    "GLCFoundations.FieldStages.BK.sample",
+    "GLCFoundations.FieldStages.BK.sample_get",
+    "GLCFoundations.FieldStages.BK.track",
+    "GLCFoundations.FieldStages.BK.track_probe",
+    "GLCFoundations.FieldStages.BK.Rational.vertex",
+    "GLCFoundations.FieldStages.BK.Rational.path",
+    "GLCFoundations.FieldStages.BK.Rational.larger",
+    "GLCFoundations.FieldStages.BK.Rational.all_edges",
+    "GLCFoundations.FieldStages.BK.Rational.moving",
+    "GLCFoundations.FieldStages.BK.Rational.outside_image",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

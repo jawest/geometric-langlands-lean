@@ -699,8 +699,143 @@ DG or geometric hypotheses of either part.
    combines a zero vertex, limits and colimits for all same-universe
    indexing simplicial sets with finitely many nondegenerate simplices,
    and pushout iff pullback for every coherent square in the field-complex
-   nerve. A native Mathlib stability interface and stable Ind-completion
-   remain outside this result.
+   nerve.
+
+   [PerfectNerve.nerve](GLCPerfNerve.lean) is the full simplicial subset
+   on complexes with bounded finite-dimensional **cohomology**. The
+   [vertex test](GLCPerfObjects.lean) allows unbounded representatives.
+   In particular the rational line in every degree with zero differential
+   fails the test, while its identity cone passes despite having nonzero
+   terms in every degree. [PerfectNerve.derived and compact](GLCPerfCohomology.lean)
+   identify this predicate with ordinary derived perfectness and with
+   preservation of small coproducts by additive Hom out of the object.
+
+   The [inclusion](GLCPerfFull.lean) induces [isomorphisms of right
+   mapping spaces](GLCPerfMaps.lean). Fullness also holds for the
+   [span cocone and cospan cone categories](GLCPerfJoined.lean), giving
+   [transfer of the universal vertices](GLCPerfTransfer.lean).
+   The long exact cohomology sequence gives [closure](GLCPerfClosure.lean)
+   under the cone of the signed span map and the shifted cone of the
+   signed cospan map. These [actual squares](GLCPerfSquares.lean) work
+   for every compatible pair of edges. Moreover, [every ambient
+   universal square](GLCPerfReplete.lean) on such legs factors through
+   the inclusion with both tracks intact. The [rational tests](GLCPerfTest.lean)
+   check legs 1 and 2, signed coordinates 1 and −2, and lower track
+   coefficients 1 for the pushout and −1 for the pullback.
+
+   [PerfectNerve.finite](GLCPerfCriterion.lean) proves the same project-local
+   finite-diagram criterion with the zero complex. Inclusion preserves
+   and reflects both square universal properties.
+
+   [FieldStages.stages](GLCStagePresentation.lean) chooses a homogeneous
+   basis of the cohomology of an arbitrary complex X. A finite subset
+   indexes a coproduct of one-term fields, with one summand for each
+   selected vector in its own degree. Each stage defines a vertex of
+   the perfect nerve. The [transition maps](GLCStageFinite.lean) include
+   the same summands, and the coordinate projections split the maps
+   into the [union](GLCStageBasis.lean). This is an ordinary filtered
+   colimit of complexes with a degreewise exhaustion theorem. Its point
+   is the zero-differential cohomology model of X.
+
+   Composing with the chosen chain homotopy equivalence gives a cocone
+   with point X. [FieldStages.strict_iff](GLCStageStrict.lean) proves
+   this cocone is a colimit in complexes exactly when X has zero
+   differential. It always gives an ordinary colimit in the homotopy
+   category and the derived category. The [proof](GLCStageColimit.lean)
+   uses preservation of the relevant coproducts. Over a field the
+   [homotopy quotient](GLCStageLocalization.lean) supplies a localization
+   with small Hom types.
+
+   [Maps from perfect complexes](GLCStageFactor.lean) factor through a
+   stage up to chain homotopy. Equality of two classes is detected at
+   the union of the two supports. Maps from complexes with bounded
+   finite-dimensional terms into the split model factor strictly.
+   [FieldStages.perfect_iff_preserves](GLCStageDetect.lean) tests
+   perfectness by ordinary Hom in the homotopy category preserving this
+   family of presentations. The [rational tests](GLCStageTest.lean)
+   cover the line in every degree and its contractible identity cone.
+
+   For a source A with bounded finite-dimensional terms, the
+   [ordinary filtered colimit](GLCSimplexStageColimit.lean) of the
+   simplicial mapping modules from A to the finite stages is the
+   mapping module from A to the split model of X. The
+   [comparison isomorphism](GLCSimplexStageNatural.lean) is natural
+   under precomposition. Each cochain has a [common finite support
+   across its coordinates](GLCSimplexStageSupport.lean). The stage
+   retraction respects cycles in good truncation, then inverse
+   Dold–Kan preserves the colimit. Every simplex lifts to some finite
+   stage. For any source, equality is detected at the union of the
+   two stages in every simplicial dimension.
+
+   If only the cohomology of A is bounded and finite-dimensional,
+   [Mapping.perfect_transport](GLCSimplexStageDescent.lean) gives a
+   simplicial homotopy equivalence on underlying simplicial sets for
+   the same comparison. The [inverse](GLCSimplexStageTransport.lean)
+   uses the split representative of A. Both homotopies arise from
+   the same [endomorphism edge](GLCSimplexStageCylinder.lean) and
+   commute with the comparison. The [rational examples](GLCSimplexStageTest.lean)
+   distinguish the two conclusions. A nondegenerate edge from the
+   degree-zero line lifts. An edge from the contractible identity
+   cone of the line in every degree sees infinitely many coordinates
+   and has no finite-stage lift.
+
+   In the outgoing direction, [Outgoing.stageIso](GLCOutgoingStages.lean)
+   identifies Map(model X,T) with the ordinary inverse limit of the
+   mapping modules Map(stage S,T). No finiteness or differential
+   condition on T is needed. Each projection is restriction along the
+   corresponding inclusion, and the isomorphism is natural in T.
+   Compatible simplices glue uniquely in every dimension. The proof
+   [assembles graded maps](GLCOutgoingGraded.lean) by the colimits of
+   the source terms, [checks the cycle condition](GLCOutgoingChains.lean)
+   at degree zero, and [passes to simplicial modules](GLCOutgoingLimit.lean)
+   by inverse Dold–Kan.
+
+   [Outgoing.cellIso](GLCOutgoingCells.lean) gives the
+   [product](GLCOutgoingProduct.lean) of maps from the individual
+   one-term fields. A finite stage detects exactly its own cells. In
+   the [rational regression](GLCOutgoingTest.lean), a global edge has
+   nondegenerate coordinates on every cell. Each finite stage sees the
+   same restriction from a different edge supported on that stage.
+   This is consistent with the earlier finite factorization theorem,
+   where the filtered diagram varies in the target.
+
+   The [restriction maps](GLCOutgoingHorn.lean) split and lift all
+   horns. The [matching map](GLCOutgoingMatching.lean) from each stage
+   to the limit over all its strict predecessors also splits and is a
+   Kan fibration after forgetting to simplicial sets. For two or more
+   cells the [proper substages](GLCOutgoingBoundary.lean) already
+   recover the stage, so that matching map is an isomorphism. The
+   ordinary limit and matching cones remain limiting on underlying
+   simplicial sets.
+
+   [BK.strict_comparison](GLCBKComparison.lean) proves that the
+   canonical map from this strict inverse limit to the explicit
+   Bousfield–Kan homotopy limit is a simplicial homotopy equivalence.
+   Put J = Finset(vectors X)ᵒᵖ and let D be the diagram of underlying
+   Kan mapping spaces into T. In the [end model](GLCBKEnd.lean) an
+   n-simplex is a natural transformation W × Δ[n] → D, where W(s)
+   is the nerve of J/s. A flag over s consists of descending finite
+   supersets of s. The augmentation is constant along those flags.
+
+   The [singleton decomposition](GLCBKDecomposition.lean) identifies
+   the family with independent maps W({j}) × Δ[n] → Map(cell j,T).
+   [Evaluation](GLCBKRetraction.lean) at the identity of each singleton
+   recovers the strict product. The identity is terminal in its
+   overcategory. The [flag contraction](GLCBKFlags.lean) and
+   [parameter prism](GLCBKPrism.lean) give a
+   [strong deformation retraction](GLCBKContraction.lean), natural
+   [in the target](GLCBKNatural.lean). The cylinder fixes strict
+   families and preserves the recovered coordinates. In the
+   [unbounded rational example](GLCBKTest.lean), a vertex outside
+   the strict image moves along a nondegenerate edge. Probing on
+   larger flags recovers a prescribed nondegenerate edge at every
+   basis label.
+
+   A bridge from this weighted end to the join-based space of
+   cocones on the corresponding diagram in the coherent nerve
+   remains to be proved.
+   Coherent filtered colimits, a stable Ind-completion universal
+   property, and a native Mathlib stability interface remain open.
 
    An inverse over the projection for M → Ex B and comparison with a
    Quillen weak-equivalence predicate remain open.
