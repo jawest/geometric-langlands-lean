@@ -479,6 +479,9 @@ import GLCProjectiveZeroPoint
 import GLCProjectiveZeroTransport
 import GLCProjectiveZeroGroups
 import GLCProjectiveZeroClasses
+import GLCProjectiveDeformFrames
+import GLCProjectiveDeformExact
+import GLCProjectiveDeformClasses
 import GLCProjectiveZeroUnit
 import GLCProjectiveCupFrames
 import GLCProjectiveCupProduct
@@ -601,6 +604,13 @@ import GLCProjectiveKUnivDerivation
 import GLCProjectiveKUnivGlobal
 import GLCProjectiveKUnivNumerator
 import GLCProjectiveKUnivExample
+import GLCProjectiveKLineSymbol
+import GLCProjectiveKLineTensor
+import GLCProjectiveKLineChange
+import GLCProjectiveKLineTransport
+import GLCProjectiveKLineMaps
+import GLCProjectiveKLineRealize
+import GLCProjectiveKLineExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -2456,6 +2466,85 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.RegularDR.logarithm
 #print axioms GLC1.ProjectiveLine.RegularDR.residue_logarithm
 #print axioms GLC1.ProjectiveLine.RegularDR.logarithm_ne
+#print axioms GLC1.ProjectiveLine.Linearized.Variations
+#print axioms GLC1.ProjectiveLine.Linearized.gauge
+#print axioms GLC1.ProjectiveLine.Linearized.defect
+#print axioms GLC1.ProjectiveLine.Linearized.gauge_apply
+#print axioms GLC1.ProjectiveLine.Linearized.horizontal
+#print axioms GLC1.ProjectiveLine.Linearized.defect_gauge
+#print axioms GLC1.ProjectiveLine.Linearized.frame_invariant
+#print axioms GLC1.ProjectiveLine.Linearized.constant_gauge
+#print axioms GLC1.ProjectiveLine.Linearized.presentation
+#print axioms GLC1.ProjectiveLine.Linearized.reorder
+#print axioms GLC1.ProjectiveLine.Linearized.reorder_apply
+#print axioms GLC1.ProjectiveLine.Linearized.toTotal
+#print axioms GLC1.ProjectiveLine.Linearized.frameUnit
+#print axioms GLC1.ProjectiveLine.Linearized.infinitesimal
+#print axioms GLC1.ProjectiveLine.Linearized.frame_product
+#print axioms GLC1.ProjectiveLine.Linearized.horizontal_iff
+#print axioms GLC1.ProjectiveLine.Linearized.chart_change
+#print axioms GLC1.ProjectiveLine.Linearized.transition_change
+#print axioms GLC1.ProjectiveLine.Linearized.transition_horizontal
+#print axioms GLC1.ProjectiveLine.Linearized.stabilizer
+#print axioms GLC1.ProjectiveLine.Linearized.gauge_exact
+#print axioms GLC1.ProjectiveLine.Linearized.obstruction
+#print axioms GLC1.ProjectiveLine.Linearized.dlog_not_boundary
+#print axioms GLC1.ProjectiveLine.Linearized.extend
+#print axioms GLC1.ProjectiveLine.Linearized.raw
+#print axioms GLC1.ProjectiveLine.Linearized.tangent
+#print axioms GLC1.ProjectiveLine.Linearized.d_gauge
+#print axioms GLC1.ProjectiveLine.Linearized.d_defect
+#print axioms GLC1.ProjectiveLine.Linearized.comparison
+#print axioms GLC1.ProjectiveLine.Linearized.on_gauge
+#print axioms GLC1.ProjectiveLine.Linearized.on_variations
+#print axioms GLC1.ProjectiveLine.Linearized.on_defect
+#print axioms GLC1.ProjectiveLine.Linearized.negative_dX
+#print axioms GLC1.ProjectiveLine.Linearized.modules
+#print axioms GLC1.ProjectiveLine.Linearized.withIdeal
+#print axioms GLC1.ProjectiveLine.Linearized.tensorComparison
+#print axioms GLC1.ProjectiveLine.Linearized.line
+#print axioms GLC1.ProjectiveLine.Linearized.withLine
+#print axioms GLC1.ProjectiveLine.Linearized.lineIso
+#print axioms GLC1.ProjectiveLine.Linearized.forgetModules
+#print axioms GLC1.ProjectiveLine.Linearized.forgetComplex
+#print axioms GLC1.ProjectiveLine.Linearized.signedAb
+#print axioms GLC1.ProjectiveLine.Linearized.shiftComparison
+#print axioms GLC1.ProjectiveLine.Linearized.gauge_sign
+#print axioms GLC1.ProjectiveLine.Linearized.variation_sign
+#print axioms GLC1.ProjectiveLine.Linearized.residue_sign
+#print axioms GLC1.ProjectiveLine.Linearized.shiftedGroup
+#print axioms GLC1.ProjectiveLine.Linearized.unshiftCycle
+#print axioms GLC1.ProjectiveLine.Linearized.unshiftCycle_i
+#print axioms GLC1.ProjectiveLine.Linearized.unshiftCycle_class
+#print axioms GLC1.ProjectiveLine.Linearized.representative
+#print axioms GLC1.ProjectiveLine.Linearized.representative_i
+#print axioms GLC1.ProjectiveLine.Linearized.representative_class
+#print axioms GLC1.ProjectiveLine.Linearized.line_value
+#print axioms GLC1.ProjectiveLine.Linearized.line_off
+#print axioms GLC1.ProjectiveLine.Linearized.probe
+#print axioms GLC1.ProjectiveLine.Linearized.probeChain
+#print axioms GLC1.ProjectiveLine.Linearized.firstCycle
+#print axioms GLC1.ProjectiveLine.Linearized.firstCycle_value
+#print axioms GLC1.ProjectiveLine.Linearized.pointwise
+#print axioms GLC1.ProjectiveLine.Linearized.pointwiseUniversal
+#print axioms GLC1.ProjectiveLine.Linearized.probePoint
+#print axioms GLC1.ProjectiveLine.Linearized.probeGroup
+#print axioms GLC1.ProjectiveLine.Linearized.probe_other
+#print axioms GLC1.ProjectiveLine.Linearized.evaluateGauge
+#print axioms GLC1.ProjectiveLine.Linearized.readResidue
+#print axioms GLC1.ProjectiveLine.Linearized.ordinary_H0
+#print axioms GLC1.ProjectiveLine.Linearized.probe_cycle
+#print axioms GLC1.ProjectiveLine.Linearized.automorphismCycle
+#print axioms GLC1.ProjectiveLine.Linearized.automorphismClass
+#print axioms GLC1.ProjectiveLine.Linearized.automorphism_read
+#print axioms GLC1.ProjectiveLine.Linearized.automorphism_ne
+#print axioms GLC1.ProjectiveLine.Linearized.logarithmicCycle
+#print axioms GLC1.ProjectiveLine.Linearized.logarithmicClass
+#print axioms GLC1.ProjectiveLine.Linearized.logarithmic_image
+#print axioms GLC1.ProjectiveLine.Linearized.logarithmic_read
+#print axioms GLC1.ProjectiveLine.Linearized.logarithmic_ne
+#print axioms GLC1.ProjectiveLine.Linearized.ordinary_gauge
+#print axioms GLC1.ProjectiveLine.Linearized.shifted_log
 #print axioms GLC1.ProjectiveLine.RegularDR.restrict_pair
 #print axioms GLC1.ProjectiveLine.RegularDR.chartValues
 #print axioms GLC1.ProjectiveLine.RegularDR.unit_pair
@@ -3568,6 +3657,34 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.KUniversal.epsilonX
 #print axioms GLC1.ProjectiveLine.KUniversal.eps_detected
 #print axioms GLC1.ProjectiveLine.KUniversal.rational_test
+#print axioms GLC1.ProjectiveLine.KLine.act
+#print axioms GLC1.ProjectiveLine.KLine.symbol
+#print axioms GLC1.ProjectiveLine.KLine.readEquiv
+#print axioms GLC1.ProjectiveLine.KLine.local_pair
+#print axioms GLC1.ProjectiveLine.KLine.Law
+#print axioms GLC1.ProjectiveLine.KLine.Connection
+#print axioms GLC1.ProjectiveLine.KLine.act_res
+#print axioms GLC1.ProjectiveLine.KLine.symbol_res
+#print axioms GLC1.ProjectiveLine.KLine.signed_connection
+#print axioms GLC1.ProjectiveLine.KLine.reframe
+#print axioms GLC1.ProjectiveLine.KLine.intrinsic_iff
+#print axioms GLC1.ProjectiveLine.KLine.post
+#print axioms GLC1.ProjectiveLine.KLine.post_tensor
+#print axioms GLC1.ProjectiveLine.KLine.recover
+#print axioms GLC1.ProjectiveLine.KLine.move
+#print axioms GLC1.ProjectiveLine.KLine.undo
+#print axioms GLC1.ProjectiveLine.KLine.change_target
+#print axioms GLC1.ProjectiveLine.KLine.transportEquiv
+#print axioms GLC1.ProjectiveLine.KLine.horizontal_iff
+#print axioms GLC1.ProjectiveLine.KLine.intrinsic_connection
+#print axioms GLC1.ProjectiveLine.KLine.gauge
+#print axioms GLC1.ProjectiveLine.KLine.tensor_square
+#print axioms GLC1.ProjectiveLine.KLine.tensor_unique
+#print axioms GLC1.ProjectiveLine.KLine.chart_target
+#print axioms GLC1.ProjectiveLine.KLine.compare
+#print axioms GLC1.ProjectiveLine.KLine.realize_intrinsic
+#print axioms GLC1.ProjectiveLine.KLine.mixed_gauge
+#print axioms GLC1.ProjectiveLine.KLine.transported_eps
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -16221,6 +16338,40 @@ example : (RegularDR.residue ℚ).hom (RegularDR.classOf ℚ ((3 : ℚ) • DeRh
   rw [RegularDR.residue_class, map_smul, DeRham.residue_dlog, smul_eq_mul, mul_one]
 end ProjectiveZeroSmoke
 
+noncomputable section ProjectiveDeformSmoke
+open GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.Linearized
+attribute [local instance] HasDerivedCategory.standard
+
+example :
+    Cech.overlapCoordinate ℚ (((tangent ℚ).d 0 1).hom
+      (0,(Cech.overlapCoordinate ℚ).symm (LaurentPolynomial.T 1))) = -1 :=
+  negative_dX ℚ
+
+example (g : DeRham.Pairs ℚ) (s : Variations ℚ) :
+    defect ℚ (s + gauge ℚ g) = defect ℚ s ∧ defect ℚ s ≠ DeRham.dlog ℚ :=
+  ⟨frame_invariant ℚ s g, dlog_not_boundary ℚ s⟩
+
+example : DerivedCategory.Q.obj ((forgetComplex ℚ).obj (tangent ℚ)) ≅
+    (RegularDR.signedCocone ℚ).pt⟦(1 : ℤ)⟧ :=
+  pointwiseUniversal ℚ (RegularDR.signedColimit ℚ)
+
+example :
+    (automorphismClass ℚ 0 : (probe ℚ 0).homology (-1)) ≠ 0 ∧
+    (evaluateGauge ℚ 0).hom (automorphismClass ℚ 0) = (1 : ℚ) ∧
+    CategoryTheory.Limits.IsZero ((probe ℚ 0).homology 0) :=
+  ⟨automorphism_ne ℚ 0, automorphism_read ℚ 0, ordinary_H0 ℚ⟩
+
+example :
+    (logarithmicClass ℚ (-1) : (probe ℚ (-1)).homology 0) ≠ 0 ∧
+    (readResidue ℚ (-1)).hom (logarithmicClass ℚ (-1)) = (1 : ℚ) ∧
+    (automorphismClass ℚ (-1) : (probe ℚ (-1)).homology (-2)) ≠ 0 :=
+  ⟨logarithmic_ne ℚ (-1), logarithmic_read ℚ (-1), automorphism_ne ℚ (-1)⟩
+example : (probeChain ℚ (-1)).hom.f 0
+    ((probe ℚ (-1)).iCycles 0 (logarithmicCycle ℚ (-1))) = DeRham.dlog ℚ :=
+  shifted_log ℚ
+end ProjectiveDeformSmoke
+
 noncomputable section ProjectiveCupSmoke
 open GLC1.ProjectiveLine
 attribute [local instance] HasDerivedCategory.standard
@@ -16481,6 +16632,32 @@ example :
         ((KUniversal.differential ℚ).app (originChart ℚ) (epsilonX ℚ)) ≠ 0 :=
   KUniversal.rational_test
 end ProjectiveKUnivSmoke
+
+noncomputable section ProjectiveKLineSmoke
+open CategoryTheory Opposite AlgebraicGeometry
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Effective GLC1.ProjectiveLine.InfLine
+open GLC1.ProjectiveLine.KUniversal
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 180000
+
+example :
+    KLine.Connection (KUniversal.differential ℚ) (DualForms.connectionK (mixed ℚ)) :=
+  KLine.intrinsic_connection (mixed ℚ)
+
+example :
+    (extractedTransition (Effective.chartIso ℚ (lineUnit (mixed ℚ)))).val.snd (1 : ℤ) = 1 ∧
+    DualForms.connectionK (mixed ℚ) ≫ forgetMap ((DualForms.comparison (mixed ℚ)).inv ≫
+      onForms (InfLine.undo ℚ) ≫ (DualForms.comparison (trivial ℚ .geometric true)).hom) =
+      forgetMap (onLine (InfLine.undo ℚ)) ≫ DualForms.connectionK (trivial ℚ .geometric true) :=
+  KLine.mixed_gauge
+
+example :
+    KLine.act ((KLine.transportEquiv (sectionsLine (KUniversal.base ℚ))
+      (DualForms.comparison (KUniversal.base ℚ)))
+      ⟨nabla (KUniversal.base ℚ), KLine.signed_connection (KUniversal.base ℚ)⟩).val (originChart ℚ)
+      (epsilonX ℚ • unitSection ℚ (originChart ℚ)) ≠ 0 :=
+  KLine.transported_eps
+end ProjectiveKLineSmoke
 
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
@@ -26628,6 +26805,85 @@ expected = {
     "GLC1.ProjectiveLine.RegularDR.logarithm",
     "GLC1.ProjectiveLine.RegularDR.residue_logarithm",
     "GLC1.ProjectiveLine.RegularDR.logarithm_ne",
+    "GLC1.ProjectiveLine.Linearized.Variations",
+    "GLC1.ProjectiveLine.Linearized.gauge",
+    "GLC1.ProjectiveLine.Linearized.defect",
+    "GLC1.ProjectiveLine.Linearized.gauge_apply",
+    "GLC1.ProjectiveLine.Linearized.horizontal",
+    "GLC1.ProjectiveLine.Linearized.defect_gauge",
+    "GLC1.ProjectiveLine.Linearized.frame_invariant",
+    "GLC1.ProjectiveLine.Linearized.constant_gauge",
+    "GLC1.ProjectiveLine.Linearized.presentation",
+    "GLC1.ProjectiveLine.Linearized.reorder",
+    "GLC1.ProjectiveLine.Linearized.reorder_apply",
+    "GLC1.ProjectiveLine.Linearized.toTotal",
+    "GLC1.ProjectiveLine.Linearized.frameUnit",
+    "GLC1.ProjectiveLine.Linearized.infinitesimal",
+    "GLC1.ProjectiveLine.Linearized.frame_product",
+    "GLC1.ProjectiveLine.Linearized.horizontal_iff",
+    "GLC1.ProjectiveLine.Linearized.chart_change",
+    "GLC1.ProjectiveLine.Linearized.transition_change",
+    "GLC1.ProjectiveLine.Linearized.transition_horizontal",
+    "GLC1.ProjectiveLine.Linearized.stabilizer",
+    "GLC1.ProjectiveLine.Linearized.gauge_exact",
+    "GLC1.ProjectiveLine.Linearized.obstruction",
+    "GLC1.ProjectiveLine.Linearized.dlog_not_boundary",
+    "GLC1.ProjectiveLine.Linearized.extend",
+    "GLC1.ProjectiveLine.Linearized.raw",
+    "GLC1.ProjectiveLine.Linearized.tangent",
+    "GLC1.ProjectiveLine.Linearized.d_gauge",
+    "GLC1.ProjectiveLine.Linearized.d_defect",
+    "GLC1.ProjectiveLine.Linearized.comparison",
+    "GLC1.ProjectiveLine.Linearized.on_gauge",
+    "GLC1.ProjectiveLine.Linearized.on_variations",
+    "GLC1.ProjectiveLine.Linearized.on_defect",
+    "GLC1.ProjectiveLine.Linearized.negative_dX",
+    "GLC1.ProjectiveLine.Linearized.modules",
+    "GLC1.ProjectiveLine.Linearized.withIdeal",
+    "GLC1.ProjectiveLine.Linearized.tensorComparison",
+    "GLC1.ProjectiveLine.Linearized.line",
+    "GLC1.ProjectiveLine.Linearized.withLine",
+    "GLC1.ProjectiveLine.Linearized.lineIso",
+    "GLC1.ProjectiveLine.Linearized.forgetModules",
+    "GLC1.ProjectiveLine.Linearized.forgetComplex",
+    "GLC1.ProjectiveLine.Linearized.signedAb",
+    "GLC1.ProjectiveLine.Linearized.shiftComparison",
+    "GLC1.ProjectiveLine.Linearized.gauge_sign",
+    "GLC1.ProjectiveLine.Linearized.variation_sign",
+    "GLC1.ProjectiveLine.Linearized.residue_sign",
+    "GLC1.ProjectiveLine.Linearized.shiftedGroup",
+    "GLC1.ProjectiveLine.Linearized.unshiftCycle",
+    "GLC1.ProjectiveLine.Linearized.unshiftCycle_i",
+    "GLC1.ProjectiveLine.Linearized.unshiftCycle_class",
+    "GLC1.ProjectiveLine.Linearized.representative",
+    "GLC1.ProjectiveLine.Linearized.representative_i",
+    "GLC1.ProjectiveLine.Linearized.representative_class",
+    "GLC1.ProjectiveLine.Linearized.line_value",
+    "GLC1.ProjectiveLine.Linearized.line_off",
+    "GLC1.ProjectiveLine.Linearized.probe",
+    "GLC1.ProjectiveLine.Linearized.probeChain",
+    "GLC1.ProjectiveLine.Linearized.firstCycle",
+    "GLC1.ProjectiveLine.Linearized.firstCycle_value",
+    "GLC1.ProjectiveLine.Linearized.pointwise",
+    "GLC1.ProjectiveLine.Linearized.pointwiseUniversal",
+    "GLC1.ProjectiveLine.Linearized.probePoint",
+    "GLC1.ProjectiveLine.Linearized.probeGroup",
+    "GLC1.ProjectiveLine.Linearized.probe_other",
+    "GLC1.ProjectiveLine.Linearized.evaluateGauge",
+    "GLC1.ProjectiveLine.Linearized.readResidue",
+    "GLC1.ProjectiveLine.Linearized.ordinary_H0",
+    "GLC1.ProjectiveLine.Linearized.probe_cycle",
+    "GLC1.ProjectiveLine.Linearized.automorphismCycle",
+    "GLC1.ProjectiveLine.Linearized.automorphismClass",
+    "GLC1.ProjectiveLine.Linearized.automorphism_read",
+    "GLC1.ProjectiveLine.Linearized.automorphism_ne",
+    "GLC1.ProjectiveLine.Linearized.logarithmicCycle",
+    "GLC1.ProjectiveLine.Linearized.logarithmicClass",
+    "GLC1.ProjectiveLine.Linearized.logarithmic_image",
+    "GLC1.ProjectiveLine.Linearized.logarithmic_read",
+    "GLC1.ProjectiveLine.Linearized.logarithmic_ne",
+    "GLC1.ProjectiveLine.Linearized.ordinary_gauge",
+    "GLC1.ProjectiveLine.Linearized.shifted_log",
     "GLC1.ProjectiveLine.RegularDR.restrict_pair",
     "GLC1.ProjectiveLine.RegularDR.chartValues",
     "GLC1.ProjectiveLine.RegularDR.unit_pair",
@@ -27740,6 +27996,34 @@ expected = {
     "GLC1.ProjectiveLine.KUniversal.epsilonX",
     "GLC1.ProjectiveLine.KUniversal.eps_detected",
     "GLC1.ProjectiveLine.KUniversal.rational_test",
+    "GLC1.ProjectiveLine.KLine.act",
+    "GLC1.ProjectiveLine.KLine.symbol",
+    "GLC1.ProjectiveLine.KLine.readEquiv",
+    "GLC1.ProjectiveLine.KLine.local_pair",
+    "GLC1.ProjectiveLine.KLine.Law",
+    "GLC1.ProjectiveLine.KLine.Connection",
+    "GLC1.ProjectiveLine.KLine.act_res",
+    "GLC1.ProjectiveLine.KLine.symbol_res",
+    "GLC1.ProjectiveLine.KLine.signed_connection",
+    "GLC1.ProjectiveLine.KLine.reframe",
+    "GLC1.ProjectiveLine.KLine.intrinsic_iff",
+    "GLC1.ProjectiveLine.KLine.post",
+    "GLC1.ProjectiveLine.KLine.post_tensor",
+    "GLC1.ProjectiveLine.KLine.recover",
+    "GLC1.ProjectiveLine.KLine.move",
+    "GLC1.ProjectiveLine.KLine.undo",
+    "GLC1.ProjectiveLine.KLine.change_target",
+    "GLC1.ProjectiveLine.KLine.transportEquiv",
+    "GLC1.ProjectiveLine.KLine.horizontal_iff",
+    "GLC1.ProjectiveLine.KLine.intrinsic_connection",
+    "GLC1.ProjectiveLine.KLine.gauge",
+    "GLC1.ProjectiveLine.KLine.tensor_square",
+    "GLC1.ProjectiveLine.KLine.tensor_unique",
+    "GLC1.ProjectiveLine.KLine.chart_target",
+    "GLC1.ProjectiveLine.KLine.compare",
+    "GLC1.ProjectiveLine.KLine.realize_intrinsic",
+    "GLC1.ProjectiveLine.KLine.mixed_gauge",
+    "GLC1.ProjectiveLine.KLine.transported_eps",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",

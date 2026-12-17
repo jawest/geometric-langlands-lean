@@ -2632,6 +2632,40 @@ This computation concerns the specified complex on this model. It
 provides neither a general unbounded derived functor nor a comparison
 with the tangent complex of a moduli stack.
 
+### Infinitesimal rank-one deformations on the two charts
+
+For the trivial line with its trivial connection, take frames related
+by e₀ = (1 + εu)e∞. Over a field k, the [dual-number equations](GLCProjectiveDeformFrames.lean)
+give the [linear maps](GLCProjectiveDeformGauge.lean) in degrees −1, 0, 1
+
+    g ↦ (dg, δg)                  (α, u) ↦ δα − du.
+
+Here α is a pair of connection perturbations in the dX and −dY frames.
+The two differences have twists 0 and −2 respectively. The gauges include
+constants. [Exactness](GLCProjectiveDeformExact.lean) identifies all
+stabilizers with constants and every horizontal ordinary variation with
+a change of frame. The remaining equation has obstruction given by residue.
+
+The [chain isomorphism](GLCProjectiveDeformWindow.lean) to the signed
+Čech complex shifted by [1] is the identity at both ends and sends
+(α, u) to (−u, −α). In particular u = X alone has defect −dX.
+[Forgetting scalars](GLCProjectiveDeformShift.lean) and localizing gives
+the [comparison](GLCProjectiveDeformPoint.lean) with the shift of the
+pointwise right-derived value above.
+
+The [cochain tensor product](GLCProjectiveDeformTensor.lean) allows an
+arbitrary coefficient complex I in the first factor, viewed as the
+underlying complex of a square-zero ideal. Only the linear part is used.
+For a [line in degree m](GLCProjectiveDeformProbe.lean), the shift is
+[1−m]. [Lifting cycles](GLCProjectiveDeformCycles.lean) identifies
+the [classes](GLCProjectiveDeformClasses.lean) of the diagonal gauge 1
+in degree m−1 and dX/X in degree m+1. At m = 0, H⁰ vanishes. At m = −1,
+H⁰ is detected by residue and the constant gauge lies in degree −2.
+
+This is the linearized two-chart model at the specified connection.
+Identifying the tangent of a derived moduli stack and computing stack
+cohomology are separate questions.
+
 ### Signed cup product on the two-chart representative
 
 [The product](GLCProjectiveCupProduct.lean) uses the ordered charts
@@ -2794,6 +2828,25 @@ Over ℚ the [factorization to the signed form sheaf](GLCProjectiveKUnivExample.
 detects ε dX on the zero chart. This universal property is specific to the
 two-chart model and the indicated K-actions. It supplies no general
 scheme differentials API or derived tangent comparison.
+
+### Intrinsic relative connections on the framed thickening
+
+The [framed reconstruction](RANK-ONE-PRESENTED-COMPARISON.md) now has
+an [intrinsic version](GLCProjectiveKLineRealize.lean). On each chart
+subopen the [Leibniz symbol](GLCProjectiveKLineSymbol.lean) pairs the
+signed scalar differential with a line section. Its coefficient uses
+the signed frame at infinity. These pairings [glue](GLCProjectiveKLineTensor.lean)
+and represent the sheaf tensor product against arbitrary module sheaves.
+Changing the scalar frame identifies the pairing with one for the
+universal relative differential. [Transport](GLCProjectiveKLineTransport.lean)
+in either direction preserves the horizontal equation. The form map in
+that equation is [forced](GLCProjectiveKLineMaps.lean) by the line map.
+
+The two free frames on each of the source and form target, normalized
+reduction, overlap compatibility and the chart formulas for the given
+additive operator are still inputs. Neither a global horizontal comparison
+nor a tensor presentation of the target is required. The [rational tests](GLCProjectiveKLineExample.lean)
+use the mixed gauge and the nonzero ε dX on the zero chart.
 
 ### Nilpotent Laurent transitions and the regular connection obstruction
 

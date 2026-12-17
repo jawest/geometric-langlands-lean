@@ -28,7 +28,7 @@ from the actual sheaf.
 
 The chart freeness and reduction data are assumptions here; this is
 not a classification of arbitrary geometric line connections without
-chosen chart frames. The coefficientwise signed differential interface
-is used as presented. The identification with intrinsic relative
-Kähler differentials is separate, as are any global stack, derived
-moduli, or geometric Langlands comparisons.
+chosen chart frames. The [intrinsic comparison](GLCProjectiveKLineRealize.lean)
+transports this result to the universal relative Kähler line on this
+scheme. General stack, derived moduli and geometric Langlands comparisons
+remain separate questions.
