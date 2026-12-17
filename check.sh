@@ -563,6 +563,7 @@ import GLCProjectiveEffectiveGauge
 import GLCProjectiveEffectiveHorizontal
 import GLCProjectiveEffectiveRead
 import GLCProjectiveEffectiveExample
+import GLCProjectiveEffectiveInverse
 import GLCProjectiveNilOrder
 import GLCProjectiveNilStep
 import GLCProjectiveNilFactor
@@ -3283,6 +3284,41 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Effective.undo_frame
 #print axioms GLC1.ProjectiveLine.Effective.read_mixed
 #print axioms GLC1.ProjectiveLine.Effective.rational_transition
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.patches
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.leg
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.leg_bij
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.commonFrame
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.common_transpose
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.comparison
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.comparison_proj
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.comparisonIso
+#print axioms GLC1.ProjectiveLine.Effective.ReverseDescent.comparison_restrict
+#print axioms GLC1.ProjectiveLine.Effective.dualChartLine
+#print axioms GLC1.ProjectiveLine.Effective.frameLeg
+#print axioms GLC1.ProjectiveLine.Effective.framedCommon
+#print axioms GLC1.ProjectiveLine.Effective.compareFrames
+#print axioms GLC1.ProjectiveLine.Effective.compareFrames_proj
+#print axioms GLC1.ProjectiveLine.Effective.compareFramesIso
+#print axioms GLC1.ProjectiveLine.Effective.compareFrames_restrict
+#print axioms GLC1.ProjectiveLine.Effective.scale_injective
+#print axioms GLC1.ProjectiveLine.Effective.freeLine_scale
+#print axioms GLC1.ProjectiveLine.Effective.freeLine_unit
+#print axioms GLC1.ProjectiveLine.Effective.edgeIso_scale
+#print axioms GLC1.ProjectiveLine.Effective.dualOverlapLine
+#print axioms GLC1.ProjectiveLine.Effective.normalizedWeights
+#print axioms GLC1.ProjectiveLine.Effective.overlapChange
+#print axioms GLC1.ProjectiveLine.Effective.extractedTransition
+#print axioms GLC1.ProjectiveLine.Effective.extractedTransition_hom
+#print axioms GLC1.ProjectiveLine.Effective.extracted_agrees
+#print axioms GLC1.ProjectiveLine.Effective.normalizedCommon_zero
+#print axioms GLC1.ProjectiveLine.Effective.extracted_eq
+#print axioms GLC1.ProjectiveLine.Effective.reconstructLine
+#print axioms GLC1.ProjectiveLine.Effective.reconstructLine_chart
+#print axioms GLC1.ProjectiveLine.Effective.compare_horizontal
+#print axioms GLC1.ProjectiveLine.Effective.signedWeights
+#print axioms GLC1.ProjectiveLine.Effective.realize_presented
+#print axioms GLC1.ProjectiveLine.Effective.reread_transition
+#print axioms GLC1.ProjectiveLine.Effective.rational_reread
 #print axioms GLC1.ProjectiveLine.NilGauge.Small
 #print axioms GLC1.ProjectiveLine.NilGauge.Small.weaken
 #print axioms GLC1.ProjectiveLine.NilGauge.small_zero
@@ -15788,6 +15824,13 @@ example :
       (baseSection (k := ℚ)) =
       numerator (ModuleCat.of (DualNumber (LaurentPolynomial ℚ)) (DualNumber (LaurentPolynomial ℚ)))
         ⊤ (step (T 1 - T (-1))).val ∧ atOrigin ℚ (undo ℚ).val = 1 := rational_transition
+
+open GLC1.ProjectiveLine.Effective in
+example :
+    (extractedTransition (GLC1.ProjectiveLine.Effective.chartIso ℚ
+      (lineUnit (GLC1.ProjectiveLine.InfLine.mixed ℚ)))).val.snd (1 : ℤ) = 1 :=
+  rational_reread
+
 end ProjectiveEffectiveSmoke
 
 noncomputable section ProjectiveNilSmoke
@@ -26642,6 +26685,41 @@ expected = {
     "GLC1.ProjectiveLine.Effective.undo_frame",
     "GLC1.ProjectiveLine.Effective.read_mixed",
     "GLC1.ProjectiveLine.Effective.rational_transition",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.patches",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.leg",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.leg_bij",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.commonFrame",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.common_transpose",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.comparison",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.comparison_proj",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.comparisonIso",
+    "GLC1.ProjectiveLine.Effective.ReverseDescent.comparison_restrict",
+    "GLC1.ProjectiveLine.Effective.dualChartLine",
+    "GLC1.ProjectiveLine.Effective.frameLeg",
+    "GLC1.ProjectiveLine.Effective.framedCommon",
+    "GLC1.ProjectiveLine.Effective.compareFrames",
+    "GLC1.ProjectiveLine.Effective.compareFrames_proj",
+    "GLC1.ProjectiveLine.Effective.compareFramesIso",
+    "GLC1.ProjectiveLine.Effective.compareFrames_restrict",
+    "GLC1.ProjectiveLine.Effective.scale_injective",
+    "GLC1.ProjectiveLine.Effective.freeLine_scale",
+    "GLC1.ProjectiveLine.Effective.freeLine_unit",
+    "GLC1.ProjectiveLine.Effective.edgeIso_scale",
+    "GLC1.ProjectiveLine.Effective.dualOverlapLine",
+    "GLC1.ProjectiveLine.Effective.normalizedWeights",
+    "GLC1.ProjectiveLine.Effective.overlapChange",
+    "GLC1.ProjectiveLine.Effective.extractedTransition",
+    "GLC1.ProjectiveLine.Effective.extractedTransition_hom",
+    "GLC1.ProjectiveLine.Effective.extracted_agrees",
+    "GLC1.ProjectiveLine.Effective.normalizedCommon_zero",
+    "GLC1.ProjectiveLine.Effective.extracted_eq",
+    "GLC1.ProjectiveLine.Effective.reconstructLine",
+    "GLC1.ProjectiveLine.Effective.reconstructLine_chart",
+    "GLC1.ProjectiveLine.Effective.compare_horizontal",
+    "GLC1.ProjectiveLine.Effective.signedWeights",
+    "GLC1.ProjectiveLine.Effective.realize_presented",
+    "GLC1.ProjectiveLine.Effective.reread_transition",
+    "GLC1.ProjectiveLine.Effective.rational_reread",
     "GLC1.ProjectiveLine.NilGauge.Small",
     "GLC1.ProjectiveLine.NilGauge.Small.weaken",
     "GLC1.ProjectiveLine.NilGauge.small_zero",
