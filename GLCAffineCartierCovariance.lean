@@ -37,9 +37,9 @@ section
 variable (M : ModuleCat.{u} R) (D : SectionOp (tilde M))
   {G : (Spec (CommRingCat.of R)).Modules} (E : SectionOp G) (a : tilde M ⟶ G)
 
-private theorem commute_res {U V : (A).Opens} (i : V ⟶ U) (s : Sec (tilde M) U)
-    (h : a.val.app (op U) (D.app U s) = E.app U (a.val.app (op U) s)) :
-    a.val.app (op V) (D.app V ((tilde M).val.map i.op s)) =
+private theorem commute_res (b : tilde M ⟶ G) {U V : (A).Opens} (i : V ⟶ U) (s : Sec (tilde M) U)
+    (h : b.val.app (op U) (D.app U s) = E.app U (a.val.app (op U) s)) :
+    b.val.app (op V) (D.app V ((tilde M).val.map i.op s)) =
       E.app V (a.val.app (op V) ((tilde M).val.map i.op s)) := by
   rw [D.res, PresheafOfModules.naturality_apply, h,
     PresheafOfModules.naturality_apply, E.res]
@@ -54,16 +54,17 @@ private theorem fraction_smul (U : (A).Opens) (m : M) (d : R)
   rw [algebraMap_smul, LocalizedModule.smul'_mk, LocalizedModule.mk_eq]
   exact ⟨1, by simp⟩
 
-theorem numerator_test (hD : Powers p D) (hE : Powers p E)
-    (h : ∀ m, a.val.app (op ⊤) (D.app ⊤ (numerator M ⊤ m)) =
+/-- The source and target restriction maps may use different frames. -/
+theorem numerator_square (b : tilde M ⟶ G) (hD : Powers p D) (hE : Powers p E)
+    (h : ∀ m, b.val.app (op ⊤) (D.app ⊤ (numerator M ⊤ m)) =
       E.app ⊤ (a.val.app (op ⊤) (numerator M ⊤ m))) :
-    Horizontal D E a := by
+    ∀ U (x : Sec (tilde M) U), b.val.app (op U) (D.app U x) = E.app U (a.val.app (op U) x) := by
   intro U x
   choose V hv i m d hd hs using fun q : U => Tilde.exists_const M U x q.1 q.2
   have hc : U ≤ iSup V := fun q hq => Opens.mem_iSup.mpr ⟨⟨q, hq⟩, hv ⟨q, hq⟩⟩
   refine TopCat.Sheaf.eq_of_locally_eq' ((SheafOfModules.toSheaf _).obj G)
     V U i hc _ _ (fun q => ?_)
-  change G.val.map (i q).op (a.val.app (op U) (D.app U x)) =
+  change G.val.map (i q).op (b.val.app (op U) (D.app U x)) =
     G.val.map (i q).op (E.app U (a.val.app (op U) x))
   rw [← PresheafOfModules.naturality_apply, ← D.res, ← E.res,
     ← PresheafOfModules.naturality_apply]
@@ -85,12 +86,18 @@ theorem numerator_test (hD : Powers p D) (hE : Powers p E)
       LocalizedModule.mkLinearMap t.1.asIdeal.primeCompl M (m q) =
       LocalizedModule.mkLinearMap t.1.asIdeal.primeCompl M _
     rw [algebraMap_smul, map_smul]
-  have lin (z : Sec (tilde M) (V q)) :
+  have lin (a : tilde M ⟶ G) (z : Sec (tilde M) (V q)) :
       a.val.app (op (V q)) (StructureSheaf.toOpen R (V q) (d q ^ p) • z) =
       StructureSheaf.toOpen R (V q) (d q ^ p) • a.val.app (op (V q)) z :=
     (a.val.app (op (V q))).hom.map_smul _ z
-  rw [← lin, ← hD (V q), ← hE (V q), ← lin, hz]
-  exact commute_res M D E a (homOfLE (le_top : V q ≤ ⊤)) _ (h _)
+  rw [← lin b, ← hD (V q), ← hE (V q), ← lin a, hz]
+  exact commute_res M D E a b (homOfLE (le_top : V q ≤ ⊤)) _ (h _)
+
+theorem numerator_test (hD : Powers p D) (hE : Powers p E)
+    (h : ∀ m, a.val.app (op ⊤) (D.app ⊤ (numerator M ⊤ m)) =
+      E.app ⊤ (a.val.app (op ⊤) (numerator M ⊤ m))) :
+    Horizontal D E a :=
+  numerator_square M D E a a hD hE h
 
 end
 

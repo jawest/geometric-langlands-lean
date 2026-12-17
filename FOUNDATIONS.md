@@ -1621,6 +1621,88 @@ These are Čech–de Rham groups for this cover. A comparison with derived
 algebraic de Rham cohomology would require a scheme-level de Rham complex
 and a proof that this cover computes its hypercohomology.
 
+### Cartier on the two-term complex of the trivial connection
+
+For a field k of characteristic p > 0, [restrict scalars](GLCProjectiveCartierPush.lean)
+along Y ↦ Xᵖ, fixing k. The [affine calculation](GLCProjectiveCartierAffine.lean)
+identifies the kernel and cokernel of the resulting k[Y]-linear
+differential with free lines. In degree one the coefficient at n is
+the old coefficient at p(n+1)−1. Inverse Cartier represents f(Y) dY
+by f(Xᵖ) X^(p−1) dX. Ordinary differential pullback would kill dY.
+
+In the [Laurent frame](GLCProjectiveCartierLaurent.lean) dX/X the
+operator multiplies mode m by m. The [chain homotopy](GLCProjectiveCartierSplit.lean)
+divides by m outside pℤ and vanishes on pℤ. This contracts the p−1
+nonzero residue classes of modes. [Inversion](GLCProjectiveCartierModes.lean)
+negates this primitive in the reversed coordinate. With frames dX and
+−dY the overlap factor is X⁻². On [actual chart and overlap sections](GLCProjectiveCartierSections.lean)
+the inclusions, projections and homotopy commute with the corresponding
+Čech differences. Over F₃ the tests distinguish the exact X dX from
+the nonzero class of dX/X, which Cartier fixes with residue one.
+
+The [kernel and cokernel cones](GLCProjectiveCartierSheaf.lean) are
+universal for the associated module sheaves on the two charts and
+the overlap. For a ring map φ from R to S with R a principal ideal
+ring, the [numerator map](GLCProjectiveCartierDirect.lean) from the
+tilde of S as an R-module to the scheme direct image of the free line
+is an [isomorphism on every open](GLCProjectiveCartierDirectIso.lean).
+The proof [clears denominators](GLCProjectiveCartierClear.lean) on basic
+opens and works for the Laurent ring too. [Transport the universal
+cones](GLCProjectiveCartierDirectCones.lean) along this isomorphism.
+The [operator comparison](GLCProjectiveCartierDirectOp.lean) identifies
+the transported differential on every open with the operator computed
+on upstairs germs, for [both signed charts and the log frame](GLCProjectiveCartierDirectPower.lean).
+
+On the glued line, take the [pullback of the chart direct images](GLCProjectiveCartierDirectGlue.lean)
+over the common Laurent direct image. The [edge morphisms](GLCProjectiveCartierDirectEdge.lean)
+are specified by their action on numerators. In each chart functions
+restrict by the chart ring map, and [signed forms](GLCProjectiveCartierDirectData.lean)
+first acquire a factor of the local coordinate to pass to the dX/X frame.
+The [restriction squares](GLCProjectiveCartierDirectMap.lean) induce
+maps on these pullback sheaves. Both [chain homotopy identities](GLCProjectiveCartierDirectSplit.lean)
+and the [kernel and cokernel universal properties](GLCProjectiveCartierDirectResidue.lean)
+hold in module sheaves on the model. Over F₃ the direct-image map sends
+the pole to the unit numerator and takes −Y² dY to overlap coefficient X⁻¹.
+
+The [scheme endomorphism](GLCProjectiveCartierGlobalPower.lean) glues
+X ↦ Xᵖ and Y ↦ Yᵖ while fixing coefficients. The [source differential](GLCProjectiveCartierGlobalSections.lean)
+is defined on matching sections of the ordinary tilde sheaves on every open.
+Its components in the dX and −dY frames are the localized chart derivatives.
+The [overlap calculation](GLCProjectiveCartierGlobalDerivative.lean) checks
+their agreement in the dX/X frame, including on local fractions.
+
+The [ordinary direct image comparison](GLCProjectiveCartierGlobalGlue.lean)
+identifies both pushed terms with the pullbacks of the affine direct
+images. It respects both chart projections and uses the Laurent square
+on the overlap. [pushD_app](GLCProjectiveCartierGlobalMap.lean) identifies
+the linear differential on every open with the source differential on
+its inverse image. The [transported splitting](GLCProjectiveCartierGlobalSplit.lean)
+gives both chain homotopy identities and the kernel and cokernel universal
+properties for this ordinary direct image. The result concerns the signed
+two-chart model only. Derived direct image and comparison with a general
+smooth-scheme de Rham complex remain outside this calculation.
+
+### Rank of the coefficient-preserving power map
+
+For every p > 0, [the chart and overlap squares](GLCProjectiveCartierFreeCover.lean)
+are cartesian. The preimage of each target chart is the same chart,
+since the power map preserves D(X) and D(Y) under inverse image.
+The [monomial bases](GLCProjectiveCartierFreeBasis.lean) for restriction
+of scalars on the polynomial and Laurent rings both have rank p.
+They give [finiteness and flatness](GLCProjectiveCartierFreeFinite.lean)
+of the scheme morphism by locality on this target cover.
+
+[chartFree and overlapFree](GLCProjectiveCartierFreeSheaf.lean) identify
+the ordinary direct image of the structure sheaf on these opens with
+the associated modules of functions on Fin p. These exhibit local
+freeness directly. The pin has no bundled finite locally free scheme
+morphism predicate with prescribed rank. The [two restriction routes](GLCProjectiveCartierFreeTransition.lean)
+agree on the common Laurent open. The zero chart uses Xⁱ and the infinity
+chart uses Yⁱ = X⁻ⁱ. Both keep 1 fixed. For 0 < i < p the latter gives
+X^(p−i) times the inverse **target** coordinate, acting upstairs by X⁻ᵖ.
+Only the differential frame uses the sign in −dY. No assumption on
+the characteristic or perfection of the field is needed here.
+
 ### Logarithmic class of a twist
 
 `GLCProjectiveLineLogClass` evaluates the actual infinity-to-zero

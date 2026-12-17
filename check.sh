@@ -309,6 +309,38 @@ import GLCProjectiveLineFormGluing
 import GLCProjectiveLineDeRham
 import GLCProjectiveLineDeRhamGroups
 import GLCProjectiveLineLogClass
+import GLCProjectiveCartierLaurent
+import GLCProjectiveCartierSplit
+import GLCProjectiveCartierModes
+import GLCProjectiveCartierAffine
+import GLCProjectiveCartierPush
+import GLCProjectiveCartierSections
+import GLCProjectiveCartierSheaf
+import GLCProjectiveCartierDirect
+import GLCProjectiveCartierClear
+import GLCProjectiveCartierDirectIso
+import GLCProjectiveCartierDirectOp
+import GLCProjectiveCartierDirectCones
+import GLCProjectiveCartierDirectPower
+import GLCProjectiveCartierDirectEdge
+import GLCProjectiveCartierDirectGlue
+import GLCProjectiveCartierDirectMap
+import GLCProjectiveCartierDirectData
+import GLCProjectiveCartierDirectSplit
+import GLCProjectiveCartierDirectResidue
+import GLCProjectiveCartierGlobalPower
+import GLCProjectiveCartierGlobalSquare
+import GLCProjectiveCartierGlobalAffine
+import GLCProjectiveCartierGlobalGlue
+import GLCProjectiveCartierGlobalDerivative
+import GLCProjectiveCartierGlobalSections
+import GLCProjectiveCartierGlobalMap
+import GLCProjectiveCartierGlobalSplit
+import GLCProjectiveCartierFreeBasis
+import GLCProjectiveCartierFreeCover
+import GLCProjectiveCartierFreeFinite
+import GLCProjectiveCartierFreeSheaf
+import GLCProjectiveCartierFreeTransition
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -1122,6 +1154,265 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.LogClass.reframed_entry
 #print axioms GLC1.ProjectiveLine.LogClass.frame_boundary
 #print axioms GLC1.ProjectiveLine.LogClass.class_reframed
+#print axioms GLC1.ProjectiveLine.Cartier.logFrame
+#print axioms GLC1.ProjectiveLine.Cartier.euler
+#print axioms GLC1.ProjectiveLine.Cartier.euler_T
+#print axioms GLC1.ProjectiveLine.Cartier.euler_coeff
+#print axioms GLC1.ProjectiveLine.Cartier.stretch
+#print axioms GLC1.ProjectiveLine.Cartier.stretch_T
+#print axioms GLC1.ProjectiveLine.Cartier.stretch_chart
+#print axioms GLC1.ProjectiveLine.Cartier.selectP
+#print axioms GLC1.ProjectiveLine.Cartier.selectP_coeff
+#print axioms GLC1.ProjectiveLine.Cartier.select_stretch
+#print axioms GLC1.ProjectiveLine.Cartier.stretch_miss
+#print axioms GLC1.ProjectiveLine.Cartier.Split
+#print axioms GLC1.ProjectiveLine.Cartier.Split.zero
+#print axioms GLC1.ProjectiveLine.Cartier.Split.exact
+#print axioms GLC1.ProjectiveLine.Cartier.Split.one
+#print axioms GLC1.ProjectiveLine.Cartier.Split.one_mk
+#print axioms GLC1.ProjectiveLine.Cartier.Split.transport
+#print axioms GLC1.ProjectiveLine.Cartier.primitive
+#print axioms GLC1.ProjectiveLine.Cartier.primitive_coeff
+#print axioms GLC1.ProjectiveLine.Cartier.euler_stretch
+#print axioms GLC1.ProjectiveLine.Cartier.select_euler
+#print axioms GLC1.ProjectiveLine.Cartier.split_log
+#print axioms GLC1.ProjectiveLine.Cartier.logSplit
+#print axioms GLC1.ProjectiveLine.Cartier.select_mul
+#print axioms GLC1.ProjectiveLine.Cartier.primitive_mul
+#print axioms GLC1.ProjectiveLine.Cartier.euler_mul
+#print axioms GLC1.ProjectiveLine.Cartier.stretch_invert
+#print axioms GLC1.ProjectiveLine.Cartier.select_invert
+#print axioms GLC1.ProjectiveLine.Cartier.primitive_invert
+#print axioms GLC1.ProjectiveLine.Cartier.extract
+#print axioms GLC1.ProjectiveLine.Cartier.extract_spec
+#print axioms GLC1.ProjectiveLine.Cartier.divide
+#print axioms GLC1.ProjectiveLine.Cartier.divide_spec
+#print axioms GLC1.ProjectiveLine.Cartier.affineD
+#print axioms GLC1.ProjectiveLine.Cartier.chart_injective
+#print axioms GLC1.ProjectiveLine.Cartier.form_log
+#print axioms GLC1.ProjectiveLine.Cartier.affine_square
+#print axioms GLC1.ProjectiveLine.Cartier.integrate
+#print axioms GLC1.ProjectiveLine.Cartier.integrate_chart
+#print axioms GLC1.ProjectiveLine.Cartier.extract_chart
+#print axioms GLC1.ProjectiveLine.Cartier.expand_chart
+#print axioms GLC1.ProjectiveLine.Cartier.inverseForm
+#print axioms GLC1.ProjectiveLine.Cartier.inverseForm_X
+#print axioms GLC1.ProjectiveLine.Cartier.directForm
+#print axioms GLC1.ProjectiveLine.Cartier.directForm_X
+#print axioms GLC1.ProjectiveLine.Cartier.directForm_coeff
+#print axioms GLC1.ProjectiveLine.Cartier.affineSplit
+#print axioms GLC1.ProjectiveLine.Cartier.pushed
+#print axioms GLC1.ProjectiveLine.Cartier.over
+#print axioms GLC1.ProjectiveLine.Cartier.laurentPush
+#print axioms GLC1.ProjectiveLine.Cartier.affineD_mul
+#print axioms GLC1.ProjectiveLine.Cartier.extract_mul
+#print axioms GLC1.ProjectiveLine.Cartier.direct_mul
+#print axioms GLC1.ProjectiveLine.Cartier.integrate_mul
+#print axioms GLC1.ProjectiveLine.Cartier.affinePush
+#print axioms GLC1.ProjectiveLine.Cartier.affinePush_one
+#print axioms GLC1.ProjectiveLine.Cartier.onChart
+#print axioms GLC1.ProjectiveLine.Cartier.readLog
+#print axioms GLC1.ProjectiveLine.Cartier.onOverlap
+#print axioms GLC1.ProjectiveLine.Cartier.chart_class
+#print axioms GLC1.ProjectiveLine.Cartier.overlap_class
+#print axioms GLC1.ProjectiveLine.Cartier.log_difference
+#print axioms GLC1.ProjectiveLine.Cartier.section_forms
+#print axioms GLC1.ProjectiveLine.Cartier.section_functions
+#print axioms GLC1.ProjectiveLine.Cartier.cartier_square
+#print axioms GLC1.ProjectiveLine.Cartier.inverse_square
+#print axioms GLC1.ProjectiveLine.Cartier.power_square
+#print axioms GLC1.ProjectiveLine.Cartier.projection_square
+#print axioms GLC1.ProjectiveLine.Cartier.homotopy_square
+#print axioms GLC1.ProjectiveLine.Cartier.cartier_dlog
+#print axioms GLC1.ProjectiveLine.Cartier.associated
+#print axioms GLC1.ProjectiveLine.Cartier.associated_kills
+#print axioms GLC1.ProjectiveLine.Cartier.associated_closed
+#print axioms GLC1.ProjectiveLine.Cartier.associatedCokernel
+#print axioms GLC1.ProjectiveLine.Cartier.associatedKernel
+#print axioms GLC1.ProjectiveLine.Cartier.chartKernel
+#print axioms GLC1.ProjectiveLine.Cartier.chartCokernel
+#print axioms GLC1.ProjectiveLine.Cartier.overlapKernel
+#print axioms GLC1.ProjectiveLine.Cartier.overlapCokernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.restricted
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.target
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.pull_const
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.constants
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.compare
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.compare_num
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.compare_scale
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.basic
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.principal
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.laurent_principal
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.functions
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.cleared
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.killed
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.num_scale
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.vanish
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.scale
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.compare_injective
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.compare_surjective
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.directIso
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.directIso_num
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.constant_smul
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.directMap
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.directMap_num
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.derive_smul
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.directMap_apply
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.inclusion
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.cartier
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.kernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.cokernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.chartIso
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlapIso
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.chartD
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlapD
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.chartOperator
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlapOperator
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.chartD_apply
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlapD_apply
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.chartKernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.chartCokernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlapKernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlapCokernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame.sectionOf
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame.ext
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame.arrow
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame.arrow_section
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame.section_add
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame.edge
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame.edge_section
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Frame.square
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.bring
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.bring_natural
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.restrict
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.boundary
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.glued
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.proj
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.match_res
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.ext
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.localMap
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.commonMap
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.edge_square
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.square
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.globalMap
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.proj_map
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.comp_id
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.sum_id
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.comp_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.ordinary
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.image
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.downstairs
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.upstairs
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.restriction_num
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.differential
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.differential_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.differential_overlap
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.includeZero
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.includeOne
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.projectZero
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.projectOne
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.homotopy
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.kernel_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.cokernel_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.closed
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.kills
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.retract_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.retract_one
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.homotopy_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.homotopy_one
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.gluedKernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.gluedCokernel
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlap_cartier
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlap_dlog
+#print axioms GLC1.ProjectiveLine.Cartier.Direct.overlap_dlog_ne
+#print axioms GLCAffineCartier.Regular.numerator_square
+#print axioms GLC1.ProjectiveLine.Cartier.Global.laurentSquare
+#print axioms GLC1.ProjectiveLine.Cartier.Global.common_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Global.chart_stretch
+#print axioms GLC1.ProjectiveLine.Cartier.Global.power
+#print axioms GLC1.ProjectiveLine.Cartier.Global.chart_power
+#print axioms GLC1.ProjectiveLine.Cartier.Global.common_power
+#print axioms GLC1.ProjectiveLine.Cartier.Global.move
+#print axioms GLC1.ProjectiveLine.Cartier.Global.move_top
+#print axioms GLC1.ProjectiveLine.Cartier.Global.swap
+#print axioms GLC1.ProjectiveLine.Cartier.Global.swap_top
+#print axioms GLC1.ProjectiveLine.Cartier.Global.via
+#print axioms GLC1.ProjectiveLine.Cartier.Global.paste
+#print axioms GLC1.ProjectiveLine.Cartier.Global.affine
+#print axioms GLC1.ProjectiveLine.Cartier.Global.laurent
+#print axioms GLC1.ProjectiveLine.Cartier.Global.image_inv
+#print axioms GLC1.ProjectiveLine.Cartier.Global.commuting
+#print axioms GLC1.ProjectiveLine.Cartier.Global.chartIso
+#print axioms GLC1.ProjectiveLine.Cartier.Global.commonIso
+#print axioms GLC1.ProjectiveLine.Cartier.Global.common_inverse
+#print axioms GLC1.ProjectiveLine.Cartier.Global.boundary_square
+#print axioms GLC1.ProjectiveLine.Cartier.Global.term
+#print axioms GLC1.ProjectiveLine.Cartier.Global.chartProjection
+#print axioms GLC1.ProjectiveLine.Cartier.Global.matching
+#print axioms GLC1.ProjectiveLine.Cartier.Global.comparison
+#print axioms GLC1.ProjectiveLine.Cartier.Global.comparison_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Global.unit_action
+#print axioms GLC1.ProjectiveLine.Cartier.Global.onChart
+#print axioms GLC1.ProjectiveLine.Cartier.Global.onCommon
+#print axioms GLC1.ProjectiveLine.Cartier.Global.onChart_res
+#print axioms GLC1.ProjectiveLine.Cartier.Global.square_app
+#print axioms GLC1.ProjectiveLine.Cartier.Global.section_ext
+#print axioms GLC1.ProjectiveLine.Cartier.Global.derivative
+#print axioms GLC1.ProjectiveLine.Cartier.Global.derivative_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Global.derivative_res
+#print axioms GLC1.ProjectiveLine.Cartier.Global.pushD
+#print axioms GLC1.ProjectiveLine.Cartier.Global.pushD_comparison
+#print axioms GLC1.ProjectiveLine.Cartier.Global.pushD_chart
+#print axioms GLC1.ProjectiveLine.Cartier.Global.pushD_app
+#print axioms GLC1.ProjectiveLine.Cartier.Global.functions
+#print axioms GLC1.ProjectiveLine.Cartier.Global.extractFunctions
+#print axioms GLC1.ProjectiveLine.Cartier.Global.forms
+#print axioms GLC1.ProjectiveLine.Cartier.Global.cartierForms
+#print axioms GLC1.ProjectiveLine.Cartier.Global.contraction
+#print axioms GLC1.ProjectiveLine.Cartier.Global.closed_functions
+#print axioms GLC1.ProjectiveLine.Cartier.Global.kills_exact
+#print axioms GLC1.ProjectiveLine.Cartier.Global.retract_functions
+#print axioms GLC1.ProjectiveLine.Cartier.Global.retract_forms
+#print axioms GLC1.ProjectiveLine.Cartier.Global.split_zero
+#print axioms GLC1.ProjectiveLine.Cartier.Global.split_one
+#print axioms GLC1.ProjectiveLine.Cartier.Global.kernelLimit
+#print axioms GLC1.ProjectiveLine.Cartier.Global.cokernelColimit
+#print axioms GLC1.ProjectiveLine.Cartier.Global.forms_chart
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.laurentBasis
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.laurentBasis_apply
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.chartBasis
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.chartBasis_apply
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.chart_rank
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.laurent_rank
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.zero_inter
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.infinity_inter
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.punctured_preimage
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.chart_preimage
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.laurent_open
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.laurent_range
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.chart_square
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.overlap_square
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.affine_finite_flat
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.overlap_finite_flat
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.power_finite
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.power_flat
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.edge
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.edge_top
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.onOpen
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.chartIso
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.overlapIso
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.chartFree
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.overlapFree
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.overlap_route
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.edge_num
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.function_edge
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.oppositeIndex
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.zero_basis
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.infinity_unit
+#print axioms GLC1.ProjectiveLine.Cartier.PowerCover.infinity_basis
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -10241,6 +10532,150 @@ example :
 
 end CartierChartAffineSmoke
 
+noncomputable section CartierDeRhamSmoke
+open GLC1.ProjectiveLine.Cartier GLC1.ProjectiveLine.DeRham
+open GLC1.ProjectiveLine.TwoChart (Side)
+open Polynomial
+open GLC1.ProjectiveLine.Cech
+set_option maxHeartbeats 650000
+local notation "F₃" => ZMod 3
+
+-- In the signed infinity frame, the coefficient of −Y² dY maps to one.
+example : directForm F₃ 3 (X ^ 2) = 1 := by
+  have h := (affineSplit F₃ Side.infinity 3).left₁ 1
+  simpa only [affineSplit, inverseForm, LinearMap.comp_apply, LinearMap.mulRight_apply,
+    AlgHom.toLinearMap_apply, map_one, one_mul, show (3 : ℕ) - 1 = 2 from rfl] using h
+
+-- X dX is exact, with nonzero primitive X²/2.
+example : integrate F₃ Side.zero X ≠ 0 ∧
+    affineD F₃ Side.zero (integrate F₃ Side.zero X) = X := by
+  have hz : directForm F₃ 3 X = 0 := by
+    ext n
+    rw [directForm_coeff, coeff_X, coeff_zero, if_neg (by omega)]
+  have h := (affineSplit F₃ Side.zero 3).hom₁ X
+  change inverseForm F₃ 3 (directForm F₃ 3 X) + affineD F₃ Side.zero
+    (integrate F₃ Side.zero X) = X at h
+  rw [hz, map_zero, zero_add] at h
+  exact ⟨fun e => X_ne_zero (h.symm.trans ((congrArg _ e).trans (map_zero _))), h⟩
+
+-- The Laurent pole is a nonzero class in the overlap cokernel.
+example :
+    Submodule.Quotient.mk (p := LinearMap.range (overlapD F₃)) (dlog F₃) ≠ 0 ∧
+    residue F₃ ((onOverlap F₃ 3).one (Submodule.Quotient.mk (dlog F₃))) = 1 := by
+  have h : residue F₃ ((onOverlap F₃ 3).one (Submodule.Quotient.mk (dlog F₃))) = 1 := by
+    rw [cartier_dlog, residue_dlog]
+  exact ⟨fun e => zero_ne_one (by rw [e, map_zero, map_zero] at h; exact h), h⟩
+
+end CartierDeRhamSmoke
+
+noncomputable section CartierDirectSmoke
+open Opposite Polynomial AlgebraicGeometry
+open GLC1.ProjectiveLine.Cartier GLC1.ProjectiveLine.Cartier.Direct
+open GLC1.ProjectiveLine.TwoChart (Side)
+open scoped GLC1.ProjectiveLine.Cech
+open GLCAffineTildeHomUnique
+open LaurentPolynomial (T)
+local notation "F₃" => ZMod 3
+local notation "L₃" => LaurentPolynomial F₃
+set_option maxHeartbeats 1000000
+
+-- The actual direct image of the logarithmic pole maps to the unit
+-- numerator. In the dX frame the same form has residue one.
+example :
+    (projectOne F₃ 3).commonMap.val.app (op ⊤)
+      (StructureSheaf.toOpen L₃ ⊤ (readLog F₃ (GLC1.ProjectiveLine.DeRham.dlog F₃))) ≠ 0 ∧
+    GLC1.ProjectiveLine.DeRham.residue F₃
+      ((onOverlap F₃ 3).one (Submodule.Quotient.mk (GLC1.ProjectiveLine.DeRham.dlog F₃))) = 1 :=
+  ⟨overlap_dlog_ne F₃ 3, by rw [cartier_dlog, GLC1.ProjectiveLine.DeRham.residue_dlog]⟩
+
+-- In the signed infinity chart −Y² dY restricts to X⁻³ dX/X.
+-- Cartier takes the overlap coefficient to X⁻¹.
+example :
+    (projectOne F₃ 3).commonMap.val.app (op ⊤)
+      (((upstairs F₃ 3 X).restrict Side.infinity).val.app (op ⊤)
+        (StructureSheaf.toOpen F₃[X] ⊤ (X ^ 2))) =
+      numerator (ModuleCat.of L₃ L₃) ⊤ (T (-1)) := by
+  rw [restriction_num, overlap_cartier]
+  have e : GLC1.ProjectiveLine.Forms.chartRing F₃ Side.infinity (X ^ 2 * X) =
+      stretch F₃ 3 (T (-1)) := by
+    rw [← pow_succ, map_pow, stretch_T]
+    change LaurentPolynomial.invert (toLaurent (X : F₃[X])) ^ 3 = _
+    rw [toLaurent_X, LaurentPolynomial.invert_T, LaurentPolynomial.T_pow]
+  rw [e, select_stretch]
+
+end CartierDirectSmoke
+
+noncomputable section CartierGlobalSmoke
+open Opposite Polynomial AlgebraicGeometry GLCSchemeModulePullback
+open GLC1.ProjectiveLine.Cartier GLC1.ProjectiveLine.Cartier.Direct
+open GLC1.ProjectiveLine.Cartier.Global
+open GLC1.ProjectiveLine.TwoChart (Side chartMap model)
+open GLCAffineTildeHomUnique GLCAffineCartier.Regular
+local notation "F₃" => ZMod 3
+local notation "L₃" => LaurentPolynomial F₃
+set_option maxHeartbeats 1000000
+
+-- On arbitrary opens the pushed linear map applies the source differential.
+example (U : (model F₃).Opens)
+    (x : Sec (downstairs F₃ 1).glued (power F₃ 3 ⁻¹ᵁ U)) :
+    (pushD F₃ 3).val.app (op U) x = GLC1.ProjectiveLine.Cartier.Global.derivative F₃ 3 (power F₃ 3 ⁻¹ᵁ U) x :=
+  pushD_app F₃ 3 U x
+
+-- The inverse comparison on the common chart sends dX/X to
+-- the unit numerator. Its Cartier image in the log frame is nonzero.
+example :
+    (commonIso F₃ 3 X).inv.val.app (op ⊤) (StructureSheaf.toOpen L₃ ⊤
+      (readLog F₃ (GLC1.ProjectiveLine.DeRham.dlog F₃))) =
+        numerator (ModuleCat.of L₃ L₃) ⊤ 1 ∧
+    (projectOne F₃ 3).commonMap.val.app (op ⊤)
+      (StructureSheaf.toOpen L₃ ⊤ (readLog F₃ (GLC1.ProjectiveLine.DeRham.dlog F₃))) ≠ 0 := by
+  refine ⟨?_, overlap_dlog_ne F₃ 3⟩
+  rw [common_inverse]
+  have h : readLog F₃ (GLC1.ProjectiveLine.DeRham.dlog F₃) = 1 := by
+    change GLC1.ProjectiveLine.Cech.overlapCoordinate F₃
+      ((GLC1.ProjectiveLine.Cech.overlapCoordinate F₃).symm (LaurentPolynomial.T (-1))) *
+        LaurentPolynomial.T 1 = _
+    rw [LinearEquiv.apply_symm_apply, ← LaurentPolynomial.T_add, neg_add_cancel,
+      LaurentPolynomial.T_zero]
+  rw [h]
+
+end CartierGlobalSmoke
+
+noncomputable section CartierFreeSmoke
+open Opposite Polynomial AlgebraicGeometry
+open GLC1.ProjectiveLine.Cartier GLC1.ProjectiveLine.Cartier.PowerCover
+open GLC1.ProjectiveLine.TwoChart (Side)
+open LaurentPolynomial (T)
+local notation "F₃" => ZMod 3
+local notation "L₃" => LaurentPolynomial F₃
+set_option maxHeartbeats 950000
+
+example : IsFinite (Global.power F₃ 3) ∧ Flat (Global.power F₃ 3) :=
+  ⟨power_finite _ _, power_flat _ _⟩
+
+-- On the infinity chart Y goes to X⁻¹. With the downstairs scalar T(-1)
+-- acting by X⁻³ this is the nonzero second positive basis vector times T(-1).
+example :
+    (edge (Global.chart_stretch F₃ 3 Side.infinity)).val.app (op ⊤)
+      (StructureSheaf.toOpen F₃[X] ⊤ X) =
+        StructureSheaf.toOpen L₃ ⊤ ((T (-1) : L₃) • laurentBasis F₃ 3 2) ∧
+    (StructureSheaf.toOpen L₃ ⊤ ((T (-1) : L₃) • laurentBasis F₃ 3 2)) ≠ 0 := by
+  constructor
+  · have h := infinity_basis F₃ 3 1 (by decide)
+    rw [chartBasis_apply] at h
+    change _ = StructureSheaf.toOpen L₃ ⊤ ((T (-1) : L₃) • laurentBasis F₃ 3 2) at h
+    rw [show (X : F₃[X]) = X ^ (1 : Fin 3).val from (pow_one _).symm]
+    exact h
+  · rw [laurentBasis_apply]
+    change (StructureSheaf.toOpen L₃ ⊤).hom (stretch F₃ 3 (T (-1)) * T 2) ≠ 0
+    rw [stretch_T, ← LaurentPolynomial.T_add]
+    intro he
+    have e := he.trans (map_zero (StructureSheaf.toOpen L₃ ⊤).hom).symm
+    exact (LaurentPolynomial.isUnit_T _).ne_zero
+      ((ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of L₃)).inv).1 e)
+
+end CartierFreeSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -18346,6 +18781,265 @@ expected = {
     "GLC1.ProjectiveLine.LogClass.reframed_entry",
     "GLC1.ProjectiveLine.LogClass.frame_boundary",
     "GLC1.ProjectiveLine.LogClass.class_reframed",
+    "GLC1.ProjectiveLine.Cartier.logFrame",
+    "GLC1.ProjectiveLine.Cartier.euler",
+    "GLC1.ProjectiveLine.Cartier.euler_T",
+    "GLC1.ProjectiveLine.Cartier.euler_coeff",
+    "GLC1.ProjectiveLine.Cartier.stretch",
+    "GLC1.ProjectiveLine.Cartier.stretch_T",
+    "GLC1.ProjectiveLine.Cartier.stretch_chart",
+    "GLC1.ProjectiveLine.Cartier.selectP",
+    "GLC1.ProjectiveLine.Cartier.selectP_coeff",
+    "GLC1.ProjectiveLine.Cartier.select_stretch",
+    "GLC1.ProjectiveLine.Cartier.stretch_miss",
+    "GLC1.ProjectiveLine.Cartier.Split",
+    "GLC1.ProjectiveLine.Cartier.Split.zero",
+    "GLC1.ProjectiveLine.Cartier.Split.exact",
+    "GLC1.ProjectiveLine.Cartier.Split.one",
+    "GLC1.ProjectiveLine.Cartier.Split.one_mk",
+    "GLC1.ProjectiveLine.Cartier.Split.transport",
+    "GLC1.ProjectiveLine.Cartier.primitive",
+    "GLC1.ProjectiveLine.Cartier.primitive_coeff",
+    "GLC1.ProjectiveLine.Cartier.euler_stretch",
+    "GLC1.ProjectiveLine.Cartier.select_euler",
+    "GLC1.ProjectiveLine.Cartier.split_log",
+    "GLC1.ProjectiveLine.Cartier.logSplit",
+    "GLC1.ProjectiveLine.Cartier.select_mul",
+    "GLC1.ProjectiveLine.Cartier.primitive_mul",
+    "GLC1.ProjectiveLine.Cartier.euler_mul",
+    "GLC1.ProjectiveLine.Cartier.stretch_invert",
+    "GLC1.ProjectiveLine.Cartier.select_invert",
+    "GLC1.ProjectiveLine.Cartier.primitive_invert",
+    "GLC1.ProjectiveLine.Cartier.extract",
+    "GLC1.ProjectiveLine.Cartier.extract_spec",
+    "GLC1.ProjectiveLine.Cartier.divide",
+    "GLC1.ProjectiveLine.Cartier.divide_spec",
+    "GLC1.ProjectiveLine.Cartier.affineD",
+    "GLC1.ProjectiveLine.Cartier.chart_injective",
+    "GLC1.ProjectiveLine.Cartier.form_log",
+    "GLC1.ProjectiveLine.Cartier.affine_square",
+    "GLC1.ProjectiveLine.Cartier.integrate",
+    "GLC1.ProjectiveLine.Cartier.integrate_chart",
+    "GLC1.ProjectiveLine.Cartier.extract_chart",
+    "GLC1.ProjectiveLine.Cartier.expand_chart",
+    "GLC1.ProjectiveLine.Cartier.inverseForm",
+    "GLC1.ProjectiveLine.Cartier.inverseForm_X",
+    "GLC1.ProjectiveLine.Cartier.directForm",
+    "GLC1.ProjectiveLine.Cartier.directForm_X",
+    "GLC1.ProjectiveLine.Cartier.directForm_coeff",
+    "GLC1.ProjectiveLine.Cartier.affineSplit",
+    "GLC1.ProjectiveLine.Cartier.pushed",
+    "GLC1.ProjectiveLine.Cartier.over",
+    "GLC1.ProjectiveLine.Cartier.laurentPush",
+    "GLC1.ProjectiveLine.Cartier.affineD_mul",
+    "GLC1.ProjectiveLine.Cartier.extract_mul",
+    "GLC1.ProjectiveLine.Cartier.direct_mul",
+    "GLC1.ProjectiveLine.Cartier.integrate_mul",
+    "GLC1.ProjectiveLine.Cartier.affinePush",
+    "GLC1.ProjectiveLine.Cartier.affinePush_one",
+    "GLC1.ProjectiveLine.Cartier.onChart",
+    "GLC1.ProjectiveLine.Cartier.readLog",
+    "GLC1.ProjectiveLine.Cartier.onOverlap",
+    "GLC1.ProjectiveLine.Cartier.chart_class",
+    "GLC1.ProjectiveLine.Cartier.overlap_class",
+    "GLC1.ProjectiveLine.Cartier.log_difference",
+    "GLC1.ProjectiveLine.Cartier.section_forms",
+    "GLC1.ProjectiveLine.Cartier.section_functions",
+    "GLC1.ProjectiveLine.Cartier.cartier_square",
+    "GLC1.ProjectiveLine.Cartier.inverse_square",
+    "GLC1.ProjectiveLine.Cartier.power_square",
+    "GLC1.ProjectiveLine.Cartier.projection_square",
+    "GLC1.ProjectiveLine.Cartier.homotopy_square",
+    "GLC1.ProjectiveLine.Cartier.cartier_dlog",
+    "GLC1.ProjectiveLine.Cartier.associated",
+    "GLC1.ProjectiveLine.Cartier.associated_kills",
+    "GLC1.ProjectiveLine.Cartier.associated_closed",
+    "GLC1.ProjectiveLine.Cartier.associatedCokernel",
+    "GLC1.ProjectiveLine.Cartier.associatedKernel",
+    "GLC1.ProjectiveLine.Cartier.chartKernel",
+    "GLC1.ProjectiveLine.Cartier.chartCokernel",
+    "GLC1.ProjectiveLine.Cartier.overlapKernel",
+    "GLC1.ProjectiveLine.Cartier.overlapCokernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.restricted",
+    "GLC1.ProjectiveLine.Cartier.Direct.target",
+    "GLC1.ProjectiveLine.Cartier.Direct.pull_const",
+    "GLC1.ProjectiveLine.Cartier.Direct.constants",
+    "GLC1.ProjectiveLine.Cartier.Direct.compare",
+    "GLC1.ProjectiveLine.Cartier.Direct.compare_num",
+    "GLC1.ProjectiveLine.Cartier.Direct.compare_scale",
+    "GLC1.ProjectiveLine.Cartier.Direct.basic",
+    "GLC1.ProjectiveLine.Cartier.Direct.principal",
+    "GLC1.ProjectiveLine.Cartier.Direct.laurent_principal",
+    "GLC1.ProjectiveLine.Cartier.Direct.functions",
+    "GLC1.ProjectiveLine.Cartier.Direct.cleared",
+    "GLC1.ProjectiveLine.Cartier.Direct.killed",
+    "GLC1.ProjectiveLine.Cartier.Direct.num_scale",
+    "GLC1.ProjectiveLine.Cartier.Direct.vanish",
+    "GLC1.ProjectiveLine.Cartier.Direct.scale",
+    "GLC1.ProjectiveLine.Cartier.Direct.compare_injective",
+    "GLC1.ProjectiveLine.Cartier.Direct.compare_surjective",
+    "GLC1.ProjectiveLine.Cartier.Direct.directIso",
+    "GLC1.ProjectiveLine.Cartier.Direct.directIso_num",
+    "GLC1.ProjectiveLine.Cartier.Direct.constant_smul",
+    "GLC1.ProjectiveLine.Cartier.Direct.directMap",
+    "GLC1.ProjectiveLine.Cartier.Direct.directMap_num",
+    "GLC1.ProjectiveLine.Cartier.Direct.derive_smul",
+    "GLC1.ProjectiveLine.Cartier.Direct.directMap_apply",
+    "GLC1.ProjectiveLine.Cartier.Direct.inclusion",
+    "GLC1.ProjectiveLine.Cartier.Direct.cartier",
+    "GLC1.ProjectiveLine.Cartier.Direct.kernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.cokernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.chartIso",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlapIso",
+    "GLC1.ProjectiveLine.Cartier.Direct.chartD",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlapD",
+    "GLC1.ProjectiveLine.Cartier.Direct.chartOperator",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlapOperator",
+    "GLC1.ProjectiveLine.Cartier.Direct.chartD_apply",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlapD_apply",
+    "GLC1.ProjectiveLine.Cartier.Direct.chartKernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.chartCokernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlapKernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlapCokernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame.sectionOf",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame.ext",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame.arrow",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame.arrow_section",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame.section_add",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame.edge",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame.edge_section",
+    "GLC1.ProjectiveLine.Cartier.Direct.Frame.square",
+    "GLC1.ProjectiveLine.Cartier.Direct.bring",
+    "GLC1.ProjectiveLine.Cartier.Direct.bring_natural",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.restrict",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.boundary",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.glued",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.proj",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.match_res",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.ext",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.localMap",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.commonMap",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.edge_square",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.square",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.globalMap",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.proj_map",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.comp_id",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.sum_id",
+    "GLC1.ProjectiveLine.Cartier.Direct.Data.Arrow.comp_zero",
+    "GLC1.ProjectiveLine.Cartier.Direct.ordinary",
+    "GLC1.ProjectiveLine.Cartier.Direct.image",
+    "GLC1.ProjectiveLine.Cartier.Direct.downstairs",
+    "GLC1.ProjectiveLine.Cartier.Direct.upstairs",
+    "GLC1.ProjectiveLine.Cartier.Direct.restriction_num",
+    "GLC1.ProjectiveLine.Cartier.Direct.differential",
+    "GLC1.ProjectiveLine.Cartier.Direct.differential_chart",
+    "GLC1.ProjectiveLine.Cartier.Direct.differential_overlap",
+    "GLC1.ProjectiveLine.Cartier.Direct.includeZero",
+    "GLC1.ProjectiveLine.Cartier.Direct.includeOne",
+    "GLC1.ProjectiveLine.Cartier.Direct.projectZero",
+    "GLC1.ProjectiveLine.Cartier.Direct.projectOne",
+    "GLC1.ProjectiveLine.Cartier.Direct.homotopy",
+    "GLC1.ProjectiveLine.Cartier.Direct.kernel_chart",
+    "GLC1.ProjectiveLine.Cartier.Direct.cokernel_chart",
+    "GLC1.ProjectiveLine.Cartier.Direct.closed",
+    "GLC1.ProjectiveLine.Cartier.Direct.kills",
+    "GLC1.ProjectiveLine.Cartier.Direct.retract_zero",
+    "GLC1.ProjectiveLine.Cartier.Direct.retract_one",
+    "GLC1.ProjectiveLine.Cartier.Direct.homotopy_zero",
+    "GLC1.ProjectiveLine.Cartier.Direct.homotopy_one",
+    "GLC1.ProjectiveLine.Cartier.Direct.gluedKernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.gluedCokernel",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlap_cartier",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlap_dlog",
+    "GLC1.ProjectiveLine.Cartier.Direct.overlap_dlog_ne",
+    "GLCAffineCartier.Regular.numerator_square",
+    "GLC1.ProjectiveLine.Cartier.Global.laurentSquare",
+    "GLC1.ProjectiveLine.Cartier.Global.common_chart",
+    "GLC1.ProjectiveLine.Cartier.Global.chart_stretch",
+    "GLC1.ProjectiveLine.Cartier.Global.power",
+    "GLC1.ProjectiveLine.Cartier.Global.chart_power",
+    "GLC1.ProjectiveLine.Cartier.Global.common_power",
+    "GLC1.ProjectiveLine.Cartier.Global.move",
+    "GLC1.ProjectiveLine.Cartier.Global.move_top",
+    "GLC1.ProjectiveLine.Cartier.Global.swap",
+    "GLC1.ProjectiveLine.Cartier.Global.swap_top",
+    "GLC1.ProjectiveLine.Cartier.Global.via",
+    "GLC1.ProjectiveLine.Cartier.Global.paste",
+    "GLC1.ProjectiveLine.Cartier.Global.affine",
+    "GLC1.ProjectiveLine.Cartier.Global.laurent",
+    "GLC1.ProjectiveLine.Cartier.Global.image_inv",
+    "GLC1.ProjectiveLine.Cartier.Global.commuting",
+    "GLC1.ProjectiveLine.Cartier.Global.chartIso",
+    "GLC1.ProjectiveLine.Cartier.Global.commonIso",
+    "GLC1.ProjectiveLine.Cartier.Global.common_inverse",
+    "GLC1.ProjectiveLine.Cartier.Global.boundary_square",
+    "GLC1.ProjectiveLine.Cartier.Global.term",
+    "GLC1.ProjectiveLine.Cartier.Global.chartProjection",
+    "GLC1.ProjectiveLine.Cartier.Global.matching",
+    "GLC1.ProjectiveLine.Cartier.Global.comparison",
+    "GLC1.ProjectiveLine.Cartier.Global.comparison_chart",
+    "GLC1.ProjectiveLine.Cartier.Global.unit_action",
+    "GLC1.ProjectiveLine.Cartier.Global.onChart",
+    "GLC1.ProjectiveLine.Cartier.Global.onCommon",
+    "GLC1.ProjectiveLine.Cartier.Global.onChart_res",
+    "GLC1.ProjectiveLine.Cartier.Global.square_app",
+    "GLC1.ProjectiveLine.Cartier.Global.section_ext",
+    "GLC1.ProjectiveLine.Cartier.Global.derivative",
+    "GLC1.ProjectiveLine.Cartier.Global.derivative_chart",
+    "GLC1.ProjectiveLine.Cartier.Global.derivative_res",
+    "GLC1.ProjectiveLine.Cartier.Global.pushD",
+    "GLC1.ProjectiveLine.Cartier.Global.pushD_comparison",
+    "GLC1.ProjectiveLine.Cartier.Global.pushD_chart",
+    "GLC1.ProjectiveLine.Cartier.Global.pushD_app",
+    "GLC1.ProjectiveLine.Cartier.Global.functions",
+    "GLC1.ProjectiveLine.Cartier.Global.extractFunctions",
+    "GLC1.ProjectiveLine.Cartier.Global.forms",
+    "GLC1.ProjectiveLine.Cartier.Global.cartierForms",
+    "GLC1.ProjectiveLine.Cartier.Global.contraction",
+    "GLC1.ProjectiveLine.Cartier.Global.closed_functions",
+    "GLC1.ProjectiveLine.Cartier.Global.kills_exact",
+    "GLC1.ProjectiveLine.Cartier.Global.retract_functions",
+    "GLC1.ProjectiveLine.Cartier.Global.retract_forms",
+    "GLC1.ProjectiveLine.Cartier.Global.split_zero",
+    "GLC1.ProjectiveLine.Cartier.Global.split_one",
+    "GLC1.ProjectiveLine.Cartier.Global.kernelLimit",
+    "GLC1.ProjectiveLine.Cartier.Global.cokernelColimit",
+    "GLC1.ProjectiveLine.Cartier.Global.forms_chart",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.laurentBasis",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.laurentBasis_apply",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.chartBasis",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.chartBasis_apply",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.chart_rank",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.laurent_rank",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.zero_inter",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.infinity_inter",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.punctured_preimage",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.chart_preimage",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.laurent_open",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.laurent_range",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.chart_square",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.overlap_square",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.affine_finite_flat",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.overlap_finite_flat",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.power_finite",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.power_flat",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.edge",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.edge_top",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.onOpen",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.chartIso",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.overlapIso",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.chartFree",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.overlapFree",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.overlap_route",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.edge_num",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.function_edge",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.oppositeIndex",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.zero_basis",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.infinity_unit",
+    "GLC1.ProjectiveLine.Cartier.PowerCover.infinity_basis",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",
