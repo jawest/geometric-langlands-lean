@@ -204,6 +204,33 @@ import GLCAffineCartierFaithful
 import GLCAffineCartierTensorArrow
 import GLCAffineCartierTensorDescent
 import GLCAffineCartierSignedEquivalence
+import GLCAffineCartierNumerators
+import GLCAffineCartierRestrictionMaps
+import GLCAffineCartierLaurentMaps
+import GLCAffineCartierRecoveredSquare
+import GLCAffineCartierFull
+import GLCAffineCartierFullHorizontal
+import GLCAffineCartierReframe
+import GLCAffineCartierOverlapIso
+import GLCAffineCartierReadTransition
+import GLCAffineCartierReconstruction
+import GLCAffineCartierImage
+import GLCAffineCartierReadFlat
+import GLCAffineCartierFlatTransition
+import GLCAffineCartierFlatFrames
+import GLCAffineCartierFlatRecovery
+import GLCAffineCartierReadBack
+import GLCAffineCartierRebase
+import GLCAffineCartierAdmissible
+import GLCAffineCartierFlatArrows
+import GLCAffineCartierRecoveredTensor
+import GLCAffineCartierRecoveryTest
+import GLCAffineCartierFlatSheaf
+import GLCAffineCartierOnCharts
+import GLCAffineCartierChartTrips
+import GLCAffineCartierChartSigned
+import GLCAffineCartierChartOperators
+import GLCAffineCartierChartCounit
 import GLCAmitsurConnection
 import GLCAmitsurCommutator
 import GLCAmitsurHorizontalCategory
@@ -3086,6 +3113,150 @@ set_option warningAsError true
 #print axioms GLCAffineCartier.Signed.realized_tensor
 #print axioms GLCAffineCartier.Signed.signed_unit
 #print axioms GLCAffineCartier.Signed.signed_counit
+#print axioms GLCAffineCartier.Full.kill_global
+#print axioms GLCAffineCartier.Full.whole_surjective
+#print axioms GLCAffineCartier.Full.numerator_bijective
+#print axioms GLCAffineCartier.Full.tilde_full
+#print axioms GLCAffineCartier.Full.inFrame
+#print axioms GLCAffineCartier.Full.inFrame_spec
+#print axioms GLCAffineCartier.Full.adjoint_iff
+#print axioms GLCAffineCartier.Full.overlap_iff
+#print axioms GLCAffineCartier.Full.affineLift
+#print axioms GLCAffineCartier.Full.extend_reverse
+#print axioms GLCAffineCartier.Full.forward_square
+#print axioms GLCAffineCartier.Full.zeroPart
+#print axioms GLCAffineCartier.Full.infinityPart
+#print axioms GLCAffineCartier.Full.Compatible
+#print axioms GLCAffineCartier.Full.restrictions_compatible
+#print axioms GLCAffineCartier.Full.recovered_numerators
+#print axioms GLCAffineCartier.Full.recover_parts
+#print axioms GLCAffineCartier.Full.zero_iff
+#print axioms GLCAffineCartier.Full.infinity_iff
+#print axioms GLCAffineCartier.Full.restriction_ext
+#print axioms GLCAffineCartier.Full.zero_descend
+#print axioms GLCAffineCartier.Full.infinity_descend
+#print axioms GLCAffineCartier.Full.glue_iff
+#print axioms GLCAffineCartier.Full.ChartArrows
+#print axioms GLCAffineCartier.Full.restrictionEquiv
+#print axioms GLCAffineCartier.Full.unique_matching
+#print axioms GLCAffineCartier.Full.ordinaryFull
+#print axioms GLCAffineCartier.Full.fullyFaithful
+#print axioms GLCAffineCartier.Full.horizontal_lift
+#print axioms GLCAffineCartier.Full.presented_iff
+#print axioms GLCAffineCartier.Full.horizontalEquiv
+#print axioms GLCAffineCartier.Full.pair_lift
+#print axioms GLCAffineCartier.Full.operator_lift
+#print axioms GLCAffineCartier.Full.operatorFullyFaithful
+#print axioms GLCAffineCartier.Full.negative_horizontal
+#print axioms GLCAffineCartier.Geometry.chart_compare
+#print axioms GLCAffineCartier.Recovery.inverted
+#print axioms GLCAffineCartier.Recovery.inverted_smul
+#print axioms GLCAffineCartier.Recovery.backward
+#print axioms GLCAffineCartier.Recovery.forward
+#print axioms GLCAffineCartier.Recovery.pair
+#print axioms GLCAffineCartier.Recovery.reverse_pair
+#print axioms GLCAffineCartier.Recovery.tilde_linear
+#print axioms GLCAffineCartier.Recovery.zeroIso_exists
+#print axioms GLCAffineCartier.Recovery.invertedIso_exists
+#print axioms GLCAffineCartier.Recovery.read_infinity
+#print axioms GLCAffineCartier.Recovery.transition_exists
+#print axioms GLCAffineCartier.Recovery.read_frames
+#print axioms GLCAffineCartier.Recovery.firstFrame
+#print axioms GLCAffineCartier.Recovery.secondFrame
+#print axioms GLCAffineCartier.Recovery.coordinates
+#print axioms GLCAffineCartier.Recovery.matching
+#print axioms GLCAffineCartier.Recovery.matching_frame
+#print axioms GLCAffineCartier.Recovery.fromFrames
+#print axioms GLCAffineCartier.Recovery.reconstruction
+#print axioms GLCAffineCartier.Recovery.OnCharts
+#print axioms GLCAffineCartier.Recovery.onCharts_realize
+#print axioms GLCAffineCartier.Recovery.image_iff
+#print axioms GLCAffineCartier.Recovery.onChartsFunctor
+#print axioms GLCAffineCartier.Recovery.onChartsEssSurj
+#print axioms GLCAffineCartier.Recovery.onChartsIsEquivalence
+#print axioms GLCAffineCartier.Recovery.onChartsEquivalence
+#print axioms GLCAffineCartier.Recovery.twist_onCharts
+#print axioms GLCAffineCartier.Recovery.readDifferential
+#print axioms GLCAffineCartier.Recovery.flat_powers
+#print axioms GLCAffineCartier.Recovery.read_sections
+#print axioms GLCAffineCartier.Recovery.Chain
+#print axioms GLCAffineCartier.Recovery.inverse_chain
+#print axioms GLCAffineCartier.Recovery.flatPair
+#print axioms GLCAffineCartier.Recovery.flatPair_forget
+#print axioms GLCAffineCartier.Recovery.readChart
+#print axioms GLCAffineCartier.Recovery.chart_flat
+#print axioms GLCAffineCartier.Recovery.flat_charts
+#print axioms GLCAffineCartier.Recovery.assembled_frames
+#print axioms GLCAffineCartier.Recovery.Compatible
+#print axioms GLCAffineCartier.Recovery.Realizes
+#print axioms GLCAffineCartier.Recovery.connection_recovery
+#print axioms GLCAffineCartier.Recovery.read_back
+#print axioms GLCAffineCartier.Recovery.compatible_of_iso
+#print axioms GLCAffineCartier.Recovery.rebase
+#print axioms GLCAffineCartier.Recovery.rebaseIso
+#print axioms GLCAffineCartier.Recovery.commutes_rebase
+#print axioms GLCAffineCartier.Recovery.onCharts_flat_iff
+#print axioms GLCAffineCartier.Recovery.Admissible
+#print axioms GLCAffineCartier.Recovery.admissible_onCharts
+#print axioms GLCAffineCartier.Recovery.admissible_iff
+#print axioms GLCAffineCartier.Recovery.operator_recovery
+#print axioms GLCAffineCartier.Recovery.horizontal_inv
+#print axioms GLCAffineCartier.Recovery.horizontal_conjugate
+#print axioms GLCAffineCartier.Recovery.signed_charts
+#print axioms GLCAffineCartier.Recovery.recovered_charts
+#print axioms GLCAffineCartier.Recovery.tensor_second
+#print axioms GLCAffineCartier.Recovery.recoveredOperator
+#print axioms GLCAffineCartier.Recovery.recoveredPairing
+#print axioms GLCAffineCartier.Recovery.recovered_tensor
+#print axioms GLCAffineCartier.Recovery.recovered_symbol
+#print axioms GLCAffineCartier.Recovery.recoveredMap
+#print axioms GLCAffineCartier.Recovery.recovered_map
+#print axioms GLCAffineCartier.Recovery.recovered_horizontal
+#print axioms GLCAffineCartier.Recovery.realizes_self
+#print axioms GLCAffineCartier.Recovery.recovered_nonzero
+#print axioms GLCAffineCartier.ChartAffine.FlatSheaf
+#print axioms GLCAffineCartier.ChartAffine.Preserves
+#print axioms GLCAffineCartier.ChartAffine.preserves_id
+#print axioms GLCAffineCartier.ChartAffine.preserves_comp
+#print axioms GLCAffineCartier.ChartAffine.flatCategory
+#print axioms GLCAffineCartier.ChartAffine.forgetFlat
+#print axioms GLCAffineCartier.ChartAffine.forgetToCharts
+#print axioms GLCAffineCartier.ChartAffine.flatIso
+#print axioms GLCAffineCartier.ChartAffine.glued
+#print axioms GLCAffineCartier.ChartAffine.glue_arrow
+#print axioms GLCAffineCartier.ChartAffine.glueFlat
+#print axioms GLCAffineCartier.ChartAffine.glueFlatFull
+#print axioms GLCAffineCartier.ChartAffine.glueFlatFaithful
+#print axioms GLCAffineCartier.ChartAffine.glueFlatEssSurj
+#print axioms GLCAffineCartier.ChartAffine.glueFlatIsEquivalence
+#print axioms GLCAffineCartier.ChartAffine.flatEquivalence
+#print axioms GLCAffineCartier.ChartAffine.cartier
+#print axioms GLCAffineCartier.ChartAffine.moduleRoundTrip
+#print axioms GLCAffineCartier.ChartAffine.flatRoundTrip
+#print axioms GLCAffineCartier.ChartAffine.unit_component
+#print axioms GLCAffineCartier.ChartAffine.counit_component
+#print axioms GLCAffineCartier.ChartAffine.charts
+#print axioms GLCAffineCartier.ChartAffine.frame
+#print axioms GLCAffineCartier.ChartAffine.frame_realizes
+#print axioms GLCAffineCartier.ChartAffine.operator
+#print axioms GLCAffineCartier.ChartAffine.product
+#print axioms GLCAffineCartier.ChartAffine.product_tensor
+#print axioms GLCAffineCartier.ChartAffine.product_leibniz
+#print axioms GLCAffineCartier.ChartAffine.onForms
+#print axioms GLCAffineCartier.ChartAffine.onForms_apply
+#print axioms GLCAffineCartier.ChartAffine.signed_iff
+#print axioms GLCAffineCartier.ChartAffine.form_forced
+#print axioms GLCAffineCartier.ChartAffine.signedArrow
+#print axioms GLCAffineCartier.ChartAffine.operator_ext
+#print axioms GLCAffineCartier.ChartAffine.signed_arrow_iff
+#print axioms GLCAffineCartier.ChartAffine.signedFunctor
+#print axioms GLCAffineCartier.ChartAffine.signedFull
+#print axioms GLCAffineCartier.ChartAffine.signedFaithful
+#print axioms GLCAffineCartier.ChartAffine.comparison
+#print axioms GLCAffineCartier.ChartAffine.operator_image
+#print axioms GLCAffineCartier.ChartAffine.signedCartier
+#print axioms GLCAffineCartier.ChartAffine.signedCounit
+#print axioms GLCAffineCartier.ChartAffine.counit_section
 #print axioms GLCAmitsurConnection.Connection
 #print axioms GLCAmitsurConnection.regular
 #print axioms GLCAmitsurConnection.extend
@@ -8912,6 +9083,129 @@ example :
   exact ⟨x, hx, operator_roundtrip signedRoundTrip poleOpen x hx⟩
 end CartierPresentedSmoke
 
+noncomputable section CartierFullSmoke
+open GLCAffineCartier.Full GLCAffineCartier.TwoChart GLCAffineCartier.Descent
+open GLCAffineCartier.Regular GLCAffineCartier.Geometry Opposite
+open GLC1.ProjectiveLine.TwoChart (Side chartMap)
+local notation "F₃" => ZMod 3
+private abbrev fullPole : Connections F₃ 3 :=
+  (matchingEquivalence F₃ 3).functor.obj (poleLine F₃)
+private abbrev fullOpen := (chartMap F₃ Side.zero).opensRange
+
+-- Start with minus the identity on the glued sheaf. Recover a unique
+-- horizontal arrow and test its action on a nonconstant local section.
+set_option maxHeartbeats 1100000 in
+example : ∃ x : Sec (sheaf (forgetPair fullPole)) fullOpen,
+    nabla fullPole fullOpen x ≠ 0 ∧ ∃! a : fullPole ⟶ fullPole,
+      let f := descend (ordinary F₃) (forgetMap a)
+      f = -𝟙 (sheaf (forgetPair fullPole)) ∧
+        nabla fullPole fullOpen (f.val.app (op fullOpen) x) = -nabla fullPole fullOpen x ∧
+        nabla fullPole fullOpen (f.val.app (op fullOpen) x) ≠ 0 := by
+  obtain ⟨x, hx⟩ := pole_test F₃ 3
+  obtain ⟨a, ha, uniq⟩ := (horizontal_lift (P := fullPole) (Q := fullPole) _).mp
+    (negative_horizontal fullPole)
+  refine ⟨x, hx, a, ⟨ha, ?_, ?_⟩, fun _ h => uniq _ h.1⟩
+  · rw [ha]
+    exact map_neg (nabla fullPole fullOpen) x
+  · rw [ha]
+    exact fun h => neg_ne_zero.mpr hx ((map_neg (nabla fullPole fullOpen) x).symm.trans h)
+end CartierFullSmoke
+
+noncomputable section CartierRecoverySmoke
+open GLCAffineCartier.Recovery GLCAffineCartier.Descent GLCAffineCartier.TwoChart
+open GLC1.ProjectiveLine.Sections GLC1.ProjectiveLine.Equalizer
+open GLC1.ProjectiveLine.TwoChart (Side)
+open Opposite Polynomial
+
+-- Recover the quadratic twist independently of its original gluing data.
+-- Transport a nonzero global section through the resulting sheaf isomorphism.
+private abbrev recoveredTwist := sheaf (ZMod 3) 2
+private abbrev ordinary₃ := realize (ordinary (ZMod 3))
+
+set_option maxHeartbeats 1200000 in
+example : ∃ (P : Modules (ZMod 3)) (e : ordinary₃.obj P ≅ recoveredTwist)
+    (y : (ordinary₃.obj P).val.obj (op ⊤)), y ≠ 0 ∧
+    (left (ZMod 3) 2).val.app (op ⊤) (e.hom.val.app (op ⊤) y) =
+      polynomial (ZMod 3) Side.zero (X ^ 2 + X) := by
+  obtain ⟨P, ⟨e⟩⟩ := (image_iff (ZMod 3) recoveredTwist).mpr (twist_onCharts (ZMod 3) 2)
+  let p : degreeLE (ZMod 3) (2 : ℕ) := ⟨X ^ 2 + X, by
+    rw [mem_degreeLE, ← natDegree_le_iff_degree_le]
+    exact natDegree_add_le _ _ |>.trans (by simp)⟩
+  let x := (globalDegreeEquiv (ZMod 3) 2).symm p
+  let y := e.inv.val.app (op ⊤) x
+  have h : e.hom.val.app (op ⊤) y = x := GLCAffineCartier.Regular.iso_cancel e.symm ⊤ _
+  refine ⟨P, e, y, ?_, ?_⟩
+  · intro hy
+    have hx : x = 0 := h.symm.trans (by rw [hy, map_zero])
+    have hp := congrArg (globalDegreeEquiv (ZMod 3) 2) hx
+    unfold x at hp
+    rw [LinearEquiv.apply_symm_apply, map_zero] at hp
+    have he := congrArg (fun q : degreeLE (ZMod 3) 2 => q.val.eval 1) hp
+    have ht : (1 : ZMod 3) + 1 = 0 := by simpa [p] using he
+    exact (by decide : (1 : ZMod 3) + 1 ≠ 0) ht
+  · rw [h]
+    exact (globalDegreeEquiv_symm (ZMod 3) 2 p).1
+
+end CartierRecoverySmoke
+
+noncomputable section CartierConnectionImageSmoke
+open GLCAffineCartier.Recovery GLCAffineCartier.Regular GLCAffineCartier.Geometry
+open GLCAffineCartier.Descent GLCAffineCartier.TwoChart
+open GLC1.ProjectiveLine.TwoChart (Side chartMap)
+local notation "F₃" => ZMod 3
+private abbrev pole₃ : Connections F₃ 3 :=
+  (matchingEquivalence F₃ 3).functor.obj (poleLine F₃)
+private abbrev open₃ := (chartMap F₃ Side.zero).opensRange
+
+-- Recover the connection using the actual pullback operators and check
+-- that the nonzero derivative on the pole example survives recovery.
+set_option maxHeartbeats 2000000 in
+example :
+    ∃ (Q : Connections F₃ 3) (e : sheaf (forgetPair pole₃) ≅ sheaf (forgetPair Q)),
+      Realizes (zeroConnection pole₃) (infinityConnection pole₃) Q e ∧
+        ∃ x : Sec (sheaf (forgetPair pole₃)) open₃, (recoveredOperator (P := Q) e).op open₃ x ≠ 0 := by
+  have h := realizes_self pole₃
+  have a := (admissible_iff (zeroConnection pole₃) (infinityConnection pole₃)).mpr
+    ⟨pole₃, Iso.refl _, h⟩
+  obtain ⟨Q, e, he, _⟩ := operator_recovery _ _ a
+  obtain ⟨x, hx⟩ := pole_test F₃ 3
+  exact ⟨Q, e, he, x, recovered_nonzero (P := Q) (Q := pole₃) e (Iso.refl _) he h open₃ x hx⟩
+
+end CartierConnectionImageSmoke
+
+noncomputable section CartierChartAffineSmoke
+open GLCAffineCartier.ChartAffine GLCAffineCartier.Recovery GLCAffineCartier.Regular
+open GLCAffineCartier.TwoChart GLCAffineCartier.Geometry GLCAffineCartier.Descent
+open GLC1.ProjectiveLine.TwoChart (Side chartMap)
+open Opposite
+local notation "F₃" => ZMod 3
+private abbrev chartPole : Connections F₃ 3 :=
+  (matchingEquivalence F₃ 3).functor.obj (poleLine F₃)
+private abbrev originalPole := glued chartPole
+private abbrev returnedPole :=
+  (cartier F₃ 3).functor.obj ((cartier F₃ 3).inverse.obj originalPole)
+private abbrev poleChartOpen := (chartMap F₃ Side.zero).opensRange
+
+-- The inverse counit lifts a nonconstant section. Its nonzero derivative
+-- is returned by the form component of the signed horizontal counit.
+set_option maxHeartbeats 2000000 in
+example :
+    ∃ (x : Sec (operator originalPole).source poleChartOpen)
+      (y : Sec (operator returnedPole).source poleChartOpen),
+      (signedCounit originalPole).hom.base.val.app (op poleChartOpen) y = x ∧
+      (signedCounit originalPole).hom.form.val.app (op poleChartOpen)
+        ((operator returnedPole).op poleChartOpen y) = (operator originalPole).op poleChartOpen x ∧
+      (operator originalPole).op poleChartOpen x ≠ 0 ∧
+      (operator returnedPole).op poleChartOpen y ≠ 0 := by
+  obtain ⟨x, hx⟩ := pole_test F₃ 3
+  have hn : (operator originalPole).op poleChartOpen x ≠ 0 :=
+    recovered_nonzero (frame originalPole) (Iso.refl _) (frame_realizes originalPole)
+      (realizes_self chartPole) poleChartOpen x hx
+  obtain ⟨y, hy, ht, hd⟩ := counit_section originalPole poleChartOpen x hn
+  exact ⟨x, y, hy, ht, hn, hd⟩
+
+end CartierChartAffineSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -14439,6 +14733,150 @@ expected = {
     "GLCAffineCartier.Signed.realized_tensor",
     "GLCAffineCartier.Signed.signed_unit",
     "GLCAffineCartier.Signed.signed_counit",
+    "GLCAffineCartier.Full.kill_global",
+    "GLCAffineCartier.Full.whole_surjective",
+    "GLCAffineCartier.Full.numerator_bijective",
+    "GLCAffineCartier.Full.tilde_full",
+    "GLCAffineCartier.Full.inFrame",
+    "GLCAffineCartier.Full.inFrame_spec",
+    "GLCAffineCartier.Full.adjoint_iff",
+    "GLCAffineCartier.Full.overlap_iff",
+    "GLCAffineCartier.Full.affineLift",
+    "GLCAffineCartier.Full.extend_reverse",
+    "GLCAffineCartier.Full.forward_square",
+    "GLCAffineCartier.Full.zeroPart",
+    "GLCAffineCartier.Full.infinityPart",
+    "GLCAffineCartier.Full.Compatible",
+    "GLCAffineCartier.Full.restrictions_compatible",
+    "GLCAffineCartier.Full.recovered_numerators",
+    "GLCAffineCartier.Full.recover_parts",
+    "GLCAffineCartier.Full.zero_iff",
+    "GLCAffineCartier.Full.infinity_iff",
+    "GLCAffineCartier.Full.restriction_ext",
+    "GLCAffineCartier.Full.zero_descend",
+    "GLCAffineCartier.Full.infinity_descend",
+    "GLCAffineCartier.Full.glue_iff",
+    "GLCAffineCartier.Full.ChartArrows",
+    "GLCAffineCartier.Full.restrictionEquiv",
+    "GLCAffineCartier.Full.unique_matching",
+    "GLCAffineCartier.Full.ordinaryFull",
+    "GLCAffineCartier.Full.fullyFaithful",
+    "GLCAffineCartier.Full.horizontal_lift",
+    "GLCAffineCartier.Full.presented_iff",
+    "GLCAffineCartier.Full.horizontalEquiv",
+    "GLCAffineCartier.Full.pair_lift",
+    "GLCAffineCartier.Full.operator_lift",
+    "GLCAffineCartier.Full.operatorFullyFaithful",
+    "GLCAffineCartier.Full.negative_horizontal",
+    "GLCAffineCartier.Geometry.chart_compare",
+    "GLCAffineCartier.Recovery.inverted",
+    "GLCAffineCartier.Recovery.inverted_smul",
+    "GLCAffineCartier.Recovery.backward",
+    "GLCAffineCartier.Recovery.forward",
+    "GLCAffineCartier.Recovery.pair",
+    "GLCAffineCartier.Recovery.reverse_pair",
+    "GLCAffineCartier.Recovery.tilde_linear",
+    "GLCAffineCartier.Recovery.zeroIso_exists",
+    "GLCAffineCartier.Recovery.invertedIso_exists",
+    "GLCAffineCartier.Recovery.read_infinity",
+    "GLCAffineCartier.Recovery.transition_exists",
+    "GLCAffineCartier.Recovery.read_frames",
+    "GLCAffineCartier.Recovery.firstFrame",
+    "GLCAffineCartier.Recovery.secondFrame",
+    "GLCAffineCartier.Recovery.coordinates",
+    "GLCAffineCartier.Recovery.matching",
+    "GLCAffineCartier.Recovery.matching_frame",
+    "GLCAffineCartier.Recovery.fromFrames",
+    "GLCAffineCartier.Recovery.reconstruction",
+    "GLCAffineCartier.Recovery.OnCharts",
+    "GLCAffineCartier.Recovery.onCharts_realize",
+    "GLCAffineCartier.Recovery.image_iff",
+    "GLCAffineCartier.Recovery.onChartsFunctor",
+    "GLCAffineCartier.Recovery.onChartsEssSurj",
+    "GLCAffineCartier.Recovery.onChartsIsEquivalence",
+    "GLCAffineCartier.Recovery.onChartsEquivalence",
+    "GLCAffineCartier.Recovery.twist_onCharts",
+    "GLCAffineCartier.Recovery.readDifferential",
+    "GLCAffineCartier.Recovery.flat_powers",
+    "GLCAffineCartier.Recovery.read_sections",
+    "GLCAffineCartier.Recovery.Chain",
+    "GLCAffineCartier.Recovery.inverse_chain",
+    "GLCAffineCartier.Recovery.flatPair",
+    "GLCAffineCartier.Recovery.flatPair_forget",
+    "GLCAffineCartier.Recovery.readChart",
+    "GLCAffineCartier.Recovery.chart_flat",
+    "GLCAffineCartier.Recovery.flat_charts",
+    "GLCAffineCartier.Recovery.assembled_frames",
+    "GLCAffineCartier.Recovery.Compatible",
+    "GLCAffineCartier.Recovery.Realizes",
+    "GLCAffineCartier.Recovery.connection_recovery",
+    "GLCAffineCartier.Recovery.read_back",
+    "GLCAffineCartier.Recovery.compatible_of_iso",
+    "GLCAffineCartier.Recovery.rebase",
+    "GLCAffineCartier.Recovery.rebaseIso",
+    "GLCAffineCartier.Recovery.commutes_rebase",
+    "GLCAffineCartier.Recovery.onCharts_flat_iff",
+    "GLCAffineCartier.Recovery.Admissible",
+    "GLCAffineCartier.Recovery.admissible_onCharts",
+    "GLCAffineCartier.Recovery.admissible_iff",
+    "GLCAffineCartier.Recovery.operator_recovery",
+    "GLCAffineCartier.Recovery.horizontal_inv",
+    "GLCAffineCartier.Recovery.horizontal_conjugate",
+    "GLCAffineCartier.Recovery.signed_charts",
+    "GLCAffineCartier.Recovery.recovered_charts",
+    "GLCAffineCartier.Recovery.tensor_second",
+    "GLCAffineCartier.Recovery.recoveredOperator",
+    "GLCAffineCartier.Recovery.recoveredPairing",
+    "GLCAffineCartier.Recovery.recovered_tensor",
+    "GLCAffineCartier.Recovery.recovered_symbol",
+    "GLCAffineCartier.Recovery.recoveredMap",
+    "GLCAffineCartier.Recovery.recovered_map",
+    "GLCAffineCartier.Recovery.recovered_horizontal",
+    "GLCAffineCartier.Recovery.realizes_self",
+    "GLCAffineCartier.Recovery.recovered_nonzero",
+    "GLCAffineCartier.ChartAffine.FlatSheaf",
+    "GLCAffineCartier.ChartAffine.Preserves",
+    "GLCAffineCartier.ChartAffine.preserves_id",
+    "GLCAffineCartier.ChartAffine.preserves_comp",
+    "GLCAffineCartier.ChartAffine.flatCategory",
+    "GLCAffineCartier.ChartAffine.forgetFlat",
+    "GLCAffineCartier.ChartAffine.forgetToCharts",
+    "GLCAffineCartier.ChartAffine.flatIso",
+    "GLCAffineCartier.ChartAffine.glued",
+    "GLCAffineCartier.ChartAffine.glue_arrow",
+    "GLCAffineCartier.ChartAffine.glueFlat",
+    "GLCAffineCartier.ChartAffine.glueFlatFull",
+    "GLCAffineCartier.ChartAffine.glueFlatFaithful",
+    "GLCAffineCartier.ChartAffine.glueFlatEssSurj",
+    "GLCAffineCartier.ChartAffine.glueFlatIsEquivalence",
+    "GLCAffineCartier.ChartAffine.flatEquivalence",
+    "GLCAffineCartier.ChartAffine.cartier",
+    "GLCAffineCartier.ChartAffine.moduleRoundTrip",
+    "GLCAffineCartier.ChartAffine.flatRoundTrip",
+    "GLCAffineCartier.ChartAffine.unit_component",
+    "GLCAffineCartier.ChartAffine.counit_component",
+    "GLCAffineCartier.ChartAffine.charts",
+    "GLCAffineCartier.ChartAffine.frame",
+    "GLCAffineCartier.ChartAffine.frame_realizes",
+    "GLCAffineCartier.ChartAffine.operator",
+    "GLCAffineCartier.ChartAffine.product",
+    "GLCAffineCartier.ChartAffine.product_tensor",
+    "GLCAffineCartier.ChartAffine.product_leibniz",
+    "GLCAffineCartier.ChartAffine.onForms",
+    "GLCAffineCartier.ChartAffine.onForms_apply",
+    "GLCAffineCartier.ChartAffine.signed_iff",
+    "GLCAffineCartier.ChartAffine.form_forced",
+    "GLCAffineCartier.ChartAffine.signedArrow",
+    "GLCAffineCartier.ChartAffine.operator_ext",
+    "GLCAffineCartier.ChartAffine.signed_arrow_iff",
+    "GLCAffineCartier.ChartAffine.signedFunctor",
+    "GLCAffineCartier.ChartAffine.signedFull",
+    "GLCAffineCartier.ChartAffine.signedFaithful",
+    "GLCAffineCartier.ChartAffine.comparison",
+    "GLCAffineCartier.ChartAffine.operator_image",
+    "GLCAffineCartier.ChartAffine.signedCartier",
+    "GLCAffineCartier.ChartAffine.signedCounit",
+    "GLCAffineCartier.ChartAffine.counit_section",
     "GLCSpectral.sign",
     "GLCSpectral.sign_succ",
     "GLCSpectral.part",

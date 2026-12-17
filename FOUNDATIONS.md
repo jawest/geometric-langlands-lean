@@ -1130,11 +1130,29 @@ and counit. The counit is an isomorphism of [sheaves with operators](GLCAffineCa
 and acts on both the module and its explicit form target.
 
 The [presented Cartier equivalence](GLCAffineCartierSignedEquivalence.lean)
-keeps the chosen chart data on objects. [Arrows](GLCAffineCartierPresented.lean)
-are sheaf maps admitting a matching lift. The lift is
-[unique](GLCAffineCartierFaithful.lean) by evaluation on both affine charts.
-On the connection side, `arrow_iff` characterizes these arrows by the
-underlying module lift together with ∇′f = (id ⊗ f)∇ on every open.
+keeps the chosen chart data on objects. Its [module arrows](GLCAffineCartierPresented.lean)
+can be taken to be **all** sheaf maps between the glued objects.
+Every such map has a [unique matching lift](GLCAffineCartierFull.lean).
+Indeed, on each affine chart, [global numerators](GLCAffineCartierNumerators.lean)
+give back the module map, even for infinitely generated modules.
+A section vanishing on D(f) is killed by a power of f, with one exponent
+sufficing by compactness of Spec. This clears denominators in the proof
+that global sections of the associated module are all numerators.
+
+The [two restrictions](GLCAffineCartierRestrictionMaps.lean) induce the
+same map on the Laurent overlap. [Testing on numerators](GLCAffineCartierRecoveredSquare.lean)
+gives the transition square, which [extends to all fractions](GLCAffineCartierLaurentMaps.lean)
+by cancellation of the inverted scalar. `restrictionEquiv` identifies
+a sheaf map with its compatible chart maps. Its inverse uses the
+equalizer lift, and the two projections detect equality.
+
+On the connection side [`presented_iff`](GLCAffineCartierFullHorizontal.lean)
+reduces the condition on an arbitrary sheaf map to ∇′f = (id ⊗ f)∇ on
+every open. No matching lift is required as input. Even for maps into
+the ambient category of sheaves with operators, the form component of
+a horizontal square between these objects is forced by its base map.
+The F₃ test recovers the unique lift of minus the identity and checks
+that it negates a nonzero derivative on the pole example.
 The [tensor map](GLCAffineCartierTensorArrow.lean) uses the signed
 twist −2 and is defined for every map of the underlying sheaves. It
 [agrees with the glued form map](GLCAffineCartierTensorDescent.lean)
@@ -1143,9 +1161,70 @@ on each chart. The unit and counit recover the preceding natural
 isomorphisms, including the counit map on forms. The F₃ pole example
 tests a section with nonzero derivative through this signed counit.
 
-An intrinsic sheaf equivalence would require constructing horizontal invariants
-independently of these presentations and comparing arbitrary objects
-and morphisms with the chart models. No identification with Proj is used.
+For ordinary modules, [`image_iff`](GLCAffineCartierImage.lean) characterizes
+the essential image on the glued projective line. A module sheaf belongs
+exactly when its two chart pullbacks are each isomorphic to the associated
+sheaf of some polynomial module. The full subcategory `OnCharts` requires
+only existence. The realization gives an equivalence onto this subcategory.
+
+To [recover the transition](GLCAffineCartierReadTransition.lean), compare
+the chart frames after pullback to their intersection. On the infinity
+side [restrict scalars by inversion](GLCAffineCartierReframe.lean), so
+the [overlap isomorphism](GLCAffineCartierOverlapIso.lean) becomes Laurent-linear.
+The transposed chart frames then [lift into the equalizer](GLCAffineCartierReconstruction.lean).
+The lift is an isomorphism on every subopen of either chart and recovers
+both original frames. Over F₃ the test transports a nonzero global section
+of the quadratic twist through this reconstruction and reads back X² + X.
+
+For a module sheaf M with a p-flat operator on each chart pullback,
+[`onCharts_flat_iff`](GLCAffineCartierAdmissible.lean) identifies the
+condition for horizontal affine presentations with the same `OnCharts`
+condition. Read each [operator on polynomial numerators](GLCAffineCartierReadFlat.lean).
+Its Leibniz rule and vanishing p-th iterate hold on the module, and
+clearing denominators by p-th powers gives agreement on every chart open.
+
+The remaining test in [`admissible_iff`](GLCAffineCartierAdmissible.lean)
+is that for some such frames the [recovered transition](GLCAffineCartierFlatFrames.lean)
+e from infinity to zero satisfies e∇ᵧ = −X²∇ₓe on Laurent sections.
+The [inverse equation](GLCAffineCartierFlatTransition.lean) follows by
+semilinearity. This condition is necessary and sufficient for a
+[realization](GLCAffineCartierFlatRecovery.lean) with a sheaf isomorphism
+horizontal on both chart pullbacks. Necessity uses [recovery of the
+original backward transition](GLCAffineCartierReadBack.lean).
+
+[Transport the operator](GLCAffineCartierRebase.lean) back to M, keeping
+the glued form target. Its [pairing](GLCAffineCartierRecoveredTensor.lean)
+represents tensor by the signed twist −2 and satisfies the Leibniz formula.
+The signed equation on every open is equivalent to [horizontality on
+both charts](GLCAffineCartierFlatArrows.lean), independently of the two
+recoveries. Over F₃ the pole example checks that a nonzero derivative
+survives a fresh recovery.
+
+Over a field of characteristic p > 0, [`cartier`](GLCAffineCartierOnCharts.lean)
+equates the full subcategory `OnCharts` of module sheaves with
+[`FlatSheaf`](GLCAffineCartierFlatSheaf.lean). On the module side both
+chart pullbacks must be isomorphic to associated modules. On the connection
+side the two p-flat chart operators must also satisfy the existence and
+transition condition above. Neither side stores chosen presentations.
+Arrows on the connection side are sheaf maps horizontal on both charts.
+The [unit and counit formulas](GLCAffineCartierChartTrips.lean) express
+each round trip in terms of chart recovery and the coefficient-preserving
+Cartier comparison for Y ↦ Xᵖ.
+
+The [signed operator](GLCAffineCartierChartSigned.lean) acts on the
+original sheaf with target representing tensor by the signed twist −2.
+Its [fully faithful realization](GLCAffineCartierChartOperators.lean)
+determines the form map from the underlying sheaf map.
+[`signedCartier`](GLCAffineCartierChartCounit.lean) gives the equivalence
+onto the full subcategory of operators isomorphic to these realizations.
+The F₃ test lifts a nonconstant section through the counit and checks
+that its nonzero derivative returns to the original derivative.
+
+The input here is a pair of flat chart operators on the actual pullbacks.
+Relating arbitrary intrinsic sheaf connections to that input still needs
+restriction and chart compatibility theorems. Replacing `OnCharts` by an
+intrinsic quasi-coherence condition needs the affine associated-module
+criterion and locality. No identification with Proj is used.
 
 [GLC1TorusPunctured.lean](GLC1TorusPunctured.lean) extends the
 single-point argument to the punctured line `D(X)`. For every element

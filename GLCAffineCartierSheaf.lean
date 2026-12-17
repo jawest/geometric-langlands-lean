@@ -74,7 +74,7 @@ def laurentModule (C : Chart (baseOpen k)) : ModuleCat.{u} B := by
     IsLocalizedModule.module Sₓ (LinearMap.id : C.overlap.obj →ₗ[k[X]] C.overlap.obj)
   exact ModuleCat.of B C.overlap.obj
 
-private theorem chart_compare (C : Chart (baseOpen k)) (N : ModuleCat.{u} B)
+theorem chart_compare (C : Chart (baseOpen k)) (N : ModuleCat.{u} B)
     (ρ : B ≃+* B) (e : C.overlap.obj ≃+ N)
     (h : ∀ a : k[X], ∀ x, e (a • x) = ρ (j a) • e x) :
     let g := Spec.map (CommRingCat.ofHom (ρ.toRingHom.comp (j)))
