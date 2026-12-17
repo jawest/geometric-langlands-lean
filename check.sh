@@ -476,6 +476,13 @@ import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
 import GLCLaurentProductPower
+import GLCTorusLaurent
+import GLCTorusYoneda
+import GLCTorusFaces
+import GLCTorusExterior
+import GLCTorusRetraction
+import GLCTorusSigned
+import GLCTorusAllDegrees
 import GLCProjectiveLinePowerTwist
 import GLCProjectiveLinePowerComparison
 import GLCProjectiveLinePowerSections
@@ -2438,6 +2445,708 @@ set_option warningAsError true
 #print axioms GLCLaurentProduct.invariant_pull
 #print axioms GLCLaurentProduct.alternating_zero
 #print axioms GLCLaurentProduct.diag_collision
+#print axioms GLCTorusAtlas.V
+#print axioms GLCTorusAtlas.Form
+#print axioms GLCTorusAtlas.potential
+#print axioms GLCTorusAtlas.step
+#print axioms GLCTorusAtlas.tangent
+#print axioms GLCTorusAtlas.potential_tangent
+#print axioms GLCTorusAtlas.tangent_comp
+#print axioms GLCTorusAtlas.tangent_id
+#print axioms GLCTorusAtlas.pull
+#print axioms GLCTorusAtlas.pull_apply
+#print axioms GLCTorusAtlas.pull_comp
+#print axioms GLCTorusAtlas.pull_id
+#print axioms GLCTorusAtlas.invariantRows
+#print axioms GLCTorusAtlas.insert_zero
+#print axioms GLCTorusAtlas.insert_other
+#print axioms GLCTorusAtlas.face_before
+#print axioms GLCTorusAtlas.face_after
+#print axioms GLCTorusAtlas.face_multiply
+#print axioms GLCTorusAtlas.normalized
+#print axioms GLCTorusAtlas.mem_normalized
+#print axioms GLCTorusAtlas.insert_basis
+#print axioms GLCTorusAtlas.above
+#print axioms GLCTorusAtlas.off_diagonal
+#print axioms GLCTorusAtlas.volume
+#print axioms GLCTorusAtlas.volume_basis
+#print axioms GLCTorusAtlas.volume_ne_zero
+#print axioms GLCTorusAtlas.normalized_top
+#print axioms GLCTorusAtlas.normalized_other
+#print axioms GLCTorusAtlas.d
+#print axioms GLCTorusAtlas.d_formula
+#print axioms GLCTorusAtlas.d_normalized
+#print axioms GLCTorusAtlas.d_zero
+#print axioms GLCTorusAtlas.top_mem
+#print axioms GLCTorusAtlas.totalD
+#print axioms GLCTorusAtlas.totalD_zero
+#print axioms GLCTorusAtlas.topEquiv
+#print axioms GLCTorusAtlas.coeff
+#print axioms GLCTorusAtlas.concat
+#print axioms GLCTorusAtlas.concat_coeff
+#print axioms GLCTorusAtlas.concat_normalized
+#print axioms GLCTorusAtlas.volume_one
+#print axioms GLCTorusAtlas.volume_two
+#print axioms GLCTorusAtlas.readOne
+#print axioms GLCTorusAtlas.read_single
+#print axioms GLCTorusAtlas.front
+#print axioms GLCTorusAtlas.middle
+#print axioms GLCTorusAtlas.back
+#print axioms GLCTorusAtlas.aw_one_one
+#print axioms GLCTorusAtlas.generator_square
+#print axioms GLCTorusAtlas.square_nonzero
+#print axioms GLCTorusAtlas.square
+#print axioms GLCTorusAtlas.square_scale
+#print axioms GLCTorusAtlas.square_natural
+#print axioms GLCTorusAtlas.square_concat
+#print axioms GLCTorusAtlas.square_weights
+#print axioms GLCTorusAtlas.oneForm
+#print axioms GLCTorusAtlas.pairForm
+#print axioms GLCTorusAtlas.pair_closed
+#print axioms GLCTorusAtlas.faces
+#print axioms GLCTorusAtlas.unit
+#print axioms GLCTorusAtlas.power_two
+#print axioms GLCTorusAtlas.product_wedge
+#print axioms GLCSpectral.dilation
+#print axioms GLCSpectral.dilation_eps
+#print axioms GLCSpectral.dilation_part
+#print axioms GLCSpectral.dilation_aug
+#print axioms GLCSpectral.restrictDG
+#print axioms GLCSpectral.restrictFunctor
+#print axioms GLCSpectral.chainLift
+#print axioms GLCSpectral.chainLift_apply
+#print axioms GLCSpectral.chainLift_gen
+#print axioms GLCSpectral.chainLift_scalar
+#print axioms GLCSpectral.chainLift_odd
+#print axioms GLCSpectral.chainLift_d
+#print axioms GLCSpectral.liftRestriction
+#print axioms GLCSpectral.chainLift_coeff
+#print axioms GLCSpectral.chainLift_aug
+#print axioms GLCSpectral.restrict_qis
+#print axioms GLCSpectral.restrictBase
+#print axioms GLCSpectral.restrictBase_scale
+#print axioms GLCSpectral.even_sign
+#print axioms GLCSpectral.iterate_apply
+#print axioms GLCSpectral.iterate_cycle
+#print axioms GLCSpectral.iterateCycle
+#print axioms GLCSpectral.readCycle
+#print axioms GLCSpectral.read_iterate
+#print axioms GLCSpectral.read_injective
+#print axioms GLCSpectral.cycle_normal
+#print axioms GLCSpectral.readClass
+#print axioms GLCSpectral.yonedaCoord
+#print axioms GLCSpectral.coord_iterate
+#print axioms GLCSpectral.class_injective
+#print axioms GLCSpectral.evenCompose
+#print axioms GLCSpectral.compose_iterate
+#print axioms GLCSpectral.yonedaMul
+#print axioms GLCSpectral.yonedaMul_coord
+#print axioms GLCSpectral.yonedaMul_product
+#print axioms GLCSpectral.restrictClass
+#print axioms GLCSpectral.restrict_coord
+#print axioms GLCSpectral.restrict_iterate
+#print axioms GLCSpectral.lift_intertwines
+#print axioms GLCSpectral.restrict_cl
+#print axioms GLCSpectral.restrict_mul
+#print axioms GLCSpectral.baseMap
+#print axioms GLCSpectral.baseQuotient
+#print axioms GLCSpectral.shiftRepresentative
+#print axioms GLCSpectral.classEquiv
+#print axioms GLCSpectral.classEquiv_cl
+#print axioms GLCSpectral.yonedaTranslated
+#print axioms GLCSpectral.classEquiv_mul
+#print axioms GLCSpectral.classEquiv_product
+#print axioms GLCSpectral.pointRestriction
+#print axioms GLCSpectral.lift_over_point
+#print axioms GLCSpectral.lift_over_class
+#print axioms GLCSpectral.classEquiv_fac
+#print axioms GLCSpectral.restriction_inverts
+#print axioms GLCSpectral.derivedRestriction
+#print axioms GLCSpectral.pointIso
+#print axioms GLCSpectral.restriction_square
+#print axioms GLCTorusAtlas.orientation
+#print axioms GLCTorusAtlas.orientation_sq
+#print axioms GLCTorusAtlas.orientation_add
+#print axioms GLCTorusAtlas.orient
+#print axioms GLCTorusAtlas.comparison
+#print axioms GLCTorusAtlas.toYoneda
+#print axioms GLCTorusAtlas.toYoneda_cycle
+#print axioms GLCTorusAtlas.toYoneda_coord
+#print axioms GLCTorusAtlas.concat_yoneda
+#print axioms GLCTorusAtlas.square_yoneda
+#print axioms GLCTorusAtlas.identityCycle
+#print axioms GLCTorusAtlas.degree_zero
+#print axioms GLCTorusAtlas.degree_two
+#print axioms GLCTorusAtlas.degree_four
+#print axioms GLCTorusAtlas.aw_product
+#print axioms GLCTorusAtlas.generator_product
+#print axioms GLCTorusAtlas.dilation_weights
+#print axioms GLCTorusAtlas.localizedComparison
+#print axioms GLCTorusAtlas.localized_concat
+#print axioms GLCTorusAtlas.localized_square
+#print axioms GLCTorusAtlas.localized_generator
+#print axioms GLCTorusFrame.W
+#print axioms GLCTorusFrame.R
+#print axioms GLCTorusFrame.axis
+#print axioms GLCTorusFrame.decompose
+#print axioms GLCTorusFrame.χ
+#print axioms GLCTorusFrame.χ_add
+#print axioms GLCTorusFrame.χ_zero
+#print axioms GLCTorusFrame.logWeight
+#print axioms GLCTorusFrame.logWeight_apply
+#print axioms GLCTorusFrame.scale
+#print axioms GLCTorusFrame.scale_χ
+#print axioms GLCTorusFrame.scale_coeff
+#print axioms GLCTorusFrame.euler
+#print axioms GLCTorusFrame.euler_χ
+#print axioms GLCTorusFrame.euler_coeff
+#print axioms GLCTorusFrame.proj
+#print axioms GLCTorusFrame.coords
+#print axioms GLCTorusFrame.coords_D
+#print axioms GLCTorusFrame.coords_log
+#print axioms GLCTorusFrame.assemble
+#print axioms GLCTorusFrame.assemble_apply
+#print axioms GLCTorusFrame.assemble_log
+#print axioms GLCTorusFrame.coords_assemble
+#print axioms GLCTorusFrame.D_χ
+#print axioms GLCTorusFrame.frame
+#print axioms GLCTorusFrame.expand
+#print axioms GLCTorusFrame.monomial
+#print axioms GLCTorusFrame.monomial_χ
+#print axioms GLCTorusFrame.monomial_comp
+#print axioms GLCTorusFrame.pull_log
+#print axioms GLCTorusFrame.pull_coords
+#print axioms GLCTorusFrame.embed
+#print axioms GLCTorusFrame.embed_apply
+#print axioms GLCTorusFrame.coords_embed
+#print axioms GLCTorusFrame.embed_injective
+#print axioms GLCTorusFrame.matrixTangent
+#print axioms GLCTorusFrame.matrix_axis
+#print axioms GLCTorusFrame.read_expand
+#print axioms GLCTorusFrame.embed_natural
+#print axioms GLCTorusFrame.matrix_comp
+#print axioms GLCTorusFrame.matrix_faithful
+#print axioms GLCTorusFrame.edge
+#print axioms GLCTorusFrame.weights
+#print axioms GLCTorusFrame.weights_axis
+#print axioms GLCTorusFrame.potential_axis
+#print axioms GLCTorusFrame.edge_tangent
+#print axioms GLCTorusFrame.weights_comp
+#print axioms GLCTorusFrame.weights_id
+#print axioms GLCTorusFrame.ring_comp
+#print axioms GLCTorusFrame.ring_id
+#print axioms GLCTorusFrame.atlas_natural
+#print axioms GLCTorusFrame.pull_faces_comp
+#print axioms GLCTorusFrame.pull_faces_id
+#print axioms GLCTorusFrame.kaehlerRow
+#print axioms GLCTorusFrame.inclusion
+#print axioms GLCTorusFrame.inclusion_mono
+#print axioms GLCTorusFrame.projection_before
+#print axioms GLCTorusFrame.projection_after
+#print axioms GLCTorusFrame.unit_other
+#print axioms GLCTorusFrame.unit_coordinate
+#print axioms GLCTorusFrame.multiply_coordinate
+#print axioms GLCTorusFrame.pairWeights
+#print axioms GLCTorusFrame.pairIso
+#print axioms GLCTorusFrame.pair_log
+#print axioms GLCTorusFrame.pair_compare
+#print axioms GLCTorusFrame.E
+#print axioms GLCTorusFrame.symbol
+#print axioms GLCTorusFrame.wedgeD
+#print axioms GLCTorusFrame.wedgeD_apply
+#print axioms GLCTorusFrame.wedgeD_sq
+#print axioms GLCTorusFrame.wedgeD_zero
+#print axioms GLCTorusFrame.left_grade
+#print axioms GLCTorusFrame.interior
+#print axioms GLCTorusFrame.interior_sign
+#print axioms GLCTorusFrame.interior_grade
+#print axioms GLCTorusFrame.dualWeight
+#print axioms GLCTorusFrame.dualWeight_eval
+#print axioms GLCTorusFrame.contraction
+#print axioms GLCTorusFrame.Forms
+#print axioms GLCTorusFrame.Degree
+#print axioms GLCTorusFrame.blocks
+#print axioms GLCTorusFrame.d
+#print axioms GLCTorusFrame.d_apply
+#print axioms GLCTorusFrame.d_sq
+#print axioms GLCTorusFrame.d_degree
+#print axioms GLCTorusFrame.d_constant
+#print axioms GLCTorusFrame.homotopy
+#print axioms GLCTorusFrame.homotopy_degree
+#print axioms GLCTorusFrame.homotopy_zero
+#print axioms GLCTorusFrame.retract
+#print axioms GLCTorusFrame.exact_iff
+#print axioms GLCTorusFrame.ofFunction
+#print axioms GLCTorusFrame.ofOne
+#print axioms GLCTorusFrame.ofOne_apply
+#print axioms GLCTorusFrame.ofOne_injective
+#print axioms GLCTorusFrame.ofOne_degree
+#print axioms GLCTorusFrame.ofOne_surjective
+#print axioms GLCTorusFrame.d_function
+#print axioms GLCTorusFrame.exterior_sign
+#print axioms GLCTorusFrame.wedgeD_leibniz
+#print axioms GLCTorusFrame.ofOne_constant
+#print axioms GLCTorusFrame.ofOne_log
+#print axioms GLCTorusFrame.ofOne_embed
+#print axioms GLCTorusFrame.covector
+#print axioms GLCTorusFrame.ofOne_covector
+#print axioms GLCTorusFrame.representative
+#print axioms GLCTorusFrame.ofFunction_degree
+#print axioms GLCTorusFrame.ofFunction_surjective
+#print axioms GLCTorusFrame.ofOne_sub
+#print axioms GLCTorusFrame.representative_D
+#print axioms GLCTorusFrame.Actual
+#print axioms GLCTorusFrame.Log
+#print axioms GLCTorusFrame.scalars
+#print axioms GLCTorusFrame.scalars_single
+#print axioms GLCTorusFrame.scalars_eq
+#print axioms GLCTorusFrame.central
+#print axioms GLCTorusFrame.log_scalar
+#print axioms GLCTorusFrame.ofOne_add
+#print axioms GLCTorusFrame.ofOne_scalar
+#print axioms GLCTorusFrame.linearOne
+#print axioms GLCTorusFrame.degree_induction
+#print axioms GLCTorusFrame.skew_one
+#print axioms GLCTorusFrame.square_one
+#print axioms GLCTorusFrame.encode
+#print axioms GLCTorusFrame.encode_one
+#print axioms GLCTorusFrame.encode_function
+#print axioms GLCTorusFrame.fixedOne
+#print axioms GLCTorusFrame.fixed_coords
+#print axioms GLCTorusFrame.fixed_symbol
+#print axioms GLCTorusFrame.fixed
+#print axioms GLCTorusFrame.fixed_ι
+#print axioms GLCTorusFrame.decode
+#print axioms GLCTorusFrame.decode_single
+#print axioms GLCTorusFrame.decode_scalars
+#print axioms GLCTorusFrame.decode_encode_one
+#print axioms GLCTorusFrame.decode_encode
+#print axioms GLCTorusFrame.encode_fixed
+#print axioms GLCTorusFrame.encode_decode
+#print axioms GLCTorusFrame.comparison
+#print axioms GLCTorusFrame.Piece
+#print axioms GLCTorusFrame.degree_add
+#print axioms GLCTorusFrame.degree_mul
+#print axioms GLCTorusFrame.logPiece
+#print axioms GLCTorusFrame.encode_degree
+#print axioms GLCTorusFrame.fixed_degree
+#print axioms GLCTorusFrame.decode_degree
+#print axioms GLCTorusFrame.graded
+#print axioms GLCTorusFrame.graded_apply
+#print axioms GLCTorusFrame.encodeK
+#print axioms GLCTorusFrame.encodeK_apply
+#print axioms GLCTorusFrame.cotangent
+#print axioms GLCTorusFrame.cotangent_symbol
+#print axioms GLCTorusFrame.symbol_axis
+#print axioms GLCTorusFrame.cotangent_comp
+#print axioms GLCTorusFrame.cotangent_id
+#print axioms GLCTorusFrame.wedgePull
+#print axioms GLCTorusFrame.wedgePull_degree
+#print axioms GLCTorusFrame.logPull
+#print axioms GLCTorusFrame.logPull_single
+#print axioms GLCTorusFrame.logPull_comp
+#print axioms GLCTorusFrame.logPull_id
+#print axioms GLCTorusFrame.logPull_degree
+#print axioms GLCTorusFrame.actualPull
+#print axioms GLCTorusFrame.actualPull_apply
+#print axioms GLCTorusFrame.encode_natural
+#print axioms GLCTorusFrame.actualPull_degree
+#print axioms GLCTorusFrame.actualPull_comp
+#print axioms GLCTorusFrame.actualPull_id
+#print axioms GLCTorusFrame.actualPull_function
+#print axioms GLCTorusFrame.actualPull_log
+#print axioms GLCTorusFrame.actualPull_one
+#print axioms GLCTorusFrame.actualPull_wedge
+#print axioms GLCTorusFrame.logD
+#print axioms GLCTorusFrame.logD_single
+#print axioms GLCTorusFrame.logD_pull
+#print axioms GLCTorusFrame.logD_leibniz
+#print axioms GLCTorusFrame.exteriorD
+#print axioms GLCTorusFrame.exteriorD_apply
+#print axioms GLCTorusFrame.encode_D
+#print axioms GLCTorusFrame.exteriorD_sq
+#print axioms GLCTorusFrame.exteriorD_degree
+#print axioms GLCTorusFrame.exteriorD_leibniz
+#print axioms GLCTorusFrame.exteriorD_function
+#print axioms GLCTorusFrame.exteriorD_exact
+#print axioms GLCTorusFrame.exteriorD_pull
+#print axioms GLCTorusFrame.exteriorD_fixed
+#print axioms GLCTorusFrame.exteriorD_dlog
+#print axioms GLCTorusFrame.exteriorD_monomial
+#print axioms GLCTorusFrame.InvPiece
+#print axioms GLCTorusFrame.partialD
+#print axioms GLCTorusFrame.terms
+#print axioms GLCTorusFrame.invariants
+#print axioms GLCTorusFrame.diff
+#print axioms GLCTorusFrame.diff_sq
+#print axioms GLCTorusFrame.complex
+#print axioms GLCTorusFrame.constantComplex
+#print axioms GLCTorusFrame.complex_d
+#print axioms GLCTorusFrame.termPull
+#print axioms GLCTorusFrame.constantPull
+#print axioms GLCTorusFrame.chainPull
+#print axioms GLCTorusFrame.invariantPull
+#print axioms GLCTorusFrame.wedgePull_id
+#print axioms GLCTorusFrame.wedgePull_comp
+#print axioms GLCTorusFrame.deRhamNerve
+#print axioms GLCTorusFrame.constantNerve
+#print axioms GLCTorusFrame.includeTerm
+#print axioms GLCTorusFrame.includeChain
+#print axioms GLCTorusFrame.actualPull_fixed
+#print axioms GLCTorusFrame.include_natural
+#print axioms GLCTorusFrame.nerveInclusion
+#print axioms GLCTorusFrame.projectTerm
+#print axioms GLCTorusFrame.project_D
+#print axioms GLCTorusFrame.projectChain
+#print axioms GLCTorusFrame.project_fixed
+#print axioms GLCTorusFrame.include_project
+#print axioms GLCTorusFrame.contract
+#print axioms GLCTorusFrame.contract_apply
+#print axioms GLCTorusFrame.contract_zero
+#print axioms GLCTorusFrame.contract_grade
+#print axioms GLCTorusFrame.deformation
+#print axioms GLCTorusFrame.lowerTerm
+#print axioms GLCTorusFrame.lower
+#print axioms GLCTorusFrame.lower_succ
+#print axioms GLCTorusFrame.chainDeformation
+#print axioms GLCTorusFrame.objectEquiv
+#print axioms GLCTorusFrame.nerve_quasiIso
+#print axioms GLCTorusFrame.logAlgebra
+#print axioms GLCTorusTotal.dual
+#print axioms GLCTorusTotal.projector
+#print axioms GLCTorusTotal.projector_idem
+#print axioms GLCTorusTotal.projector_natural
+#print axioms GLCTorusTotal.projector_d
+#print axioms GLCTorusTotal.fixed_iff
+#print axioms GLCTorusTotal.full
+#print axioms GLCTorusTotal.fullMap
+#print axioms GLCTorusTotal.project
+#print axioms GLCTorusTotal.project_idem
+#print axioms GLCTorusTotal.project_natural
+#print axioms GLCTorusTotal.Splitting
+#print axioms GLCTorusTotal.split
+#print axioms GLCTorusTotal.normalized
+#print axioms GLCTorusTotal.normalizedMap
+#print axioms GLCTorusTotal.normalized_i
+#print axioms GLCTorusTotal.normalized_r
+#print axioms GLCTorusTotal.normalizer
+#print axioms GLCTorusTotal.normalizationRetract
+#print axioms GLCTorusTotal.fixed_factor
+#print axioms GLCTorusTotal.Col
+#print axioms GLCTorusTotal.Double
+#print axioms GLCTorusTotal.Cell
+#print axioms GLCTorusTotal.Grid
+#print axioms GLCTorusTotal.hor
+#print axioms GLCTorusTotal.ver
+#print axioms GLCTorusTotal.D
+#print axioms GLCTorusTotal.hor_zero
+#print axioms GLCTorusTotal.hor_succ
+#print axioms GLCTorusTotal.ver_zero
+#print axioms GLCTorusTotal.ver_succ
+#print axioms GLCTorusTotal.hor_sq
+#print axioms GLCTorusTotal.ver_sq
+#print axioms GLCTorusTotal.anti
+#print axioms GLCTorusTotal.D_sq
+#print axioms GLCTorusTotal.along
+#print axioms GLCTorusTotal.along_apply
+#print axioms GLCTorusTotal.along_D
+#print axioms GLCTorusTotal.On
+#print axioms GLCTorusTotal.diagonal
+#print axioms GLCTorusTotal.on_D
+#print axioms GLCTorusTotal.on_along
+#print axioms GLCTorusTotal.term
+#print axioms GLCTorusTotal.differential
+#print axioms GLCTorusTotal.differential_sq
+#print axioms GLCTorusTotal.total
+#print axioms GLCTorusTotal.total_d
+#print axioms GLCTorusTotal.totalMap
+#print axioms GLCTorusTotal.totalFunctor
+#print axioms GLCTorusTotal.Diagram
+#print axioms GLCTorusTotal.normalizedTotal
+#print axioms GLCTorusTotal.onTotals
+#print axioms GLCTorusTotal.normalized_column_quasiIso
+#print axioms GLCTorusTotal.normalized_total_quasiIso
+#print axioms GLCTorusTotal.Below
+#print axioms GLCTorusTotal.below_on
+#print axioms GLCTorusTotal.below_hor
+#print axioms GLCTorusTotal.ColumnData
+#print axioms GLCTorusTotal.T
+#print axioms GLCTorusTotal.T_apply
+#print axioms GLCTorusTotal.T_comm
+#print axioms GLCTorusTotal.T_along
+#print axioms GLCTorusTotal.below_zero
+#print axioms GLCTorusTotal.h_zero
+#print axioms GLCTorusTotal.T_on
+#print axioms GLCTorusTotal.T_drop
+#print axioms GLCTorusTotal.iterateT
+#print axioms GLCTorusTotal.iterate_succ
+#print axioms GLCTorusTotal.iterate_right
+#print axioms GLCTorusTotal.iterate_along
+#print axioms GLCTorusTotal.iterate_comm
+#print axioms GLCTorusTotal.iterate_on
+#print axioms GLCTorusTotal.iterate_image
+#print axioms GLCTorusTotal.stable
+#print axioms GLCTorusTotal.back
+#print axioms GLCTorusTotal.back_along
+#print axioms GLCTorusTotal.along_back
+#print axioms GLCTorusTotal.back_comm
+#print axioms GLCTorusTotal.inverse
+#print axioms GLCTorusTotal.inverseChain
+#print axioms GLCTorusTotal.total_inverse
+#print axioms GLCTorusTotal.series
+#print axioms GLCTorusTotal.series_succ
+#print axioms GLCTorusTotal.series_on
+#print axioms GLCTorusTotal.series_zero
+#print axioms GLCTorusTotal.series_identity
+#print axioms GLCTorusTotal.total_identity
+#print axioms GLCTorusTotal.step
+#print axioms GLCTorusTotal.lowering
+#print axioms GLCTorusTotal.lowering_succ
+#print axioms GLCTorusTotal.totalDeformation
+#print axioms GLCTorusTotal.totalEquiv
+#print axioms GLCTorusTotal.total_quasiIso
+#print axioms GLCTorusTotal.comparison
+#print axioms GLCTorusTotal.Vertical
+#print axioms GLCTorusTotal.verticalR
+#print axioms GLCTorusTotal.verticalH
+#print axioms GLCTorusTotal.verticalH_apply
+#print axioms GLCTorusTotal.signed_twice
+#print axioms GLCTorusTotal.vertical_deformation
+#print axioms GLCTorusTotal.liftVertical
+#print axioms GLCTorusTotal.contract_fixed
+#print axioms GLCTorusTotal.torusVertical
+#print axioms GLCTorusTotal.invariantTotal
+#print axioms GLCTorusTotal.laurentTotal
+#print axioms GLCTorusTotal.totalInclusion
+#print axioms GLCTorusTotal.column_quasiIso
+#print axioms GLCTorusTotal.inclusion_quasiIso
+#print axioms GLCTorusTotal.cohomologyIso
+#print axioms GLCTorusTotal.constant_wedge
+#print axioms GLCTorusTotal.high_zero
+#print axioms GLCTorusTotal.deleteMap
+#print axioms GLCTorusTotal.wipe
+#print axioms GLCTorusTotal.wipe_self
+#print axioms GLCTorusTotal.wipe_other
+#print axioms GLCTorusTotal.remove
+#print axioms GLCTorusTotal.sweep
+#print axioms GLCTorusTotal.sweep_fixed
+#print axioms GLCTorusTotal.sweep_basis
+#print axioms GLCTorusTotal.low_zero
+#print axioms GLCTorusTotal.N
+#print axioms GLCTorusTotal.readCell
+#print axioms GLCTorusTotal.writeCell
+#print axioms GLCTorusTotal.write_read
+#print axioms GLCTorusTotal.read_killed
+#print axioms GLCTorusTotal.only_diagonal
+#print axioms GLCTorusTotal.odd_zero
+#print axioms GLCTorusTotal.invariant_d
+#print axioms GLCTorusTotal.termToCohomology
+#print axioms GLCTorusTotal.termToLaurent
+#print axioms GLCTorusTotal.laurent_odd_zero
+#print axioms GLCTorusTotal.top
+#print axioms GLCTorusTotal.det
+#print axioms GLCTorusTotal.det_top
+#print axioms GLCTorusTotal.top_ext
+#print axioms GLCTorusTotal.isolate
+#print axioms GLCTorusTotal.read_write
+#print axioms GLCTorusTotal.readTop
+#print axioms GLCTorusTotal.readTop_injective
+#print axioms GLCTorusTotal.readTop_surjective
+#print axioms GLCTorusTotal.topCoord
+#print axioms GLCTorusTotal.evenCoord
+#print axioms GLCTorusTotal.laurentCoord
+#print axioms GLCTorusTotal.twice
+#print axioms GLCTorusTotal.twice_comp
+#print axioms GLCTorusTotal.squareI
+#print axioms GLCTorusTotal.squareL
+#print axioms GLCTorusTotal.double_cotangent
+#print axioms GLCTorusTotal.double_top
+#print axioms GLCTorusTotal.double_piece
+#print axioms GLCTorusTotal.squareInvariant
+#print axioms GLCTorusTotal.squareLaurent
+#print axioms GLCTorusTotal.square_naturality
+#print axioms GLCTorusTotal.double_cell
+#print axioms GLCTorusTotal.double_term
+#print axioms GLCTorusTotal.term_pi
+#print axioms GLCTorusTotal.homology_square
+#print axioms GLCTorusTotal.square_scale
+#print axioms GLCTorusTotal.H
+#print axioms GLCTorusTotal.cycleLift
+#print axioms GLCTorusTotal.cycleLift_i
+#print axioms GLCTorusTotal.cycleLift_π
+#print axioms GLCTorusTotal.canonical
+#print axioms GLCTorusTotal.canonical_lift
+#print axioms GLCTorusTotal.diagonalRep
+#print axioms GLCTorusTotal.readInclusion
+#print axioms GLCTorusTotal.diagonal_formula
+#print axioms GLCTorusTotal.classOf
+#print axioms GLCTorusTotal.fundamental
+#print axioms GLCTorusTotal.fundamental_ne_zero
+#print axioms GLCTorusTotal.cup
+#print axioms GLCTorusTotal.cup_concat
+#print axioms GLCTorusTotal.cup_square
+#print axioms GLCTorusTotal.firstCut
+#print axioms GLCTorusTotal.lastCut
+#print axioms GLCTorusTotal.first_basis
+#print axioms GLCTorusTotal.last_basis
+#print axioms GLCTorusTotal.top_wedge
+#print axioms GLCTorusTotal.pull_scalar
+#print axioms GLCTorusTotal.cup_AW
+#print axioms GLCTorusAW.U
+#print axioms GLCTorusAW.L
+#print axioms GLCTorusAW.act
+#print axioms GLCTorusAW.act_comp
+#print axioms GLCTorusAW.block
+#print axioms GLCTorusAW.faces
+#print axioms GLCTorusAW.faces_block
+#print axioms GLCTorusAW.forms_block
+#print axioms GLCTorusAW.Hdiff
+#print axioms GLCTorusAW.Hdiff_val
+#print axioms GLCTorusAW.Vdiff
+#print axioms GLCTorusAW.Vdiff_val
+#print axioms GLCTorusAW.wedge
+#print axioms GLCTorusAW.wedge_val
+#print axioms GLCTorusAW.h_sign
+#print axioms GLCTorusAW.horizontal
+#print axioms GLCTorusAW.vertical
+#print axioms GLCTorusAW.point
+#print axioms GLCTorusAW.point_eq
+#print axioms GLCTorusAW.point_ne
+#print axioms GLCTorusAW.point_on
+#print axioms GLCTorusAW.point_map
+#print axioms GLCTorusAW.point_add
+#print axioms GLCTorusAW.point_sign
+#print axioms GLCTorusAW.on_induct
+#print axioms GLCTorusAW.Raw
+#print axioms GLCTorusAW.pair
+#print axioms GLCTorusAW.pair_add
+#print axioms GLCTorusAW.pair_add_right
+#print axioms GLCTorusAW.pair_zero
+#print axioms GLCTorusAW.pair_zero_right
+#print axioms GLCTorusAW.mix
+#print axioms GLCTorusAW.mix_add
+#print axioms GLCTorusAW.mix_add_right
+#print axioms GLCTorusAW.mix_zero
+#print axioms GLCTorusAW.mix_zero_right
+#print axioms GLCTorusAW.mix_point
+#print axioms GLCTorusAW.mix_on
+#print axioms GLCTorusAW.H_point
+#print axioms GLCTorusAW.V_point
+#print axioms GLCTorusAW.D_point
+#print axioms GLCTorusAW.point_shift
+#print axioms GLCTorusAW.D_pair
+#print axioms GLCTorusAW.D_mix_point
+#print axioms GLCTorusAW.D_mix
+#print axioms GLCTorusAW.expand
+#print axioms GLCTorusAW.shrink
+#print axioms GLCTorusAW.shrink_expand
+#print axioms GLCTorusAW.expand_degenerate
+#print axioms GLCTorusAW.restore
+#print axioms GLCTorusAW.Arr
+#print axioms GLCTorusAW.product
+#print axioms GLCTorusAW.product_on
+#print axioms GLCTorusAW.product_add
+#print axioms GLCTorusAW.product_add_right
+#print axioms GLCTorusAW.product_zero
+#print axioms GLCTorusAW.product_zero_right
+#print axioms GLCTorusAW.Leibniz
+#print axioms GLCTorusAW.multiply
+#print axioms GLCTorusAW.closed
+#print axioms GLCTorusAW.Boundary
+#print axioms GLCTorusAW.boundary_add
+#print axioms GLCTorusAW.boundary_left
+#print axioms GLCTorusAW.boundary_right
+#print axioms GLCTorusAW.change_representatives
+#print axioms GLCTorusAW.expand_shrink_point
+#print axioms GLCTorusAW.restore_pair
+#print axioms GLCTorusAW.restore_mix
+#print axioms GLCTorusAW.Z
+#print axioms GLCTorusAW.Coh
+#print axioms GLCTorusAW.readZ
+#print axioms GLCTorusAW.cl
+#print axioms GLCTorusAW.read_on
+#print axioms GLCTorusAW.read_closed
+#print axioms GLCTorusAW.read_injective
+#print axioms GLCTorusAW.cl_surjective
+#print axioms GLCTorusAW.realizes
+#print axioms GLCTorusAW.cycleProduct
+#print axioms GLCTorusAW.cycleProduct_read
+#print axioms GLCTorusAW.d_boundary
+#print axioms GLCTorusAW.zero_iff
+#print axioms GLCTorusAW.same_class
+#print axioms GLCTorusAW.independence
+#print axioms GLCTorusAW.rep
+#print axioms GLCTorusAW.rep_cl
+#print axioms GLCTorusAW.cohomologyProduct
+#print axioms GLCTorusAW.product_cl
+#print axioms GLCTorusAW.lead
+#print axioms GLCTorusAW.single_lift
+#print axioms GLCTorusAW.lead_wedge
+#print axioms GLCTorusAW.canonical_product
+#print axioms GLCTorusAW.unprojected
+#print axioms GLCTorusAW.lifted
+#print axioms GLCTorusAW.lifted_class
+#print axioms GLCTorusAW.lifted_read
+#print axioms GLCTorusAW.regrade
+#print axioms GLCTorusAW.regrade_cl
+#print axioms GLCTorusAW.evenProduct
+#print axioms GLCTorusAW.even_formula
+#print axioms GLCTorusAW.arbitrary_cocycles
+#print axioms GLCTorusAW.testFunction
+#print axioms GLCTorusAW.normalized_test
+#print axioms GLCTorusAW.test_derivative
+#print axioms GLCTorusAW.testInput
+#print axioms GLCTorusAW.testInput_on
+#print axioms GLCTorusAW.testInput_expand
+#print axioms GLCTorusAW.nonzero_boundary
+#print axioms GLCTorusAW.perturbation
+#print axioms GLCTorusAW.perturbation_grid
+#print axioms GLCTorusAW.perturbation_zero
+#print axioms GLCTorusAW.perturbation_nonzero
+#print axioms GLCTorusAW.generatorLift
+#print axioms GLCTorusAW.changedLift
+#print axioms GLCTorusAW.changed_ne
+#print axioms GLCTorusAW.changed_class
+#print axioms GLCTorusAW.changed_product
+#print axioms GLCTorusAW.orientLinear
+#print axioms GLCTorusAW.scalar
+#print axioms GLCTorusAW.scalar_formula
+#print axioms GLCTorusAW.scalar_mul
+#print axioms GLCTorusAW.scalar_fundamental
+#print axioms GLCTorusAW.yoneda
+#print axioms GLCTorusAW.yoneda_value
+#print axioms GLCTorusAW.yoneda_class
+#print axioms GLCTorusAW.yoneda_product
+#print axioms GLCTorusAW.Classes
+#print axioms GLCTorusAW.polynomial
+#print axioms GLCTorusAW.polynomial_single
+#print axioms GLCTorusAW.Graded
+#print axioms GLCTorusAW.coordinates
+#print axioms GLCTorusAW.gradedRing
+#print axioms GLCTorusAW.gradedAlgebra
+#print axioms GLCTorusAW.presentation
+#print axioms GLCTorusAW.pack
+#print axioms GLCTorusAW.pack_add
+#print axioms GLCTorusAW.presentation_smul
+#print axioms GLCTorusAW.pack_smul
+#print axioms GLCTorusAW.homogeneous
+#print axioms GLCTorusAW.presentation_homogeneous
+#print axioms GLCTorusAW.homogeneous_mul
+#print axioms GLCTorusAW.homogeneous_cocycles
+#print axioms GLCTorusAW.generator
+#print axioms GLCTorusAW.unit_class
+#print axioms GLCTorusAW.generator_power
+#print axioms GLCTorusAW.finite_cycles
+#print axioms GLCTorusAW.finite_product
+#print axioms GLCTorusAW.degree_zero_rep
+#print axioms GLCTorusAW.changed_polynomial
+#print axioms GLCTorusAW.zero_class
+#print axioms GLCTorusAW.product_vanish
+#print axioms GLCTorusAW.component
+#print axioms GLCTorusAW.component_even
+#print axioms GLCTorusAW.component_zero
+#print axioms GLCTorusAW.component_regrade
+#print axioms GLCTorusAW.all_degrees
 #print axioms GLC1.ProjectiveLine.Power.laurent_T
 #print axioms GLC1.ProjectiveLine.Power.laurent_C
 #print axioms GLC1.ProjectiveLine.Power.laurent_chart
@@ -11961,6 +12670,7 @@ local notation "R" => Operators ℚ (-1) ⊤
 private def γ := (Scheme.ΓSpecIso (.of (Polynomial ℚ))).hom.hom
 
 -- A global product evaluated on both affine charts, after formal transpose.
+set_option synthInstance.maxHeartbeats 100000 in
 example :
     let x : R := ((antiIso ℚ (-1) (-1) (by decide)).hom.val.app (op ⊤)
       ((1+1 : R) * (1+1+1 : R))).unop
@@ -14362,6 +15072,195 @@ example : (coords ℚ (hTwo ℚ (χ ℚ (0, 3)))).1 (0, 3) = -(1/3) := by
   norm_num [iy, χ, Finsupp.single_apply]
 
 end LaurentProductSmoke
+
+section TorusYonedaSmoke
+open GLCTorusAtlas GLCSpectral DualNumber
+
+-- The bare determinant and the signed front/back product differ over ℚ.
+example : yonedaCoord ℚ 2 (toYoneda (volume ℚ 2)) = -1 ∧
+    yonedaCoord ℚ 2 (toYoneda (concat (volume ℚ 1) (volume ℚ 1))) = 1 := by
+  rw [toYoneda_coord, toYoneda_coord, concat_coeff]
+  norm_num [orientation, GLCTorusAtlas.coeff, volume_basis]
+
+-- The odd cell εe₂ scales by eight, even though e₂ scales by four.
+example : ((chainLift (2 : ℚ) ((ε : ℚ[ε]) • gen ℚ 2)) 2).snd = 8 := by
+  rw [chainLift_odd, Finsupp.smul_apply, Finsupp.smul_apply]
+  norm_num [gen]
+
+example : yonedaCoord ℚ 1 (restrictClass (2 : ℚ) 1 (generator ℚ)) = 2 ∧
+    yonedaCoord ℚ 2 (restrictClass (2 : ℚ) 2 (product ℚ (generator ℚ) (generator ℚ))) = 4 := by
+  rw [restrict_coord, restrict_coord, ← generator_product, ← degree_two, toYoneda_coord,
+    toYoneda_coord]
+  norm_num [orientation, GLCTorusAtlas.coeff, AlternatingMap.neg_apply, volume_basis]
+
+example : toYoneda (concat (volume ℚ 1) (volume ℚ 1)) ≠ 0 := by
+  rw [aw_product, degree_two]
+  exact GLCSpectral.square_ne_zero ℚ
+
+end TorusYonedaSmoke
+
+section TorusFrameSmoke
+open GLCTorusFrame GLCTorusAtlas GLC1.ProjectiveLine.Forms
+
+-- The new frame and the earlier two-variable multiplication agree.
+example (ω : Form ℚ 1 1) :
+    pullForm ℚ (pairIso ℚ).toAlgHom
+      (pullForm ℚ (monomial ℚ (weights (SimplexCategory.δ (1 : Fin 3)))) (embed ℚ ω)) =
+      pullForm ℚ (GLCLaurentProduct.mu ℚ) (oneForm ω) := by
+  rw [atlas_natural]
+  exact (pair_compare ℚ (pull ℚ 1 (SimplexCategory.δ (1 : Fin 3)) ω)).trans (faces ω).2.1
+
+-- The inner face replaces the second coordinate by the product of two.
+example :
+    pullForm ℚ (monomial ℚ (weights (SimplexCategory.δ (2 : Fin 4))))
+      (logWeight ℚ (![2,-3] : W 2)) = logWeight ℚ (![2,-3,-3] : W 3) := by
+  rw [pull_log]
+  congr 1
+  funext j
+  fin_cases j <;> decide
+
+example : coords ℚ (logWeight ℚ (![2,-3,5] : W 3)) 1 = -3 ∧
+    logWeight ℚ (![2,-3,5] : W 3) ≠ 0 := by
+  constructor
+  · rw [coords_log]
+    norm_num
+  · intro h
+    have e := coords_log ℚ (![2,-3,5] : W 3) 1
+    rw [h, map_zero] at e
+    have bad : (3 : ℚ) = 0 := by
+      apply (algebraMap ℚ (R ℚ 3)).injective
+      norm_num at e
+      rw [map_ofNat, map_zero]
+      exact e
+    norm_num at bad
+
+-- Contracting the second edge of w ∧ e₂ gives −3e₂ − w = (−2,0,−5).
+example :
+    ExteriorAlgebra.ιInv (GLCTorusFrame.interior ℚ (LinearMap.proj (1 : Fin 3))
+      (wedgeD ℚ (![2,-3,5] : W 3) (ExteriorAlgebra.ι ℚ (![0,1,0] : Fin 3 → ℚ)))) 2 = -5 := by
+  rw [wedgeD_apply, interior_sign, GLCTorusFrame.interior, CliffordAlgebra.contractLeft_ι]
+  change ExteriorAlgebra.ιInv ((-3 : ℚ) • ExteriorAlgebra.ι ℚ (![0,1,0] : Fin 3 → ℚ) -
+    ExteriorAlgebra.ι ℚ (symbol ℚ (![2,-3,5] : W 3)) * algebraMap ℚ (GLCTorusFrame.E ℚ 3) 1) 2 = -5
+  rw [map_one, mul_one, map_sub, map_smul, ExteriorAlgebra.ι_leftInverse,
+    ExteriorAlgebra.ι_leftInverse]
+  norm_num [symbol]
+  change (0 : ℚ) - ((5 : ℤ) : ℚ) = -5
+  norm_num
+
+end TorusFrameSmoke
+
+namespace TorusWedgeSmoke
+open GLCTorusFrame ExteriorAlgebra
+noncomputable section
+
+private def swap : W 3 →+ W 3 where
+  toFun w := ![w 1, w 0, w 2]
+  map_zero' := by funext i; fin_cases i <;> rfl
+  map_add' _ _ := by funext i; fin_cases i <;> rfl
+
+private def u : W 3 := ![1,0,2]
+private def v : W 3 := ![0,1,2]
+private def pair : Actual ℚ 3 :=
+  ι (R ℚ 3) (logWeight ℚ u) * ι (R ℚ 3) (logWeight ℚ v)
+
+-- Exchanging the first two edges reverses the mixed wedge.
+example : actualPull ℚ swap pair = -pair := by
+  rw [pair, map_mul, actualPull_log, actualPull_log,
+    show swap u = v from rfl, show swap v = u from rfl]
+  exact eq_neg_of_add_eq_zero_left (ι_add_mul_swap _ _)
+
+-- A contraction picks out the nonzero third coordinate of the second factor.
+example : pair ≠ 0 := by
+  intro h
+  have e := congrArg (fun x => encode ℚ x 0) h
+  dsimp only [pair] at e
+  rw [← fixed_symbol, ← fixed_symbol, ← fixed_ι, ← fixed_ι, ← map_mul, encode_fixed, Finsupp.single_eq_same,
+    map_zero (encode ℚ (n := 3))] at e
+  change ι ℚ (symbol ℚ u) * ι ℚ (symbol ℚ v) = 0 at e
+  have a := congrArg (GLCTorusFrame.interior ℚ (LinearMap.proj (0 : Fin 3))) e
+  rw [interior_sign, map_zero, GLCTorusFrame.interior, CliffordAlgebra.contractLeft_ι,
+    show (LinearMap.proj (0 : Fin 3)) (symbol ℚ u) = (1 : ℚ) by
+      change ((1 : ℤ) : ℚ) = 1
+      norm_num,
+    show (LinearMap.proj (0 : Fin 3)) (symbol ℚ v) = (0 : ℚ) by
+      change ((0 : ℤ) : ℚ) = 0
+      norm_num, one_smul, map_zero, mul_zero, sub_zero, ι_eq_zero_iff] at a
+  have z := congrFun a 2
+  change ((2 : ℤ) : ℚ) = 0 at z
+  norm_num at z
+
+end
+end TorusWedgeSmoke
+
+namespace TorusTotalSmoke
+open GLCTorusTotal
+set_option maxHeartbeats 800000
+
+example : QuasiIso (totalInclusion ℚ) := inclusion_quasiIso ℚ
+example (x : (laurentTotal ℚ).homology 5) : x = 0 := laurent_odd_zero ℚ (n := 2) x
+
+example : cup ℚ (fundamental ℚ 1) (fundamental ℚ 1) = -fundamental ℚ 2 ∧
+    cup ℚ (fundamental ℚ 1) (fundamental ℚ 1) ≠ 0 := by
+  rw [cup_square]
+  exact ⟨rfl, neg_ne_zero.mpr (fundamental_ne_zero ℚ 2)⟩
+
+example : (HomologicalComplex.homologyMap (squareLaurent ℚ) (2*1)).hom
+    (fundamental ℚ 1) = (2 : ℚ) • fundamental ℚ 1 := by
+  rw [square_scale ℚ (n := 1), pow_one]
+
+example : (HomologicalComplex.homologyMap (squareLaurent ℚ) (2*2)).hom
+    (fundamental ℚ 2) = (4 : ℚ) • fundamental ℚ 2 := by
+  rw [square_scale ℚ (n := 2), show (2 : ℚ)^2 = 4 by norm_num]
+
+end TorusTotalSmoke
+
+namespace TorusAWSmoke
+open GLCTorusAW GLCTorusTotal
+set_option maxHeartbeats 1000000
+
+-- A normalized function in arity one has a nonzero total differential.
+example : D (L ℚ) (testInput ℚ) ≠ 0 := nonzero_boundary ℚ
+
+example : changedLift ℚ ≠ generatorLift ℚ ∧
+    cl ℚ (changedLift ℚ) = cl ℚ (generatorLift ℚ) :=
+  ⟨changed_ne ℚ, (changed_class ℚ).trans (lifted_class ℚ (fundamental ℚ 1)).symm⟩
+
+-- The signed product on the changed cocycle is still the negative ordered square.
+example : cl ℚ (cycleProduct ℚ (changedLift ℚ) (generatorLift ℚ)) = -fundamental ℚ 2 ∧
+    cl ℚ (cycleProduct ℚ (changedLift ℚ) (generatorLift ℚ)) ≠ 0 := by
+  rw [changed_product]
+  exact ⟨rfl, neg_ne_zero.mpr (fundamental_ne_zero ℚ 2)⟩
+
+example : presentation ℚ (homogeneous ℚ (n := 2)
+    (cl ℚ (cycleProduct ℚ (changedLift ℚ) (generatorLift ℚ)))) = Polynomial.X ^ 2 :=
+  changed_polynomial ℚ
+
+end TorusAWSmoke
+
+example : QuasiIso ((GLCTorusFrame.nerveInclusion ℚ).app (SimplexCategory.mk 3)) :=
+  GLCTorusFrame.nerve_quasiIso ℚ _
+
+section TorusAtlasSmoke
+open GLCTorusAtlas
+
+-- At arity three, all three unit restrictions together detect a two-form.
+example (ω : Form ℚ 3 2)
+    (h : ∀ i : Fin 3, pull ℚ 2 (SimplexCategory.σ i) ω = 0) : ω = 0 :=
+  off_diagonal (mem_normalized.mpr h) (by decide)
+
+example : totalD (volume ℚ 3) = 0 := totalD_zero (top_mem _)
+
+-- The sign is visible even before evaluating the power map.
+example : coeff (concat (volume ℚ 1) (volume ℚ 1)) = -1 := by
+  rw [concat_coeff]
+  norm_num [coeff, volume_basis]
+
+example : coeff (GLCTorusAtlas.square (volume ℚ 1)) = 2 ∧
+    coeff (GLCTorusAtlas.square (concat (volume ℚ 1) (volume ℚ 1))) = -4 := by
+  rw [(square_weights (k := ℚ)).1, (square_weights (k := ℚ)).2, generator_square]
+  norm_num [coeff, AlternatingMap.smul_apply, AlternatingMap.neg_apply, volume_basis]
+
+end TorusAtlasSmoke
 
 section AmitsurSmoke
 open TensorProduct
@@ -18930,8 +19829,8 @@ example : Sums.comparison F v ≫ Sums.apexMap F v = Sums.projection F v ∧
 open Sums.Test
 example : ∃ (r : 𝟙_ SSet.{1} ⟶ Sums.endpointFiber seq Sums.Test.vertex) (e : Loop),
       Moore.edgeClass moduleQ e = normalizedFieldMappingClass ℚ ∧
-      (∀ i, (Sums.tuple seq lower).δ i (trace r) = Sums.legs seq Sums.Test.vertex) ∧
-      ∀ j, trace r j = pathAt e ∧ ¬ ∃ z, K.σ 0 z = trace r j := Sums.Test.infinite.2
+      (∀ i, (Sums.tuple seq lower).δ i (Sums.Test.trace r) = Sums.legs seq Sums.Test.vertex) ∧
+      ∀ j, Sums.Test.trace r j = pathAt e ∧ ¬ ∃ z, K.σ 0 z = Sums.Test.trace r j := Sums.Test.infinite.2
 end SumSmoke
 
 noncomputable section TelSmoke
@@ -23045,6 +23944,708 @@ expected = {
     "GLCLaurentProduct.invariant_pull",
     "GLCLaurentProduct.alternating_zero",
     "GLCLaurentProduct.diag_collision",
+    "GLCTorusAtlas.V",
+    "GLCTorusAtlas.Form",
+    "GLCTorusAtlas.potential",
+    "GLCTorusAtlas.step",
+    "GLCTorusAtlas.tangent",
+    "GLCTorusAtlas.potential_tangent",
+    "GLCTorusAtlas.tangent_comp",
+    "GLCTorusAtlas.tangent_id",
+    "GLCTorusAtlas.pull",
+    "GLCTorusAtlas.pull_apply",
+    "GLCTorusAtlas.pull_comp",
+    "GLCTorusAtlas.pull_id",
+    "GLCTorusAtlas.invariantRows",
+    "GLCTorusAtlas.insert_zero",
+    "GLCTorusAtlas.insert_other",
+    "GLCTorusAtlas.face_before",
+    "GLCTorusAtlas.face_after",
+    "GLCTorusAtlas.face_multiply",
+    "GLCTorusAtlas.normalized",
+    "GLCTorusAtlas.mem_normalized",
+    "GLCTorusAtlas.insert_basis",
+    "GLCTorusAtlas.above",
+    "GLCTorusAtlas.off_diagonal",
+    "GLCTorusAtlas.volume",
+    "GLCTorusAtlas.volume_basis",
+    "GLCTorusAtlas.volume_ne_zero",
+    "GLCTorusAtlas.normalized_top",
+    "GLCTorusAtlas.normalized_other",
+    "GLCTorusAtlas.d",
+    "GLCTorusAtlas.d_formula",
+    "GLCTorusAtlas.d_normalized",
+    "GLCTorusAtlas.d_zero",
+    "GLCTorusAtlas.top_mem",
+    "GLCTorusAtlas.totalD",
+    "GLCTorusAtlas.totalD_zero",
+    "GLCTorusAtlas.topEquiv",
+    "GLCTorusAtlas.coeff",
+    "GLCTorusAtlas.concat",
+    "GLCTorusAtlas.concat_coeff",
+    "GLCTorusAtlas.concat_normalized",
+    "GLCTorusAtlas.volume_one",
+    "GLCTorusAtlas.volume_two",
+    "GLCTorusAtlas.readOne",
+    "GLCTorusAtlas.read_single",
+    "GLCTorusAtlas.front",
+    "GLCTorusAtlas.middle",
+    "GLCTorusAtlas.back",
+    "GLCTorusAtlas.aw_one_one",
+    "GLCTorusAtlas.generator_square",
+    "GLCTorusAtlas.square_nonzero",
+    "GLCTorusAtlas.square",
+    "GLCTorusAtlas.square_scale",
+    "GLCTorusAtlas.square_natural",
+    "GLCTorusAtlas.square_concat",
+    "GLCTorusAtlas.square_weights",
+    "GLCTorusAtlas.oneForm",
+    "GLCTorusAtlas.pairForm",
+    "GLCTorusAtlas.pair_closed",
+    "GLCTorusAtlas.faces",
+    "GLCTorusAtlas.unit",
+    "GLCTorusAtlas.power_two",
+    "GLCTorusAtlas.product_wedge",
+    "GLCSpectral.dilation",
+    "GLCSpectral.dilation_eps",
+    "GLCSpectral.dilation_part",
+    "GLCSpectral.dilation_aug",
+    "GLCSpectral.restrictDG",
+    "GLCSpectral.restrictFunctor",
+    "GLCSpectral.chainLift",
+    "GLCSpectral.chainLift_apply",
+    "GLCSpectral.chainLift_gen",
+    "GLCSpectral.chainLift_scalar",
+    "GLCSpectral.chainLift_odd",
+    "GLCSpectral.chainLift_d",
+    "GLCSpectral.liftRestriction",
+    "GLCSpectral.chainLift_coeff",
+    "GLCSpectral.chainLift_aug",
+    "GLCSpectral.restrict_qis",
+    "GLCSpectral.restrictBase",
+    "GLCSpectral.restrictBase_scale",
+    "GLCSpectral.even_sign",
+    "GLCSpectral.iterate_apply",
+    "GLCSpectral.iterate_cycle",
+    "GLCSpectral.iterateCycle",
+    "GLCSpectral.readCycle",
+    "GLCSpectral.read_iterate",
+    "GLCSpectral.read_injective",
+    "GLCSpectral.cycle_normal",
+    "GLCSpectral.readClass",
+    "GLCSpectral.yonedaCoord",
+    "GLCSpectral.coord_iterate",
+    "GLCSpectral.class_injective",
+    "GLCSpectral.evenCompose",
+    "GLCSpectral.compose_iterate",
+    "GLCSpectral.yonedaMul",
+    "GLCSpectral.yonedaMul_coord",
+    "GLCSpectral.yonedaMul_product",
+    "GLCSpectral.restrictClass",
+    "GLCSpectral.restrict_coord",
+    "GLCSpectral.restrict_iterate",
+    "GLCSpectral.lift_intertwines",
+    "GLCSpectral.restrict_cl",
+    "GLCSpectral.restrict_mul",
+    "GLCSpectral.baseMap",
+    "GLCSpectral.baseQuotient",
+    "GLCSpectral.shiftRepresentative",
+    "GLCSpectral.classEquiv",
+    "GLCSpectral.classEquiv_cl",
+    "GLCSpectral.yonedaTranslated",
+    "GLCSpectral.classEquiv_mul",
+    "GLCSpectral.classEquiv_product",
+    "GLCSpectral.pointRestriction",
+    "GLCSpectral.lift_over_point",
+    "GLCSpectral.lift_over_class",
+    "GLCSpectral.classEquiv_fac",
+    "GLCSpectral.restriction_inverts",
+    "GLCSpectral.derivedRestriction",
+    "GLCSpectral.pointIso",
+    "GLCSpectral.restriction_square",
+    "GLCTorusAtlas.orientation",
+    "GLCTorusAtlas.orientation_sq",
+    "GLCTorusAtlas.orientation_add",
+    "GLCTorusAtlas.orient",
+    "GLCTorusAtlas.comparison",
+    "GLCTorusAtlas.toYoneda",
+    "GLCTorusAtlas.toYoneda_cycle",
+    "GLCTorusAtlas.toYoneda_coord",
+    "GLCTorusAtlas.concat_yoneda",
+    "GLCTorusAtlas.square_yoneda",
+    "GLCTorusAtlas.identityCycle",
+    "GLCTorusAtlas.degree_zero",
+    "GLCTorusAtlas.degree_two",
+    "GLCTorusAtlas.degree_four",
+    "GLCTorusAtlas.aw_product",
+    "GLCTorusAtlas.generator_product",
+    "GLCTorusAtlas.dilation_weights",
+    "GLCTorusAtlas.localizedComparison",
+    "GLCTorusAtlas.localized_concat",
+    "GLCTorusAtlas.localized_square",
+    "GLCTorusAtlas.localized_generator",
+    "GLCTorusFrame.W",
+    "GLCTorusFrame.R",
+    "GLCTorusFrame.axis",
+    "GLCTorusFrame.decompose",
+    "GLCTorusFrame.χ",
+    "GLCTorusFrame.χ_add",
+    "GLCTorusFrame.χ_zero",
+    "GLCTorusFrame.logWeight",
+    "GLCTorusFrame.logWeight_apply",
+    "GLCTorusFrame.scale",
+    "GLCTorusFrame.scale_χ",
+    "GLCTorusFrame.scale_coeff",
+    "GLCTorusFrame.euler",
+    "GLCTorusFrame.euler_χ",
+    "GLCTorusFrame.euler_coeff",
+    "GLCTorusFrame.proj",
+    "GLCTorusFrame.coords",
+    "GLCTorusFrame.coords_D",
+    "GLCTorusFrame.coords_log",
+    "GLCTorusFrame.assemble",
+    "GLCTorusFrame.assemble_apply",
+    "GLCTorusFrame.assemble_log",
+    "GLCTorusFrame.coords_assemble",
+    "GLCTorusFrame.D_χ",
+    "GLCTorusFrame.frame",
+    "GLCTorusFrame.expand",
+    "GLCTorusFrame.monomial",
+    "GLCTorusFrame.monomial_χ",
+    "GLCTorusFrame.monomial_comp",
+    "GLCTorusFrame.pull_log",
+    "GLCTorusFrame.pull_coords",
+    "GLCTorusFrame.embed",
+    "GLCTorusFrame.embed_apply",
+    "GLCTorusFrame.coords_embed",
+    "GLCTorusFrame.embed_injective",
+    "GLCTorusFrame.matrixTangent",
+    "GLCTorusFrame.matrix_axis",
+    "GLCTorusFrame.read_expand",
+    "GLCTorusFrame.embed_natural",
+    "GLCTorusFrame.matrix_comp",
+    "GLCTorusFrame.matrix_faithful",
+    "GLCTorusFrame.edge",
+    "GLCTorusFrame.weights",
+    "GLCTorusFrame.weights_axis",
+    "GLCTorusFrame.potential_axis",
+    "GLCTorusFrame.edge_tangent",
+    "GLCTorusFrame.weights_comp",
+    "GLCTorusFrame.weights_id",
+    "GLCTorusFrame.ring_comp",
+    "GLCTorusFrame.ring_id",
+    "GLCTorusFrame.atlas_natural",
+    "GLCTorusFrame.pull_faces_comp",
+    "GLCTorusFrame.pull_faces_id",
+    "GLCTorusFrame.kaehlerRow",
+    "GLCTorusFrame.inclusion",
+    "GLCTorusFrame.inclusion_mono",
+    "GLCTorusFrame.projection_before",
+    "GLCTorusFrame.projection_after",
+    "GLCTorusFrame.unit_other",
+    "GLCTorusFrame.unit_coordinate",
+    "GLCTorusFrame.multiply_coordinate",
+    "GLCTorusFrame.pairWeights",
+    "GLCTorusFrame.pairIso",
+    "GLCTorusFrame.pair_log",
+    "GLCTorusFrame.pair_compare",
+    "GLCTorusFrame.E",
+    "GLCTorusFrame.symbol",
+    "GLCTorusFrame.wedgeD",
+    "GLCTorusFrame.wedgeD_apply",
+    "GLCTorusFrame.wedgeD_sq",
+    "GLCTorusFrame.wedgeD_zero",
+    "GLCTorusFrame.left_grade",
+    "GLCTorusFrame.interior",
+    "GLCTorusFrame.interior_sign",
+    "GLCTorusFrame.interior_grade",
+    "GLCTorusFrame.dualWeight",
+    "GLCTorusFrame.dualWeight_eval",
+    "GLCTorusFrame.contraction",
+    "GLCTorusFrame.Forms",
+    "GLCTorusFrame.Degree",
+    "GLCTorusFrame.blocks",
+    "GLCTorusFrame.d",
+    "GLCTorusFrame.d_apply",
+    "GLCTorusFrame.d_sq",
+    "GLCTorusFrame.d_degree",
+    "GLCTorusFrame.d_constant",
+    "GLCTorusFrame.homotopy",
+    "GLCTorusFrame.homotopy_degree",
+    "GLCTorusFrame.homotopy_zero",
+    "GLCTorusFrame.retract",
+    "GLCTorusFrame.exact_iff",
+    "GLCTorusFrame.ofFunction",
+    "GLCTorusFrame.ofOne",
+    "GLCTorusFrame.ofOne_apply",
+    "GLCTorusFrame.ofOne_injective",
+    "GLCTorusFrame.ofOne_degree",
+    "GLCTorusFrame.ofOne_surjective",
+    "GLCTorusFrame.d_function",
+    "GLCTorusFrame.exterior_sign",
+    "GLCTorusFrame.wedgeD_leibniz",
+    "GLCTorusFrame.ofOne_constant",
+    "GLCTorusFrame.ofOne_log",
+    "GLCTorusFrame.ofOne_embed",
+    "GLCTorusFrame.covector",
+    "GLCTorusFrame.ofOne_covector",
+    "GLCTorusFrame.representative",
+    "GLCTorusFrame.ofFunction_degree",
+    "GLCTorusFrame.ofFunction_surjective",
+    "GLCTorusFrame.ofOne_sub",
+    "GLCTorusFrame.representative_D",
+    "GLCTorusFrame.Actual",
+    "GLCTorusFrame.Log",
+    "GLCTorusFrame.scalars",
+    "GLCTorusFrame.scalars_single",
+    "GLCTorusFrame.scalars_eq",
+    "GLCTorusFrame.central",
+    "GLCTorusFrame.log_scalar",
+    "GLCTorusFrame.ofOne_add",
+    "GLCTorusFrame.ofOne_scalar",
+    "GLCTorusFrame.linearOne",
+    "GLCTorusFrame.degree_induction",
+    "GLCTorusFrame.skew_one",
+    "GLCTorusFrame.square_one",
+    "GLCTorusFrame.encode",
+    "GLCTorusFrame.encode_one",
+    "GLCTorusFrame.encode_function",
+    "GLCTorusFrame.fixedOne",
+    "GLCTorusFrame.fixed_coords",
+    "GLCTorusFrame.fixed_symbol",
+    "GLCTorusFrame.fixed",
+    "GLCTorusFrame.fixed_ι",
+    "GLCTorusFrame.decode",
+    "GLCTorusFrame.decode_single",
+    "GLCTorusFrame.decode_scalars",
+    "GLCTorusFrame.decode_encode_one",
+    "GLCTorusFrame.decode_encode",
+    "GLCTorusFrame.encode_fixed",
+    "GLCTorusFrame.encode_decode",
+    "GLCTorusFrame.comparison",
+    "GLCTorusFrame.Piece",
+    "GLCTorusFrame.degree_add",
+    "GLCTorusFrame.degree_mul",
+    "GLCTorusFrame.logPiece",
+    "GLCTorusFrame.encode_degree",
+    "GLCTorusFrame.fixed_degree",
+    "GLCTorusFrame.decode_degree",
+    "GLCTorusFrame.graded",
+    "GLCTorusFrame.graded_apply",
+    "GLCTorusFrame.encodeK",
+    "GLCTorusFrame.encodeK_apply",
+    "GLCTorusFrame.cotangent",
+    "GLCTorusFrame.cotangent_symbol",
+    "GLCTorusFrame.symbol_axis",
+    "GLCTorusFrame.cotangent_comp",
+    "GLCTorusFrame.cotangent_id",
+    "GLCTorusFrame.wedgePull",
+    "GLCTorusFrame.wedgePull_degree",
+    "GLCTorusFrame.logPull",
+    "GLCTorusFrame.logPull_single",
+    "GLCTorusFrame.logPull_comp",
+    "GLCTorusFrame.logPull_id",
+    "GLCTorusFrame.logPull_degree",
+    "GLCTorusFrame.actualPull",
+    "GLCTorusFrame.actualPull_apply",
+    "GLCTorusFrame.encode_natural",
+    "GLCTorusFrame.actualPull_degree",
+    "GLCTorusFrame.actualPull_comp",
+    "GLCTorusFrame.actualPull_id",
+    "GLCTorusFrame.actualPull_function",
+    "GLCTorusFrame.actualPull_log",
+    "GLCTorusFrame.actualPull_one",
+    "GLCTorusFrame.actualPull_wedge",
+    "GLCTorusFrame.logD",
+    "GLCTorusFrame.logD_single",
+    "GLCTorusFrame.logD_pull",
+    "GLCTorusFrame.logD_leibniz",
+    "GLCTorusFrame.exteriorD",
+    "GLCTorusFrame.exteriorD_apply",
+    "GLCTorusFrame.encode_D",
+    "GLCTorusFrame.exteriorD_sq",
+    "GLCTorusFrame.exteriorD_degree",
+    "GLCTorusFrame.exteriorD_leibniz",
+    "GLCTorusFrame.exteriorD_function",
+    "GLCTorusFrame.exteriorD_exact",
+    "GLCTorusFrame.exteriorD_pull",
+    "GLCTorusFrame.exteriorD_fixed",
+    "GLCTorusFrame.exteriorD_dlog",
+    "GLCTorusFrame.exteriorD_monomial",
+    "GLCTorusFrame.InvPiece",
+    "GLCTorusFrame.partialD",
+    "GLCTorusFrame.terms",
+    "GLCTorusFrame.invariants",
+    "GLCTorusFrame.diff",
+    "GLCTorusFrame.diff_sq",
+    "GLCTorusFrame.complex",
+    "GLCTorusFrame.constantComplex",
+    "GLCTorusFrame.complex_d",
+    "GLCTorusFrame.termPull",
+    "GLCTorusFrame.constantPull",
+    "GLCTorusFrame.chainPull",
+    "GLCTorusFrame.invariantPull",
+    "GLCTorusFrame.wedgePull_id",
+    "GLCTorusFrame.wedgePull_comp",
+    "GLCTorusFrame.deRhamNerve",
+    "GLCTorusFrame.constantNerve",
+    "GLCTorusFrame.includeTerm",
+    "GLCTorusFrame.includeChain",
+    "GLCTorusFrame.actualPull_fixed",
+    "GLCTorusFrame.include_natural",
+    "GLCTorusFrame.nerveInclusion",
+    "GLCTorusFrame.projectTerm",
+    "GLCTorusFrame.project_D",
+    "GLCTorusFrame.projectChain",
+    "GLCTorusFrame.project_fixed",
+    "GLCTorusFrame.include_project",
+    "GLCTorusFrame.contract",
+    "GLCTorusFrame.contract_apply",
+    "GLCTorusFrame.contract_zero",
+    "GLCTorusFrame.contract_grade",
+    "GLCTorusFrame.deformation",
+    "GLCTorusFrame.lowerTerm",
+    "GLCTorusFrame.lower",
+    "GLCTorusFrame.lower_succ",
+    "GLCTorusFrame.chainDeformation",
+    "GLCTorusFrame.objectEquiv",
+    "GLCTorusFrame.nerve_quasiIso",
+    "GLCTorusFrame.logAlgebra",
+    "GLCTorusTotal.dual",
+    "GLCTorusTotal.projector",
+    "GLCTorusTotal.projector_idem",
+    "GLCTorusTotal.projector_natural",
+    "GLCTorusTotal.projector_d",
+    "GLCTorusTotal.fixed_iff",
+    "GLCTorusTotal.full",
+    "GLCTorusTotal.fullMap",
+    "GLCTorusTotal.project",
+    "GLCTorusTotal.project_idem",
+    "GLCTorusTotal.project_natural",
+    "GLCTorusTotal.Splitting",
+    "GLCTorusTotal.split",
+    "GLCTorusTotal.normalized",
+    "GLCTorusTotal.normalizedMap",
+    "GLCTorusTotal.normalized_i",
+    "GLCTorusTotal.normalized_r",
+    "GLCTorusTotal.normalizer",
+    "GLCTorusTotal.normalizationRetract",
+    "GLCTorusTotal.fixed_factor",
+    "GLCTorusTotal.Col",
+    "GLCTorusTotal.Double",
+    "GLCTorusTotal.Cell",
+    "GLCTorusTotal.Grid",
+    "GLCTorusTotal.hor",
+    "GLCTorusTotal.ver",
+    "GLCTorusTotal.D",
+    "GLCTorusTotal.hor_zero",
+    "GLCTorusTotal.hor_succ",
+    "GLCTorusTotal.ver_zero",
+    "GLCTorusTotal.ver_succ",
+    "GLCTorusTotal.hor_sq",
+    "GLCTorusTotal.ver_sq",
+    "GLCTorusTotal.anti",
+    "GLCTorusTotal.D_sq",
+    "GLCTorusTotal.along",
+    "GLCTorusTotal.along_apply",
+    "GLCTorusTotal.along_D",
+    "GLCTorusTotal.On",
+    "GLCTorusTotal.diagonal",
+    "GLCTorusTotal.on_D",
+    "GLCTorusTotal.on_along",
+    "GLCTorusTotal.term",
+    "GLCTorusTotal.differential",
+    "GLCTorusTotal.differential_sq",
+    "GLCTorusTotal.total",
+    "GLCTorusTotal.total_d",
+    "GLCTorusTotal.totalMap",
+    "GLCTorusTotal.totalFunctor",
+    "GLCTorusTotal.Diagram",
+    "GLCTorusTotal.normalizedTotal",
+    "GLCTorusTotal.onTotals",
+    "GLCTorusTotal.normalized_column_quasiIso",
+    "GLCTorusTotal.normalized_total_quasiIso",
+    "GLCTorusTotal.Below",
+    "GLCTorusTotal.below_on",
+    "GLCTorusTotal.below_hor",
+    "GLCTorusTotal.ColumnData",
+    "GLCTorusTotal.T",
+    "GLCTorusTotal.T_apply",
+    "GLCTorusTotal.T_comm",
+    "GLCTorusTotal.T_along",
+    "GLCTorusTotal.below_zero",
+    "GLCTorusTotal.h_zero",
+    "GLCTorusTotal.T_on",
+    "GLCTorusTotal.T_drop",
+    "GLCTorusTotal.iterateT",
+    "GLCTorusTotal.iterate_succ",
+    "GLCTorusTotal.iterate_right",
+    "GLCTorusTotal.iterate_along",
+    "GLCTorusTotal.iterate_comm",
+    "GLCTorusTotal.iterate_on",
+    "GLCTorusTotal.iterate_image",
+    "GLCTorusTotal.stable",
+    "GLCTorusTotal.back",
+    "GLCTorusTotal.back_along",
+    "GLCTorusTotal.along_back",
+    "GLCTorusTotal.back_comm",
+    "GLCTorusTotal.inverse",
+    "GLCTorusTotal.inverseChain",
+    "GLCTorusTotal.total_inverse",
+    "GLCTorusTotal.series",
+    "GLCTorusTotal.series_succ",
+    "GLCTorusTotal.series_on",
+    "GLCTorusTotal.series_zero",
+    "GLCTorusTotal.series_identity",
+    "GLCTorusTotal.total_identity",
+    "GLCTorusTotal.step",
+    "GLCTorusTotal.lowering",
+    "GLCTorusTotal.lowering_succ",
+    "GLCTorusTotal.totalDeformation",
+    "GLCTorusTotal.totalEquiv",
+    "GLCTorusTotal.total_quasiIso",
+    "GLCTorusTotal.comparison",
+    "GLCTorusTotal.Vertical",
+    "GLCTorusTotal.verticalR",
+    "GLCTorusTotal.verticalH",
+    "GLCTorusTotal.verticalH_apply",
+    "GLCTorusTotal.signed_twice",
+    "GLCTorusTotal.vertical_deformation",
+    "GLCTorusTotal.liftVertical",
+    "GLCTorusTotal.contract_fixed",
+    "GLCTorusTotal.torusVertical",
+    "GLCTorusTotal.invariantTotal",
+    "GLCTorusTotal.laurentTotal",
+    "GLCTorusTotal.totalInclusion",
+    "GLCTorusTotal.column_quasiIso",
+    "GLCTorusTotal.inclusion_quasiIso",
+    "GLCTorusTotal.cohomologyIso",
+    "GLCTorusTotal.constant_wedge",
+    "GLCTorusTotal.high_zero",
+    "GLCTorusTotal.deleteMap",
+    "GLCTorusTotal.wipe",
+    "GLCTorusTotal.wipe_self",
+    "GLCTorusTotal.wipe_other",
+    "GLCTorusTotal.remove",
+    "GLCTorusTotal.sweep",
+    "GLCTorusTotal.sweep_fixed",
+    "GLCTorusTotal.sweep_basis",
+    "GLCTorusTotal.low_zero",
+    "GLCTorusTotal.N",
+    "GLCTorusTotal.readCell",
+    "GLCTorusTotal.writeCell",
+    "GLCTorusTotal.write_read",
+    "GLCTorusTotal.read_killed",
+    "GLCTorusTotal.only_diagonal",
+    "GLCTorusTotal.odd_zero",
+    "GLCTorusTotal.invariant_d",
+    "GLCTorusTotal.termToCohomology",
+    "GLCTorusTotal.termToLaurent",
+    "GLCTorusTotal.laurent_odd_zero",
+    "GLCTorusTotal.top",
+    "GLCTorusTotal.det",
+    "GLCTorusTotal.det_top",
+    "GLCTorusTotal.top_ext",
+    "GLCTorusTotal.isolate",
+    "GLCTorusTotal.read_write",
+    "GLCTorusTotal.readTop",
+    "GLCTorusTotal.readTop_injective",
+    "GLCTorusTotal.readTop_surjective",
+    "GLCTorusTotal.topCoord",
+    "GLCTorusTotal.evenCoord",
+    "GLCTorusTotal.laurentCoord",
+    "GLCTorusTotal.twice",
+    "GLCTorusTotal.twice_comp",
+    "GLCTorusTotal.squareI",
+    "GLCTorusTotal.squareL",
+    "GLCTorusTotal.double_cotangent",
+    "GLCTorusTotal.double_top",
+    "GLCTorusTotal.double_piece",
+    "GLCTorusTotal.squareInvariant",
+    "GLCTorusTotal.squareLaurent",
+    "GLCTorusTotal.square_naturality",
+    "GLCTorusTotal.double_cell",
+    "GLCTorusTotal.double_term",
+    "GLCTorusTotal.term_pi",
+    "GLCTorusTotal.homology_square",
+    "GLCTorusTotal.square_scale",
+    "GLCTorusTotal.H",
+    "GLCTorusTotal.cycleLift",
+    "GLCTorusTotal.cycleLift_i",
+    "GLCTorusTotal.cycleLift_π",
+    "GLCTorusTotal.canonical",
+    "GLCTorusTotal.canonical_lift",
+    "GLCTorusTotal.diagonalRep",
+    "GLCTorusTotal.readInclusion",
+    "GLCTorusTotal.diagonal_formula",
+    "GLCTorusTotal.classOf",
+    "GLCTorusTotal.fundamental",
+    "GLCTorusTotal.fundamental_ne_zero",
+    "GLCTorusTotal.cup",
+    "GLCTorusTotal.cup_concat",
+    "GLCTorusTotal.cup_square",
+    "GLCTorusTotal.firstCut",
+    "GLCTorusTotal.lastCut",
+    "GLCTorusTotal.first_basis",
+    "GLCTorusTotal.last_basis",
+    "GLCTorusTotal.top_wedge",
+    "GLCTorusTotal.pull_scalar",
+    "GLCTorusTotal.cup_AW",
+    "GLCTorusAW.U",
+    "GLCTorusAW.L",
+    "GLCTorusAW.act",
+    "GLCTorusAW.act_comp",
+    "GLCTorusAW.block",
+    "GLCTorusAW.faces",
+    "GLCTorusAW.faces_block",
+    "GLCTorusAW.forms_block",
+    "GLCTorusAW.Hdiff",
+    "GLCTorusAW.Hdiff_val",
+    "GLCTorusAW.Vdiff",
+    "GLCTorusAW.Vdiff_val",
+    "GLCTorusAW.wedge",
+    "GLCTorusAW.wedge_val",
+    "GLCTorusAW.h_sign",
+    "GLCTorusAW.horizontal",
+    "GLCTorusAW.vertical",
+    "GLCTorusAW.point",
+    "GLCTorusAW.point_eq",
+    "GLCTorusAW.point_ne",
+    "GLCTorusAW.point_on",
+    "GLCTorusAW.point_map",
+    "GLCTorusAW.point_add",
+    "GLCTorusAW.point_sign",
+    "GLCTorusAW.on_induct",
+    "GLCTorusAW.Raw",
+    "GLCTorusAW.pair",
+    "GLCTorusAW.pair_add",
+    "GLCTorusAW.pair_add_right",
+    "GLCTorusAW.pair_zero",
+    "GLCTorusAW.pair_zero_right",
+    "GLCTorusAW.mix",
+    "GLCTorusAW.mix_add",
+    "GLCTorusAW.mix_add_right",
+    "GLCTorusAW.mix_zero",
+    "GLCTorusAW.mix_zero_right",
+    "GLCTorusAW.mix_point",
+    "GLCTorusAW.mix_on",
+    "GLCTorusAW.H_point",
+    "GLCTorusAW.V_point",
+    "GLCTorusAW.D_point",
+    "GLCTorusAW.point_shift",
+    "GLCTorusAW.D_pair",
+    "GLCTorusAW.D_mix_point",
+    "GLCTorusAW.D_mix",
+    "GLCTorusAW.expand",
+    "GLCTorusAW.shrink",
+    "GLCTorusAW.shrink_expand",
+    "GLCTorusAW.expand_degenerate",
+    "GLCTorusAW.restore",
+    "GLCTorusAW.Arr",
+    "GLCTorusAW.product",
+    "GLCTorusAW.product_on",
+    "GLCTorusAW.product_add",
+    "GLCTorusAW.product_add_right",
+    "GLCTorusAW.product_zero",
+    "GLCTorusAW.product_zero_right",
+    "GLCTorusAW.Leibniz",
+    "GLCTorusAW.multiply",
+    "GLCTorusAW.closed",
+    "GLCTorusAW.Boundary",
+    "GLCTorusAW.boundary_add",
+    "GLCTorusAW.boundary_left",
+    "GLCTorusAW.boundary_right",
+    "GLCTorusAW.change_representatives",
+    "GLCTorusAW.expand_shrink_point",
+    "GLCTorusAW.restore_pair",
+    "GLCTorusAW.restore_mix",
+    "GLCTorusAW.Z",
+    "GLCTorusAW.Coh",
+    "GLCTorusAW.readZ",
+    "GLCTorusAW.cl",
+    "GLCTorusAW.read_on",
+    "GLCTorusAW.read_closed",
+    "GLCTorusAW.read_injective",
+    "GLCTorusAW.cl_surjective",
+    "GLCTorusAW.realizes",
+    "GLCTorusAW.cycleProduct",
+    "GLCTorusAW.cycleProduct_read",
+    "GLCTorusAW.d_boundary",
+    "GLCTorusAW.zero_iff",
+    "GLCTorusAW.same_class",
+    "GLCTorusAW.independence",
+    "GLCTorusAW.rep",
+    "GLCTorusAW.rep_cl",
+    "GLCTorusAW.cohomologyProduct",
+    "GLCTorusAW.product_cl",
+    "GLCTorusAW.lead",
+    "GLCTorusAW.single_lift",
+    "GLCTorusAW.lead_wedge",
+    "GLCTorusAW.canonical_product",
+    "GLCTorusAW.unprojected",
+    "GLCTorusAW.lifted",
+    "GLCTorusAW.lifted_class",
+    "GLCTorusAW.lifted_read",
+    "GLCTorusAW.regrade",
+    "GLCTorusAW.regrade_cl",
+    "GLCTorusAW.evenProduct",
+    "GLCTorusAW.even_formula",
+    "GLCTorusAW.arbitrary_cocycles",
+    "GLCTorusAW.testFunction",
+    "GLCTorusAW.normalized_test",
+    "GLCTorusAW.test_derivative",
+    "GLCTorusAW.testInput",
+    "GLCTorusAW.testInput_on",
+    "GLCTorusAW.testInput_expand",
+    "GLCTorusAW.nonzero_boundary",
+    "GLCTorusAW.perturbation",
+    "GLCTorusAW.perturbation_grid",
+    "GLCTorusAW.perturbation_zero",
+    "GLCTorusAW.perturbation_nonzero",
+    "GLCTorusAW.generatorLift",
+    "GLCTorusAW.changedLift",
+    "GLCTorusAW.changed_ne",
+    "GLCTorusAW.changed_class",
+    "GLCTorusAW.changed_product",
+    "GLCTorusAW.orientLinear",
+    "GLCTorusAW.scalar",
+    "GLCTorusAW.scalar_formula",
+    "GLCTorusAW.scalar_mul",
+    "GLCTorusAW.scalar_fundamental",
+    "GLCTorusAW.yoneda",
+    "GLCTorusAW.yoneda_value",
+    "GLCTorusAW.yoneda_class",
+    "GLCTorusAW.yoneda_product",
+    "GLCTorusAW.Classes",
+    "GLCTorusAW.polynomial",
+    "GLCTorusAW.polynomial_single",
+    "GLCTorusAW.Graded",
+    "GLCTorusAW.coordinates",
+    "GLCTorusAW.gradedRing",
+    "GLCTorusAW.gradedAlgebra",
+    "GLCTorusAW.presentation",
+    "GLCTorusAW.pack",
+    "GLCTorusAW.pack_add",
+    "GLCTorusAW.presentation_smul",
+    "GLCTorusAW.pack_smul",
+    "GLCTorusAW.homogeneous",
+    "GLCTorusAW.presentation_homogeneous",
+    "GLCTorusAW.homogeneous_mul",
+    "GLCTorusAW.homogeneous_cocycles",
+    "GLCTorusAW.generator",
+    "GLCTorusAW.unit_class",
+    "GLCTorusAW.generator_power",
+    "GLCTorusAW.finite_cycles",
+    "GLCTorusAW.finite_product",
+    "GLCTorusAW.degree_zero_rep",
+    "GLCTorusAW.changed_polynomial",
+    "GLCTorusAW.zero_class",
+    "GLCTorusAW.product_vanish",
+    "GLCTorusAW.component",
+    "GLCTorusAW.component_even",
+    "GLCTorusAW.component_zero",
+    "GLCTorusAW.component_regrade",
+    "GLCTorusAW.all_degrees",
     "GLC1.ProjectiveLine.Power.laurent_T",
     "GLC1.ProjectiveLine.Power.laurent_C",
     "GLC1.ProjectiveLine.Power.laurent_chart",

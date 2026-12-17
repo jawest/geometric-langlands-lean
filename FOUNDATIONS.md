@@ -3505,3 +3505,161 @@ nonzero coordinate. The three homotopy identities reduce closed forms
 to their constant coefficients. The audit checks weights (2,−3) and
 (0,3), including the minus sign of the second interior product.
 This calculation concerns the affine torus only.
+
+### Cosimplicial invariant forms
+
+[The invariant model](GLCTorusAtlas.lean) in arity n and form degree p
+is the space of alternating p-covectors on kⁿ. Pulling vertex potentials
+back along a monotone map and taking edge differences gives a strict
+cosimplicial object. Inner faces add adjacent logarithmic increments,
+outer faces forget an edge and codegeneracies insert a zero increment.
+
+[Normalization](GLCTorusNormalize.lean) intersects the kernels of all
+codegeneracies. An omitted index on a tuple of distinct basis vectors
+forces the corresponding coefficient to vanish. Only the determinant
+line in bidegree (n,n) survives, in total degree 2n. The alternating
+coface differential vanishes there. The invariant algebra has zero
+internal differential by construction.
+
+[Signed concatenation](GLCTorusProduct.lean) uses the sign (−1)^(mn).
+For the degree-two generator its square is minus the ordered two-form,
+as checked on arbitrary vectors by the Alexander–Whitney front and back
+pullbacks. Coordinate squaring acts by 2^p, hence by 2 and 4 on the
+generator and its square. [The Laurent comparison](GLCTorusLaurent.lean)
+checks the one-to-two faces, unit, squaring on one variable and the
+signed product against Kähler forms. This does not compute atlas
+hypercohomology or compare all arities with Laurent de Rham complexes.
+
+### Invariant determinants and the exterior resolution
+
+[Even endomorphism classes](GLCSpectralYoneda.lean) are computed on
+the semifree resolution P. Projection to the augmentation determines
+an even cycle already before taking its quotient. Indeed, a cycle
+with zero projection vanishes on each generator by induction, since
+an even boundary in P is zero. The power sⁿ of the degree-two shift
+therefore represents the class with coefficient one in degree 2n.
+Composition of representatives defines the product on those quotients.
+
+[The comparison](GLCTorusYoneda.lean) sends the ordered determinant
+in arity n to (−1)^(n(n−1)/2) times sⁿ. It takes signed concatenation
+to composition in every arity. In degrees 0, 2 and 4 the images are
+the identity, s and −s². Thus the previously checked front/back
+square of the degree-two generator goes to s².
+
+[Restriction](GLCSpectralDilation.lean) along ε ↦ tε has a chain lift
+sending eₙ to tⁿ eₙ and εeₙ to t^(n+1) εeₙ. This gives compatibility
+with coordinate squaring at t = 2. [In the ordinary localization](GLCSpectralYonedaMaps.lean)
+at quasi-isomorphisms the comparisons identify the same classes with
+maps from the augmentation to its even shifts. Composition uses the
+shifted representatives and restriction uses the induced functor.
+These are comparisons of explicit algebraic models. No geometric
+identification of the invariant rows with atlas hypercohomology is used.
+
+### Universal logarithmic one-forms in every arity
+
+[The frame](GLCTorusFrame.lean) identifies the Kähler module of
+k[ℤⁿ] with n copies of the group ring. Its inverse sums the multiples
+of the coordinate dlogs and its coordinates come from Euler derivations.
+[Monomial pullback](GLCTorusMonomial.lean) acts by the integral
+character matrix, with scalar extension on the coefficients.
+
+[The edge maps](GLCTorusFaces.lean) give the projections, multiplication
+and insertion of the unit on the coordinate rings. In every characteristic
+the invariant one-forms embed as a cosimplicial subobject of the Kähler
+one-forms. In arity two the comparison along the group ring isomorphism
+recovers the earlier Laurent pair.
+
+[The signed Koszul calculation](GLCTorusKoszul.lean) uses exterior
+powers of the logarithmic coordinate span over k. For [finite Laurent
+sums](GLCTorusExterior.lean) the differential wedges each coefficient
+on the left by its weight. It agrees with the universal derivation on
+functions and satisfies the graded Leibniz rule on homogeneous monomials.
+In characteristic zero a choice of contracting coordinate at each
+nonzero weight gives a homotopy to the weight-zero summand. Every closed
+one-form thus has a unique invariant representative modulo boundaries.
+
+### Exterior powers and the cosimplicial Laurent de Rham complex
+
+[The algebra comparison](GLCTorusWedge.lean) uses the universal
+property of the exterior algebra over k[ℤⁿ]. It sends a Kähler
+one-form to its logarithmic coefficients and multiplies finite Laurent
+sums by convolution with wedge product. Its inverse sends constant
+covectors to the corresponding sums of coordinate dlogs. The comparison
+[restricts in each degree](GLCTorusGraded.lean) to a linear equivalence
+over the group ring.
+
+[Monomial pullbacks](GLCTorusPull.lean) send a wedge of Kähler
+one-forms to the wedge of their actual pullbacks. They satisfy identity
+and composition strictly. [Exterior differentiation](GLCTorusDeRham.lean)
+commutes with them, extends the universal derivation, squares to zero
+and satisfies the graded Leibniz rule.
+
+[The two cosimplicial cochain complexes](GLCTorusNerve.lean) use,
+respectively, exterior powers of the logarithmic coordinate span with
+zero differential and the Kähler exterior powers with this differential.
+The inclusion is natural. In characteristic zero it is an
+[objectwise homotopy equivalence](GLCTorusRetraction.lean), hence a
+quasi-isomorphism at every simplex. The projection to weight zero and
+the contracting homotopy are used objectwise.
+
+### Normalized first-quadrant totals
+
+[Normalization](GLCTorusProjector.lean) splits the finite Dold–Kan
+projector in each arity. Its fixed maps are precisely those killed by
+all codegeneracies. The natural retract preserves column quasi-isomorphisms.
+The [total complex](GLCTorusTotal.lean) uses the finite diagonal p+q=n
+in degree n and differential δ + (−1)ᵖd.
+
+For the [comparison](GLCTorusComparison.lean) in characteristic zero,
+first work on the unnormalized totals. With signed column contraction h,
+T = 1 − hD − Dh commutes with D and fixes the inclusion. Modulo the
+image it lowers the vertical bound. On degree n the iterate T^(n+1)
+[stabilizes in the image](GLCTorusStabilization.lean). Telescoping gives
+a [homotopy equivalence](GLCTorusHomotopy.lean). The normalized total
+inclusion is a quasi-isomorphism by retract. This argument needs no
+cosimplicial naturality of the column contractions.
+
+[Only diagonal invariant terms survive](GLCTorusEven.lean).
+The Laurent total has zero odd cohomology and one copy of the field
+in degree 2n via [determinant coordinates](GLCTorusTop.lean).
+[Coordinatewise squaring](GLCTorusScaling.lean) acts there by 2^n.
+The [canonical lifts](GLCTorusRepresentatives.lean) are cycles mapping
+to the given classes. On their top wedges the [Alexander–Whitney
+product](GLCTorusSigned.lean) pulls back along the two actual interval
+cuts and wedges with sign (−1)^(mn). Thus the degree-two generator
+squares to minus the ordered degree-four generator. The following
+calculation extends this formula to arbitrary representatives.
+
+### Alexander–Whitney multiplication on the normalized Laurent total
+
+For bidegrees (p,q) and (r,s) pull the first form to the front p edges
+and the second to the last r edges. Wedge them with sign (−1)^(qr).
+[The two component identities](GLCTorusBlock.lean) use the alternating
+coface formula and the exterior derivative on actual Laurent forms.
+[Summing over finite diagonals](GLCTorusMix.lean) gives the
+[graded Leibniz rule](GLCTorusDiagonal.lean) with sign (−1)^(p+q).
+The [product is already normalized](GLCTorusUnprojected.lean) since
+each repeated vertex degenerates at least one of the two cuts.
+
+[Either factor may change by a coboundary](GLCTorusBoundary.lean).
+The [pairing on homology](GLCTorusDescent.lean) is independent of
+representatives, by exactness at cycles. In characteristic zero the
+[canonical product formula](GLCTorusEvenProduct.lean) thus computes
+every even pairing, and the odd groups vanish.
+
+The [graded algebra](GLCTorusPolynomial.lean) uses the finite direct
+sum of the actual even groups. Give the polynomial variable X total
+degree two. It corresponds to the ordered one-edge dlog class.
+Its nth power is the ordered n-edge class times (−1)^(n(n−1)/2),
+the [same orientation](GLCTorusOrientation.lean) that intertwines
+Yoneda multiplication in the exterior augmentation model. The ring
+structure transported via these linear coordinates agrees with
+[finite sums of arbitrary cycle products](GLCTorusAssembly.lean).
+[The comparison for arbitrary degrees](GLCTorusAllDegrees.lean) also handles
+odd inputs whose product lies in even degree. The unit has representative
+1 in arity zero.
+[Changing a generator lift](GLCTorusChangedLift.lean) by the nonzero
+total boundary of the one-edge Laurent function X−1 still gives the
+negative ordered degree-four class on multiplication by the original
+lift. This is a calculation in this cosimplicial de Rham model.
+Comparison with stack hypercohomology remains open.
