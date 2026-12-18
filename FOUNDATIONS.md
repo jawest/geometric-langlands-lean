@@ -3216,6 +3216,38 @@ also recover the connection in the lifted frames. Over ℚ the inverse
 of 1 + εX requires [ε²X²](GLCProjectiveCFrameExample.lean). This argument
 concerns this specific thickening and a trivialized special fibre.
 
+### Lifting a prescribed reduced trivialization
+
+Let φ : R → S be a surjection of commutative rings with nilpotent kernel.
+For a Laurent unit t over R, suppose the reduced transition is already
+trivialized by polynomial units a and b over S. In the convention e∞ = t e₀
+this means φ(t) = a(X)⁻¹ b(X⁻¹). The [framed lift](GLCProjectiveNilFramesLift.lean)
+gives unique polynomial units u, v reducing to a, b with
+t = u(X)⁻¹ v(X⁻¹), once a lift of a(0) to a unit of R is fixed.
+[Unit lifting](GLCProjectiveNilFramesUnits.lean) supplies such a value.
+The discrepancy for arbitrary preliminary lifts reduces to 1, so the
+finite ideal-power induction below applies. When φ(t) = 1 the normalized
+identity reduction only needs nilpotence of the kernel.
+
+For the signed two-chart line over a coefficient algebra R over a field k,
+[NilFrames.lift_reduced](GLCProjectiveNilFramesHorizontal.lean) takes an
+actual module-sheaf isomorphism from the reduced presentation to the unit
+line. It [extracts its two multipliers](GLCProjectiveNilFramesRead.lean)
+and returns unique compatible regular potentials and a horizontal
+trivialization upstairs. Both the line map and the signed target map
+[restrict on the two affine charts](GLCProjectiveNilFramesPull.lean) to
+the prescribed map and its form map. Fixing the lifted origin value
+makes the pair unique among maps with the same chart multipliers on the
+line and the target. The proof works in particular in characteristic zero.
+It assumes the two-chart presentation upstairs. Recovering one from an
+arbitrary locally free sheaf with intrinsic relative connection over a
+general nilpotent thickening remains open.
+
+Over ℚ[ε]/(ε⁴), take t = (1 + εX)(1 + εX⁻¹). Every normalized
+[trivialization](GLCProjectiveNilFramesQuartic.lean) has coefficient
+−ε³ ≠ 0 at X³ in u. The [sheaf test](GLCProjectiveNilFramesExample.lean)
+also retains a nonconstant infinity multiplier modulo ε².
+
 ### Nilpotent Laurent transitions and the regular connection obstruction
 
 Let I be a nilpotent ideal of any commutative ring R. For a Laurent

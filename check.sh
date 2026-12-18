@@ -704,6 +704,13 @@ import GLCProjectiveCFrameNormalized
 import GLCProjectiveCFramePresent
 import GLCProjectiveCFrameRecovery
 import GLCProjectiveCFrameExample
+import GLCProjectiveNilFramesUnits
+import GLCProjectiveNilFramesLift
+import GLCProjectiveNilFramesRead
+import GLCProjectiveNilFramesPull
+import GLCProjectiveNilFramesHorizontal
+import GLCProjectiveNilFramesQuartic
+import GLCProjectiveNilFramesExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -4220,6 +4227,60 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.CFrame.signed_frames
 #print axioms GLC1.ProjectiveLine.CFrame.recover
 #print axioms GLC1.ProjectiveLine.CFrame.rational
+#print axioms GLC1.ProjectiveLine.NilFrames.scalar
+#print axioms GLC1.ProjectiveLine.NilFrames.chart
+#print axioms GLC1.ProjectiveLine.NilFrames.overlap
+#print axioms GLC1.ProjectiveLine.NilFrames.chart_val
+#print axioms GLC1.ProjectiveLine.NilFrames.chart_const
+#print axioms GLC1.ProjectiveLine.NilFrames.chart_origin
+#print axioms GLC1.ProjectiveLine.NilFrames.overlap_product
+#print axioms GLC1.ProjectiveLine.NilFrames.chart_potentials
+#print axioms GLC1.ProjectiveLine.NilFrames.chart_surjective
+#print axioms GLC1.ProjectiveLine.NilFrames.scalar_surjective
+#print axioms GLC1.ProjectiveLine.NilFrames.chart_one
+#print axioms GLC1.ProjectiveLine.NilFrames.small_of_one
+#print axioms GLC1.ProjectiveLine.NilFrames.gauge_unique
+#print axioms GLC1.ProjectiveLine.NilFrames.lift_pair
+#print axioms GLC1.ProjectiveLine.NilFrames.lift_framed
+#print axioms GLC1.ProjectiveLine.NilFrames.lift_one
+#print axioms GLC1.ProjectiveLine.NilFrames.ratio
+#print axioms GLC1.ProjectiveLine.NilFrames.commute
+#print axioms GLC1.ProjectiveLine.NilFrames.ratio_eq
+#print axioms GLC1.ProjectiveLine.NilFrames.transition
+#print axioms GLC1.ProjectiveLine.NilFrames.scale
+#print axioms GLC1.ProjectiveLine.NilFrames.Restricts
+#print axioms GLC1.ProjectiveLine.NilFrames.restricts_of_read
+#print axioms GLC1.ProjectiveLine.NilFrames.formMap
+#print axioms GLC1.ProjectiveLine.NilFrames.formMap_read
+#print axioms GLC1.ProjectiveLine.NilFrames.regular
+#print axioms GLC1.ProjectiveLine.NilFrames.reduce_forms
+#print axioms GLC1.ProjectiveLine.NilFrames.horizontal_lift
+#print axioms GLC1.ProjectiveLine.NilFrames.lift_reduced
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.D
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.ε
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.fourth
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.third
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.m
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.val
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.at_zero
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.mixed
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.equation
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.inverse
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.cubic_forced
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.J
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.drop
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.nil
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.congruent
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.test
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.K
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.reduce
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.square_kernel
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.first
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.reduced_equation
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.frame
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.read_frame
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.nonconstant
+#print axioms GLC1.ProjectiveLine.NilFrames.Quartic.actual
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -19873,6 +19934,37 @@ example : (1 - C (Cubic.eps ℚ) * X) * Cubic.multiplier.val ≠ 1 ∧
   CFrame.rational.2.2.2
 end ProjectiveCFrameSmoke
 
+noncomputable section ProjectiveNilFramesSmoke
+open CategoryTheory Polynomial GLC1.ProjectiveLine
+set_option maxHeartbeats 900000
+
+example {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S)
+    (nil : IsNilpotent (RingHom.ker φ)) (t : (LaurentPolynomial R)ˣ)
+    (h : NilFrames.overlap φ t = 1) :
+    ∃! p : R[X]ˣ × R[X]ˣ, t = NilGauge.product p.1⁻¹ p.2 ∧
+      NilFrames.chart φ p.1 = 1 ∧ NilFrames.chart φ p.2 = 1 ∧ NilGauge.origin p.1 = 1 :=
+  NilFrames.lift_one φ nil h
+
+open NilFrames.Quartic
+
+example : ∃! p : D[X]ˣ × D[X]ˣ, mixed = NilGauge.product p.1⁻¹ p.2 ∧
+    NilFrames.chart drop p.1 = 1 ∧ NilFrames.chart drop p.2 = 1 ∧ NilGauge.origin p.1 = 1 ∧
+    p.1.val.coeff 3 = -(ε^3) ∧ p.1.val.coeff 3 ≠ 0 := NilFrames.Quartic.test
+
+example : (Cubic.read frame TwoChart.Side.infinity).val.coeff 1 ≠ 0 :=
+  NilFrames.Quartic.nonconstant
+
+example :
+    ∃ (g : Cubic.glued (Cubic.line mixed) ≅ Cubic.glued (Cubic.line 1))
+      (l : Cubic.glued (Cubic.form mixed) ≅ Cubic.glued (Cubic.form 1)),
+      Cubic.Horizontal ℚ ((NilGauge.compatible_iff mixed (NilGauge.potentials m m)).mpr
+        (NilGauge.logarithmic_product m m).symm) Cubic.trivial g l ∧
+      NilFrames.Restricts reduce g frame ∧ NilFrames.Restricts reduce l (NilFrames.formMap frame) ∧
+      (Cubic.read g TwoChart.Side.zero).val.coeff 3 = -(ε^3) ∧
+      (Cubic.read g TwoChart.Side.zero).val.coeff 3 ≠ 0 :=
+  NilFrames.Quartic.actual
+end ProjectiveNilFramesSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -32948,6 +33040,60 @@ expected = {
     "GLC1.ProjectiveLine.CFrame.signed_frames",
     "GLC1.ProjectiveLine.CFrame.recover",
     "GLC1.ProjectiveLine.CFrame.rational",
+    "GLC1.ProjectiveLine.NilFrames.scalar",
+    "GLC1.ProjectiveLine.NilFrames.chart",
+    "GLC1.ProjectiveLine.NilFrames.overlap",
+    "GLC1.ProjectiveLine.NilFrames.chart_val",
+    "GLC1.ProjectiveLine.NilFrames.chart_const",
+    "GLC1.ProjectiveLine.NilFrames.chart_origin",
+    "GLC1.ProjectiveLine.NilFrames.overlap_product",
+    "GLC1.ProjectiveLine.NilFrames.chart_potentials",
+    "GLC1.ProjectiveLine.NilFrames.chart_surjective",
+    "GLC1.ProjectiveLine.NilFrames.scalar_surjective",
+    "GLC1.ProjectiveLine.NilFrames.chart_one",
+    "GLC1.ProjectiveLine.NilFrames.small_of_one",
+    "GLC1.ProjectiveLine.NilFrames.gauge_unique",
+    "GLC1.ProjectiveLine.NilFrames.lift_pair",
+    "GLC1.ProjectiveLine.NilFrames.lift_framed",
+    "GLC1.ProjectiveLine.NilFrames.lift_one",
+    "GLC1.ProjectiveLine.NilFrames.ratio",
+    "GLC1.ProjectiveLine.NilFrames.commute",
+    "GLC1.ProjectiveLine.NilFrames.ratio_eq",
+    "GLC1.ProjectiveLine.NilFrames.transition",
+    "GLC1.ProjectiveLine.NilFrames.scale",
+    "GLC1.ProjectiveLine.NilFrames.Restricts",
+    "GLC1.ProjectiveLine.NilFrames.restricts_of_read",
+    "GLC1.ProjectiveLine.NilFrames.formMap",
+    "GLC1.ProjectiveLine.NilFrames.formMap_read",
+    "GLC1.ProjectiveLine.NilFrames.regular",
+    "GLC1.ProjectiveLine.NilFrames.reduce_forms",
+    "GLC1.ProjectiveLine.NilFrames.horizontal_lift",
+    "GLC1.ProjectiveLine.NilFrames.lift_reduced",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.D",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.ε",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.fourth",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.third",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.m",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.val",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.at_zero",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.mixed",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.equation",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.inverse",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.cubic_forced",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.J",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.drop",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.nil",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.congruent",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.test",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.K",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.reduce",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.square_kernel",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.first",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.reduced_equation",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.frame",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.read_frame",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.nonconstant",
+    "GLC1.ProjectiveLine.NilFrames.Quartic.actual",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",
