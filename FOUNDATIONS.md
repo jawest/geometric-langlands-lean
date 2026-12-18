@@ -3872,6 +3872,24 @@ No dependency or toolchain upgrade is required for the former.
    A dX/X. The [class](GLCSpencerTwoClass.lean) recovers A as its
    residue. In particular E₁₂ survives despite its zero trace, and
    conjugation by diag(2,1) doubles its residue over ℚ.
+
+   On each chart and its Laurent overlap, the [local lifts](GLCSpencerDgLifts.lean)
+   act on the doubled Spencer resolution by [operator matrices](GLCSpencerDgMatrix.lean).
+   A function acts diagonally, and a one-form acts with a minus sign from
+   the first generator to the zeroth. This sign gives the [Hom differential](GLCSpencerDgCochain.lean).
+   [Evaluation](GLCSpencerDgChart.lean) recovers the coefficients. The
+   [product](GLCSpencerDgProduct.lean) applies the right factor first
+   and agrees with the [chart projections](GLCSpencerDgProjection.lean)
+   of the ordered matrix cup. For characteristic zero,
+   [extension of entries](GLCSpencerDgExtension.lean) and
+   [conjugation](GLCSpencerDgConjugation.lean) by the
+   [Spencer frame change](GLCSpencerDgFrame.lean) give the
+   [signed pullback](GLCSpencerDgPull.lean) on these lifts.
+   [Naturality](GLCSpencerDgTransport.lean) holds for composition and
+   the differential. The [rational test](GLCSpencerDgTest.lean)
+   distinguishes the two orders of E₁₂ and E₂₁ dY despite equal traces.
+   This compares local cochains in degrees zero and one. A quasi-isomorphism
+   to the full endomorphism dg algebra is not asserted.
    General derived descent and a moduli-stack comparison remain open.
 
 

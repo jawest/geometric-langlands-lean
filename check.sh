@@ -157,6 +157,7 @@ import GLCProjectiveLineOperators
 import GLCSpencerOverlap
 import GLCSpencerHomClass
 import GLCSpencerTwoClass
+import GLCSpencerDgTest
 import GLCPrincipalRestriction
 import GLCPrincipalGluing
 import GLCOperatorSections
@@ -5929,6 +5930,92 @@ set_option warningAsError true
 #print axioms GLCSpencer.Two.not_boundary
 #print axioms GLCSpencer.Two.off_diagonal
 #print axioms GLCSpencer.Two.doubles
+#print axioms GLCSpencer.LocalDg.value
+#print axioms GLCSpencer.LocalDg.value_matrix
+#print axioms GLCSpencer.LocalDg.read
+#print axioms GLCSpencer.LocalDg.read_lift
+#print axioms GLCSpencer.LocalDg.poly
+#print axioms GLCSpencer.LocalDg.laurent
+#print axioms GLCSpencer.LocalDg.chainP
+#print axioms GLCSpencer.LocalDg.chainL
+#print axioms GLCSpencer.LocalDg.readP
+#print axioms GLCSpencer.LocalDg.readL
+#print axioms GLCSpencer.LocalDg.End
+#print axioms GLCSpencer.LocalDg.off
+#print axioms GLCSpencer.LocalDg.ext0
+#print axioms GLCSpencer.LocalDg.ext1
+#print axioms GLCSpencer.LocalDg.high
+#print axioms GLCSpencer.LocalDg.diag
+#print axioms GLCSpencer.LocalDg.up
+#print axioms GLCSpencer.LocalDg.differential
+#print axioms GLCSpencer.LocalDg.pair
+#print axioms GLCSpencer.LocalDg.conjugateBy
+#print axioms GLCSpencer.LocalDg.conjugate_lift
+#print axioms GLCSpencer.LocalDg.extend
+#print axioms GLCSpencer.LocalDg.extend_entry
+#print axioms GLCSpencer.LocalDg.extend_neg
+#print axioms GLCSpencer.LocalDg.extend_matrix
+#print axioms GLCSpencer.LocalDg.input_frame
+#print axioms GLCSpencer.LocalDg.output_frame
+#print axioms GLCSpencer.LocalDg.block
+#print axioms GLCSpencer.LocalDg.block_mul
+#print axioms GLCSpencer.LocalDg.block_one
+#print axioms GLCSpencer.LocalDg.forward
+#print axioms GLCSpencer.LocalDg.backward
+#print axioms GLCSpencer.LocalDg.frame_cancel
+#print axioms GLCSpencer.LocalDg.opRes
+#print axioms GLCSpencer.LocalDg.opRes_mul
+#print axioms GLCSpencer.LocalDg.frame_chain
+#print axioms GLCSpencer.LocalDg.lift0
+#print axioms GLCSpencer.LocalDg.lift1
+#print axioms GLCSpencer.LocalDg.lift_unit
+#print axioms GLCSpencer.LocalDg.lift0_add
+#print axioms GLCSpencer.LocalDg.lift1_add
+#print axioms GLCSpencer.LocalDg.lift_d
+#print axioms GLCSpencer.LocalDg.lift_closed
+#print axioms GLCSpencer.LocalDg.product00
+#print axioms GLCSpencer.LocalDg.product01
+#print axioms GLCSpencer.LocalDg.product10
+#print axioms GLCSpencer.LocalDg.product11
+#print axioms GLCSpencer.LocalDg.matrix
+#print axioms GLCSpencer.LocalDg.matrix_entry
+#print axioms GLCSpencer.LocalDg.entry_comp
+#print axioms GLCSpencer.LocalDg.matrix_mul
+#print axioms GLCSpencer.LocalDg.matrix_add
+#print axioms GLCSpencer.LocalDg.matrix_one
+#print axioms GLCSpencer.LocalDg.matrix_commutator
+#print axioms GLCSpencer.LocalDg.Local
+#print axioms GLCSpencer.LocalDg.cup
+#print axioms GLCSpencer.LocalDg.deRham
+#print axioms GLCSpencer.LocalDg.Nonneg
+#print axioms GLCSpencer.LocalDg.lift
+#print axioms GLCSpencer.LocalDg.compose
+#print axioms GLCSpencer.LocalDg.boundary
+#print axioms GLCSpencer.LocalDg.composition
+#print axioms GLCSpencer.LocalDg.lift0_zero
+#print axioms GLCSpencer.LocalDg.chain
+#print axioms GLCSpencer.LocalDg.chart
+#print axioms GLCSpencer.LocalDg.chart_star
+#print axioms GLCSpencer.LocalDg.chart_d
+#print axioms GLCSpencer.LocalDg.chart_comp
+#print axioms GLCSpencer.LocalDg.jac
+#print axioms GLCSpencer.LocalDg.invJac
+#print axioms GLCSpencer.LocalDg.jac_cancel
+#print axioms GLCSpencer.LocalDg.pull
+#print axioms GLCSpencer.LocalDg.pull_cup
+#print axioms GLCSpencer.LocalDg.jacobian
+#print axioms GLCSpencer.LocalDg.pull_d
+#print axioms GLCSpencer.LocalDg.root0
+#print axioms GLCSpencer.LocalDg.root1
+#print axioms GLCSpencer.LocalDg.sample
+#print axioms GLCSpencer.LocalDg.sample_formula
+#print axioms GLCSpencer.LocalDg.order_test
+#print axioms GLCSpencer.LocalDg.same_trace
+#print axioms GLCSpencer.LocalDg.transport
+#print axioms GLCSpencer.LocalDg.natural
+#print axioms GLCSpencer.LocalDg.natural_chain
+#print axioms GLCSpencer.LocalDg.natural_comp
+#print axioms GLCSpencer.LocalDg.overlap_star
 #print axioms GLCSpencer.Two.Hom
 #print axioms GLCSpencer.Two.insert
 #print axioms GLCSpencer.Two.insert_coord
@@ -17395,6 +17482,28 @@ example (x : Total ℚ) : D ℚ x ≠ witness ℚ upper :=
   not_boundary ℚ upper
     (fun h => one_ne_zero (congrArg (fun a : Mat ℚ => a 0 1) h : (1 : ℚ) = 0)) x
 end SpencerTwoSmoke
+
+noncomputable section SpencerDgSmoke
+open GLCSpencer GLCSpencer.LocalDg GLC1.ProjectiveLine TwoChart
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 120000
+
+example (x y : MatCup.Cochains ℚ) :
+    transport ℚ Side.infinity (poly ℚ (chart ℚ Side.infinity (MatCup.star ℚ x y))) =
+      compose (dL ℚ) (laurent ℚ (pull ℚ Side.infinity (chart ℚ Side.infinity x)))
+        (laurent ℚ (pull ℚ Side.infinity (chart ℚ Side.infinity y))) :=
+  overlap_star ℚ Side.infinity x y
+
+example (x : Local (Polynomial ℚ)) :
+    transport ℚ Side.infinity (boundary (dP ℚ) (poly ℚ x)) =
+      boundary (dL ℚ) (transport ℚ Side.infinity (poly ℚ x)) :=
+  natural_chain ℚ Side.infinity x
+
+example :
+    (sample root0 root1).trace = (sample root1 root0).trace ∧
+    (sample root0 root1 0 0) (-2) = -1 ∧ sample root0 root1 ≠ sample root1 root0 :=
+  same_trace
+end SpencerDgSmoke
 
 section InversionSmoke
 open GLCLaurent
@@ -29158,6 +29267,92 @@ expected = {
     "GLCSpencer.Two.not_boundary",
     "GLCSpencer.Two.off_diagonal",
     "GLCSpencer.Two.doubles",
+    "GLCSpencer.LocalDg.value",
+    "GLCSpencer.LocalDg.value_matrix",
+    "GLCSpencer.LocalDg.read",
+    "GLCSpencer.LocalDg.read_lift",
+    "GLCSpencer.LocalDg.poly",
+    "GLCSpencer.LocalDg.laurent",
+    "GLCSpencer.LocalDg.chainP",
+    "GLCSpencer.LocalDg.chainL",
+    "GLCSpencer.LocalDg.readP",
+    "GLCSpencer.LocalDg.readL",
+    "GLCSpencer.LocalDg.End",
+    "GLCSpencer.LocalDg.off",
+    "GLCSpencer.LocalDg.ext0",
+    "GLCSpencer.LocalDg.ext1",
+    "GLCSpencer.LocalDg.high",
+    "GLCSpencer.LocalDg.diag",
+    "GLCSpencer.LocalDg.up",
+    "GLCSpencer.LocalDg.differential",
+    "GLCSpencer.LocalDg.pair",
+    "GLCSpencer.LocalDg.conjugateBy",
+    "GLCSpencer.LocalDg.conjugate_lift",
+    "GLCSpencer.LocalDg.extend",
+    "GLCSpencer.LocalDg.extend_entry",
+    "GLCSpencer.LocalDg.extend_neg",
+    "GLCSpencer.LocalDg.extend_matrix",
+    "GLCSpencer.LocalDg.input_frame",
+    "GLCSpencer.LocalDg.output_frame",
+    "GLCSpencer.LocalDg.block",
+    "GLCSpencer.LocalDg.block_mul",
+    "GLCSpencer.LocalDg.block_one",
+    "GLCSpencer.LocalDg.forward",
+    "GLCSpencer.LocalDg.backward",
+    "GLCSpencer.LocalDg.frame_cancel",
+    "GLCSpencer.LocalDg.opRes",
+    "GLCSpencer.LocalDg.opRes_mul",
+    "GLCSpencer.LocalDg.frame_chain",
+    "GLCSpencer.LocalDg.lift0",
+    "GLCSpencer.LocalDg.lift1",
+    "GLCSpencer.LocalDg.lift_unit",
+    "GLCSpencer.LocalDg.lift0_add",
+    "GLCSpencer.LocalDg.lift1_add",
+    "GLCSpencer.LocalDg.lift_d",
+    "GLCSpencer.LocalDg.lift_closed",
+    "GLCSpencer.LocalDg.product00",
+    "GLCSpencer.LocalDg.product01",
+    "GLCSpencer.LocalDg.product10",
+    "GLCSpencer.LocalDg.product11",
+    "GLCSpencer.LocalDg.matrix",
+    "GLCSpencer.LocalDg.matrix_entry",
+    "GLCSpencer.LocalDg.entry_comp",
+    "GLCSpencer.LocalDg.matrix_mul",
+    "GLCSpencer.LocalDg.matrix_add",
+    "GLCSpencer.LocalDg.matrix_one",
+    "GLCSpencer.LocalDg.matrix_commutator",
+    "GLCSpencer.LocalDg.Local",
+    "GLCSpencer.LocalDg.cup",
+    "GLCSpencer.LocalDg.deRham",
+    "GLCSpencer.LocalDg.Nonneg",
+    "GLCSpencer.LocalDg.lift",
+    "GLCSpencer.LocalDg.compose",
+    "GLCSpencer.LocalDg.boundary",
+    "GLCSpencer.LocalDg.composition",
+    "GLCSpencer.LocalDg.lift0_zero",
+    "GLCSpencer.LocalDg.chain",
+    "GLCSpencer.LocalDg.chart",
+    "GLCSpencer.LocalDg.chart_star",
+    "GLCSpencer.LocalDg.chart_d",
+    "GLCSpencer.LocalDg.chart_comp",
+    "GLCSpencer.LocalDg.jac",
+    "GLCSpencer.LocalDg.invJac",
+    "GLCSpencer.LocalDg.jac_cancel",
+    "GLCSpencer.LocalDg.pull",
+    "GLCSpencer.LocalDg.pull_cup",
+    "GLCSpencer.LocalDg.jacobian",
+    "GLCSpencer.LocalDg.pull_d",
+    "GLCSpencer.LocalDg.root0",
+    "GLCSpencer.LocalDg.root1",
+    "GLCSpencer.LocalDg.sample",
+    "GLCSpencer.LocalDg.sample_formula",
+    "GLCSpencer.LocalDg.order_test",
+    "GLCSpencer.LocalDg.same_trace",
+    "GLCSpencer.LocalDg.transport",
+    "GLCSpencer.LocalDg.natural",
+    "GLCSpencer.LocalDg.natural_chain",
+    "GLCSpencer.LocalDg.natural_comp",
+    "GLCSpencer.LocalDg.overlap_star",
     "GLCSpencer.Two.Hom",
     "GLCSpencer.Two.insert",
     "GLCSpencer.Two.insert_coord",
