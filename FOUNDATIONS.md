@@ -1569,8 +1569,44 @@ DG or geometric hypotheses of either part.
      coefficient from +1 to −1 when the idempotent arrow is included.
      The assembled triangle retains −1 although all three faces agree.
 
-   The normalized comparison alone does not establish a colimit in
-   Kan spaces. General filtered compactness and stable Ind remain open.
+   **Mapping into a filtered colimit.** For a perfect field complex
+   A and the same small strict filtered diagram D, let U denote the
+   ordinary simplicial colimit of the Kan spaces Map(A,Dⱼ).
+
+   * The comparison U → Map(A,colim D) is a based simplicial homotopy
+     equivalence. It is the tip of an [actual edge of cocones](GLCSpaceBridgeEdge.lean).
+     [Identification on every mixed simplex](GLCSpaceBridgeImage.lean)
+     and [transport in both directions](GLCSpaceBridgeTransport.lean)
+     give an [if and only if criterion](GLCSpaceBridgeCriterion.lean)
+     for the image of the canonical cocone to be initial.
+   * [Simultaneously compressing two degeneracy operators](GLCSpaceBridgeCompress.lean)
+     bounds the dimensions needed to impose all the relations of a finite
+     simplicial parameter. A [relative lift in U](GLCSpaceBridgeFinite.lean)
+     descends to a single stage after a transition, even for nonmonic
+     diagrams. This applies to [entire homotopy squares](GLCSpaceBridgeCylinder.lean).
+     For every K with finitely many nondegenerate simplices, maps from K
+     to Map(A,colim D) [factor up to simplicial homotopy](GLCSpaceBridgeParameters.lean).
+     Two stage maps become homotopic there exactly when they do so at
+     a common stage.
+   * The [same stage can cap a prescribed window](GLCSpaceBridgeWindow.lean)
+     and carry a finite test. Restriction of the full cocone category
+     [lifts into the slice](GLCSpaceBridgeLift.lean) at the resulting
+     window cocone, including arbitrary coherent target cocones.
+     On outgoing right simplices the [prism](GLCSpaceBridgePrism.lean)
+     fixes the target and moves the source along the stage comparison
+     edge. At one end only the target leg remains.
+   * In the [shifted rational regression](GLCSpaceBridgeTest.lean) two
+     parallel arrows give loops separated by the [based homotopy square
+     invariant](GLCSpaceBridgeLoop.lean). A further transition makes the
+     loops identical. The common image admits no based homotopy to zero
+     in Map(A,colim D).
+
+   It remains to prove initiality of the ordinary Kan colimit cocone
+   in the full coherent cocone category. The local prisms move the
+   source and the stage choices need not agree across windows.
+   The linear retraction used above for field complexes is unavailable
+   for arbitrary Kan targets. General filtered compactness and stable
+   Ind remain open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate

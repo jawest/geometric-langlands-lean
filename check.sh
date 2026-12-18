@@ -127,6 +127,7 @@ import GLCSubstageTest
 import GLCEnvelopeTest
 import GLCFilteredTest
 import GLCWindowTest
+import GLCSpaceBridgeTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -15870,6 +15871,125 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.Windows.Example.separate
 #print axioms GLCFoundations.FilteredField.Windows.Example.changed
 #print axioms GLCFoundations.FilteredField.Windows.Example.regression
+#print axioms GLCFoundations.FilteredField.SpaceBridge.send
+#print axioms GLCFoundations.FilteredField.SpaceBridge.sent_node
+#print axioms GLCFoundations.FilteredField.SpaceBridge.sent_word
+#print axioms GLCFoundations.FilteredField.SpaceBridge.reindex
+#print axioms GLCFoundations.FilteredField.SpaceBridge.diagram
+#print axioms GLCFoundations.FilteredField.SpaceBridge.append
+#print axioms GLCFoundations.FilteredField.SpaceBridge.cap
+#print axioms GLCFoundations.FilteredField.SpaceBridge.coneOf
+#print axioms GLCFoundations.FilteredField.SpaceBridge.project
+#print axioms GLCFoundations.FilteredField.SpaceBridge.extendOver
+#print axioms GLCFoundations.FilteredField.SpaceBridge.capOver
+#print axioms GLCFoundations.FilteredField.SpaceBridge.generic
+#print axioms GLCFoundations.FilteredField.SpaceBridge.arrows
+#print axioms GLCFoundations.FilteredField.SpaceBridge.line
+#print axioms GLCFoundations.FilteredField.SpaceBridge.upper
+#print axioms GLCFoundations.FilteredField.SpaceBridge.upperCap
+#print axioms GLCFoundations.FilteredField.SpaceBridge.compare
+#print axioms GLCFoundations.FilteredField.SpaceBridge.start
+#print axioms GLCFoundations.FilteredField.SpaceBridge.finish
+#print axioms GLCFoundations.FilteredField.SpaceBridge.apex
+#print axioms GLCFoundations.FilteredField.SpaceBridge.endpoints
+#print axioms GLCFoundations.FilteredField.SpaceBridge.initial_iff
+#print axioms GLCFoundations.FilteredField.SpaceBridge.transfer
+#print axioms GLCFoundations.FilteredField.SpaceBridge.bundle
+#print axioms GLCFoundations.FilteredField.SpaceBridge.representable
+#print axioms GLCFoundations.FilteredField.SpaceBridge.on_word
+#print axioms GLCFoundations.FilteredField.SpaceBridge.imageDiagram
+#print axioms GLCFoundations.FilteredField.SpaceBridge.actual
+#print axioms GLCFoundations.FilteredField.SpaceBridge.image
+#print axioms GLCFoundations.FilteredField.SpaceBridge.imageCone
+#print axioms GLCFoundations.FilteredField.SpaceBridge.plain
+#print axioms GLCFoundations.FilteredField.SpaceBridge.ordinary
+#print axioms GLCFoundations.FilteredField.SpaceBridge.collected
+#print axioms GLCFoundations.FilteredField.SpaceBridge.forward
+#print axioms GLCFoundations.FilteredField.SpaceBridge.leg_square
+#print axioms GLCFoundations.FilteredField.SpaceBridge.comparisonEdge
+#print axioms GLCFoundations.FilteredField.SpaceBridge.based
+#print axioms GLCFoundations.FilteredField.SpaceBridge.tip_witness
+#print axioms GLCFoundations.FilteredField.SpaceBridge.change
+#print axioms GLCFoundations.FilteredField.SpaceBridge.criterion
+#print axioms GLCFoundations.FilteredField.SpaceBridge.height
+#print axioms GLCFoundations.FilteredField.SpaceBridge.height_sep
+#print axioms GLCFoundations.FilteredField.SpaceBridge.compress
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Cell
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Family
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Rule
+#print axioms GLCFoundations.FilteredField.SpaceBridge.finite_rules
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Respects
+#print axioms GLCFoundations.FilteredField.SpaceBridge.consistent
+#print axioms GLCFoundations.FilteredField.SpaceBridge.glue
+#print axioms GLCFoundations.FilteredField.SpaceBridge.evalColimit
+#print axioms GLCFoundations.FilteredField.SpaceBridge.impose
+#print axioms GLCFoundations.FilteredField.SpaceBridge.detect
+#print axioms GLCFoundations.FilteredField.SpaceBridge.eventual
+#print axioms GLCFoundations.FilteredField.SpaceBridge.generators
+#print axioms GLCFoundations.FilteredField.SpaceBridge.reconcile
+#print axioms GLCFoundations.FilteredField.SpaceBridge.factor
+#print axioms GLCFoundations.FilteredField.SpaceBridge.relative
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Pair
+#print axioms GLCFoundations.FilteredField.SpaceBridge.double
+#print axioms GLCFoundations.FilteredField.SpaceBridge.smallProduct
+#print axioms GLCFoundations.FilteredField.SpaceBridge.simplex
+#print axioms GLCFoundations.FilteredField.SpaceBridge.lift_path
+#print axioms GLCFoundations.FilteredField.SpaceBridge.meet_path
+#print axioms GLCFoundations.FilteredField.SpaceBridge.atStage
+#print axioms GLCFoundations.FilteredField.SpaceBridge.total
+#print axioms GLCFoundations.FilteredField.SpaceBridge.includeAt
+#print axioms GLCFoundations.FilteredField.SpaceBridge.step
+#print axioms GLCFoundations.FilteredField.SpaceBridge.square
+#print axioms GLCFoundations.FilteredField.SpaceBridge.factor_space
+#print axioms GLCFoundations.FilteredField.SpaceBridge.meet_space
+#print axioms GLCFoundations.FilteredField.SpaceBridge.reassoc
+#print axioms GLCFoundations.FilteredField.SpaceBridge.reassoc_left
+#print axioms GLCFoundations.FilteredField.SpaceBridge.reassoc_right
+#print axioms GLCFoundations.FilteredField.SpaceBridge.reassoc_lead
+#print axioms GLCFoundations.FilteredField.SpaceBridge.reassoc_drop
+#print axioms GLCFoundations.FilteredField.SpaceBridge.reassoc_pull
+#print axioms GLCFoundations.FilteredField.SpaceBridge.prepend
+#print axioms GLCFoundations.FilteredField.SpaceBridge.lead
+#print axioms GLCFoundations.FilteredField.SpaceBridge.drop
+#print axioms GLCFoundations.FilteredField.SpaceBridge.parameter
+#print axioms GLCFoundations.FilteredField.SpaceBridge.lift
+#print axioms GLCFoundations.FilteredField.SpaceBridge.lift_out
+#print axioms GLCFoundations.FilteredField.SpaceBridge.motion
+#print axioms GLCFoundations.FilteredField.SpaceBridge.timed_eq
+#print axioms GLCFoundations.FilteredField.SpaceBridge.motion_pull
+#print axioms GLCFoundations.FilteredField.SpaceBridge.motion_end
+#print axioms GLCFoundations.FilteredField.SpaceBridge.motion_leg
+#print axioms GLCFoundations.FilteredField.SpaceBridge.motion_erase
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Out
+#print axioms GLCFoundations.FilteredField.SpaceBridge.prism
+#print axioms GLCFoundations.FilteredField.SpaceBridge.prism_natural
+#print axioms GLCFoundations.FilteredField.SpaceBridge.prism_target
+#print axioms GLCFoundations.FilteredField.SpaceBridge.prism_source
+#print axioms GLCFoundations.FilteredField.SpaceBridge.prism_one
+#print axioms GLCFoundations.FilteredField.SpaceBridge.prism_zero
+#print axioms GLCFoundations.FilteredField.SpaceBridge.zero_prepend
+#print axioms GLCFoundations.FilteredField.SpaceBridge.common
+#print axioms GLCFoundations.FilteredField.SpaceBridge.displayed
+#print axioms GLCFoundations.FilteredField.SpaceBridge.image_leg
+#print axioms GLCFoundations.FilteredField.SpaceBridge.window_lift
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.source
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.good
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.cancel
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.loop
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.detects
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.different
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.survives
+#print axioms GLCFoundations.FilteredField.SpaceBridge.unitEdge
+#print axioms GLCFoundations.FilteredField.SpaceBridge.endEdge
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Based
+#print axioms GLCFoundations.FilteredField.SpaceBridge.square_invariant
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.M
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.onArrow
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.toTotal
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.intoPlain
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
+#print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -26253,6 +26373,45 @@ example (c : FilteredField.Comparison Test.P) :
         Windows.Example.double ∈ (part r).obj _ :=
   Windows.Example.survives_in_window c
 end WindowSmoke
+
+noncomputable section SpaceBridgeSmoke
+open scoped Classical
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FilteredField GLCFoundations.FilteredField.SpaceBridge
+open Simplicial Opposite CategoryTheory.Limits
+universe uSB
+variable {k : Type uSB} [Field k] {J : Type uSB} [SmallCategory J] [IsFiltered J]
+variable (D : J ⥤ FieldStages.Weights.Ch k) {A : FieldStages.Weights.Ch k}
+variable {K L : SSet.{uSB}} (a : PerfectNerve.Good A) (h : Finite (Cell K))
+include a in
+example : IsColimitVertex (nerveDiagram D ≫ Spaces.toSpaces A) (actual A D) ↔
+    IsColimitVertex (SpaceBridge.diagram (D ⋙ representable A)) (coneOf (collected A D)) :=
+  criterion D a
+include h in
+example {F : J ⥤ SSet.{uSB}} {z : Cocone F} (c : IsColimit z) (b : Finite (Cell L))
+    (d : K ⟶ L) {i : J} (g : K ⟶ F.obj i) (f : L ⟶ z.pt) (r : g ≫ z.ι.app i = d ≫ f) :
+    ∃ j, ∃ p : i ⟶ j, ∃ w : L ⟶ F.obj j, d ≫ w = g ≫ F.map p ∧ w ≫ z.ι.app j = f :=
+  SpaceBridge.relative c h b d g f r
+include h a in
+example {i j : J} (f : K ⟶ atStage D A i) (g : K ⟶ atStage D A j) :
+    Spaces.Straight.Hom (f ≫ includeAt D A i) (g ≫ includeAt D A j) ↔
+    ∃ l, ∃ (p : i ⟶ l) (q : j ⟶ l), Spaces.Straight.Hom (f ≫ step D A p) (g ≫ step D A q) :=
+  meet_space D a h f g
+include h a in
+example (f : K ⟶ total D A) (O : Finset J) (R : Finset (Ar J)) :
+    ∃ j, ∃ c : EndCap (window O R).ι,
+    (∃ g : K ⟶ atStage D A j, Spaces.Straight.Hom f (g ≫ includeAt D A j)) ∧
+    (prepend c (actual A D)).tip = edge ((SpaceBridge.image A D).ι.app j) ∧
+    lift c (displayed D A) ≫ Cylinder.out _ = Cocones.restrict _ rfl :=
+  window_lift D a h f O R
+open FieldStages.Weights.Telescope.Idem (e)
+open GLCFoundations.FilteredField.SpaceBridge.Example
+example : ∃ x : Moore.basedEdges M,
+      ¬ Based (onArrow (𝟙 _) x) (onArrow e x) ∧
+      onArrow e (onArrow (𝟙 _) x) = onArrow e (onArrow e x) ∧
+      Moore.mapBasedEdge _ (comparisonMap Test.P source) (intoPlain x) = toTotal x ∧
+      ¬ Based (toTotal x) 0 := SpaceBridge.Example.regression.2.2.2
+end SpaceBridgeSmoke
 
 noncomputable section TransferSmoke
 open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
@@ -41519,6 +41678,125 @@ expected = {
     "GLCFoundations.FilteredField.Windows.Example.separate",
     "GLCFoundations.FilteredField.Windows.Example.changed",
     "GLCFoundations.FilteredField.Windows.Example.regression",
+    "GLCFoundations.FilteredField.SpaceBridge.send",
+    "GLCFoundations.FilteredField.SpaceBridge.sent_node",
+    "GLCFoundations.FilteredField.SpaceBridge.sent_word",
+    "GLCFoundations.FilteredField.SpaceBridge.reindex",
+    "GLCFoundations.FilteredField.SpaceBridge.diagram",
+    "GLCFoundations.FilteredField.SpaceBridge.append",
+    "GLCFoundations.FilteredField.SpaceBridge.cap",
+    "GLCFoundations.FilteredField.SpaceBridge.coneOf",
+    "GLCFoundations.FilteredField.SpaceBridge.project",
+    "GLCFoundations.FilteredField.SpaceBridge.extendOver",
+    "GLCFoundations.FilteredField.SpaceBridge.capOver",
+    "GLCFoundations.FilteredField.SpaceBridge.generic",
+    "GLCFoundations.FilteredField.SpaceBridge.arrows",
+    "GLCFoundations.FilteredField.SpaceBridge.line",
+    "GLCFoundations.FilteredField.SpaceBridge.upper",
+    "GLCFoundations.FilteredField.SpaceBridge.upperCap",
+    "GLCFoundations.FilteredField.SpaceBridge.compare",
+    "GLCFoundations.FilteredField.SpaceBridge.start",
+    "GLCFoundations.FilteredField.SpaceBridge.finish",
+    "GLCFoundations.FilteredField.SpaceBridge.apex",
+    "GLCFoundations.FilteredField.SpaceBridge.endpoints",
+    "GLCFoundations.FilteredField.SpaceBridge.initial_iff",
+    "GLCFoundations.FilteredField.SpaceBridge.transfer",
+    "GLCFoundations.FilteredField.SpaceBridge.bundle",
+    "GLCFoundations.FilteredField.SpaceBridge.representable",
+    "GLCFoundations.FilteredField.SpaceBridge.on_word",
+    "GLCFoundations.FilteredField.SpaceBridge.imageDiagram",
+    "GLCFoundations.FilteredField.SpaceBridge.actual",
+    "GLCFoundations.FilteredField.SpaceBridge.image",
+    "GLCFoundations.FilteredField.SpaceBridge.imageCone",
+    "GLCFoundations.FilteredField.SpaceBridge.plain",
+    "GLCFoundations.FilteredField.SpaceBridge.ordinary",
+    "GLCFoundations.FilteredField.SpaceBridge.collected",
+    "GLCFoundations.FilteredField.SpaceBridge.forward",
+    "GLCFoundations.FilteredField.SpaceBridge.leg_square",
+    "GLCFoundations.FilteredField.SpaceBridge.comparisonEdge",
+    "GLCFoundations.FilteredField.SpaceBridge.based",
+    "GLCFoundations.FilteredField.SpaceBridge.tip_witness",
+    "GLCFoundations.FilteredField.SpaceBridge.change",
+    "GLCFoundations.FilteredField.SpaceBridge.criterion",
+    "GLCFoundations.FilteredField.SpaceBridge.height",
+    "GLCFoundations.FilteredField.SpaceBridge.height_sep",
+    "GLCFoundations.FilteredField.SpaceBridge.compress",
+    "GLCFoundations.FilteredField.SpaceBridge.Cell",
+    "GLCFoundations.FilteredField.SpaceBridge.Family",
+    "GLCFoundations.FilteredField.SpaceBridge.Rule",
+    "GLCFoundations.FilteredField.SpaceBridge.finite_rules",
+    "GLCFoundations.FilteredField.SpaceBridge.Respects",
+    "GLCFoundations.FilteredField.SpaceBridge.consistent",
+    "GLCFoundations.FilteredField.SpaceBridge.glue",
+    "GLCFoundations.FilteredField.SpaceBridge.evalColimit",
+    "GLCFoundations.FilteredField.SpaceBridge.impose",
+    "GLCFoundations.FilteredField.SpaceBridge.detect",
+    "GLCFoundations.FilteredField.SpaceBridge.eventual",
+    "GLCFoundations.FilteredField.SpaceBridge.generators",
+    "GLCFoundations.FilteredField.SpaceBridge.reconcile",
+    "GLCFoundations.FilteredField.SpaceBridge.factor",
+    "GLCFoundations.FilteredField.SpaceBridge.relative",
+    "GLCFoundations.FilteredField.SpaceBridge.Pair",
+    "GLCFoundations.FilteredField.SpaceBridge.double",
+    "GLCFoundations.FilteredField.SpaceBridge.smallProduct",
+    "GLCFoundations.FilteredField.SpaceBridge.simplex",
+    "GLCFoundations.FilteredField.SpaceBridge.lift_path",
+    "GLCFoundations.FilteredField.SpaceBridge.meet_path",
+    "GLCFoundations.FilteredField.SpaceBridge.atStage",
+    "GLCFoundations.FilteredField.SpaceBridge.total",
+    "GLCFoundations.FilteredField.SpaceBridge.includeAt",
+    "GLCFoundations.FilteredField.SpaceBridge.step",
+    "GLCFoundations.FilteredField.SpaceBridge.square",
+    "GLCFoundations.FilteredField.SpaceBridge.factor_space",
+    "GLCFoundations.FilteredField.SpaceBridge.meet_space",
+    "GLCFoundations.FilteredField.SpaceBridge.reassoc",
+    "GLCFoundations.FilteredField.SpaceBridge.reassoc_left",
+    "GLCFoundations.FilteredField.SpaceBridge.reassoc_right",
+    "GLCFoundations.FilteredField.SpaceBridge.reassoc_lead",
+    "GLCFoundations.FilteredField.SpaceBridge.reassoc_drop",
+    "GLCFoundations.FilteredField.SpaceBridge.reassoc_pull",
+    "GLCFoundations.FilteredField.SpaceBridge.prepend",
+    "GLCFoundations.FilteredField.SpaceBridge.lead",
+    "GLCFoundations.FilteredField.SpaceBridge.drop",
+    "GLCFoundations.FilteredField.SpaceBridge.parameter",
+    "GLCFoundations.FilteredField.SpaceBridge.lift",
+    "GLCFoundations.FilteredField.SpaceBridge.lift_out",
+    "GLCFoundations.FilteredField.SpaceBridge.motion",
+    "GLCFoundations.FilteredField.SpaceBridge.timed_eq",
+    "GLCFoundations.FilteredField.SpaceBridge.motion_pull",
+    "GLCFoundations.FilteredField.SpaceBridge.motion_end",
+    "GLCFoundations.FilteredField.SpaceBridge.motion_leg",
+    "GLCFoundations.FilteredField.SpaceBridge.motion_erase",
+    "GLCFoundations.FilteredField.SpaceBridge.Out",
+    "GLCFoundations.FilteredField.SpaceBridge.prism",
+    "GLCFoundations.FilteredField.SpaceBridge.prism_natural",
+    "GLCFoundations.FilteredField.SpaceBridge.prism_target",
+    "GLCFoundations.FilteredField.SpaceBridge.prism_source",
+    "GLCFoundations.FilteredField.SpaceBridge.prism_one",
+    "GLCFoundations.FilteredField.SpaceBridge.prism_zero",
+    "GLCFoundations.FilteredField.SpaceBridge.zero_prepend",
+    "GLCFoundations.FilteredField.SpaceBridge.common",
+    "GLCFoundations.FilteredField.SpaceBridge.displayed",
+    "GLCFoundations.FilteredField.SpaceBridge.image_leg",
+    "GLCFoundations.FilteredField.SpaceBridge.window_lift",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.source",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.good",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.cancel",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.loop",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.detects",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.different",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.survives",
+    "GLCFoundations.FilteredField.SpaceBridge.unitEdge",
+    "GLCFoundations.FilteredField.SpaceBridge.endEdge",
+    "GLCFoundations.FilteredField.SpaceBridge.Based",
+    "GLCFoundations.FilteredField.SpaceBridge.square_invariant",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.M",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.onArrow",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.toTotal",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.intoPlain",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.after",
+    "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
