@@ -1392,9 +1392,40 @@ DG or geometric hypotheses of either part.
      contractibility for this non-strict target. For labels in Set ℕ,
      j can avoid every stage of any specified countable sequence.
 
-   This result concerns the Kan-space cocones for the indicated
-   diagrams. It does not settle arbitrary filtered compactness or
-   stable Ind-completion.
+   **Finite-subset colimit in the field-complex nerve.**
+   Let F be any family of field complexes indexed by J in Type u.
+   For the full nerve of Finset J, [`Direct.colimit`](GLCDirectInitial.lean)
+   proves initiality of the original augmented cocone of finite sums.
+   Its apex is ∐ F. Each stage uses the specified inclusion, and
+   composing with the j-th summand gives the same edge as in the
+   discrete coproduct. The paired theorem `Direct.preserved` applies
+   the preceding Kan-space result to mapping out of a perfect source.
+
+   * The [mixed flag description](GLCDirectGrid.lean) works for a
+     strict diagram in a simplicially enriched category. For complexes,
+     an [outgoing left mapping simplex](GLCDirectDisplay.lean) contains
+     an apex map and tracks interpolating between the prescribed target
+     and postcomposition of the original cocone.
+   * To read coordinate j on any string, [adjoin j](GLCDirectCoordinate.lean)
+     to every stage and restrict to its summand. Assemble these maps
+     using the enriched coproduct. When j was already present at the
+     starting vertex i, [reindexing by max(i,−)](GLCDirectClamp.lean)
+     shows that the modification leaves that coordinate unchanged.
+     Thus [decoding recovers every original track](GLCDirectRetract.lean).
+   * The parameter space for this construction is the flag resolution
+     at source zero, with terminal base. The constant-map comparison
+     into a Kan target is a simplicial homotopy equivalence. Its
+     [endpoint fiber](GLCDirectFiber.lean) over the given target
+     track contracts. The [natural retraction](GLCDirectBack.lean)
+     transfers this contraction to outgoing left mapping spaces,
+     so the right mapping spaces contract for every target cocone.
+   * For J = Set ℕ, [the rational test](GLCDirectTest.lean) gives an
+     exact factorization test for the j-th injection through a finite
+     stage. Every countable sequence misses a singleton leg. Projection
+     to that summand kills all proposed stages and splits the injection.
+
+   These statements concern the specified diagrams of finite sums.
+   Arbitrary filtered compactness and stable Ind-completion remain open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
