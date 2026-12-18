@@ -3156,8 +3156,29 @@ for the [sheaf tensor product](GLCProjectiveCotangentTensor.lean)
 with this representing object. Any intertwining square forces its
 target map to be the [induced tensor map](GLCProjectiveCotangentMaps.lean).
 The [rational test](GLCProjectiveCotangentExample.lean) checks the
-mixed gauge and detects d(ε²X) = ε² dX ≠ 0 while dε = 0. Recovery of
-arbitrary line connections from such chart presentations remains open.
+mixed gauge and detects d(ε²X) = ε² dX ≠ 0 while dε = 0.
+
+### Recovering a line with trivial reduction on the cubic model
+
+[CFrame.recover](GLCProjectiveCFrameRecovery.lean) starts with an actual
+module sheaf locally isomorphic to the structure sheaf around each point,
+a chosen global trivialization of its pullback along the
+[special-fibre inclusion](GLCProjectiveCFrameFiber.lean), and a relative
+connection in the tensor sense above. It returns a horizontal isomorphism
+to the unit-transition line with zero potentials. Both induced chart maps
+pull back to the restrictions of the chosen trivialization.
+
+On each affine chart the reduced unit lifts by [gluing](GLCProjectiveCFrameGlue.lean)
+local lifts. The [second correction](GLCProjectiveCFrameSplit.lean)
+includes the cross term from the first. The common reduction makes
+the [Laurent transition](GLCProjectiveCFrameReduction.lean) equal to 1
+modulo ε. Its factorization t = u⁻¹v with u(0) = 1
+[preserves the reduction](GLCProjectiveCFrameNormalized.lean).
+[Global relative one-forms vanish](GLCProjectiveCFrameVanish.lean),
+so Leibniz forces the horizontal comparison. The [signed potentials](GLCProjectiveCFramePresent.lean)
+also recover the connection in the lifted frames. Over ℚ the inverse
+of 1 + εX requires [ε²X²](GLCProjectiveCFrameExample.lean). This argument
+concerns this specific thickening and a trivialized special fibre.
 
 ### Nilpotent Laurent transitions and the regular connection obstruction
 

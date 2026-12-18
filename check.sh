@@ -684,6 +684,24 @@ import GLCProjectiveCotangentSymbol
 import GLCProjectiveCotangentTensor
 import GLCProjectiveCotangentMaps
 import GLCProjectiveCotangentExample
+import GLCProjectiveCFrameRing
+import GLCProjectiveCFrameSplit
+import GLCProjectiveCFrameSpan
+import GLCProjectiveCFrameGlue
+import GLCProjectiveCFrameUnit
+import GLCProjectiveCFrameFiber
+import GLCProjectiveCFrameTransition
+import GLCProjectiveCFrameFrames
+import GLCProjectiveCFrameRoutes
+import GLCProjectiveCFrameObserve
+import GLCProjectiveCFrameReduction
+import GLCProjectiveCFrameVanish
+import GLCProjectiveCFrameGenerator
+import GLCProjectiveCFrameAutomatic
+import GLCProjectiveCFrameNormalized
+import GLCProjectiveCFramePresent
+import GLCProjectiveCFrameRecovery
+import GLCProjectiveCFrameExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -4118,6 +4136,88 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Cotangent.quadratic
 #print axioms GLC1.ProjectiveLine.Cotangent.nonzero
 #print axioms GLC1.ProjectiveLine.Cotangent.rational
+#print axioms GLC1.ProjectiveLine.CFrame.fiber
+#print axioms GLC1.ProjectiveLine.CFrame.split_project
+#print axioms GLC1.ProjectiveLine.CFrame.noetherian
+#print axioms GLC1.ProjectiveLine.CFrame.reduceOn
+#print axioms GLC1.ProjectiveLine.CFrame.up
+#print axioms GLC1.ProjectiveLine.CFrame.drop_poly
+#print axioms GLC1.ProjectiveLine.CFrame.split_poly
+#print axioms GLC1.ProjectiveLine.CFrame.drop_split
+#print axioms GLC1.ProjectiveLine.CFrame.epsilon
+#print axioms GLC1.ProjectiveLine.CFrame.diff_poly
+#print axioms GLC1.ProjectiveLine.CFrame.kernel
+#print axioms GLC1.ProjectiveLine.CFrame.cube
+#print axioms GLC1.ProjectiveLine.CFrame.lift_unit
+#print axioms GLC1.ProjectiveLine.CFrame.cut
+#print axioms GLC1.ProjectiveLine.CFrame.drop_cut
+#print axioms GLC1.ProjectiveLine.CFrame.epsilon_cut
+#print axioms GLC1.ProjectiveLine.CFrame.epsilon_zero
+#print axioms GLC1.ProjectiveLine.CFrame.separate
+#print axioms GLC1.ProjectiveLine.CFrame.correction
+#print axioms GLC1.ProjectiveLine.CFrame.decompose
+#print axioms GLC1.ProjectiveLine.CFrame.value
+#print axioms GLC1.ProjectiveLine.CFrame.value_smul
+#print axioms GLC1.ProjectiveLine.CFrame.value_res
+#print axioms GLC1.ProjectiveLine.CFrame.value_sub
+#print axioms GLC1.ProjectiveLine.CFrame.local_lift
+#print axioms GLC1.ProjectiveLine.CFrame.local_basis
+#print axioms GLC1.ProjectiveLine.CFrame.rest
+#print axioms GLC1.ProjectiveLine.CFrame.adjust
+#print axioms GLC1.ProjectiveLine.CFrame.enlarge
+#print axioms GLC1.ProjectiveLine.CFrame.lifted
+#print axioms GLC1.ProjectiveLine.CFrame.fromUnit
+#print axioms GLC1.ProjectiveLine.CFrame.fromUnit_app
+#print axioms GLC1.ProjectiveLine.CFrame.patches
+#print axioms GLC1.ProjectiveLine.CFrame.frame_iso
+#print axioms GLC1.ProjectiveLine.CFrame.reduction_eq
+#print axioms GLC1.ProjectiveLine.CFrame.frame
+#print axioms GLC1.ProjectiveLine.CFrame.frame_reduces
+#print axioms GLC1.ProjectiveLine.CFrame.commute
+#print axioms GLC1.ProjectiveLine.CFrame.agree
+#print axioms GLC1.ProjectiveLine.CFrame.compatible
+#print axioms GLC1.ProjectiveLine.CFrame.inclusion
+#print axioms GLC1.ProjectiveLine.CFrame.inclusion_chart
+#print axioms GLC1.ProjectiveLine.CFrame.reduced
+#print axioms GLC1.ProjectiveLine.CFrame.chartLine
+#print axioms GLC1.ProjectiveLine.CFrame.overlapLine
+#print axioms GLC1.ProjectiveLine.CFrame.frameLeg
+#print axioms GLC1.ProjectiveLine.CFrame.framedCommon
+#print axioms GLC1.ProjectiveLine.CFrame.changeFrame
+#print axioms GLC1.ProjectiveLine.CFrame.transition
+#print axioms GLC1.ProjectiveLine.CFrame.transition_hom
+#print axioms GLC1.ProjectiveLine.CFrame.comparison
+#print axioms GLC1.ProjectiveLine.CFrame.agrees
+#print axioms GLC1.ProjectiveLine.CFrame.realize
+#print axioms GLC1.ProjectiveLine.CFrame.restrict_realize
+#print axioms GLC1.ProjectiveLine.CFrame.Frames
+#print axioms GLC1.ProjectiveLine.CFrame.Reduces
+#print axioms GLC1.ProjectiveLine.CFrame.frames
+#print axioms GLC1.ProjectiveLine.CFrame.compatible_frames
+#print axioms GLC1.ProjectiveLine.CFrame.chart_drop
+#print axioms GLC1.ProjectiveLine.CFrame.route_drop
+#print axioms GLC1.ProjectiveLine.CFrame.append_unit
+#print axioms GLC1.ProjectiveLine.CFrame.edge_unit
+#print axioms GLC1.ProjectiveLine.CFrame.observe
+#print axioms GLC1.ProjectiveLine.CFrame.formula
+#print axioms GLC1.ProjectiveLine.CFrame.read_one
+#print axioms GLC1.ProjectiveLine.CFrame.overlap_drop
+#print axioms GLC1.ProjectiveLine.CFrame.overlap_one
+#print axioms GLC1.ProjectiveLine.CFrame.small
+#print axioms GLC1.ProjectiveLine.CFrame.no_pair
+#print axioms GLC1.ProjectiveLine.CFrame.form_zero
+#print axioms GLC1.ProjectiveLine.CFrame.spans
+#print axioms GLC1.ProjectiveLine.CFrame.generated
+#print axioms GLC1.ProjectiveLine.CFrame.automatic
+#print axioms GLC1.ProjectiveLine.CFrame.project_one
+#print axioms GLC1.ProjectiveLine.CFrame.induced
+#print axioms GLC1.ProjectiveLine.CFrame.induced_chart
+#print axioms GLC1.ProjectiveLine.CFrame.retain
+#print axioms GLC1.ProjectiveLine.CFrame.present
+#print axioms GLC1.ProjectiveLine.CFrame.normalize
+#print axioms GLC1.ProjectiveLine.CFrame.signed_frames
+#print axioms GLC1.ProjectiveLine.CFrame.recover
+#print axioms GLC1.ProjectiveLine.CFrame.rational
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -19511,6 +19611,39 @@ example : Cubic.rationalForms.hom =
   Cotangent.rational.2.2
 end ProjectiveCotangentSmoke
 
+noncomputable section ProjectiveCFrameSmoke
+open CategoryTheory AlgebraicGeometry Polynomial GLCSchemeModulePullback
+open GLC1.ProjectiveLine
+set_option maxHeartbeats 1400000
+local notation "D₃" => Cubic.Base ℚ
+local notation "L₃" => LaurentPolynomial (Cubic.Base ℚ)
+local notation "Z₃" => Cubic.space D₃
+local notation "Ω₃" => Cubic.glued (Cubic.form (1 : L₃ˣ))
+variable {S F : (Cubic.space (Cubic.Base ℚ)).Modules}
+  (τ : (pull (CFrame.inclusion ℚ)).obj S ≅ SheafOfModules.unit (TwoChart.model ℚ).ringCatSheaf)
+  (L : AFrame.LocallyLine S)
+
+example : NilGauge.Small (Cubic.ideal ℚ) ((CFrame.transition (CFrame.frames τ L)).val - 1) :=
+  CFrame.small τ _ (CFrame.compatible_frames τ L)
+
+example (d : Cohomology.underlying S ⟶ Cohomology.underlying F)
+    (hd : Cotangent.Connection (Cotangent.signedD ℚ) d) (l : AFrame.LocallyLine S) :
+    ∃ (a : S ≅ Cubic.glued (Cubic.line (1 : L₃ˣ))) (c : F ≅ Ω₃),
+      CFrame.Reduces τ (CFrame.induced a) ∧
+      d ≫ Effective.forgetMap c.hom = Effective.forgetMap a.hom ≫
+        Cubic.nabla ℚ (Cubic.trivial (R := D₃)) := by
+  obtain ⟨a,c,h,q,_⟩ := CFrame.recover τ l d hd
+  exact ⟨a,c,h,q⟩
+
+example : (Cubic.multiplier⁻¹).val.coeff 2 = Cubic.eps ℚ ^ 2 ∧
+    (Cubic.multiplier⁻¹).val.coeff 2 ≠ 0 :=
+  ⟨CFrame.rational.2.1,CFrame.rational.2.2.1⟩
+
+example : (1 - C (Cubic.eps ℚ) * X) * Cubic.multiplier.val ≠ 1 ∧
+    (pull (CFrame.fiber ℚ)).map (Effective.scale (Cubic.multiplier⁻¹).val) = 𝟙 _ :=
+  CFrame.rational.2.2.2
+end ProjectiveCFrameSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -32379,6 +32512,88 @@ expected = {
     "GLC1.ProjectiveLine.Cotangent.quadratic",
     "GLC1.ProjectiveLine.Cotangent.nonzero",
     "GLC1.ProjectiveLine.Cotangent.rational",
+    "GLC1.ProjectiveLine.CFrame.fiber",
+    "GLC1.ProjectiveLine.CFrame.split_project",
+    "GLC1.ProjectiveLine.CFrame.noetherian",
+    "GLC1.ProjectiveLine.CFrame.reduceOn",
+    "GLC1.ProjectiveLine.CFrame.up",
+    "GLC1.ProjectiveLine.CFrame.drop_poly",
+    "GLC1.ProjectiveLine.CFrame.split_poly",
+    "GLC1.ProjectiveLine.CFrame.drop_split",
+    "GLC1.ProjectiveLine.CFrame.epsilon",
+    "GLC1.ProjectiveLine.CFrame.diff_poly",
+    "GLC1.ProjectiveLine.CFrame.kernel",
+    "GLC1.ProjectiveLine.CFrame.cube",
+    "GLC1.ProjectiveLine.CFrame.lift_unit",
+    "GLC1.ProjectiveLine.CFrame.cut",
+    "GLC1.ProjectiveLine.CFrame.drop_cut",
+    "GLC1.ProjectiveLine.CFrame.epsilon_cut",
+    "GLC1.ProjectiveLine.CFrame.epsilon_zero",
+    "GLC1.ProjectiveLine.CFrame.separate",
+    "GLC1.ProjectiveLine.CFrame.correction",
+    "GLC1.ProjectiveLine.CFrame.decompose",
+    "GLC1.ProjectiveLine.CFrame.value",
+    "GLC1.ProjectiveLine.CFrame.value_smul",
+    "GLC1.ProjectiveLine.CFrame.value_res",
+    "GLC1.ProjectiveLine.CFrame.value_sub",
+    "GLC1.ProjectiveLine.CFrame.local_lift",
+    "GLC1.ProjectiveLine.CFrame.local_basis",
+    "GLC1.ProjectiveLine.CFrame.rest",
+    "GLC1.ProjectiveLine.CFrame.adjust",
+    "GLC1.ProjectiveLine.CFrame.enlarge",
+    "GLC1.ProjectiveLine.CFrame.lifted",
+    "GLC1.ProjectiveLine.CFrame.fromUnit",
+    "GLC1.ProjectiveLine.CFrame.fromUnit_app",
+    "GLC1.ProjectiveLine.CFrame.patches",
+    "GLC1.ProjectiveLine.CFrame.frame_iso",
+    "GLC1.ProjectiveLine.CFrame.reduction_eq",
+    "GLC1.ProjectiveLine.CFrame.frame",
+    "GLC1.ProjectiveLine.CFrame.frame_reduces",
+    "GLC1.ProjectiveLine.CFrame.commute",
+    "GLC1.ProjectiveLine.CFrame.agree",
+    "GLC1.ProjectiveLine.CFrame.compatible",
+    "GLC1.ProjectiveLine.CFrame.inclusion",
+    "GLC1.ProjectiveLine.CFrame.inclusion_chart",
+    "GLC1.ProjectiveLine.CFrame.reduced",
+    "GLC1.ProjectiveLine.CFrame.chartLine",
+    "GLC1.ProjectiveLine.CFrame.overlapLine",
+    "GLC1.ProjectiveLine.CFrame.frameLeg",
+    "GLC1.ProjectiveLine.CFrame.framedCommon",
+    "GLC1.ProjectiveLine.CFrame.changeFrame",
+    "GLC1.ProjectiveLine.CFrame.transition",
+    "GLC1.ProjectiveLine.CFrame.transition_hom",
+    "GLC1.ProjectiveLine.CFrame.comparison",
+    "GLC1.ProjectiveLine.CFrame.agrees",
+    "GLC1.ProjectiveLine.CFrame.realize",
+    "GLC1.ProjectiveLine.CFrame.restrict_realize",
+    "GLC1.ProjectiveLine.CFrame.Frames",
+    "GLC1.ProjectiveLine.CFrame.Reduces",
+    "GLC1.ProjectiveLine.CFrame.frames",
+    "GLC1.ProjectiveLine.CFrame.compatible_frames",
+    "GLC1.ProjectiveLine.CFrame.chart_drop",
+    "GLC1.ProjectiveLine.CFrame.route_drop",
+    "GLC1.ProjectiveLine.CFrame.append_unit",
+    "GLC1.ProjectiveLine.CFrame.edge_unit",
+    "GLC1.ProjectiveLine.CFrame.observe",
+    "GLC1.ProjectiveLine.CFrame.formula",
+    "GLC1.ProjectiveLine.CFrame.read_one",
+    "GLC1.ProjectiveLine.CFrame.overlap_drop",
+    "GLC1.ProjectiveLine.CFrame.overlap_one",
+    "GLC1.ProjectiveLine.CFrame.small",
+    "GLC1.ProjectiveLine.CFrame.no_pair",
+    "GLC1.ProjectiveLine.CFrame.form_zero",
+    "GLC1.ProjectiveLine.CFrame.spans",
+    "GLC1.ProjectiveLine.CFrame.generated",
+    "GLC1.ProjectiveLine.CFrame.automatic",
+    "GLC1.ProjectiveLine.CFrame.project_one",
+    "GLC1.ProjectiveLine.CFrame.induced",
+    "GLC1.ProjectiveLine.CFrame.induced_chart",
+    "GLC1.ProjectiveLine.CFrame.retain",
+    "GLC1.ProjectiveLine.CFrame.present",
+    "GLC1.ProjectiveLine.CFrame.normalize",
+    "GLC1.ProjectiveLine.CFrame.signed_frames",
+    "GLC1.ProjectiveLine.CFrame.recover",
+    "GLC1.ProjectiveLine.CFrame.rational",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",
