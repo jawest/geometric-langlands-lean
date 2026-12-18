@@ -4204,6 +4204,57 @@ No dependency or toolchain upgrade is required for the former.
    [The contrast](GLCSpectralKoszulTest.lean) with ordinary period inversion
    concerns these two tests. This calculation supplies neither a general
    quotient comparison nor an identification with a stack.
+
+   **The integer character factor.** For a field k, take the
+   [product over all integers](GLCSpectralWeights.lean) of the strict exterior
+   dg module category. There is no finite support condition on objects.
+   Translation by m reads weight d−m at d, preserving cochain degree, the differential
+   and ε. Thus the object supported at 0 moves to weight 1 for m = 1.
+   Under the [strict equivalence](GLCSpectralWeightEquivalence.lean) with
+   dg modules carrying a right Laurent coaction, this convention
+   [multiplies the Laurent factor by T^m](GLCSpectralWeightCharacter.lean).
+   The coaction uses the actual Laurent coalgebra and tensor product.
+   Its [orthogonal projectors](GLCSpectralWeightCoaction.lean) give
+   a finite expansion for each vector, and [strict equivariant maps](GLCSpectralWeightFunctor.lean)
+   correspond to arbitrary weightwise dg maps.
+
+   For the [four tests](GLCSpectralWeightTests.lean) take the product
+   of the ordinary localizations at quasi-isomorphisms. Compactness means
+   factorization of every map to a coproduct through a finite subcoproduct,
+   for index types in the universe of k. [A free module in one weight](GLCSpectralWeightCompact.lean)
+   passes, as do its cochain shifts. The single-weight augmentation fails
+   by the diagonal into the coproduct of shifted augmentations.
+   For either module repeated in every weight, the
+   [identity on the coproduct of weight slices](GLCSpectralWeightSlices.lean)
+   fails the test at any omitted weight. Neither constant family is
+   isomorphic to a single weight. These are algebraic tests motivated
+   by Arinkin–Gaitsgory, Remark 11.2.7. No identification with a geometric
+   pushforward, Hecke functor or stack category is made.
+
+   **Compact families.** The [general criterion](GLCSpectralWeightCriterion.lean)
+   in this product is finite support and compactness of every nonzero
+   component. Support is computed after localization. Compactness uses
+   the finite subcoproduct factorization definition above. Evaluating
+   [a finite factorization of the identity](GLCSpectralWeightNecessity.lean)
+   on the coproduct of weight slices shows that every omitted component
+   is zero. Each slice is a retract, and
+   [evaluation preserves its coproduct witnesses](GLCSpectralWeightEvaluation.lean).
+   Conversely, enlarge all the component factorizations to the
+   [finite union](GLCSpectralWeightUnion.lean) of their index sets.
+   The criterion is invariant under every permutation of the weights.
+
+   The [product functor](GLCSpectralWeightLocalization.lean) is itself
+   an ordinary localization of the strict family category at weightwise
+   quasi-isomorphisms. For infinitely many weights we use
+   [one simultaneous replacement and cylinder](GLCSpectralWeightRoofs.lean)
+   to compare maps out of K-projective families. The equivalence with
+   strict Laurent coactions then gives an
+   [ordinary localization at underlying quasi-isomorphisms](GLCSpectralWeightTransport.lean).
+   Its criterion uses the actual weight spaces of the coaction.
+   [Acyclic components](GLCSpectralWeightDerivedSupport.lean) contribute
+   no support, even when they have nonzero differentials. Neither a
+   classification of compact exterior modules as perfect nor a comparison
+   with compactness in a coherent ∞-category is used.
 4. **Test external code before merging.** DerivedAlgGeo is the first
    candidate for replacing overlapping DG machinery; compare on the same
    complexes and require agreement on identities, composition and signed

@@ -193,6 +193,9 @@ import GLCSpectralReplacement
 import GLCSpectralPeriodLocalization
 import GLCSpectralCellLocalization
 import GLCSpectralKoszulTest
+import GLCSpectralShiftAlias
+import GLCSpectralWeightCharacter
+import GLCSpectralWeightDerivedSupport
 import GLCAffineCartierSheaf
 import GLCAffineCartierIntersection
 import GLCAffineCartierOpenUnit
@@ -6453,6 +6456,7 @@ set_option warningAsError true
 #print axioms GLCSpectral.sign_neg
 #print axioms GLCSpectral.sign_twice
 #print axioms GLCSpectral.translated
+#print axioms GLCSpectral.translatedDG
 #print axioms GLCSpectral.translateFunctor
 #print axioms GLCSpectral.translate_qis
 #print axioms GLCSpectral.Hdeg
@@ -6874,6 +6878,205 @@ set_option warningAsError true
 #print axioms GLCSpectral.Koszul.freeScalars
 #print axioms GLCSpectral.Koszul.unitTower
 #print axioms GLCSpectral.Koszul.freeTower
+#print axioms GLCSpectral.Weight.Family
+#print axioms GLCSpectral.Weight.Derived
+#print axioms GLCSpectral.Weight.localize
+#print axioms GLCSpectral.Weight.move
+#print axioms GLCSpectral.Weight.move_add
+#print axioms GLCSpectral.Weight.move_back
+#print axioms GLCSpectral.Weight.strict_laws
+#print axioms GLCSpectral.Weight.move_localize
+#print axioms GLCSpectral.Weight.single
+#print axioms GLCSpectral.Weight.move_single
+#print axioms GLCSpectral.Weight.origin
+#print axioms GLCSpectral.Weight.empty_zero
+#print axioms GLCSpectral.Weight.off
+#print axioms GLCSpectral.Weight.at_weight
+#print axioms GLCSpectral.Weight.FiniteThrough
+#print axioms GLCSpectral.Weight.Compact
+#print axioms GLCSpectral.Weight.via_chosen
+#print axioms GLCSpectral.Weight.separates
+#print axioms GLCSpectral.Weight.component
+#print axioms GLCSpectral.Weight.pointwise
+#print axioms GLCSpectral.Weight.extendAt
+#print axioms GLCSpectral.Weight.extendAt_self
+#print axioms GLCSpectral.Weight.ext_at
+#print axioms GLCSpectral.Weight.present
+#print axioms GLCSpectral.Weight.sumCofan
+#print axioms GLCSpectral.Weight.sumColimit
+#print axioms GLCSpectral.Weight.sumLeg
+#print axioms GLCSpectral.Weight.sumLeg_fac
+#print axioms GLCSpectral.Weight.free_factor_at
+#print axioms GLCSpectral.Weight.single_shifted
+#print axioms GLCSpectral.Weight.shift_zero
+#print axioms GLCSpectral.Weight.single_free
+#print axioms GLCSpectral.Weight.lifted
+#print axioms GLCSpectral.Weight.liftColimit
+#print axioms GLCSpectral.Weight.Obstruction
+#print axioms GLCSpectral.Weight.obstruction
+#print axioms GLCSpectral.Weight.missing
+#print axioms GLCSpectral.Weight.atEnd
+#print axioms GLCSpectral.Weight.atEnd_self
+#print axioms GLCSpectral.Weight.atEnd_off
+#print axioms GLCSpectral.Weight.fibre
+#print axioms GLCSpectral.Weight.centre
+#print axioms GLCSpectral.Weight.includeAt
+#print axioms GLCSpectral.Weight.slices
+#print axioms GLCSpectral.Weight.centre_inj
+#print axioms GLCSpectral.Weight.slicesColimit
+#print axioms GLCSpectral.Weight.identity_obstruction
+#print axioms GLCSpectral.Weight.no_finite_slices
+#print axioms GLCSpectral.Weight.everywhere
+#print axioms GLCSpectral.Weight.distinct
+#print axioms GLCSpectral.Weight.free_nonzero
+#print axioms GLCSpectral.Weight.augmentation_nonzero
+#print axioms GLCSpectral.Weight.shifts
+#print axioms GLCSpectral.Weight.shiftsColimit
+#print axioms GLCSpectral.Weight.witness
+#print axioms GLCSpectral.Weight.witness_at
+#print axioms GLCSpectral.Weight.witness_obstruction
+#print axioms GLCSpectral.Weight.single_augmentation
+#print axioms GLCSpectral.Weight.all_free
+#print axioms GLCSpectral.Weight.all_augmentation
+#print axioms GLCSpectral.Weight.four
+#print axioms GLCSpectral.Weight.L
+#print axioms GLCSpectral.Weight.delta_T
+#print axioms GLCSpectral.Weight.counit_T
+#print axioms GLCSpectral.Weight.coords
+#print axioms GLCSpectral.Weight.extract
+#print axioms GLCSpectral.Weight.extract_T
+#print axioms GLCSpectral.Weight.tensor_expansion
+#print axioms GLCSpectral.Weight.tensor_ind
+#print axioms GLCSpectral.Weight.fold
+#print axioms GLCSpectral.Weight.fold_T
+#print axioms GLCSpectral.Weight.duplicate
+#print axioms GLCSpectral.Weight.duplicate_T
+#print axioms GLCSpectral.Weight.extract_dup
+#print axioms GLCSpectral.Weight.extract_map
+#print axioms GLCSpectral.Weight.Coacted
+#print axioms GLCSpectral.Weight.project
+#print axioms GLCSpectral.Weight.project_eigen
+#print axioms GLCSpectral.Weight.project_weight
+#print axioms GLCSpectral.Weight.project_product
+#print axioms GLCSpectral.Weight.weights
+#print axioms GLCSpectral.Weight.project_off
+#print axioms GLCSpectral.Weight.project_sum
+#print axioms GLCSpectral.Weight.Equivariant
+#print axioms GLCSpectral.Weight.equivariant_iff
+#print axioms GLCSpectral.Weight.coactedCategory
+#print axioms GLCSpectral.Weight.spread
+#print axioms GLCSpectral.Weight.total
+#print axioms GLCSpectral.Weight.put
+#print axioms GLCSpectral.Weight.get
+#print axioms GLCSpectral.Weight.split_put
+#print axioms GLCSpectral.Weight.by_put
+#print axioms GLCSpectral.Weight.tag
+#print axioms GLCSpectral.Weight.tag_put
+#print axioms GLCSpectral.Weight.extract_tag
+#print axioms GLCSpectral.Weight.tag_linear
+#print axioms GLCSpectral.Weight.realize
+#print axioms GLCSpectral.Weight.get_put
+#print axioms GLCSpectral.Weight.realization_ext
+#print axioms GLCSpectral.Weight.assemble
+#print axioms GLCSpectral.Weight.assemble_put
+#print axioms GLCSpectral.Weight.realizeMap
+#print axioms GLCSpectral.Weight.map_put
+#print axioms GLCSpectral.Weight.recoverMap
+#print axioms GLCSpectral.Weight.recover_map
+#print axioms GLCSpectral.Weight.map_recover
+#print axioms GLCSpectral.Weight.pack
+#print axioms GLCSpectral.Weight.pack_full
+#print axioms GLCSpectral.Weight.pack_faithful
+#print axioms GLCSpectral.Weight.fixed
+#print axioms GLCSpectral.Weight.toFixed
+#print axioms GLCSpectral.Weight.fixed_act
+#print axioms GLCSpectral.Weight.fixed_diff
+#print axioms GLCSpectral.Weight.space
+#print axioms GLCSpectral.Weight.embed
+#print axioms GLCSpectral.Weight.embed_eigen
+#print axioms GLCSpectral.Weight.rebuild
+#print axioms GLCSpectral.Weight.rebuild_put
+#print axioms GLCSpectral.Weight.rebuild_component
+#print axioms GLCSpectral.Weight.strictIso
+#print axioms GLCSpectral.Weight.rebuild_injective
+#print axioms GLCSpectral.Weight.rebuild_surjective
+#print axioms GLCSpectral.Weight.rebuild_gr
+#print axioms GLCSpectral.Weight.rebuildIso
+#print axioms GLCSpectral.Weight.pack_equivalence
+#print axioms GLCSpectral.Weight.laurentEquivalence
+#print axioms GLCSpectral.Weight.translateIndex
+#print axioms GLCSpectral.Weight.retag
+#print axioms GLCSpectral.Weight.coordinate
+#print axioms GLCSpectral.Weight.forward
+#print axioms GLCSpectral.Weight.retag_put
+#print axioms GLCSpectral.Weight.character
+#print axioms GLCSpectral.Weight.intoAt
+#print axioms GLCSpectral.Weight.intoAt_self
+#print axioms GLCSpectral.Weight.fill
+#print axioms GLCSpectral.Weight.fill_self
+#print axioms GLCSpectral.Weight.fill_pre
+#print axioms GLCSpectral.Weight.componentColimit
+#print axioms GLCSpectral.Weight.evaluate_factor
+#print axioms GLCSpectral.Weight.compact_retract
+#print axioms GLCSpectral.Weight.reflect_component
+#print axioms GLCSpectral.Weight.support
+#print axioms GLCSpectral.Weight.strict_presentation
+#print axioms GLCSpectral.Weight.toSlice
+#print axioms GLCSpectral.Weight.slice_retract
+#print axioms GLCSpectral.Weight.compact_component
+#print axioms GLCSpectral.Weight.omitted_zero
+#print axioms GLCSpectral.Weight.support_bound
+#print axioms GLCSpectral.Weight.compact_support
+#print axioms GLCSpectral.Weight.enlarge
+#print axioms GLCSpectral.Weight.weight_bound
+#print axioms GLCSpectral.Weight.finite_union
+#print axioms GLCSpectral.Weight.of_finite_support
+#print axioms GLCSpectral.Weight.compact_iff
+#print axioms GLCSpectral.Weight.single_iff
+#print axioms GLCSpectral.Weight.reindex_compact
+#print axioms GLCSpectral.Weight.reindex_iff
+#print axioms GLCSpectral.Weight.move_iff
+#print axioms GLCSpectral.Weight.move_support
+#print axioms GLCSpectral.Weight.familyQis
+#print axioms GLCSpectral.Weight.inverts_family
+#print axioms GLCSpectral.Weight.simultaneous_ht
+#print axioms GLCSpectral.Weight.family_rep
+#print axioms GLCSpectral.Weight.replaceAll
+#print axioms GLCSpectral.Weight.replaceArrow
+#print axioms GLCSpectral.Weight.replaceAll_qis
+#print axioms GLCSpectral.Weight.replaceAll_source
+#print axioms GLCSpectral.Weight.compare
+#print axioms GLCSpectral.Weight.compare_map
+#print axioms GLCSpectral.Weight.compare_surj
+#print axioms GLCSpectral.Weight.compare_inj
+#print axioms GLCSpectral.Weight.compare_equivalence
+#print axioms GLCSpectral.Weight.family_localization
+#print axioms GLCSpectral.Weight.sends_fixed
+#print axioms GLCSpectral.Weight.spaceMap
+#print axioms GLCSpectral.Weight.unpack
+#print axioms GLCSpectral.Weight.rebuild_natural
+#print axioms GLCSpectral.Weight.unpackIso
+#print axioms GLCSpectral.Weight.projectTo
+#print axioms GLCSpectral.Weight.project_embed
+#print axioms GLCSpectral.Weight.embed_natural
+#print axioms GLCSpectral.Weight.project_natural
+#print axioms GLCSpectral.Weight.coactedQis
+#print axioms GLCSpectral.Weight.pack_qis
+#print axioms GLCSpectral.Weight.unpack_qis
+#print axioms GLCSpectral.Weight.localCoaction
+#print axioms GLCSpectral.Weight.localComparison
+#print axioms GLCSpectral.Weight.coacted_localization
+#print axioms GLCSpectral.Weight.coacted_compact_iff
+#print axioms GLCSpectral.Weight.zero_iff_acyclic
+#print axioms GLCSpectral.Weight.realized_iff
+#print axioms GLCSpectral.Weight.twist_iff
+#print axioms GLCSpectral.Weight.coacted_support
+#print axioms GLCSpectral.Weight.disk
+#print axioms GLCSpectral.Weight.disk_acyclic
+#print axioms GLCSpectral.Weight.profile
+#print axioms GLCSpectral.Weight.profile_support
+#print axioms GLCSpectral.Weight.profile_off
+#print axioms GLCSpectral.Weight.profile_compact
 #print axioms GLC1.ProjectiveLine.Equalizer.product_equalizer
 #print axioms GLC1.ProjectiveLine.Equalizer.lift_on_open
 #print axioms GLC1.ProjectiveLine.Charts.first_bijective
@@ -16595,6 +16798,96 @@ example : (complex (localizedFree ℚ)).Acyclic ∧
 
 end SpectralKoszulSmoke
 
+namespace SpectralWeightSmoke
+open GLCSpectral GLCSpectral.Weight DualNumber
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 1000000
+
+example : (move 1).obj (Weight.single 0 (resolved ℚ)) = Weight.single 1 (resolved ℚ) ∧
+    (move (-1)).obj (Weight.single 1 (resolved ℚ)) = Weight.single 0 (resolved ℚ) :=
+  origin _
+
+private abbrev R : Family ℚ := fun _ => resolved ℚ
+
+-- ε and the differential have nonzero values after translation.
+example : (((move 1).obj R) 1).M.diff (gen ℚ 1) =
+    (((move 1).obj R) 1).M.act (gen ℚ 0) ∧
+    (((move 1).obj R) 1).M.act (gen ℚ 0) ≠ 0 := by
+  refine ⟨(d_gen ℚ).2 0,?_⟩
+  intro h
+  change ((ε : ℚ[ε]) • gen ℚ 0 : P ℚ) = 0 at h
+  have e := DFunLike.congr_fun h 0
+  apply (generators ℚ).2.2.1
+  change ((ε : ℚ[ε]) • gen ℚ 0 : P ℚ) 0 = 0 at e
+  simpa [gen] using e
+
+example : Weight.Compact.{_,_,0} ((localize ℚ).obj (Weight.single 0 (regular ℚ))) ∧
+    ¬Weight.Compact.{_,_,0} ((localize ℚ).obj (Weight.single 0 (point ℚ 0))) ∧
+    ¬Weight.Compact.{_,_,0} ((localize ℚ).obj (fun _ => regular ℚ)) ∧
+    ¬Weight.Compact.{_,_,0} ((localize ℚ).obj (fun _ => point ℚ 0)) := four ℚ 0
+
+example : ¬FiniteThrough (slices (fun _ => regular ℚ)) (𝟙 _) :=
+  no_finite_slices _ (fun _ => free_nonzero ℚ)
+
+example : ¬Nonempty ((localize ℚ).obj (fun _ => point ℚ 0) ≅
+    (localize ℚ).obj (Weight.single 0 (point ℚ 0))) :=
+  distinct _ _ _ (augmentation_nonzero ℚ)
+
+-- The coefficient at +1 survives, whereas the coefficient at −1 vanishes.
+private abbrev moved := retag R 1 ((put R (1-1)).val (gen ℚ 0))
+
+example : extract ℚ _ 1 (tag ((move 1).obj R) moved) = moved ∧
+    extract ℚ _ (-1) (tag ((move 1).obj R) moved) = 0 ∧ moved ≠ 0 := by
+  unfold moved
+  rw [retag_put,tag_put,extract_T,extract_T,if_pos rfl,if_neg (by decide : (1:ℤ) ≠ -1)]
+  refine ⟨rfl,rfl,fun h => ?_⟩
+  have e := congrArg (get ((move 1).obj R) 1).val h
+  rw [get_put,map_zero] at e
+  change gen ℚ 0 = (0 : P ℚ) at e
+  exact one_ne_zero (α := DualNumber ℚ) (by
+    simpa [gen] using DFunLike.congr_fun e 0)
+
+example : Family ℚ ≌ Coacted ℚ := laurentEquivalence ℚ
+
+end
+end SpectralWeightSmoke
+
+namespace SpectralCriterionSmoke
+open GLCSpectral GLCSpectral.Weight
+noncomputable section
+
+private def two : Set ℤ := {-2,3}
+private def evens : Set ℤ := Set.range fun n : ℤ => 2*n
+
+-- Off the two live weights every fibre has a nonzero differential.
+example : Weight.support ((localize ℚ).obj (profile ℚ two)) = two ∧
+    (∀ d ∉ two, ∃ x, (profile ℚ two d).M.diff x ≠ 0) ∧
+    Weight.Compact.{_,_,0} ((localize ℚ).obj (profile ℚ two)) :=
+  ⟨profile_support ℚ two,fun _ h => profile_off ℚ two h,
+    (profile_compact ℚ two).mpr ((Set.finite_singleton (3 : ℤ)).insert (-2))⟩
+
+example : Weight.Compact.{_,_,0}
+    ((localCoaction ℚ).obj (realize ((move 1).obj (profile ℚ two)))) := by
+  rw [twist_iff,realized_iff,profile_compact]
+  exact (Set.finite_singleton (3 : ℤ)).insert (-2)
+
+-- Every live fibre is free, but the even weights do not fit in any finite slice.
+example : ¬Weight.Compact.{_,_,0}
+    ((localCoaction ℚ).obj (realize (profile ℚ evens))) := by
+  rw [realized_iff,profile_compact]
+  exact Set.infinite_range_of_injective (f := fun n : ℤ => 2*n)
+    (by intro a b h; dsimp at h; omega)
+
+example : ¬Weight.Compact.{_,_,0} ((qis ℚ).Q.obj (point ℚ 0)) :=
+  fun h => single_augmentation ℚ 7 ((single_iff _ 7).mpr h)
+
+example : (localize ℚ).IsLocalization (familyQis ℚ) := family_localization ℚ
+example : (localCoaction ℚ).IsLocalization (coactedQis ℚ) := coacted_localization ℚ
+
+end
+end SpectralCriterionSmoke
+
 noncomputable section CartierSheafSmoke
 open GLCAffineCartier.Geometry GLCAffineCartier.TwoChart
 open GLCAffineOperator Polynomial GLCAffineTildeHomUnique Opposite
@@ -25080,6 +25373,7 @@ expected = {
     "GLCSpectral.sign_neg",
     "GLCSpectral.sign_twice",
     "GLCSpectral.translated",
+    "GLCSpectral.translatedDG",
     "GLCSpectral.translateFunctor",
     "GLCSpectral.translate_qis",
     "GLCSpectral.Hdeg",
@@ -25501,6 +25795,205 @@ expected = {
     "GLCSpectral.Koszul.freeScalars",
     "GLCSpectral.Koszul.unitTower",
     "GLCSpectral.Koszul.freeTower",
+    "GLCSpectral.Weight.Family",
+    "GLCSpectral.Weight.Derived",
+    "GLCSpectral.Weight.localize",
+    "GLCSpectral.Weight.move",
+    "GLCSpectral.Weight.move_add",
+    "GLCSpectral.Weight.move_back",
+    "GLCSpectral.Weight.strict_laws",
+    "GLCSpectral.Weight.move_localize",
+    "GLCSpectral.Weight.single",
+    "GLCSpectral.Weight.move_single",
+    "GLCSpectral.Weight.origin",
+    "GLCSpectral.Weight.empty_zero",
+    "GLCSpectral.Weight.off",
+    "GLCSpectral.Weight.at_weight",
+    "GLCSpectral.Weight.FiniteThrough",
+    "GLCSpectral.Weight.Compact",
+    "GLCSpectral.Weight.via_chosen",
+    "GLCSpectral.Weight.separates",
+    "GLCSpectral.Weight.component",
+    "GLCSpectral.Weight.pointwise",
+    "GLCSpectral.Weight.extendAt",
+    "GLCSpectral.Weight.extendAt_self",
+    "GLCSpectral.Weight.ext_at",
+    "GLCSpectral.Weight.present",
+    "GLCSpectral.Weight.sumCofan",
+    "GLCSpectral.Weight.sumColimit",
+    "GLCSpectral.Weight.sumLeg",
+    "GLCSpectral.Weight.sumLeg_fac",
+    "GLCSpectral.Weight.free_factor_at",
+    "GLCSpectral.Weight.single_shifted",
+    "GLCSpectral.Weight.shift_zero",
+    "GLCSpectral.Weight.single_free",
+    "GLCSpectral.Weight.lifted",
+    "GLCSpectral.Weight.liftColimit",
+    "GLCSpectral.Weight.Obstruction",
+    "GLCSpectral.Weight.obstruction",
+    "GLCSpectral.Weight.missing",
+    "GLCSpectral.Weight.atEnd",
+    "GLCSpectral.Weight.atEnd_self",
+    "GLCSpectral.Weight.atEnd_off",
+    "GLCSpectral.Weight.fibre",
+    "GLCSpectral.Weight.centre",
+    "GLCSpectral.Weight.includeAt",
+    "GLCSpectral.Weight.slices",
+    "GLCSpectral.Weight.centre_inj",
+    "GLCSpectral.Weight.slicesColimit",
+    "GLCSpectral.Weight.identity_obstruction",
+    "GLCSpectral.Weight.no_finite_slices",
+    "GLCSpectral.Weight.everywhere",
+    "GLCSpectral.Weight.distinct",
+    "GLCSpectral.Weight.free_nonzero",
+    "GLCSpectral.Weight.augmentation_nonzero",
+    "GLCSpectral.Weight.shifts",
+    "GLCSpectral.Weight.shiftsColimit",
+    "GLCSpectral.Weight.witness",
+    "GLCSpectral.Weight.witness_at",
+    "GLCSpectral.Weight.witness_obstruction",
+    "GLCSpectral.Weight.single_augmentation",
+    "GLCSpectral.Weight.all_free",
+    "GLCSpectral.Weight.all_augmentation",
+    "GLCSpectral.Weight.four",
+    "GLCSpectral.Weight.L",
+    "GLCSpectral.Weight.delta_T",
+    "GLCSpectral.Weight.counit_T",
+    "GLCSpectral.Weight.coords",
+    "GLCSpectral.Weight.extract",
+    "GLCSpectral.Weight.extract_T",
+    "GLCSpectral.Weight.tensor_expansion",
+    "GLCSpectral.Weight.tensor_ind",
+    "GLCSpectral.Weight.fold",
+    "GLCSpectral.Weight.fold_T",
+    "GLCSpectral.Weight.duplicate",
+    "GLCSpectral.Weight.duplicate_T",
+    "GLCSpectral.Weight.extract_dup",
+    "GLCSpectral.Weight.extract_map",
+    "GLCSpectral.Weight.Coacted",
+    "GLCSpectral.Weight.project",
+    "GLCSpectral.Weight.project_eigen",
+    "GLCSpectral.Weight.project_weight",
+    "GLCSpectral.Weight.project_product",
+    "GLCSpectral.Weight.weights",
+    "GLCSpectral.Weight.project_off",
+    "GLCSpectral.Weight.project_sum",
+    "GLCSpectral.Weight.Equivariant",
+    "GLCSpectral.Weight.equivariant_iff",
+    "GLCSpectral.Weight.coactedCategory",
+    "GLCSpectral.Weight.spread",
+    "GLCSpectral.Weight.total",
+    "GLCSpectral.Weight.put",
+    "GLCSpectral.Weight.get",
+    "GLCSpectral.Weight.split_put",
+    "GLCSpectral.Weight.by_put",
+    "GLCSpectral.Weight.tag",
+    "GLCSpectral.Weight.tag_put",
+    "GLCSpectral.Weight.extract_tag",
+    "GLCSpectral.Weight.tag_linear",
+    "GLCSpectral.Weight.realize",
+    "GLCSpectral.Weight.get_put",
+    "GLCSpectral.Weight.realization_ext",
+    "GLCSpectral.Weight.assemble",
+    "GLCSpectral.Weight.assemble_put",
+    "GLCSpectral.Weight.realizeMap",
+    "GLCSpectral.Weight.map_put",
+    "GLCSpectral.Weight.recoverMap",
+    "GLCSpectral.Weight.recover_map",
+    "GLCSpectral.Weight.map_recover",
+    "GLCSpectral.Weight.pack",
+    "GLCSpectral.Weight.pack_full",
+    "GLCSpectral.Weight.pack_faithful",
+    "GLCSpectral.Weight.fixed",
+    "GLCSpectral.Weight.toFixed",
+    "GLCSpectral.Weight.fixed_act",
+    "GLCSpectral.Weight.fixed_diff",
+    "GLCSpectral.Weight.space",
+    "GLCSpectral.Weight.embed",
+    "GLCSpectral.Weight.embed_eigen",
+    "GLCSpectral.Weight.rebuild",
+    "GLCSpectral.Weight.rebuild_put",
+    "GLCSpectral.Weight.rebuild_component",
+    "GLCSpectral.Weight.strictIso",
+    "GLCSpectral.Weight.rebuild_injective",
+    "GLCSpectral.Weight.rebuild_surjective",
+    "GLCSpectral.Weight.rebuild_gr",
+    "GLCSpectral.Weight.rebuildIso",
+    "GLCSpectral.Weight.pack_equivalence",
+    "GLCSpectral.Weight.laurentEquivalence",
+    "GLCSpectral.Weight.translateIndex",
+    "GLCSpectral.Weight.retag",
+    "GLCSpectral.Weight.coordinate",
+    "GLCSpectral.Weight.forward",
+    "GLCSpectral.Weight.retag_put",
+    "GLCSpectral.Weight.character",
+    "GLCSpectral.Weight.intoAt",
+    "GLCSpectral.Weight.intoAt_self",
+    "GLCSpectral.Weight.fill",
+    "GLCSpectral.Weight.fill_self",
+    "GLCSpectral.Weight.fill_pre",
+    "GLCSpectral.Weight.componentColimit",
+    "GLCSpectral.Weight.evaluate_factor",
+    "GLCSpectral.Weight.compact_retract",
+    "GLCSpectral.Weight.reflect_component",
+    "GLCSpectral.Weight.support",
+    "GLCSpectral.Weight.strict_presentation",
+    "GLCSpectral.Weight.toSlice",
+    "GLCSpectral.Weight.slice_retract",
+    "GLCSpectral.Weight.compact_component",
+    "GLCSpectral.Weight.omitted_zero",
+    "GLCSpectral.Weight.support_bound",
+    "GLCSpectral.Weight.compact_support",
+    "GLCSpectral.Weight.enlarge",
+    "GLCSpectral.Weight.weight_bound",
+    "GLCSpectral.Weight.finite_union",
+    "GLCSpectral.Weight.of_finite_support",
+    "GLCSpectral.Weight.compact_iff",
+    "GLCSpectral.Weight.single_iff",
+    "GLCSpectral.Weight.reindex_compact",
+    "GLCSpectral.Weight.reindex_iff",
+    "GLCSpectral.Weight.move_iff",
+    "GLCSpectral.Weight.move_support",
+    "GLCSpectral.Weight.familyQis",
+    "GLCSpectral.Weight.inverts_family",
+    "GLCSpectral.Weight.simultaneous_ht",
+    "GLCSpectral.Weight.family_rep",
+    "GLCSpectral.Weight.replaceAll",
+    "GLCSpectral.Weight.replaceArrow",
+    "GLCSpectral.Weight.replaceAll_qis",
+    "GLCSpectral.Weight.replaceAll_source",
+    "GLCSpectral.Weight.compare",
+    "GLCSpectral.Weight.compare_map",
+    "GLCSpectral.Weight.compare_surj",
+    "GLCSpectral.Weight.compare_inj",
+    "GLCSpectral.Weight.compare_equivalence",
+    "GLCSpectral.Weight.family_localization",
+    "GLCSpectral.Weight.sends_fixed",
+    "GLCSpectral.Weight.spaceMap",
+    "GLCSpectral.Weight.unpack",
+    "GLCSpectral.Weight.rebuild_natural",
+    "GLCSpectral.Weight.unpackIso",
+    "GLCSpectral.Weight.projectTo",
+    "GLCSpectral.Weight.project_embed",
+    "GLCSpectral.Weight.embed_natural",
+    "GLCSpectral.Weight.project_natural",
+    "GLCSpectral.Weight.coactedQis",
+    "GLCSpectral.Weight.pack_qis",
+    "GLCSpectral.Weight.unpack_qis",
+    "GLCSpectral.Weight.localCoaction",
+    "GLCSpectral.Weight.localComparison",
+    "GLCSpectral.Weight.coacted_localization",
+    "GLCSpectral.Weight.coacted_compact_iff",
+    "GLCSpectral.Weight.zero_iff_acyclic",
+    "GLCSpectral.Weight.realized_iff",
+    "GLCSpectral.Weight.twist_iff",
+    "GLCSpectral.Weight.coacted_support",
+    "GLCSpectral.Weight.disk",
+    "GLCSpectral.Weight.disk_acyclic",
+    "GLCSpectral.Weight.profile",
+    "GLCSpectral.Weight.profile_support",
+    "GLCSpectral.Weight.profile_off",
+    "GLCSpectral.Weight.profile_compact",
     "GLCAffineTaylor.scalars",
     "GLCAffineTaylor.scalars_closed",
     "GLCAffineTaylor.operator",
