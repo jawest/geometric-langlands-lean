@@ -2893,6 +2893,17 @@ detects ε dX on the zero chart. This universal property is specific to the
 two-chart model and the indicated K-actions. It supplies no general
 scheme differentials API or derived tangent comparison.
 
+### Recovering the projective chart modules
+
+On the dual-number projective line a locally free rank-one module sheaf
+with a single trivialization on the reduced projective line supplies
+both [projective chart presentations](GLCProjectiveAFrameGlobal.lean).
+Their modules are the sections on the affine charts. Each inferred
+frame agrees as a sheaf map on the special fibre with the appropriate
+restriction of the given trivialization. The
+[proof and scope](RANK-ONE-REDUCED-FRAMES.md) use square-zero corrections
+and partial fractions on the affine line.
+
 ### Intrinsic relative connections on the framed thickening
 
 The [framed reconstruction](RANK-ONE-PRESENTED-COMPARISON.md) now has

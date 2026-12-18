@@ -614,6 +614,18 @@ import GLCProjectiveKLineTransport
 import GLCProjectiveKLineMaps
 import GLCProjectiveKLineRealize
 import GLCProjectiveKLineExample
+import GLCProjectiveAFrameRing
+import GLCProjectiveAFrameSplit
+import GLCProjectiveAFrameLocal
+import GLCProjectiveAFrameSpan
+import GLCProjectiveAFrameGlue
+import GLCProjectiveAFrameUnit
+import GLCProjectiveAFrameFiber
+import GLCProjectiveAFramePresentation
+import GLCProjectiveAFrameReduction
+import GLCProjectiveAFrameLift
+import GLCProjectiveAFrameGlobal
+import GLCProjectiveAFrameExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -3688,6 +3700,78 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.KLine.realize_intrinsic
 #print axioms GLC1.ProjectiveLine.KLine.mixed_gauge
 #print axioms GLC1.ProjectiveLine.KLine.transported_eps
+#print axioms GLC1.ProjectiveLine.AFrame.fiber
+#print axioms GLC1.ProjectiveLine.AFrame.noetherian
+#print axioms GLC1.ProjectiveLine.AFrame.reduceOn
+#print axioms GLC1.ProjectiveLine.AFrame.up
+#print axioms GLC1.ProjectiveLine.AFrame.drop_poly
+#print axioms GLC1.ProjectiveLine.AFrame.split_poly
+#print axioms GLC1.ProjectiveLine.AFrame.drop_split
+#print axioms GLC1.ProjectiveLine.AFrame.eps
+#print axioms GLC1.ProjectiveLine.AFrame.diff_poly
+#print axioms GLC1.ProjectiveLine.AFrame.kernel
+#print axioms GLC1.ProjectiveLine.AFrame.square_zero
+#print axioms GLC1.ProjectiveLine.AFrame.lift_unit
+#print axioms GLC1.ProjectiveLine.AFrame.cut
+#print axioms GLC1.ProjectiveLine.AFrame.drop_cut
+#print axioms GLC1.ProjectiveLine.AFrame.eps_cut
+#print axioms GLC1.ProjectiveLine.AFrame.eps_zero
+#print axioms GLC1.ProjectiveLine.AFrame.decompose
+#print axioms GLC1.ProjectiveLine.AFrame.LocallyLine
+#print axioms GLC1.ProjectiveLine.AFrame.leg
+#print axioms GLC1.ProjectiveLine.AFrame.leg_bijective
+#print axioms GLC1.ProjectiveLine.AFrame.composite_onto
+#print axioms GLC1.ProjectiveLine.AFrame.leg_onto
+#print axioms GLC1.ProjectiveLine.AFrame.value
+#print axioms GLC1.ProjectiveLine.AFrame.value_smul
+#print axioms GLC1.ProjectiveLine.AFrame.value_res
+#print axioms GLC1.ProjectiveLine.AFrame.value_sub
+#print axioms GLC1.ProjectiveLine.AFrame.local_lift
+#print axioms GLC1.ProjectiveLine.AFrame.local_basis
+#print axioms GLC1.ProjectiveLine.AFrame.rest
+#print axioms GLC1.ProjectiveLine.AFrame.adjust
+#print axioms GLC1.ProjectiveLine.AFrame.enlarge
+#print axioms GLC1.ProjectiveLine.AFrame.lifted
+#print axioms GLC1.ProjectiveLine.AFrame.fromUnit
+#print axioms GLC1.ProjectiveLine.AFrame.fromUnit_app
+#print axioms GLC1.ProjectiveLine.AFrame.patches
+#print axioms GLC1.ProjectiveLine.AFrame.frame_iso
+#print axioms GLC1.ProjectiveLine.AFrame.reduction_eq
+#print axioms GLC1.ProjectiveLine.AFrame.frame
+#print axioms GLC1.ProjectiveLine.AFrame.frame_reduces
+#print axioms GLC1.ProjectiveLine.AFrame.locally_pull
+#print axioms GLC1.ProjectiveLine.AFrame.commute
+#print axioms GLC1.ProjectiveLine.AFrame.agree
+#print axioms GLC1.ProjectiveLine.AFrame.compatible
+#print axioms GLC1.ProjectiveLine.AFrame.inclusion
+#print axioms GLC1.ProjectiveLine.AFrame.inclusion_chart
+#print axioms GLC1.ProjectiveLine.AFrame.reduced
+#print axioms GLC1.ProjectiveLine.AFrame.poly_bij
+#print axioms GLC1.ProjectiveLine.AFrame.basis
+#print axioms GLC1.ProjectiveLine.AFrame.projective
+#print axioms GLC1.ProjectiveLine.AFrame.basis_value
+#print axioms GLC1.ProjectiveLine.AFrame.presentation
+#print axioms GLC1.ProjectiveLine.AFrame.evaluation
+#print axioms GLC1.ProjectiveLine.AFrame.canonical
+#print axioms GLC1.ProjectiveLine.AFrame.readBasis
+#print axioms GLC1.ProjectiveLine.AFrame.quotient
+#print axioms GLC1.ProjectiveLine.AFrame.quotient_value
+#print axioms GLC1.ProjectiveLine.AFrame.read_unique
+#print axioms GLC1.ProjectiveLine.AFrame.lift_value
+#print axioms GLC1.ProjectiveLine.AFrame.restrict_coordinate
+#print axioms GLC1.ProjectiveLine.AFrame.chartData
+#print axioms GLC1.ProjectiveLine.AFrame.lifted_reduces
+#print axioms GLC1.ProjectiveLine.AFrame.charts
+#print axioms GLC1.ProjectiveLine.AFrame.inferred_reduces
+#print axioms GLC1.ProjectiveLine.AFrame.reconstruction
+#print axioms GLC1.ProjectiveLine.AFrame.reconstruction_restrict
+#print axioms GLC1.ProjectiveLine.AFrame.structure_line
+#print axioms GLC1.ProjectiveLine.AFrame.negative
+#print axioms GLC1.ProjectiveLine.AFrame.testSection
+#print axioms GLC1.ProjectiveLine.AFrame.negative_value
+#print axioms GLC1.ProjectiveLine.AFrame.testReduction
+#print axioms GLC1.ProjectiveLine.AFrame.signed_test
+#print axioms GLC1.ProjectiveLine.AFrame.rational
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -17226,6 +17310,28 @@ example :
   KLine.transported_eps
 end ProjectiveKLineSmoke
 
+noncomputable section ProjectiveAFrameSmoke
+open CategoryTheory Opposite AlgebraicGeometry Polynomial GLCSchemeModulePullback
+open GLC1.ProjectiveLine
+set_option maxHeartbeats 900000
+
+example {S : (Effective.space ℚ).Modules} (L : AFrame.LocallyLine S)
+    (τ : (pull (AFrame.inclusion ℚ)).obj S ≅ SheafOfModules.unit (TwoChart.model ℚ).ringCatSheaf)
+    (i : TwoChart.Side.{0}) :
+    (pull (AFrame.fiber ℚ)).map ((Effective.inferredFrames (AFrame.charts L τ) i).hom ≫
+      (GLCAffineTildeUnit.sheafIso (R := DualNumber ℚ[X])).hom) ≫
+      (pullUnitIso (AFrame.fiber ℚ)).hom = (AFrame.reduced τ i).hom :=
+  AFrame.inferred_reduces L τ i
+
+example : (AFrame.testReduction ℚ).read (AFrame.testSection ℚ) = -X ∧
+    (AFrame.testReduction ℚ).read (AFrame.testSection ℚ) ≠ 0 := AFrame.rational
+
+example (m : InfLine.Lift (AFrame.testReduction ℚ)) :
+    letI := AFrame.projective (AFrame.negative ℚ) (AFrame.structure_line _)
+    ((InfLine.trivialize (AFrame.testReduction ℚ) m).symm (AFrame.testSection ℚ)).fst = -X :=
+  AFrame.signed_test ℚ m
+end ProjectiveAFrameSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -28814,6 +28920,78 @@ expected = {
     "GLC1.ProjectiveLine.KLine.realize_intrinsic",
     "GLC1.ProjectiveLine.KLine.mixed_gauge",
     "GLC1.ProjectiveLine.KLine.transported_eps",
+    "GLC1.ProjectiveLine.AFrame.fiber",
+    "GLC1.ProjectiveLine.AFrame.noetherian",
+    "GLC1.ProjectiveLine.AFrame.reduceOn",
+    "GLC1.ProjectiveLine.AFrame.up",
+    "GLC1.ProjectiveLine.AFrame.drop_poly",
+    "GLC1.ProjectiveLine.AFrame.split_poly",
+    "GLC1.ProjectiveLine.AFrame.drop_split",
+    "GLC1.ProjectiveLine.AFrame.eps",
+    "GLC1.ProjectiveLine.AFrame.diff_poly",
+    "GLC1.ProjectiveLine.AFrame.kernel",
+    "GLC1.ProjectiveLine.AFrame.square_zero",
+    "GLC1.ProjectiveLine.AFrame.lift_unit",
+    "GLC1.ProjectiveLine.AFrame.cut",
+    "GLC1.ProjectiveLine.AFrame.drop_cut",
+    "GLC1.ProjectiveLine.AFrame.eps_cut",
+    "GLC1.ProjectiveLine.AFrame.eps_zero",
+    "GLC1.ProjectiveLine.AFrame.decompose",
+    "GLC1.ProjectiveLine.AFrame.LocallyLine",
+    "GLC1.ProjectiveLine.AFrame.leg",
+    "GLC1.ProjectiveLine.AFrame.leg_bijective",
+    "GLC1.ProjectiveLine.AFrame.composite_onto",
+    "GLC1.ProjectiveLine.AFrame.leg_onto",
+    "GLC1.ProjectiveLine.AFrame.value",
+    "GLC1.ProjectiveLine.AFrame.value_smul",
+    "GLC1.ProjectiveLine.AFrame.value_res",
+    "GLC1.ProjectiveLine.AFrame.value_sub",
+    "GLC1.ProjectiveLine.AFrame.local_lift",
+    "GLC1.ProjectiveLine.AFrame.local_basis",
+    "GLC1.ProjectiveLine.AFrame.rest",
+    "GLC1.ProjectiveLine.AFrame.adjust",
+    "GLC1.ProjectiveLine.AFrame.enlarge",
+    "GLC1.ProjectiveLine.AFrame.lifted",
+    "GLC1.ProjectiveLine.AFrame.fromUnit",
+    "GLC1.ProjectiveLine.AFrame.fromUnit_app",
+    "GLC1.ProjectiveLine.AFrame.patches",
+    "GLC1.ProjectiveLine.AFrame.frame_iso",
+    "GLC1.ProjectiveLine.AFrame.reduction_eq",
+    "GLC1.ProjectiveLine.AFrame.frame",
+    "GLC1.ProjectiveLine.AFrame.frame_reduces",
+    "GLC1.ProjectiveLine.AFrame.locally_pull",
+    "GLC1.ProjectiveLine.AFrame.commute",
+    "GLC1.ProjectiveLine.AFrame.agree",
+    "GLC1.ProjectiveLine.AFrame.compatible",
+    "GLC1.ProjectiveLine.AFrame.inclusion",
+    "GLC1.ProjectiveLine.AFrame.inclusion_chart",
+    "GLC1.ProjectiveLine.AFrame.reduced",
+    "GLC1.ProjectiveLine.AFrame.poly_bij",
+    "GLC1.ProjectiveLine.AFrame.basis",
+    "GLC1.ProjectiveLine.AFrame.projective",
+    "GLC1.ProjectiveLine.AFrame.basis_value",
+    "GLC1.ProjectiveLine.AFrame.presentation",
+    "GLC1.ProjectiveLine.AFrame.evaluation",
+    "GLC1.ProjectiveLine.AFrame.canonical",
+    "GLC1.ProjectiveLine.AFrame.readBasis",
+    "GLC1.ProjectiveLine.AFrame.quotient",
+    "GLC1.ProjectiveLine.AFrame.quotient_value",
+    "GLC1.ProjectiveLine.AFrame.read_unique",
+    "GLC1.ProjectiveLine.AFrame.lift_value",
+    "GLC1.ProjectiveLine.AFrame.restrict_coordinate",
+    "GLC1.ProjectiveLine.AFrame.chartData",
+    "GLC1.ProjectiveLine.AFrame.lifted_reduces",
+    "GLC1.ProjectiveLine.AFrame.charts",
+    "GLC1.ProjectiveLine.AFrame.inferred_reduces",
+    "GLC1.ProjectiveLine.AFrame.reconstruction",
+    "GLC1.ProjectiveLine.AFrame.reconstruction_restrict",
+    "GLC1.ProjectiveLine.AFrame.structure_line",
+    "GLC1.ProjectiveLine.AFrame.negative",
+    "GLC1.ProjectiveLine.AFrame.testSection",
+    "GLC1.ProjectiveLine.AFrame.negative_value",
+    "GLC1.ProjectiveLine.AFrame.testReduction",
+    "GLC1.ProjectiveLine.AFrame.signed_test",
+    "GLC1.ProjectiveLine.AFrame.rational",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",
