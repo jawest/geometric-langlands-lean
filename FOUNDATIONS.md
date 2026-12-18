@@ -1427,6 +1427,38 @@ DG or geometric hypotheses of either part.
    These statements concern the specified diagrams of finite sums.
    Arbitrary filtered compactness and stable Ind-completion remain open.
 
+   **Nonmonic finite-subset diagrams.** Fix a family F as above and
+   a complex B with a specified contraction of its identity to zero.
+   At s take the finite sum of F over s, plus B. Every proper
+   inclusion kills B and acts by inclusion on the finite sum.
+   The [natural projection](GLCDiscardSetup.lean) is an objectwise
+   chain homotopy equivalence. When B is nonzero, every proper
+   transition fails to be monic.
+
+   [`Discard.preserved`](GLCDiscardPreserve.lean) proves initiality of
+   the cocone with apex ∐ F and of its image under mapping out of any
+   perfect source. Its [actual nerve legs](GLCDiscardLeg.lean) are
+   projection followed by the finite-sum inclusion.
+   The [contraction on mapping simplices](GLCDiscardDisk.lean)
+   commutes with the indexing arrows. A [flag formula](GLCDiscardAction.lean)
+   turns it into a deformation of the full cocone category over the
+   unchanged apex. To extend a boundary based at the proposed initial
+   vertex, first use initiality for the original diagram. Then
+   [lift a relative cylinder](GLCDiscardRepair.lean) along the apex
+   projection to recover the prescribed boundary. The [image comparison](GLCDiscardImage.lean)
+   respects the action on all mixed simplices.
+
+   In the [rational test](GLCDiscardTest.lean), J = Set ℕ and B is
+   the cone of the identity on the line in degree −1. A transient
+   cycle q has coordinate 1 in degree −1 and is nullhomotopic.
+   The first proper transition kills q. The projection has no
+   strict left inverse. A permanent class p still reads 1 on
+   cohomology in degree −1. For every countable sequence of stages
+   there is a nondegenerate mapping edge seen at one singleton and
+   missed by every stage of the sequence. The construction requires
+   the indicated natural deformation and leaves arbitrary filtered
+   compactness and stable Ind-completion open.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate

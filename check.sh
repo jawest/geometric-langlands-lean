@@ -122,6 +122,7 @@ import GLCSupportTest
 import GLCFlagTest
 import GLCUnionFlagTest
 import GLCDirectTest
+import GLCDiscardTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -14531,6 +14532,103 @@ set_option warningAsError true
 #print axioms GLCFoundations.FieldStages.Weights.Direct.Rational.factors
 #print axioms GLCFoundations.FieldStages.Weights.Direct.Rational.singletonLeg
 #print axioms GLCFoundations.FieldStages.Weights.Direct.Rational.regression
+#print axioms GLCFoundations.FieldStages.Weights.Discard.transition
+#print axioms GLCFoundations.FieldStages.Weights.Discard.stages
+#print axioms GLCFoundations.FieldStages.Weights.Discard.projection
+#print axioms GLCFoundations.FieldStages.Weights.Discard.sectionMap
+#print axioms GLCFoundations.FieldStages.Weights.Discard.contraction
+#print axioms GLCFoundations.FieldStages.Weights.Discard.comparison
+#print axioms GLCFoundations.FieldStages.Weights.Discard.quasi
+#print axioms GLCFoundations.FieldStages.Weights.Discard.killed
+#print axioms GLCFoundations.FieldStages.Weights.Discard.nonmonic
+#print axioms GLCFoundations.FieldStages.Weights.Discard.compatible
+#print axioms GLCFoundations.FieldStages.Weights.Discard.factors
+#print axioms GLCFoundations.FieldStages.Weights.Discard.rimVal
+#print axioms GLCFoundations.FieldStages.Weights.Discard.rim_eq
+#print axioms GLCFoundations.FieldStages.Weights.Discard.wall
+#print axioms GLCFoundations.FieldStages.Weights.Discard.wall_matches
+#print axioms GLCFoundations.FieldStages.Weights.Discard.repair
+#print axioms GLCFoundations.FieldStages.Weights.Discard.deform_initial
+#print axioms GLCFoundations.FieldStages.Weights.Discard.comp
+#print axioms GLCFoundations.FieldStages.Weights.Discard.constAt
+#print axioms GLCFoundations.FieldStages.Weights.Discard.triple
+#print axioms GLCFoundations.FieldStages.Weights.Discard.strict_pair
+#print axioms GLCFoundations.FieldStages.Weights.Discard.first_id
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Movie
+#print axioms GLCFoundations.FieldStages.Weights.Discard.still
+#print axioms GLCFoundations.FieldStages.Weights.Discard.getRow
+#print axioms GLCFoundations.FieldStages.Weights.Discard.get_pull
+#print axioms GLCFoundations.FieldStages.Weights.Discard.equal_data
+#print axioms GLCFoundations.FieldStages.Weights.Discard.actGrid
+#print axioms GLCFoundations.FieldStages.Weights.Discard.actData
+#print axioms GLCFoundations.FieldStages.Weights.Discard.actData_run
+#print axioms GLCFoundations.FieldStages.Weights.Discard.deform
+#print axioms GLCFoundations.FieldStages.Weights.Discard.pull
+#print axioms GLCFoundations.FieldStages.Weights.Discard.along
+#print axioms GLCFoundations.FieldStages.Weights.Discard.along_run
+#print axioms GLCFoundations.FieldStages.Weights.Discard.retract
+#print axioms GLCFoundations.FieldStages.Weights.Discard.transfer
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Val
+#print axioms GLCFoundations.FieldStages.Weights.Discard.plus
+#print axioms GLCFoundations.FieldStages.Weights.Discard.add_const
+#print axioms GLCFoundations.FieldStages.Weights.Discard.comp_add
+#print axioms GLCFoundations.FieldStages.Weights.Discard.add_comp
+#print axioms GLCFoundations.FieldStages.Weights.Discard.annihilate
+#print axioms GLCFoundations.FieldStages.Weights.Discard.left_zero
+#print axioms GLCFoundations.FieldStages.Weights.Discard.right_zero
+#print axioms GLCFoundations.FieldStages.Weights.Discard.path
+#print axioms GLCFoundations.FieldStages.Weights.Discard.into
+#print axioms GLCFoundations.FieldStages.Weights.Discard.out
+#print axioms GLCFoundations.FieldStages.Weights.Discard.keep
+#print axioms GLCFoundations.FieldStages.Weights.Discard.const_map
+#print axioms GLCFoundations.FieldStages.Weights.Discard.comp_map
+#print axioms GLCFoundations.FieldStages.Weights.Discard.plus_map
+#print axioms GLCFoundations.FieldStages.Weights.Discard.shrink
+#print axioms GLCFoundations.FieldStages.Weights.Discard.shrink_at
+#print axioms GLCFoundations.FieldStages.Weights.Discard.in_map
+#print axioms GLCFoundations.FieldStages.Weights.Discard.map_out
+#print axioms GLCFoundations.FieldStages.Weights.Discard.movie
+#print axioms GLCFoundations.FieldStages.Weights.Discard.reduction
+#print axioms GLCFoundations.FieldStages.Weights.Discard.thick
+#print axioms GLCFoundations.FieldStages.Weights.Discard.cocone
+#print axioms GLCFoundations.FieldStages.Weights.Discard.inclusion
+#print axioms GLCFoundations.FieldStages.Weights.Discard.tracks
+#print axioms GLCFoundations.FieldStages.Weights.Discard.colimit
+#print axioms GLCFoundations.FieldStages.Weights.Discard.repr
+#print axioms GLCFoundations.FieldStages.Weights.Discard.post
+#print axioms GLCFoundations.FieldStages.Weights.Discard.post_const
+#print axioms GLCFoundations.FieldStages.Weights.Discard.post_pair
+#print axioms GLCFoundations.FieldStages.Weights.Discard.postMovie
+#print axioms GLCFoundations.FieldStages.Weights.Discard.strict_image
+#print axioms GLCFoundations.FieldStages.Weights.Discard.mapped
+#print axioms GLCFoundations.FieldStages.Weights.Discard.move_post
+#print axioms GLCFoundations.FieldStages.Weights.Discard.read_image
+#print axioms GLCFoundations.FieldStages.Weights.Discard.along_image
+#print axioms GLCFoundations.FieldStages.Weights.Discard.map_transfer
+#print axioms GLCFoundations.FieldStages.Weights.Discard.preserved
+#print axioms GLCFoundations.FieldStages.Weights.Discard.edge_detect
+#print axioms GLCFoundations.FieldStages.Weights.Discard.legs
+#print axioms GLCFoundations.FieldStages.Weights.Discard.mapped_legs
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.shifted
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.Label
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.disk
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.collapse
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.system
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.q
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.readQ
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.coordinate
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.q_ne
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.nullQ
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.kernel
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.not_strict
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.p
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.p_leg
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.axis
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.survives
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.support
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.solution
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.shapeMap
+#print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -24467,6 +24565,46 @@ example (c : ℕ → Finset (Set ℕ)) :
   obtain ⟨j,_,_,h,_,_,e⟩ := (Direct.Rational.regression c).2.2
   exact ⟨j,h,fun n => (e n).2⟩
 end DirectSmoke
+
+noncomputable section DiscardSmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FieldStages.Weights
+open Simplicial SimplicialCategory MonoidalCategory Opposite
+universe uDI
+variable {k : Type uDI} [Field k] {J : Type uDI}
+variable (D : Finset J ⥤ FieldStages.Weights.Ch k) (F : J → FieldStages.Weights.Ch k)
+variable (A B : FieldStages.Weights.Ch k) (h : Homotopy (𝟙 B) 0)
+include h in
+example (s : Finset J) : QuasiIso ((Discard.projection D B).app s) := Discard.quasi D B h s
+example (hb : ¬ Limits.IsZero B) {s t : Finset J} (q : s < t) :
+    ¬ Mono ((Discard.stages D B).map (homOfLE q.le)) := Discard.nonmonic D B hb q
+include h in
+example : IsColimitVertex (Direct.diagram (Discard.thick B F)) (Discard.cocone B F) :=
+  Discard.colimit B F h
+include h in
+example (a : PerfectNerve.Good A) :
+    IsColimitVertex (Direct.diagram (Discard.thick B F) ≫ Spaces.toSpaces A)
+      (Spaces.applyCone (Spaces.toSpaces A) (Discard.cocone B F)) :=
+  (Discard.preserved A B F h a).2
+example (s : Finset J) :
+    (Spaces.applyCone (Spaces.toSpaces A) (Discard.cocone B F)).cells.app _
+      (FiniteSupport.vertex s) = edge (Spaces.post A (Discard.inclusion B F s)) :=
+  Discard.mapped_legs B F A s
+open Discard.Rational
+example (j : Set ℕ) : q ∅ ≠ 0 ∧ Nonempty (Homotopy (q ∅) 0) ∧
+    q ∅ ≫ system.map (homOfLE (Finset.empty_subset ({j} : Finset Label))) = 0 :=
+  ⟨q_ne _,⟨nullQ _⟩,(kernel (show (∅ : Finset Label) < {j} from
+    Finset.empty_ssubset_singleton)).2.2.1⟩
+example : readQ ∅ (q ∅) = 1 := coordinate _
+example (j : Set ℕ) :
+    (axis j).inv ≫ HomologicalComplex.homologyMap (p j) (-1) ≫
+      HomologicalComplex.homologyMap (Discard.inclusion disk FiniteSupport.Rational.copies {j}) (-1) ≫
+      HomologicalComplex.homologyMap (FiniteSupport.Rational.outAt j) (-1) ≫ (axis j).hom = 𝟙 _ :=
+  survives j
+example (c : ℕ → Finset (Set ℕ)) : IsColimitVertex shapeMap solution ∧
+    (¬ ∀ s : Finset (Set ℕ), ∃ n, s ≤ c n) :=
+  ⟨(Discard.Rational.regression c).1,(Discard.Rational.regression c).2.2.1⟩
+end DiscardSmoke
 
 noncomputable section TransferSmoke
 open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
@@ -38455,6 +38593,103 @@ expected = {
     "GLCFoundations.FieldStages.Weights.Direct.Rational.factors",
     "GLCFoundations.FieldStages.Weights.Direct.Rational.singletonLeg",
     "GLCFoundations.FieldStages.Weights.Direct.Rational.regression",
+    "GLCFoundations.FieldStages.Weights.Discard.transition",
+    "GLCFoundations.FieldStages.Weights.Discard.stages",
+    "GLCFoundations.FieldStages.Weights.Discard.projection",
+    "GLCFoundations.FieldStages.Weights.Discard.sectionMap",
+    "GLCFoundations.FieldStages.Weights.Discard.contraction",
+    "GLCFoundations.FieldStages.Weights.Discard.comparison",
+    "GLCFoundations.FieldStages.Weights.Discard.quasi",
+    "GLCFoundations.FieldStages.Weights.Discard.killed",
+    "GLCFoundations.FieldStages.Weights.Discard.nonmonic",
+    "GLCFoundations.FieldStages.Weights.Discard.compatible",
+    "GLCFoundations.FieldStages.Weights.Discard.factors",
+    "GLCFoundations.FieldStages.Weights.Discard.rimVal",
+    "GLCFoundations.FieldStages.Weights.Discard.rim_eq",
+    "GLCFoundations.FieldStages.Weights.Discard.wall",
+    "GLCFoundations.FieldStages.Weights.Discard.wall_matches",
+    "GLCFoundations.FieldStages.Weights.Discard.repair",
+    "GLCFoundations.FieldStages.Weights.Discard.deform_initial",
+    "GLCFoundations.FieldStages.Weights.Discard.comp",
+    "GLCFoundations.FieldStages.Weights.Discard.constAt",
+    "GLCFoundations.FieldStages.Weights.Discard.triple",
+    "GLCFoundations.FieldStages.Weights.Discard.strict_pair",
+    "GLCFoundations.FieldStages.Weights.Discard.first_id",
+    "GLCFoundations.FieldStages.Weights.Discard.Movie",
+    "GLCFoundations.FieldStages.Weights.Discard.still",
+    "GLCFoundations.FieldStages.Weights.Discard.getRow",
+    "GLCFoundations.FieldStages.Weights.Discard.get_pull",
+    "GLCFoundations.FieldStages.Weights.Discard.equal_data",
+    "GLCFoundations.FieldStages.Weights.Discard.actGrid",
+    "GLCFoundations.FieldStages.Weights.Discard.actData",
+    "GLCFoundations.FieldStages.Weights.Discard.actData_run",
+    "GLCFoundations.FieldStages.Weights.Discard.deform",
+    "GLCFoundations.FieldStages.Weights.Discard.pull",
+    "GLCFoundations.FieldStages.Weights.Discard.along",
+    "GLCFoundations.FieldStages.Weights.Discard.along_run",
+    "GLCFoundations.FieldStages.Weights.Discard.retract",
+    "GLCFoundations.FieldStages.Weights.Discard.transfer",
+    "GLCFoundations.FieldStages.Weights.Discard.Val",
+    "GLCFoundations.FieldStages.Weights.Discard.plus",
+    "GLCFoundations.FieldStages.Weights.Discard.add_const",
+    "GLCFoundations.FieldStages.Weights.Discard.comp_add",
+    "GLCFoundations.FieldStages.Weights.Discard.add_comp",
+    "GLCFoundations.FieldStages.Weights.Discard.annihilate",
+    "GLCFoundations.FieldStages.Weights.Discard.left_zero",
+    "GLCFoundations.FieldStages.Weights.Discard.right_zero",
+    "GLCFoundations.FieldStages.Weights.Discard.path",
+    "GLCFoundations.FieldStages.Weights.Discard.into",
+    "GLCFoundations.FieldStages.Weights.Discard.out",
+    "GLCFoundations.FieldStages.Weights.Discard.keep",
+    "GLCFoundations.FieldStages.Weights.Discard.const_map",
+    "GLCFoundations.FieldStages.Weights.Discard.comp_map",
+    "GLCFoundations.FieldStages.Weights.Discard.plus_map",
+    "GLCFoundations.FieldStages.Weights.Discard.shrink",
+    "GLCFoundations.FieldStages.Weights.Discard.shrink_at",
+    "GLCFoundations.FieldStages.Weights.Discard.in_map",
+    "GLCFoundations.FieldStages.Weights.Discard.map_out",
+    "GLCFoundations.FieldStages.Weights.Discard.movie",
+    "GLCFoundations.FieldStages.Weights.Discard.reduction",
+    "GLCFoundations.FieldStages.Weights.Discard.thick",
+    "GLCFoundations.FieldStages.Weights.Discard.cocone",
+    "GLCFoundations.FieldStages.Weights.Discard.inclusion",
+    "GLCFoundations.FieldStages.Weights.Discard.tracks",
+    "GLCFoundations.FieldStages.Weights.Discard.colimit",
+    "GLCFoundations.FieldStages.Weights.Discard.repr",
+    "GLCFoundations.FieldStages.Weights.Discard.post",
+    "GLCFoundations.FieldStages.Weights.Discard.post_const",
+    "GLCFoundations.FieldStages.Weights.Discard.post_pair",
+    "GLCFoundations.FieldStages.Weights.Discard.postMovie",
+    "GLCFoundations.FieldStages.Weights.Discard.strict_image",
+    "GLCFoundations.FieldStages.Weights.Discard.mapped",
+    "GLCFoundations.FieldStages.Weights.Discard.move_post",
+    "GLCFoundations.FieldStages.Weights.Discard.read_image",
+    "GLCFoundations.FieldStages.Weights.Discard.along_image",
+    "GLCFoundations.FieldStages.Weights.Discard.map_transfer",
+    "GLCFoundations.FieldStages.Weights.Discard.preserved",
+    "GLCFoundations.FieldStages.Weights.Discard.edge_detect",
+    "GLCFoundations.FieldStages.Weights.Discard.legs",
+    "GLCFoundations.FieldStages.Weights.Discard.mapped_legs",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.shifted",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.Label",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.disk",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.collapse",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.system",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.q",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.readQ",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.coordinate",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.q_ne",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.nullQ",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.kernel",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.not_strict",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.p",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.p_leg",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.axis",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.survives",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.support",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.solution",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.shapeMap",
+    "GLCFoundations.FieldStages.Weights.Discard.Rational.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
