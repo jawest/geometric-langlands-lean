@@ -4068,6 +4068,33 @@ No dependency or toolchain upgrade is required for the former.
    kills these finite constructions. The canonical comparison from the
    period localization is not faithful. No triangulation of the latter
    construction or identification with a Verdier quotient is claimed.
+
+   For a complementary calculation over a field k, take t of degree 2.
+   [Strict Hom from P](GLCSpectralProductHom.lean) has degree i term
+   ∏ₙ M^(i−2n) by evaluation on the semifree generators. On these
+   sequences D(x)ₙ = d(xₙ) − εxₙ₋₁ with x₋₁ = 0. Precomposition by the
+   period advances the sequence by one place, giving the
+   [polynomial action](GLCSpectralPolynomialDG.lean).
+   [Cone coordinates](GLCSpectralHomCone.lean) respect this action and
+   the signed differential. K-projectivity then proves that
+   [postcomposition preserves quasi-isomorphisms](GLCSpectralHomQuasiIso.lean).
+   For the actual map s from P to P[2], [a homotopy](GLCSpectralPeriodAction.lean)
+   compares postcomposition by s to t. Both augmentations induce
+   quasi-isomorphisms, and the square commutes on cycles.
+
+   [Hom into k](GLCSpectralAugmentedPolynomial.lean) is k[t] with zero
+   differential. [Hom into A](GLCSpectralFreePolynomial.lean) is two
+   polynomial copies with generators of degrees 0 and −1 and differential
+   (p,q) ↦ (0,−tp). [Projection to the constant term of q](GLCSpectralFreeDual.lean)
+   is a polynomial-linear quasi-isomorphism to k[1] with t acting by zero.
+   [Flat Laurent extension](GLCSpectralLaurentGrades.lean) on these two
+   polynomial models uses [actual tensor products](GLCSpectralLaurentTensor.lean).
+   The [free test contracts](GLCSpectralLocalizedFree.lean) by
+   (a,b) ↦ (−t⁻¹b,0), while [every integral power survives](GLCSpectralLocalizedPoint.lean)
+   for the augmentation, including the inverse in degree −2.
+   [The contrast](GLCSpectralKoszulTest.lean) with ordinary period inversion
+   concerns these two tests. This calculation supplies neither a general
+   quotient comparison nor an identification with a stack.
 4. **Test external code before merging.** DerivedAlgGeo is the first
    candidate for replacing overlapping DG machinery; compare on the same
    complexes and require agreement on identities, composition and signed

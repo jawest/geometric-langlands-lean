@@ -189,6 +189,7 @@ import GLCSpectralCompactTest
 import GLCSpectralReplacement
 import GLCSpectralPeriodLocalization
 import GLCSpectralCellLocalization
+import GLCSpectralKoszulTest
 import GLCAffineCartierSheaf
 import GLCAffineCartierIntersection
 import GLCAffineCartierOpenUnit
@@ -6481,6 +6482,150 @@ set_option warningAsError true
 #print axioms GLCSpectral.periodToCells
 #print axioms GLCSpectral.periodToCells_fac
 #print axioms GLCSpectral.periodToCells_not_faithful
+#print axioms GLCSpectral.Koszul.Data
+#print axioms GLCSpectral.Koszul.action
+#print axioms GLCSpectral.Koszul.action_X
+#print axioms GLCSpectral.Koszul.intertwine
+#print axioms GLCSpectral.Koszul.differential_linear
+#print axioms GLCSpectral.Koszul.term
+#print axioms GLCSpectral.Koszul.differential
+#print axioms GLCSpectral.Koszul.square
+#print axioms GLCSpectral.Koszul.complex
+#print axioms GLCSpectral.Koszul.complex_d
+#print axioms GLCSpectral.Koszul.Morph
+#print axioms GLCSpectral.Koszul.polynomial_linear
+#print axioms GLCSpectral.Koszul.induced
+#print axioms GLCSpectral.Koszul.Z
+#print axioms GLCSpectral.Koszul.H
+#print axioms GLCSpectral.Koszul.readZ
+#print axioms GLCSpectral.Koszul.cls
+#print axioms GLCSpectral.Koszul.read_degree
+#print axioms GLCSpectral.Koszul.read_closed
+#print axioms GLCSpectral.Koszul.read_injective
+#print axioms GLCSpectral.Koszul.cls_surjective
+#print axioms GLCSpectral.Koszul.realize
+#print axioms GLCSpectral.Koszul.cls_zero
+#print axioms GLCSpectral.Koszul.cls_eq
+#print axioms GLCSpectral.Koszul.mapZ
+#print axioms GLCSpectral.Koszul.read_map
+#print axioms GLCSpectral.Koszul.cls_map
+#print axioms GLCSpectral.Koszul.strict_qis
+#print axioms GLCSpectral.Koszul.Seq
+#print axioms GLCSpectral.Koszul.rows
+#print axioms GLCSpectral.Koszul.row_iff
+#print axioms GLCSpectral.Koszul.advance
+#print axioms GLCSpectral.Koszul.advance_zero
+#print axioms GLCSpectral.Koszul.advance_succ
+#print axioms GLCSpectral.Koszul.boundary
+#print axioms GLCSpectral.Koszul.boundary_apply
+#print axioms GLCSpectral.Koszul.boundary_zero
+#print axioms GLCSpectral.Koszul.boundary_succ
+#print axioms GLCSpectral.Koszul.hom
+#print axioms GLCSpectral.Koszul.signedPiece
+#print axioms GLCSpectral.Koszul.values
+#print axioms GLCSpectral.Koszul.productEquiv
+#print axioms GLCSpectral.Koszul.values_d
+#print axioms GLCSpectral.Koszul.pre_period
+#print axioms GLCSpectral.Koszul.hom_acyclic
+#print axioms GLCSpectral.Koszul.post
+#print axioms GLCSpectral.Koszul.post_apply
+#print axioms GLCSpectral.Koszul.join
+#print axioms GLCSpectral.Koszul.splitCone
+#print axioms GLCSpectral.Koszul.join_degree
+#print axioms GLCSpectral.Koszul.join_d
+#print axioms GLCSpectral.Koszul.join_T
+#print axioms GLCSpectral.Koszul.split_polynomial
+#print axioms GLCSpectral.Koszul.cone_primitive
+#print axioms GLCSpectral.Koszul.post_qis
+#print axioms GLCSpectral.Koszul.functor
+#print axioms GLCSpectral.Koszul.periodT
+#print axioms GLCSpectral.Koszul.strip
+#print axioms GLCSpectral.Koszul.strip_degree
+#print axioms GLCSpectral.Koszul.strip_d
+#print axioms GLCSpectral.Koszul.period_homotopy
+#print axioms GLCSpectral.Koszul.period_square
+#print axioms GLCSpectral.Koszul.period_vertical
+#print axioms GLCSpectral.Koszul.Model
+#print axioms GLCSpectral.Koszul.model
+#print axioms GLCSpectral.Koszul.expansion
+#print axioms GLCSpectral.Koszul.expansion_iso
+#print axioms GLCSpectral.Koszul.finite_coeff
+#print axioms GLCSpectral.Koszul.multiplication_action
+#print axioms GLCSpectral.Koszul.coefficients
+#print axioms GLCSpectral.Koszul.point_degree
+#print axioms GLCSpectral.Koszul.point_zero
+#print axioms GLCSpectral.Koszul.augModel
+#print axioms GLCSpectral.Koszul.augmentation_iso
+#print axioms GLCSpectral.Koszul.regular_action
+#print axioms GLCSpectral.Koszul.variable_degree
+#print axioms GLCSpectral.Koszul.period_on_polynomials
+#print axioms GLCSpectral.Koszul.identity_value
+#print axioms GLCSpectral.Koszul.period_generator
+#print axioms GLCSpectral.Koszul.minusOne
+#print axioms GLCSpectral.Koszul.minus_degree
+#print axioms GLCSpectral.Koszul.free_zero
+#print axioms GLCSpectral.Koszul.free_succ
+#print axioms GLCSpectral.Koszul.residue
+#print axioms GLCSpectral.Koszul.residue_T
+#print axioms GLCSpectral.Koszul.topCell
+#print axioms GLCSpectral.Koszul.top_degree
+#print axioms GLCSpectral.Koszul.top_closed
+#print axioms GLCSpectral.Koszul.undo
+#print axioms GLCSpectral.Koszul.undo_degree
+#print axioms GLCSpectral.Koszul.undo_cycle
+#print axioms GLCSpectral.Koszul.residue_qis
+#print axioms GLCSpectral.Koszul.pairRead
+#print axioms GLCSpectral.Koszul.pair_fst
+#print axioms GLCSpectral.Koszul.pair_snd
+#print axioms GLCSpectral.Koszul.pairD
+#print axioms GLCSpectral.Koszul.freeModel
+#print axioms GLCSpectral.Koszul.free_iso
+#print axioms GLCSpectral.Koszul.pair_action
+#print axioms GLCSpectral.Koszul.free_gr
+#print axioms GLCSpectral.Koszul.flat
+#print axioms GLCSpectral.Koszul.weight
+#print axioms GLCSpectral.Koszul.power_weight
+#print axioms GLCSpectral.Koszul.weight_mul
+#print axioms GLCSpectral.Koszul.inverse_degree
+#print axioms GLCSpectral.Koszul.poly_weight
+#print axioms GLCSpectral.Koszul.LP
+#print axioms GLCSpectral.Koszul.UnitTensor
+#print axioms GLCSpectral.Koszul.FreeTensor
+#print axioms GLCSpectral.Koszul.unitCoord
+#print axioms GLCSpectral.Koszul.freeCoord
+#print axioms GLCSpectral.Koszul.unit_tmul
+#print axioms GLCSpectral.Koszul.free_tmul
+#print axioms GLCSpectral.Koszul.tensorT
+#print axioms GLCSpectral.Koszul.tensorD
+#print axioms GLCSpectral.Koszul.tensorT_apply
+#print axioms GLCSpectral.Koszul.tensorD_apply
+#print axioms GLCSpectral.Koszul.tmul_weight
+#print axioms GLCSpectral.Koszul.free_tmul_weight
+#print axioms GLCSpectral.Koszul.localizedPoint
+#print axioms GLCSpectral.Koszul.localizedFree
+#print axioms GLCSpectral.Koszul.lower
+#print axioms GLCSpectral.Koszul.lower_coord
+#print axioms GLCSpectral.Koszul.lower_degree
+#print axioms GLCSpectral.Koszul.contract_tensor
+#print axioms GLCSpectral.Koszul.free_vanish
+#print axioms GLCSpectral.Koszul.inverseT
+#print axioms GLCSpectral.Koszul.inverse_coord
+#print axioms GLCSpectral.Koszul.inverse_lower
+#print axioms GLCSpectral.Koszul.inverse_both
+#print axioms GLCSpectral.Koszul.power
+#print axioms GLCSpectral.Koszul.power_coord
+#print axioms GLCSpectral.Koszul.power_degree
+#print axioms GLCSpectral.Koszul.power_survives
+#print axioms GLCSpectral.Koszul.inverse_product
+#print axioms GLCSpectral.Koszul.strip_linear
+#print axioms GLCSpectral.Koszul.period_classes
+#print axioms GLCSpectral.Koszul.variable_tensor
+#print axioms GLCSpectral.Koszul.period_times_inverse
+#print axioms GLCSpectral.Koszul.contrast
+#print axioms GLCSpectral.Koszul.unitScalars
+#print axioms GLCSpectral.Koszul.freeScalars
+#print axioms GLCSpectral.Koszul.unitTower
+#print axioms GLCSpectral.Koszul.freeTower
 #print axioms GLC1.ProjectiveLine.Equalizer.product_equalizer
 #print axioms GLC1.ProjectiveLine.Equalizer.lift_on_open
 #print axioms GLC1.ProjectiveLine.Charts.first_bijective
@@ -15753,6 +15898,37 @@ example :
 end
 end SpectralExactSmoke
 
+namespace SpectralKoszulSmoke
+open GLCSpectral GLCSpectral.Koszul DualNumber
+open scoped Polynomial TensorProduct
+set_option maxHeartbeats 1000000
+
+example (n : ℕ) : (productEquiv (points ℚ) 0
+    ⟨(infiniteMap ℚ).val,(infiniteMap ℚ).property⟩).val n n = 1 := by
+  change (diagonal ℚ (fun _ => 1)).val (gen ℚ n) n = 1
+  rw [diagonal_gen, Finsupp.single_eq_same]
+
+example : QuasiIso (induced (residue ℚ)) := residue_qis ℚ
+
+example : boundary (regular ℚ) (fun n => if n = 3 then (1 : ℚ[ε]) else 0) 4 =
+    -(ε : ℚ[ε]) := by
+  rw [show 4 = 3+1 from rfl, free_succ]
+  simp
+
+example : (post (shiftedAug ℚ 1)).f ((post (periodMap ℚ)).f
+    (values (M := resolved ℚ) LinearMap.id)) 1 = 1 := by
+  rw [period_generator]
+  exact Polynomial.coeff_X_one
+
+example : unitCoord ℚ (tensorT ℚ ((1 : LP ℚ) ⊗ₜ[ℚ[X]] (1 : ℚ[X]))) *
+    unitCoord ℚ (Koszul.power ℚ (-1)) = 1 := period_times_inverse ℚ
+
+example : (complex (localizedFree ℚ)).Acyclic ∧
+    ∃ z : Z (localizedPoint ℚ) 0, readZ _ z = Koszul.power ℚ 0 ∧ cls _ z ≠ 0 :=
+  (contrast ℚ).2
+
+end SpectralKoszulSmoke
+
 noncomputable section CartierSheafSmoke
 open GLCAffineCartier.Geometry GLCAffineCartier.TwoChart
 open GLCAffineOperator Polynomial GLCAffineTildeHomUnique Opposite
@@ -24379,6 +24555,150 @@ expected = {
     "GLCSpectral.periodToCells",
     "GLCSpectral.periodToCells_fac",
     "GLCSpectral.periodToCells_not_faithful",
+    "GLCSpectral.Koszul.Data",
+    "GLCSpectral.Koszul.action",
+    "GLCSpectral.Koszul.action_X",
+    "GLCSpectral.Koszul.intertwine",
+    "GLCSpectral.Koszul.differential_linear",
+    "GLCSpectral.Koszul.term",
+    "GLCSpectral.Koszul.differential",
+    "GLCSpectral.Koszul.square",
+    "GLCSpectral.Koszul.complex",
+    "GLCSpectral.Koszul.complex_d",
+    "GLCSpectral.Koszul.Morph",
+    "GLCSpectral.Koszul.polynomial_linear",
+    "GLCSpectral.Koszul.induced",
+    "GLCSpectral.Koszul.Z",
+    "GLCSpectral.Koszul.H",
+    "GLCSpectral.Koszul.readZ",
+    "GLCSpectral.Koszul.cls",
+    "GLCSpectral.Koszul.read_degree",
+    "GLCSpectral.Koszul.read_closed",
+    "GLCSpectral.Koszul.read_injective",
+    "GLCSpectral.Koszul.cls_surjective",
+    "GLCSpectral.Koszul.realize",
+    "GLCSpectral.Koszul.cls_zero",
+    "GLCSpectral.Koszul.cls_eq",
+    "GLCSpectral.Koszul.mapZ",
+    "GLCSpectral.Koszul.read_map",
+    "GLCSpectral.Koszul.cls_map",
+    "GLCSpectral.Koszul.strict_qis",
+    "GLCSpectral.Koszul.Seq",
+    "GLCSpectral.Koszul.rows",
+    "GLCSpectral.Koszul.row_iff",
+    "GLCSpectral.Koszul.advance",
+    "GLCSpectral.Koszul.advance_zero",
+    "GLCSpectral.Koszul.advance_succ",
+    "GLCSpectral.Koszul.boundary",
+    "GLCSpectral.Koszul.boundary_apply",
+    "GLCSpectral.Koszul.boundary_zero",
+    "GLCSpectral.Koszul.boundary_succ",
+    "GLCSpectral.Koszul.hom",
+    "GLCSpectral.Koszul.signedPiece",
+    "GLCSpectral.Koszul.values",
+    "GLCSpectral.Koszul.productEquiv",
+    "GLCSpectral.Koszul.values_d",
+    "GLCSpectral.Koszul.pre_period",
+    "GLCSpectral.Koszul.hom_acyclic",
+    "GLCSpectral.Koszul.post",
+    "GLCSpectral.Koszul.post_apply",
+    "GLCSpectral.Koszul.join",
+    "GLCSpectral.Koszul.splitCone",
+    "GLCSpectral.Koszul.join_degree",
+    "GLCSpectral.Koszul.join_d",
+    "GLCSpectral.Koszul.join_T",
+    "GLCSpectral.Koszul.split_polynomial",
+    "GLCSpectral.Koszul.cone_primitive",
+    "GLCSpectral.Koszul.post_qis",
+    "GLCSpectral.Koszul.functor",
+    "GLCSpectral.Koszul.periodT",
+    "GLCSpectral.Koszul.strip",
+    "GLCSpectral.Koszul.strip_degree",
+    "GLCSpectral.Koszul.strip_d",
+    "GLCSpectral.Koszul.period_homotopy",
+    "GLCSpectral.Koszul.period_square",
+    "GLCSpectral.Koszul.period_vertical",
+    "GLCSpectral.Koszul.Model",
+    "GLCSpectral.Koszul.model",
+    "GLCSpectral.Koszul.expansion",
+    "GLCSpectral.Koszul.expansion_iso",
+    "GLCSpectral.Koszul.finite_coeff",
+    "GLCSpectral.Koszul.multiplication_action",
+    "GLCSpectral.Koszul.coefficients",
+    "GLCSpectral.Koszul.point_degree",
+    "GLCSpectral.Koszul.point_zero",
+    "GLCSpectral.Koszul.augModel",
+    "GLCSpectral.Koszul.augmentation_iso",
+    "GLCSpectral.Koszul.regular_action",
+    "GLCSpectral.Koszul.variable_degree",
+    "GLCSpectral.Koszul.period_on_polynomials",
+    "GLCSpectral.Koszul.identity_value",
+    "GLCSpectral.Koszul.period_generator",
+    "GLCSpectral.Koszul.minusOne",
+    "GLCSpectral.Koszul.minus_degree",
+    "GLCSpectral.Koszul.free_zero",
+    "GLCSpectral.Koszul.free_succ",
+    "GLCSpectral.Koszul.residue",
+    "GLCSpectral.Koszul.residue_T",
+    "GLCSpectral.Koszul.topCell",
+    "GLCSpectral.Koszul.top_degree",
+    "GLCSpectral.Koszul.top_closed",
+    "GLCSpectral.Koszul.undo",
+    "GLCSpectral.Koszul.undo_degree",
+    "GLCSpectral.Koszul.undo_cycle",
+    "GLCSpectral.Koszul.residue_qis",
+    "GLCSpectral.Koszul.pairRead",
+    "GLCSpectral.Koszul.pair_fst",
+    "GLCSpectral.Koszul.pair_snd",
+    "GLCSpectral.Koszul.pairD",
+    "GLCSpectral.Koszul.freeModel",
+    "GLCSpectral.Koszul.free_iso",
+    "GLCSpectral.Koszul.pair_action",
+    "GLCSpectral.Koszul.free_gr",
+    "GLCSpectral.Koszul.flat",
+    "GLCSpectral.Koszul.weight",
+    "GLCSpectral.Koszul.power_weight",
+    "GLCSpectral.Koszul.weight_mul",
+    "GLCSpectral.Koszul.inverse_degree",
+    "GLCSpectral.Koszul.poly_weight",
+    "GLCSpectral.Koszul.LP",
+    "GLCSpectral.Koszul.UnitTensor",
+    "GLCSpectral.Koszul.FreeTensor",
+    "GLCSpectral.Koszul.unitCoord",
+    "GLCSpectral.Koszul.freeCoord",
+    "GLCSpectral.Koszul.unit_tmul",
+    "GLCSpectral.Koszul.free_tmul",
+    "GLCSpectral.Koszul.tensorT",
+    "GLCSpectral.Koszul.tensorD",
+    "GLCSpectral.Koszul.tensorT_apply",
+    "GLCSpectral.Koszul.tensorD_apply",
+    "GLCSpectral.Koszul.tmul_weight",
+    "GLCSpectral.Koszul.free_tmul_weight",
+    "GLCSpectral.Koszul.localizedPoint",
+    "GLCSpectral.Koszul.localizedFree",
+    "GLCSpectral.Koszul.lower",
+    "GLCSpectral.Koszul.lower_coord",
+    "GLCSpectral.Koszul.lower_degree",
+    "GLCSpectral.Koszul.contract_tensor",
+    "GLCSpectral.Koszul.free_vanish",
+    "GLCSpectral.Koszul.inverseT",
+    "GLCSpectral.Koszul.inverse_coord",
+    "GLCSpectral.Koszul.inverse_lower",
+    "GLCSpectral.Koszul.inverse_both",
+    "GLCSpectral.Koszul.power",
+    "GLCSpectral.Koszul.power_coord",
+    "GLCSpectral.Koszul.power_degree",
+    "GLCSpectral.Koszul.power_survives",
+    "GLCSpectral.Koszul.inverse_product",
+    "GLCSpectral.Koszul.strip_linear",
+    "GLCSpectral.Koszul.period_classes",
+    "GLCSpectral.Koszul.variable_tensor",
+    "GLCSpectral.Koszul.period_times_inverse",
+    "GLCSpectral.Koszul.contrast",
+    "GLCSpectral.Koszul.unitScalars",
+    "GLCSpectral.Koszul.freeScalars",
+    "GLCSpectral.Koszul.unitTower",
+    "GLCSpectral.Koszul.freeTower",
     "GLCAffineTaylor.scalars",
     "GLCAffineTaylor.scalars_closed",
     "GLCAffineTaylor.operator",
