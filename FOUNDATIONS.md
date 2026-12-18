@@ -3523,6 +3523,36 @@ No dependency or toolchain upgrade is required for the former.
    operators match exactly when a unique finite-order Laurent operator
    intertwines both polynomial pullbacks along the scheme projections.
    This checks compatibility on this overlap only.
+
+   **Spencer test on the two charts.** Over a characteristic-zero field
+   let R be k[X] or k[X,X⁻¹], with D its actual finite-order operator ring.
+   [Normal forms](GLCSpencerNormal.lean) and [right division](GLCSpencerDivision.lean)
+   give a [short exact sequence of left D-modules](GLCSpencerResolution.lean)
+
+       0 → D → D → R → 0,     F ↦ F∂,     G ↦ G(1).
+
+   The [quotient equivalence](GLCSpencerFree.lean) respects the left action.
+   The derivative coefficients shift by one under right multiplication,
+   and the two arrows commute with polynomial restriction.
+
+   Adjoin a central square-zero coefficient ε of degree −1. The
+   [three terms](GLCSpencerThick.lean) have generators εe₁ in degree −2,
+   (e₁, εe₀) in degree −1 and e₀ in degree 0, with d(εe₁) = −ε∂e₀.
+   [Strict changes](GLCSpencerChange.lean) reducing to the identity
+   have one off-diagonal entry. [Rescaling](GLCSpencerRescale.lean)
+   e₁ by −X² for the [infinity chart](GLCSpencerCoordinates.lean)
+   transports this entry by left multiplication by −X⁻².
+
+   On the Laurent overlap the [automorphism](GLCSpencerOverlap.lean)
+   1+b with b(e₁) = εX⁻¹e₀ and b(e₀) = 0 has inverse 1−b.
+   The [coefficient of X⁻¹](GLCSpencerTrace.lean) after evaluation at 1
+   is one. It vanishes on all chart differences and on both left and
+   right multiples of ∂. Conversely, zero residue suffices to express
+   an entry as a chart difference modulo operators J∂.
+   These are strict calculations on the displayed free complexes.
+   General derived descent and a moduli-stack comparison remain open.
+
+
    For an arbitrary polynomial g over a characteristic-zero field, the
    [principal localization](GLCPrincipalOrder.lean) uses commutators
    with every localized multiplier. [Bounded operators](GLCPrincipalOperators.lean)

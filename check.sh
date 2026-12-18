@@ -147,6 +147,7 @@ import GLCPolynomialWeylPBW
 import GLCPolynomialOperators
 import GLCLaurentOperators
 import GLCProjectiveLineOperators
+import GLCSpencerOverlap
 import GLCPrincipalRestriction
 import GLCPrincipalGluing
 import GLCOperatorSections
@@ -5342,6 +5343,120 @@ set_option warningAsError true
 #print axioms GLCLaurent.conjugate_deriv
 #print axioms GLCLaurent.deriv_sq_coord
 #print axioms GLCLaurent.conjugate_deriv_sq
+#print axioms GLCSpencer.rightD
+#print axioms GLCSpencer.differential_zero
+#print axioms GLCSpencer.augmented
+#print axioms GLCSpencer.exact_of_division
+#print axioms GLCSpencer.free_resolution
+#print axioms GLCSpencer.quotient
+#print axioms GLCSpencer.quotient_apply
+#print axioms GLCSpencer.dP
+#print axioms GLCSpencer.dL
+#print axioms GLCSpencer.mulP
+#print axioms GLCSpencer.mulL
+#print axioms GLCSpencer.dP_apply
+#print axioms GLCSpencer.restrict_d
+#print axioms GLCSpencer.restrict_mul
+#print axioms GLCSpencer.ordered
+#print axioms GLCSpencer.ordered_val
+#print axioms GLCSpencer.ordered_normal
+#print axioms GLCSpencer.ordered_read
+#print axioms GLCSpencer.ordered_step
+#print axioms GLCSpencer.coefficient_right
+#print axioms GLCSpencer.injective_L
+#print axioms GLCSpencer.evalP
+#print axioms GLCSpencer.evalL
+#print axioms GLCSpencer.evalP_apply
+#print axioms GLCSpencer.evalL_apply
+#print axioms GLCSpencer.eval_mulP
+#print axioms GLCSpencer.eval_mulL
+#print axioms GLCSpencer.coefficient_zero
+#print axioms GLCSpencer.eval_restrict
+#print axioms GLCSpencer.divide
+#print axioms GLCSpencer.tailP
+#print axioms GLCSpencer.restrict_tail
+#print axioms GLCSpencer.divide_chart
+#print axioms GLCSpencer.injective_P
+#print axioms GLCSpencer.eval_dP
+#print axioms GLCSpencer.eval_dL
+#print axioms GLCSpencer.onto_P
+#print axioms GLCSpencer.onto_L
+#print axioms GLCSpencer.chart
+#print axioms GLCSpencer.overlap
+#print axioms GLCSpencer.exact_P
+#print axioms GLCSpencer.exact_L
+#print axioms GLCSpencer.chart_resolution
+#print axioms GLCSpencer.overlap_resolution
+#print axioms GLCSpencer.chartQuotient
+#print axioms GLCSpencer.overlapQuotient
+#print axioms GLCSpencer.chart_mk
+#print axioms GLCSpencer.overlap_mk
+#print axioms GLCSpencer.restrict_right
+#print axioms GLCSpencer.quotient_restrict
+#print axioms GLCSpencer.bottom
+#print axioms GLCSpencer.top
+#print axioms GLCSpencer.bottom_apply
+#print axioms GLCSpencer.top_apply
+#print axioms GLCSpencer.thick
+#print axioms GLCSpencer.eps0
+#print axioms GLCSpencer.eps1
+#print axioms GLCSpencer.eps_square
+#print axioms GLCSpencer.eps_top
+#print axioms GLCSpencer.eps_bottom
+#print axioms GLCSpencer.eps_signed
+#print axioms GLCSpencer.correction
+#print axioms GLCSpencer.correction_apply
+#print axioms GLCSpencer.correction_comp
+#print axioms GLCSpencer.shear
+#print axioms GLCSpencer.shear_apply
+#print axioms GLCSpencer.shear_inverse
+#print axioms GLCSpencer.shear_eps0
+#print axioms GLCSpencer.shear_eps1
+#print axioms GLCSpencer.rescale
+#print axioms GLCSpencer.rescale_comp
+#print axioms GLCSpencer.rescaleIso
+#print axioms GLCSpencer.rescale_eps0
+#print axioms GLCSpencer.rescale_eps1
+#print axioms GLCSpencer.rescale_shear
+#print axioms GLCSpencer.entry
+#print axioms GLCSpencer.entry_shear
+#print axioms GLCSpencer.strict_change
+#print axioms GLCSpencer.entry_difference
+#print axioms GLCSpencer.scale
+#print axioms GLCSpencer.unscale
+#print axioms GLCSpencer.forward_inverse
+#print axioms GLCSpencer.inverse_forward
+#print axioms GLCSpencer.dY
+#print axioms GLCSpencer.infinity_d
+#print axioms GLCSpencer.infinity_back
+#print axioms GLCSpencer.infinity_eval
+#print axioms GLCSpencer.infinityFrame
+#print axioms GLCSpencer.infinityCorrection
+#print axioms GLCSpencer.infinity_shear
+#print axioms GLCSpencer.infinity_read
+#print axioms GLCSpencer.trace
+#print axioms GLCSpencer.pole
+#print axioms GLCSpencer.trace_pole
+#print axioms GLCSpencer.eval_sub
+#print axioms GLCSpencer.trace_add
+#print axioms GLCSpencer.trace_right
+#print axioms GLCSpencer.trace_left
+#print axioms GLCSpencer.chartDifference
+#print axioms GLCSpencer.read_difference
+#print axioms GLCSpencer.trace_difference
+#print axioms GLCSpencer.trace_boundary
+#print axioms GLCSpencer.pole_obstructed
+#print axioms GLCSpencer.trace_iff
+#print axioms GLCSpencer.twist
+#print axioms GLCSpencer.b_first
+#print axioms GLCSpencer.b_zero
+#print axioms GLCSpencer.twist_first
+#print axioms GLCSpencer.inverse_entry
+#print axioms GLCSpencer.twist_inverse
+#print axioms GLCSpencer.twist_residue
+#print axioms GLCSpencer.twist_nontrivial
+#print axioms GLCSpencer.no_chart_factorization
+#print axioms GLCSpencer.quotient_pole
 #print axioms GLCLaurent.change_pull
 #print axioms GLCLaurent.restrictInfinity
 #print axioms GLCLaurent.restrictInfinity_eq
@@ -15325,6 +15440,38 @@ example : coefficient ℚ (term ℚ 2 (T (-3))) 2 = T (-3) := by
     smul_smul, inv_mul_cancel₀ h, one_smul]
 
 end LaurentOperatorSmoke
+
+noncomputable section SpencerSmoke
+open GLCSpencer
+open LaurentPolynomial (T)
+
+example : (GLCSpencer.chart ℚ).ShortExact ∧ (GLCSpencer.overlap ℚ).ShortExact :=
+  ⟨chart_resolution ℚ, overlap_resolution ℚ⟩
+
+-- The term ending in ∂ dies, but reversing the factors differentiates X⁻¹.
+example :
+    overlapQuotient ℚ (Submodule.Quotient.mk (dL ℚ * pole ℚ)) (-2) = -1 ∧
+    overlapQuotient ℚ (Submodule.Quotient.mk (pole ℚ * dL ℚ)) = 0 := by
+  refine ⟨?_,(quotient_pole ℚ).2⟩
+  rw [(quotient_pole ℚ).1,Finsupp.neg_apply,LaurentPolynomial.T_apply,if_pos rfl]
+
+example : (bottom (dL ℚ) 1).2.val (T 1) = -1 := by
+  rw [bottom_apply,one_mul]
+  change -(GLCLaurent.deriv ℚ (T 1)) = -1
+  rw [GLCLaurent.deriv_X]
+
+example : evalL ℚ (infinityCorrection ℚ (mulP ℚ 1)) (-2) = -1 := by
+  rw [infinity_read,eval_mulP,map_one,map_one,mul_one,Finsupp.neg_apply,
+    LaurentPolynomial.T_apply,if_pos rfl]
+
+example : (GLCSpencer.twist ℚ).hom ≫ (GLCSpencer.twist ℚ).inv = 𝟙 _ ∧
+    GLCSpencer.trace ℚ (entry (dL ℚ) (GLCSpencer.twist ℚ).hom) = 1 :=
+  ⟨(GLCSpencer.twist ℚ).hom_inv_id,twist_residue ℚ⟩
+
+example (F G : GLCPolynomialWeyl.finiteOrder ℚ) (S J : GLCLaurent.finiteOrder ℚ) :
+    pole ℚ ≠ chartDifference ℚ F G + dL ℚ * S + J * dL ℚ :=
+  pole_obstructed ℚ F G S J
+end SpencerSmoke
 
 section InversionSmoke
 open GLCLaurent
@@ -25912,6 +26059,120 @@ expected = {
     "GLCLaurent.conjugate_deriv",
     "GLCLaurent.deriv_sq_coord",
     "GLCLaurent.conjugate_deriv_sq",
+    "GLCSpencer.rightD",
+    "GLCSpencer.differential_zero",
+    "GLCSpencer.augmented",
+    "GLCSpencer.exact_of_division",
+    "GLCSpencer.free_resolution",
+    "GLCSpencer.quotient",
+    "GLCSpencer.quotient_apply",
+    "GLCSpencer.dP",
+    "GLCSpencer.dL",
+    "GLCSpencer.mulP",
+    "GLCSpencer.mulL",
+    "GLCSpencer.dP_apply",
+    "GLCSpencer.restrict_d",
+    "GLCSpencer.restrict_mul",
+    "GLCSpencer.ordered",
+    "GLCSpencer.ordered_val",
+    "GLCSpencer.ordered_normal",
+    "GLCSpencer.ordered_read",
+    "GLCSpencer.ordered_step",
+    "GLCSpencer.coefficient_right",
+    "GLCSpencer.injective_L",
+    "GLCSpencer.evalP",
+    "GLCSpencer.evalL",
+    "GLCSpencer.evalP_apply",
+    "GLCSpencer.evalL_apply",
+    "GLCSpencer.eval_mulP",
+    "GLCSpencer.eval_mulL",
+    "GLCSpencer.coefficient_zero",
+    "GLCSpencer.eval_restrict",
+    "GLCSpencer.divide",
+    "GLCSpencer.tailP",
+    "GLCSpencer.restrict_tail",
+    "GLCSpencer.divide_chart",
+    "GLCSpencer.injective_P",
+    "GLCSpencer.eval_dP",
+    "GLCSpencer.eval_dL",
+    "GLCSpencer.onto_P",
+    "GLCSpencer.onto_L",
+    "GLCSpencer.chart",
+    "GLCSpencer.overlap",
+    "GLCSpencer.exact_P",
+    "GLCSpencer.exact_L",
+    "GLCSpencer.chart_resolution",
+    "GLCSpencer.overlap_resolution",
+    "GLCSpencer.chartQuotient",
+    "GLCSpencer.overlapQuotient",
+    "GLCSpencer.chart_mk",
+    "GLCSpencer.overlap_mk",
+    "GLCSpencer.restrict_right",
+    "GLCSpencer.quotient_restrict",
+    "GLCSpencer.bottom",
+    "GLCSpencer.top",
+    "GLCSpencer.bottom_apply",
+    "GLCSpencer.top_apply",
+    "GLCSpencer.thick",
+    "GLCSpencer.eps0",
+    "GLCSpencer.eps1",
+    "GLCSpencer.eps_square",
+    "GLCSpencer.eps_top",
+    "GLCSpencer.eps_bottom",
+    "GLCSpencer.eps_signed",
+    "GLCSpencer.correction",
+    "GLCSpencer.correction_apply",
+    "GLCSpencer.correction_comp",
+    "GLCSpencer.shear",
+    "GLCSpencer.shear_apply",
+    "GLCSpencer.shear_inverse",
+    "GLCSpencer.shear_eps0",
+    "GLCSpencer.shear_eps1",
+    "GLCSpencer.rescale",
+    "GLCSpencer.rescale_comp",
+    "GLCSpencer.rescaleIso",
+    "GLCSpencer.rescale_eps0",
+    "GLCSpencer.rescale_eps1",
+    "GLCSpencer.rescale_shear",
+    "GLCSpencer.entry",
+    "GLCSpencer.entry_shear",
+    "GLCSpencer.strict_change",
+    "GLCSpencer.entry_difference",
+    "GLCSpencer.scale",
+    "GLCSpencer.unscale",
+    "GLCSpencer.forward_inverse",
+    "GLCSpencer.inverse_forward",
+    "GLCSpencer.dY",
+    "GLCSpencer.infinity_d",
+    "GLCSpencer.infinity_back",
+    "GLCSpencer.infinity_eval",
+    "GLCSpencer.infinityFrame",
+    "GLCSpencer.infinityCorrection",
+    "GLCSpencer.infinity_shear",
+    "GLCSpencer.infinity_read",
+    "GLCSpencer.trace",
+    "GLCSpencer.pole",
+    "GLCSpencer.trace_pole",
+    "GLCSpencer.eval_sub",
+    "GLCSpencer.trace_add",
+    "GLCSpencer.trace_right",
+    "GLCSpencer.trace_left",
+    "GLCSpencer.chartDifference",
+    "GLCSpencer.read_difference",
+    "GLCSpencer.trace_difference",
+    "GLCSpencer.trace_boundary",
+    "GLCSpencer.pole_obstructed",
+    "GLCSpencer.trace_iff",
+    "GLCSpencer.twist",
+    "GLCSpencer.b_first",
+    "GLCSpencer.b_zero",
+    "GLCSpencer.twist_first",
+    "GLCSpencer.inverse_entry",
+    "GLCSpencer.twist_inverse",
+    "GLCSpencer.twist_residue",
+    "GLCSpencer.twist_nontrivial",
+    "GLCSpencer.no_chart_factorization",
+    "GLCSpencer.quotient_pole",
     "GLCLaurent.change_pull",
     "GLCLaurent.restrictInfinity",
     "GLCLaurent.restrictInfinity_eq",
