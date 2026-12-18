@@ -1354,13 +1354,47 @@ DG or geometric hypotheses of either part.
    * For strict endpoints, the [injection of right mapping spaces](GLCFlagCriterion.lean)
      has image exactly the simplices whose **last** vertex track is
      independent of the first flag. The initial face already forces
-     the earlier tracks. To prove initiality in the full cocone
-     category it remains to contract the unrestricted flag space
-     from the union vertex to **every** target cocone, allowing
-     flag-dependent tracks. `union_criterion` states this equivalence
-     and `full_of_flags` transfers that hypothesis to the original
-     perfect-source cocone. General filtered compactness and stable
-     Ind-completion remain open.
+     the earlier tracks.
+
+   **Unrestricted flags and the finite-subset colimit in spaces.**
+   For every family F of field complexes with labels in Type u and
+   every source A, the canonical cocone on the Kan union U is
+   [initial in the full cocone category](GLCUnionFlagInitial.lean).
+   For perfect A, `Resolution.perfect` applies `full_of_flags` to
+   the actual image under Map(A,−) of the augmented diagram of finite
+   sums. Its apex is Map(A,∐ F).
+
+   * A simplex of [the resolution](GLCUnionFlagToken.lean) records
+     a stage string, a starting vertex, a flag and a point supported
+     there. Reindexing and prefix composition give the quotient
+     relations. [Maps out of it](GLCUnionFlagTracks.lean) represent
+     arbitrary parameterized tracks, including tracks that vary
+     with the flag.
+   * The projection to U forgets the flag. In its mapping cylinder,
+     intersecting all stages with a finite set s and masking the
+     point defines a retraction onto the piece supported on s.
+     Appending s provides [two interval homotopies](GLCUnionFlagMove.lean).
+     Their common endpoint gives a relative extension on each piece.
+     Pieces intersect according to intersection of finite sets,
+     so [induction on cardinality](GLCUnionFlagCover.lean) glues
+     extensions without choosing a countable cofinal family.
+     [Restriction into a Kan target](GLCUnionFlagEquiv.lean) is
+     therefore a simplicial homotopy equivalence.
+   * [Charts for outgoing left mapping simplices](GLCUnionFlagChart.lean)
+     take values in the endpoint fiber over the target track.
+     The [canonical postcomposition map](GLCUnionFlagCanonical.lean)
+     is precisely restriction along the projection. Contracting
+     the resulting charts and applying the left-to-right initiality
+     criterion proves `Resolution.unrestricted` for every target.
+   * [The rational regression](GLCUnionFlagTest.lean) fixes the input
+     and varies only the flag along ∅ ⊆ {j}. It distinguishes a
+     degenerate edge from the nondegenerate edge at j, and checks
+     contractibility for this non-strict target. For labels in Set ℕ,
+     j can avoid every stage of any specified countable sequence.
+
+   This result concerns the Kan-space cocones for the indicated
+   diagrams. It does not settle arbitrary filtered compactness or
+   stable Ind-completion.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate

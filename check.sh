@@ -120,6 +120,7 @@ import GLCTransferTest
 import GLCProjectorTest
 import GLCSupportTest
 import GLCFlagTest
+import GLCUnionFlagTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -13694,6 +13695,222 @@ set_option warningAsError true
 #print axioms GLCFoundations.Spaces.Subsets.Check.run
 #print axioms GLCFoundations.Spaces.Subsets.Check.run_eq
 #print axioms GLCFoundations.Spaces.Subsets.Check.regression
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Wall
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Total
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Fits
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Extends
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Wall.down
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.frame
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Wall.hom
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Agree
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.down
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Move
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Preserves
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.Along
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.turnWall
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.turn
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.retracts
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.connect
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.adjust
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.collect
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.rank
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.below
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.grows
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.overlap
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.advance
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.finite
+#print axioms GLCFoundations.Spaces.Subsets.Coverage.cover
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.mask
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.mask_val
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.masks
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.In
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.here
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.In.map
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.In.mono
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.In.cap
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.In.expand
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.In.raise
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Token
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.climb
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rel
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.tok_eq
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.send_nat
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Token.pull
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rel.pull
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.bar
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.gen
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.gen_surj
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.project
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.gate
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.gate_mem
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.gate_zero
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.gate_send
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.gate_pre
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.trim
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.cap
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.cap_old
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.cap_end
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.cap_res
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.cap_front
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.cap_trim
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.change_of
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.clip
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.add
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.clip_rel
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.add_rel
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.projectTo
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.append
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.gate_one
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.vertexAt
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.time_one
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.time_zero
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.twice
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.supported
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.add_fixed
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.AtTop
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.tube
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.mark
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.mark_surj
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.top_eq
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.time
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.bottom
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.base
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.forget
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.forget_one
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.slide
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.turn
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.shrink
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.trim_mark
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.piece
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.H
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.G
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.local_ext
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.global_ext
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.project_onto
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.sectionAt
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.top
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.top_project
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.point
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.rep
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.rep_spec
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.inj
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.rep_base
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.ev_rest
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.index
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.fixed
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.boundary
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.extend
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.prism
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.equiv
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.test
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.ev_curry
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.nat
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.value
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.sound
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.realize
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.feed
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.feed_pre
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.injectAt
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.decode
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.onto
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.collect
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.collect_at
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.collect_decode
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.collect_inj
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.represent
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Times
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Corners
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Law
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.rows
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.law
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.unfoldRows
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.row
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.apex
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.track
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.suffix
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.row_pull
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.castTo
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.shift_times
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.right_id
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.row_eq
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.data_ext
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.uncast
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.track_nat
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.raw
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.front
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.tail
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.cell
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.head
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.low
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.high
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.display
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.port
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.line
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.line_ins
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.law
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.data
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.seen
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.realize
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.realize_display
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.injective
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.x_map
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Out.sq_map
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.post
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.target
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Fiber
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.proj
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.routeMap
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.movie
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.movie_pre
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.movie_zero
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.movie_one
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.window
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.window_proj
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.window_movie
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.along
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Display.chart
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.fromChart
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.display_chart
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.back
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.charts
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.chart_map
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.moveChart
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.constant
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.center
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.deformation
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.shrinks
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.origin
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.original
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.evaluated
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.post_eq
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.fiber_contract
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.union_colimit
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.unrestricted
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.perfect
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.testAt
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.label
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.label_eq
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.stamp
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.markRows
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.marked
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.flagTarget
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.flagValue
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.flat_values
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.step
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.detects
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.rising
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.still
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.rises
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.rests
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rational.paint
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rational.witness
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rational.input
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rational.read
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rational.different
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rational.not_flat
+#print axioms GLCFoundations.Spaces.Subsets.Resolution.Rational.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -23372,6 +23589,48 @@ example (c : ℕ → Finset (Set ℕ)) :
       (∃ x, Check.run {j} x = moving j) ∧ ∀ n, ¬ ∃ x, Check.run (c n) x = moving j :=
   (Check.regression c).2
 end FlagSmoke
+
+noncomputable section UnionFlagSmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FieldStages.Weights
+open GLCFoundations.Spaces.Subsets
+open Simplicial SimplicialCategory MonoidalCategory Opposite
+universe uUF
+variable {k : Type uUF} [Field k] {A : FieldStages.Weights.Ch k} {J : Type uUF}
+variable (F : J → FieldStages.Weights.Ch k) {P : SSet.{uUF}} {Y : Spaces.Kan.{uUF}}
+example (A : FieldStages.Weights.Ch k) :
+    Coverage.Extends (Resolution.bottom F A) ⊤ := Resolution.global_ext F A
+example (A : FieldStages.Weights.Ch k) [SSet.KanComplex P] :
+    Spaces.Straight.EquivMap (Spaces.restrict (Resolution.project F A) P) :=
+  Resolution.equiv F A P
+example (A : FieldStages.Weights.Ch k) :
+    Tracks (stages F A) Y P ≃ (P ⟶ Spaces.maps (Resolution.bar F A) Y.val) :=
+  Resolution.represent
+example (b d : Data (stages F A) 0) (n : ℕ) :
+    (Resolution.Out b d) _⦋n⦌ ≃ Spaces.Bridge.Chart (Resolution.Fiber b d) n :=
+  Resolution.charts b d n
+example (d : Data (stages F A) 0) :
+    Reflection.contracts (Resolution.Fiber (Resolution.origin F A) d) :=
+  Resolution.fiber_contract F A d
+example (d : Data (stages F A) 0) :
+    Reflection.contracts (Flags (canonical F A).val d) := Resolution.unrestricted F A d
+example (A : FieldStages.Weights.Ch k) :
+    IsColimitVertex (Spaces.Subsets.diagram (stages F A)) (canonical F A).val :=
+  Resolution.union_colimit F A
+example (a : PerfectNerve.Good A) :
+    IsColimitVertex (FiniteSupport.imageDiagram F A) (FiniteSupport.imageCone F A) :=
+  Resolution.perfect F A a
+example (j : Set ℕ) : ¬ Flat (view (Resolution.Rational.witness j)) :=
+  Resolution.Rational.not_flat j
+example (c : ℕ → Finset (Set ℕ)) :
+    (¬ ∀ s : Finset (Set ℕ), ∃ n, s ≤ c n) ∧
+    ∃ j, (¬ Flat (view (Resolution.Rational.witness j))) ∧
+      Reflection.contracts (Flags (canonical FiniteSupport.Rational.copies SignedSpan.Rational.line).val
+        (Resolution.Rational.witness j)) ∧
+      (∃ x, Check.run {j} x = Resolution.Rational.read j Resolution.rising) ∧
+      ∀ n, ¬ ∃ x, Check.run (c n) x = Resolution.Rational.read j Resolution.rising :=
+  (Resolution.Rational.regression c).2
+end UnionFlagSmoke
 
 noncomputable section TransferSmoke
 open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
@@ -36551,6 +36810,222 @@ expected = {
     "GLCFoundations.Spaces.Subsets.Check.run",
     "GLCFoundations.Spaces.Subsets.Check.run_eq",
     "GLCFoundations.Spaces.Subsets.Check.regression",
+    "GLCFoundations.Spaces.Subsets.Coverage.Wall",
+    "GLCFoundations.Spaces.Subsets.Coverage.Total",
+    "GLCFoundations.Spaces.Subsets.Coverage.Fits",
+    "GLCFoundations.Spaces.Subsets.Coverage.Extends",
+    "GLCFoundations.Spaces.Subsets.Coverage.Wall.down",
+    "GLCFoundations.Spaces.Subsets.Coverage.frame",
+    "GLCFoundations.Spaces.Subsets.Coverage.Wall.hom",
+    "GLCFoundations.Spaces.Subsets.Coverage.Agree",
+    "GLCFoundations.Spaces.Subsets.Coverage.down",
+    "GLCFoundations.Spaces.Subsets.Coverage.Move",
+    "GLCFoundations.Spaces.Subsets.Coverage.Preserves",
+    "GLCFoundations.Spaces.Subsets.Coverage.Along",
+    "GLCFoundations.Spaces.Subsets.Coverage.turnWall",
+    "GLCFoundations.Spaces.Subsets.Coverage.turn",
+    "GLCFoundations.Spaces.Subsets.Coverage.retracts",
+    "GLCFoundations.Spaces.Subsets.Coverage.connect",
+    "GLCFoundations.Spaces.Subsets.Coverage.adjust",
+    "GLCFoundations.Spaces.Subsets.Coverage.collect",
+    "GLCFoundations.Spaces.Subsets.Coverage.rank",
+    "GLCFoundations.Spaces.Subsets.Coverage.below",
+    "GLCFoundations.Spaces.Subsets.Coverage.grows",
+    "GLCFoundations.Spaces.Subsets.Coverage.overlap",
+    "GLCFoundations.Spaces.Subsets.Coverage.advance",
+    "GLCFoundations.Spaces.Subsets.Coverage.finite",
+    "GLCFoundations.Spaces.Subsets.Coverage.cover",
+    "GLCFoundations.Spaces.Subsets.Resolution.mask",
+    "GLCFoundations.Spaces.Subsets.Resolution.mask_val",
+    "GLCFoundations.Spaces.Subsets.Resolution.masks",
+    "GLCFoundations.Spaces.Subsets.Resolution.In",
+    "GLCFoundations.Spaces.Subsets.Resolution.here",
+    "GLCFoundations.Spaces.Subsets.Resolution.In.map",
+    "GLCFoundations.Spaces.Subsets.Resolution.In.mono",
+    "GLCFoundations.Spaces.Subsets.Resolution.In.cap",
+    "GLCFoundations.Spaces.Subsets.Resolution.In.expand",
+    "GLCFoundations.Spaces.Subsets.Resolution.In.raise",
+    "GLCFoundations.Spaces.Subsets.Resolution.Token",
+    "GLCFoundations.Spaces.Subsets.Resolution.climb",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rel",
+    "GLCFoundations.Spaces.Subsets.Resolution.tok_eq",
+    "GLCFoundations.Spaces.Subsets.Resolution.send_nat",
+    "GLCFoundations.Spaces.Subsets.Resolution.Token.pull",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rel.pull",
+    "GLCFoundations.Spaces.Subsets.Resolution.bar",
+    "GLCFoundations.Spaces.Subsets.Resolution.gen",
+    "GLCFoundations.Spaces.Subsets.Resolution.gen_surj",
+    "GLCFoundations.Spaces.Subsets.Resolution.project",
+    "GLCFoundations.Spaces.Subsets.Resolution.gate",
+    "GLCFoundations.Spaces.Subsets.Resolution.gate_mem",
+    "GLCFoundations.Spaces.Subsets.Resolution.gate_zero",
+    "GLCFoundations.Spaces.Subsets.Resolution.gate_send",
+    "GLCFoundations.Spaces.Subsets.Resolution.gate_pre",
+    "GLCFoundations.Spaces.Subsets.Resolution.trim",
+    "GLCFoundations.Spaces.Subsets.Resolution.cap",
+    "GLCFoundations.Spaces.Subsets.Resolution.cap_old",
+    "GLCFoundations.Spaces.Subsets.Resolution.cap_end",
+    "GLCFoundations.Spaces.Subsets.Resolution.cap_res",
+    "GLCFoundations.Spaces.Subsets.Resolution.cap_front",
+    "GLCFoundations.Spaces.Subsets.Resolution.cap_trim",
+    "GLCFoundations.Spaces.Subsets.Resolution.change_of",
+    "GLCFoundations.Spaces.Subsets.Resolution.clip",
+    "GLCFoundations.Spaces.Subsets.Resolution.add",
+    "GLCFoundations.Spaces.Subsets.Resolution.clip_rel",
+    "GLCFoundations.Spaces.Subsets.Resolution.add_rel",
+    "GLCFoundations.Spaces.Subsets.Resolution.projectTo",
+    "GLCFoundations.Spaces.Subsets.Resolution.append",
+    "GLCFoundations.Spaces.Subsets.Resolution.gate_one",
+    "GLCFoundations.Spaces.Subsets.Resolution.vertexAt",
+    "GLCFoundations.Spaces.Subsets.Resolution.time_one",
+    "GLCFoundations.Spaces.Subsets.Resolution.time_zero",
+    "GLCFoundations.Spaces.Subsets.Resolution.twice",
+    "GLCFoundations.Spaces.Subsets.Resolution.supported",
+    "GLCFoundations.Spaces.Subsets.Resolution.add_fixed",
+    "GLCFoundations.Spaces.Subsets.Resolution.AtTop",
+    "GLCFoundations.Spaces.Subsets.Resolution.tube",
+    "GLCFoundations.Spaces.Subsets.Resolution.mark",
+    "GLCFoundations.Spaces.Subsets.Resolution.mark_surj",
+    "GLCFoundations.Spaces.Subsets.Resolution.top_eq",
+    "GLCFoundations.Spaces.Subsets.Resolution.time",
+    "GLCFoundations.Spaces.Subsets.Resolution.bottom",
+    "GLCFoundations.Spaces.Subsets.Resolution.base",
+    "GLCFoundations.Spaces.Subsets.Resolution.forget",
+    "GLCFoundations.Spaces.Subsets.Resolution.forget_one",
+    "GLCFoundations.Spaces.Subsets.Resolution.slide",
+    "GLCFoundations.Spaces.Subsets.Resolution.turn",
+    "GLCFoundations.Spaces.Subsets.Resolution.shrink",
+    "GLCFoundations.Spaces.Subsets.Resolution.trim_mark",
+    "GLCFoundations.Spaces.Subsets.Resolution.piece",
+    "GLCFoundations.Spaces.Subsets.Resolution.H",
+    "GLCFoundations.Spaces.Subsets.Resolution.G",
+    "GLCFoundations.Spaces.Subsets.Resolution.local_ext",
+    "GLCFoundations.Spaces.Subsets.Resolution.global_ext",
+    "GLCFoundations.Spaces.Subsets.Resolution.project_onto",
+    "GLCFoundations.Spaces.Subsets.Resolution.sectionAt",
+    "GLCFoundations.Spaces.Subsets.Resolution.top",
+    "GLCFoundations.Spaces.Subsets.Resolution.top_project",
+    "GLCFoundations.Spaces.Subsets.Resolution.point",
+    "GLCFoundations.Spaces.Subsets.Resolution.rep",
+    "GLCFoundations.Spaces.Subsets.Resolution.rep_spec",
+    "GLCFoundations.Spaces.Subsets.Resolution.inj",
+    "GLCFoundations.Spaces.Subsets.Resolution.rep_base",
+    "GLCFoundations.Spaces.Subsets.Resolution.ev_rest",
+    "GLCFoundations.Spaces.Subsets.Resolution.index",
+    "GLCFoundations.Spaces.Subsets.Resolution.fixed",
+    "GLCFoundations.Spaces.Subsets.Resolution.boundary",
+    "GLCFoundations.Spaces.Subsets.Resolution.extend",
+    "GLCFoundations.Spaces.Subsets.Resolution.prism",
+    "GLCFoundations.Spaces.Subsets.Resolution.equiv",
+    "GLCFoundations.Spaces.Subsets.Resolution.test",
+    "GLCFoundations.Spaces.Subsets.Resolution.ev_curry",
+    "GLCFoundations.Spaces.Subsets.Resolution.nat",
+    "GLCFoundations.Spaces.Subsets.Resolution.value",
+    "GLCFoundations.Spaces.Subsets.Resolution.sound",
+    "GLCFoundations.Spaces.Subsets.Resolution.realize",
+    "GLCFoundations.Spaces.Subsets.Resolution.feed",
+    "GLCFoundations.Spaces.Subsets.Resolution.feed_pre",
+    "GLCFoundations.Spaces.Subsets.Resolution.injectAt",
+    "GLCFoundations.Spaces.Subsets.Resolution.decode",
+    "GLCFoundations.Spaces.Subsets.Resolution.onto",
+    "GLCFoundations.Spaces.Subsets.Resolution.collect",
+    "GLCFoundations.Spaces.Subsets.Resolution.collect_at",
+    "GLCFoundations.Spaces.Subsets.Resolution.collect_decode",
+    "GLCFoundations.Spaces.Subsets.Resolution.collect_inj",
+    "GLCFoundations.Spaces.Subsets.Resolution.represent",
+    "GLCFoundations.Spaces.Subsets.Resolution.Times",
+    "GLCFoundations.Spaces.Subsets.Resolution.Corners",
+    "GLCFoundations.Spaces.Subsets.Resolution.Law",
+    "GLCFoundations.Spaces.Subsets.Resolution.rows",
+    "GLCFoundations.Spaces.Subsets.Resolution.law",
+    "GLCFoundations.Spaces.Subsets.Resolution.unfoldRows",
+    "GLCFoundations.Spaces.Subsets.Resolution.row",
+    "GLCFoundations.Spaces.Subsets.Resolution.apex",
+    "GLCFoundations.Spaces.Subsets.Resolution.track",
+    "GLCFoundations.Spaces.Subsets.Resolution.suffix",
+    "GLCFoundations.Spaces.Subsets.Resolution.row_pull",
+    "GLCFoundations.Spaces.Subsets.Resolution.castTo",
+    "GLCFoundations.Spaces.Subsets.Resolution.shift_times",
+    "GLCFoundations.Spaces.Subsets.Resolution.right_id",
+    "GLCFoundations.Spaces.Subsets.Resolution.row_eq",
+    "GLCFoundations.Spaces.Subsets.Resolution.data_ext",
+    "GLCFoundations.Spaces.Subsets.Resolution.uncast",
+    "GLCFoundations.Spaces.Subsets.Resolution.track_nat",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.raw",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.front",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.tail",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.cell",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.head",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.low",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.high",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.display",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.port",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.line",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.line_ins",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.law",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.data",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.seen",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.realize",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.realize_display",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.injective",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.x_map",
+    "GLCFoundations.Spaces.Subsets.Resolution.Out.sq_map",
+    "GLCFoundations.Spaces.Subsets.Resolution.post",
+    "GLCFoundations.Spaces.Subsets.Resolution.target",
+    "GLCFoundations.Spaces.Subsets.Resolution.Fiber",
+    "GLCFoundations.Spaces.Subsets.Resolution.proj",
+    "GLCFoundations.Spaces.Subsets.Resolution.routeMap",
+    "GLCFoundations.Spaces.Subsets.Resolution.movie",
+    "GLCFoundations.Spaces.Subsets.Resolution.movie_pre",
+    "GLCFoundations.Spaces.Subsets.Resolution.movie_zero",
+    "GLCFoundations.Spaces.Subsets.Resolution.movie_one",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.window",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.window_proj",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.window_movie",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.along",
+    "GLCFoundations.Spaces.Subsets.Resolution.Display.chart",
+    "GLCFoundations.Spaces.Subsets.Resolution.fromChart",
+    "GLCFoundations.Spaces.Subsets.Resolution.display_chart",
+    "GLCFoundations.Spaces.Subsets.Resolution.back",
+    "GLCFoundations.Spaces.Subsets.Resolution.charts",
+    "GLCFoundations.Spaces.Subsets.Resolution.chart_map",
+    "GLCFoundations.Spaces.Subsets.Resolution.moveChart",
+    "GLCFoundations.Spaces.Subsets.Resolution.constant",
+    "GLCFoundations.Spaces.Subsets.Resolution.center",
+    "GLCFoundations.Spaces.Subsets.Resolution.deformation",
+    "GLCFoundations.Spaces.Subsets.Resolution.shrinks",
+    "GLCFoundations.Spaces.Subsets.Resolution.origin",
+    "GLCFoundations.Spaces.Subsets.Resolution.original",
+    "GLCFoundations.Spaces.Subsets.Resolution.evaluated",
+    "GLCFoundations.Spaces.Subsets.Resolution.post_eq",
+    "GLCFoundations.Spaces.Subsets.Resolution.fiber_contract",
+    "GLCFoundations.Spaces.Subsets.Resolution.union_colimit",
+    "GLCFoundations.Spaces.Subsets.Resolution.unrestricted",
+    "GLCFoundations.Spaces.Subsets.Resolution.perfect",
+    "GLCFoundations.Spaces.Subsets.Resolution.testAt",
+    "GLCFoundations.Spaces.Subsets.Resolution.label",
+    "GLCFoundations.Spaces.Subsets.Resolution.label_eq",
+    "GLCFoundations.Spaces.Subsets.Resolution.stamp",
+    "GLCFoundations.Spaces.Subsets.Resolution.markRows",
+    "GLCFoundations.Spaces.Subsets.Resolution.marked",
+    "GLCFoundations.Spaces.Subsets.Resolution.flagTarget",
+    "GLCFoundations.Spaces.Subsets.Resolution.flagValue",
+    "GLCFoundations.Spaces.Subsets.Resolution.flat_values",
+    "GLCFoundations.Spaces.Subsets.Resolution.step",
+    "GLCFoundations.Spaces.Subsets.Resolution.detects",
+    "GLCFoundations.Spaces.Subsets.Resolution.rising",
+    "GLCFoundations.Spaces.Subsets.Resolution.still",
+    "GLCFoundations.Spaces.Subsets.Resolution.rises",
+    "GLCFoundations.Spaces.Subsets.Resolution.rests",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rational.paint",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rational.witness",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rational.input",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rational.read",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rational.different",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rational.not_flat",
+    "GLCFoundations.Spaces.Subsets.Resolution.Rational.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
