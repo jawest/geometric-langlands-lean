@@ -654,6 +654,17 @@ import GLCProjectiveRigidLineHorizontal
 import GLCProjectiveRigidLineConstants
 import GLCProjectiveRigidLineClassify
 import GLCProjectiveRigidLineExample
+import GLCProjectiveCubicGauge
+import GLCProjectiveCubicSpace
+import GLCProjectiveCubicOperator
+import GLCProjectiveCubicScale
+import GLCProjectiveCubicHorizontal
+import GLCProjectiveCubicRead
+import GLCProjectiveCubicAutomorphisms
+import GLCProjectiveCubicClassify
+import GLCProjectiveCubicBase
+import GLCProjectiveCubicMixed
+import GLCProjectiveCubicExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -3908,6 +3919,119 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.RigidLine.mixedToUnit
 #print axioms GLC1.ProjectiveLine.RigidLine.mixed_horizontal
 #print axioms GLC1.ProjectiveLine.RigidLine.rational
+#print axioms GLC1.ProjectiveLine.Cubic.near_inverse
+#print axioms GLC1.ProjectiveLine.Cubic.normalized_gauge
+#print axioms GLC1.ProjectiveLine.Cubic.constant_pair
+#print axioms GLC1.ProjectiveLine.Cubic.ambiguity
+#print axioms GLC1.ProjectiveLine.Cubic.signed
+#print axioms GLC1.ProjectiveLine.Cubic.trivial
+#print axioms GLC1.ProjectiveLine.Cubic.res
+#print axioms GLC1.ProjectiveLine.Cubic.flipIso
+#print axioms GLC1.ProjectiveLine.Cubic.reversed
+#print axioms GLC1.ProjectiveLine.Cubic.first_open
+#print axioms GLC1.ProjectiveLine.Cubic.opening
+#print axioms GLC1.ProjectiveLine.Cubic.opening_open
+#print axioms GLC1.ProjectiveLine.Cubic.glue
+#print axioms GLC1.ProjectiveLine.Cubic.space
+#print axioms GLC1.ProjectiveLine.Cubic.chart
+#print axioms GLC1.ProjectiveLine.Cubic.chart_open
+#print axioms GLC1.ProjectiveLine.Cubic.covers
+#print axioms GLC1.ProjectiveLine.Cubic.square
+#print axioms GLC1.ProjectiveLine.Cubic.common
+#print axioms GLC1.ProjectiveLine.Cubic.route
+#print axioms GLC1.ProjectiveLine.Cubic.Weights
+#print axioms GLC1.ProjectiveLine.Cubic.arm
+#print axioms GLC1.ProjectiveLine.Cubic.tip
+#print axioms GLC1.ProjectiveLine.Cubic.boundary
+#print axioms GLC1.ProjectiveLine.Cubic.glued
+#print axioms GLC1.ProjectiveLine.Cubic.toCommon
+#print axioms GLC1.ProjectiveLine.Cubic.chartIso
+#print axioms GLC1.ProjectiveLine.Cubic.readOverlap
+#print axioms GLC1.ProjectiveLine.Cubic.recovery
+#print axioms GLC1.ProjectiveLine.Cubic.line
+#print axioms GLC1.ProjectiveLine.Cubic.form
+#print axioms GLC1.ProjectiveLine.Cubic.potential
+#print axioms GLC1.ProjectiveLine.Cubic.δ
+#print axioms GLC1.ProjectiveLine.Cubic.θ
+#print axioms GLC1.ProjectiveLine.Cubic.logCoeff
+#print axioms GLC1.ProjectiveLine.Cubic.formula
+#print axioms GLC1.ProjectiveLine.Cubic.chartOp
+#print axioms GLC1.ProjectiveLine.Cubic.commonOp
+#print axioms GLC1.ProjectiveLine.Cubic.pieces
+#print axioms GLC1.ProjectiveLine.Cubic.middle
+#print axioms GLC1.ProjectiveLine.Cubic.covariance
+#print axioms GLC1.ProjectiveLine.Cubic.nabla
+#print axioms GLC1.ProjectiveLine.Cubic.leibniz
+#print axioms GLC1.ProjectiveLine.Cubic.Aligned
+#print axioms GLC1.ProjectiveLine.Cubic.backwards
+#print axioms GLC1.ProjectiveLine.Cubic.component
+#print axioms GLC1.ProjectiveLine.Cubic.center
+#print axioms GLC1.ProjectiveLine.Cubic.align
+#print axioms GLC1.ProjectiveLine.Cubic.proj
+#print axioms GLC1.ProjectiveLine.Cubic.cancel_chart
+#print axioms GLC1.ProjectiveLine.Cubic.iso
+#print axioms GLC1.ProjectiveLine.Cubic.iso_chart
+#print axioms GLC1.ProjectiveLine.Cubic.factors
+#print axioms GLC1.ProjectiveLine.Cubic.shared
+#print axioms GLC1.ProjectiveLine.Cubic.matching
+#print axioms GLC1.ProjectiveLine.Cubic.line_square
+#print axioms GLC1.ProjectiveLine.Cubic.form_square
+#print axioms GLC1.ProjectiveLine.Cubic.onLine
+#print axioms GLC1.ProjectiveLine.Cubic.onForms
+#print axioms GLC1.ProjectiveLine.Cubic.exchange
+#print axioms GLC1.ProjectiveLine.Cubic.horizontal
+#print axioms GLC1.ProjectiveLine.Cubic.readIso
+#print axioms GLC1.ProjectiveLine.Cubic.read
+#print axioms GLC1.ProjectiveLine.Cubic.read_eq
+#print axioms GLC1.ProjectiveLine.Cubic.transpose
+#print axioms GLC1.ProjectiveLine.Cubic.read_iff
+#print axioms GLC1.ProjectiveLine.Cubic.read_iso
+#print axioms GLC1.ProjectiveLine.Cubic.read_injective
+#print axioms GLC1.ProjectiveLine.Cubic.pull_scale
+#print axioms GLC1.ProjectiveLine.Cubic.fiber
+#print axioms GLC1.ProjectiveLine.Cubic.near_iff
+#print axioms GLC1.ProjectiveLine.Cubic.Preserves
+#print axioms GLC1.ProjectiveLine.Cubic.preserves_iff
+#print axioms GLC1.ProjectiveLine.Cubic.onEdge
+#print axioms GLC1.ProjectiveLine.Cubic.commute
+#print axioms GLC1.ProjectiveLine.Cubic.detect_center
+#print axioms GLC1.ProjectiveLine.Cubic.agree
+#print axioms GLC1.ProjectiveLine.Cubic.constant_read
+#print axioms GLC1.ProjectiveLine.Cubic.scalar_square
+#print axioms GLC1.ProjectiveLine.Cubic.scalar
+#print axioms GLC1.ProjectiveLine.Cubic.scalar_read
+#print axioms GLC1.ProjectiveLine.Cubic.scalars
+#print axioms GLC1.ProjectiveLine.Cubic.reduction
+#print axioms GLC1.ProjectiveLine.Cubic.read_comp
+#print axioms GLC1.ProjectiveLine.Cubic.scalar_mul
+#print axioms GLC1.ProjectiveLine.Cubic.Horizontal
+#print axioms GLC1.ProjectiveLine.Cubic.scalar_horizontal
+#print axioms GLC1.ProjectiveLine.Cubic.automorphisms
+#print axioms GLC1.ProjectiveLine.Cubic.rigidity
+#print axioms GLC1.ProjectiveLine.Cubic.framed_unique
+#print axioms GLC1.ProjectiveLine.Cubic.Base
+#print axioms GLC1.ProjectiveLine.Cubic.eps
+#print axioms GLC1.ProjectiveLine.Cubic.ideal
+#print axioms GLC1.ProjectiveLine.Cubic.cube
+#print axioms GLC1.ProjectiveLine.Cubic.square_ne
+#print axioms GLC1.ProjectiveLine.Cubic.nil
+#print axioms GLC1.ProjectiveLine.Cubic.reduce
+#print axioms GLC1.ProjectiveLine.Cubic.kernel
+#print axioms GLC1.ProjectiveLine.Cubic.multiplier
+#print axioms GLC1.ProjectiveLine.Cubic.multiplier_val
+#print axioms GLC1.ProjectiveLine.Cubic.at_zero
+#print axioms GLC1.ProjectiveLine.Cubic.reduces
+#print axioms GLC1.ProjectiveLine.Cubic.crossing
+#print axioms GLC1.ProjectiveLine.Cubic.normalized_crossing
+#print axioms GLC1.ProjectiveLine.Cubic.q
+#print axioms GLC1.ProjectiveLine.Cubic.quadratic
+#print axioms GLC1.ProjectiveLine.Cubic.required
+#print axioms GLC1.ProjectiveLine.Cubic.connection
+#print axioms GLC1.ProjectiveLine.Cubic.crossing_ne_one
+#print axioms GLC1.ProjectiveLine.Cubic.cubic
+#print axioms GLC1.ProjectiveLine.Cubic.rationalLine
+#print axioms GLC1.ProjectiveLine.Cubic.rationalForms
+#print axioms GLC1.ProjectiveLine.Cubic.rational
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -18438,6 +18562,44 @@ example : ∃! c : DualForms.target (InfLine.mixed ℚ) ≅ KUniversal.omega ℚ
   RigidLine.mixed_horizontal
 end ProjectiveRigidLineSmoke
 
+noncomputable section ProjectiveCubicSmoke
+open CategoryTheory AlgebraicGeometry Polynomial GLCSchemeModulePullback
+open GLC1.ProjectiveLine
+set_option maxHeartbeats 1400000
+local notation "D₃" => Cubic.Base ℚ
+
+example : Cubic.eps ℚ ^ 3 = 0 ∧ Cubic.eps ℚ ^ 2 ≠ 0 :=
+  ⟨Cubic.cube ℚ, Cubic.square_ne ℚ⟩
+
+example : Cubic.q.coeff 1 = -(Cubic.eps ℚ ^ 2) ∧ Cubic.q.coeff 1 ≠ 0 := Cubic.quadratic
+
+example : NilGauge.Small (Cubic.ideal ℚ) (Cubic.crossing.val - 1) ∧ Cubic.crossing ≠ 1 :=
+  ⟨Cubic.normalized_crossing, Cubic.crossing_ne_one⟩
+
+example : Cubic.Horizontal ℚ Cubic.connection Cubic.trivial Cubic.rationalLine Cubic.rationalForms ∧
+    Cubic.Preserves (Cubic.ideal ℚ) Cubic.rationalLine :=
+  ⟨Cubic.rational.2.2.2.1, Cubic.rational.2.2.2.2.1⟩
+
+example : (pull (Cubic.fiber (Cubic.ideal ℚ))).map
+    (Cubic.readIso Cubic.rationalForms TwoChart.Side.infinity).hom = 𝟙 _ :=
+  Cubic.rational.2.2.2.2.2.1 _
+
+example (t : (LaurentPolynomial D₃)ˣ) (w : D₃[X] × D₃[X])
+    (small : NilGauge.Small (Cubic.ideal ℚ) (t.val - 1)) (h : NilGauge.Compatible t w) :
+    ∃! p : (Cubic.glued (Cubic.line t) ≅ Cubic.glued (Cubic.line 1)) ×
+        (Cubic.glued (Cubic.form t) ≅ Cubic.glued (Cubic.form 1)),
+      Cubic.Horizontal ℚ h Cubic.trivial p.1 p.2 ∧ Cubic.Preserves (Cubic.ideal ℚ) p.1 ∧
+      Cubic.Preserves (Cubic.ideal ℚ) p.2 ∧ Cubic.read p.1 = Cubic.read p.2 ∧
+      NilGauge.origin (Cubic.read p.1 TwoChart.Side.zero) = 1 :=
+  Cubic.cubic ℚ small h
+
+example (f : Cubic.glued (Cubic.line Cubic.crossing) ≅ Cubic.glued (Cubic.line Cubic.crossing)) :
+    Cubic.Preserves (Cubic.ideal ℚ) f ↔ ∃! c : D₃ˣ, c.val - 1 ∈ Cubic.ideal ℚ ∧
+      f = Cubic.scalar (Cubic.line Cubic.crossing) c ∧
+      Cubic.Horizontal ℚ Cubic.connection Cubic.connection f (Cubic.scalar (Cubic.form Cubic.crossing) c) :=
+  Cubic.automorphisms ℚ Cubic.connection _ f
+end ProjectiveCubicSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -30717,6 +30879,119 @@ expected = {
     "GLC1.ProjectiveLine.RigidLine.mixedToUnit",
     "GLC1.ProjectiveLine.RigidLine.mixed_horizontal",
     "GLC1.ProjectiveLine.RigidLine.rational",
+    "GLC1.ProjectiveLine.Cubic.near_inverse",
+    "GLC1.ProjectiveLine.Cubic.normalized_gauge",
+    "GLC1.ProjectiveLine.Cubic.constant_pair",
+    "GLC1.ProjectiveLine.Cubic.ambiguity",
+    "GLC1.ProjectiveLine.Cubic.signed",
+    "GLC1.ProjectiveLine.Cubic.trivial",
+    "GLC1.ProjectiveLine.Cubic.res",
+    "GLC1.ProjectiveLine.Cubic.flipIso",
+    "GLC1.ProjectiveLine.Cubic.reversed",
+    "GLC1.ProjectiveLine.Cubic.first_open",
+    "GLC1.ProjectiveLine.Cubic.opening",
+    "GLC1.ProjectiveLine.Cubic.opening_open",
+    "GLC1.ProjectiveLine.Cubic.glue",
+    "GLC1.ProjectiveLine.Cubic.space",
+    "GLC1.ProjectiveLine.Cubic.chart",
+    "GLC1.ProjectiveLine.Cubic.chart_open",
+    "GLC1.ProjectiveLine.Cubic.covers",
+    "GLC1.ProjectiveLine.Cubic.square",
+    "GLC1.ProjectiveLine.Cubic.common",
+    "GLC1.ProjectiveLine.Cubic.route",
+    "GLC1.ProjectiveLine.Cubic.Weights",
+    "GLC1.ProjectiveLine.Cubic.arm",
+    "GLC1.ProjectiveLine.Cubic.tip",
+    "GLC1.ProjectiveLine.Cubic.boundary",
+    "GLC1.ProjectiveLine.Cubic.glued",
+    "GLC1.ProjectiveLine.Cubic.toCommon",
+    "GLC1.ProjectiveLine.Cubic.chartIso",
+    "GLC1.ProjectiveLine.Cubic.readOverlap",
+    "GLC1.ProjectiveLine.Cubic.recovery",
+    "GLC1.ProjectiveLine.Cubic.line",
+    "GLC1.ProjectiveLine.Cubic.form",
+    "GLC1.ProjectiveLine.Cubic.potential",
+    "GLC1.ProjectiveLine.Cubic.δ",
+    "GLC1.ProjectiveLine.Cubic.θ",
+    "GLC1.ProjectiveLine.Cubic.logCoeff",
+    "GLC1.ProjectiveLine.Cubic.formula",
+    "GLC1.ProjectiveLine.Cubic.chartOp",
+    "GLC1.ProjectiveLine.Cubic.commonOp",
+    "GLC1.ProjectiveLine.Cubic.pieces",
+    "GLC1.ProjectiveLine.Cubic.middle",
+    "GLC1.ProjectiveLine.Cubic.covariance",
+    "GLC1.ProjectiveLine.Cubic.nabla",
+    "GLC1.ProjectiveLine.Cubic.leibniz",
+    "GLC1.ProjectiveLine.Cubic.Aligned",
+    "GLC1.ProjectiveLine.Cubic.backwards",
+    "GLC1.ProjectiveLine.Cubic.component",
+    "GLC1.ProjectiveLine.Cubic.center",
+    "GLC1.ProjectiveLine.Cubic.align",
+    "GLC1.ProjectiveLine.Cubic.proj",
+    "GLC1.ProjectiveLine.Cubic.cancel_chart",
+    "GLC1.ProjectiveLine.Cubic.iso",
+    "GLC1.ProjectiveLine.Cubic.iso_chart",
+    "GLC1.ProjectiveLine.Cubic.factors",
+    "GLC1.ProjectiveLine.Cubic.shared",
+    "GLC1.ProjectiveLine.Cubic.matching",
+    "GLC1.ProjectiveLine.Cubic.line_square",
+    "GLC1.ProjectiveLine.Cubic.form_square",
+    "GLC1.ProjectiveLine.Cubic.onLine",
+    "GLC1.ProjectiveLine.Cubic.onForms",
+    "GLC1.ProjectiveLine.Cubic.exchange",
+    "GLC1.ProjectiveLine.Cubic.horizontal",
+    "GLC1.ProjectiveLine.Cubic.readIso",
+    "GLC1.ProjectiveLine.Cubic.read",
+    "GLC1.ProjectiveLine.Cubic.read_eq",
+    "GLC1.ProjectiveLine.Cubic.transpose",
+    "GLC1.ProjectiveLine.Cubic.read_iff",
+    "GLC1.ProjectiveLine.Cubic.read_iso",
+    "GLC1.ProjectiveLine.Cubic.read_injective",
+    "GLC1.ProjectiveLine.Cubic.pull_scale",
+    "GLC1.ProjectiveLine.Cubic.fiber",
+    "GLC1.ProjectiveLine.Cubic.near_iff",
+    "GLC1.ProjectiveLine.Cubic.Preserves",
+    "GLC1.ProjectiveLine.Cubic.preserves_iff",
+    "GLC1.ProjectiveLine.Cubic.onEdge",
+    "GLC1.ProjectiveLine.Cubic.commute",
+    "GLC1.ProjectiveLine.Cubic.detect_center",
+    "GLC1.ProjectiveLine.Cubic.agree",
+    "GLC1.ProjectiveLine.Cubic.constant_read",
+    "GLC1.ProjectiveLine.Cubic.scalar_square",
+    "GLC1.ProjectiveLine.Cubic.scalar",
+    "GLC1.ProjectiveLine.Cubic.scalar_read",
+    "GLC1.ProjectiveLine.Cubic.scalars",
+    "GLC1.ProjectiveLine.Cubic.reduction",
+    "GLC1.ProjectiveLine.Cubic.read_comp",
+    "GLC1.ProjectiveLine.Cubic.scalar_mul",
+    "GLC1.ProjectiveLine.Cubic.Horizontal",
+    "GLC1.ProjectiveLine.Cubic.scalar_horizontal",
+    "GLC1.ProjectiveLine.Cubic.automorphisms",
+    "GLC1.ProjectiveLine.Cubic.rigidity",
+    "GLC1.ProjectiveLine.Cubic.framed_unique",
+    "GLC1.ProjectiveLine.Cubic.Base",
+    "GLC1.ProjectiveLine.Cubic.eps",
+    "GLC1.ProjectiveLine.Cubic.ideal",
+    "GLC1.ProjectiveLine.Cubic.cube",
+    "GLC1.ProjectiveLine.Cubic.square_ne",
+    "GLC1.ProjectiveLine.Cubic.nil",
+    "GLC1.ProjectiveLine.Cubic.reduce",
+    "GLC1.ProjectiveLine.Cubic.kernel",
+    "GLC1.ProjectiveLine.Cubic.multiplier",
+    "GLC1.ProjectiveLine.Cubic.multiplier_val",
+    "GLC1.ProjectiveLine.Cubic.at_zero",
+    "GLC1.ProjectiveLine.Cubic.reduces",
+    "GLC1.ProjectiveLine.Cubic.crossing",
+    "GLC1.ProjectiveLine.Cubic.normalized_crossing",
+    "GLC1.ProjectiveLine.Cubic.q",
+    "GLC1.ProjectiveLine.Cubic.quadratic",
+    "GLC1.ProjectiveLine.Cubic.required",
+    "GLC1.ProjectiveLine.Cubic.connection",
+    "GLC1.ProjectiveLine.Cubic.crossing_ne_one",
+    "GLC1.ProjectiveLine.Cubic.cubic",
+    "GLC1.ProjectiveLine.Cubic.rationalLine",
+    "GLC1.ProjectiveLine.Cubic.rationalForms",
+    "GLC1.ProjectiveLine.Cubic.rational",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",

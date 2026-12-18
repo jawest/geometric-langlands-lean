@@ -3037,6 +3037,34 @@ origin determines both sheaf isomorphisms uniquely. The
 [origin square and proof](RANK-ONE-REDUCED-FRAMES.md) concern ordinary
 dual numbers.
 
+### Cubic thickening with given chart frames
+
+Take R = k[ε]/(ε³) with its [split augmentation](GLCProjectiveCubicBase.lean).
+On the [glued scheme](GLCProjectiveCubicSpace.lean) over R we use
+e∞ = t e₀, with t reducing to 1, and regular potentials in the frames
+dX and −dY. Their overlap equality is `NilGauge.Compatible` in the
+dlog X frame. The [additive sheaf operator](GLCProjectiveCubicOperator.lean)
+satisfies the chart Leibniz rule on every open. The chart derivations
+differentiate only the polynomial variable.
+
+[Cubic.cubic](GLCProjectiveCubicExample.lean) gives a horizontal
+isomorphism to the unit-transition, zero-potential presentation.
+The line and signed form maps use identical chart multipliers u, v
+with t = u⁻¹v on the overlap. Both maps pull back to the identity
+in the given reduced chart frames. Fixing u(0) = 1 makes this pair
+unique. [All automorphisms of the glued line](GLCProjectiveCubicAutomorphisms.lean)
+are scalar units. The reduction-preserving ones are 1 + (ε),
+act horizontally with the same scalar on forms, and compose by
+[multiplication in R](GLCProjectiveCubicClassify.lean).
+
+Over ℚ the [mixed example](GLCProjectiveCubicMixed.lean) uses
+u(X) = 1 + εX and v(Y) = 1 + εY. The zero-chart potential is
+ε − ε²X, whose linear term survives, and the infinity-chart potential
+has the opposite sign in its own variable. The hypotheses supply
+the chart presentation and compatible regular potentials. Classifying
+all sheaf connections on thickenings or identifying an intrinsic
+cotangent target for this cubic model would require further work.
+
 ### Nilpotent Laurent transitions and the regular connection obstruction
 
 Let I be a nilpotent ideal of any commutative ring R. For a Laurent
