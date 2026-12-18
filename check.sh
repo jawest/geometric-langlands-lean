@@ -200,6 +200,9 @@ import GLCSpectralKoszulTest
 import GLCSpectralShiftAlias
 import GLCSpectralWeightCharacter
 import GLCSpectralWeightDerivedSupport
+import GLCSpectralTelFinal
+import GLCSpectralGammaTriangle
+import GLCSpectralTestStrict
 import GLCAffineCartierSheaf
 import GLCAffineCartierIntersection
 import GLCAffineCartierOpenUnit
@@ -7368,6 +7371,237 @@ set_option warningAsError true
 #print axioms GLCSpectral.Weight.profile_support
 #print axioms GLCSpectral.Weight.profile_off
 #print axioms GLCSpectral.Weight.profile_compact
+#print axioms GLCSpectral.Koszul.Telescope.Stages
+#print axioms GLCSpectral.Koszul.Telescope.each
+#print axioms GLCSpectral.Koszul.Telescope.each_at
+#print axioms GLCSpectral.Koszul.Telescope.each_single
+#print axioms GLCSpectral.Koszul.Telescope.pieces
+#print axioms GLCSpectral.Koszul.Telescope.piece_single
+#print axioms GLCSpectral.Koszul.Telescope.stages
+#print axioms GLCSpectral.Koszul.Telescope.advance
+#print axioms GLCSpectral.Koszul.Telescope.gap
+#print axioms GLCSpectral.Koszul.Telescope.gap_single
+#print axioms GLCSpectral.Koszul.Telescope.gap_zero
+#print axioms GLCSpectral.Koszul.Telescope.gap_succ
+#print axioms GLCSpectral.Koszul.Telescope.gap_injective
+#print axioms GLCSpectral.Koszul.Telescope.gap_degree
+#print axioms GLCSpectral.Koszul.Telescope.gap_reflect
+#print axioms GLCSpectral.Koszul.Telescope.gap_commute
+#print axioms GLCSpectral.Koszul.Telescope.gap_d
+#print axioms GLCSpectral.Koszul.Telescope.relation
+#print axioms GLCSpectral.Koszul.Telescope.cone
+#print axioms GLCSpectral.Koszul.Telescope.tel
+#print axioms GLCSpectral.Koszul.Telescope.tel_d
+#print axioms GLCSpectral.Koszul.Telescope.transition
+#print axioms GLCSpectral.Koszul.Telescope.start
+#print axioms GLCSpectral.Koszul.Telescope.collect_single
+#print axioms GLCSpectral.Koszul.Telescope.collect
+#print axioms GLCSpectral.Koszul.Telescope.relation_exact
+#print axioms GLCSpectral.Koszul.Telescope.projection
+#print axioms GLCSpectral.Koszul.Telescope.projection_qis
+#print axioms GLCSpectral.Koszul.Telescope.Change
+#print axioms GLCSpectral.Koszul.Telescope.leg
+#print axioms GLCSpectral.Koszul.Telescope.assemble
+#print axioms GLCSpectral.Koszul.Telescope.assemble_single
+#print axioms GLCSpectral.Koszul.Telescope.evaluate
+#print axioms GLCSpectral.Koszul.Telescope.eval_single
+#print axioms GLCSpectral.Koszul.Telescope.eval_surjective
+#print axioms GLCSpectral.Koszul.Telescope.period_act
+#print axioms GLCSpectral.Koszul.Telescope.eval_gap
+#print axioms GLCSpectral.Koszul.Telescope.eval_exact
+#print axioms GLCSpectral.Koszul.Telescope.deltaB
+#print axioms GLCSpectral.Koszul.Telescope.deltaL
+#print axioms GLCSpectral.Koszul.Telescope.eval_d
+#print axioms GLCSpectral.Koszul.Telescope.eval_T
+#print axioms GLCSpectral.Koszul.Telescope.localized
+#print axioms GLCSpectral.Koszul.Telescope.stageMap
+#print axioms GLCSpectral.Koszul.Telescope.comparison
+#print axioms GLCSpectral.Koszul.Telescope.comparison_qis
+#print axioms GLCSpectral.Koszul.Telescope.comparison_start
+#print axioms GLCSpectral.Koszul.Telescope.regular
+#print axioms GLCSpectral.Koszul.Telescope.stamp
+#print axioms GLCSpectral.Koszul.Telescope.stamp_single
+#print axioms GLCSpectral.Koszul.Telescope.stamp_zero
+#print axioms GLCSpectral.Koszul.Telescope.stamp_gap
+#print axioms GLCSpectral.Koszul.Telescope.stamp_exact
+#print axioms GLCSpectral.Koszul.Telescope.stamp_period
+#print axioms GLCSpectral.Koszul.Telescope.stamp_degree
+#print axioms GLCSpectral.Koszul.Telescope.stamp_surj
+#print axioms GLCSpectral.Koszul.Telescope.reflect_degree
+#print axioms GLCSpectral.Koszul.Telescope.polynomials
+#print axioms GLCSpectral.Koszul.Telescope.Parts
+#print axioms GLCSpectral.Koszul.Telescope.residue
+#print axioms GLCSpectral.Koszul.Telescope.residue_zero
+#print axioms GLCSpectral.Koszul.Telescope.residue_pow
+#print axioms GLCSpectral.Koszul.Telescope.residue_shift
+#print axioms GLCSpectral.Koszul.Telescope.negative
+#print axioms GLCSpectral.Koszul.Telescope.last_two
+#print axioms GLCSpectral.Koszul.Telescope.torsion
+#print axioms GLCSpectral.Koszul.Telescope.unbounded
+#print axioms GLCSpectral.Koszul.Telescope.principal
+#print axioms GLCSpectral.Koszul.Telescope.desuspend
+#print axioms GLCSpectral.Koszul.Telescope.closed
+#print axioms GLCSpectral.Koszul.Telescope.closed_grade
+#print axioms GLCSpectral.Koszul.Telescope.closed_d
+#print axioms GLCSpectral.Koszul.Telescope.regular_d
+#print axioms GLCSpectral.Koszul.Telescope.fiberMap
+#print axioms GLCSpectral.Koszul.Telescope.fiber_cycle
+#print axioms GLCSpectral.Koszul.Telescope.fiber_qis
+#print axioms GLCSpectral.Koszul.Telescope.pole_class
+#print axioms GLCSpectral.Koszul.Telescope.idempotent
+#print axioms GLCSpectral.Koszul.Telescope.idempotent_tmul
+#print axioms GLCSpectral.Koszul.Telescope.kills_parts
+#print axioms GLCSpectral.Koszul.Telescope.laurent
+#print axioms GLCSpectral.Koszul.Telescope.laurent_action
+#print axioms GLCSpectral.Koszul.Telescope.multiply
+#print axioms GLCSpectral.Koszul.Telescope.multiply_single
+#print axioms GLCSpectral.Koszul.Telescope.multiply_zero
+#print axioms GLCSpectral.Koszul.Telescope.multiply_degree
+#print axioms GLCSpectral.Koszul.Telescope.idempotent_grade
+#print axioms GLCSpectral.Koszul.Telescope.multiply_gap
+#print axioms GLCSpectral.Koszul.Telescope.local_boundary
+#print axioms GLCSpectral.Koszul.Telescope.local_vanishing
+#print axioms GLCSpectral.Koszul.Telescope.morph_ext
+#print axioms GLCSpectral.Koszul.Telescope.ident
+#print axioms GLCSpectral.Koszul.Telescope.thenMap
+#print axioms GLCSpectral.Koszul.Telescope.fiber
+#print axioms GLCSpectral.Koszul.Telescope.fiber_grade
+#print axioms GLCSpectral.Koszul.Telescope.fiber_d
+#print axioms GLCSpectral.Koszul.Telescope.fiber_closed
+#print axioms GLCSpectral.Koszul.Telescope.forgetFiber
+#print axioms GLCSpectral.Koszul.Telescope.enterFiber
+#print axioms GLCSpectral.Koszul.Telescope.fiber_null
+#print axioms GLCSpectral.Koszul.Telescope.Boundaries
+#print axioms GLCSpectral.Koszul.Telescope.forget_qis
+#print axioms GLCSpectral.Koszul.Telescope.power_degree
+#print axioms GLCSpectral.Koszul.Telescope.power_d
+#print axioms GLCSpectral.Koszul.Telescope.power_map
+#print axioms GLCSpectral.Koszul.Telescope.PowerTorsion
+#print axioms GLCSpectral.Koszul.Telescope.powerZ
+#print axioms GLCSpectral.Koszul.Telescope.read_power
+#print axioms GLCSpectral.Koszul.Telescope.power_rep
+#print axioms GLCSpectral.Koszul.Telescope.powerH
+#print axioms GLCSpectral.Koszul.Telescope.powerH_cls
+#print axioms GLCSpectral.Koszul.Telescope.powerH_zero
+#print axioms GLCSpectral.Koszul.Telescope.torsion_iff
+#print axioms GLCSpectral.Koszul.Telescope.unitMap
+#print axioms GLCSpectral.Koszul.Telescope.unit_apply
+#print axioms GLCSpectral.Koszul.Telescope.gamma
+#print axioms GLCSpectral.Koszul.Telescope.local_period
+#print axioms GLCSpectral.Koszul.Telescope.unit_kernel
+#print axioms GLCSpectral.Koszul.Telescope.period_smul
+#print axioms GLCSpectral.Koszul.Telescope.local_injective
+#print axioms GLCSpectral.Koszul.Telescope.cancel_pole
+#print axioms GLCSpectral.Koszul.Telescope.downMap
+#print axioms GLCSpectral.Koszul.Telescope.mapFiber
+#print axioms GLCSpectral.Koszul.Telescope.enter_natural
+#print axioms GLCSpectral.Koszul.Telescope.forget_natural
+#print axioms GLCSpectral.Koszul.Telescope.down_natural
+#print axioms GLCSpectral.Koszul.Telescope.clear_stage
+#print axioms GLCSpectral.Koszul.Telescope.clear
+#print axioms GLCSpectral.Koszul.Telescope.pole_degree
+#print axioms GLCSpectral.Koszul.Telescope.fiber_power
+#print axioms GLCSpectral.Koszul.Telescope.gamma_torsion
+#print axioms GLCSpectral.Koszul.Telescope.gamma_torsion_H
+#print axioms GLCSpectral.Koszul.Telescope.torsion_local
+#print axioms GLCSpectral.Koszul.Telescope.local_H_zero
+#print axioms GLCSpectral.Koszul.Telescope.gamma_of_torsion
+#print axioms GLCSpectral.Koszul.Telescope.polynomialMap
+#print axioms GLCSpectral.Koszul.Telescope.baseMap
+#print axioms GLCSpectral.Koszul.Telescope.base_tmul
+#print axioms GLCSpectral.Koszul.Telescope.base_eval
+#print axioms GLCSpectral.Koszul.Telescope.localMap
+#print axioms GLCSpectral.Koszul.Telescope.unit_natural
+#print axioms GLCSpectral.Koszul.Telescope.gammaMap
+#print axioms GLCSpectral.Koszul.Telescope.triangle_natural
+#print axioms GLCSpectral.Koszul.Telescope.local_id
+#print axioms GLCSpectral.Koszul.Telescope.gamma_id
+#print axioms GLCSpectral.Koszul.Telescope.local_comp
+#print axioms GLCSpectral.Koszul.Telescope.gamma_comp
+#print axioms GLCSpectral.Koszul.Telescope.ambient
+#print axioms GLCSpectral.Koszul.Telescope.tower
+#print axioms GLCSpectral.Koszul.Telescope.invert
+#print axioms GLCSpectral.Koszul.Telescope.eta
+#print axioms GLCSpectral.Koszul.Telescope.supportFiber
+#print axioms GLCSpectral.Koszul.Telescope.counit
+#print axioms GLCSpectral.Koszul.Telescope.canonical_torsion
+#print axioms GLCSpectral.Koszul.Telescope.canonical_vanish
+#print axioms GLCSpectral.Koszul.Telescope.supported_qis
+#print axioms GLCSpectral.Koszul.Telescope.idempotence
+#print axioms GLCSpectral.Koszul.Telescope.localized_fiber_acyclic
+#print axioms GLCSpectral.Koszul.Telescope.localized_fiber_H
+#print axioms GLCSpectral.Koszul.Telescope.invertMap
+#print axioms GLCSpectral.Koszul.Telescope.eta_natural
+#print axioms GLCSpectral.Koszul.Telescope.supportMap
+#print axioms GLCSpectral.Koszul.Telescope.support_natural
+#print axioms GLCSpectral.Koszul.Telescope.collapse_natural
+#print axioms GLCSpectral.Koszul.Telescope.support_id
+#print axioms GLCSpectral.Koszul.Telescope.support_comp
+#print axioms GLCSpectral.Koszul.Telescope.local_zero_d
+#print axioms GLCSpectral.Koszul.Telescope.unit_injective
+#print axioms GLCSpectral.Koszul.Telescope.exact_pole
+#print axioms GLCSpectral.Koszul.Telescope.regular_pole
+#print axioms GLCSpectral.Koszul.Telescope.residueField
+#print axioms GLCSpectral.Koszul.Telescope.field_torsion
+#print axioms GLCSpectral.Koszul.Telescope.field_qis
+#print axioms GLCSpectral.Koszul.Telescope.field_class
+#print axioms GLCSpectral.Koszul.Telescope.exact_at_source
+#print axioms GLCSpectral.Koszul.Telescope.exact_at_fiber
+#print axioms GLCSpectral.Koszul.Telescope.exact_at_shift
+#print axioms GLCSpectral.Koszul.Telescope.onH
+#print axioms GLCSpectral.Koszul.Telescope.exact_onH
+#print axioms GLCSpectral.Koszul.Telescope.localization_exact
+#print axioms GLCSpectral.Koszul.Telescope.support_power
+#print axioms GLCSpectral.Koszul.Telescope.cls_add
+#print axioms GLCSpectral.Koszul.Telescope.cls_smul
+#print axioms GLCSpectral.Koszul.Telescope.read_add
+#print axioms GLCSpectral.Koszul.Telescope.read_smul
+#print axioms GLCSpectral.Koszul.Telescope.powerLinear
+#print axioms GLCSpectral.Koszul.Telescope.periodH
+#print axioms GLCSpectral.Koszul.Telescope.Periodic
+#print axioms GLCSpectral.Koszul.Telescope.power_natural
+#print axioms GLCSpectral.Koszul.Telescope.hom_bijective
+#print axioms GLCSpectral.Koszul.Telescope.periodic_iff_iso
+#print axioms GLCSpectral.Koszul.Telescope.qis_onH
+#print axioms GLCSpectral.Koszul.Telescope.bijective_by_cycles
+#print axioms GLCSpectral.Koszul.Telescope.powers_bijective
+#print axioms GLCSpectral.Koszul.Telescope.period_reflect
+#print axioms GLCSpectral.Koszul.Telescope.periodic_of_strict
+#print axioms GLCSpectral.Koszul.Telescope.invert_periodic
+#print axioms GLCSpectral.Koszul.Telescope.clear_cycle
+#print axioms GLCSpectral.Koszul.Telescope.clear_class
+#print axioms GLCSpectral.Koszul.Telescope.eta_clear
+#print axioms GLCSpectral.Koszul.Telescope.powerH_at_zero
+#print axioms GLCSpectral.Koszul.Telescope.periodic_no_torsion
+#print axioms GLCSpectral.Koszul.Telescope.eta_kernel
+#print axioms GLCSpectral.Koszul.Telescope.counit_iff
+#print axioms GLCSpectral.Koszul.Telescope.counit_iff_torsion
+#print axioms GLCSpectral.Koszul.Telescope.eta_iff_periodic
+#print axioms GLCSpectral.Koszul.Telescope.eta_iff
+#print axioms GLCSpectral.Koszul.Telescope.intersection_iff
+#print axioms GLCSpectral.Koszul.Telescope.intersection_acyclic
+#print axioms GLCSpectral.Koszul.Telescope.periodic_invariant
+#print axioms GLCSpectral.Koszul.Telescope.torsion_invariant
+#print axioms GLCSpectral.Koszul.Telescope.outputs_acyclic
+#print axioms GLCSpectral.Koszul.Telescope.persistent_class
+#print axioms GLCSpectral.Koszul.Telescope.fails_counit
+#print axioms GLCSpectral.Koszul.Telescope.no_division
+#print axioms GLCSpectral.Koszul.Telescope.regular_tests
+#print axioms GLCSpectral.Koszul.Telescope.residue_tests
+#print axioms GLCSpectral.Koszul.Telescope.laurent_periodic
+#print axioms GLCSpectral.Koszul.Telescope.laurent_tests
+#print axioms GLCSpectral.Koszul.Telescope.mixed
+#print axioms GLCSpectral.Koszul.Telescope.mixed_survives
+#print axioms GLCSpectral.Koszul.Telescope.mixed_dies
+#print axioms GLCSpectral.Koszul.Telescope.mixed_tests
+#print axioms GLCSpectral.Koszul.Telescope.eta_kills
+#print axioms GLCSpectral.Koszul.Telescope.eta_not_iso
+#print axioms GLCSpectral.Koszul.Telescope.disk
+#print axioms GLCSpectral.Koszul.Telescope.disk_d
+#print axioms GLCSpectral.Koszul.Telescope.disk_tests
+#print axioms GLCSpectral.Koszul.Telescope.laurentTower
+#print axioms GLCSpectral.Koszul.Telescope.changeScalars
+#print axioms GLCSpectral.Koszul.Telescope.changeTower
 #print axioms GLC1.ProjectiveLine.Equalizer.product_equalizer
 #print axioms GLC1.ProjectiveLine.Equalizer.lift_on_open
 #print axioms GLC1.ProjectiveLine.Charts.first_bijective
@@ -17498,6 +17732,99 @@ example : (localCoaction ℚ).IsLocalization (coactedQis ℚ) := coacted_localiz
 end
 end SpectralCriterionSmoke
 
+namespace SpectralTelescopeSmoke
+open GLCSpectral.Koszul GLCSpectral.Koszul.Telescope LaurentPolynomial
+open scoped Polynomial
+noncomputable section
+
+-- The source differential contributes −t, so the shifted cone entry is +t.
+example : ((tel (model (freeModel ℚ))).δ
+    (0,Finsupp.single 2 (1,0))).2 2 = (0,Polynomial.X) ∧
+    ((tel (model (freeModel ℚ))).δ (0,Finsupp.single 2 (1,0))).2 2 ≠ 0 := by
+  rw [transition]
+  change (-Finsupp.single 2 ((0,-(Polynomial.X * 1)) : ℚ[X] × ℚ[X])) (2:ℕ) = _ ∧
+    (-Finsupp.single 2 ((0,-(Polynomial.X * 1)) : ℚ[X] × ℚ[X])) (2:ℕ) ≠ 0
+  simp
+
+example : QuasiIso (induced (comparison (model (freeModel ℚ)) (pair_action ℚ))) :=
+  comparison_qis _ _
+
+example : QuasiIso (induced (fiberMap ℚ)) ∧
+    (Polynomial.X : ℚ[X]) • residue ℚ (T (-2)) = residue ℚ (T (-1)) ∧
+    residue ℚ (T (-1)) ≠ 0 ∧ (Polynomial.X : ℚ[X]) • residue ℚ (T (-1)) = 0 :=
+  ⟨fiber_qis ℚ,last_two ℚ⟩
+
+example : ∃ z : Z (closed (Telescope.regular ℚ)) (-3),
+    (fiberMap ℚ).f (readZ _ z) = residue ℚ (T (-2)) ∧ cls _ z ≠ 0 :=
+  pole_class ℚ 2 (by decide)
+
+example (a : H (closed (laurent ℚ)) (-3)) : a = 0 := local_vanishing ℚ _ a
+
+end
+end SpectralTelescopeSmoke
+
+namespace SpectralGammaSmoke
+open GLCSpectral.Koszul GLCSpectral.Koszul.Telescope
+open scoped Polynomial
+noncomputable section
+
+private def reduce : Morph (Telescope.regular ℚ) (residueField ℚ) where
+  f := Polynomial.lcoeff ℚ 0
+  degree j p h := by
+    by_cases e : j = 0
+    · simp [residueField,e]
+    · have hp : p.coeff 0 = 0 := (point_degree ℚ _).mp h 0 (by simpa)
+      simp [residueField,e,hp]
+  chain _ := map_zero (Polynomial.lcoeff ℚ 0)
+  linear p := Polynomial.coeff_X_mul_zero p
+
+example : reduce.f 1 = 1 ∧ reduce.f Polynomial.X = 0 ∧
+    thenMap (supportMap reduce) (counit (residueField ℚ)) =
+      thenMap (counit (Telescope.regular ℚ)) reduce :=
+  ⟨by simp [reduce],by simp [reduce],(support_natural reduce).2.1⟩
+
+-- A pole of order two survives one application of t, but dies after two.
+example : ∃ a : H (supportFiber (Telescope.regular ℚ)) (-3),
+    powerH (supportFiber (Telescope.regular ℚ)) 1 a ≠ 0 ∧ powerH (supportFiber (Telescope.regular ℚ)) 2 a = 0 := regular_pole ℚ 1
+
+example : (∃ a : H (residueField ℚ) 0, a ≠ 0 ∧ powerH (residueField ℚ) 1 a = 0) ∧
+    QuasiIso (induced (counit (residueField ℚ))) := ⟨field_class ℚ,field_qis ℚ⟩
+
+example : QuasiIso (induced (counit (supportFiber (Telescope.regular ℚ)))) :=
+  idempotence _
+
+example (a : H (invert (supportFiber (Telescope.regular ℚ))) (-3)) : a = 0 :=
+  localized_fiber_H _ _ a
+
+end
+end SpectralGammaSmoke
+
+namespace SpectralTestsSmoke
+open GLCSpectral.Koszul GLCSpectral.Koszul.Telescope
+noncomputable section
+
+example : ¬ QuasiIso (induced (counit (Telescope.regular ℚ))) ∧
+    ¬ QuasiIso (induced (eta (Telescope.regular ℚ))) := regular_tests ℚ
+
+example : QuasiIso (induced (counit (residueField ℚ))) ∧
+    ¬ QuasiIso (induced (eta (residueField ℚ))) := residue_tests ℚ
+
+example : ¬ QuasiIso (induced (counit (laurent ℚ))) ∧
+    QuasiIso (induced (eta (laurent ℚ))) := laurent_tests ℚ
+
+example : (∃ a : H (mixed ℚ) 0, onH (eta (mixed ℚ)) 0 a ≠ 0) ∧
+    (∃ b : H (mixed ℚ) 0, b ≠ 0 ∧ powerH (mixed ℚ) 1 b = 0 ∧ onH (eta (mixed ℚ)) 0 b = 0) ∧
+    ¬ QuasiIso (induced (counit (mixed ℚ))) ∧ ¬ QuasiIso (induced (eta (mixed ℚ))) :=
+  ⟨mixed_survives ℚ,mixed_dies ℚ,mixed_tests ℚ⟩
+
+example : (complex (disk ℚ)).Acyclic ∧ QuasiIso (induced (eta (disk ℚ))) ∧
+    ¬ IsIso (induced (eta (disk ℚ))) := by
+  obtain ⟨h,g,e⟩ := disk_tests ℚ
+  exact ⟨(intersection_acyclic _).mp ⟨h,g⟩,g,e⟩
+
+end
+end SpectralTestsSmoke
+
 noncomputable section CartierSheafSmoke
 open GLCAffineCartier.Geometry GLCAffineCartier.TwoChart
 open GLCAffineOperator Polynomial GLCAffineTildeHomUnique Opposite
@@ -26775,6 +27102,237 @@ expected = {
     "GLCSpectral.Weight.profile_support",
     "GLCSpectral.Weight.profile_off",
     "GLCSpectral.Weight.profile_compact",
+    "GLCSpectral.Koszul.Telescope.Stages",
+    "GLCSpectral.Koszul.Telescope.each",
+    "GLCSpectral.Koszul.Telescope.each_at",
+    "GLCSpectral.Koszul.Telescope.each_single",
+    "GLCSpectral.Koszul.Telescope.pieces",
+    "GLCSpectral.Koszul.Telescope.piece_single",
+    "GLCSpectral.Koszul.Telescope.stages",
+    "GLCSpectral.Koszul.Telescope.advance",
+    "GLCSpectral.Koszul.Telescope.gap",
+    "GLCSpectral.Koszul.Telescope.gap_single",
+    "GLCSpectral.Koszul.Telescope.gap_zero",
+    "GLCSpectral.Koszul.Telescope.gap_succ",
+    "GLCSpectral.Koszul.Telescope.gap_injective",
+    "GLCSpectral.Koszul.Telescope.gap_degree",
+    "GLCSpectral.Koszul.Telescope.gap_reflect",
+    "GLCSpectral.Koszul.Telescope.gap_commute",
+    "GLCSpectral.Koszul.Telescope.gap_d",
+    "GLCSpectral.Koszul.Telescope.relation",
+    "GLCSpectral.Koszul.Telescope.cone",
+    "GLCSpectral.Koszul.Telescope.tel",
+    "GLCSpectral.Koszul.Telescope.tel_d",
+    "GLCSpectral.Koszul.Telescope.transition",
+    "GLCSpectral.Koszul.Telescope.start",
+    "GLCSpectral.Koszul.Telescope.collect_single",
+    "GLCSpectral.Koszul.Telescope.collect",
+    "GLCSpectral.Koszul.Telescope.relation_exact",
+    "GLCSpectral.Koszul.Telescope.projection",
+    "GLCSpectral.Koszul.Telescope.projection_qis",
+    "GLCSpectral.Koszul.Telescope.Change",
+    "GLCSpectral.Koszul.Telescope.leg",
+    "GLCSpectral.Koszul.Telescope.assemble",
+    "GLCSpectral.Koszul.Telescope.assemble_single",
+    "GLCSpectral.Koszul.Telescope.evaluate",
+    "GLCSpectral.Koszul.Telescope.eval_single",
+    "GLCSpectral.Koszul.Telescope.eval_surjective",
+    "GLCSpectral.Koszul.Telescope.period_act",
+    "GLCSpectral.Koszul.Telescope.eval_gap",
+    "GLCSpectral.Koszul.Telescope.eval_exact",
+    "GLCSpectral.Koszul.Telescope.deltaB",
+    "GLCSpectral.Koszul.Telescope.deltaL",
+    "GLCSpectral.Koszul.Telescope.eval_d",
+    "GLCSpectral.Koszul.Telescope.eval_T",
+    "GLCSpectral.Koszul.Telescope.localized",
+    "GLCSpectral.Koszul.Telescope.stageMap",
+    "GLCSpectral.Koszul.Telescope.comparison",
+    "GLCSpectral.Koszul.Telescope.comparison_qis",
+    "GLCSpectral.Koszul.Telescope.comparison_start",
+    "GLCSpectral.Koszul.Telescope.regular",
+    "GLCSpectral.Koszul.Telescope.stamp",
+    "GLCSpectral.Koszul.Telescope.stamp_single",
+    "GLCSpectral.Koszul.Telescope.stamp_zero",
+    "GLCSpectral.Koszul.Telescope.stamp_gap",
+    "GLCSpectral.Koszul.Telescope.stamp_exact",
+    "GLCSpectral.Koszul.Telescope.stamp_period",
+    "GLCSpectral.Koszul.Telescope.stamp_degree",
+    "GLCSpectral.Koszul.Telescope.stamp_surj",
+    "GLCSpectral.Koszul.Telescope.reflect_degree",
+    "GLCSpectral.Koszul.Telescope.polynomials",
+    "GLCSpectral.Koszul.Telescope.Parts",
+    "GLCSpectral.Koszul.Telescope.residue",
+    "GLCSpectral.Koszul.Telescope.residue_zero",
+    "GLCSpectral.Koszul.Telescope.residue_pow",
+    "GLCSpectral.Koszul.Telescope.residue_shift",
+    "GLCSpectral.Koszul.Telescope.negative",
+    "GLCSpectral.Koszul.Telescope.last_two",
+    "GLCSpectral.Koszul.Telescope.torsion",
+    "GLCSpectral.Koszul.Telescope.unbounded",
+    "GLCSpectral.Koszul.Telescope.principal",
+    "GLCSpectral.Koszul.Telescope.desuspend",
+    "GLCSpectral.Koszul.Telescope.closed",
+    "GLCSpectral.Koszul.Telescope.closed_grade",
+    "GLCSpectral.Koszul.Telescope.closed_d",
+    "GLCSpectral.Koszul.Telescope.regular_d",
+    "GLCSpectral.Koszul.Telescope.fiberMap",
+    "GLCSpectral.Koszul.Telescope.fiber_cycle",
+    "GLCSpectral.Koszul.Telescope.fiber_qis",
+    "GLCSpectral.Koszul.Telescope.pole_class",
+    "GLCSpectral.Koszul.Telescope.idempotent",
+    "GLCSpectral.Koszul.Telescope.idempotent_tmul",
+    "GLCSpectral.Koszul.Telescope.kills_parts",
+    "GLCSpectral.Koszul.Telescope.laurent",
+    "GLCSpectral.Koszul.Telescope.laurent_action",
+    "GLCSpectral.Koszul.Telescope.multiply",
+    "GLCSpectral.Koszul.Telescope.multiply_single",
+    "GLCSpectral.Koszul.Telescope.multiply_zero",
+    "GLCSpectral.Koszul.Telescope.multiply_degree",
+    "GLCSpectral.Koszul.Telescope.idempotent_grade",
+    "GLCSpectral.Koszul.Telescope.multiply_gap",
+    "GLCSpectral.Koszul.Telescope.local_boundary",
+    "GLCSpectral.Koszul.Telescope.local_vanishing",
+    "GLCSpectral.Koszul.Telescope.morph_ext",
+    "GLCSpectral.Koszul.Telescope.ident",
+    "GLCSpectral.Koszul.Telescope.thenMap",
+    "GLCSpectral.Koszul.Telescope.fiber",
+    "GLCSpectral.Koszul.Telescope.fiber_grade",
+    "GLCSpectral.Koszul.Telescope.fiber_d",
+    "GLCSpectral.Koszul.Telescope.fiber_closed",
+    "GLCSpectral.Koszul.Telescope.forgetFiber",
+    "GLCSpectral.Koszul.Telescope.enterFiber",
+    "GLCSpectral.Koszul.Telescope.fiber_null",
+    "GLCSpectral.Koszul.Telescope.Boundaries",
+    "GLCSpectral.Koszul.Telescope.forget_qis",
+    "GLCSpectral.Koszul.Telescope.power_degree",
+    "GLCSpectral.Koszul.Telescope.power_d",
+    "GLCSpectral.Koszul.Telescope.power_map",
+    "GLCSpectral.Koszul.Telescope.PowerTorsion",
+    "GLCSpectral.Koszul.Telescope.powerZ",
+    "GLCSpectral.Koszul.Telescope.read_power",
+    "GLCSpectral.Koszul.Telescope.power_rep",
+    "GLCSpectral.Koszul.Telescope.powerH",
+    "GLCSpectral.Koszul.Telescope.powerH_cls",
+    "GLCSpectral.Koszul.Telescope.powerH_zero",
+    "GLCSpectral.Koszul.Telescope.torsion_iff",
+    "GLCSpectral.Koszul.Telescope.unitMap",
+    "GLCSpectral.Koszul.Telescope.unit_apply",
+    "GLCSpectral.Koszul.Telescope.gamma",
+    "GLCSpectral.Koszul.Telescope.local_period",
+    "GLCSpectral.Koszul.Telescope.unit_kernel",
+    "GLCSpectral.Koszul.Telescope.period_smul",
+    "GLCSpectral.Koszul.Telescope.local_injective",
+    "GLCSpectral.Koszul.Telescope.cancel_pole",
+    "GLCSpectral.Koszul.Telescope.downMap",
+    "GLCSpectral.Koszul.Telescope.mapFiber",
+    "GLCSpectral.Koszul.Telescope.enter_natural",
+    "GLCSpectral.Koszul.Telescope.forget_natural",
+    "GLCSpectral.Koszul.Telescope.down_natural",
+    "GLCSpectral.Koszul.Telescope.clear_stage",
+    "GLCSpectral.Koszul.Telescope.clear",
+    "GLCSpectral.Koszul.Telescope.pole_degree",
+    "GLCSpectral.Koszul.Telescope.fiber_power",
+    "GLCSpectral.Koszul.Telescope.gamma_torsion",
+    "GLCSpectral.Koszul.Telescope.gamma_torsion_H",
+    "GLCSpectral.Koszul.Telescope.torsion_local",
+    "GLCSpectral.Koszul.Telescope.local_H_zero",
+    "GLCSpectral.Koszul.Telescope.gamma_of_torsion",
+    "GLCSpectral.Koszul.Telescope.polynomialMap",
+    "GLCSpectral.Koszul.Telescope.baseMap",
+    "GLCSpectral.Koszul.Telescope.base_tmul",
+    "GLCSpectral.Koszul.Telescope.base_eval",
+    "GLCSpectral.Koszul.Telescope.localMap",
+    "GLCSpectral.Koszul.Telescope.unit_natural",
+    "GLCSpectral.Koszul.Telescope.gammaMap",
+    "GLCSpectral.Koszul.Telescope.triangle_natural",
+    "GLCSpectral.Koszul.Telescope.local_id",
+    "GLCSpectral.Koszul.Telescope.gamma_id",
+    "GLCSpectral.Koszul.Telescope.local_comp",
+    "GLCSpectral.Koszul.Telescope.gamma_comp",
+    "GLCSpectral.Koszul.Telescope.ambient",
+    "GLCSpectral.Koszul.Telescope.tower",
+    "GLCSpectral.Koszul.Telescope.invert",
+    "GLCSpectral.Koszul.Telescope.eta",
+    "GLCSpectral.Koszul.Telescope.supportFiber",
+    "GLCSpectral.Koszul.Telescope.counit",
+    "GLCSpectral.Koszul.Telescope.canonical_torsion",
+    "GLCSpectral.Koszul.Telescope.canonical_vanish",
+    "GLCSpectral.Koszul.Telescope.supported_qis",
+    "GLCSpectral.Koszul.Telescope.idempotence",
+    "GLCSpectral.Koszul.Telescope.localized_fiber_acyclic",
+    "GLCSpectral.Koszul.Telescope.localized_fiber_H",
+    "GLCSpectral.Koszul.Telescope.invertMap",
+    "GLCSpectral.Koszul.Telescope.eta_natural",
+    "GLCSpectral.Koszul.Telescope.supportMap",
+    "GLCSpectral.Koszul.Telescope.support_natural",
+    "GLCSpectral.Koszul.Telescope.collapse_natural",
+    "GLCSpectral.Koszul.Telescope.support_id",
+    "GLCSpectral.Koszul.Telescope.support_comp",
+    "GLCSpectral.Koszul.Telescope.local_zero_d",
+    "GLCSpectral.Koszul.Telescope.unit_injective",
+    "GLCSpectral.Koszul.Telescope.exact_pole",
+    "GLCSpectral.Koszul.Telescope.regular_pole",
+    "GLCSpectral.Koszul.Telescope.residueField",
+    "GLCSpectral.Koszul.Telescope.field_torsion",
+    "GLCSpectral.Koszul.Telescope.field_qis",
+    "GLCSpectral.Koszul.Telescope.field_class",
+    "GLCSpectral.Koszul.Telescope.exact_at_source",
+    "GLCSpectral.Koszul.Telescope.exact_at_fiber",
+    "GLCSpectral.Koszul.Telescope.exact_at_shift",
+    "GLCSpectral.Koszul.Telescope.onH",
+    "GLCSpectral.Koszul.Telescope.exact_onH",
+    "GLCSpectral.Koszul.Telescope.localization_exact",
+    "GLCSpectral.Koszul.Telescope.support_power",
+    "GLCSpectral.Koszul.Telescope.cls_add",
+    "GLCSpectral.Koszul.Telescope.cls_smul",
+    "GLCSpectral.Koszul.Telescope.read_add",
+    "GLCSpectral.Koszul.Telescope.read_smul",
+    "GLCSpectral.Koszul.Telescope.powerLinear",
+    "GLCSpectral.Koszul.Telescope.periodH",
+    "GLCSpectral.Koszul.Telescope.Periodic",
+    "GLCSpectral.Koszul.Telescope.power_natural",
+    "GLCSpectral.Koszul.Telescope.hom_bijective",
+    "GLCSpectral.Koszul.Telescope.periodic_iff_iso",
+    "GLCSpectral.Koszul.Telescope.qis_onH",
+    "GLCSpectral.Koszul.Telescope.bijective_by_cycles",
+    "GLCSpectral.Koszul.Telescope.powers_bijective",
+    "GLCSpectral.Koszul.Telescope.period_reflect",
+    "GLCSpectral.Koszul.Telescope.periodic_of_strict",
+    "GLCSpectral.Koszul.Telescope.invert_periodic",
+    "GLCSpectral.Koszul.Telescope.clear_cycle",
+    "GLCSpectral.Koszul.Telescope.clear_class",
+    "GLCSpectral.Koszul.Telescope.eta_clear",
+    "GLCSpectral.Koszul.Telescope.powerH_at_zero",
+    "GLCSpectral.Koszul.Telescope.periodic_no_torsion",
+    "GLCSpectral.Koszul.Telescope.eta_kernel",
+    "GLCSpectral.Koszul.Telescope.counit_iff",
+    "GLCSpectral.Koszul.Telescope.counit_iff_torsion",
+    "GLCSpectral.Koszul.Telescope.eta_iff_periodic",
+    "GLCSpectral.Koszul.Telescope.eta_iff",
+    "GLCSpectral.Koszul.Telescope.intersection_iff",
+    "GLCSpectral.Koszul.Telescope.intersection_acyclic",
+    "GLCSpectral.Koszul.Telescope.periodic_invariant",
+    "GLCSpectral.Koszul.Telescope.torsion_invariant",
+    "GLCSpectral.Koszul.Telescope.outputs_acyclic",
+    "GLCSpectral.Koszul.Telescope.persistent_class",
+    "GLCSpectral.Koszul.Telescope.fails_counit",
+    "GLCSpectral.Koszul.Telescope.no_division",
+    "GLCSpectral.Koszul.Telescope.regular_tests",
+    "GLCSpectral.Koszul.Telescope.residue_tests",
+    "GLCSpectral.Koszul.Telescope.laurent_periodic",
+    "GLCSpectral.Koszul.Telescope.laurent_tests",
+    "GLCSpectral.Koszul.Telescope.mixed",
+    "GLCSpectral.Koszul.Telescope.mixed_survives",
+    "GLCSpectral.Koszul.Telescope.mixed_dies",
+    "GLCSpectral.Koszul.Telescope.mixed_tests",
+    "GLCSpectral.Koszul.Telescope.eta_kills",
+    "GLCSpectral.Koszul.Telescope.eta_not_iso",
+    "GLCSpectral.Koszul.Telescope.disk",
+    "GLCSpectral.Koszul.Telescope.disk_d",
+    "GLCSpectral.Koszul.Telescope.disk_tests",
+    "GLCSpectral.Koszul.Telescope.laurentTower",
+    "GLCSpectral.Koszul.Telescope.changeScalars",
+    "GLCSpectral.Koszul.Telescope.changeTower",
     "GLCAffineTaylor.scalars",
     "GLCAffineTaylor.scalars_closed",
     "GLCAffineTaylor.operator",

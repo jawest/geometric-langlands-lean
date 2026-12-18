@@ -4397,6 +4397,79 @@ No dependency or toolchain upgrade is required for the former.
    no support, even when they have nonzero differentials. Neither a
    classification of compact exterior modules as perfect nor a comparison
    with compactness in a coherent ∞-category is used.
+
+   **Period telescope.** Write `B = k[t]`, `|t| = 2` and `L = k[t,t⁻¹]`.
+   For a strict polynomial complex with a compatible ambient B-module
+   structure, take the [direct sum of M[2n]](GLCSpectralTelStages.lean)
+   for n ≥ 0. Let S send stage n to stage n+1 by t. The
+   [signed cone](GLCSpectralTelCone.lean) of 1−S has differential
+   `(dy + (1−S)x, −dx)`. The [comparison](GLCSpectralTelComparison.lean)
+   sends stage n of y to `t⁻ⁿ ⊗ yₙ` in L ⊗_B M. Its grading there is the
+   span of such tensors for homogeneous yₙ of degree j+2n in degree j.
+   [Clearing finitely many stages](GLCSpectralTelExact.lean) and the
+   [localization kernel test](GLCSpectralTelTensor.lean) prove a
+   quasi-isomorphism even when t acts with torsion.
+
+   The [closed fiber](GLCSpectralTelFiber.lean) is the cone of the
+   stage-zero map shifted by −1. For the [regular module](GLCSpectralTelRegular.lean)
+   projection to principal parts gives a [quasi-isomorphism to (L/B)[−1]](GLCSpectralTelClosed.lean).
+   The class of t⁻ⁿ survives in degree 1−2n for n > 0. Every
+   [principal part](GLCSpectralTelParts.lean) is killed by some power
+   of t, with no common exponent. The [Laurent tensor](GLCSpectralTelLocal.lean)
+   kills L/B and acts by the canonical isomorphism on L-modules.
+   [Graded idempotence and fiber acyclicity on L](GLCSpectralTelFinal.lean)
+   follow directly. These are affine complex calculations. They give
+   no identification with a Verdier quotient or global singular support.
+
+   **Natural localization triangle.** For a strict graded polynomial
+   complex M over a field, the [canonical B-action](GLCSpectralGammaCanonical.lean)
+   on its ambient vector space is evaluation at the given degree-two
+   operator. Write `U = L ⊗_B M`. The [unit](GLCSpectralGammaUnit.lean)
+   sends x to 1 ⊗ x via the telescope comparison. The [signed fiber](GLCSpectralGammaCone.lean)
+   Γ(M) = Cone(M → U)[−1] has terms Uⁱ⁻¹ × Mⁱ and differential
+   `(y,x) ↦ (−dy − 1 ⊗ x, dx)`.
+   The [tensor maps](GLCSpectralGammaNatural.lean) and [cone squares](GLCSpectralGammaSquare.lean)
+   give a [natural sequence](GLCSpectralGammaFunctor.lean)
+   `M[−1] → U[−1] → Γ(M) → M → U` for all strict morphisms.
+   The maps respect [identity and composition](GLCSpectralGammaLaws.lean).
+   [Cycle computations](GLCSpectralGammaExact.lean) give
+   [exactness on the actual cohomology maps](GLCSpectralGammaTriangle.lean)
+   at each interior term.
+
+   [Clearing homogeneous denominators](GLCSpectralGammaClear.lean) and
+   killing the remaining kernel element proves that each
+   [class in Γ(M)](GLCSpectralGammaTorsion.lean) is killed by a
+   [power of t](GLCSpectralGammaPower.lean).
+   [Localization kills every such complex](GLCSpectralGammaVanish.lean).
+   In particular U applied to Γ(M) is acyclic and the natural projection
+   Γ(Γ(M)) → Γ(M) is a quasi-isomorphism. The
+   [free module](GLCSpectralGammaPoles.lean) gives classes of every
+   exact positive annihilation exponent, so no uniform bound holds.
+   For [B/(t)](GLCSpectralGammaExamples.lean) the projection Γ(M) → M
+   is already a quasi-isomorphism. These statements concern strict
+   complexes and their cohomology. No derived recollement is constructed.
+
+   **Recognizing the two outputs.** For any strict polynomial complex M,
+   the [fiber projection](GLCSpectralTestKernel.lean) Γ(M) → M is a
+   quasi-isomorphism exactly when each cohomology class is killed by
+   some power of t. Exactness identifies these classes with the kernel
+   of localization. The [unit](GLCSpectralTestCriteria.lean) M → L ⊗_B M
+   is a quasi-isomorphism exactly when every
+   [linear period map](GLCSpectralTestPeriod.lean) Hⁱ(M) → Hⁱ⁺²(M)
+   is an isomorphism. For surjectivity, [lift a localized cycle](GLCSpectralTestLift.lean)
+   after multiplying by a power of t. Use [iteration](GLCSpectralTestPowers.lean)
+   to divide its class back in M, then [cancel the same power](GLCSpectralTestDivision.lean)
+   on Laurent cohomology. Both criteria are invariant under
+   quasi-isomorphisms, and their [intersection](GLCSpectralTestIntersection.lean)
+   consists exactly of acyclic complexes.
+
+   Among the [basic examples](GLCSpectralTestExamples.lean), B passes
+   neither test, B/(t) passes only the fiber test and L passes only the
+   localization test. In [L ⊕ B/(t)](GLCSpectralTestSum.lean) one
+   nonzero degree-zero class survives localization while another dies.
+   The [cone of the identity of B/(t)](GLCSpectralTestStrict.lean) passes
+   both tests even though its localization map fails to be a strict
+   isomorphism of complexes.
 4. **Test external code before merging.** DerivedAlgGeo is the first
    candidate for replacing overlapping DG machinery; compare on the same
    complexes and require agreement on identities, composition and signed
