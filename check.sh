@@ -669,6 +669,18 @@ import GLCProjectiveCubicClassify
 import GLCProjectiveCubicBase
 import GLCProjectiveCubicMixed
 import GLCProjectiveCubicExample
+import GLCProjectiveCotangentFraction
+import GLCProjectiveCotangentRelative
+import GLCProjectiveCotangentFactor
+import GLCProjectiveCotangentUnit
+import GLCProjectiveCotangentRead
+import GLCProjectiveCotangentUniversal
+import GLCProjectiveCotangentRepresent
+import GLCProjectiveCotangentLaurent
+import GLCProjectiveCotangentSymbol
+import GLCProjectiveCotangentTensor
+import GLCProjectiveCotangentMaps
+import GLCProjectiveCotangentExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -4036,6 +4048,73 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Cubic.rationalLine
 #print axioms GLC1.ProjectiveLine.Cubic.rationalForms
 #print axioms GLC1.ProjectiveLine.Cubic.rational
+#print axioms GLC1.ProjectiveLine.Cotangent.project
+#print axioms GLC1.ProjectiveLine.Cotangent.split
+#print axioms GLC1.ProjectiveLine.Cotangent.split_id
+#print axioms GLC1.ProjectiveLine.Cotangent.samePoint
+#print axioms GLC1.ProjectiveLine.Cotangent.principal
+#print axioms GLC1.ProjectiveLine.Cotangent.poly
+#print axioms GLC1.ProjectiveLine.Cotangent.fraction
+#print axioms GLC1.ProjectiveLine.Cotangent.atlas
+#print axioms GLC1.ProjectiveLine.Cotangent.ringChart
+#print axioms GLC1.ProjectiveLine.Cotangent.param
+#print axioms GLC1.ProjectiveLine.Cotangent.param_read
+#print axioms GLC1.ProjectiveLine.Cotangent.fractions
+#print axioms GLC1.ProjectiveLine.Cotangent.Relative
+#print axioms GLC1.ProjectiveLine.Cotangent.Free
+#print axioms GLC1.ProjectiveLine.Cotangent.chart_formula
+#print axioms GLC1.ProjectiveLine.Cotangent.local_factor
+#print axioms GLC1.ProjectiveLine.Cotangent.generator
+#print axioms GLC1.ProjectiveLine.Cotangent.glue_unique
+#print axioms GLC1.ProjectiveLine.Cotangent.boundary_one
+#print axioms GLC1.ProjectiveLine.Cotangent.top_pair
+#print axioms GLC1.ProjectiveLine.Cotangent.unitSection
+#print axioms GLC1.ProjectiveLine.Cotangent.unit_read
+#print axioms GLC1.ProjectiveLine.Cotangent.differentiate
+#print axioms GLC1.ProjectiveLine.Cotangent.unit_res
+#print axioms GLC1.ProjectiveLine.Cotangent.diff_res
+#print axioms GLC1.ProjectiveLine.Cotangent.coefficient
+#print axioms GLC1.ProjectiveLine.Cotangent.read_add
+#print axioms GLC1.ProjectiveLine.Cotangent.read_smul
+#print axioms GLC1.ProjectiveLine.Cotangent.read_d
+#print axioms GLC1.ProjectiveLine.Cotangent.read_bijective
+#print axioms GLC1.ProjectiveLine.Cotangent.frame
+#print axioms GLC1.ProjectiveLine.Cotangent.chart_D
+#print axioms GLC1.ProjectiveLine.Cotangent.diff_num
+#print axioms GLC1.ProjectiveLine.Cotangent.signedD
+#print axioms GLC1.ProjectiveLine.Cotangent.frame_unit
+#print axioms GLC1.ProjectiveLine.Cotangent.signed_free
+#print axioms GLC1.ProjectiveLine.Cotangent.universal
+#print axioms GLC1.ProjectiveLine.Cotangent.factor
+#print axioms GLC1.ProjectiveLine.Cotangent.factor_app
+#print axioms GLC1.ProjectiveLine.Cotangent.natural
+#print axioms GLC1.ProjectiveLine.Cotangent.factor_id
+#print axioms GLC1.ProjectiveLine.Cotangent.dxFrame
+#print axioms GLC1.ProjectiveLine.Cotangent.dxFrame_dx
+#print axioms GLC1.ProjectiveLine.Cotangent.logFrame
+#print axioms GLC1.ProjectiveLine.Cotangent.log_D
+#print axioms GLC1.ProjectiveLine.Cotangent.dlog
+#print axioms GLC1.ProjectiveLine.Cotangent.overlap
+#print axioms GLC1.ProjectiveLine.Cotangent.act
+#print axioms GLC1.ProjectiveLine.Cotangent.symbol
+#print axioms GLC1.ProjectiveLine.Cotangent.readEquiv
+#print axioms GLC1.ProjectiveLine.Cotangent.local_pair
+#print axioms GLC1.ProjectiveLine.Cotangent.Law
+#print axioms GLC1.ProjectiveLine.Cotangent.Connection
+#print axioms GLC1.ProjectiveLine.Cotangent.act_res
+#print axioms GLC1.ProjectiveLine.Cotangent.symbol_res
+#print axioms GLC1.ProjectiveLine.Cotangent.signed_connection
+#print axioms GLC1.ProjectiveLine.Cotangent.tensor_square
+#print axioms GLC1.ProjectiveLine.Cotangent.tensor_unique
+#print axioms GLC1.ProjectiveLine.Cotangent.pairing
+#print axioms GLC1.ProjectiveLine.Cotangent.tensorMap
+#print axioms GLC1.ProjectiveLine.Cotangent.horizontal_iff
+#print axioms GLC1.ProjectiveLine.Cotangent.originChart
+#print axioms GLC1.ProjectiveLine.Cotangent.fromChart
+#print axioms GLC1.ProjectiveLine.Cotangent.d_eps
+#print axioms GLC1.ProjectiveLine.Cotangent.quadratic
+#print axioms GLC1.ProjectiveLine.Cotangent.nonzero
+#print axioms GLC1.ProjectiveLine.Cotangent.rational
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -19032,6 +19111,47 @@ example (f : Cubic.glued (Cubic.line Cubic.crossing) ≅ Cubic.glued (Cubic.line
   Cubic.automorphisms ℚ Cubic.connection _ f
 end ProjectiveCubicSmoke
 
+noncomputable section ProjectiveCotangentSmoke
+open CategoryTheory Opposite AlgebraicGeometry Polynomial KaehlerDifferential
+open GLC1.ProjectiveLine
+set_option maxHeartbeats 1400000
+local notation "D₃" => Cubic.Base ℚ
+local notation "L₃" => LaurentPolynomial (Cubic.Base ℚ)
+local notation "Ω₃" => Cubic.glued (Cubic.form (1 : L₃ˣ))
+
+example {N : (Cubic.space D₃).Modules} (d : Cotangent.Relative ℚ N) :
+    ∃! f : Ω₃ ⟶ N, ∀ U a, f.val.app (op U) ((Cotangent.signedD ℚ).app U a) = d.app U a :=
+  Cotangent.universal ℚ d
+
+example (M N : (Cubic.space D₃).Modules) (f : M ⟶ N)
+    (d : Cotangent.Relative ℚ M) (e : Cotangent.Relative ℚ N) :
+    Cotangent.factor e = Cotangent.factor d ≫ f ↔
+      ∀ U a, e.app U a = f.val.app (Opposite.op U) (d.app U a) :=
+  Cotangent.natural d e f
+
+example : Cotangent.logFrame ℚ
+    ((LaurentPolynomial.T (-1) : L₃) • D D₃ L₃ (LaurentPolynomial.T 1)) = 1 :=
+  Cotangent.dlog ℚ
+
+example (p : D₃[X]) : Cotangent.logFrame ℚ (D D₃ L₃ (Cubic.res D₃ TwoChart.Side.infinity p)) =
+    (Cubic.form (1 : L₃ˣ) TwoChart.Side.infinity).val *
+      Cubic.res D₃ TwoChart.Side.infinity (Cotangent.frame ℚ TwoChart.Side.infinity (D D₃ D₃[X] p)) :=
+  Cotangent.overlap ℚ _ p
+
+example : (Cotangent.signedD ℚ).app (Cotangent.originChart ℚ)
+    (Cotangent.fromChart ℚ (C (Cubic.eps ℚ))) = 0 := Cotangent.d_eps ℚ
+
+example : (Cotangent.signedD ℚ).app (Cotangent.originChart ℚ)
+    (Cotangent.fromChart ℚ (C (Cubic.eps ℚ ^ 2) * X)) ≠ 0 := Cotangent.nonzero ℚ
+
+example : Cotangent.Connection (Cotangent.signedD ℚ) (Cubic.nabla ℚ Cubic.connection) :=
+  Cotangent.signed_connection Cubic.connection
+
+example : Cubic.rationalForms.hom =
+    Cotangent.tensorMap Cubic.connection Cubic.trivial Cubic.rationalLine.hom :=
+  Cotangent.rational.2.2
+end ProjectiveCotangentSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -31678,6 +31798,73 @@ expected = {
     "GLC1.ProjectiveLine.Cubic.rationalLine",
     "GLC1.ProjectiveLine.Cubic.rationalForms",
     "GLC1.ProjectiveLine.Cubic.rational",
+    "GLC1.ProjectiveLine.Cotangent.project",
+    "GLC1.ProjectiveLine.Cotangent.split",
+    "GLC1.ProjectiveLine.Cotangent.split_id",
+    "GLC1.ProjectiveLine.Cotangent.samePoint",
+    "GLC1.ProjectiveLine.Cotangent.principal",
+    "GLC1.ProjectiveLine.Cotangent.poly",
+    "GLC1.ProjectiveLine.Cotangent.fraction",
+    "GLC1.ProjectiveLine.Cotangent.atlas",
+    "GLC1.ProjectiveLine.Cotangent.ringChart",
+    "GLC1.ProjectiveLine.Cotangent.param",
+    "GLC1.ProjectiveLine.Cotangent.param_read",
+    "GLC1.ProjectiveLine.Cotangent.fractions",
+    "GLC1.ProjectiveLine.Cotangent.Relative",
+    "GLC1.ProjectiveLine.Cotangent.Free",
+    "GLC1.ProjectiveLine.Cotangent.chart_formula",
+    "GLC1.ProjectiveLine.Cotangent.local_factor",
+    "GLC1.ProjectiveLine.Cotangent.generator",
+    "GLC1.ProjectiveLine.Cotangent.glue_unique",
+    "GLC1.ProjectiveLine.Cotangent.boundary_one",
+    "GLC1.ProjectiveLine.Cotangent.top_pair",
+    "GLC1.ProjectiveLine.Cotangent.unitSection",
+    "GLC1.ProjectiveLine.Cotangent.unit_read",
+    "GLC1.ProjectiveLine.Cotangent.differentiate",
+    "GLC1.ProjectiveLine.Cotangent.unit_res",
+    "GLC1.ProjectiveLine.Cotangent.diff_res",
+    "GLC1.ProjectiveLine.Cotangent.coefficient",
+    "GLC1.ProjectiveLine.Cotangent.read_add",
+    "GLC1.ProjectiveLine.Cotangent.read_smul",
+    "GLC1.ProjectiveLine.Cotangent.read_d",
+    "GLC1.ProjectiveLine.Cotangent.read_bijective",
+    "GLC1.ProjectiveLine.Cotangent.frame",
+    "GLC1.ProjectiveLine.Cotangent.chart_D",
+    "GLC1.ProjectiveLine.Cotangent.diff_num",
+    "GLC1.ProjectiveLine.Cotangent.signedD",
+    "GLC1.ProjectiveLine.Cotangent.frame_unit",
+    "GLC1.ProjectiveLine.Cotangent.signed_free",
+    "GLC1.ProjectiveLine.Cotangent.universal",
+    "GLC1.ProjectiveLine.Cotangent.factor",
+    "GLC1.ProjectiveLine.Cotangent.factor_app",
+    "GLC1.ProjectiveLine.Cotangent.natural",
+    "GLC1.ProjectiveLine.Cotangent.factor_id",
+    "GLC1.ProjectiveLine.Cotangent.dxFrame",
+    "GLC1.ProjectiveLine.Cotangent.dxFrame_dx",
+    "GLC1.ProjectiveLine.Cotangent.logFrame",
+    "GLC1.ProjectiveLine.Cotangent.log_D",
+    "GLC1.ProjectiveLine.Cotangent.dlog",
+    "GLC1.ProjectiveLine.Cotangent.overlap",
+    "GLC1.ProjectiveLine.Cotangent.act",
+    "GLC1.ProjectiveLine.Cotangent.symbol",
+    "GLC1.ProjectiveLine.Cotangent.readEquiv",
+    "GLC1.ProjectiveLine.Cotangent.local_pair",
+    "GLC1.ProjectiveLine.Cotangent.Law",
+    "GLC1.ProjectiveLine.Cotangent.Connection",
+    "GLC1.ProjectiveLine.Cotangent.act_res",
+    "GLC1.ProjectiveLine.Cotangent.symbol_res",
+    "GLC1.ProjectiveLine.Cotangent.signed_connection",
+    "GLC1.ProjectiveLine.Cotangent.tensor_square",
+    "GLC1.ProjectiveLine.Cotangent.tensor_unique",
+    "GLC1.ProjectiveLine.Cotangent.pairing",
+    "GLC1.ProjectiveLine.Cotangent.tensorMap",
+    "GLC1.ProjectiveLine.Cotangent.horizontal_iff",
+    "GLC1.ProjectiveLine.Cotangent.originChart",
+    "GLC1.ProjectiveLine.Cotangent.fromChart",
+    "GLC1.ProjectiveLine.Cotangent.d_eps",
+    "GLC1.ProjectiveLine.Cotangent.quadratic",
+    "GLC1.ProjectiveLine.Cotangent.nonzero",
+    "GLC1.ProjectiveLine.Cotangent.rational",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",

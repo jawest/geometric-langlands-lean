@@ -3082,9 +3082,30 @@ Over ℚ the [mixed example](GLCProjectiveCubicMixed.lean) uses
 u(X) = 1 + εX and v(Y) = 1 + εY. The zero-chart potential is
 ε − ε²X, whose linear term survives, and the infinity-chart potential
 has the opposite sign in its own variable. The hypotheses supply
-the chart presentation and compatible regular potentials. Classifying
-all sheaf connections on thickenings or identifying an intrinsic
-cotangent target for this cubic model would require further work.
+the chart presentation and compatible regular potentials.
+
+### Relative differentials of the cubic two-chart scheme
+
+The [signed forms sheaf](GLCProjectiveCotangentUniversal.lean)
+with unit line transition represents derivations relative to R.
+Here a [relative derivation](GLCProjectiveCotangentRelative.lean)
+is an additive operation on every open, compatible with restrictions,
+satisfying Leibniz and killing the images of the cubic base on each
+chart subopen. Its target may be any module sheaf on this scheme.
+Reduction preserves the chart topology. This gives
+[fractions](GLCProjectiveCotangentFraction.lean) over the thickened
+rings, so the polynomial Kähler universal maps uniquely extend and
+[glue](GLCProjectiveCotangentFactor.lean). In the
+[Laurent frame](GLCProjectiveCotangentLaurent.lean) dlog X, the two
+chart frames dX and −dY have coefficients X and X⁻¹.
+
+The original signed operator for each presented line satisfies Leibniz
+for the [sheaf tensor product](GLCProjectiveCotangentTensor.lean)
+with this representing object. Any intertwining square forces its
+target map to be the [induced tensor map](GLCProjectiveCotangentMaps.lean).
+The [rational test](GLCProjectiveCotangentExample.lean) checks the
+mixed gauge and detects d(ε²X) = ε² dX ≠ 0 while dε = 0. Recovery of
+arbitrary line connections from such chart presentations remains open.
 
 ### Nilpotent Laurent transitions and the regular connection obstruction
 
