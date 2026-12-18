@@ -1520,6 +1520,44 @@ DG or geometric hypotheses of either part.
    These results concern the full poset of finite subcomplexes of X.
    Arbitrary filtered compactness and stable Ind-completion remain open.
 
+   **Strict diagrams over small filtered categories.** For a functor D
+   to field complexes, let L be its ordinary colimit. No transition
+   needs to be injective. Parallel arrows are allowed.
+
+   * [Cycles](GLCFilteredCycles.lean) and [boundaries](GLCFilteredBoundary.lean)
+     have stage representatives. Two representatives become equal at
+     a common stage if they agree in L. A cycle bounding in L already
+     bounds after one transition. The original legs give the
+     [colimit of cohomology](GLCFilteredClasses.lean) in every degree.
+   * For a perfect A, the [normalized mapping homology comparison](GLCFilteredMapping.lean)
+     identifies the ordinary colimit of Hₙ Map(A,Dᵢ) with Hₙ Map(A,L),
+     naturally in A. The proof represents all the shifted basis values
+     at one stage and [equalizes the whole tuple](GLCFilteredTuple.lean)
+     using the same pair of arrows. The [canonical comparison](GLCFilteredNormalized.lean)
+     from the ordinary simplicial-module colimit to Map(A,L) becomes
+     a quasi-isomorphism on normalization.
+   * If the category has countably many arrows, the [strict cocone](GLCFilteredCanonical.lean)
+     is [initial in the full coherent cocone category](GLCFilteredCountable.lean).
+     An increasing sequence of subcomplexes exhausts the indexing nerve.
+     Each uses finitely many objects and arrows, which admit a
+     [simultaneous cone](GLCFilteredWindow.lean). Every cohomology class
+     of the [telescope of the restricted apexes](GLCFilteredTower.lean)
+     comes from one such restriction. A triangle in its cocone category
+     then factors the class through an original leg.
+   * For any small filtered category the [comparison](GLCFilteredCoverage.lean)
+     from a coherent colimit to L is split surjective on cohomology.
+     The outstanding condition for initiality is [equivalent to finite
+     support](GLCFilteredSupport.lean) of each coherent apex class in a
+     restriction to finitely many indexing objects and arrows. Such
+     restrictions can still have simplices in every dimension.
+   * In the [rational parallel-arrow test](GLCFilteredTest.lean) the
+     identity and a rank-two projection act differently on the third
+     coordinate. Postcomposition by the projection equalizes the arrows.
+     The third coordinate dies in the colimit and the first survives.
+
+   The normalized comparison alone does not establish a colimit in
+   Kan spaces. General filtered compactness and stable Ind remain open.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate

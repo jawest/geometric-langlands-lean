@@ -125,6 +125,7 @@ import GLCDirectTest
 import GLCDiscardTest
 import GLCSubstageTest
 import GLCEnvelopeTest
+import GLCFilteredTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -15436,6 +15437,144 @@ set_option warningAsError true
 #print axioms GLCFoundations.FiniteSubcomplex.Envelope.Test.D
 #print axioms GLCFoundations.FiniteSubcomplex.Envelope.Test.closure
 #print axioms GLCFoundations.FiniteSubcomplex.Envelope.Test.regression
+#print axioms GLCFoundations.FilteredField.erase
+#print axioms GLCFoundations.FilteredField.level
+#print axioms GLCFoundations.FilteredField.cycle
+#print axioms GLCFoundations.FilteredField.cycle_meet
+#print axioms GLCFoundations.FilteredField.boundary
+#print axioms GLCFoundations.FilteredField.boundary_apply
+#print axioms GLCFoundations.FilteredField.primitive
+#print axioms GLCFoundations.FilteredField.eventual_boundary
+#print axioms GLCFoundations.FilteredField.boundary_meet
+#print axioms GLCFoundations.FilteredField.H
+#print axioms GLCFoundations.FilteredField.point
+#print axioms GLCFoundations.FilteredField.leg
+#print axioms GLCFoundations.FilteredField.classes
+#print axioms GLCFoundations.FilteredField.represent
+#print axioms GLCFoundations.FilteredField.meet
+#print axioms GLCFoundations.FilteredField.same
+#print axioms GLCFoundations.FilteredField.dies
+#print axioms GLCFoundations.FilteredField.finite_vectors
+#print axioms GLCFoundations.FilteredField.tuple
+#print axioms GLCFoundations.FilteredField.reduced
+#print axioms GLCFoundations.FilteredField.component
+#print axioms GLCFoundations.FilteredField.code
+#print axioms GLCFoundations.FilteredField.code_map
+#print axioms GLCFoundations.FilteredField.code_injective
+#print axioms GLCFoundations.FilteredField.realize
+#print axioms GLCFoundations.FilteredField.code_surjective
+#print axioms GLCFoundations.FilteredField.code_post
+#print axioms GLCFoundations.FilteredField.tuple_lift
+#print axioms GLCFoundations.FilteredField.tuple_meet
+#print axioms GLCFoundations.FilteredField.read
+#print axioms GLCFoundations.FilteredField.read_eq
+#print axioms GLCFoundations.FilteredField.read_push
+#print axioms GLCFoundations.FilteredField.mapping_lift
+#print axioms GLCFoundations.FilteredField.mapping_meet
+#print axioms GLCFoundations.FilteredField.diagram
+#print axioms GLCFoundations.FilteredField.cone
+#print axioms GLCFoundations.FilteredField.mapping_colimit
+#print axioms GLCFoundations.FilteredField.comparison
+#print axioms GLCFoundations.FilteredField.on_leg
+#print axioms GLCFoundations.FilteredField.natural
+#print axioms GLCFoundations.FilteredField.cyclesColimit
+#print axioms GLCFoundations.FilteredField.hom
+#print axioms GLCFoundations.FilteredField.fromCycles
+#print axioms GLCFoundations.FilteredField.descendCycles
+#print axioms GLCFoundations.FilteredField.desc_fac
+#print axioms GLCFoundations.FilteredField.boundaries
+#print axioms GLCFoundations.FilteredField.descend
+#print axioms GLCFoundations.FilteredField.desc_pi
+#print axioms GLCFoundations.FilteredField.desc_on
+#print axioms GLCFoundations.FilteredField.homologyColimit
+#print axioms GLCFoundations.FilteredField.maps
+#print axioms GLCFoundations.FilteredField.spaces
+#print axioms GLCFoundations.FilteredField.effect
+#print axioms GLCFoundations.FilteredField.normalizedCone
+#print axioms GLCFoundations.FilteredField.normalizedColimit
+#print axioms GLCFoundations.FilteredField.comparisonMap
+#print axioms GLCFoundations.FilteredField.effect_leg
+#print axioms GLCFoundations.FilteredField.normalizedIso
+#print axioms GLCFoundations.FilteredField.normalized_hom
+#print axioms GLCFoundations.FilteredField.normalized_quasiIso
+#print axioms GLCFoundations.FilteredField.Patch
+#print axioms GLCFoundations.FilteredField.Patch.node
+#print axioms GLCFoundations.FilteredField.Patch.old
+#print axioms GLCFoundations.FilteredField.Patch.last
+#print axioms GLCFoundations.FilteredField.Patch.extend
+#print axioms GLCFoundations.FilteredField.Patch.word
+#print axioms GLCFoundations.FilteredField.Patch.pull
+#print axioms GLCFoundations.FilteredField.Patch.first
+#print axioms GLCFoundations.FilteredField.Patch.tip_eq
+#print axioms GLCFoundations.FilteredField.Patch.last_val
+#print axioms GLCFoundations.FilteredField.Patch.old_val
+#print axioms GLCFoundations.FilteredField.Patch.pull_obj
+#print axioms GLCFoundations.FilteredField.Patch.pull_word
+#print axioms GLCFoundations.FilteredField.EndCap
+#print axioms GLCFoundations.FilteredField.EndCap.baseCone
+#print axioms GLCFoundations.FilteredField.EndCap.reach
+#print axioms GLCFoundations.FilteredField.EndCap.reach_start
+#print axioms GLCFoundations.FilteredField.EndCap.reach_end
+#print axioms GLCFoundations.FilteredField.shape
+#print axioms GLCFoundations.FilteredField.vertex
+#print axioms GLCFoundations.FilteredField.interval
+#print axioms GLCFoundations.FilteredField.strict_map
+#print axioms GLCFoundations.FilteredField.nerveDiagram
+#print axioms GLCFoundations.FilteredField.patch
+#print axioms GLCFoundations.FilteredField.augment
+#print axioms GLCFoundations.FilteredField.canonical
+#print axioms GLCFoundations.FilteredField.legs
+#print axioms GLCFoundations.FilteredField.full
+#print axioms GLCFoundations.FilteredField.apex
+#print axioms GLCFoundations.FilteredField.Comparison
+#print axioms GLCFoundations.FilteredField.exists_comparison
+#print axioms GLCFoundations.FilteredField.Comparison.factors
+#print axioms GLCFoundations.FilteredField.Comparison.legMap
+#print axioms GLCFoundations.FilteredField.Comparison.leg_to_map
+#print axioms GLCFoundations.FilteredField.Comparison.leg_triangle
+#print axioms GLCFoundations.FilteredField.Comparison.Covered
+#print axioms GLCFoundations.FilteredField.Comparison.fromLegs
+#print axioms GLCFoundations.FilteredField.Comparison.sectionMap
+#print axioms GLCFoundations.FilteredField.Comparison.section_leg
+#print axioms GLCFoundations.FilteredField.Comparison.section_map
+#print axioms GLCFoundations.FilteredField.Comparison.onto
+#print axioms GLCFoundations.FilteredField.Comparison.detect
+#print axioms GLCFoundations.FilteredField.Comparison.iff_covered
+#print axioms GLCFoundations.FilteredField.Ar
+#print axioms GLCFoundations.FilteredField.label
+#print axioms GLCFoundations.FilteredField.to_common
+#print axioms GLCFoundations.FilteredField.window
+#print axioms GLCFoundations.FilteredField.window_cap
+#print axioms GLCFoundations.FilteredField.box
+#print axioms GLCFoundations.FilteredField.mem_box
+#print axioms GLCFoundations.FilteredField.windows
+#print axioms GLCFoundations.FilteredField.piece
+#print axioms GLCFoundations.FilteredField.telescope_lift
+#print axioms GLCFoundations.FilteredField.through
+#print axioms GLCFoundations.FilteredField.beam
+#print axioms GLCFoundations.FilteredField.starts
+#print axioms GLCFoundations.FilteredField.arrives
+#print axioms GLCFoundations.FilteredField.covered_from_tower
+#print axioms GLCFoundations.FilteredField.coherent_of_tower
+#print axioms GLCFoundations.FilteredField.coherent
+#print axioms GLCFoundations.FilteredField.Comparison.partialDiagram
+#print axioms GLCFoundations.FilteredField.Comparison.carried
+#print axioms GLCFoundations.FilteredField.Comparison.WindowSupport
+#print axioms GLCFoundations.FilteredField.Comparison.carried_of_leg
+#print axioms GLCFoundations.FilteredField.Comparison.iff_windowSupport
+#print axioms GLCFoundations.FilteredField.Test.filtered
+#print axioms GLCFoundations.FilteredField.Test.countable
+#print axioms GLCFoundations.FilteredField.Test.P
+#print axioms GLCFoundations.FilteredField.Test.c
+#print axioms GLCFoundations.FilteredField.Test.lost
+#print axioms GLCFoundations.FilteredField.Test.kept
+#print axioms GLCFoundations.FilteredField.Test.send
+#print axioms GLCFoundations.FilteredField.Test.effect
+#print axioms GLCFoundations.FilteredField.Test.nonzero
+#print axioms GLCFoundations.FilteredField.Test.different
+#print axioms GLCFoundations.FilteredField.Test.killed
+#print axioms GLCFoundations.FilteredField.Test.survives
+#print axioms GLCFoundations.FilteredField.Test.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -25695,6 +25834,40 @@ example : FiniteSubcomplex.Rational.early < Envelope.Test.closure ∧
       (Envelope.Test.D.d (-2) (-1)).hom v = FiniteSubcomplex.Rational.q :=
   ⟨Envelope.Test.regression.2.2.1,Envelope.Test.regression.2.2.2.2.2⟩
 end EnvelopeSmoke
+
+noncomputable section FilteredSmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FilteredField
+open Simplicial Opposite HomologicalComplex CategoryTheory.Limits
+universe uFlt
+variable {k : Type uFlt} [Field k] {J : Type uFlt} [SmallCategory J] [IsFiltered J]
+variable (D : J ⥤ FieldStages.Weights.Ch k) {A : FieldStages.Weights.Ch k}
+example (n : ℤ) (z : (point D).cycles n) :
+    ∃ i, ∃ y : (D.obj i).cycles n, (cyclesMap (leg D i) n).hom y = z :=
+  cycle (colimit.isColimit D) n z
+example (n : ℤ) (i : J) (x : (D.obj i).cycles n) :
+    boundary (point D) n ((cyclesMap (leg D i) n).hom x) ↔
+    ∃ l, ∃ f : i ⟶ l, boundary (D.obj l) n ((cyclesMap (D.map f) n).hom x) :=
+  eventual_boundary (colimit.isColimit D) n (i := i) x
+example (n : ℤ) (i : J) (x y : (D.obj i).homology n) :
+    (homologyMap (leg D i) n).hom x = (homologyMap (leg D i) n).hom y ↔
+    ∃ l, ∃ f : i ⟶ l, (homologyMap (D.map f) n).hom x = (homologyMap (D.map f) n).hom y :=
+  FilteredField.same D n (i := i) x y
+example (n : ℕ) (a : PerfectNerve.Good A) :
+    colimit (FilteredField.diagram D n A) ≅ mappingHomology k n A (point D) :=
+  FilteredField.comparison D n a
+example (a : PerfectNerve.Good A) :
+    QuasiIso (Abelian.DoldKan.N.map (comparisonMap D A)) :=
+  normalized_quasiIso D a
+example (c : FilteredField.Comparison D) :
+    IsColimitVertex (nerveDiagram D) (canonical D) ↔ c.WindowSupport :=
+  c.iff_windowSupport
+example [Countable (Ar J)] : IsColimitVertex (nerveDiagram D) (canonical D) :=
+  coherent D
+example : Test.send.hom Test.lost = 0 ∧ Test.send.hom Test.kept ≠ 0 ∧
+    IsColimitVertex (nerveDiagram Test.P) (canonical Test.P) :=
+  Test.regression.2.2.2
+end FilteredSmoke
 
 noncomputable section TransferSmoke
 open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
@@ -40548,6 +40721,144 @@ expected = {
     "GLCFoundations.FiniteSubcomplex.Envelope.Test.D",
     "GLCFoundations.FiniteSubcomplex.Envelope.Test.closure",
     "GLCFoundations.FiniteSubcomplex.Envelope.Test.regression",
+    "GLCFoundations.FilteredField.erase",
+    "GLCFoundations.FilteredField.level",
+    "GLCFoundations.FilteredField.cycle",
+    "GLCFoundations.FilteredField.cycle_meet",
+    "GLCFoundations.FilteredField.boundary",
+    "GLCFoundations.FilteredField.boundary_apply",
+    "GLCFoundations.FilteredField.primitive",
+    "GLCFoundations.FilteredField.eventual_boundary",
+    "GLCFoundations.FilteredField.boundary_meet",
+    "GLCFoundations.FilteredField.H",
+    "GLCFoundations.FilteredField.point",
+    "GLCFoundations.FilteredField.leg",
+    "GLCFoundations.FilteredField.classes",
+    "GLCFoundations.FilteredField.represent",
+    "GLCFoundations.FilteredField.meet",
+    "GLCFoundations.FilteredField.same",
+    "GLCFoundations.FilteredField.dies",
+    "GLCFoundations.FilteredField.finite_vectors",
+    "GLCFoundations.FilteredField.tuple",
+    "GLCFoundations.FilteredField.reduced",
+    "GLCFoundations.FilteredField.component",
+    "GLCFoundations.FilteredField.code",
+    "GLCFoundations.FilteredField.code_map",
+    "GLCFoundations.FilteredField.code_injective",
+    "GLCFoundations.FilteredField.realize",
+    "GLCFoundations.FilteredField.code_surjective",
+    "GLCFoundations.FilteredField.code_post",
+    "GLCFoundations.FilteredField.tuple_lift",
+    "GLCFoundations.FilteredField.tuple_meet",
+    "GLCFoundations.FilteredField.read",
+    "GLCFoundations.FilteredField.read_eq",
+    "GLCFoundations.FilteredField.read_push",
+    "GLCFoundations.FilteredField.mapping_lift",
+    "GLCFoundations.FilteredField.mapping_meet",
+    "GLCFoundations.FilteredField.diagram",
+    "GLCFoundations.FilteredField.cone",
+    "GLCFoundations.FilteredField.mapping_colimit",
+    "GLCFoundations.FilteredField.comparison",
+    "GLCFoundations.FilteredField.on_leg",
+    "GLCFoundations.FilteredField.natural",
+    "GLCFoundations.FilteredField.cyclesColimit",
+    "GLCFoundations.FilteredField.hom",
+    "GLCFoundations.FilteredField.fromCycles",
+    "GLCFoundations.FilteredField.descendCycles",
+    "GLCFoundations.FilteredField.desc_fac",
+    "GLCFoundations.FilteredField.boundaries",
+    "GLCFoundations.FilteredField.descend",
+    "GLCFoundations.FilteredField.desc_pi",
+    "GLCFoundations.FilteredField.desc_on",
+    "GLCFoundations.FilteredField.homologyColimit",
+    "GLCFoundations.FilteredField.maps",
+    "GLCFoundations.FilteredField.spaces",
+    "GLCFoundations.FilteredField.effect",
+    "GLCFoundations.FilteredField.normalizedCone",
+    "GLCFoundations.FilteredField.normalizedColimit",
+    "GLCFoundations.FilteredField.comparisonMap",
+    "GLCFoundations.FilteredField.effect_leg",
+    "GLCFoundations.FilteredField.normalizedIso",
+    "GLCFoundations.FilteredField.normalized_hom",
+    "GLCFoundations.FilteredField.normalized_quasiIso",
+    "GLCFoundations.FilteredField.Patch",
+    "GLCFoundations.FilteredField.Patch.node",
+    "GLCFoundations.FilteredField.Patch.old",
+    "GLCFoundations.FilteredField.Patch.last",
+    "GLCFoundations.FilteredField.Patch.extend",
+    "GLCFoundations.FilteredField.Patch.word",
+    "GLCFoundations.FilteredField.Patch.pull",
+    "GLCFoundations.FilteredField.Patch.first",
+    "GLCFoundations.FilteredField.Patch.tip_eq",
+    "GLCFoundations.FilteredField.Patch.last_val",
+    "GLCFoundations.FilteredField.Patch.old_val",
+    "GLCFoundations.FilteredField.Patch.pull_obj",
+    "GLCFoundations.FilteredField.Patch.pull_word",
+    "GLCFoundations.FilteredField.EndCap",
+    "GLCFoundations.FilteredField.EndCap.baseCone",
+    "GLCFoundations.FilteredField.EndCap.reach",
+    "GLCFoundations.FilteredField.EndCap.reach_start",
+    "GLCFoundations.FilteredField.EndCap.reach_end",
+    "GLCFoundations.FilteredField.shape",
+    "GLCFoundations.FilteredField.vertex",
+    "GLCFoundations.FilteredField.interval",
+    "GLCFoundations.FilteredField.strict_map",
+    "GLCFoundations.FilteredField.nerveDiagram",
+    "GLCFoundations.FilteredField.patch",
+    "GLCFoundations.FilteredField.augment",
+    "GLCFoundations.FilteredField.canonical",
+    "GLCFoundations.FilteredField.legs",
+    "GLCFoundations.FilteredField.full",
+    "GLCFoundations.FilteredField.apex",
+    "GLCFoundations.FilteredField.Comparison",
+    "GLCFoundations.FilteredField.exists_comparison",
+    "GLCFoundations.FilteredField.Comparison.factors",
+    "GLCFoundations.FilteredField.Comparison.legMap",
+    "GLCFoundations.FilteredField.Comparison.leg_to_map",
+    "GLCFoundations.FilteredField.Comparison.leg_triangle",
+    "GLCFoundations.FilteredField.Comparison.Covered",
+    "GLCFoundations.FilteredField.Comparison.fromLegs",
+    "GLCFoundations.FilteredField.Comparison.sectionMap",
+    "GLCFoundations.FilteredField.Comparison.section_leg",
+    "GLCFoundations.FilteredField.Comparison.section_map",
+    "GLCFoundations.FilteredField.Comparison.onto",
+    "GLCFoundations.FilteredField.Comparison.detect",
+    "GLCFoundations.FilteredField.Comparison.iff_covered",
+    "GLCFoundations.FilteredField.Ar",
+    "GLCFoundations.FilteredField.label",
+    "GLCFoundations.FilteredField.to_common",
+    "GLCFoundations.FilteredField.window",
+    "GLCFoundations.FilteredField.window_cap",
+    "GLCFoundations.FilteredField.box",
+    "GLCFoundations.FilteredField.mem_box",
+    "GLCFoundations.FilteredField.windows",
+    "GLCFoundations.FilteredField.piece",
+    "GLCFoundations.FilteredField.telescope_lift",
+    "GLCFoundations.FilteredField.through",
+    "GLCFoundations.FilteredField.beam",
+    "GLCFoundations.FilteredField.starts",
+    "GLCFoundations.FilteredField.arrives",
+    "GLCFoundations.FilteredField.covered_from_tower",
+    "GLCFoundations.FilteredField.coherent_of_tower",
+    "GLCFoundations.FilteredField.coherent",
+    "GLCFoundations.FilteredField.Comparison.partialDiagram",
+    "GLCFoundations.FilteredField.Comparison.carried",
+    "GLCFoundations.FilteredField.Comparison.WindowSupport",
+    "GLCFoundations.FilteredField.Comparison.carried_of_leg",
+    "GLCFoundations.FilteredField.Comparison.iff_windowSupport",
+    "GLCFoundations.FilteredField.Test.filtered",
+    "GLCFoundations.FilteredField.Test.countable",
+    "GLCFoundations.FilteredField.Test.P",
+    "GLCFoundations.FilteredField.Test.c",
+    "GLCFoundations.FilteredField.Test.lost",
+    "GLCFoundations.FilteredField.Test.kept",
+    "GLCFoundations.FilteredField.Test.send",
+    "GLCFoundations.FilteredField.Test.effect",
+    "GLCFoundations.FilteredField.Test.nonzero",
+    "GLCFoundations.FilteredField.Test.different",
+    "GLCFoundations.FilteredField.Test.killed",
+    "GLCFoundations.FilteredField.Test.survives",
+    "GLCFoundations.FilteredField.Test.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",
