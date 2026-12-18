@@ -2989,6 +2989,14 @@ gives the ordinary signed derivative on every chart subopen. The
 [proof and gauge test](RANK-ONE-REDUCED-FRAMES.md) explain why choices
 of lifts can give different Laurent transitions.
 
+[Horizontal trivializations](GLCProjectiveRigidLineClassify.lean) of
+this actual connection to the structure module with its universal
+relative differential exist for each prescribed reduction. They form
+a torsor under 1 + εk. A compatible choice of frame at the thickened
+origin determines both sheaf isomorphisms uniquely. The
+[origin square and proof](RANK-ONE-REDUCED-FRAMES.md) concern ordinary
+dual numbers.
+
 ### Nilpotent Laurent transitions and the regular connection obstruction
 
 Let I be a nilpotent ideal of any commutative ring R. For a Laurent

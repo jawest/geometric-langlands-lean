@@ -642,6 +642,16 @@ import GLCProjectiveInferConnection
 import GLCProjectiveInferFrames
 import GLCProjectiveInferRealize
 import GLCProjectiveInferExample
+import GLCProjectiveRigidLinePoint
+import GLCProjectiveRigidLineGlobal
+import GLCProjectiveRigidLineScalar
+import GLCProjectiveRigidLineFrames
+import GLCProjectiveRigidLineOrigin
+import GLCProjectiveRigidLineUnit
+import GLCProjectiveRigidLineHorizontal
+import GLCProjectiveRigidLineConstants
+import GLCProjectiveRigidLineClassify
+import GLCProjectiveRigidLineExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -3825,6 +3835,77 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.Infer.same_reduction
 #print axioms GLC1.ProjectiveLine.Infer.changed_one
 #print axioms GLC1.ProjectiveLine.Infer.rational
+#print axioms GLC1.ProjectiveLine.RigidLine.point
+#print axioms GLC1.ProjectiveLine.RigidLine.origin
+#print axioms GLC1.ProjectiveLine.RigidLine.drop
+#print axioms GLC1.ProjectiveLine.RigidLine.square
+#print axioms GLC1.ProjectiveLine.RigidLine.chartBase
+#print axioms GLC1.ProjectiveLine.RigidLine.base_match
+#print axioms GLC1.ProjectiveLine.RigidLine.base_compatible
+#print axioms GLC1.ProjectiveLine.RigidLine.structureMap
+#print axioms GLC1.ProjectiveLine.RigidLine.chart_base
+#print axioms GLC1.ProjectiveLine.RigidLine.section_base
+#print axioms GLC1.ProjectiveLine.RigidLine.no_modes
+#print axioms GLC1.ProjectiveLine.RigidLine.read_comp
+#print axioms GLC1.ProjectiveLine.RigidLine.detect_sections
+#print axioms GLC1.ProjectiveLine.RigidLine.point_inj
+#print axioms GLC1.ProjectiveLine.RigidLine.origin_inj
+#print axioms GLC1.ProjectiveLine.RigidLine.coordEnd
+#print axioms GLC1.ProjectiveLine.RigidLine.coord_comp
+#print axioms GLC1.ProjectiveLine.RigidLine.unitValue
+#print axioms GLC1.ProjectiveLine.RigidLine.read_inj
+#print axioms GLC1.ProjectiveLine.RigidLine.scalar
+#print axioms GLC1.ProjectiveLine.RigidLine.read_scalar
+#print axioms GLC1.ProjectiveLine.RigidLine.restrict
+#print axioms GLC1.ProjectiveLine.RigidLine.ratioOf
+#print axioms GLC1.ProjectiveLine.RigidLine.ratio_eq
+#print axioms GLC1.ProjectiveLine.RigidLine.ratio_post
+#print axioms GLC1.ProjectiveLine.RigidLine.ratio_inj
+#print axioms GLC1.ProjectiveLine.RigidLine.ratio_restrict
+#print axioms GLC1.ProjectiveLine.RigidLine.restrict_inj
+#print axioms GLC1.ProjectiveLine.RigidLine.restrict_onto
+#print axioms GLC1.ProjectiveLine.RigidLine.via
+#print axioms GLC1.ProjectiveLine.RigidLine.via_restrict
+#print axioms GLC1.ProjectiveLine.RigidLine.via_inj
+#print axioms GLC1.ProjectiveLine.RigidLine.Compatible
+#print axioms GLC1.ProjectiveLine.RigidLine.compatible_iff
+#print axioms GLC1.ProjectiveLine.RigidLine.split_drop
+#print axioms GLC1.ProjectiveLine.RigidLine.compatible_exists
+#print axioms GLC1.ProjectiveLine.RigidLine.prescribed
+#print axioms GLC1.ProjectiveLine.RigidLine.unitMap
+#print axioms GLC1.ProjectiveLine.RigidLine.unit_app
+#print axioms GLC1.ProjectiveLine.RigidLine.unit_iso
+#print axioms GLC1.ProjectiveLine.RigidLine.unitIso
+#print axioms GLC1.ProjectiveLine.RigidLine.trivialD
+#print axioms GLC1.ProjectiveLine.RigidLine.trivial_value
+#print axioms GLC1.ProjectiveLine.RigidLine.trivial_connection
+#print axioms GLC1.ProjectiveLine.RigidLine.Horizontal
+#print axioms GLC1.ProjectiveLine.RigidLine.inverse
+#print axioms GLC1.ProjectiveLine.RigidLine.complete
+#print axioms GLC1.ProjectiveLine.RigidLine.free
+#print axioms GLC1.ProjectiveLine.RigidLine.constant
+#print axioms GLC1.ProjectiveLine.RigidLine.eval_constant
+#print axioms GLC1.ProjectiveLine.RigidLine.constants_inj
+#print axioms GLC1.ProjectiveLine.RigidLine.constants_onto
+#print axioms GLC1.ProjectiveLine.RigidLine.cross
+#print axioms GLC1.ProjectiveLine.RigidLine.point_constant
+#print axioms GLC1.ProjectiveLine.RigidLine.shift
+#print axioms GLC1.ProjectiveLine.RigidLine.same_special
+#print axioms GLC1.ProjectiveLine.RigidLine.shifted
+#print axioms GLC1.ProjectiveLine.RigidLine.ambiguity
+#print axioms GLC1.ProjectiveLine.RigidLine.shift_add
+#print axioms GLC1.ProjectiveLine.RigidLine.Frames
+#print axioms GLC1.ProjectiveLine.RigidLine.determined
+#print axioms GLC1.ProjectiveLine.RigidLine.unframed
+#print axioms GLC1.ProjectiveLine.RigidLine.rigid
+#print axioms GLC1.ProjectiveLine.RigidLine.translate
+#print axioms GLC1.ProjectiveLine.RigidLine.translate_zero
+#print axioms GLC1.ProjectiveLine.RigidLine.translate_origin
+#print axioms GLC1.ProjectiveLine.RigidLine.translate_add
+#print axioms GLC1.ProjectiveLine.RigidLine.torsor
+#print axioms GLC1.ProjectiveLine.RigidLine.mixedToUnit
+#print axioms GLC1.ProjectiveLine.RigidLine.mixed_horizontal
+#print axioms GLC1.ProjectiveLine.RigidLine.rational
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -18122,6 +18203,39 @@ example : Effective.nabla (InfLine.mixed ℚ) ≫ Effective.forgetMap (Effective
       Effective.nabla (InfLine.trivial ℚ .geometric true) := Infer.rational.2
 end ProjectiveInferSmoke
 
+noncomputable section ProjectiveRigidLineSmoke
+open CategoryTheory AlgebraicGeometry Polynomial GLCSchemeModulePullback
+open GLC1.ProjectiveLine
+set_option maxHeartbeats 1400000
+variable {S F : (Effective.space ℚ).Modules} (L : AFrame.LocallyLine S)
+    (d : Cohomology.underlying S ⟶ Cohomology.underlying F)
+    (hd : KLine.Connection (KUniversal.differential ℚ) d)
+    (τ : (pull (AFrame.inclusion ℚ)).obj S ≅ SheafOfModules.unit (TwoChart.model ℚ).ringCatSheaf)
+include hd
+
+include L in
+example : Nonempty (RigidLine.Frames d τ) := RigidLine.unframed d hd L τ
+
+include L in
+example (o : (pull (RigidLine.origin ℚ)).obj S ≅
+    SheafOfModules.unit (Spec (CommRingCat.of (DualNumber ℚ))).ringCatSheaf) :
+    (∃! a : RigidLine.Frames d τ, RigidLine.restrict (RigidLine.origin ℚ) a.val.1 = o) ↔
+      RigidLine.Compatible τ o := RigidLine.rigid d hd L τ o
+
+example (a b : RigidLine.Frames d τ) : ∃! c : ℚ, b = RigidLine.translate d hd τ a c :=
+  RigidLine.torsor d hd τ a b
+
+omit hd in
+example : RigidLine.restrict (RigidLine.origin ℚ)
+    (RigidLine.mixedToUnit ≪≫ RigidLine.shift (1 : ℚ)) ≠
+    RigidLine.restrict (RigidLine.origin ℚ) RigidLine.mixedToUnit := RigidLine.rational.2.2.2.1
+
+omit hd in
+example : ∃! c : DualForms.target (InfLine.mixed ℚ) ≅ KUniversal.omega ℚ,
+    RigidLine.Horizontal (DualForms.connectionK (InfLine.mixed ℚ)) RigidLine.mixedToUnit c :=
+  RigidLine.mixed_horizontal
+end ProjectiveRigidLineSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -30211,6 +30325,77 @@ expected = {
     "GLC1.ProjectiveLine.Infer.same_reduction",
     "GLC1.ProjectiveLine.Infer.changed_one",
     "GLC1.ProjectiveLine.Infer.rational",
+    "GLC1.ProjectiveLine.RigidLine.point",
+    "GLC1.ProjectiveLine.RigidLine.origin",
+    "GLC1.ProjectiveLine.RigidLine.drop",
+    "GLC1.ProjectiveLine.RigidLine.square",
+    "GLC1.ProjectiveLine.RigidLine.chartBase",
+    "GLC1.ProjectiveLine.RigidLine.base_match",
+    "GLC1.ProjectiveLine.RigidLine.base_compatible",
+    "GLC1.ProjectiveLine.RigidLine.structureMap",
+    "GLC1.ProjectiveLine.RigidLine.chart_base",
+    "GLC1.ProjectiveLine.RigidLine.section_base",
+    "GLC1.ProjectiveLine.RigidLine.no_modes",
+    "GLC1.ProjectiveLine.RigidLine.read_comp",
+    "GLC1.ProjectiveLine.RigidLine.detect_sections",
+    "GLC1.ProjectiveLine.RigidLine.point_inj",
+    "GLC1.ProjectiveLine.RigidLine.origin_inj",
+    "GLC1.ProjectiveLine.RigidLine.coordEnd",
+    "GLC1.ProjectiveLine.RigidLine.coord_comp",
+    "GLC1.ProjectiveLine.RigidLine.unitValue",
+    "GLC1.ProjectiveLine.RigidLine.read_inj",
+    "GLC1.ProjectiveLine.RigidLine.scalar",
+    "GLC1.ProjectiveLine.RigidLine.read_scalar",
+    "GLC1.ProjectiveLine.RigidLine.restrict",
+    "GLC1.ProjectiveLine.RigidLine.ratioOf",
+    "GLC1.ProjectiveLine.RigidLine.ratio_eq",
+    "GLC1.ProjectiveLine.RigidLine.ratio_post",
+    "GLC1.ProjectiveLine.RigidLine.ratio_inj",
+    "GLC1.ProjectiveLine.RigidLine.ratio_restrict",
+    "GLC1.ProjectiveLine.RigidLine.restrict_inj",
+    "GLC1.ProjectiveLine.RigidLine.restrict_onto",
+    "GLC1.ProjectiveLine.RigidLine.via",
+    "GLC1.ProjectiveLine.RigidLine.via_restrict",
+    "GLC1.ProjectiveLine.RigidLine.via_inj",
+    "GLC1.ProjectiveLine.RigidLine.Compatible",
+    "GLC1.ProjectiveLine.RigidLine.compatible_iff",
+    "GLC1.ProjectiveLine.RigidLine.split_drop",
+    "GLC1.ProjectiveLine.RigidLine.compatible_exists",
+    "GLC1.ProjectiveLine.RigidLine.prescribed",
+    "GLC1.ProjectiveLine.RigidLine.unitMap",
+    "GLC1.ProjectiveLine.RigidLine.unit_app",
+    "GLC1.ProjectiveLine.RigidLine.unit_iso",
+    "GLC1.ProjectiveLine.RigidLine.unitIso",
+    "GLC1.ProjectiveLine.RigidLine.trivialD",
+    "GLC1.ProjectiveLine.RigidLine.trivial_value",
+    "GLC1.ProjectiveLine.RigidLine.trivial_connection",
+    "GLC1.ProjectiveLine.RigidLine.Horizontal",
+    "GLC1.ProjectiveLine.RigidLine.inverse",
+    "GLC1.ProjectiveLine.RigidLine.complete",
+    "GLC1.ProjectiveLine.RigidLine.free",
+    "GLC1.ProjectiveLine.RigidLine.constant",
+    "GLC1.ProjectiveLine.RigidLine.eval_constant",
+    "GLC1.ProjectiveLine.RigidLine.constants_inj",
+    "GLC1.ProjectiveLine.RigidLine.constants_onto",
+    "GLC1.ProjectiveLine.RigidLine.cross",
+    "GLC1.ProjectiveLine.RigidLine.point_constant",
+    "GLC1.ProjectiveLine.RigidLine.shift",
+    "GLC1.ProjectiveLine.RigidLine.same_special",
+    "GLC1.ProjectiveLine.RigidLine.shifted",
+    "GLC1.ProjectiveLine.RigidLine.ambiguity",
+    "GLC1.ProjectiveLine.RigidLine.shift_add",
+    "GLC1.ProjectiveLine.RigidLine.Frames",
+    "GLC1.ProjectiveLine.RigidLine.determined",
+    "GLC1.ProjectiveLine.RigidLine.unframed",
+    "GLC1.ProjectiveLine.RigidLine.rigid",
+    "GLC1.ProjectiveLine.RigidLine.translate",
+    "GLC1.ProjectiveLine.RigidLine.translate_zero",
+    "GLC1.ProjectiveLine.RigidLine.translate_origin",
+    "GLC1.ProjectiveLine.RigidLine.translate_add",
+    "GLC1.ProjectiveLine.RigidLine.torsor",
+    "GLC1.ProjectiveLine.RigidLine.mixedToUnit",
+    "GLC1.ProjectiveLine.RigidLine.mixed_horizontal",
+    "GLC1.ProjectiveLine.RigidLine.rational",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",

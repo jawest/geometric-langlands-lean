@@ -98,3 +98,43 @@ horizontal and the two transitions differ.
 This argument concerns the specified dual-number projective line and
 the indicated tensor and connection law. It makes no assertion about
 other thickenings, a moduli stack or a derived tangent comparison.
+
+## Horizontal trivializations with a fixed reduction
+
+[RigidLine.Frames](GLCProjectiveRigidLineClassify.lean) consists of a
+pair of isomorphisms of actual module sheaves. The first sends S to the
+structure module and restricts to τ. The second sends F to the universal
+relative form line. The square of abelian sheaf maps commutes. The target
+connection [acts on every open](GLCProjectiveRigidLineUnit.lean) by the
+universal differential itself.
+
+Under the same local rank-one and intrinsic connection assumptions as
+above, [free](GLCProjectiveRigidLineHorizontal.lean) composes the inferred
+reconstruction with the realized normalized gauge to the zero-potential
+line and uses its unit section. This produces an initial trivialization.
+For any line isomorphism to the structure module, Infer's vanishing
+argument supplies a horizontal square. KLine's tensor uniqueness forces
+the map on forms, and the inverse pair is horizontal too.
+
+The [thickened origin](GLCProjectiveRigidLinePoint.lean) is a section of
+the structure map to Spec k[ε]. Evaluation there
+[detects global functions](GLCProjectiveRigidLineGlobal.lean) by Laurent
+matching in degree zero on each coefficient. Hence every automorphism of
+the structure module is multiplication by a unique base unit.
+[Compatibility](GLCProjectiveRigidLineOrigin.lean) asks that the two
+pullbacks of the given frames to Spec k agree, using the comparison of
+iterated pullbacks. Every τ admits a compatible thickened origin frame
+because the quotient on base rings splits.
+
+The theorem `unframed` gives existence with the specified reduction.
+Theorem `torsor` says any two such horizontal pairs differ by exactly one
+[constant](GLCProjectiveRigidLineConstants.lean) 1 + εc, including the
+uniquely induced map on forms. Theorem `rigid` gives existence and
+uniqueness for a prescribed thickened origin frame exactly when it is
+compatible. The [rational test](GLCProjectiveRigidLineExample.lean)
+uses the nonconstant gauge on the mixed transition, then shifts by
+1 + ε. The special fibre is unchanged and the origin frame changes.
+
+These are ordinary dual-number isomorphisms on the fixed two-chart
+scheme. No assertion about a shifted ideal or derived local systems
+is involved.
