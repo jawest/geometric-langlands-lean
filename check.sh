@@ -123,6 +123,7 @@ import GLCFlagTest
 import GLCUnionFlagTest
 import GLCDirectTest
 import GLCDiscardTest
+import GLCSubstageTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -14793,6 +14794,106 @@ set_option warningAsError true
 #print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.solution
 #print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.shapeMap
 #print axioms GLCFoundations.FieldStages.Weights.Discard.Rational.regression
+#print axioms GLCFoundations.FiniteSubcomplex.Stage
+#print axioms GLCFoundations.FiniteSubcomplex.Stage.order
+#print axioms GLCFoundations.FiniteSubcomplex.Stage.le_def
+#print axioms GLCFoundations.FiniteSubcomplex.Stage.join
+#print axioms GLCFoundations.FiniteSubcomplex.Stage.upper
+#print axioms GLCFoundations.FiniteSubcomplex.Stage.empty
+#print axioms GLCFoundations.FiniteSubcomplex.Stage.bottom
+#print axioms GLCFoundations.FiniteSubcomplex.Stage.filtered
+#print axioms GLCFoundations.FiniteSubcomplex.VectorAt
+#print axioms GLCFoundations.FiniteSubcomplex.deriv
+#print axioms GLCFoundations.FiniteSubcomplex.entries
+#print axioms GLCFoundations.FiniteSubcomplex.hit
+#print axioms GLCFoundations.FiniteSubcomplex.generated
+#print axioms GLCFoundations.FiniteSubcomplex.contains
+#print axioms GLCFoundations.FiniteSubcomplex.generated_le
+#print axioms GLCFoundations.FiniteSubcomplex.obj
+#print axioms GLCFoundations.FiniteSubcomplex.inc
+#print axioms GLCFoundations.FiniteSubcomplex.inc_mono
+#print axioms GLCFoundations.FiniteSubcomplex.mono
+#print axioms GLCFoundations.FiniteSubcomplex.lift
+#print axioms GLCFoundations.FiniteSubcomplex.lift_inc
+#print axioms GLCFoundations.FiniteSubcomplex.incl
+#print axioms GLCFoundations.FiniteSubcomplex.incl_inc
+#print axioms GLCFoundations.FiniteSubcomplex.diagram
+#print axioms GLCFoundations.FiniteSubcomplex.cocone
+#print axioms GLCFoundations.FiniteSubcomplex.bounded
+#print axioms GLCFoundations.FiniteSubcomplex.perfect
+#print axioms GLCFoundations.FiniteSubcomplex.presentation
+#print axioms GLCFoundations.FiniteSubcomplex.exhaust
+#print axioms GLCFoundations.FiniteSubcomplex.union_eq
+#print axioms GLCFoundations.FiniteSubcomplex.linear_bound
+#print axioms GLCFoundations.FiniteSubcomplex.finite_bound
+#print axioms GLCFoundations.FiniteSubcomplex.factor
+#print axioms GLCFoundations.FiniteSubcomplex.eventual
+#print axioms GLCFoundations.FiniteSubcomplex.left
+#print axioms GLCFoundations.FiniteSubcomplex.right
+#print axioms GLCFoundations.FiniteSubcomplex.eventual_element
+#print axioms GLCFoundations.FiniteSubcomplex.type_colimit
+#print axioms GLCFoundations.FiniteSubcomplex.ordinary
+#print axioms GLCFoundations.FiniteSubcomplex.homColimit
+#print axioms GLCFoundations.FiniteSubcomplex.cochain_factor
+#print axioms GLCFoundations.FiniteSubcomplex.cochain_inj
+#print axioms GLCFoundations.FiniteSubcomplex.read_lift
+#print axioms GLCFoundations.FiniteSubcomplex.chain_inj
+#print axioms GLCFoundations.FiniteSubcomplex.chain_factor
+#print axioms GLCFoundations.FiniteSubcomplex.chainsColimit
+#print axioms GLCFoundations.FiniteSubcomplex.moduleColimit
+#print axioms GLCFoundations.FiniteSubcomplex.normalizedColimit
+#print axioms GLCFoundations.FiniteSubcomplex.spaceColimit
+#print axioms GLCFoundations.FiniteSubcomplex.simplex_inj
+#print axioms GLCFoundations.FiniteSubcomplex.simplex_factor
+#print axioms GLCFoundations.FiniteSubcomplex.simplex_eventual
+#print axioms GLCFoundations.FiniteSubcomplex.class_factor
+#print axioms GLCFoundations.FiniteSubcomplex.surj_of_factors
+#print axioms GLCFoundations.FiniteSubcomplex.to_cycles
+#print axioms GLCFoundations.FiniteSubcomplex.eventual_zero
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.topObj
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.topMap
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.augmented
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.append
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.append_front
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.append_back
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.append_pull
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.shape
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.vertex
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.interval
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.strictDiagram
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.extended
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.cells
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.embed
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.cone
+#print axioms GLCFoundations.FiniteSubcomplex.Poset.leg_edge
+#print axioms GLCFoundations.FiniteSubcomplex.nerveDiagram
+#print axioms GLCFoundations.FiniteSubcomplex.canonical
+#print axioms GLCFoundations.FiniteSubcomplex.full
+#print axioms GLCFoundations.FiniteSubcomplex.apex
+#print axioms GLCFoundations.FiniteSubcomplex.legs
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison
+#print axioms GLCFoundations.FiniteSubcomplex.exists_comparison
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.factors
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.onto
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.criterion
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.legMap
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.leg_to_map
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.leg_triangle
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.Covered
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.detect
+#print axioms GLCFoundations.FiniteSubcomplex.Comparison.iff_covered
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.L
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.disk
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.scale
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.h
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.q
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.differential
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.nonzero
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.early
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.later
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.forced
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.early_bottom
+#print axioms GLCFoundations.FiniteSubcomplex.Rational.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -24820,6 +24921,43 @@ example (c : ℕ → Finset (Set ℕ)) : IsColimitVertex shapeMap solution ∧
     (¬ ∀ s : Finset (Set ℕ), ∃ n, s ≤ c n) :=
   ⟨(Discard.Rational.regression c).1,(Discard.Rational.regression c).2.2.1⟩
 end DiscardSmoke
+
+noncomputable section SubstageSmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FiniteSubcomplex
+open Simplicial Opposite HomologicalComplex
+universe uFS
+variable {k : Type uFS} [Field k] {A X : FieldStages.Weights.Ch k} {S T : Stage X}
+example : IsFiltered (Stage X) := Stage.filtered X
+example (s : Finset (VectorAt X)) : generated s ≤ S ↔ ∀ v ∈ s, v.2 ∈ S.W v.1 := generated_le s S
+example : ∃ s, generated s = S := presentation S
+example : PerfectNerve.Good (FiniteSubcomplex.obj S) := perfect S
+example : Limits.IsColimit (FiniteSubcomplex.cocone X) := ordinary X
+example (a : BoundedFiniteFieldGrading A.X) (f : A ⟶ X) :
+    ∃ U : Stage X, ∃ g : A ⟶ FiniteSubcomplex.obj U, g ≫ inc U = f := factor a f
+example (f : A ⟶ FiniteSubcomplex.obj S) (g : A ⟶ FiniteSubcomplex.obj T) :
+    f ≫ inc S = g ≫ inc T ↔ f ≫ incl (show S ≤ S ⊔ T from le_sup_left) =
+      g ≫ incl (show T ≤ S ⊔ T from le_sup_right) := eventual f g
+example (a : BoundedFiniteFieldGrading A.X) :
+    Limits.IsColimit ((FieldStages.Mapping.maps A ⋙ Abelian.DoldKan.N).mapCocone
+      (FiniteSubcomplex.cocone X)) := normalizedColimit X a
+example (a : BoundedFiniteFieldGrading A.X) (n : ℕ) (x : (mappingModule k A X) _⦋n⦌) :
+    ∃ U : Stage X, ∃ y, ((FiberCone.push k A (inc U)).app (op ⦋n⦌)).hom y = x :=
+  simplex_factor X a n x
+example (i : ℤ) (x : (FiniteSubcomplex.obj S).homology i)
+    (h : (homologyMap (inc S) i).hom x = 0) :
+    ∃ U : Stage X, ∃ e : S ≤ U, (homologyMap (incl e) i).hom x = 0 := eventual_zero i x h
+example : Nonempty (FiniteSubcomplex.Comparison X) := exists_comparison X
+example (c : FiniteSubcomplex.Comparison X) (i : ℤ) :
+    Function.Surjective (homologyMap c.map i).hom := c.onto i
+example (c : FiniteSubcomplex.Comparison X) :
+    IsColimitVertex (nerveDiagram X) (canonical X) ↔ c.Covered := c.iff_covered
+open GLCFoundations.FiniteSubcomplex.Rational
+example : h ∈ later.W (-2) ∧ q ∈ later.W (-1) ∧ q ≠ 0 ∧ early < later :=
+  ⟨regression.1,regression.2.1,nonzero,regression.2.2.2.1⟩
+example : (¬ ∃ x ∈ early.W (-2), (disk.d (-2) (-1)).hom x = q) ∧
+    ∃ x ∈ later.W (-2), (disk.d (-2) (-1)).hom x = q := regression.2.2.2.2
+end SubstageSmoke
 
 noncomputable section TransferSmoke
 open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
@@ -39058,6 +39196,106 @@ expected = {
     "GLCFoundations.FieldStages.Weights.Discard.Rational.solution",
     "GLCFoundations.FieldStages.Weights.Discard.Rational.shapeMap",
     "GLCFoundations.FieldStages.Weights.Discard.Rational.regression",
+    "GLCFoundations.FiniteSubcomplex.Stage",
+    "GLCFoundations.FiniteSubcomplex.Stage.order",
+    "GLCFoundations.FiniteSubcomplex.Stage.le_def",
+    "GLCFoundations.FiniteSubcomplex.Stage.join",
+    "GLCFoundations.FiniteSubcomplex.Stage.upper",
+    "GLCFoundations.FiniteSubcomplex.Stage.empty",
+    "GLCFoundations.FiniteSubcomplex.Stage.bottom",
+    "GLCFoundations.FiniteSubcomplex.Stage.filtered",
+    "GLCFoundations.FiniteSubcomplex.VectorAt",
+    "GLCFoundations.FiniteSubcomplex.deriv",
+    "GLCFoundations.FiniteSubcomplex.entries",
+    "GLCFoundations.FiniteSubcomplex.hit",
+    "GLCFoundations.FiniteSubcomplex.generated",
+    "GLCFoundations.FiniteSubcomplex.contains",
+    "GLCFoundations.FiniteSubcomplex.generated_le",
+    "GLCFoundations.FiniteSubcomplex.obj",
+    "GLCFoundations.FiniteSubcomplex.inc",
+    "GLCFoundations.FiniteSubcomplex.inc_mono",
+    "GLCFoundations.FiniteSubcomplex.mono",
+    "GLCFoundations.FiniteSubcomplex.lift",
+    "GLCFoundations.FiniteSubcomplex.lift_inc",
+    "GLCFoundations.FiniteSubcomplex.incl",
+    "GLCFoundations.FiniteSubcomplex.incl_inc",
+    "GLCFoundations.FiniteSubcomplex.diagram",
+    "GLCFoundations.FiniteSubcomplex.cocone",
+    "GLCFoundations.FiniteSubcomplex.bounded",
+    "GLCFoundations.FiniteSubcomplex.perfect",
+    "GLCFoundations.FiniteSubcomplex.presentation",
+    "GLCFoundations.FiniteSubcomplex.exhaust",
+    "GLCFoundations.FiniteSubcomplex.union_eq",
+    "GLCFoundations.FiniteSubcomplex.linear_bound",
+    "GLCFoundations.FiniteSubcomplex.finite_bound",
+    "GLCFoundations.FiniteSubcomplex.factor",
+    "GLCFoundations.FiniteSubcomplex.eventual",
+    "GLCFoundations.FiniteSubcomplex.left",
+    "GLCFoundations.FiniteSubcomplex.right",
+    "GLCFoundations.FiniteSubcomplex.eventual_element",
+    "GLCFoundations.FiniteSubcomplex.type_colimit",
+    "GLCFoundations.FiniteSubcomplex.ordinary",
+    "GLCFoundations.FiniteSubcomplex.homColimit",
+    "GLCFoundations.FiniteSubcomplex.cochain_factor",
+    "GLCFoundations.FiniteSubcomplex.cochain_inj",
+    "GLCFoundations.FiniteSubcomplex.read_lift",
+    "GLCFoundations.FiniteSubcomplex.chain_inj",
+    "GLCFoundations.FiniteSubcomplex.chain_factor",
+    "GLCFoundations.FiniteSubcomplex.chainsColimit",
+    "GLCFoundations.FiniteSubcomplex.moduleColimit",
+    "GLCFoundations.FiniteSubcomplex.normalizedColimit",
+    "GLCFoundations.FiniteSubcomplex.spaceColimit",
+    "GLCFoundations.FiniteSubcomplex.simplex_inj",
+    "GLCFoundations.FiniteSubcomplex.simplex_factor",
+    "GLCFoundations.FiniteSubcomplex.simplex_eventual",
+    "GLCFoundations.FiniteSubcomplex.class_factor",
+    "GLCFoundations.FiniteSubcomplex.surj_of_factors",
+    "GLCFoundations.FiniteSubcomplex.to_cycles",
+    "GLCFoundations.FiniteSubcomplex.eventual_zero",
+    "GLCFoundations.FiniteSubcomplex.Poset.topObj",
+    "GLCFoundations.FiniteSubcomplex.Poset.topMap",
+    "GLCFoundations.FiniteSubcomplex.Poset.augmented",
+    "GLCFoundations.FiniteSubcomplex.Poset.append",
+    "GLCFoundations.FiniteSubcomplex.Poset.append_front",
+    "GLCFoundations.FiniteSubcomplex.Poset.append_back",
+    "GLCFoundations.FiniteSubcomplex.Poset.append_pull",
+    "GLCFoundations.FiniteSubcomplex.Poset.shape",
+    "GLCFoundations.FiniteSubcomplex.Poset.vertex",
+    "GLCFoundations.FiniteSubcomplex.Poset.interval",
+    "GLCFoundations.FiniteSubcomplex.Poset.strictDiagram",
+    "GLCFoundations.FiniteSubcomplex.Poset.extended",
+    "GLCFoundations.FiniteSubcomplex.Poset.cells",
+    "GLCFoundations.FiniteSubcomplex.Poset.embed",
+    "GLCFoundations.FiniteSubcomplex.Poset.cone",
+    "GLCFoundations.FiniteSubcomplex.Poset.leg_edge",
+    "GLCFoundations.FiniteSubcomplex.nerveDiagram",
+    "GLCFoundations.FiniteSubcomplex.canonical",
+    "GLCFoundations.FiniteSubcomplex.full",
+    "GLCFoundations.FiniteSubcomplex.apex",
+    "GLCFoundations.FiniteSubcomplex.legs",
+    "GLCFoundations.FiniteSubcomplex.Comparison",
+    "GLCFoundations.FiniteSubcomplex.exists_comparison",
+    "GLCFoundations.FiniteSubcomplex.Comparison.factors",
+    "GLCFoundations.FiniteSubcomplex.Comparison.onto",
+    "GLCFoundations.FiniteSubcomplex.Comparison.criterion",
+    "GLCFoundations.FiniteSubcomplex.Comparison.legMap",
+    "GLCFoundations.FiniteSubcomplex.Comparison.leg_to_map",
+    "GLCFoundations.FiniteSubcomplex.Comparison.leg_triangle",
+    "GLCFoundations.FiniteSubcomplex.Comparison.Covered",
+    "GLCFoundations.FiniteSubcomplex.Comparison.detect",
+    "GLCFoundations.FiniteSubcomplex.Comparison.iff_covered",
+    "GLCFoundations.FiniteSubcomplex.Rational.L",
+    "GLCFoundations.FiniteSubcomplex.Rational.disk",
+    "GLCFoundations.FiniteSubcomplex.Rational.scale",
+    "GLCFoundations.FiniteSubcomplex.Rational.h",
+    "GLCFoundations.FiniteSubcomplex.Rational.q",
+    "GLCFoundations.FiniteSubcomplex.Rational.differential",
+    "GLCFoundations.FiniteSubcomplex.Rational.nonzero",
+    "GLCFoundations.FiniteSubcomplex.Rational.early",
+    "GLCFoundations.FiniteSubcomplex.Rational.later",
+    "GLCFoundations.FiniteSubcomplex.Rational.forced",
+    "GLCFoundations.FiniteSubcomplex.Rational.early_bottom",
+    "GLCFoundations.FiniteSubcomplex.Rational.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

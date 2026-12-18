@@ -1459,6 +1459,46 @@ DG or geometric hypotheses of either part.
    the indicated natural deformation and leaves arbitrary filtered
    compactness and stable Ind-completion open.
 
+   **Finite subcomplexes of the original field complex.**
+   For an arbitrary complex X, [Stage X](GLCSubstageOrder.lean)
+   is the small directed poset of graded subspaces stable under d,
+   finite-dimensional in each degree and zero outside a finite set.
+   Joins are degreewise sums. The [least subcomplex](GLCSubstageGenerate.lean)
+   containing a finite list of homogeneous generators is spanned by
+   those generators and their differentials. Every stage has such a
+   [finite presentation](GLCSubstageExhaust.lean). No homogeneous
+   basis or splitting of X enters the indexing diagram.
+
+   * The [actual inclusions](GLCSubstageDiagram.lean) form an
+     [ordinary colimit cocone](GLCSubstageUnion.lean) with apex X.
+     Each stage is perfect. Maps from bounded complexes with
+     finite-dimensional terms factor strictly. Equality after inclusion
+     is equality at the join, even without a bound on the source.
+   * For those bounded finite-dimensional sources, a single stage
+     contains the images of every component of a given cochain.
+     [Lifting through good truncation](GLCSubstageChains.lean) uses
+     injectivity one degree above the boundary to check the cycle
+     equation. This yields ordinary colimits of the mapping chains,
+     [simplicial mapping modules, normalized complexes and underlying
+     simplicial sets](GLCSubstageMapping.lean), with factorization
+     and eventual equality in every simplicial dimension.
+   * The [join cocone](GLCSubstageAugment.lean) has those same legs.
+     A [comparison edge](GLCSubstageBridge.lean) from an independently
+     existing coherent colimit induces a surjection on cohomology.
+     If a class at a stage dies in X, [adjoining one primitive](GLCSubstageRelation.lean)
+     already kills it. Combined with the [actual mixed triangles](GLCSubstageTriangles.lean),
+     this proves [an exact criterion](GLCSubstageCoverage.lean).
+     The specified cocone is initial if and only if every cohomology
+     class of the independent coherent apex comes from one of its
+     finite-stage legs. That coverage condition remains open.
+   * In the [rational disk](GLCSubstageTest.lean), q in degree −1 is
+     nonzero and has no primitive in the stage it generates. The
+     generator h in degree −2 forces q = d h into its own stage.
+     This witnesses a relation appearing strictly later.
+
+   These ordinary colimits do not establish arbitrary filtered
+   compactness or stable Ind-completion.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate
