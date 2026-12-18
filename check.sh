@@ -126,6 +126,7 @@ import GLCDiscardTest
 import GLCSubstageTest
 import GLCEnvelopeTest
 import GLCFilteredTest
+import GLCWindowTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -15665,6 +15666,110 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.Test.killed
 #print axioms GLCFoundations.FilteredField.Test.survives
 #print axioms GLCFoundations.FilteredField.Test.regression
+#print axioms GLCFoundations.FilteredField.Windows.transient
+#print axioms GLCFoundations.FilteredField.Windows.retraction
+#print axioms GLCFoundations.FilteredField.Windows.flat
+#print axioms GLCFoundations.FilteredField.Windows.power
+#print axioms GLCFoundations.FilteredField.Windows.projection
+#print axioms GLCFoundations.FilteredField.Windows.sample
+#print axioms GLCFoundations.FilteredField.Windows.diagonal
+#print axioms GLCFoundations.FilteredField.Windows.mask
+#print axioms GLCFoundations.FilteredField.Windows.mask_sample
+#print axioms GLCFoundations.FilteredField.Windows.diag_sample
+#print axioms GLCFoundations.FilteredField.Windows.mask_proj
+#print axioms GLCFoundations.FilteredField.Windows.write
+#print axioms GLCFoundations.FilteredField.Windows.ext
+#print axioms GLCFoundations.FilteredField.Windows.graded
+#print axioms GLCFoundations.FilteredField.Windows.out
+#print axioms GLCFoundations.FilteredField.Windows.read_out
+#print axioms GLCFoundations.FilteredField.Windows.chains
+#print axioms GLCFoundations.FilteredField.Windows.fan
+#print axioms GLCFoundations.FilteredField.Windows.limiting
+#print axioms GLCFoundations.FilteredField.Windows.post
+#print axioms GLCFoundations.FilteredField.Windows.post_comp
+#print axioms GLCFoundations.FilteredField.Windows.simplices
+#print axioms GLCFoundations.FilteredField.Windows.post_twice
+#print axioms GLCFoundations.FilteredField.Windows.post_one
+#print axioms GLCFoundations.FilteredField.Windows.bundle
+#print axioms GLCFoundations.FilteredField.Windows.detail
+#print axioms GLCFoundations.FilteredField.Windows.jointly
+#print axioms GLCFoundations.FilteredField.Windows.collect
+#print axioms GLCFoundations.FilteredField.Windows.collect_const
+#print axioms GLCFoundations.FilteredField.Windows.collect_eq
+#print axioms GLCFoundations.FilteredField.Windows.post_nat
+#print axioms GLCFoundations.FilteredField.Windows.collect_nat
+#print axioms GLCFoundations.FilteredField.Windows.collect_comp
+#print axioms GLCFoundations.FilteredField.Windows.shrink
+#print axioms GLCFoundations.FilteredField.Windows.shrink_old
+#print axioms GLCFoundations.FilteredField.Windows.initial_surj
+#print axioms GLCFoundations.FilteredField.Windows.Batch
+#print axioms GLCFoundations.FilteredField.Windows.Batch.obj
+#print axioms GLCFoundations.FilteredField.Windows.Batch.same
+#print axioms GLCFoundations.FilteredField.Windows.Batch.value
+#print axioms GLCFoundations.FilteredField.Windows.Batch.transport
+#print axioms GLCFoundations.FilteredField.Windows.Batch.fixed
+#print axioms GLCFoundations.FilteredField.Windows.Batch.law
+#print axioms GLCFoundations.FilteredField.Windows.Batch.maps
+#print axioms GLCFoundations.FilteredField.Windows.Batch.identity
+#print axioms GLCFoundations.FilteredField.Windows.Batch.pair
+#print axioms GLCFoundations.FilteredField.Windows.Batch.simplex
+#print axioms GLCFoundations.FilteredField.Windows.Batch.collected_move
+#print axioms GLCFoundations.FilteredField.Windows.Batch.collected_eq
+#print axioms GLCFoundations.FilteredField.Windows.Batch.constant_of_nonflat
+#print axioms GLCFoundations.FilteredField.Windows.Batch.twice
+#print axioms GLCFoundations.FilteredField.Windows.Batch.on_face
+#print axioms GLCFoundations.FilteredField.Windows.Batch.reindex
+#print axioms GLCFoundations.FilteredField.Windows.side
+#print axioms GLCFoundations.FilteredField.Windows.align
+#print axioms GLCFoundations.FilteredField.Windows.align_side
+#print axioms GLCFoundations.FilteredField.Windows.terminal
+#print axioms GLCFoundations.FilteredField.Windows.Local
+#print axioms GLCFoundations.FilteredField.Windows.Local.choose
+#print axioms GLCFoundations.FilteredField.Windows.Local.cell
+#print axioms GLCFoundations.FilteredField.Windows.Local.cell_eq
+#print axioms GLCFoundations.FilteredField.Windows.Local.face
+#print axioms GLCFoundations.FilteredField.Windows.Local.tail
+#print axioms GLCFoundations.FilteredField.Windows.Local.batch
+#print axioms GLCFoundations.FilteredField.Windows.Local.glue
+#print axioms GLCFoundations.FilteredField.Windows.Local.glued_face
+#print axioms GLCFoundations.FilteredField.Windows.Local.global_edge
+#print axioms GLCFoundations.FilteredField.Windows.cross
+#print axioms GLCFoundations.FilteredField.Windows.Lift
+#print axioms GLCFoundations.FilteredField.Windows.lift
+#print axioms GLCFoundations.FilteredField.Windows.Lift.result
+#print axioms GLCFoundations.FilteredField.Windows.Lift.reads
+#print axioms GLCFoundations.FilteredField.Windows.Lift.compare
+#print axioms GLCFoundations.FilteredField.Windows.Bounds
+#print axioms GLCFoundations.FilteredField.Windows.part
+#print axioms GLCFoundations.FilteredField.Windows.increasing
+#print axioms GLCFoundations.FilteredField.Windows.exhaust
+#print axioms GLCFoundations.FilteredField.Windows.stitch
+#print axioms GLCFoundations.FilteredField.Windows.detect
+#print axioms GLCFoundations.FilteredField.Windows.on_model
+#print axioms GLCFoundations.FilteredField.Windows.backMap
+#print axioms GLCFoundations.FilteredField.Windows.via
+#print axioms GLCFoundations.FilteredField.Windows.via_leg
+#print axioms GLCFoundations.FilteredField.Windows.map_section
+#print axioms GLCFoundations.FilteredField.Windows.covered
+#print axioms GLCFoundations.FilteredField.Windows.above
+#print axioms GLCFoundations.FilteredField.Windows.support
+#print axioms GLCFoundations.FilteredField.Windows.coherent_colimit
+#print axioms GLCFoundations.FilteredField.Windows.Example.target_flat
+#print axioms GLCFoundations.FilteredField.Windows.Example.sign
+#print axioms GLCFoundations.FilteredField.Windows.Example.film
+#print axioms GLCFoundations.FilteredField.Windows.Example.unchanged
+#print axioms GLCFoundations.FilteredField.Windows.Example.before
+#print axioms GLCFoundations.FilteredField.Windows.Example.after
+#print axioms GLCFoundations.FilteredField.Windows.Example.early
+#print axioms GLCFoundations.FilteredField.Windows.Example.late
+#print axioms GLCFoundations.FilteredField.Windows.Example.collected
+#print axioms GLCFoundations.FilteredField.Windows.with_flags
+#print axioms GLCFoundations.FilteredField.Windows.Example.flag_missing
+#print axioms GLCFoundations.FilteredField.Windows.Example.double
+#print axioms GLCFoundations.FilteredField.Windows.Example.survives_in_window
+#print axioms GLCFoundations.FilteredField.Windows.Example.separate
+#print axioms GLCFoundations.FilteredField.Windows.Example.changed
+#print axioms GLCFoundations.FilteredField.Windows.Example.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -25983,6 +26088,38 @@ example : Test.send.hom Test.lost = 0 ∧ Test.send.hom Test.kept ≠ 0 ∧
     IsColimitVertex (nerveDiagram Test.P) (canonical Test.P) :=
   Test.regression.2.2.2
 end FilteredSmoke
+
+noncomputable section WindowSmoke
+open scoped Classical
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FilteredField GLCFoundations.FilteredField.Windows
+open Simplicial Opposite HomologicalComplex
+universe uWin
+variable {k : Type uWin} [Field k] {J : Type uWin} [SmallCategory J] [IsFiltered J]
+variable {D : J ⥤ FieldStages.Weights.Ch k} (c : FilteredField.Comparison D)
+example (n : ℤ) : homologyMap c.map n ≫ c.sectionMap n = 𝟙 _ := map_section c n
+example (n : ℤ) (x : (FilteredField.apex c.source).homology n)
+    (r : Bounds J) : ∃ s ≥ r, c.carried (part s) n x :=
+  above c n x r
+example (n : ℤ) (x : (FilteredField.apex c.source).homology n) (p : Fin 3 → ℕ)
+    (z : ∀ j, (shape J) _⦋p j⦌) :
+    ∃ r : Bounds J, c.carried (part r) n x ∧ ∀ j, z j ∈ (part r).obj _ :=
+  with_flags c n x p z
+example : c.WindowSupport := Windows.support c
+example (D : J ⥤ FieldStages.Weights.Ch k) : IsColimitVertex (nerveDiagram D) (canonical D) :=
+  coherent_colimit D
+example : Windows.Example.film.val Windows.Example.before ≠ Windows.Example.film.simplex ∧
+    Windows.Example.film.simplex = Square.Rational.side (-1) :=
+  ⟨Windows.Example.regression.2.2.2.2.2.2.2.1,Windows.Example.collected⟩
+example (c : FilteredField.Comparison Test.P) :
+    ∃ x : (FilteredField.apex c.source).homology 0, x ≠ 0 ∧
+      (homologyMap c.map 0).hom x = Test.send.hom Test.kept ∧
+      ∃ r, c.carried (part r) 0 x ∧
+        interval FieldStages.Weights.Telescope.Idem.e ∈ (part r).obj _ ∧
+        interval (𝟙 FieldStages.Weights.Telescope.Idem.Shape.star) ∈ (part r).obj _ ∧
+        Windows.Example.double ∈ (part r).obj _ :=
+  Windows.Example.survives_in_window c
+end WindowSmoke
 
 noncomputable section TransferSmoke
 open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
@@ -41063,6 +41200,110 @@ expected = {
     "GLCFoundations.FilteredField.Test.killed",
     "GLCFoundations.FilteredField.Test.survives",
     "GLCFoundations.FilteredField.Test.regression",
+    "GLCFoundations.FilteredField.Windows.transient",
+    "GLCFoundations.FilteredField.Windows.retraction",
+    "GLCFoundations.FilteredField.Windows.flat",
+    "GLCFoundations.FilteredField.Windows.power",
+    "GLCFoundations.FilteredField.Windows.projection",
+    "GLCFoundations.FilteredField.Windows.sample",
+    "GLCFoundations.FilteredField.Windows.diagonal",
+    "GLCFoundations.FilteredField.Windows.mask",
+    "GLCFoundations.FilteredField.Windows.mask_sample",
+    "GLCFoundations.FilteredField.Windows.diag_sample",
+    "GLCFoundations.FilteredField.Windows.mask_proj",
+    "GLCFoundations.FilteredField.Windows.write",
+    "GLCFoundations.FilteredField.Windows.ext",
+    "GLCFoundations.FilteredField.Windows.graded",
+    "GLCFoundations.FilteredField.Windows.out",
+    "GLCFoundations.FilteredField.Windows.read_out",
+    "GLCFoundations.FilteredField.Windows.chains",
+    "GLCFoundations.FilteredField.Windows.fan",
+    "GLCFoundations.FilteredField.Windows.limiting",
+    "GLCFoundations.FilteredField.Windows.post",
+    "GLCFoundations.FilteredField.Windows.post_comp",
+    "GLCFoundations.FilteredField.Windows.simplices",
+    "GLCFoundations.FilteredField.Windows.post_twice",
+    "GLCFoundations.FilteredField.Windows.post_one",
+    "GLCFoundations.FilteredField.Windows.bundle",
+    "GLCFoundations.FilteredField.Windows.detail",
+    "GLCFoundations.FilteredField.Windows.jointly",
+    "GLCFoundations.FilteredField.Windows.collect",
+    "GLCFoundations.FilteredField.Windows.collect_const",
+    "GLCFoundations.FilteredField.Windows.collect_eq",
+    "GLCFoundations.FilteredField.Windows.post_nat",
+    "GLCFoundations.FilteredField.Windows.collect_nat",
+    "GLCFoundations.FilteredField.Windows.collect_comp",
+    "GLCFoundations.FilteredField.Windows.shrink",
+    "GLCFoundations.FilteredField.Windows.shrink_old",
+    "GLCFoundations.FilteredField.Windows.initial_surj",
+    "GLCFoundations.FilteredField.Windows.Batch",
+    "GLCFoundations.FilteredField.Windows.Batch.obj",
+    "GLCFoundations.FilteredField.Windows.Batch.same",
+    "GLCFoundations.FilteredField.Windows.Batch.value",
+    "GLCFoundations.FilteredField.Windows.Batch.transport",
+    "GLCFoundations.FilteredField.Windows.Batch.fixed",
+    "GLCFoundations.FilteredField.Windows.Batch.law",
+    "GLCFoundations.FilteredField.Windows.Batch.maps",
+    "GLCFoundations.FilteredField.Windows.Batch.identity",
+    "GLCFoundations.FilteredField.Windows.Batch.pair",
+    "GLCFoundations.FilteredField.Windows.Batch.simplex",
+    "GLCFoundations.FilteredField.Windows.Batch.collected_move",
+    "GLCFoundations.FilteredField.Windows.Batch.collected_eq",
+    "GLCFoundations.FilteredField.Windows.Batch.constant_of_nonflat",
+    "GLCFoundations.FilteredField.Windows.Batch.twice",
+    "GLCFoundations.FilteredField.Windows.Batch.on_face",
+    "GLCFoundations.FilteredField.Windows.Batch.reindex",
+    "GLCFoundations.FilteredField.Windows.side",
+    "GLCFoundations.FilteredField.Windows.align",
+    "GLCFoundations.FilteredField.Windows.align_side",
+    "GLCFoundations.FilteredField.Windows.terminal",
+    "GLCFoundations.FilteredField.Windows.Local",
+    "GLCFoundations.FilteredField.Windows.Local.choose",
+    "GLCFoundations.FilteredField.Windows.Local.cell",
+    "GLCFoundations.FilteredField.Windows.Local.cell_eq",
+    "GLCFoundations.FilteredField.Windows.Local.face",
+    "GLCFoundations.FilteredField.Windows.Local.tail",
+    "GLCFoundations.FilteredField.Windows.Local.batch",
+    "GLCFoundations.FilteredField.Windows.Local.glue",
+    "GLCFoundations.FilteredField.Windows.Local.glued_face",
+    "GLCFoundations.FilteredField.Windows.Local.global_edge",
+    "GLCFoundations.FilteredField.Windows.cross",
+    "GLCFoundations.FilteredField.Windows.Lift",
+    "GLCFoundations.FilteredField.Windows.lift",
+    "GLCFoundations.FilteredField.Windows.Lift.result",
+    "GLCFoundations.FilteredField.Windows.Lift.reads",
+    "GLCFoundations.FilteredField.Windows.Lift.compare",
+    "GLCFoundations.FilteredField.Windows.Bounds",
+    "GLCFoundations.FilteredField.Windows.part",
+    "GLCFoundations.FilteredField.Windows.increasing",
+    "GLCFoundations.FilteredField.Windows.exhaust",
+    "GLCFoundations.FilteredField.Windows.stitch",
+    "GLCFoundations.FilteredField.Windows.detect",
+    "GLCFoundations.FilteredField.Windows.on_model",
+    "GLCFoundations.FilteredField.Windows.backMap",
+    "GLCFoundations.FilteredField.Windows.via",
+    "GLCFoundations.FilteredField.Windows.via_leg",
+    "GLCFoundations.FilteredField.Windows.map_section",
+    "GLCFoundations.FilteredField.Windows.covered",
+    "GLCFoundations.FilteredField.Windows.above",
+    "GLCFoundations.FilteredField.Windows.support",
+    "GLCFoundations.FilteredField.Windows.coherent_colimit",
+    "GLCFoundations.FilteredField.Windows.Example.target_flat",
+    "GLCFoundations.FilteredField.Windows.Example.sign",
+    "GLCFoundations.FilteredField.Windows.Example.film",
+    "GLCFoundations.FilteredField.Windows.Example.unchanged",
+    "GLCFoundations.FilteredField.Windows.Example.before",
+    "GLCFoundations.FilteredField.Windows.Example.after",
+    "GLCFoundations.FilteredField.Windows.Example.early",
+    "GLCFoundations.FilteredField.Windows.Example.late",
+    "GLCFoundations.FilteredField.Windows.Example.collected",
+    "GLCFoundations.FilteredField.Windows.with_flags",
+    "GLCFoundations.FilteredField.Windows.Example.flag_missing",
+    "GLCFoundations.FilteredField.Windows.Example.double",
+    "GLCFoundations.FilteredField.Windows.Example.survives_in_window",
+    "GLCFoundations.FilteredField.Windows.Example.separate",
+    "GLCFoundations.FilteredField.Windows.Example.changed",
+    "GLCFoundations.FilteredField.Windows.Example.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

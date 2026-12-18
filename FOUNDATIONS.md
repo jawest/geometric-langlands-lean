@@ -1536,24 +1536,38 @@ DG or geometric hypotheses of either part.
      using the same pair of arrows. The [canonical comparison](GLCFilteredNormalized.lean)
      from the ordinary simplicial-module colimit to Map(A,L) becomes
      a quasi-isomorphism on normalization.
-   * If the category has countably many arrows, the [strict cocone](GLCFilteredCanonical.lean)
-     is [initial in the full coherent cocone category](GLCFilteredCountable.lean).
-     An increasing sequence of subcomplexes exhausts the indexing nerve.
-     Each uses finitely many objects and arrows, which admit a
-     [simultaneous cone](GLCFilteredWindow.lean). Every cohomology class
-     of the [telescope of the restricted apexes](GLCFilteredTower.lean)
-     comes from one such restriction. A triangle in its cocone category
-     then factors the class through an original leg.
-   * For any small filtered category the [comparison](GLCFilteredCoverage.lean)
-     from a coherent colimit to L is split surjective on cohomology.
-     The outstanding condition for initiality is [equivalent to finite
-     support](GLCFilteredSupport.lean) of each coherent apex class in a
-     restriction to finitely many indexing objects and arrows. Such
-     restrictions can still have simplices in every dimension.
+   * For **every small filtered ordinary category**, the [strict cocone](GLCFilteredCanonical.lean)
+     is [initial in the full coherent cocone category](GLCWindowColimit.lean).
+     The earlier [countable proof](GLCFilteredCountable.lean) used a
+     telescope. The unrestricted proof uses all windows of finitely
+     many objects and arrows, including the composites in each flag.
+     A window can contain nondegenerate simplices of unbounded dimension.
+   * On each window, [a common cone in the index](GLCFilteredWindow.lean)
+     supplies comparison edges. A [zeroth horn](GLCWindowLeg.lean)
+     compares two target cocones over an identity whenever their legs
+     agree up to homotopy. These window edges need not agree on overlaps.
+     To assemble them for a zero-differential target, choose a
+     [linear retraction](GLCWindowSample.lean) of constants modulo
+     eventually zero families, separately in each target degree.
+     [Mapping into powers](GLCWindowProduct.lean) makes the resulting
+     operation [commute with precomposition](GLCWindowAverage.lean).
+     Each composable strict triple starts inside the fixed face, so
+     [enriched composition](GLCWindowSimplex.lean) survives. Each
+     [reindexing identity](GLCWindowPull.lean) holds above a finite bound.
+     This gives [one global edge with the prescribed endpoints](GLCWindowGlue.lean).
+   * [Detection by legs](GLCWindowDetect.lean) on the split cohomology
+     model gives the missing inverse law for the [comparison](GLCFilteredCoverage.lean)
+     on cohomology. Each class is carried by an actual edge from
+     an initial cocone of a restricted diagram, and the window can
+     retain [any prescribed finite family of flags](GLCWindowTest.lean).
    * In the [rational parallel-arrow test](GLCFilteredTest.lean) the
      identity and a rank-two projection act differently on the third
      coordinate. Postcomposition by the projection equalizes the arrows.
-     The third coordinate dies in the colimit and the first survives.
+     The third coordinate dies in the colimit and the first survives
+     in a window containing both arrows and their equalization triangle.
+     In the [track test](GLCWindowTracks.lean) a rational triangle changes
+     coefficient from +1 to −1 when the idempotent arrow is included.
+     The assembled triangle retains −1 although all three faces agree.
 
    The normalized comparison alone does not establish a colimit in
    Kan spaces. General filtered compactness and stable Ind remain open.
