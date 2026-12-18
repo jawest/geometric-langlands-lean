@@ -3623,7 +3623,20 @@ No dependency or toolchain upgrade is required for the former.
    is one. It vanishes on all chart differences and on both left and
    right multiples of ∂. Conversely, zero residue suffices to express
    an entry as a chart difference modulo operators J∂.
-   These are strict calculations on the displayed free complexes.
+
+   For the trivial line and a coefficient line in degree −1, the
+   [local Hom differential](GLCSpencerHomLocal.lean) is positive
+   precomposition by right multiplication by ∂. The [two terms](GLCSpencerHomComponents.lean)
+   exhaust the cochains. The [infinity restriction](GLCSpencerHomRestrict.lean)
+   on maps out of e₁ uses the inverse Spencer change of frame −X⁻².
+   [Evaluation](GLCSpencerHomRead.lean) identifies it with the
+   [section difference](GLCSpencerHomSquare.lean) in the frame −dY.
+   The resulting [Čech total](GLCSpencerHomTotal.lean) has degrees −1, 0, 1.
+   Its deformation shift [1] is [chain-isomorphic](GLCSpencerHomProbe.lean)
+   to the linearized two-chart complex with the degree −1 coefficient line.
+   Projecting 1+b to its εe₀ component on e₁ and augmenting gives
+   [the same degree-zero class](GLCSpencerHomClass.lean) as dX/X,
+   with residue +1. This compares the displayed strict complexes.
    General derived descent and a moduli-stack comparison remain open.
 
 

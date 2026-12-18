@@ -150,6 +150,7 @@ import GLCPolynomialOperators
 import GLCLaurentOperators
 import GLCProjectiveLineOperators
 import GLCSpencerOverlap
+import GLCSpencerHomClass
 import GLCPrincipalRestriction
 import GLCPrincipalGluing
 import GLCOperatorSections
@@ -5590,6 +5591,88 @@ set_option warningAsError true
 #print axioms GLCSpencer.twist_nontrivial
 #print axioms GLCSpencer.no_chart_factorization
 #print axioms GLCSpencer.quotient_pole
+#print axioms GLCSpencer.Compare.overlapMap
+#print axioms GLCSpencer.Compare.overlap_one
+#print axioms GLCSpencer.Compare.overlap_dlog
+#print axioms GLCSpencer.Compare.overlapCycle
+#print axioms GLCSpencer.Compare.overlapClass
+#print axioms GLCSpencer.Compare.map_cycle
+#print axioms GLCSpencer.Compare.map_class
+#print axioms GLCSpencer.Compare.residue_one
+#print axioms GLCSpencer.Compare.overlap_nonzero
+#print axioms GLCSpencer.Compare.off_ideal
+#print axioms GLCSpencer.Compare.off_free
+#print axioms GLCSpencer.Compare.off_hom
+#print axioms GLCSpencer.Compare.component
+#print axioms GLCSpencer.Compare.unbundle
+#print axioms GLCSpencer.Compare.onFirst
+#print axioms GLCSpencer.Compare.onZero
+#print axioms GLCSpencer.Compare.component_d
+#print axioms GLCSpencer.Compare.freeWindow
+#print axioms GLCSpencer.Compare.idealWindow
+#print axioms GLCSpencer.Compare.hom_sign
+#print axioms GLCSpencer.Compare.pre
+#print axioms GLCSpencer.Compare.from_one
+#print axioms GLCSpencer.Compare.pre_one
+#print axioms GLCSpencer.Compare.HP
+#print axioms GLCSpencer.Compare.HL
+#print axioms GLCSpencer.Compare.readP
+#print axioms GLCSpencer.Compare.readL
+#print axioms GLCSpencer.Compare.dp
+#print axioms GLCSpencer.Compare.dl
+#print axioms GLCSpencer.Compare.read_dp
+#print axioms GLCSpencer.Compare.read_dl
+#print axioms GLCSpencer.Compare.operator
+#print axioms GLCSpencer.Compare.asShift
+#print axioms GLCSpencer.Compare.signed
+#print axioms GLCSpencer.Compare.toProbe
+#print axioms GLCSpencer.Compare.signed_middle
+#print axioms GLCSpencer.Compare.signed_terminal
+#print axioms GLCSpencer.Compare.through
+#print axioms GLCSpencer.Compare.probe_terminal
+#print axioms GLCSpencer.Compare.terminal
+#print axioms GLCSpencer.Compare.terminal_value
+#print axioms GLCSpencer.Compare.Pair
+#print axioms GLCSpencer.Compare.pairD
+#print axioms GLCSpencer.Compare.atChart
+#print axioms GLCSpencer.Compare.atForms
+#print axioms GLCSpencer.Compare.functions
+#print axioms GLCSpencer.Compare.forms
+#print axioms GLCSpencer.Compare.edge
+#print axioms GLCSpencer.Compare.coord
+#print axioms GLCSpencer.Compare.coord_neg
+#print axioms GLCSpencer.Compare.coord_edge
+#print axioms GLCSpencer.Compare.chart_square
+#print axioms GLCSpencer.Compare.frame_deriv
+#print axioms GLCSpencer.Compare.edge_square
+#print axioms GLCSpencer.Compare.res
+#print axioms GLCSpencer.Compare.resY
+#print axioms GLCSpencer.Compare.read_res
+#print axioms GLCSpencer.Compare.read_resY
+#print axioms GLCSpencer.Compare.res_zero
+#print axioms GLCSpencer.Compare.res_infinity
+#print axioms GLCSpencer.Compare.res_first
+#print axioms GLCSpencer.Compare.square_zero
+#print axioms GLCSpencer.Compare.square_infinity
+#print axioms GLCSpencer.Compare.delta0
+#print axioms GLCSpencer.Compare.delta1
+#print axioms GLCSpencer.Compare.compare_zero
+#print axioms GLCSpencer.Compare.compare_one
+#print axioms GLCSpencer.Compare.commute
+#print axioms GLCSpencer.Compare.Mix
+#print axioms GLCSpencer.Compare.first
+#print axioms GLCSpencer.Compare.last
+#print axioms GLCSpencer.Compare.last_first
+#print axioms GLCSpencer.Compare.source
+#print axioms GLCSpencer.Compare.rawHom
+#print axioms GLCSpencer.Compare.totalHom
+#print axioms GLCSpencer.Compare.d_first
+#print axioms GLCSpencer.Compare.d_last
+#print axioms GLCSpencer.Compare.mixEquiv
+#print axioms GLCSpencer.Compare.gauge_compare
+#print axioms GLCSpencer.Compare.defect_compare
+#print axioms GLCSpencer.Compare.comparison
+#print axioms GLCSpencer.Compare.homComparison
 #print axioms GLCLaurent.change_pull
 #print axioms GLCLaurent.restrictInfinity
 #print axioms GLCLaurent.restrictInfinity_eq
@@ -16072,6 +16155,24 @@ example (F G : GLCPolynomialWeyl.finiteOrder ℚ) (S J : GLCLaurent.finiteOrder 
     pole ℚ ≠ chartDifference ℚ F G + dL ℚ * S + J * dL ℚ :=
   pole_obstructed ℚ F G S J
 end SpencerSmoke
+
+noncomputable section SpencerHomSmoke
+open GLCSpencer.Compare GLC1.ProjectiveLine
+set_option maxHeartbeats 1000000
+
+-- The derivative of Y on the infinity chart pulls back to −X⁻² dX.
+example :
+    readL ℚ (resY ℚ (dp ℚ ((readP ℚ).symm Polynomial.X))) (-2) = -1 := by
+  rw [read_resY,read_dp,LinearEquiv.apply_symm_apply,Polynomial.derivative_X,
+    map_one,map_one,mul_one,Finsupp.neg_apply,LaurentPolynomial.T_apply,if_pos rfl]
+
+-- The cycle comes from projecting the actual off-diagonal term of 1+b.
+example :
+    (Linearized.readResidue ℚ (-1)).hom
+      (HomologicalComplex.homologyMap (toProbe ℚ).hom 0 (overlapClass ℚ)) = (1 : ℚ) ∧
+    overlapClass ℚ ≠ 0 :=
+  ⟨residue_one ℚ,overlap_nonzero ℚ⟩
+end SpencerHomSmoke
 
 section InversionSmoke
 open GLCLaurent
@@ -27208,6 +27309,88 @@ expected = {
     "GLCSpencer.twist_nontrivial",
     "GLCSpencer.no_chart_factorization",
     "GLCSpencer.quotient_pole",
+    "GLCSpencer.Compare.overlapMap",
+    "GLCSpencer.Compare.overlap_one",
+    "GLCSpencer.Compare.overlap_dlog",
+    "GLCSpencer.Compare.overlapCycle",
+    "GLCSpencer.Compare.overlapClass",
+    "GLCSpencer.Compare.map_cycle",
+    "GLCSpencer.Compare.map_class",
+    "GLCSpencer.Compare.residue_one",
+    "GLCSpencer.Compare.overlap_nonzero",
+    "GLCSpencer.Compare.off_ideal",
+    "GLCSpencer.Compare.off_free",
+    "GLCSpencer.Compare.off_hom",
+    "GLCSpencer.Compare.component",
+    "GLCSpencer.Compare.unbundle",
+    "GLCSpencer.Compare.onFirst",
+    "GLCSpencer.Compare.onZero",
+    "GLCSpencer.Compare.component_d",
+    "GLCSpencer.Compare.freeWindow",
+    "GLCSpencer.Compare.idealWindow",
+    "GLCSpencer.Compare.hom_sign",
+    "GLCSpencer.Compare.pre",
+    "GLCSpencer.Compare.from_one",
+    "GLCSpencer.Compare.pre_one",
+    "GLCSpencer.Compare.HP",
+    "GLCSpencer.Compare.HL",
+    "GLCSpencer.Compare.readP",
+    "GLCSpencer.Compare.readL",
+    "GLCSpencer.Compare.dp",
+    "GLCSpencer.Compare.dl",
+    "GLCSpencer.Compare.read_dp",
+    "GLCSpencer.Compare.read_dl",
+    "GLCSpencer.Compare.operator",
+    "GLCSpencer.Compare.asShift",
+    "GLCSpencer.Compare.signed",
+    "GLCSpencer.Compare.toProbe",
+    "GLCSpencer.Compare.signed_middle",
+    "GLCSpencer.Compare.signed_terminal",
+    "GLCSpencer.Compare.through",
+    "GLCSpencer.Compare.probe_terminal",
+    "GLCSpencer.Compare.terminal",
+    "GLCSpencer.Compare.terminal_value",
+    "GLCSpencer.Compare.Pair",
+    "GLCSpencer.Compare.pairD",
+    "GLCSpencer.Compare.atChart",
+    "GLCSpencer.Compare.atForms",
+    "GLCSpencer.Compare.functions",
+    "GLCSpencer.Compare.forms",
+    "GLCSpencer.Compare.edge",
+    "GLCSpencer.Compare.coord",
+    "GLCSpencer.Compare.coord_neg",
+    "GLCSpencer.Compare.coord_edge",
+    "GLCSpencer.Compare.chart_square",
+    "GLCSpencer.Compare.frame_deriv",
+    "GLCSpencer.Compare.edge_square",
+    "GLCSpencer.Compare.res",
+    "GLCSpencer.Compare.resY",
+    "GLCSpencer.Compare.read_res",
+    "GLCSpencer.Compare.read_resY",
+    "GLCSpencer.Compare.res_zero",
+    "GLCSpencer.Compare.res_infinity",
+    "GLCSpencer.Compare.res_first",
+    "GLCSpencer.Compare.square_zero",
+    "GLCSpencer.Compare.square_infinity",
+    "GLCSpencer.Compare.delta0",
+    "GLCSpencer.Compare.delta1",
+    "GLCSpencer.Compare.compare_zero",
+    "GLCSpencer.Compare.compare_one",
+    "GLCSpencer.Compare.commute",
+    "GLCSpencer.Compare.Mix",
+    "GLCSpencer.Compare.first",
+    "GLCSpencer.Compare.last",
+    "GLCSpencer.Compare.last_first",
+    "GLCSpencer.Compare.source",
+    "GLCSpencer.Compare.rawHom",
+    "GLCSpencer.Compare.totalHom",
+    "GLCSpencer.Compare.d_first",
+    "GLCSpencer.Compare.d_last",
+    "GLCSpencer.Compare.mixEquiv",
+    "GLCSpencer.Compare.gauge_compare",
+    "GLCSpencer.Compare.defect_compare",
+    "GLCSpencer.Compare.comparison",
+    "GLCSpencer.Compare.homComparison",
     "GLCLaurent.change_pull",
     "GLCLaurent.restrictInfinity",
     "GLCLaurent.restrictInfinity_eq",
