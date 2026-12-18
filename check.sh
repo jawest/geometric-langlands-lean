@@ -628,6 +628,16 @@ import GLCProjectiveAFrameReduction
 import GLCProjectiveAFrameLift
 import GLCProjectiveAFrameGlobal
 import GLCProjectiveAFrameExample
+import GLCProjectiveInferRoutes
+import GLCProjectiveInferScalar
+import GLCProjectiveInferReduction
+import GLCProjectiveInferHorizontal
+import GLCProjectiveInferVanish
+import GLCProjectiveInferGenerator
+import GLCProjectiveInferConnection
+import GLCProjectiveInferFrames
+import GLCProjectiveInferRealize
+import GLCProjectiveInferExample
 import GLCProjectiveLineConnection
 import GLCProjectiveLineHorizontal
 import GLCProjectiveLinePower
@@ -3774,6 +3784,43 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.AFrame.testReduction
 #print axioms GLC1.ProjectiveLine.AFrame.signed_test
 #print axioms GLC1.ProjectiveLine.AFrame.rational
+#print axioms GLC1.ProjectiveLine.Infer.post
+#print axioms GLC1.ProjectiveLine.Infer.trans
+#print axioms GLC1.ProjectiveLine.Infer.units
+#print axioms GLC1.ProjectiveLine.Infer.triple
+#print axioms GLC1.ProjectiveLine.Infer.after
+#print axioms GLC1.ProjectiveLine.Infer.unweighted
+#print axioms GLC1.ProjectiveLine.Infer.detect
+#print axioms GLC1.ProjectiveLine.Infer.chart_drop
+#print axioms GLC1.ProjectiveLine.Infer.route_drop
+#print axioms GLC1.ProjectiveLine.Infer.overlap_drop
+#print axioms GLC1.ProjectiveLine.Infer.normalized
+#print axioms GLC1.ProjectiveLine.Infer.scalar_drop
+#print axioms GLC1.ProjectiveLine.Infer.horizontal
+#print axioms GLC1.ProjectiveLine.Infer.no_pair
+#print axioms GLC1.ProjectiveLine.Infer.no_dual
+#print axioms GLC1.ProjectiveLine.Infer.form_zero
+#print axioms GLC1.ProjectiveLine.Infer.tensor_change
+#print axioms GLC1.ProjectiveLine.Infer.spans
+#print axioms GLC1.ProjectiveLine.Infer.generated
+#print axioms GLC1.ProjectiveLine.Infer.trivialize
+#print axioms GLC1.ProjectiveLine.Infer.automatic
+#print axioms GLC1.ProjectiveLine.Infer.frames
+#print axioms GLC1.ProjectiveLine.Infer.legs
+#print axioms GLC1.ProjectiveLine.Infer.agree
+#print axioms GLC1.ProjectiveLine.Infer.transition_of_iso
+#print axioms GLC1.ProjectiveLine.Infer.fromUnit
+#print axioms GLC1.ProjectiveLine.Infer.transition_fromUnit
+#print axioms GLC1.ProjectiveLine.Infer.chart_equation
+#print axioms GLC1.ProjectiveLine.Infer.reduced_derivative
+#print axioms GLC1.ProjectiveLine.Infer.reconstruct
+#print axioms GLC1.ProjectiveLine.Infer.unchanged
+#print axioms GLC1.ProjectiveLine.Infer.undoIso
+#print axioms GLC1.ProjectiveLine.Infer.changed
+#print axioms GLC1.ProjectiveLine.Infer.lifted
+#print axioms GLC1.ProjectiveLine.Infer.same_reduction
+#print axioms GLC1.ProjectiveLine.Infer.changed_one
+#print axioms GLC1.ProjectiveLine.Infer.rational
 #print axioms GLC1.ProjectiveLine.Connection.nabla
 #print axioms GLC1.ProjectiveLine.Connection.nabla_apply
 #print axioms GLC1.ProjectiveLine.Connection.leibniz
@@ -17650,6 +17697,40 @@ example (m : InfLine.Lift (AFrame.testReduction ℚ)) :
   AFrame.signed_test ℚ m
 end ProjectiveAFrameSmoke
 
+noncomputable section ProjectiveInferSmoke
+open CategoryTheory AlgebraicGeometry Polynomial GLCSchemeModulePullback
+open GLC1.ProjectiveLine
+set_option maxHeartbeats 1400000
+
+example {S : (Effective.space ℚ).Modules} (L : AFrame.LocallyLine S)
+    (τ : (pull (AFrame.inclusion ℚ)).obj S ≅ SheafOfModules.unit (TwoChart.model ℚ).ringCatSheaf) :
+    (Effective.extractedTransition (Effective.inferredFrames (AFrame.charts L τ))).val.fst = 1 :=
+  Infer.normalized L τ
+
+example (i : TwoChart.Side.{0}) (x : InfLine.Line ℚ .geometric false)
+    (U : (Spec (CommRingCat.of (DualNumber ℚ[X]))).Opens)
+    (s : GLCAffineCartier.Regular.Sec (Effective.dualChartLine ℚ) U) :
+    AFrame.reduceOn U (KUniversal.extract U ((Effective.chartOp x i).app U s)) =
+      Effective.scalarD (RegularDR.chartDer ℚ i) (AFrame.fiber ℚ ⁻¹ᵁ U)
+        (AFrame.reduceOn U (KUniversal.extract U s)) := Infer.horizontal i x U s
+
+example (i : TwoChart.Side.{0}) :
+    (pull (AFrame.fiber ℚ)).map ((Infer.changed ℚ i).hom ≫
+      (GLCAffineTildeUnit.sheafIso (R := DualNumber ℚ[X])).hom) ≫
+      (pullUnitIso (AFrame.fiber ℚ)).hom =
+    (pull (AFrame.fiber ℚ)).map ((Effective.chartIso ℚ (Effective.lineUnit (InfLine.mixed ℚ)) i).hom ≫
+      (GLCAffineTildeUnit.sheafIso (R := DualNumber ℚ[X])).hom) ≫
+      (pullUnitIso (AFrame.fiber ℚ)).hom := Infer.same_reduction ℚ i
+
+example : Effective.extractedTransition (Infer.changed ℚ) ≠
+    Effective.extractedTransition (Effective.chartIso ℚ (Effective.lineUnit (InfLine.mixed ℚ))) :=
+  Infer.rational.1
+
+example : Effective.nabla (InfLine.mixed ℚ) ≫ Effective.forgetMap (Effective.onForms (InfLine.undo ℚ)) =
+    Effective.forgetMap (Effective.onLine (InfLine.undo ℚ)) ≫
+      Effective.nabla (InfLine.trivial ℚ .geometric true) := Infer.rational.2
+end ProjectiveInferSmoke
+
 section ConnectionCommutatorSmoke
 local notation "WQ" => (ℚ × ℚ)
 local notation "twiceDX" => ((2 : ℚ) • dxQ : Derivation ℚ PolyQ PolyQ)
@@ -29462,6 +29543,43 @@ expected = {
     "GLC1.ProjectiveLine.AFrame.testReduction",
     "GLC1.ProjectiveLine.AFrame.signed_test",
     "GLC1.ProjectiveLine.AFrame.rational",
+    "GLC1.ProjectiveLine.Infer.post",
+    "GLC1.ProjectiveLine.Infer.trans",
+    "GLC1.ProjectiveLine.Infer.units",
+    "GLC1.ProjectiveLine.Infer.triple",
+    "GLC1.ProjectiveLine.Infer.after",
+    "GLC1.ProjectiveLine.Infer.unweighted",
+    "GLC1.ProjectiveLine.Infer.detect",
+    "GLC1.ProjectiveLine.Infer.chart_drop",
+    "GLC1.ProjectiveLine.Infer.route_drop",
+    "GLC1.ProjectiveLine.Infer.overlap_drop",
+    "GLC1.ProjectiveLine.Infer.normalized",
+    "GLC1.ProjectiveLine.Infer.scalar_drop",
+    "GLC1.ProjectiveLine.Infer.horizontal",
+    "GLC1.ProjectiveLine.Infer.no_pair",
+    "GLC1.ProjectiveLine.Infer.no_dual",
+    "GLC1.ProjectiveLine.Infer.form_zero",
+    "GLC1.ProjectiveLine.Infer.tensor_change",
+    "GLC1.ProjectiveLine.Infer.spans",
+    "GLC1.ProjectiveLine.Infer.generated",
+    "GLC1.ProjectiveLine.Infer.trivialize",
+    "GLC1.ProjectiveLine.Infer.automatic",
+    "GLC1.ProjectiveLine.Infer.frames",
+    "GLC1.ProjectiveLine.Infer.legs",
+    "GLC1.ProjectiveLine.Infer.agree",
+    "GLC1.ProjectiveLine.Infer.transition_of_iso",
+    "GLC1.ProjectiveLine.Infer.fromUnit",
+    "GLC1.ProjectiveLine.Infer.transition_fromUnit",
+    "GLC1.ProjectiveLine.Infer.chart_equation",
+    "GLC1.ProjectiveLine.Infer.reduced_derivative",
+    "GLC1.ProjectiveLine.Infer.reconstruct",
+    "GLC1.ProjectiveLine.Infer.unchanged",
+    "GLC1.ProjectiveLine.Infer.undoIso",
+    "GLC1.ProjectiveLine.Infer.changed",
+    "GLC1.ProjectiveLine.Infer.lifted",
+    "GLC1.ProjectiveLine.Infer.same_reduction",
+    "GLC1.ProjectiveLine.Infer.changed_one",
+    "GLC1.ProjectiveLine.Infer.rational",
     "GLC1.ProjectiveLine.Connection.nabla",
     "GLC1.ProjectiveLine.Connection.nabla_apply",
     "GLC1.ProjectiveLine.Connection.leibniz",

@@ -2948,11 +2948,14 @@ universal relative differential. [Transport](GLCProjectiveKLineTransport.lean)
 in either direction preserves the horizontal equation. The form map in
 that equation is [forced](GLCProjectiveKLineMaps.lean) by the line map.
 
-The two free frames on each of the source and form target, normalized
-reduction, overlap compatibility and the chart formulas for the given
-additive operator are still inputs. Neither a global horizontal comparison
-nor a tensor presentation of the target is required. The [rational tests](GLCProjectiveKLineExample.lean)
-use the mixed gauge and the nonzero ε dX on the zero chart.
+The [frame-free reconstruction](GLCProjectiveInferRealize.lean) takes a
+locally free line on this thickening, a trivialization on the special
+fibre, and an additive operator satisfying the intrinsic connection law
+with its tensor target. It infers the two signed operators and the
+horizontal overlap transition. [Reduction](GLCProjectiveInferHorizontal.lean)
+gives the ordinary signed derivative on every chart subopen. The
+[proof and gauge test](RANK-ONE-REDUCED-FRAMES.md) explain why choices
+of lifts can give different Laurent transitions.
 
 ### Nilpotent Laurent transitions and the regular connection obstruction
 

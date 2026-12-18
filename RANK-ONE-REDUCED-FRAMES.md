@@ -56,6 +56,45 @@ presentations. Its Quasicoherent file supplies no affine equivalence
 with modules or projectivity theorem for locally free sheaves. The
 argument here uses local rank one directly and needs no additional
 quasi-coherence hypothesis. It is specific to these affine charts.
-The connection coefficients, their compatibility, and a calculation
-of the reduction of the extracted Laurent unit are separate from this
-frame construction.
+
+## Reconstruction with the intrinsic relative connection
+
+[Infer.reconstruct](GLCProjectiveInferRealize.lean) starts with this
+locally free line S, a trivialization τ of its special fibre, and a map
+of abelian sheaves d from S to a module sheaf F. The hypothesis
+`KLine.Connection (differential k) d` requires a pairing representing
+the tensor of the universal relative differentials with S in F and
+the Leibniz equation on every open. No chart operator, potential,
+transition or frame for F is supplied.
+
+The [two overlap routes](GLCProjectiveInferReduction.lean) send either
+lifted frame to the same restriction of τ. Thus the Laurent transition
+reduces to one. Write it as 1 + εf. The normalized splitting of the
+function difference gives a pair of polynomials with difference f.
+Its signed Čech–de Rham boundary [constructs a line](GLCProjectiveInferFrames.lean)
+with this exact transition and compatible potentials in dX and −dY.
+The equalizer comparison recovers S in the chosen lifts.
+
+To see why this recovers d itself, the tensor property first identifies
+the two targets. Every global section of the signed form target
+[vanishes](GLCProjectiveInferVanish.lean). Apply negative-twist matching
+to the ordinary coefficients, then to the ε coefficients. The line is
+gauge isomorphic to the trivial line, so restrictions of global sections
+[generate locally](GLCProjectiveInferGenerator.lean). The two operators
+agree on these generators by vanishing, then on all local multiples by
+Leibniz and on every open by locality. This gives the
+[horizontal comparison](GLCProjectiveInferConnection.lean) and its
+transport to the Kähler target.
+
+Even horizontality of the reduced trivialization in these frames follows
+from the calculation. The potentials have zero reduction and
+[reduction commutes with differentiation](GLCProjectiveInferHorizontal.lean)
+on every chart subopen by clearing one regular denominator. In the
+[rational regression](GLCProjectiveInferExample.lean) multiplying chart
+coordinates by 1 + εX and 1 + εY preserves both reduced sheaf maps.
+It turns the transition 1 + ε(X − X⁻¹) into 1. The actual comparison is
+horizontal and the two transitions differ.
+
+This argument concerns the specified dual-number projective line and
+the indicated tensor and connection law. It makes no assertion about
+other thickenings, a moduli stack or a derived tangent comparison.
