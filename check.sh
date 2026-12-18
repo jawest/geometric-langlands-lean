@@ -154,6 +154,7 @@ import GLCLaurentOperators
 import GLCProjectiveLineOperators
 import GLCSpencerOverlap
 import GLCSpencerHomClass
+import GLCSpencerTwoClass
 import GLCPrincipalRestriction
 import GLCPrincipalGluing
 import GLCOperatorSections
@@ -5809,6 +5810,95 @@ set_option warningAsError true
 #print axioms GLCSpencer.Compare.map_class
 #print axioms GLCSpencer.Compare.residue_one
 #print axioms GLCSpencer.Compare.overlap_nonzero
+#print axioms GLCSpencer.Two.basisMap
+#print axioms GLCSpencer.Two.basis_apply
+#print axioms GLCSpencer.Two.basis_insert
+#print axioms GLCSpencer.Two.basis_inverse
+#print axioms GLCSpencer.Two.left_entries
+#print axioms GLCSpencer.Two.right_entries
+#print axioms GLCSpencer.Two.conjugate_entries
+#print axioms GLCSpencer.Two.cycle
+#print axioms GLCSpencer.Two.image
+#print axioms GLCSpencer.Two.modes
+#print axioms GLCSpencer.Two.ordinary
+#print axioms GLCSpencer.Two.matrix_residue
+#print axioms GLCSpencer.Two.class_action
+#print axioms GLCSpencer.Two.detects
+#print axioms GLCSpencer.Two.not_boundary
+#print axioms GLCSpencer.Two.off_diagonal
+#print axioms GLCSpencer.Two.doubles
+#print axioms GLCSpencer.Two.Hom
+#print axioms GLCSpencer.Two.insert
+#print axioms GLCSpencer.Two.insert_coord
+#print axioms GLCSpencer.Two.entryOf
+#print axioms GLCSpencer.Two.assemble
+#print axioms GLCSpencer.Two.assembled
+#print axioms GLCSpencer.Two.decompose
+#print axioms GLCSpencer.Two.expand
+#print axioms GLCSpencer.Two.entries
+#print axioms GLCSpencer.Two.twice_insert
+#print axioms GLCSpencer.Two.post
+#print axioms GLCSpencer.Two.precompose
+#print axioms GLCSpencer.Two.pre_matrix
+#print axioms GLCSpencer.Two.resolution
+#print axioms GLCSpencer.Two.hom_differential
+#print axioms GLCSpencer.Two.block
+#print axioms GLCSpencer.Two.twistTwo
+#print axioms GLCSpencer.Two.project
+#print axioms GLCSpencer.Two.project_entries
+#print axioms GLCSpencer.Two.projected
+#print axioms GLCSpencer.Two.scalar_projection
+#print axioms GLCSpencer.Two.projected_entries
+#print axioms GLCSpencer.Two.endTerm
+#print axioms GLCSpencer.Two.terminal
+#print axioms GLCSpencer.Two.witness
+#print axioms GLCSpencer.Two.witness_entry
+#print axioms GLCSpencer.Two.end_translate
+#print axioms GLCSpencer.Two.logarithm
+#print axioms GLCSpencer.Two.witness_closed
+#print axioms GLCSpencer.Two.witness_degree
+#print axioms GLCSpencer.Two.witness_action
+#print axioms GLCSpencer.Two.terminal_conjugate
+#print axioms GLCSpencer.Two.zero_twice
+#print axioms GLCSpencer.Two.sequence
+#print axioms GLCSpencer.Two.exact_twice
+#print axioms GLCSpencer.Two.polynomial_exact
+#print axioms GLCSpencer.Two.laurent_exact
+#print axioms GLCSpencer.Two.ChartHom
+#print axioms GLCSpencer.Two.EdgeHom
+#print axioms GLCSpencer.Two.transfer
+#print axioms GLCSpencer.Two.transfer_entry
+#print axioms GLCSpencer.Two.restrict_chart
+#print axioms GLCSpencer.Two.restrict_infinity
+#print axioms GLCSpencer.Two.restrict_commutes
+#print axioms GLCSpencer.Two.thick
+#print axioms GLCSpencer.Two.signed
+#print axioms GLCSpencer.Two.change
+#print axioms GLCSpencer.Two.nilpotent
+#print axioms GLCSpencer.Two.shear
+#print axioms GLCSpencer.Two.shear_value
+#print axioms GLCSpencer.Two.extract
+#print axioms GLCSpencer.Two.extract_change
+#print axioms GLCSpencer.Two.V
+#print axioms GLCSpencer.Two.Twin
+#print axioms GLCSpencer.Two.tmul_read
+#print axioms GLCSpencer.Two.coords
+#print axioms GLCSpencer.Two.coords_tmul
+#print axioms GLCSpencer.Two.twice
+#print axioms GLCSpencer.Two.twice_apply
+#print axioms GLCSpencer.Two.twice_tmul
+#print axioms GLCSpencer.Two.Row
+#print axioms GLCSpencer.Two.Total
+#print axioms GLCSpencer.Two.diffOne
+#print axioms GLCSpencer.Two.translate
+#print axioms GLCSpencer.Two.signed_entry
+#print axioms GLCSpencer.Two.compareTotal
+#print axioms GLCSpencer.Two.D
+#print axioms GLCSpencer.Two.comparison_d
+#print axioms GLCSpencer.Two.square_zero
+#print axioms GLCSpencer.Two.comparison_act
+#print axioms GLCSpencer.Two.differential_act
+#print axioms GLCSpencer.Two.comparison_conjugate
 #print axioms GLCSpencer.Compare.off_ideal
 #print axioms GLCSpencer.Compare.off_free
 #print axioms GLCSpencer.Compare.off_hom
@@ -16955,6 +17045,31 @@ example :
     overlapClass ℚ ≠ 0 :=
   ⟨residue_one ℚ,overlap_nonzero ℚ⟩
 end SpencerHomSmoke
+
+noncomputable section SpencerTwoSmoke
+open GLCSpencer.Two GLC1.ProjectiveLine.MatCup
+set_option maxHeartbeats 1100000
+set_option synthInstance.maxHeartbeats 120000
+
+example :
+    (sequence ℚ (GLCSpencer.dP ℚ) (GLCSpencer.evalP ℚ) (GLCSpencer.eval_dP ℚ)).ShortExact ∧
+    (sequence ℚ (GLCSpencer.dL ℚ) (GLCSpencer.evalL ℚ) (GLCSpencer.eval_dL ℚ)).ShortExact :=
+  ⟨polynomial_exact ℚ, laurent_exact ℚ⟩
+
+-- The upper root is detected before and after removing the constant modes.
+example :
+    (framed ℚ (GLCSpencer.Two.image ℚ true upper)) 0 1 = 1 ∧
+    (framed ℚ (GLCSpencer.Two.image ℚ true upper)).trace = 0 ∧
+    GLCSpencer.Two.image ℚ true upper ≠ 0 ∧ GLCSpencer.Two.image ℚ false upper ≠ 0 :=
+  off_diagonal
+
+example : framed ℚ (actClass ℚ true dilation (GLCSpencer.Two.image ℚ true upper)) 0 1 = 2 :=
+  doubles
+
+example (x : Total ℚ) : D ℚ x ≠ witness ℚ upper :=
+  not_boundary ℚ upper
+    (fun h => one_ne_zero (congrArg (fun a : Mat ℚ => a 0 1) h : (1 : ℚ) = 0)) x
+end SpencerTwoSmoke
 
 section InversionSmoke
 open GLCLaurent
@@ -28597,6 +28712,95 @@ expected = {
     "GLCSpencer.Compare.map_class",
     "GLCSpencer.Compare.residue_one",
     "GLCSpencer.Compare.overlap_nonzero",
+    "GLCSpencer.Two.basisMap",
+    "GLCSpencer.Two.basis_apply",
+    "GLCSpencer.Two.basis_insert",
+    "GLCSpencer.Two.basis_inverse",
+    "GLCSpencer.Two.left_entries",
+    "GLCSpencer.Two.right_entries",
+    "GLCSpencer.Two.conjugate_entries",
+    "GLCSpencer.Two.cycle",
+    "GLCSpencer.Two.image",
+    "GLCSpencer.Two.modes",
+    "GLCSpencer.Two.ordinary",
+    "GLCSpencer.Two.matrix_residue",
+    "GLCSpencer.Two.class_action",
+    "GLCSpencer.Two.detects",
+    "GLCSpencer.Two.not_boundary",
+    "GLCSpencer.Two.off_diagonal",
+    "GLCSpencer.Two.doubles",
+    "GLCSpencer.Two.Hom",
+    "GLCSpencer.Two.insert",
+    "GLCSpencer.Two.insert_coord",
+    "GLCSpencer.Two.entryOf",
+    "GLCSpencer.Two.assemble",
+    "GLCSpencer.Two.assembled",
+    "GLCSpencer.Two.decompose",
+    "GLCSpencer.Two.expand",
+    "GLCSpencer.Two.entries",
+    "GLCSpencer.Two.twice_insert",
+    "GLCSpencer.Two.post",
+    "GLCSpencer.Two.precompose",
+    "GLCSpencer.Two.pre_matrix",
+    "GLCSpencer.Two.resolution",
+    "GLCSpencer.Two.hom_differential",
+    "GLCSpencer.Two.block",
+    "GLCSpencer.Two.twistTwo",
+    "GLCSpencer.Two.project",
+    "GLCSpencer.Two.project_entries",
+    "GLCSpencer.Two.projected",
+    "GLCSpencer.Two.scalar_projection",
+    "GLCSpencer.Two.projected_entries",
+    "GLCSpencer.Two.endTerm",
+    "GLCSpencer.Two.terminal",
+    "GLCSpencer.Two.witness",
+    "GLCSpencer.Two.witness_entry",
+    "GLCSpencer.Two.end_translate",
+    "GLCSpencer.Two.logarithm",
+    "GLCSpencer.Two.witness_closed",
+    "GLCSpencer.Two.witness_degree",
+    "GLCSpencer.Two.witness_action",
+    "GLCSpencer.Two.terminal_conjugate",
+    "GLCSpencer.Two.zero_twice",
+    "GLCSpencer.Two.sequence",
+    "GLCSpencer.Two.exact_twice",
+    "GLCSpencer.Two.polynomial_exact",
+    "GLCSpencer.Two.laurent_exact",
+    "GLCSpencer.Two.ChartHom",
+    "GLCSpencer.Two.EdgeHom",
+    "GLCSpencer.Two.transfer",
+    "GLCSpencer.Two.transfer_entry",
+    "GLCSpencer.Two.restrict_chart",
+    "GLCSpencer.Two.restrict_infinity",
+    "GLCSpencer.Two.restrict_commutes",
+    "GLCSpencer.Two.thick",
+    "GLCSpencer.Two.signed",
+    "GLCSpencer.Two.change",
+    "GLCSpencer.Two.nilpotent",
+    "GLCSpencer.Two.shear",
+    "GLCSpencer.Two.shear_value",
+    "GLCSpencer.Two.extract",
+    "GLCSpencer.Two.extract_change",
+    "GLCSpencer.Two.V",
+    "GLCSpencer.Two.Twin",
+    "GLCSpencer.Two.tmul_read",
+    "GLCSpencer.Two.coords",
+    "GLCSpencer.Two.coords_tmul",
+    "GLCSpencer.Two.twice",
+    "GLCSpencer.Two.twice_apply",
+    "GLCSpencer.Two.twice_tmul",
+    "GLCSpencer.Two.Row",
+    "GLCSpencer.Two.Total",
+    "GLCSpencer.Two.diffOne",
+    "GLCSpencer.Two.translate",
+    "GLCSpencer.Two.signed_entry",
+    "GLCSpencer.Two.compareTotal",
+    "GLCSpencer.Two.D",
+    "GLCSpencer.Two.comparison_d",
+    "GLCSpencer.Two.square_zero",
+    "GLCSpencer.Two.comparison_act",
+    "GLCSpencer.Two.differential_act",
+    "GLCSpencer.Two.comparison_conjugate",
     "GLCSpencer.Compare.off_ideal",
     "GLCSpencer.Compare.off_free",
     "GLCSpencer.Compare.off_hom",

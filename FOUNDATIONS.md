@@ -3785,6 +3785,22 @@ No dependency or toolchain upgrade is required for the former.
    Projecting 1+b to its εe₀ component on e₁ and augmenting gives
    [the same degree-zero class](GLCSpencerHomClass.lean) as dX/X,
    with residue +1. This compares the displayed strict complexes.
+
+   For the trivial rank-two connection, [tensoring with k²](GLCSpencerTwoTensor.lean)
+   preserves both [exact Spencer sequences](GLCSpencerTwoResolution.lean).
+   The [entries](GLCSpencerTwoEntries.lean) of the operator-linear maps
+   give the full two-by-two matrix of [Hom differentials](GLCSpencerTwoMaps.lean).
+   The [restriction maps](GLCSpencerTwoRestrictions.lean) account for
+   the infinity generator. A [constant basis change](GLCSpencerTwoBasis.lean)
+   acts by conjugation. The [signed total](GLCSpencerTwoTotal.lean)
+   identifies the shifted degrees −2, −1, 0 with matrix Čech–de Rham
+   degrees 0, 1, 2.
+   The [square-zero automorphism](GLCSpencerTwoShear.lean) with
+   [overlap correction](GLCSpencerTwoOverlap.lean) X⁻¹ times a matrix A
+   maps to the [logarithmic matrix](GLCSpencerTwoRepresentative.lean)
+   A dX/X. The [class](GLCSpencerTwoClass.lean) recovers A as its
+   residue. In particular E₁₂ survives despite its zero trace, and
+   conjugation by diag(2,1) doubles its residue over ℚ.
    General derived descent and a moduli-stack comparison remain open.
 
 
