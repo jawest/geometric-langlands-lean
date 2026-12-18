@@ -124,6 +124,7 @@ import GLCUnionFlagTest
 import GLCDirectTest
 import GLCDiscardTest
 import GLCSubstageTest
+import GLCEnvelopeTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -15018,6 +15019,110 @@ set_option warningAsError true
 #print axioms GLCFoundations.FiniteSubcomplex.Rational.forced
 #print axioms GLCFoundations.FiniteSubcomplex.Rational.early_bottom
 #print axioms GLCFoundations.FiniteSubcomplex.Rational.regression
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.joinedFront
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.leftFace
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.left_omits
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.left_meet
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.Starts
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.emptyFace
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.vertexEdge
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.rightFace
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.right_omits
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.right_ordered
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.right_meet
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.shellEdge
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.AfterFirst
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.flip
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.Closure
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.sections
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.right
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.extend
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.base_from_face
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.covers
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.initial_iff
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.index
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.interpolate
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.movie
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.reflective
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.U
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.H
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.unitH
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.cycles_fixed
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.detectU
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.Block
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.combine
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.d_combine
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.injective
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.freePart
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.surjective
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.decompose
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.Bi
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.Label
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.bU
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.bH
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.point
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.vector
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.line
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.disk
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.trim
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.act
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.act_combine
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.act_boundary
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.select
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.select_on
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.axis
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.F
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.slot
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.member
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.vector_ne
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.on_axis
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.slot_select
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.coord
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.sub
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.all_in
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.bound
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.on_coord
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.selected
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.pick
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.pick_slot
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.diagonal
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.off
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.absent
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.drop
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.support
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.needed
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.enlarge
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.recover
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.pieces
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.assemble
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.component
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.readback
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.assemble_readback
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.onto_component
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.readback_assemble
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.compare
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.close
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.down
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.down_covers
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.smallCone
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.leg
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.small_initial
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.small_perfect
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.small_legs
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.sum_support
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.sum_classes
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.down_initial
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.covered
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.colimit
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.witness_map
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.transfer
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.perfect_colimit
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.retract
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.retract_eq
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.primitive
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.Test.D
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.Test.closure
+#print axioms GLCFoundations.FiniteSubcomplex.Envelope.Test.regression
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -25120,6 +25225,29 @@ example : h ∈ later.W (-2) ∧ q ∈ later.W (-1) ∧ q ≠ 0 ∧ early < late
 example : (¬ ∃ x ∈ early.W (-2), (disk.d (-2) (-1)).hom x = q) ∧
     ∃ x ∈ later.W (-2), (disk.d (-2) (-1)).hom x = q := regression.2.2.2.2
 end SubstageSmoke
+
+noncomputable section EnvelopeSmoke
+open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FiniteSubcomplex
+open Simplicial Opposite HomologicalComplex
+universe uEnv
+variable {k : Type uEnv} [Field k] {A X : FieldStages.Weights.Ch k} {S : Stage X}
+example : S ≤ Envelope.coord X (Envelope.support X S) := Envelope.enlarge S
+example (s : Finset (Envelope.Label X)) :
+    Envelope.support X (Envelope.coord X s) = s := Envelope.recover s
+example : FieldStages.diagram (Envelope.F X) ≅ Envelope.pieces X := Envelope.compare X
+example : Assembly.Covers (Envelope.down X) := Envelope.down_covers X
+example (c : FiniteSubcomplex.Comparison X) : c.Covered := Envelope.covered c
+example : IsColimitVertex (nerveDiagram X) (canonical X) := Envelope.colimit X
+example (h : PerfectNerve.Good A) :
+    IsColimitVertex (nerveDiagram X ≫ Spaces.toSpaces A)
+      (Spaces.applyCone (Spaces.toSpaces A) (canonical X)) :=
+  Envelope.perfect_colimit X A h
+example : FiniteSubcomplex.Rational.early < Envelope.Test.closure ∧
+    ∃ v ∈ Envelope.Test.closure.W (-2),
+      (Envelope.Test.D.d (-2) (-1)).hom v = FiniteSubcomplex.Rational.q :=
+  ⟨Envelope.Test.regression.2.2.1,Envelope.Test.regression.2.2.2.2.2⟩
+end EnvelopeSmoke
 
 noncomputable section TransferSmoke
 open GLCFoundations GLCFoundations.CoherentNerve GLCFoundations.CoherentNerve.Cocones
@@ -39571,6 +39699,110 @@ expected = {
     "GLCFoundations.FiniteSubcomplex.Rational.forced",
     "GLCFoundations.FiniteSubcomplex.Rational.early_bottom",
     "GLCFoundations.FiniteSubcomplex.Rational.regression",
+    "GLCFoundations.FiniteSubcomplex.Envelope.joinedFront",
+    "GLCFoundations.FiniteSubcomplex.Envelope.leftFace",
+    "GLCFoundations.FiniteSubcomplex.Envelope.left_omits",
+    "GLCFoundations.FiniteSubcomplex.Envelope.left_meet",
+    "GLCFoundations.FiniteSubcomplex.Envelope.Starts",
+    "GLCFoundations.FiniteSubcomplex.Envelope.emptyFace",
+    "GLCFoundations.FiniteSubcomplex.Envelope.vertexEdge",
+    "GLCFoundations.FiniteSubcomplex.Envelope.rightFace",
+    "GLCFoundations.FiniteSubcomplex.Envelope.right_omits",
+    "GLCFoundations.FiniteSubcomplex.Envelope.right_ordered",
+    "GLCFoundations.FiniteSubcomplex.Envelope.right_meet",
+    "GLCFoundations.FiniteSubcomplex.Envelope.shellEdge",
+    "GLCFoundations.FiniteSubcomplex.Envelope.AfterFirst",
+    "GLCFoundations.FiniteSubcomplex.Envelope.flip",
+    "GLCFoundations.FiniteSubcomplex.Envelope.Closure",
+    "GLCFoundations.FiniteSubcomplex.Envelope.sections",
+    "GLCFoundations.FiniteSubcomplex.Envelope.right",
+    "GLCFoundations.FiniteSubcomplex.Envelope.extend",
+    "GLCFoundations.FiniteSubcomplex.Envelope.base_from_face",
+    "GLCFoundations.FiniteSubcomplex.Envelope.covers",
+    "GLCFoundations.FiniteSubcomplex.Envelope.initial_iff",
+    "GLCFoundations.FiniteSubcomplex.Envelope.index",
+    "GLCFoundations.FiniteSubcomplex.Envelope.interpolate",
+    "GLCFoundations.FiniteSubcomplex.Envelope.movie",
+    "GLCFoundations.FiniteSubcomplex.Envelope.reflective",
+    "GLCFoundations.FiniteSubcomplex.Envelope.U",
+    "GLCFoundations.FiniteSubcomplex.Envelope.H",
+    "GLCFoundations.FiniteSubcomplex.Envelope.unitH",
+    "GLCFoundations.FiniteSubcomplex.Envelope.cycles_fixed",
+    "GLCFoundations.FiniteSubcomplex.Envelope.detectU",
+    "GLCFoundations.FiniteSubcomplex.Envelope.Block",
+    "GLCFoundations.FiniteSubcomplex.Envelope.combine",
+    "GLCFoundations.FiniteSubcomplex.Envelope.d_combine",
+    "GLCFoundations.FiniteSubcomplex.Envelope.injective",
+    "GLCFoundations.FiniteSubcomplex.Envelope.freePart",
+    "GLCFoundations.FiniteSubcomplex.Envelope.surjective",
+    "GLCFoundations.FiniteSubcomplex.Envelope.decompose",
+    "GLCFoundations.FiniteSubcomplex.Envelope.Bi",
+    "GLCFoundations.FiniteSubcomplex.Envelope.Label",
+    "GLCFoundations.FiniteSubcomplex.Envelope.bU",
+    "GLCFoundations.FiniteSubcomplex.Envelope.bH",
+    "GLCFoundations.FiniteSubcomplex.Envelope.point",
+    "GLCFoundations.FiniteSubcomplex.Envelope.vector",
+    "GLCFoundations.FiniteSubcomplex.Envelope.line",
+    "GLCFoundations.FiniteSubcomplex.Envelope.disk",
+    "GLCFoundations.FiniteSubcomplex.Envelope.trim",
+    "GLCFoundations.FiniteSubcomplex.Envelope.act",
+    "GLCFoundations.FiniteSubcomplex.Envelope.act_combine",
+    "GLCFoundations.FiniteSubcomplex.Envelope.act_boundary",
+    "GLCFoundations.FiniteSubcomplex.Envelope.select",
+    "GLCFoundations.FiniteSubcomplex.Envelope.select_on",
+    "GLCFoundations.FiniteSubcomplex.Envelope.axis",
+    "GLCFoundations.FiniteSubcomplex.Envelope.F",
+    "GLCFoundations.FiniteSubcomplex.Envelope.slot",
+    "GLCFoundations.FiniteSubcomplex.Envelope.member",
+    "GLCFoundations.FiniteSubcomplex.Envelope.vector_ne",
+    "GLCFoundations.FiniteSubcomplex.Envelope.on_axis",
+    "GLCFoundations.FiniteSubcomplex.Envelope.slot_select",
+    "GLCFoundations.FiniteSubcomplex.Envelope.coord",
+    "GLCFoundations.FiniteSubcomplex.Envelope.sub",
+    "GLCFoundations.FiniteSubcomplex.Envelope.all_in",
+    "GLCFoundations.FiniteSubcomplex.Envelope.bound",
+    "GLCFoundations.FiniteSubcomplex.Envelope.on_coord",
+    "GLCFoundations.FiniteSubcomplex.Envelope.selected",
+    "GLCFoundations.FiniteSubcomplex.Envelope.pick",
+    "GLCFoundations.FiniteSubcomplex.Envelope.pick_slot",
+    "GLCFoundations.FiniteSubcomplex.Envelope.diagonal",
+    "GLCFoundations.FiniteSubcomplex.Envelope.off",
+    "GLCFoundations.FiniteSubcomplex.Envelope.absent",
+    "GLCFoundations.FiniteSubcomplex.Envelope.drop",
+    "GLCFoundations.FiniteSubcomplex.Envelope.support",
+    "GLCFoundations.FiniteSubcomplex.Envelope.needed",
+    "GLCFoundations.FiniteSubcomplex.Envelope.enlarge",
+    "GLCFoundations.FiniteSubcomplex.Envelope.recover",
+    "GLCFoundations.FiniteSubcomplex.Envelope.pieces",
+    "GLCFoundations.FiniteSubcomplex.Envelope.assemble",
+    "GLCFoundations.FiniteSubcomplex.Envelope.component",
+    "GLCFoundations.FiniteSubcomplex.Envelope.readback",
+    "GLCFoundations.FiniteSubcomplex.Envelope.assemble_readback",
+    "GLCFoundations.FiniteSubcomplex.Envelope.onto_component",
+    "GLCFoundations.FiniteSubcomplex.Envelope.readback_assemble",
+    "GLCFoundations.FiniteSubcomplex.Envelope.compare",
+    "GLCFoundations.FiniteSubcomplex.Envelope.close",
+    "GLCFoundations.FiniteSubcomplex.Envelope.down",
+    "GLCFoundations.FiniteSubcomplex.Envelope.down_covers",
+    "GLCFoundations.FiniteSubcomplex.Envelope.smallCone",
+    "GLCFoundations.FiniteSubcomplex.Envelope.leg",
+    "GLCFoundations.FiniteSubcomplex.Envelope.small_initial",
+    "GLCFoundations.FiniteSubcomplex.Envelope.small_perfect",
+    "GLCFoundations.FiniteSubcomplex.Envelope.small_legs",
+    "GLCFoundations.FiniteSubcomplex.Envelope.sum_support",
+    "GLCFoundations.FiniteSubcomplex.Envelope.sum_classes",
+    "GLCFoundations.FiniteSubcomplex.Envelope.down_initial",
+    "GLCFoundations.FiniteSubcomplex.Envelope.covered",
+    "GLCFoundations.FiniteSubcomplex.Envelope.colimit",
+    "GLCFoundations.FiniteSubcomplex.Envelope.witness_map",
+    "GLCFoundations.FiniteSubcomplex.Envelope.transfer",
+    "GLCFoundations.FiniteSubcomplex.Envelope.perfect_colimit",
+    "GLCFoundations.FiniteSubcomplex.Envelope.retract",
+    "GLCFoundations.FiniteSubcomplex.Envelope.retract_eq",
+    "GLCFoundations.FiniteSubcomplex.Envelope.primitive",
+    "GLCFoundations.FiniteSubcomplex.Envelope.Test.D",
+    "GLCFoundations.FiniteSubcomplex.Envelope.Test.closure",
+    "GLCFoundations.FiniteSubcomplex.Envelope.Test.regression",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

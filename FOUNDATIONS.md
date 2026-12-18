@@ -1490,14 +1490,35 @@ DG or geometric hypotheses of either part.
      this proves [an exact criterion](GLCSubstageCoverage.lean).
      The specified cocone is initial if and only if every cohomology
      class of the independent coherent apex comes from one of its
-     finite-stage legs. That coverage condition remains open.
+     finite-stage legs.
+   * [Coordinate blocks](GLCEnvelopeSplit.lean) in degree i consist
+     of cohomology, a complement Uᵢ to the cycles and a copy of Uᵢ₋₁
+     mapped in by d. Choosing bases gives [one-term lines and two-term
+     disks](GLCEnvelopeProject.lean). The basis choices enter only the
+     proof. Their finite sums are [naturally isomorphic](GLCEnvelopeIso.lean)
+     to coordinate subcomplexes. Each stage has a [least coordinate
+     enlargement](GLCEnvelopeLeast.lean) determined by the projections
+     that are nonzero on it.
+   * A reflective inclusion of posets gives a [relative deformation
+     of reversed nerves](GLCEnvelopePoset.lean). Index horns missing a
+     non-first face become inner horns after adjoining the parameter
+     block, including [index dimension one](GLCEnvelopeWall.lean).
+     [Relative cylinder lifting](GLCEnvelopeCylinder.lean) then shows
+     restriction of full join cocone categories [lifts every simplicial
+     boundary](GLCEnvelopeCovers.lean) and detects initiality.
+   * For these coordinate stages the [finite-sum colimit](GLCEnvelopeTransport.lean)
+     gives the required [coverage and initiality](GLCEnvelopeClasses.lean).
+     Mapping from any perfect complex [preserves this coherent
+     colimit](GLCEnvelopePerfect.lean) in the Kan-space nerve.
    * In the [rational disk](GLCSubstageTest.lean), q in degree −1 is
      nonzero and has no primitive in the stage it generates. The
      generator h in degree −2 forces q = d h into its own stage.
-     This witnesses a relation appearing strictly later.
+     The [least coordinate enlargement](GLCEnvelopeTest.lean) of
+     the first stage already contains a primitive, so this enlargement
+     is strict.
 
-   These ordinary colimits do not establish arbitrary filtered
-   compactness or stable Ind-completion.
+   These results concern the full poset of finite subcomplexes of X.
+   Arbitrary filtered compactness and stable Ind-completion remain open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
