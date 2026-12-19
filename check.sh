@@ -139,6 +139,9 @@ import GLCLinearPostTest
 import GLCPathRectTest
 import GLCDoubleRectTest
 import GLCChainRectTest
+import GLCPairRectTest
+import GLCEqualRectTest
+import GLCBranchRectTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16228,6 +16231,262 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.BranchRect.Input
+#print axioms GLCFoundations.BranchRect.Input.pull
+#print axioms GLCFoundations.BranchRect.Steps
+#print axioms GLCFoundations.BranchRect.Steps.fork
+#print axioms GLCFoundations.BranchRect.Steps.bottom
+#print axioms GLCFoundations.BranchRect.assemble
+#print axioms GLCFoundations.BranchRect.Steps.pull
+#print axioms GLCFoundations.BranchRect.Steps.pair
+#print axioms GLCFoundations.BranchRect.Steps.remembers
+#print axioms GLCFoundations.BranchRect.K
+#print axioms GLCFoundations.BranchRect.branch
+#print axioms GLCFoundations.BranchRect.generator
+#print axioms GLCFoundations.BranchRect.leg
+#print axioms GLCFoundations.BranchRect.node
+#print axioms GLCFoundations.BranchRect.index
+#print axioms GLCFoundations.BranchRect.word
+#print axioms GLCFoundations.BranchRect.label
+#print axioms GLCFoundations.BranchRect.tag
+#print axioms GLCFoundations.BranchRect.strip
+#print axioms GLCFoundations.BranchRect.at_node
+#print axioms GLCFoundations.BranchRect.subinterval
+#print axioms GLCFoundations.BranchRect.cover
+#print axioms GLCFoundations.BranchRect.endpt
+#print axioms GLCFoundations.BranchRect.constant_leg
+#print axioms GLCFoundations.BranchRect.tag_node
+#print axioms GLCFoundations.BranchRect.read_word
+#print axioms GLCFoundations.BranchRect.tag_cross
+#print axioms GLCFoundations.BranchRect.overlap
+#print axioms GLCFoundations.BranchRect.casesOn
+#print axioms GLCFoundations.BranchRect.detect
+#print axioms GLCFoundations.BranchRect.value
+#print axioms GLCFoundations.BranchRect.value_node
+#print axioms GLCFoundations.BranchRect.Compatible
+#print axioms GLCFoundations.BranchRect.value_leg
+#print axioms GLCFoundations.BranchRect.paste
+#print axioms GLCFoundations.BranchRect.paste_on
+#print axioms GLCFoundations.BranchRect.column
+#print axioms GLCFoundations.BranchRect.paste_at
+#print axioms GLCFoundations.BranchRect.pin
+#print axioms GLCFoundations.BranchRect.pin_eval
+#print axioms GLCFoundations.BranchRect.assemble_edges
+#print axioms GLCFoundations.BranchRect.vertices
+#print axioms GLCFoundations.BranchRect.tip_node
+#print axioms GLCFoundations.BranchRect.tails
+#print axioms GLCFoundations.BranchRect.node_tip
+#print axioms GLCFoundations.BranchRect.input
+#print axioms GLCFoundations.BranchRect.realize
+#print axioms GLCFoundations.BranchRect.view_node
+#print axioms GLCFoundations.BranchRect.Matches
+#print axioms GLCFoundations.BranchRect.Steps.target_comparison
+#print axioms GLCFoundations.BranchRect.upright
+#print axioms GLCFoundations.BranchRect.panel
+#print axioms GLCFoundations.BranchRect.attach
+#print axioms GLCFoundations.BranchRect.at_generator
+#print axioms GLCFoundations.BranchRect.at_left
+#print axioms GLCFoundations.BranchRect.at_right
+#print axioms GLCFoundations.BranchRect.Steps.sweep
+#print axioms GLCFoundations.BranchRect.strictFamily
+#print axioms GLCFoundations.BranchRect.strictFamily_edge
+#print axioms GLCFoundations.BranchRect.strict_base
+#print axioms GLCFoundations.BranchRect.constant_on_time
+#print axioms GLCFoundations.BranchRect.tip_two
+#print axioms GLCFoundations.BranchRect.first_tail
+#print axioms GLCFoundations.BranchRect.last
+#print axioms GLCFoundations.BranchRect.projected_column
+#print axioms GLCFoundations.BranchRect.second_column
+#print axioms GLCFoundations.BranchRect.rectify
+#print axioms GLCFoundations.BranchRect.Steps.common
+#print axioms GLCFoundations.BranchRect.restrict_pair
+#print axioms GLCFoundations.BranchRect.Sample.family
+#print axioms GLCFoundations.BranchRect.Sample.paths
+#print axioms GLCFoundations.BranchRect.Sample.faithful
+#print axioms GLCFoundations.BranchRect.Sample.signs
+#print axioms GLCFoundations.BranchRect.Sample.labels
+#print axioms GLCFoundations.BranchRect.Sample.tiles
+#print axioms GLCFoundations.BranchRect.Sample.original
+#print axioms GLCFoundations.BranchRect.Sample.separates
+#print axioms GLCFoundations.BranchRect.Sample.control
+#print axioms GLCFoundations.BranchRect.Sample.regression
+#print axioms GLCFoundations.EqualRect.adjust
+#print axioms GLCFoundations.EqualRect.project
+#print axioms GLCFoundations.EqualRect.mix
+#print axioms GLCFoundations.EqualRect.head_mix
+#print axioms GLCFoundations.EqualRect.tail_mix
+#print axioms GLCFoundations.EqualRect.ends
+#print axioms GLCFoundations.EqualRect.postSquare
+#print axioms GLCFoundations.EqualRect.post_faces
+#print axioms GLCFoundations.EqualRect.prescribed
+#print axioms GLCFoundations.EqualRect.Tracks
+#print axioms GLCFoundations.EqualRect.Tracks.unique
+#print axioms GLCFoundations.EqualRect.outer
+#print axioms GLCFoundations.EqualRect.fill43
+#print axioms GLCFoundations.EqualRect.same
+#print axioms GLCFoundations.EqualRect.align
+#print axioms GLCFoundations.EqualRect.project_face
+#print axioms GLCFoundations.EqualRect.projected
+#print axioms GLCFoundations.EqualRect.outer_face
+#print axioms GLCFoundations.EqualRect.insert_target
+#print axioms GLCFoundations.EqualRect.triple
+#print axioms GLCFoundations.EqualRect.triple_faces
+#print axioms GLCFoundations.EqualRect.link
+#print axioms GLCFoundations.EqualRect.align_lift
+#print axioms GLCFoundations.EqualRect.common_panel
+#print axioms GLCFoundations.EqualRect.insert_middle
+#print axioms GLCFoundations.EqualRect.Compatible
+#print axioms GLCFoundations.EqualRect.Steps
+#print axioms GLCFoundations.EqualRect.assemble
+#print axioms GLCFoundations.EqualRect.Steps.cofork
+#print axioms GLCFoundations.EqualRect.Steps.bottom
+#print axioms GLCFoundations.EqualRect.Steps.bottom_faces
+#print axioms GLCFoundations.EqualRect.foldPanel
+#print axioms GLCFoundations.EqualRect.panel_faces
+#print axioms GLCFoundations.EqualRect.Fits
+#print axioms GLCFoundations.EqualRect.agree
+#print axioms GLCFoundations.EqualRect.sweep
+#print axioms GLCFoundations.EqualRect.on_edge
+#print axioms GLCFoundations.EqualRect.Shape
+#print axioms GLCFoundations.EqualRect.read
+#print axioms GLCFoundations.EqualRect.face
+#print axioms GLCFoundations.EqualRect.wide
+#print axioms GLCFoundations.EqualRect.shared
+#print axioms GLCFoundations.EqualRect.degenerate
+#print axioms GLCFoundations.EqualRect.realize
+#print axioms GLCFoundations.EqualRect.far
+#print axioms GLCFoundations.EqualRect.view
+#print axioms GLCFoundations.EqualRect.Steps.target_comparison
+#print axioms GLCFoundations.EqualRect.Steps.fits
+#print axioms GLCFoundations.EqualRect.Steps.comparisons
+#print axioms GLCFoundations.EqualRect.complete
+#print axioms GLCFoundations.EqualRect.tip_eq
+#print axioms GLCFoundations.EqualRect.drop_tip
+#print axioms GLCFoundations.EqualRect.interval_const
+#print axioms GLCFoundations.EqualRect.apex_fixed
+#print axioms GLCFoundations.EqualRect.ends_of_triple
+#print axioms GLCFoundations.EqualRect.strict_base
+#print axioms GLCFoundations.EqualRect.rectify
+#print axioms GLCFoundations.EqualRect.tail_edge
+#print axioms GLCFoundations.EqualRect.head_edge
+#print axioms GLCFoundations.EqualRect.columns
+#print axioms GLCFoundations.EqualRect.Steps.rel
+#print axioms GLCFoundations.EqualRect.Steps.strict_arrow
+#print axioms GLCFoundations.EqualRect.Steps.same_target
+#print axioms GLCFoundations.EqualRect.Steps.remembers
+#print axioms GLCFoundations.EqualRect.Steps.moving
+#print axioms GLCFoundations.EqualRect.Signed.B
+#print axioms GLCFoundations.EqualRect.Signed.g
+#print axioms GLCFoundations.EqualRect.Signed.h
+#print axioms GLCFoundations.EqualRect.Signed.comp
+#print axioms GLCFoundations.EqualRect.Signed.loop
+#print axioms GLCFoundations.EqualRect.Signed.ends
+#print axioms GLCFoundations.EqualRect.Signed.lifted
+#print axioms GLCFoundations.EqualRect.Signed.distinguish
+#print axioms GLCFoundations.EqualRect.Signed.lifted_end
+#print axioms GLCFoundations.EqualRect.Signed.tile
+#print axioms GLCFoundations.EqualRect.Signed.faces
+#print axioms GLCFoundations.EqualRect.Signed.input
+#print axioms GLCFoundations.EqualRect.Signed.compatible
+#print axioms GLCFoundations.EqualRect.Signed.equality_path
+#print axioms GLCFoundations.EqualRect.Signed.apex_path
+#print axioms GLCFoundations.EqualRect.Signed.arrow
+#print axioms GLCFoundations.EqualRect.Signed.distinct
+#print axioms GLCFoundations.EqualRect.Signed.control
+#print axioms GLCFoundations.EqualRect.Signed.detected
+#print axioms GLCFoundations.EqualRect.Signed.regression
+#print axioms GLCFoundations.EqualRect.Signed.signs_detected
+#print axioms GLCFoundations.PairRect.K
+#print axioms GLCFoundations.PairRect.branch
+#print axioms GLCFoundations.PairRect.generator
+#print axioms GLCFoundations.PairRect.leg
+#print axioms GLCFoundations.PairRect.index
+#print axioms GLCFoundations.PairRect.word
+#print axioms GLCFoundations.PairRect.label
+#print axioms GLCFoundations.PairRect.tag
+#print axioms GLCFoundations.PairRect.obj_back
+#print axioms GLCFoundations.PairRect.subinterval
+#print axioms GLCFoundations.PairRect.cover
+#print axioms GLCFoundations.PairRect.read_word
+#print axioms GLCFoundations.PairRect.tag_cross
+#print axioms GLCFoundations.PairRect.overlap
+#print axioms GLCFoundations.PairRect.paste_eval
+#print axioms GLCFoundations.PairRect.paste
+#print axioms GLCFoundations.PairRect.face1
+#print axioms GLCFoundations.PairRect.face2
+#print axioms GLCFoundations.PairRect.split
+#print axioms GLCFoundations.PairRect.monotone
+#print axioms GLCFoundations.PairRect.wedge
+#print axioms GLCFoundations.PairRect.atTime
+#print axioms GLCFoundations.PairRect.side
+#print axioms GLCFoundations.PairRect.wedge_faces
+#print axioms GLCFoundations.PairRect.corner
+#print axioms GLCFoundations.PairRect.panel
+#print axioms GLCFoundations.PairRect.borders
+#print axioms GLCFoundations.PairRect.coincide
+#print axioms GLCFoundations.PairRect.detect
+#print axioms GLCFoundations.PairRect.common
+#print axioms GLCFoundations.PairRect.cell
+#print axioms GLCFoundations.PairRect.overlap_edges
+#print axioms GLCFoundations.PairRect.base_edge
+#print axioms GLCFoundations.PairRect.compare
+#print axioms GLCFoundations.PairRect.compare_app
+#print axioms GLCFoundations.PairRect.slice
+#print axioms GLCFoundations.PairRect.finish
+#print axioms GLCFoundations.PairRect.constant_tip
+#print axioms GLCFoundations.PairRect.tip_fixed
+#print axioms GLCFoundations.PairRect.cells
+#print axioms GLCFoundations.PairRect.newDiagram
+#print axioms GLCFoundations.PairRect.newCocone
+#print axioms GLCFoundations.PairRect.new_cell
+#print axioms GLCFoundations.PairRect.strictPair
+#print axioms GLCFoundations.PairRect.strictPair_edge
+#print axioms GLCFoundations.PairRect.match_pair
+#print axioms GLCFoundations.PairRect.decode
+#print axioms GLCFoundations.PairRect.recover
+#print axioms GLCFoundations.PairRect.decode_eq
+#print axioms GLCFoundations.PairRect.faithful
+#print axioms GLCFoundations.PairRect.strict_edge
+#print axioms GLCFoundations.PairRect.readout
+#print axioms GLCFoundations.PairRect.separate
+#print axioms GLCFoundations.PairRect.strict_cofork
+#print axioms GLCFoundations.PairRect.comparison
+#print axioms GLCFoundations.PairRect.tileMap
+#print axioms GLCFoundations.PairRect.Matches
+#print axioms GLCFoundations.PairRect.common_tile
+#print axioms GLCFoundations.PairRect.joinCells
+#print axioms GLCFoundations.PairRect.join_on
+#print axioms GLCFoundations.PairRect.joinCone
+#print axioms GLCFoundations.PairRect.triangles
+#print axioms GLCFoundations.PairRect.cone_faces
+#print axioms GLCFoundations.PairRect.cone_matches
+#print axioms GLCFoundations.PairRect.realizeCofork
+#print axioms GLCFoundations.PairRect.rectify
+#print axioms GLCFoundations.PairRect.column
+#print axioms GLCFoundations.PairRect.column_eq
+#print axioms GLCFoundations.PairRect.columns
+#print axioms GLCFoundations.PairRect.lifted
+#print axioms GLCFoundations.PairRect.Sample.A
+#print axioms GLCFoundations.PairRect.Sample.nontrivial
+#print axioms GLCFoundations.PairRect.Sample.arrowAt
+#print axioms GLCFoundations.PairRect.Sample.f
+#print axioms GLCFoundations.PairRect.Sample.ends
+#print axioms GLCFoundations.PairRect.Sample.input
+#print axioms GLCFoundations.PairRect.Sample.input_faces
+#print axioms GLCFoundations.PairRect.Sample.raw
+#print axioms GLCFoundations.PairRect.Sample.raw_track
+#print axioms GLCFoundations.PairRect.Sample.raw_first
+#print axioms GLCFoundations.PairRect.Sample.compatible_inputs
+#print axioms GLCFoundations.PairRect.Sample.original
+#print axioms GLCFoundations.PairRect.Sample.mapped
+#print axioms GLCFoundations.PairRect.Sample.cell_eq
+#print axioms GLCFoundations.PairRect.Sample.result
+#print axioms GLCFoundations.PairRect.Sample.branch_eq
+#print axioms GLCFoundations.PairRect.Sample.same_base
+#print axioms GLCFoundations.PairRect.Sample.different
+#print axioms GLCFoundations.PairRect.Sample.sensitive
+#print axioms GLCFoundations.PairRect.Sample.signs
+#print axioms GLCFoundations.PairRect.Sample.regression
 #print axioms GLCFoundations.ChainRect.Family
 #print axioms GLCFoundations.ChainRect.Family.Extends
 #print axioms GLCFoundations.ChainRect.Family.Extends.refl
@@ -28050,6 +28309,55 @@ example {n : ℕ} (T : (LinearPost.nerve ℚ).obj (Opposite.op (SimplexCategory.
         (LinearPost.nerve ℚ).map (ChainRect.span n).op T := by
   obtain ⟨D,r⟩ := ChainRect.rectify T
   exact ⟨D,r,r.long⟩
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.PairRect in
+example {d : PairRect.K ⟶ LinearPost.nerve ℚ} (c : ConeData d 0) :
+    ∃ (X Y : LinearPost.Obj ℚ) (j l : X ⟶ Y) (r : CategoryTheory.Limits.Cofork j l),
+      PairRect.newDiagram c = PairRect.strictPair j l ∧
+      (PairRect.newCocone c).cells = (PairRect.realizeCofork r).cells ∧
+      c.tip = CoherentNerve.vertex r.pt := PairRect.rectify c
+
+open GLCFoundations.PairRect.Sample in
+example : result signs false ≠ result signs true ∧
+    result signs false = result (fun _ => 1) false ∧
+    result signs true ≠ result (fun _ => 1) true :=
+  ⟨regression.1,regression.2.1,regression.2.2.1⟩
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.EqualRect in
+example {d : PairRect.K ⟶ LinearPost.nerve ℚ} (c : ConeData d 1) :
+    ∃ p : EqualRect.Steps (EqualRect.read c.cells),
+      p.j false ≫ CategoryTheory.Limits.Cofork.π p.cofork = p.j true ≫ CategoryTheory.Limits.Cofork.π p.cofork ∧
+      (LinearPost.nerve ℚ).map (SimplexCategory.δ (0 : Fin 2)).op c.tip =
+        CoherentNerve.vertex p.D := by
+  obtain ⟨p,F,H,_,_,_,_,_,e,_,_⟩ := EqualRect.rectify c
+  exact ⟨p,p.cofork.condition,e⟩
+
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.EqualRect in
+example (r : Bool → Bool) : ∃ p : Steps (EqualRect.Signed.input r),
+    p.j false ≠ p.j true ∧ p.j false ≫ CategoryTheory.Limits.Cofork.π p.cofork = p.j true ≫ CategoryTheory.Limits.Cofork.π p.cofork := by
+  obtain ⟨p⟩ := EqualRect.assemble _ (EqualRect.Signed.compatible r)
+  exact ⟨p,EqualRect.Signed.distinct r p,p.cofork.condition⟩
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.BranchRect in
+example {J : Type} {d : BranchRect.K J ⟶ LinearPost.nerve ℚ} (c : ConeData d 1) :
+    ∃ p : BranchRect.Steps (BranchRect.input c),
+      (∀ i j, p.j i ≫ CategoryTheory.Limits.Cotrident.π p.fork = p.j j ≫ CategoryTheory.Limits.Cotrident.π p.fork) ∧
+      (LinearPost.nerve ℚ).map (SimplexCategory.δ (0 : Fin 2)).op c.tip =
+        CoherentNerve.vertex p.D := by
+  obtain ⟨p,F,H,_,_,_,_,_,_,v,_,_,_⟩ := BranchRect.rectify c
+  exact ⟨p,p.common,v⟩
+
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.BranchRect in
+example : ∃ p : BranchRect.Steps BranchRect.Sample.tiles,
+    Function.Injective p.j ∧ p.j 0 ≫ CategoryTheory.Limits.Cotrident.π p.fork =
+      p.j 2 ≫ CategoryTheory.Limits.Cotrident.π p.fork := by
+  obtain ⟨p⟩ := BranchRect.assemble BranchRect.Sample.tiles
+  exact ⟨p,BranchRect.Sample.faithful BranchRect.Sample.separates rfl p,p.common 0 2⟩
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -43480,6 +43788,262 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.BranchRect.Input",
+    "GLCFoundations.BranchRect.Input.pull",
+    "GLCFoundations.BranchRect.Steps",
+    "GLCFoundations.BranchRect.Steps.fork",
+    "GLCFoundations.BranchRect.Steps.bottom",
+    "GLCFoundations.BranchRect.assemble",
+    "GLCFoundations.BranchRect.Steps.pull",
+    "GLCFoundations.BranchRect.Steps.pair",
+    "GLCFoundations.BranchRect.Steps.remembers",
+    "GLCFoundations.BranchRect.K",
+    "GLCFoundations.BranchRect.branch",
+    "GLCFoundations.BranchRect.generator",
+    "GLCFoundations.BranchRect.leg",
+    "GLCFoundations.BranchRect.node",
+    "GLCFoundations.BranchRect.index",
+    "GLCFoundations.BranchRect.word",
+    "GLCFoundations.BranchRect.label",
+    "GLCFoundations.BranchRect.tag",
+    "GLCFoundations.BranchRect.strip",
+    "GLCFoundations.BranchRect.at_node",
+    "GLCFoundations.BranchRect.subinterval",
+    "GLCFoundations.BranchRect.cover",
+    "GLCFoundations.BranchRect.endpt",
+    "GLCFoundations.BranchRect.constant_leg",
+    "GLCFoundations.BranchRect.tag_node",
+    "GLCFoundations.BranchRect.read_word",
+    "GLCFoundations.BranchRect.tag_cross",
+    "GLCFoundations.BranchRect.overlap",
+    "GLCFoundations.BranchRect.casesOn",
+    "GLCFoundations.BranchRect.detect",
+    "GLCFoundations.BranchRect.value",
+    "GLCFoundations.BranchRect.value_node",
+    "GLCFoundations.BranchRect.Compatible",
+    "GLCFoundations.BranchRect.value_leg",
+    "GLCFoundations.BranchRect.paste",
+    "GLCFoundations.BranchRect.paste_on",
+    "GLCFoundations.BranchRect.column",
+    "GLCFoundations.BranchRect.paste_at",
+    "GLCFoundations.BranchRect.pin",
+    "GLCFoundations.BranchRect.pin_eval",
+    "GLCFoundations.BranchRect.assemble_edges",
+    "GLCFoundations.BranchRect.vertices",
+    "GLCFoundations.BranchRect.tip_node",
+    "GLCFoundations.BranchRect.tails",
+    "GLCFoundations.BranchRect.node_tip",
+    "GLCFoundations.BranchRect.input",
+    "GLCFoundations.BranchRect.realize",
+    "GLCFoundations.BranchRect.view_node",
+    "GLCFoundations.BranchRect.Matches",
+    "GLCFoundations.BranchRect.Steps.target_comparison",
+    "GLCFoundations.BranchRect.upright",
+    "GLCFoundations.BranchRect.panel",
+    "GLCFoundations.BranchRect.attach",
+    "GLCFoundations.BranchRect.at_generator",
+    "GLCFoundations.BranchRect.at_left",
+    "GLCFoundations.BranchRect.at_right",
+    "GLCFoundations.BranchRect.Steps.sweep",
+    "GLCFoundations.BranchRect.strictFamily",
+    "GLCFoundations.BranchRect.strictFamily_edge",
+    "GLCFoundations.BranchRect.strict_base",
+    "GLCFoundations.BranchRect.constant_on_time",
+    "GLCFoundations.BranchRect.tip_two",
+    "GLCFoundations.BranchRect.first_tail",
+    "GLCFoundations.BranchRect.last",
+    "GLCFoundations.BranchRect.projected_column",
+    "GLCFoundations.BranchRect.second_column",
+    "GLCFoundations.BranchRect.rectify",
+    "GLCFoundations.BranchRect.Steps.common",
+    "GLCFoundations.BranchRect.restrict_pair",
+    "GLCFoundations.BranchRect.Sample.family",
+    "GLCFoundations.BranchRect.Sample.paths",
+    "GLCFoundations.BranchRect.Sample.faithful",
+    "GLCFoundations.BranchRect.Sample.signs",
+    "GLCFoundations.BranchRect.Sample.labels",
+    "GLCFoundations.BranchRect.Sample.tiles",
+    "GLCFoundations.BranchRect.Sample.original",
+    "GLCFoundations.BranchRect.Sample.separates",
+    "GLCFoundations.BranchRect.Sample.control",
+    "GLCFoundations.BranchRect.Sample.regression",
+    "GLCFoundations.EqualRect.adjust",
+    "GLCFoundations.EqualRect.project",
+    "GLCFoundations.EqualRect.mix",
+    "GLCFoundations.EqualRect.head_mix",
+    "GLCFoundations.EqualRect.tail_mix",
+    "GLCFoundations.EqualRect.ends",
+    "GLCFoundations.EqualRect.postSquare",
+    "GLCFoundations.EqualRect.post_faces",
+    "GLCFoundations.EqualRect.prescribed",
+    "GLCFoundations.EqualRect.Tracks",
+    "GLCFoundations.EqualRect.Tracks.unique",
+    "GLCFoundations.EqualRect.outer",
+    "GLCFoundations.EqualRect.fill43",
+    "GLCFoundations.EqualRect.same",
+    "GLCFoundations.EqualRect.align",
+    "GLCFoundations.EqualRect.project_face",
+    "GLCFoundations.EqualRect.projected",
+    "GLCFoundations.EqualRect.outer_face",
+    "GLCFoundations.EqualRect.insert_target",
+    "GLCFoundations.EqualRect.triple",
+    "GLCFoundations.EqualRect.triple_faces",
+    "GLCFoundations.EqualRect.link",
+    "GLCFoundations.EqualRect.align_lift",
+    "GLCFoundations.EqualRect.common_panel",
+    "GLCFoundations.EqualRect.insert_middle",
+    "GLCFoundations.EqualRect.Compatible",
+    "GLCFoundations.EqualRect.Steps",
+    "GLCFoundations.EqualRect.assemble",
+    "GLCFoundations.EqualRect.Steps.cofork",
+    "GLCFoundations.EqualRect.Steps.bottom",
+    "GLCFoundations.EqualRect.Steps.bottom_faces",
+    "GLCFoundations.EqualRect.foldPanel",
+    "GLCFoundations.EqualRect.panel_faces",
+    "GLCFoundations.EqualRect.Fits",
+    "GLCFoundations.EqualRect.agree",
+    "GLCFoundations.EqualRect.sweep",
+    "GLCFoundations.EqualRect.on_edge",
+    "GLCFoundations.EqualRect.Shape",
+    "GLCFoundations.EqualRect.read",
+    "GLCFoundations.EqualRect.face",
+    "GLCFoundations.EqualRect.wide",
+    "GLCFoundations.EqualRect.shared",
+    "GLCFoundations.EqualRect.degenerate",
+    "GLCFoundations.EqualRect.realize",
+    "GLCFoundations.EqualRect.far",
+    "GLCFoundations.EqualRect.view",
+    "GLCFoundations.EqualRect.Steps.target_comparison",
+    "GLCFoundations.EqualRect.Steps.fits",
+    "GLCFoundations.EqualRect.Steps.comparisons",
+    "GLCFoundations.EqualRect.complete",
+    "GLCFoundations.EqualRect.tip_eq",
+    "GLCFoundations.EqualRect.drop_tip",
+    "GLCFoundations.EqualRect.interval_const",
+    "GLCFoundations.EqualRect.apex_fixed",
+    "GLCFoundations.EqualRect.ends_of_triple",
+    "GLCFoundations.EqualRect.strict_base",
+    "GLCFoundations.EqualRect.rectify",
+    "GLCFoundations.EqualRect.tail_edge",
+    "GLCFoundations.EqualRect.head_edge",
+    "GLCFoundations.EqualRect.columns",
+    "GLCFoundations.EqualRect.Steps.rel",
+    "GLCFoundations.EqualRect.Steps.strict_arrow",
+    "GLCFoundations.EqualRect.Steps.same_target",
+    "GLCFoundations.EqualRect.Steps.remembers",
+    "GLCFoundations.EqualRect.Steps.moving",
+    "GLCFoundations.EqualRect.Signed.B",
+    "GLCFoundations.EqualRect.Signed.g",
+    "GLCFoundations.EqualRect.Signed.h",
+    "GLCFoundations.EqualRect.Signed.comp",
+    "GLCFoundations.EqualRect.Signed.loop",
+    "GLCFoundations.EqualRect.Signed.ends",
+    "GLCFoundations.EqualRect.Signed.lifted",
+    "GLCFoundations.EqualRect.Signed.distinguish",
+    "GLCFoundations.EqualRect.Signed.lifted_end",
+    "GLCFoundations.EqualRect.Signed.tile",
+    "GLCFoundations.EqualRect.Signed.faces",
+    "GLCFoundations.EqualRect.Signed.input",
+    "GLCFoundations.EqualRect.Signed.compatible",
+    "GLCFoundations.EqualRect.Signed.equality_path",
+    "GLCFoundations.EqualRect.Signed.apex_path",
+    "GLCFoundations.EqualRect.Signed.arrow",
+    "GLCFoundations.EqualRect.Signed.distinct",
+    "GLCFoundations.EqualRect.Signed.control",
+    "GLCFoundations.EqualRect.Signed.detected",
+    "GLCFoundations.EqualRect.Signed.regression",
+    "GLCFoundations.EqualRect.Signed.signs_detected",
+    "GLCFoundations.PairRect.K",
+    "GLCFoundations.PairRect.branch",
+    "GLCFoundations.PairRect.generator",
+    "GLCFoundations.PairRect.leg",
+    "GLCFoundations.PairRect.index",
+    "GLCFoundations.PairRect.word",
+    "GLCFoundations.PairRect.label",
+    "GLCFoundations.PairRect.tag",
+    "GLCFoundations.PairRect.obj_back",
+    "GLCFoundations.PairRect.subinterval",
+    "GLCFoundations.PairRect.cover",
+    "GLCFoundations.PairRect.read_word",
+    "GLCFoundations.PairRect.tag_cross",
+    "GLCFoundations.PairRect.overlap",
+    "GLCFoundations.PairRect.paste_eval",
+    "GLCFoundations.PairRect.paste",
+    "GLCFoundations.PairRect.face1",
+    "GLCFoundations.PairRect.face2",
+    "GLCFoundations.PairRect.split",
+    "GLCFoundations.PairRect.monotone",
+    "GLCFoundations.PairRect.wedge",
+    "GLCFoundations.PairRect.atTime",
+    "GLCFoundations.PairRect.side",
+    "GLCFoundations.PairRect.wedge_faces",
+    "GLCFoundations.PairRect.corner",
+    "GLCFoundations.PairRect.panel",
+    "GLCFoundations.PairRect.borders",
+    "GLCFoundations.PairRect.coincide",
+    "GLCFoundations.PairRect.detect",
+    "GLCFoundations.PairRect.common",
+    "GLCFoundations.PairRect.cell",
+    "GLCFoundations.PairRect.overlap_edges",
+    "GLCFoundations.PairRect.base_edge",
+    "GLCFoundations.PairRect.compare",
+    "GLCFoundations.PairRect.compare_app",
+    "GLCFoundations.PairRect.slice",
+    "GLCFoundations.PairRect.finish",
+    "GLCFoundations.PairRect.constant_tip",
+    "GLCFoundations.PairRect.tip_fixed",
+    "GLCFoundations.PairRect.cells",
+    "GLCFoundations.PairRect.newDiagram",
+    "GLCFoundations.PairRect.newCocone",
+    "GLCFoundations.PairRect.new_cell",
+    "GLCFoundations.PairRect.strictPair",
+    "GLCFoundations.PairRect.strictPair_edge",
+    "GLCFoundations.PairRect.match_pair",
+    "GLCFoundations.PairRect.decode",
+    "GLCFoundations.PairRect.recover",
+    "GLCFoundations.PairRect.decode_eq",
+    "GLCFoundations.PairRect.faithful",
+    "GLCFoundations.PairRect.strict_edge",
+    "GLCFoundations.PairRect.readout",
+    "GLCFoundations.PairRect.separate",
+    "GLCFoundations.PairRect.strict_cofork",
+    "GLCFoundations.PairRect.comparison",
+    "GLCFoundations.PairRect.tileMap",
+    "GLCFoundations.PairRect.Matches",
+    "GLCFoundations.PairRect.common_tile",
+    "GLCFoundations.PairRect.joinCells",
+    "GLCFoundations.PairRect.join_on",
+    "GLCFoundations.PairRect.joinCone",
+    "GLCFoundations.PairRect.triangles",
+    "GLCFoundations.PairRect.cone_faces",
+    "GLCFoundations.PairRect.cone_matches",
+    "GLCFoundations.PairRect.realizeCofork",
+    "GLCFoundations.PairRect.rectify",
+    "GLCFoundations.PairRect.column",
+    "GLCFoundations.PairRect.column_eq",
+    "GLCFoundations.PairRect.columns",
+    "GLCFoundations.PairRect.lifted",
+    "GLCFoundations.PairRect.Sample.A",
+    "GLCFoundations.PairRect.Sample.nontrivial",
+    "GLCFoundations.PairRect.Sample.arrowAt",
+    "GLCFoundations.PairRect.Sample.f",
+    "GLCFoundations.PairRect.Sample.ends",
+    "GLCFoundations.PairRect.Sample.input",
+    "GLCFoundations.PairRect.Sample.input_faces",
+    "GLCFoundations.PairRect.Sample.raw",
+    "GLCFoundations.PairRect.Sample.raw_track",
+    "GLCFoundations.PairRect.Sample.raw_first",
+    "GLCFoundations.PairRect.Sample.compatible_inputs",
+    "GLCFoundations.PairRect.Sample.original",
+    "GLCFoundations.PairRect.Sample.mapped",
+    "GLCFoundations.PairRect.Sample.cell_eq",
+    "GLCFoundations.PairRect.Sample.result",
+    "GLCFoundations.PairRect.Sample.branch_eq",
+    "GLCFoundations.PairRect.Sample.same_base",
+    "GLCFoundations.PairRect.Sample.different",
+    "GLCFoundations.PairRect.Sample.sensitive",
+    "GLCFoundations.PairRect.Sample.signs",
+    "GLCFoundations.PairRect.Sample.regression",
     "GLCFoundations.ChainRect.Family",
     "GLCFoundations.ChainRect.Family.Extends",
     "GLCFoundations.ChainRect.Family.Extends.refl",

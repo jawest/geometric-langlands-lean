@@ -1884,6 +1884,66 @@ DG or geometric hypotheses of either part.
    object. Functorial choices, a single combined prism and extensions
    compatible across general filtered shapes remain separate questions.
 
+   **Parallel arrows with one cone point.** For any join-defined
+   cocone over the [lifted nerve](GLCPairRectShape.lean) of Mathlib's
+   WalkingParallelPair in the coherent nerve of simplicial field
+   modules, [rectify](GLCPairRectCofork.lean) constructs a strict
+   replacement realized by an ordinary Cofork. The source leg and
+   apex stay fixed. Both arrows lift to the same path bundle over
+   the target, with [one comparison](GLCPairRectVertical.lean)
+   on the whole diagram. The target column projects by a homotopy
+   equivalence. Endpoint agreement follows from
+   [naturality](GLCPairRectBoundary.lean) on the original cocone.
+   The [gluing lemma](GLCPairRectGlue.lean) allows arbitrary
+   simplicial parameters and checks all degeneracies. Each lifted
+   arrow [recovers](GLCPairRectRecover.lean) its coherent triangle
+   with the original target leg. In the [rational test](GLCPairRectTest.lean)
+   the parallel maps are zero and identity. Changing only the
+   right signed track changes only the right replacement arrow.
+   This indexing category has no equalizing arrow. Attaching
+   further arrows with relations would require compatible comparisons
+   on the new higher cells. General filtered rectification remains open.
+
+   **An equalizing arrow followed by an independent cone point.**
+   Write K for the nerve of the walking parallel pair and N for
+   the coherent nerve of simplicial field modules. An edge of the
+   cocone category over K is the join diagram K ⋆ Δ[1]. Its two
+   tetrahedra share the triangles 123 and 023. For every such edge
+   [rectify](GLCEqualRectResult.lean) produces an ordinary Cofork,
+   a separate map from its point to the original last vertex, and
+   a [two-step comparison](GLCEqualRectCompare.lean) on the whole
+   diagram. First insert C′ before the equalizing object C in
+   A ⇉ B → C → D. A [linear correction](GLCEqualRectLift.lean)
+   lifts the original equality track with both ends prescribed,
+   giving the needed [outer face](GLCEqualRectOuter.lean).
+   Next insert B′ before B, using one [common panel](GLCEqualRectStrict.lean)
+   on both branches. The two moving [columns](GLCEqualRectColumns.lean)
+   are homotopy equivalences. The [original equality track](GLCEqualRectRecover.lean)
+   can be read from the replacement together with the projection.
+   Over ℚ, opposite [signed tracks](GLCEqualRectTest.lean) force
+   distinct strict arrows even in the control with equal original
+   maps. The statement concerns this shape only. Further attachments
+   require compatibility on their new faces.
+
+   **Simultaneous parallel families.** Take K to be the lifted
+   nerve of Mathlib's WalkingParallelFamily J for any J in Type,
+   including Fin n and the empty type. For a coherent diagram
+   K ⋆ Δ[1] in simplicial field modules, [rectify](GLCBranchRectResult.lean)
+   gives one ordinary Cotrident and a separate final leg. All
+   strict arrows compose with the cotrident projection to one map.
+   Each label retains its own tetrahedron in the comparison.
+   Faces 023 and 123 come from the common vertices and agree on
+   edge 23, including when J is empty. These are exactly the
+   [input conditions](GLCBranchRectInput.lean). The [gluing lemma](GLCBranchRectGlue.lean)
+   works with arbitrary simplicial parameters. Restricting along
+   [any pair of labels](GLCBranchRectRestrict.lean) uses the same
+   panels, including for a repeated label. In the [rational example](GLCBranchRectTest.lean)
+   the three tracks have coefficients 1, −1 and 2. The first
+   and third original arrows coincide, yet all three replacement
+   arrows are distinct. The indexing shape has no extra generators
+   comparing pairs of labels. Further relations with prescribed
+   higher cells and arbitrary filtered rectification remain open.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate
