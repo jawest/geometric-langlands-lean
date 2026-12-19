@@ -1678,11 +1678,41 @@ DG or geometric hypotheses of either part.
      projection from its product with this index. Both tracks survive
      mapping from the rational line and have identical boundary.
 
-   The outstanding Kan-space statement is initiality of the mapped
-   cocone against every coherent target for unrestricted J. Neither
-   classwise comparison nor the square calculation gives this extension
-   against arbitrary target tracks. General filtered quasicategories
-   and stable Ind-completion remain open.
+   **Relative extension on windows.** For a window W of finitely many
+   object and arrow labels, choose any field-complex colimit q of the
+   restriction. Let b be a field cocone on the full diagram, or just
+   on a sufficiently large window U containing W. Take any comparison
+   edge q → b|W in the join cocone category. Apply mapping from A to
+   these data, and let y be an arbitrary coherent target cocone in spaces
+   over the same domain as b.
+
+   * [Probe.through](GLCProbeEnlarge.lean) and
+     [Probe.window_test](GLCProbeWindow.lean) test the comparison
+     on families of outgoing right maps from the mapped b to y.
+     Restrict a family on a parameter subcomplex D ⊆ P to W and
+     precompose with the mapped comparison. Such transports exist.
+     For every choice the resulting family from the mapped q to y|W
+     extends to P with its values on D fixed. This includes boundaries
+     of all dimensions. The [transport](GLCProbeTransport.lean) uses
+     the actual slice in the reversed cocone category. The
+     [relative argument](GLCProbeRelative.lean) compares choices by
+     lifting a square before returning to the
+     [right mapping space](GLCProbeBoundary.lean).
+   * The enlargement adds a tip, its identity, and finitely many legs.
+     It works even if the tip was already among the labels. W can have
+     flags of unbounded dimension. Neither W nor U needs to be filtered.
+   * For b initial and A perfect, [Probe.eventual](GLCProbeSupport.lean)
+     ensures every sufficiently large window comparison carries a given
+     finite list of based loops up to based squares. [Probe.equalize](GLCProbeEquality.lean)
+     realizes eventual equality of stage loops inside every cocone on
+     sufficiently large windows. [Two rational tests](GLCProbeTest.lean)
+     retain an omitted nonzero class and two distinct coherent triangles
+     with equal boundary on indices without countable cofinal sequences.
+
+   These fillers have source the mapped q on W. Initiality in spaces
+   for unrestricted J needs fillers at the original mapped b, compatible
+   across the whole diagram. The window proofs do not supply that
+   assembly. General filtered quasicategories and stable Ind remain open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate

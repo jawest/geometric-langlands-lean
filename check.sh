@@ -130,6 +130,7 @@ import GLCWindowTest
 import GLCSpaceBridgeTest
 import GLCCappedTest
 import GLCWideTest
+import GLCProbeTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16140,6 +16141,35 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.FilteredField.Probe.diagonal
+#print axioms GLCFoundations.FilteredField.Probe.relative
+#print axioms GLCFoundations.FilteredField.Probe.backwards
+#print axioms GLCFoundations.FilteredField.Probe.read
+#print axioms GLCFoundations.FilteredField.Probe.Pre
+#print axioms GLCFoundations.FilteredField.Probe.transport
+#print axioms GLCFoundations.FilteredField.Probe.Tested
+#print axioms GLCFoundations.FilteredField.Probe.boundary
+#print axioms GLCFoundations.FilteredField.Probe.mapped_reach
+#print axioms GLCFoundations.FilteredField.Probe.ImageTest
+#print axioms GLCFoundations.FilteredField.Probe.probe
+#print axioms GLCFoundations.FilteredField.Probe.piece
+#print axioms GLCFoundations.FilteredField.Probe.exists_piece
+#print axioms GLCFoundations.FilteredField.Probe.window_test
+#print axioms GLCFoundations.FilteredField.Probe.compare_leg
+#print axioms GLCFoundations.FilteredField.Probe.Carries
+#print axioms GLCFoundations.FilteredField.Probe.on_window
+#print axioms GLCFoundations.FilteredField.Probe.support
+#print axioms GLCFoundations.FilteredField.Probe.Ready
+#print axioms GLCFoundations.FilteredField.Probe.eventual
+#print axioms GLCFoundations.FilteredField.Probe.leg
+#print axioms GLCFoundations.FilteredField.Probe.triangle
+#print axioms GLCFoundations.FilteredField.Probe.equalize
+#print axioms GLCFoundations.FilteredField.Probe.link
+#print axioms GLCFoundations.FilteredField.Probe.bounded_cap
+#print axioms GLCFoundations.FilteredField.Probe.Through
+#print axioms GLCFoundations.FilteredField.Probe.through
+#print axioms GLCFoundations.FilteredField.Probe.Rational.survives
+#print axioms GLCFoundations.FilteredField.Probe.Rational.changed
 #print axioms GLCFoundations.FilteredField.Wide.objAt
 #print axioms GLCFoundations.FilteredField.Wide.stage
 #print axioms GLCFoundations.FilteredField.Wide.tip
@@ -26969,6 +26999,17 @@ example {J : Type} [SmallCategory J] [IsFiltered J]
       FiberCone.Cospan.line)) :=
   ⟨mapping_colimit ((field_iff w).mpr h) n
     (FieldStages.Weights.Telescope.Compact.Example.line_good 0)⟩
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FilteredField.Probe in
+example {J : Type} [SmallCategory J] [IsFiltered J]
+    {g : FilteredField.shape J ⟶ FieldStages.Weights.ambient ℚ}
+    {w : ConeData g 0} (hw : IsColimitVertex g w)
+    (V : Finset (FilteredField.Wide.loops FiberCone.Cospan.line (FilteredField.Wide.tip w)))
+    (start : FilteredField.Windows.Bounds J) :
+    ∃ s ≥ start, ∀ b ≥ s, Through FiberCone.Cospan.line g b ∧
+      Ready FiberCone.Cospan.line w b V := by
+  obtain ⟨s,h,v⟩ := eventual hw (FieldStages.Weights.Telescope.Compact.Example.line_good 0) V start
+  exact ⟨s,h,fun b hb => ⟨through _ _ _,v b hb⟩⟩
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42327,6 +42368,35 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.FilteredField.Probe.diagonal",
+    "GLCFoundations.FilteredField.Probe.relative",
+    "GLCFoundations.FilteredField.Probe.backwards",
+    "GLCFoundations.FilteredField.Probe.read",
+    "GLCFoundations.FilteredField.Probe.Pre",
+    "GLCFoundations.FilteredField.Probe.transport",
+    "GLCFoundations.FilteredField.Probe.Tested",
+    "GLCFoundations.FilteredField.Probe.boundary",
+    "GLCFoundations.FilteredField.Probe.mapped_reach",
+    "GLCFoundations.FilteredField.Probe.ImageTest",
+    "GLCFoundations.FilteredField.Probe.probe",
+    "GLCFoundations.FilteredField.Probe.piece",
+    "GLCFoundations.FilteredField.Probe.exists_piece",
+    "GLCFoundations.FilteredField.Probe.window_test",
+    "GLCFoundations.FilteredField.Probe.compare_leg",
+    "GLCFoundations.FilteredField.Probe.Carries",
+    "GLCFoundations.FilteredField.Probe.on_window",
+    "GLCFoundations.FilteredField.Probe.support",
+    "GLCFoundations.FilteredField.Probe.Ready",
+    "GLCFoundations.FilteredField.Probe.eventual",
+    "GLCFoundations.FilteredField.Probe.leg",
+    "GLCFoundations.FilteredField.Probe.triangle",
+    "GLCFoundations.FilteredField.Probe.equalize",
+    "GLCFoundations.FilteredField.Probe.link",
+    "GLCFoundations.FilteredField.Probe.bounded_cap",
+    "GLCFoundations.FilteredField.Probe.Through",
+    "GLCFoundations.FilteredField.Probe.through",
+    "GLCFoundations.FilteredField.Probe.Rational.survives",
+    "GLCFoundations.FilteredField.Probe.Rational.changed",
     "GLCFoundations.FilteredField.Wide.objAt",
     "GLCFoundations.FilteredField.Wide.stage",
     "GLCFoundations.FilteredField.Wide.tip",
