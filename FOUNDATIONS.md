@@ -2030,6 +2030,113 @@ DG or geometric hypotheses of either part.
    It gives no equivalence of entire diagram categories and makes no
    claim of arbitrary filtered compactness or Ind-completion.
 
+   **Countable filtered rays and comma nerves.** For J : Type u with
+   Category.{v} J, IsFiltered J and CountableCategory J, Ladder.sequence
+   is a functor from ℕ to J. The countability hypothesis covers both
+   objects and each hom type. The construction enumerates all tagged
+   arrows. At each step the next finite diagram includes the preceding
+   cocone legs and its apex identity. Thus even for parallel morphisms,
+   any two arrows from i into the ray agree throughout a common tail
+   (eventually). Every StructuredArrow i (sequence J) is filtered
+   (filtered), giving arbitrary finite diagram lifts (finite_lift).
+   The dual initial and countable_limits supply the corresponding
+   ordinary cofiltered results on the pinned Mathlib.
+
+   For every comma vertex z, comma constructs two simplicial cylinders
+   from the identity and the constant at z to a common map, fixing z.
+   The common map takes each vertex to its first common height with z.
+   Slice.comparison identifies the lifted comma nerve with pairs of a
+   ray simplex and one higher simplex in the target starting at i.
+   Slice.source and Slice.target check all simplicial operators using the
+   operator that fixes the adjoined first vertex. Slice.criterion gives
+   the contraction directly on these pairs. Slice.inclusion and
+   Slice.evaluates implement restriction in universe u+1 for small J.
+
+   Parallel.fork joins two distinct lifts of the same ordinal edge in
+   the one-object category with composition max on ℕ. Each transition
+   still separates some pair (Parallel.no_uniform). There is no global
+   equalizing arrow.
+
+   **Coherent finality of Ladder.** Import GLCStairsTest. For a small
+   filtered ordinary category J in Type u with CountableCategory J,
+   a quasicategory S in SSet.{u+1}, any d from the lifted nerve of J
+   to S and any actual join cocone vertex x, Stairs.initial_iff says
+   that x is initial exactly when its restriction along
+   Ladder.Slice.inclusion J is initial. Stairs.realize also produces
+   a universal cocone with the very same apex as any given universal
+   ray cocone. It does not prescribe equality with that cocone on
+   restriction.
+
+   The proof uses the compatible finite windows defining this specific
+   sequence. Stairs.factor_raise relates the common endpoint of the two
+   comma prisms to the eventual chosen cap leg. On the product of J
+   with ℕ, Stairs.tower exhausts every simplex by nested subcomplexes
+   with a terminal cap, including all composites of the simplex.
+   Stairs.on_parameters identifies the spine projection of the comparison
+   with restriction on every parameter simplex. Stairs.time_fiber compares
+   the maps with fixed endpoints on left mapping spaces. The proof of
+   Stairs.time_initial also handles targets outside the pulled image
+   by lifting an inverse triangle. The result uses contractibility of
+   outgoing right mapping spaces in the full cocone category.
+
+   Stairs.telescope and Stairs.test_on_ray recover the signed telescope
+   apex and reduce preservation to one sequential test. Stairs.mapped
+   applies it to a perfect source. Stairs.Example.signed checks distinct
+   mixed 3-simplices over rational tracks with the same boundary, and
+   Stairs.Example.parallel tests the max monoid above. The proof is
+   specific to Ladder. Neither a general comma criterion for arbitrary
+   functors nor unrestricted filtered compactness or stable Ind follows.
+
+   **Countable filtered quasicategories.** Import GLCRungsTest. The
+   theorem GLCFoundations.Rungs.final_ray takes a quasicategory K in
+   SSet.{u+1} with Countable (Σ n, K.nonDegenerate n). For every
+   L in that universe with finitely many nondegenerate cells in total,
+   each diagram f from L to K must admit a vertex of the actual
+   join-defined cocone object (including empty L). Rungs.join_iff
+   identifies this hypothesis with Rungs.FiniteCones.
+
+   One simplicial map a from the lifted nerve of ℕ to K then works
+   for all targets X in SSet.{u+1} that are quasicategories and all
+   diagrams d from K to X. A cocone is initial if and only if its
+   restriction along a is initial. Every initial cocone on the ray
+   yields one for d with the same apex, without prescribing equality
+   of all its legs on restriction. Rungs.telescope gives the signed
+   telescope apex for diagrams in the field-complex nerve, and
+   Rungs.mapped proves preservation under mapping from a perfect source.
+
+   Rungs.exhaust enumerates the simplices after adjoining natural number
+   labels at vertices. The proof of countability uses nondegenerate
+   generators and ordinal operators. Fresh labels let a new cone
+   vertex stay distinct from the old window. Rungs.compute checks the
+   extension on all mixed simplices. The proof lifts the entire spine
+   by inner horns, applies the tower comparison and removes the labels
+   by a cylinder over K. It does not require K to be an ordinary nerve.
+
+   Rungs.Example.marks records a natural number on every map from [2].
+   It admits cones and horn fillers. Two distinct nondegenerate
+   triangles have the same boundary, ruling out an isomorphism with
+   the nerve of any small category in Type 1. Example.tetrahedra
+   checks that their cones in one common stage are distinct and
+   coincide on the other three faces. No statement here removes
+   countability or constructs a stable Ind-completion.
+
+   **A single ray and its signed telescope.** Import `GLCRayConeTest`.
+   For a quasicategory K in SSet.{u+1} assume countably many nondegenerate
+   cells in total, and a cone on every diagram in K indexed by a simplicial
+   set in the same universe with finitely many nondegenerate cells.
+   For any field in Type u, `RayCone.simultaneous` chooses one resolution
+   for every coherent diagram of field complexes on K and every perfect
+   source. The cone `colimitCone` is initial in the full cocone category
+   and remains so in the Kan-space nerve after mapping from that source.
+   Its tip is the signed telescope apex of the restricted diagram.
+   `RayCone.extensions` supplies simplicial homotopies in both directions
+   over the tip projection. `Extension.tested` compares the mapped cocones
+   with the same parameter, and `with_strict` also applies Ray's strict
+   sequence comparison in universe zero. The test index cannot be an
+   ordinary nerve. Its rational tracks with coefficients +1 and −1 give
+   distinct mapped mixed tetrahedra with equal underlying triangle
+   boundaries. This leaves uncountable filtered shapes and stable Ind open.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate
