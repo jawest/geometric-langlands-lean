@@ -134,6 +134,11 @@ import GLCProbeTest
 import GLCOverlapTest
 import GLCMatchingTest
 import GLCLegsTest
+import GLCViableTest
+import GLCLinearPostTest
+import GLCPathRectTest
+import GLCDoubleRectTest
+import GLCChainRectTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16159,6 +16164,419 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.ChainRect.Family
+#print axioms GLCFoundations.ChainRect.Family.Extends
+#print axioms GLCFoundations.ChainRect.Family.Extends.refl
+#print axioms GLCFoundations.ChainRect.Family.Extends.trans
+#print axioms GLCFoundations.ChainRect.Family.Agree
+#print axioms GLCFoundations.ChainRect.Family.chooseVal
+#print axioms GLCFoundations.ChainRect.Family.left
+#print axioms GLCFoundations.ChainRect.Family.right
+#print axioms GLCFoundations.ChainRect.Family.merge
+#print axioms GLCFoundations.ChainRect.Family.merge_left
+#print axioms GLCFoundations.ChainRect.Family.merge_right
+#print axioms GLCFoundations.ChainRect.Family.val_eq
+#print axioms GLCFoundations.ChainRect.Cell
+#print axioms GLCFoundations.ChainRect.Cell.support
+#print axioms GLCFoundations.ChainRect.Cell.cover
+#print axioms GLCFoundations.ChainRect.Cell.unique
+#print axioms GLCFoundations.ChainRect.Cell.read
+#print axioms GLCFoundations.ChainRect.Cell.value
+#print axioms GLCFoundations.ChainRect.Cell.diagram
+#print axioms GLCFoundations.ChainRect.Cell.recover
+#print axioms GLCFoundations.ChainRect.Cell.common
+#print axioms GLCFoundations.ChainRect.Pivot
+#print axioms GLCFoundations.ChainRect.Gap
+#print axioms GLCFoundations.ChainRect.minimal
+#print axioms GLCFoundations.ChainRect.Gap.sorted
+#print axioms GLCFoundations.ChainRect.Gap.kept
+#print axioms GLCFoundations.ChainRect.Gap.fan
+#print axioms GLCFoundations.ChainRect.Gap.avoid
+#print axioms GLCFoundations.ChainRect.Gap.append
+#print axioms GLCFoundations.ChainRect.missing
+#print axioms GLCFoundations.ChainRect.saturate
+#print axioms GLCFoundations.ChainRect.FaceOn
+#print axioms GLCFoundations.ChainRect.Family.trim
+#print axioms GLCFoundations.ChainRect.Family.trim_le
+#print axioms GLCFoundations.ChainRect.Family.map
+#print axioms GLCFoundations.ChainRect.Family.merge_more
+#print axioms GLCFoundations.ChainRect.miss
+#print axioms GLCFoundations.ChainRect.outside
+#print axioms GLCFoundations.ChainRect.Slot
+#print axioms GLCFoundations.ChainRect.prefix_fill
+#print axioms GLCFoundations.ChainRect.insert_step
+#print axioms GLCFoundations.ChainRect.Cell.drop
+#print axioms GLCFoundations.ChainRect.Cell.drop_val
+#print axioms GLCFoundations.ChainRect.Slot.block
+#print axioms GLCFoundations.ChainRect.Slot.before
+#print axioms GLCFoundations.ChainRect.Slot.after
+#print axioms GLCFoundations.ChainRect.Slot.rim
+#print axioms GLCFoundations.ChainRect.Slot.rim_eq
+#print axioms GLCFoundations.ChainRect.Slot.empty
+#print axioms GLCFoundations.ChainRect.Slot.block_nodes
+#print axioms GLCFoundations.ChainRect.Slot.before_nodes
+#print axioms GLCFoundations.ChainRect.Slot.after_nodes
+#print axioms GLCFoundations.ChainRect.Slot.rim_nodes
+#print axioms GLCFoundations.ChainRect.ordinary
+#print axioms GLCFoundations.ChainRect.realize
+#print axioms GLCFoundations.ChainRect.StrictOn
+#print axioms GLCFoundations.ChainRect.witness
+#print axioms GLCFoundations.ChainRect.faithful_edge
+#print axioms GLCFoundations.ChainRect.Slot.before_sub
+#print axioms GLCFoundations.ChainRect.Slot.after_sub
+#print axioms GLCFoundations.ChainRect.Slot.rim_sub
+#print axioms GLCFoundations.ChainRect.Slot.rim_after
+#print axioms GLCFoundations.ChainRect.Slot.prior
+#print axioms GLCFoundations.ChainRect.Slot.next_out
+#print axioms GLCFoundations.ChainRect.Slot.input
+#print axioms GLCFoundations.ChainRect.Slot.pair
+#print axioms GLCFoundations.ChainRect.Slot.pair_shape
+#print axioms GLCFoundations.ChainRect.Slot.rim_value
+#print axioms GLCFoundations.ChainRect.Slot.compatible
+#print axioms GLCFoundations.ChainRect.Slot.prolong
+#print axioms GLCFoundations.ChainRect.Slot.patch
+#print axioms GLCFoundations.ChainRect.Slot.patch_shape
+#print axioms GLCFoundations.ChainRect.Slot.old_patch
+#print axioms GLCFoundations.ChainRect.Slot.new_patch
+#print axioms GLCFoundations.ChainRect.Slot.step
+#print axioms GLCFoundations.ChainRect.label
+#print axioms GLCFoundations.ChainRect.row
+#print axioms GLCFoundations.ChainRect.old
+#print axioms GLCFoundations.ChainRect.in_row
+#print axioms GLCFoundations.ChainRect.in_old
+#print axioms GLCFoundations.ChainRect.tip_mem
+#print axioms GLCFoundations.ChainRect.next_slot
+#print axioms GLCFoundations.ChainRect.row_sub
+#print axioms GLCFoundations.ChainRect.old_sub
+#print axioms GLCFoundations.ChainRect.done
+#print axioms GLCFoundations.ChainRect.narrow
+#print axioms GLCFoundations.ChainRect.outsideEdge
+#print axioms GLCFoundations.ChainRect.old_zero
+#print axioms GLCFoundations.ChainRect.initial
+#print axioms GLCFoundations.ChainRect.Box
+#print axioms GLCFoundations.ChainRect.slide
+#print axioms GLCFoundations.ChainRect.slide_mono
+#print axioms GLCFoundations.ChainRect.sweep
+#print axioms GLCFoundations.ChainRect.panel
+#print axioms GLCFoundations.ChainRect.sweep_sub
+#print axioms GLCFoundations.ChainRect.prism
+#print axioms GLCFoundations.ChainRect.atTime
+#print axioms GLCFoundations.ChainRect.column
+#print axioms GLCFoundations.ChainRect.ends
+#print axioms GLCFoundations.ChainRect.includeSide
+#print axioms GLCFoundations.ChainRect.forget
+#print axioms GLCFoundations.ChainRect.Stationary
+#print axioms GLCFoundations.ChainRect.stationary
+#print axioms GLCFoundations.ChainRect.span
+#print axioms GLCFoundations.ChainRect.skips
+#print axioms GLCFoundations.ChainRect.constant_ends
+#print axioms GLCFoundations.ChainRect.index
+#print axioms GLCFoundations.ChainRect.column_edge
+#print axioms GLCFoundations.ChainRect.moving
+#print axioms GLCFoundations.ChainRect.lead
+#print axioms GLCFoundations.ChainRect.ear
+#print axioms GLCFoundations.ChainRect.ear_before
+#print axioms GLCFoundations.ChainRect.lead_after
+#print axioms GLCFoundations.ChainRect.mark
+#print axioms GLCFoundations.ChainRect.Move
+#print axioms GLCFoundations.ChainRect.Run
+#print axioms GLCFoundations.ChainRect.advance
+#print axioms GLCFoundations.ChainRect.rectify
+#print axioms GLCFoundations.ChainRect.Move.preserves
+#print axioms GLCFoundations.ChainRect.Run.preserves
+#print axioms GLCFoundations.ChainRect.Run.long
+#print axioms GLCFoundations.ChainRect.Run.first_arrow
+#print axioms GLCFoundations.ChainRect.diagram
+#print axioms GLCFoundations.ChainRect.newBase
+#print axioms GLCFoundations.ChainRect.newCone
+#print axioms GLCFoundations.ChainRect.read_new
+#print axioms GLCFoundations.ChainRect.compare
+#print axioms GLCFoundations.ChainRect.apex_fixed
+#print axioms GLCFoundations.ChainRect.image
+#print axioms GLCFoundations.ChainRect.lifted
+#print axioms GLCFoundations.ChainRect.Signed.pad
+#print axioms GLCFoundations.ChainRect.Signed.test
+#print axioms GLCFoundations.ChainRect.Signed.ear_pad
+#print axioms GLCFoundations.ChainRect.Signed.track
+#print axioms GLCFoundations.ChainRect.Signed.first_sign
+#print axioms GLCFoundations.ChainRect.Signed.different
+#print axioms GLCFoundations.ChainRect.Signed.regression
+#print axioms GLCFoundations.ChainRect.Signed.boundary
+#print axioms GLCFoundations.DoubleRect.fill31
+#print axioms GLCFoundations.DoubleRect.fill32
+#print axioms GLCFoundations.DoubleRect.fill41
+#print axioms GLCFoundations.DoubleRect.fill42
+#print axioms GLCFoundations.DoubleRect.fill21
+#print axioms GLCFoundations.DoubleRect.cap
+#print axioms GLCFoundations.DoubleRect.upper
+#print axioms GLCFoundations.DoubleRect.lower
+#print axioms GLCFoundations.DoubleRect.strict_faces
+#print axioms GLCFoundations.DoubleRect.paste
+#print axioms GLCFoundations.DoubleRect.paste_replaced
+#print axioms GLCFoundations.DoubleRect.turn
+#print axioms GLCFoundations.DoubleRect.Panels
+#print axioms GLCFoundations.DoubleRect.assemble
+#print axioms GLCFoundations.DoubleRect.domain
+#print axioms GLCFoundations.DoubleRect.number
+#print axioms GLCFoundations.DoubleRect.number_mono
+#print axioms GLCFoundations.DoubleRect.cut
+#print axioms GLCFoundations.DoubleRect.Hit
+#print axioms GLCFoundations.DoubleRect.hit_map
+#print axioms GLCFoundations.DoubleRect.disjoint
+#print axioms GLCFoundations.DoubleRect.avoid
+#print axioms GLCFoundations.DoubleRect.piece
+#print axioms GLCFoundations.DoubleRect.onLeft
+#print axioms GLCFoundations.DoubleRect.onRight
+#print axioms GLCFoundations.DoubleRect.glue
+#print axioms GLCFoundations.DoubleRect.atTime
+#print axioms GLCFoundations.DoubleRect.column
+#print axioms GLCFoundations.DoubleRect.ends
+#print axioms GLCFoundations.DoubleRect.columns
+#print axioms GLCFoundations.DoubleRect.span03
+#print axioms GLCFoundations.DoubleRect.rim
+#print axioms GLCFoundations.DoubleRect.relative
+#print axioms GLCFoundations.DoubleRect.turn_proj
+#print axioms GLCFoundations.DoubleRect.Panels.compare
+#print axioms GLCFoundations.DoubleRect.Panels.endpoints
+#print axioms GLCFoundations.DoubleRect.Panels.fixed
+#print axioms GLCFoundations.DoubleRect.Panels.moving
+#print axioms GLCFoundations.DoubleRect.Panels.strict_long
+#print axioms GLCFoundations.DoubleRect.panels
+#print axioms GLCFoundations.DoubleRect.diagram
+#print axioms GLCFoundations.DoubleRect.baseMap
+#print axioms GLCFoundations.DoubleRect.cone
+#print axioms GLCFoundations.DoubleRect.read_cone
+#print axioms GLCFoundations.DoubleRect.tip
+#print axioms GLCFoundations.DoubleRect.whole
+#print axioms GLCFoundations.DoubleRect.mapped
+#print axioms GLCFoundations.DoubleRect.read_mapped
+#print axioms GLCFoundations.DoubleRect.lifted
+#print axioms GLCFoundations.DoubleRect.Sample.minus
+#print axioms GLCFoundations.DoubleRect.Sample.incl
+#print axioms GLCFoundations.DoubleRect.Sample.exists_input
+#print axioms GLCFoundations.DoubleRect.Sample.input
+#print axioms GLCFoundations.DoubleRect.Sample.faces
+#print axioms GLCFoundations.DoubleRect.Sample.no_id
+#print axioms GLCFoundations.DoubleRect.Sample.identity
+#print axioms GLCFoundations.DoubleRect.Sample.flat
+#print axioms GLCFoundations.DoubleRect.Sample.nonflat
+#print axioms GLCFoundations.DoubleRect.Sample.nondegenerate
+#print axioms GLCFoundations.DoubleRect.initial_arrow
+#print axioms GLCFoundations.DoubleRect.named_arrow
+#print axioms GLCFoundations.DoubleRect.Sample.originalBase
+#print axioms GLCFoundations.DoubleRect.Sample.cocone
+#print axioms GLCFoundations.DoubleRect.Sample.liftedCell
+#print axioms GLCFoundations.DoubleRect.Sample.face
+#print axioms GLCFoundations.DoubleRect.Sample.sign
+#print axioms GLCFoundations.DoubleRect.Sample.distinct
+#print axioms GLCFoundations.DoubleRect.Sample.regression
+#print axioms GLCFoundations.PathRect.Time
+#print axioms GLCFoundations.PathRect.stop
+#print axioms GLCFoundations.PathRect.data
+#print axioms GLCFoundations.PathRect.restrict
+#print axioms GLCFoundations.PathRect.bundle
+#print axioms GLCFoundations.PathRect.base
+#print axioms GLCFoundations.PathRect.part
+#print axioms GLCFoundations.PathRect.proj
+#print axioms GLCFoundations.PathRect.component
+#print axioms GLCFoundations.PathRect.walk
+#print axioms GLCFoundations.PathRect.start
+#print axioms GLCFoundations.PathRect.walk_start
+#print axioms GLCFoundations.PathRect.walk_end
+#print axioms GLCFoundations.PathRect.back
+#print axioms GLCFoundations.PathRect.back_proj
+#print axioms GLCFoundations.PathRect.pre
+#print axioms GLCFoundations.PathRect.back_walk
+#print axioms GLCFoundations.PathRect.raisePath
+#print axioms GLCFoundations.PathRect.raise_proj
+#print axioms GLCFoundations.PathRect.raise_walk
+#print axioms GLCFoundations.PathRect.pre_end
+#print axioms GLCFoundations.PathRect.raise_pre
+#print axioms GLCFoundations.PathRect.raise_start
+#print axioms GLCFoundations.PathRect.later
+#print axioms GLCFoundations.PathRect.later_last
+#print axioms GLCFoundations.PathRect.later_face
+#print axioms GLCFoundations.PathRect.shrink
+#print axioms GLCFoundations.PathRect.deformation
+#print axioms GLCFoundations.PathRect.strictCone
+#print axioms GLCFoundations.PathRect.bridge
+#print axioms GLCFoundations.PathRect.first
+#print axioms GLCFoundations.PathRect.bridge_faces
+#print axioms GLCFoundations.PathRect.edges
+#print axioms GLCFoundations.PathRect.splitMiddle
+#print axioms GLCFoundations.PathRect.split_mono
+#print axioms GLCFoundations.PathRect.squeeze
+#print axioms GLCFoundations.PathRect.time
+#print axioms GLCFoundations.PathRect.vertical
+#print axioms GLCFoundations.PathRect.bottom
+#print axioms GLCFoundations.PathRect.top
+#print axioms GLCFoundations.PathRect.middle
+#print axioms GLCFoundations.PathRect.stationary
+#print axioms GLCFoundations.PathRect.proj_iso
+#print axioms GLCFoundations.PathRect.changeTip
+#print axioms GLCFoundations.PathRect.post
+#print axioms GLCFoundations.PathRect.changeTip_id
+#print axioms GLCFoundations.PathRect.changeTip_comp
+#print axioms GLCFoundations.PathRect.changeTip_natural
+#print axioms GLCFoundations.PathRect.post_end
+#print axioms GLCFoundations.PathRect.raise_changeTip
+#print axioms GLCFoundations.PathRect.pull_simplex
+#print axioms GLCFoundations.PathRect.prism
+#print axioms GLCFoundations.PathRect.endpoints
+#print axioms GLCFoundations.PathRect.middle_equivalence
+#print axioms GLCFoundations.PathRect.longSide
+#print axioms GLCFoundations.PathRect.forgetTime
+#print axioms GLCFoundations.PathRect.long_constant
+#print axioms GLCFoundations.PathRect.relative
+#print axioms GLCFoundations.PathRect.replacement
+#print axioms GLCFoundations.PathRect.long_eq
+#print axioms GLCFoundations.PathRect.newBase
+#print axioms GLCFoundations.PathRect.newCone
+#print axioms GLCFoundations.PathRect.new_read
+#print axioms GLCFoundations.PathRect.new_tip
+#print axioms GLCFoundations.PathRect.image
+#print axioms GLCFoundations.PathRect.lifted
+#print axioms GLCFoundations.PathRect.Control.raw
+#print axioms GLCFoundations.PathRect.Control.f
+#print axioms GLCFoundations.PathRect.Control.g
+#print axioms GLCFoundations.PathRect.Control.h
+#print axioms GLCFoundations.PathRect.Control.arrow_heq
+#print axioms GLCFoundations.PathRect.Control.fixed
+#print axioms GLCFoundations.PathRect.Control.finish
+#print axioms GLCFoundations.PathRect.Control.changed
+#print axioms GLCFoundations.PathRect.Control.unchanged
+#print axioms GLCFoundations.PathRect.Control.changed_injective
+#print axioms GLCFoundations.PathRect.named_faces
+#print axioms GLCFoundations.PathRect.Control.original
+#print axioms GLCFoundations.PathRect.Control.regression
+#print axioms GLCFoundations.LinearPost.Obj
+#print axioms GLCFoundations.LinearPost.families
+#print axioms GLCFoundations.LinearPost.pull
+#print axioms GLCFoundations.LinearPost.internal
+#print axioms GLCFoundations.LinearPost.hom
+#print axioms GLCFoundations.LinearPost.atMap
+#print axioms GLCFoundations.LinearPost.reindex
+#print axioms GLCFoundations.LinearPost.natural
+#print axioms GLCFoundations.LinearPost.ext
+#print axioms GLCFoundations.LinearPost.kan
+#print axioms GLCFoundations.LinearPost.compose
+#print axioms GLCFoundations.LinearPost.composition
+#print axioms GLCFoundations.LinearPost.name
+#print axioms GLCFoundations.LinearPost.value_name
+#print axioms GLCFoundations.LinearPost.decode
+#print axioms GLCFoundations.LinearPost.nameEquiv
+#print axioms GLCFoundations.LinearPost.enrichment
+#print axioms GLCFoundations.LinearPost.nerve
+#print axioms GLCFoundations.LinearPost.quasicategory
+#print axioms GLCFoundations.LinearPost.evaluate
+#print axioms GLCFoundations.LinearPost.realize
+#print axioms GLCFoundations.LinearPost.apply_realize
+#print axioms GLCFoundations.LinearPost.realize_injective
+#print axioms GLCFoundations.LinearPost.realize_id
+#print axioms GLCFoundations.LinearPost.realize_comp
+#print axioms GLCFoundations.LinearPost.forgetLinear
+#print axioms GLCFoundations.LinearPost.toKan
+#print axioms GLCFoundations.LinearPost.M
+#print axioms GLCFoundations.LinearPost.post
+#print axioms GLCFoundations.LinearPost.post_apply
+#print axioms GLCFoundations.LinearPost.post_map
+#print axioms GLCFoundations.LinearPost.linearAt
+#print axioms GLCFoundations.LinearPost.action
+#print axioms GLCFoundations.LinearPost.act
+#print axioms GLCFoundations.LinearPost.at_parameter
+#print axioms GLCFoundations.LinearPost.apply_act
+#print axioms GLCFoundations.LinearPost.act_realize
+#print axioms GLCFoundations.LinearPost.act_id
+#print axioms GLCFoundations.LinearPost.act_comp
+#print axioms GLCFoundations.LinearPost.represent
+#print axioms GLCFoundations.LinearPost.represent_forget
+#print axioms GLCFoundations.LinearPost.toModules
+#print axioms GLCFoundations.LinearPost.forget_eq
+#print axioms GLCFoundations.LinearPost.arrow_eq
+#print axioms GLCFoundations.LinearPost.edge_eq
+#print axioms GLCFoundations.LinearPost.lift
+#print axioms GLCFoundations.LinearPost.lift_target
+#print axioms GLCFoundations.LinearPost.lift_cell
+#print axioms GLCFoundations.LinearPost.diagram_eq
+#print axioms GLCFoundations.LinearPost.forgetCocones
+#print axioms GLCFoundations.LinearPost.lift_forget
+#print axioms GLCFoundations.LinearPost.path_value
+#print axioms GLCFoundations.LinearPost.recovers
+#print axioms GLCFoundations.LinearPost.Signed.diagram
+#print axioms GLCFoundations.LinearPost.Signed.cone
+#print axioms GLCFoundations.LinearPost.Signed.mapped
+#print axioms GLCFoundations.LinearPost.Signed.cell
+#print axioms GLCFoundations.LinearPost.Signed.cell_eq
+#print axioms GLCFoundations.LinearPost.Signed.boundary
+#print axioms GLCFoundations.LinearPost.Signed.same_tip
+#print axioms GLCFoundations.LinearPost.Signed.track
+#print axioms GLCFoundations.LinearPost.Signed.extracted
+#print axioms GLCFoundations.LinearPost.Signed.extract_eq
+#print axioms GLCFoundations.LinearPost.Signed.coefficient
+#print axioms GLCFoundations.LinearPost.Signed.trace
+#print axioms GLCFoundations.LinearPost.unitEval
+#print axioms GLCFoundations.LinearPost.section_eq
+#print axioms GLCFoundations.LinearPost.Signed.moving
+#print axioms GLCFoundations.LinearPost.Signed.track_injective
+#print axioms GLCFoundations.LinearPost.Signed.mapped_injective
+#print axioms GLCFoundations.LinearPost.Signed.regression
+#print axioms GLCFoundations.FilteredField.Viable.Testable
+#print axioms GLCFoundations.FilteredField.Viable.Testable.sup
+#print axioms GLCFoundations.FilteredField.Viable.generated
+#print axioms GLCFoundations.FilteredField.Viable.contains
+#print axioms GLCFoundations.FilteredField.Viable.generated_le
+#print axioms GLCFoundations.FilteredField.Viable.transfers
+#print axioms GLCFoundations.FilteredField.Viable.Faces
+#print axioms GLCFoundations.FilteredField.Viable.finiteFaces
+#print axioms GLCFoundations.FilteredField.Viable.testable
+#print axioms GLCFoundations.FilteredField.Viable.Room
+#print axioms GLCFoundations.FilteredField.Viable.Room.below
+#print axioms GLCFoundations.FilteredField.Viable.narrow
+#print axioms GLCFoundations.FilteredField.Viable.narrow_le
+#print axioms GLCFoundations.FilteredField.Viable.common
+#print axioms GLCFoundations.FilteredField.Viable.union
+#print axioms GLCFoundations.FilteredField.Viable.maximal
+#print axioms GLCFoundations.FilteredField.Viable.restriction
+#print axioms GLCFoundations.FilteredField.Viable.Adjust
+#print axioms GLCFoundations.FilteredField.Viable.exact_adjust
+#print axioms GLCFoundations.FilteredField.Viable.restrict_eq
+#print axioms GLCFoundations.FilteredField.Viable.Adjust.of_le
+#print axioms GLCFoundations.FilteredField.Viable.Few
+#print axioms GLCFoundations.FilteredField.Viable.exclude
+#print axioms GLCFoundations.FilteredField.Viable.successor
+#print axioms GLCFoundations.FilteredField.Viable.complete
+#print axioms GLCFoundations.FilteredField.Viable.Cell
+#print axioms GLCFoundations.FilteredField.Viable.batch
+#print axioms GLCFoundations.FilteredField.Viable.batch_le
+#print axioms GLCFoundations.FilteredField.Viable.finite_batch
+#print axioms GLCFoundations.FilteredField.Viable.monotone
+#print axioms GLCFoundations.FilteredField.Viable.finitely_generated
+#print axioms GLCFoundations.FilteredField.Viable.room_iff
+#print axioms GLCFoundations.FilteredField.Viable.of_windows
+#print axioms GLCFoundations.FilteredField.Viable.one
+#print axioms GLCFoundations.FilteredField.Viable.preserve
+#print axioms GLCFoundations.FilteredField.Viable.capped
+#print axioms GLCFoundations.FilteredField.Viable.whole
+#print axioms GLCFoundations.FilteredField.Viable.Options
+#print axioms GLCFoundations.FilteredField.Viable.solution
+#print axioms GLCFoundations.FilteredField.Viable.initial
+#print axioms GLCFoundations.FilteredField.Viable.mixedAt
+#print axioms GLCFoundations.FilteredField.Viable.sides
+#print axioms GLCFoundations.FilteredField.Viable.sameBase
+#print axioms GLCFoundations.FilteredField.Viable.outVertex
+#print axioms GLCFoundations.FilteredField.Viable.localTrack
+#print axioms GLCFoundations.FilteredField.Viable.border
+#print axioms GLCFoundations.FilteredField.Viable.apex
+#print axioms GLCFoundations.FilteredField.Viable.localPair
+#print axioms GLCFoundations.FilteredField.Viable.chosen
+#print axioms GLCFoundations.FilteredField.Viable.sample
+#print axioms GLCFoundations.FilteredField.Viable.reads
+#print axioms GLCFoundations.FilteredField.Viable.same
+#print axioms GLCFoundations.FilteredField.Viable.arrow_finite
+#print axioms GLCFoundations.FilteredField.Viable.Retained
+#print axioms GLCFoundations.FilteredField.Viable.retain
+#print axioms GLCFoundations.FilteredField.Viable.Rational.signed
+#print axioms GLCFoundations.FilteredField.Viable.Rational.rejected
 #print axioms GLCFoundations.FilteredField.Legs.wall
 #print axioms GLCFoundations.FilteredField.Legs.paint
 #print axioms GLCFoundations.FilteredField.Legs.paint_old
@@ -27331,6 +27749,67 @@ example :
           (show FilteredField.Legs.origin ≤ whole from le_top) = prescribe Rational.b v := by
   obtain ⟨v,_,_,e⟩ := Rational.counterexample.2.2.2.2.2
   exact ⟨v,e⟩
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FilteredField.Viable in
+example :
+    Retained (FilteredField.Capped.Grid.image.app _ (FilteredField.Capped.Grid.flag 1 0))
+      (FilteredField.Capped.Grid.image.app _ (FilteredField.Capped.Grid.flag 0 1)) :=
+  Rational.signed.2.2
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.LinearPost in
+example :
+    Signed.mapped 1 ≠ Signed.mapped (-1) ∧
+    Signed.coefficient 1 = 1 ∧ Signed.coefficient (-1) = -1 :=
+  ⟨Signed.regression.2.2.1,Signed.trace _,Signed.trace _⟩
+
+open GLCFoundations GLCFoundations.LinearPost in
+example {K : SSet.{1}} (d : K ⟶ FieldStages.Weights.ambient ℚ) :
+    lift FiberCone.Cospan.line d ≫ forgetCocones FiberCone.Cospan.line d =
+      Spaces.push (Spaces.toSpaces FiberCone.Cospan.line) d :=
+  lift_forget _ _
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.PathRect in
+example :
+    Control.changed 1 ≠ Control.changed (-1) ∧
+    Control.changed 1 ≫ proj Control.g = Control.changed (-1) ≫ proj Control.g ∧
+    Control.changed 1 ≫ start Control.g = Control.changed (-1) ≫ start Control.g :=
+  ⟨Control.regression.1,Control.regression.2.1,Control.regression.2.2.1⟩
+
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.PathRect in
+example (T : (LinearPost.nerve ℚ).obj (Opposite.op (SimplexCategory.mk 2))) :
+    time 1 ≫ prism T = SSet.yonedaEquiv.symm T ∧
+    IsIso (CoherentNerve.gen (proj (CoherentNerve.short12 T))) :=
+  ⟨(endpoints T).2,(middle_equivalence T).2⟩
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.DoubleRect in
+example (p : Panels (Sample.liftedCell 1)) (q : Panels (Sample.liftedCell (-1))) :
+    p.strictDiagram ≠ q.strictDiagram := Sample.distinct p q
+
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.DoubleRect in
+example (T : (LinearPost.nerve ℚ).obj (Opposite.op (SimplexCategory.mk 3))) :
+    atTime 0 ≫ (panels T).compare = SSet.yonedaEquiv.symm
+      (CoherentNerve.strict (panels T).strictDiagram) ∧
+    atTime 1 ≫ (panels T).compare = SSet.yonedaEquiv.symm T :=
+  (panels T).endpoints
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.ChainRect in
+example {n : ℕ} {D E : ComposableArrows (LinearPost.Obj ℚ) (n+3)}
+    (r : Run (n+2) 0 (CoherentNerve.strict D) (ChainRect.Signed.test n 1))
+    (s : Run (n+2) 0 (CoherentNerve.strict E) (ChainRect.Signed.test n (-1))) :
+    D ≠ E := ChainRect.Signed.different r s
+
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.ChainRect in
+example {n : ℕ} (T : (LinearPost.nerve ℚ).obj (Opposite.op (SimplexCategory.mk (n+1)))) :
+    ∃ D : ComposableArrows (LinearPost.Obj ℚ) (n+1),
+      Run n 0 (CoherentNerve.strict D) T ∧
+      (LinearPost.nerve ℚ).map (ChainRect.span n).op (CoherentNerve.strict D) =
+        (LinearPost.nerve ℚ).map (ChainRect.span n).op T := by
+  obtain ⟨D,r⟩ := ChainRect.rectify T
+  exact ⟨D,r,r.long⟩
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42702,6 +43181,419 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.ChainRect.Family",
+    "GLCFoundations.ChainRect.Family.Extends",
+    "GLCFoundations.ChainRect.Family.Extends.refl",
+    "GLCFoundations.ChainRect.Family.Extends.trans",
+    "GLCFoundations.ChainRect.Family.Agree",
+    "GLCFoundations.ChainRect.Family.chooseVal",
+    "GLCFoundations.ChainRect.Family.left",
+    "GLCFoundations.ChainRect.Family.right",
+    "GLCFoundations.ChainRect.Family.merge",
+    "GLCFoundations.ChainRect.Family.merge_left",
+    "GLCFoundations.ChainRect.Family.merge_right",
+    "GLCFoundations.ChainRect.Family.val_eq",
+    "GLCFoundations.ChainRect.Cell",
+    "GLCFoundations.ChainRect.Cell.support",
+    "GLCFoundations.ChainRect.Cell.cover",
+    "GLCFoundations.ChainRect.Cell.unique",
+    "GLCFoundations.ChainRect.Cell.read",
+    "GLCFoundations.ChainRect.Cell.value",
+    "GLCFoundations.ChainRect.Cell.diagram",
+    "GLCFoundations.ChainRect.Cell.recover",
+    "GLCFoundations.ChainRect.Cell.common",
+    "GLCFoundations.ChainRect.Pivot",
+    "GLCFoundations.ChainRect.Gap",
+    "GLCFoundations.ChainRect.minimal",
+    "GLCFoundations.ChainRect.Gap.sorted",
+    "GLCFoundations.ChainRect.Gap.kept",
+    "GLCFoundations.ChainRect.Gap.fan",
+    "GLCFoundations.ChainRect.Gap.avoid",
+    "GLCFoundations.ChainRect.Gap.append",
+    "GLCFoundations.ChainRect.missing",
+    "GLCFoundations.ChainRect.saturate",
+    "GLCFoundations.ChainRect.FaceOn",
+    "GLCFoundations.ChainRect.Family.trim",
+    "GLCFoundations.ChainRect.Family.trim_le",
+    "GLCFoundations.ChainRect.Family.map",
+    "GLCFoundations.ChainRect.Family.merge_more",
+    "GLCFoundations.ChainRect.miss",
+    "GLCFoundations.ChainRect.outside",
+    "GLCFoundations.ChainRect.Slot",
+    "GLCFoundations.ChainRect.prefix_fill",
+    "GLCFoundations.ChainRect.insert_step",
+    "GLCFoundations.ChainRect.Cell.drop",
+    "GLCFoundations.ChainRect.Cell.drop_val",
+    "GLCFoundations.ChainRect.Slot.block",
+    "GLCFoundations.ChainRect.Slot.before",
+    "GLCFoundations.ChainRect.Slot.after",
+    "GLCFoundations.ChainRect.Slot.rim",
+    "GLCFoundations.ChainRect.Slot.rim_eq",
+    "GLCFoundations.ChainRect.Slot.empty",
+    "GLCFoundations.ChainRect.Slot.block_nodes",
+    "GLCFoundations.ChainRect.Slot.before_nodes",
+    "GLCFoundations.ChainRect.Slot.after_nodes",
+    "GLCFoundations.ChainRect.Slot.rim_nodes",
+    "GLCFoundations.ChainRect.ordinary",
+    "GLCFoundations.ChainRect.realize",
+    "GLCFoundations.ChainRect.StrictOn",
+    "GLCFoundations.ChainRect.witness",
+    "GLCFoundations.ChainRect.faithful_edge",
+    "GLCFoundations.ChainRect.Slot.before_sub",
+    "GLCFoundations.ChainRect.Slot.after_sub",
+    "GLCFoundations.ChainRect.Slot.rim_sub",
+    "GLCFoundations.ChainRect.Slot.rim_after",
+    "GLCFoundations.ChainRect.Slot.prior",
+    "GLCFoundations.ChainRect.Slot.next_out",
+    "GLCFoundations.ChainRect.Slot.input",
+    "GLCFoundations.ChainRect.Slot.pair",
+    "GLCFoundations.ChainRect.Slot.pair_shape",
+    "GLCFoundations.ChainRect.Slot.rim_value",
+    "GLCFoundations.ChainRect.Slot.compatible",
+    "GLCFoundations.ChainRect.Slot.prolong",
+    "GLCFoundations.ChainRect.Slot.patch",
+    "GLCFoundations.ChainRect.Slot.patch_shape",
+    "GLCFoundations.ChainRect.Slot.old_patch",
+    "GLCFoundations.ChainRect.Slot.new_patch",
+    "GLCFoundations.ChainRect.Slot.step",
+    "GLCFoundations.ChainRect.label",
+    "GLCFoundations.ChainRect.row",
+    "GLCFoundations.ChainRect.old",
+    "GLCFoundations.ChainRect.in_row",
+    "GLCFoundations.ChainRect.in_old",
+    "GLCFoundations.ChainRect.tip_mem",
+    "GLCFoundations.ChainRect.next_slot",
+    "GLCFoundations.ChainRect.row_sub",
+    "GLCFoundations.ChainRect.old_sub",
+    "GLCFoundations.ChainRect.done",
+    "GLCFoundations.ChainRect.narrow",
+    "GLCFoundations.ChainRect.outsideEdge",
+    "GLCFoundations.ChainRect.old_zero",
+    "GLCFoundations.ChainRect.initial",
+    "GLCFoundations.ChainRect.Box",
+    "GLCFoundations.ChainRect.slide",
+    "GLCFoundations.ChainRect.slide_mono",
+    "GLCFoundations.ChainRect.sweep",
+    "GLCFoundations.ChainRect.panel",
+    "GLCFoundations.ChainRect.sweep_sub",
+    "GLCFoundations.ChainRect.prism",
+    "GLCFoundations.ChainRect.atTime",
+    "GLCFoundations.ChainRect.column",
+    "GLCFoundations.ChainRect.ends",
+    "GLCFoundations.ChainRect.includeSide",
+    "GLCFoundations.ChainRect.forget",
+    "GLCFoundations.ChainRect.Stationary",
+    "GLCFoundations.ChainRect.stationary",
+    "GLCFoundations.ChainRect.span",
+    "GLCFoundations.ChainRect.skips",
+    "GLCFoundations.ChainRect.constant_ends",
+    "GLCFoundations.ChainRect.index",
+    "GLCFoundations.ChainRect.column_edge",
+    "GLCFoundations.ChainRect.moving",
+    "GLCFoundations.ChainRect.lead",
+    "GLCFoundations.ChainRect.ear",
+    "GLCFoundations.ChainRect.ear_before",
+    "GLCFoundations.ChainRect.lead_after",
+    "GLCFoundations.ChainRect.mark",
+    "GLCFoundations.ChainRect.Move",
+    "GLCFoundations.ChainRect.Run",
+    "GLCFoundations.ChainRect.advance",
+    "GLCFoundations.ChainRect.rectify",
+    "GLCFoundations.ChainRect.Move.preserves",
+    "GLCFoundations.ChainRect.Run.preserves",
+    "GLCFoundations.ChainRect.Run.long",
+    "GLCFoundations.ChainRect.Run.first_arrow",
+    "GLCFoundations.ChainRect.diagram",
+    "GLCFoundations.ChainRect.newBase",
+    "GLCFoundations.ChainRect.newCone",
+    "GLCFoundations.ChainRect.read_new",
+    "GLCFoundations.ChainRect.compare",
+    "GLCFoundations.ChainRect.apex_fixed",
+    "GLCFoundations.ChainRect.image",
+    "GLCFoundations.ChainRect.lifted",
+    "GLCFoundations.ChainRect.Signed.pad",
+    "GLCFoundations.ChainRect.Signed.test",
+    "GLCFoundations.ChainRect.Signed.ear_pad",
+    "GLCFoundations.ChainRect.Signed.track",
+    "GLCFoundations.ChainRect.Signed.first_sign",
+    "GLCFoundations.ChainRect.Signed.different",
+    "GLCFoundations.ChainRect.Signed.regression",
+    "GLCFoundations.ChainRect.Signed.boundary",
+    "GLCFoundations.DoubleRect.fill31",
+    "GLCFoundations.DoubleRect.fill32",
+    "GLCFoundations.DoubleRect.fill41",
+    "GLCFoundations.DoubleRect.fill42",
+    "GLCFoundations.DoubleRect.fill21",
+    "GLCFoundations.DoubleRect.cap",
+    "GLCFoundations.DoubleRect.upper",
+    "GLCFoundations.DoubleRect.lower",
+    "GLCFoundations.DoubleRect.strict_faces",
+    "GLCFoundations.DoubleRect.paste",
+    "GLCFoundations.DoubleRect.paste_replaced",
+    "GLCFoundations.DoubleRect.turn",
+    "GLCFoundations.DoubleRect.Panels",
+    "GLCFoundations.DoubleRect.assemble",
+    "GLCFoundations.DoubleRect.domain",
+    "GLCFoundations.DoubleRect.number",
+    "GLCFoundations.DoubleRect.number_mono",
+    "GLCFoundations.DoubleRect.cut",
+    "GLCFoundations.DoubleRect.Hit",
+    "GLCFoundations.DoubleRect.hit_map",
+    "GLCFoundations.DoubleRect.disjoint",
+    "GLCFoundations.DoubleRect.avoid",
+    "GLCFoundations.DoubleRect.piece",
+    "GLCFoundations.DoubleRect.onLeft",
+    "GLCFoundations.DoubleRect.onRight",
+    "GLCFoundations.DoubleRect.glue",
+    "GLCFoundations.DoubleRect.atTime",
+    "GLCFoundations.DoubleRect.column",
+    "GLCFoundations.DoubleRect.ends",
+    "GLCFoundations.DoubleRect.columns",
+    "GLCFoundations.DoubleRect.span03",
+    "GLCFoundations.DoubleRect.rim",
+    "GLCFoundations.DoubleRect.relative",
+    "GLCFoundations.DoubleRect.turn_proj",
+    "GLCFoundations.DoubleRect.Panels.compare",
+    "GLCFoundations.DoubleRect.Panels.endpoints",
+    "GLCFoundations.DoubleRect.Panels.fixed",
+    "GLCFoundations.DoubleRect.Panels.moving",
+    "GLCFoundations.DoubleRect.Panels.strict_long",
+    "GLCFoundations.DoubleRect.panels",
+    "GLCFoundations.DoubleRect.diagram",
+    "GLCFoundations.DoubleRect.baseMap",
+    "GLCFoundations.DoubleRect.cone",
+    "GLCFoundations.DoubleRect.read_cone",
+    "GLCFoundations.DoubleRect.tip",
+    "GLCFoundations.DoubleRect.whole",
+    "GLCFoundations.DoubleRect.mapped",
+    "GLCFoundations.DoubleRect.read_mapped",
+    "GLCFoundations.DoubleRect.lifted",
+    "GLCFoundations.DoubleRect.Sample.minus",
+    "GLCFoundations.DoubleRect.Sample.incl",
+    "GLCFoundations.DoubleRect.Sample.exists_input",
+    "GLCFoundations.DoubleRect.Sample.input",
+    "GLCFoundations.DoubleRect.Sample.faces",
+    "GLCFoundations.DoubleRect.Sample.no_id",
+    "GLCFoundations.DoubleRect.Sample.identity",
+    "GLCFoundations.DoubleRect.Sample.flat",
+    "GLCFoundations.DoubleRect.Sample.nonflat",
+    "GLCFoundations.DoubleRect.Sample.nondegenerate",
+    "GLCFoundations.DoubleRect.initial_arrow",
+    "GLCFoundations.DoubleRect.named_arrow",
+    "GLCFoundations.DoubleRect.Sample.originalBase",
+    "GLCFoundations.DoubleRect.Sample.cocone",
+    "GLCFoundations.DoubleRect.Sample.liftedCell",
+    "GLCFoundations.DoubleRect.Sample.face",
+    "GLCFoundations.DoubleRect.Sample.sign",
+    "GLCFoundations.DoubleRect.Sample.distinct",
+    "GLCFoundations.DoubleRect.Sample.regression",
+    "GLCFoundations.PathRect.Time",
+    "GLCFoundations.PathRect.stop",
+    "GLCFoundations.PathRect.data",
+    "GLCFoundations.PathRect.restrict",
+    "GLCFoundations.PathRect.bundle",
+    "GLCFoundations.PathRect.base",
+    "GLCFoundations.PathRect.part",
+    "GLCFoundations.PathRect.proj",
+    "GLCFoundations.PathRect.component",
+    "GLCFoundations.PathRect.walk",
+    "GLCFoundations.PathRect.start",
+    "GLCFoundations.PathRect.walk_start",
+    "GLCFoundations.PathRect.walk_end",
+    "GLCFoundations.PathRect.back",
+    "GLCFoundations.PathRect.back_proj",
+    "GLCFoundations.PathRect.pre",
+    "GLCFoundations.PathRect.back_walk",
+    "GLCFoundations.PathRect.raisePath",
+    "GLCFoundations.PathRect.raise_proj",
+    "GLCFoundations.PathRect.raise_walk",
+    "GLCFoundations.PathRect.pre_end",
+    "GLCFoundations.PathRect.raise_pre",
+    "GLCFoundations.PathRect.raise_start",
+    "GLCFoundations.PathRect.later",
+    "GLCFoundations.PathRect.later_last",
+    "GLCFoundations.PathRect.later_face",
+    "GLCFoundations.PathRect.shrink",
+    "GLCFoundations.PathRect.deformation",
+    "GLCFoundations.PathRect.strictCone",
+    "GLCFoundations.PathRect.bridge",
+    "GLCFoundations.PathRect.first",
+    "GLCFoundations.PathRect.bridge_faces",
+    "GLCFoundations.PathRect.edges",
+    "GLCFoundations.PathRect.splitMiddle",
+    "GLCFoundations.PathRect.split_mono",
+    "GLCFoundations.PathRect.squeeze",
+    "GLCFoundations.PathRect.time",
+    "GLCFoundations.PathRect.vertical",
+    "GLCFoundations.PathRect.bottom",
+    "GLCFoundations.PathRect.top",
+    "GLCFoundations.PathRect.middle",
+    "GLCFoundations.PathRect.stationary",
+    "GLCFoundations.PathRect.proj_iso",
+    "GLCFoundations.PathRect.changeTip",
+    "GLCFoundations.PathRect.post",
+    "GLCFoundations.PathRect.changeTip_id",
+    "GLCFoundations.PathRect.changeTip_comp",
+    "GLCFoundations.PathRect.changeTip_natural",
+    "GLCFoundations.PathRect.post_end",
+    "GLCFoundations.PathRect.raise_changeTip",
+    "GLCFoundations.PathRect.pull_simplex",
+    "GLCFoundations.PathRect.prism",
+    "GLCFoundations.PathRect.endpoints",
+    "GLCFoundations.PathRect.middle_equivalence",
+    "GLCFoundations.PathRect.longSide",
+    "GLCFoundations.PathRect.forgetTime",
+    "GLCFoundations.PathRect.long_constant",
+    "GLCFoundations.PathRect.relative",
+    "GLCFoundations.PathRect.replacement",
+    "GLCFoundations.PathRect.long_eq",
+    "GLCFoundations.PathRect.newBase",
+    "GLCFoundations.PathRect.newCone",
+    "GLCFoundations.PathRect.new_read",
+    "GLCFoundations.PathRect.new_tip",
+    "GLCFoundations.PathRect.image",
+    "GLCFoundations.PathRect.lifted",
+    "GLCFoundations.PathRect.Control.raw",
+    "GLCFoundations.PathRect.Control.f",
+    "GLCFoundations.PathRect.Control.g",
+    "GLCFoundations.PathRect.Control.h",
+    "GLCFoundations.PathRect.Control.arrow_heq",
+    "GLCFoundations.PathRect.Control.fixed",
+    "GLCFoundations.PathRect.Control.finish",
+    "GLCFoundations.PathRect.Control.changed",
+    "GLCFoundations.PathRect.Control.unchanged",
+    "GLCFoundations.PathRect.Control.changed_injective",
+    "GLCFoundations.PathRect.named_faces",
+    "GLCFoundations.PathRect.Control.original",
+    "GLCFoundations.PathRect.Control.regression",
+    "GLCFoundations.LinearPost.Obj",
+    "GLCFoundations.LinearPost.families",
+    "GLCFoundations.LinearPost.pull",
+    "GLCFoundations.LinearPost.internal",
+    "GLCFoundations.LinearPost.hom",
+    "GLCFoundations.LinearPost.atMap",
+    "GLCFoundations.LinearPost.reindex",
+    "GLCFoundations.LinearPost.natural",
+    "GLCFoundations.LinearPost.ext",
+    "GLCFoundations.LinearPost.kan",
+    "GLCFoundations.LinearPost.compose",
+    "GLCFoundations.LinearPost.composition",
+    "GLCFoundations.LinearPost.name",
+    "GLCFoundations.LinearPost.value_name",
+    "GLCFoundations.LinearPost.decode",
+    "GLCFoundations.LinearPost.nameEquiv",
+    "GLCFoundations.LinearPost.enrichment",
+    "GLCFoundations.LinearPost.nerve",
+    "GLCFoundations.LinearPost.quasicategory",
+    "GLCFoundations.LinearPost.evaluate",
+    "GLCFoundations.LinearPost.realize",
+    "GLCFoundations.LinearPost.apply_realize",
+    "GLCFoundations.LinearPost.realize_injective",
+    "GLCFoundations.LinearPost.realize_id",
+    "GLCFoundations.LinearPost.realize_comp",
+    "GLCFoundations.LinearPost.forgetLinear",
+    "GLCFoundations.LinearPost.toKan",
+    "GLCFoundations.LinearPost.M",
+    "GLCFoundations.LinearPost.post",
+    "GLCFoundations.LinearPost.post_apply",
+    "GLCFoundations.LinearPost.post_map",
+    "GLCFoundations.LinearPost.linearAt",
+    "GLCFoundations.LinearPost.action",
+    "GLCFoundations.LinearPost.act",
+    "GLCFoundations.LinearPost.at_parameter",
+    "GLCFoundations.LinearPost.apply_act",
+    "GLCFoundations.LinearPost.act_realize",
+    "GLCFoundations.LinearPost.act_id",
+    "GLCFoundations.LinearPost.act_comp",
+    "GLCFoundations.LinearPost.represent",
+    "GLCFoundations.LinearPost.represent_forget",
+    "GLCFoundations.LinearPost.toModules",
+    "GLCFoundations.LinearPost.forget_eq",
+    "GLCFoundations.LinearPost.arrow_eq",
+    "GLCFoundations.LinearPost.edge_eq",
+    "GLCFoundations.LinearPost.lift",
+    "GLCFoundations.LinearPost.lift_target",
+    "GLCFoundations.LinearPost.lift_cell",
+    "GLCFoundations.LinearPost.diagram_eq",
+    "GLCFoundations.LinearPost.forgetCocones",
+    "GLCFoundations.LinearPost.lift_forget",
+    "GLCFoundations.LinearPost.path_value",
+    "GLCFoundations.LinearPost.recovers",
+    "GLCFoundations.LinearPost.Signed.diagram",
+    "GLCFoundations.LinearPost.Signed.cone",
+    "GLCFoundations.LinearPost.Signed.mapped",
+    "GLCFoundations.LinearPost.Signed.cell",
+    "GLCFoundations.LinearPost.Signed.cell_eq",
+    "GLCFoundations.LinearPost.Signed.boundary",
+    "GLCFoundations.LinearPost.Signed.same_tip",
+    "GLCFoundations.LinearPost.Signed.track",
+    "GLCFoundations.LinearPost.Signed.extracted",
+    "GLCFoundations.LinearPost.Signed.extract_eq",
+    "GLCFoundations.LinearPost.Signed.coefficient",
+    "GLCFoundations.LinearPost.Signed.trace",
+    "GLCFoundations.LinearPost.unitEval",
+    "GLCFoundations.LinearPost.section_eq",
+    "GLCFoundations.LinearPost.Signed.moving",
+    "GLCFoundations.LinearPost.Signed.track_injective",
+    "GLCFoundations.LinearPost.Signed.mapped_injective",
+    "GLCFoundations.LinearPost.Signed.regression",
+    "GLCFoundations.FilteredField.Viable.Testable",
+    "GLCFoundations.FilteredField.Viable.Testable.sup",
+    "GLCFoundations.FilteredField.Viable.generated",
+    "GLCFoundations.FilteredField.Viable.contains",
+    "GLCFoundations.FilteredField.Viable.generated_le",
+    "GLCFoundations.FilteredField.Viable.transfers",
+    "GLCFoundations.FilteredField.Viable.Faces",
+    "GLCFoundations.FilteredField.Viable.finiteFaces",
+    "GLCFoundations.FilteredField.Viable.testable",
+    "GLCFoundations.FilteredField.Viable.Room",
+    "GLCFoundations.FilteredField.Viable.Room.below",
+    "GLCFoundations.FilteredField.Viable.narrow",
+    "GLCFoundations.FilteredField.Viable.narrow_le",
+    "GLCFoundations.FilteredField.Viable.common",
+    "GLCFoundations.FilteredField.Viable.union",
+    "GLCFoundations.FilteredField.Viable.maximal",
+    "GLCFoundations.FilteredField.Viable.restriction",
+    "GLCFoundations.FilteredField.Viable.Adjust",
+    "GLCFoundations.FilteredField.Viable.exact_adjust",
+    "GLCFoundations.FilteredField.Viable.restrict_eq",
+    "GLCFoundations.FilteredField.Viable.Adjust.of_le",
+    "GLCFoundations.FilteredField.Viable.Few",
+    "GLCFoundations.FilteredField.Viable.exclude",
+    "GLCFoundations.FilteredField.Viable.successor",
+    "GLCFoundations.FilteredField.Viable.complete",
+    "GLCFoundations.FilteredField.Viable.Cell",
+    "GLCFoundations.FilteredField.Viable.batch",
+    "GLCFoundations.FilteredField.Viable.batch_le",
+    "GLCFoundations.FilteredField.Viable.finite_batch",
+    "GLCFoundations.FilteredField.Viable.monotone",
+    "GLCFoundations.FilteredField.Viable.finitely_generated",
+    "GLCFoundations.FilteredField.Viable.room_iff",
+    "GLCFoundations.FilteredField.Viable.of_windows",
+    "GLCFoundations.FilteredField.Viable.one",
+    "GLCFoundations.FilteredField.Viable.preserve",
+    "GLCFoundations.FilteredField.Viable.capped",
+    "GLCFoundations.FilteredField.Viable.whole",
+    "GLCFoundations.FilteredField.Viable.Options",
+    "GLCFoundations.FilteredField.Viable.solution",
+    "GLCFoundations.FilteredField.Viable.initial",
+    "GLCFoundations.FilteredField.Viable.mixedAt",
+    "GLCFoundations.FilteredField.Viable.sides",
+    "GLCFoundations.FilteredField.Viable.sameBase",
+    "GLCFoundations.FilteredField.Viable.outVertex",
+    "GLCFoundations.FilteredField.Viable.localTrack",
+    "GLCFoundations.FilteredField.Viable.border",
+    "GLCFoundations.FilteredField.Viable.apex",
+    "GLCFoundations.FilteredField.Viable.localPair",
+    "GLCFoundations.FilteredField.Viable.chosen",
+    "GLCFoundations.FilteredField.Viable.sample",
+    "GLCFoundations.FilteredField.Viable.reads",
+    "GLCFoundations.FilteredField.Viable.same",
+    "GLCFoundations.FilteredField.Viable.arrow_finite",
+    "GLCFoundations.FilteredField.Viable.Retained",
+    "GLCFoundations.FilteredField.Viable.retain",
+    "GLCFoundations.FilteredField.Viable.Rational.signed",
+    "GLCFoundations.FilteredField.Viable.Rational.rejected",
     "GLCFoundations.FilteredField.Legs.wall",
     "GLCFoundations.FilteredField.Legs.paint",
     "GLCFoundations.FilteredField.Legs.paint_old",

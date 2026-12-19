@@ -1776,8 +1776,113 @@ DG or geometric hypotheses of either part.
    identity. Extending would force the projection to act by the identity
    on cohomology. Both the field and mapped cocones here are colimits and
    the parameter boundary extends globally. This obstruction concerns
-   the extra old prescription. Constructing globally compatible choices
-   through limit stages remains open.
+   the extra old prescription.
+
+   **Choosing viable charts.** [Room](GLCViableUnion.lean) keeps the
+   actual chart, its apex map and its parameter boundary fixed. Every
+   finite list of indexing simplices must admit an enlargement keeping
+   that chart. [room_iff](GLCViableBatch.lean) verifies this finite
+   interpretation, including degenerate simplices and identified faces.
+   A directed union of viable charts is viable. For a successor step,
+   [Few](GLCViableChoice.lean) requires a finite list of representatives
+   on the enlarged domain up to homotopy relative to the boundary,
+   after one finite test. The representatives need no future extensions.
+   A [relative cylinder lift](GLCViableAdjust.lean) restores their
+   exact values. At least one representative stays viable. If restriction
+   to the old domain has boundary lifting, [preserve](GLCViableCap.lean)
+   keeps every chosen extension over a finite new domain viable.
+   [The signed test](GLCViableTest.lean) retains distinct rational
+   triangle values with identical faces over one constant apex. The
+   rank-two projection above fails the new condition. For arbitrary
+   coherent Kan targets, [Viable.initial](GLCViableMapped.lean) still
+   requires a viable seed and the finite representative condition for
+   one missing simplex at each proper viable enlargement of the seed.
+
+   **A linear lift of the coherent representable.** For simplicial
+   k-modules X and Y, [internal](GLCLinearPostParameters.lean) is the
+   simplicial module of linear families. At parameter t it records a
+   linear map X(s) → Y(s) for each simplicial restriction t → s, with
+   the naturality square for every further restriction. Pointwise
+   composition makes the category of simplicial modules a [locally
+   Kan simplicial category](GLCLinearPostCategory.lean). The ordinary
+   arrows are exactly the natural transformations of modules.
+   [Realization](GLCLinearPostForget.lean) embeds these Hom objects
+   into the cartesian mapping objects used in Spaces.
+
+   For a fixed field complex A, [action](GLCLinearPostAction.lean)
+   sends a simplex g of Map(B,D) to linear postcomposition on Map(A,B)
+   with values in Map(A,D). This is a morphism of simplicial modules.
+   [LinearPost.represent](GLCLinearPostFunctor.lean) respects enriched
+   composition and identities. On ordinary arrows it gives FiberCone.push.
+   [lift_forget](GLCLinearPostCocone.lean) recovers the original
+   Kan-space map on the full join-defined cocone simplicial set after
+   forgetting the linear structure. The [rational regression](GLCLinearPostTest.lean)
+   separates two lifted cocones with the same apex and boundary by
+   their linear tracks of coefficients +1 and −1. The lift retains the
+   coherence of the given diagram. General rectification and unrestricted
+   filtered preservation remain open.
+
+   **Strict replacement for a cocone over one arrow.** For any coherent
+   triangle in the nerve of simplicial k-modules, write f and g for
+   its short arrows and p for its track from the long arrow to g ∘ f.
+   Replace the middle object Y by [pairs](GLCPathRectBundle.lean) of y
+   in Y and a path ending at g(y). The [first arrow](GLCPathRectLift.lean)
+   records both f and p. Evaluation at the initial endpoint is the
+   second arrow. These give an ordinary strict [2]-diagram recovering
+   the long arrow exactly, with [natural change of apex](GLCPathRectApex.lean).
+   Projection onto Y admits a section and a [relative deformation](GLCPathRectRetract.lean).
+   A [tetrahedron](GLCPathRectTetra.lean) supplies a [simplicial map
+   on the whole triangular prism](GLCPathRectCompare.lean) from the
+   strict replacement to the given coherent triangle, constant on the
+   long side. The moving component is invertible in the nerve's
+   homotopy category. [lifted](GLCPathRectCone.lean) gives the precise
+   comparison after forgetting a lifted field-complex cocone to Kan
+   spaces. The [signed test](GLCPathRectTest.lean) changes the first
+   strict arrow while keeping its projection, composite and apex fixed.
+   The comparison changes the base diagram. It does not construct a
+   homotopy in a fiber over a fixed base or treat arbitrary shapes.
+
+   **Strict replacement for two composable arrows and a cone point.**
+   A cocone over Δ[2] determines a coherent tetrahedron T. Number the
+   cone point 3. First replace the triangle 013. [Inner horn
+   extensions](GLCDoubleRectAttach.lean) retain T as an actual face
+   while inserting the first comparison. The second replacement uses
+   the 123 face of the resulting intermediate tetrahedron. Its long
+   edge is exactly the shared edge of the two strict triangles. This
+   [assembly](GLCDoubleRectAssemble.lean) supplies a strict functor on
+   [3] and two 4-simplices meeting in that intermediate tetrahedron.
+   Their [comparison](GLCDoubleRectCompare.lean) is defined on all of
+   Δ[3] × Δ[1]. It fixes the entire 03 edge and both moving components
+   are equivalences in the nerve homotopy category. [The cocone
+   construction](GLCDoubleRectCone.lean) identifies the apex and checks
+   the endpoints after forgetting a lifted cocone to Kan spaces.
+   In the [rational test](GLCDoubleRectTest.lean), two minus signs
+   cancel on the 123 face. The two nondegenerate inputs use the same
+   base, with opposite nonzero 013 tracks. Every choice of fillers
+   distinguishes them already on the first strict arrow. Choices
+   need not be functorial. General filtered shapes remain open.
+
+   **All finite paths with a cone point.** For every coherent
+   (n+1)-simplex T of simplicial field modules, [rectify](GLCChainRectRun.lean)
+   gives a strict functor D on [n+1] and a run from its strict simplex
+   to T. This is an ordered string of n actual prism comparisons.
+   In each [prism](GLCChainRectSweep.lean) the single moving column is
+   a [path-bundle projection](GLCChainRectMotion.lean) invertible in
+   the nerve homotopy category. Every face avoiding that vertex is
+   [stationary throughout](GLCChainRectStationary.lean), including the
+   already straightened prefix, the tip and the whole long edge.
+   The [insertion step](GLCChainRectStep.lean) first fills the strict
+   prefix in the ordinary nerve, then glues it to the original diagram
+   and the prescribed comparison tetrahedron in the coherent nerve.
+   Both use [relative inner horn filling](GLCChainRectFill.lean)
+   on finite vertex sets. [The cocone theorem](GLCChainRectCone.lean)
+   applies to the linear lift over Δ[n], with unchanged apex and the
+   original Kan image at the final endpoint. [Signed inputs](GLCChainRectTest.lean)
+   of every dimension at least three force different first strict
+   arrows, even after all later steps. The higher tests repeat the apex
+   of the nondegenerate tetrahedron. This proves existence object by
+   object. Functorial choices, a single combined prism and extensions
+   compatible across general filtered shapes remain separate questions.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
