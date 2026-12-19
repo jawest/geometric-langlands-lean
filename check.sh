@@ -754,7 +754,9 @@ import GLCSchemeModuleComposition
 import GLCAffinePullbackTower
 import GLCAffinePullbackCoherence
 import GLCAffinePullbackTowerPaths
+import GLCAffinePullbackThree
 import GLCAffineCechGeometric
+import GLCAffineCechNumerator
 import GLCAffineReuse
 import GLCAffineCechSheaf
 import GLCAffineCechMap
@@ -888,10 +890,23 @@ set_option warningAsError true
 #print axioms GLCAffinePullbackTowerPaths.iterated_numerator
 #print axioms GLCAffinePullbackTowerPaths.transposes_equal
 #print axioms GLCAffinePullbackTowerPaths.tower_path
+#print axioms GLCAffinePullbackThree.inner
+#print axioms GLCAffinePullbackThree.outer
+#print axioms GLCAffinePullbackThree.inner_tmul
+#print axioms GLCAffinePullbackThree.outer_tmul
+#print axioms GLCAffinePullbackThree.cancel_assoc
+#print axioms GLCAffinePullbackThree.innerPull
+#print axioms GLCAffinePullbackThree.outerPull
+#print axioms GLCAffinePullbackThree.pull_assoc
+#print axioms GLCAffinePullbackThree.triple_transpose
+#print axioms GLCAffinePullbackThree.triple_numerator
+#print axioms GLCAffinePullbackThree.mate_assoc
 #print axioms GLCAffineCechGeometric.canonical_tmul
 #print axioms GLCAffineCechGeometric.geometric
 #print axioms GLCAffineCechGeometric.transported
 #print axioms GLCAffineCechGeometric.transported_eq_geometric
+#print axioms GLCAffineCechNumerator.readGeometric
+#print axioms GLCAffineCechNumerator.geometric_numerator
 #print axioms GLCAffineReuse.evalGlobal
 #print axioms GLCAffineReuse.evalGlobal_naturality
 #print axioms GLCAffineReuse.hom_ext_of_globalMap
@@ -21744,6 +21759,52 @@ example :
 
 end AffinePullbackCoherenceSmoke
 
+section AffinePullbackThreeSmoke
+open CategoryTheory ModuleCat TensorProduct GLCAffinePullbackThree
+set_option maxHeartbeats 500000
+set_option maxRecDepth 2048
+private abbrev ThreeS := ℚ × ℚ
+private abbrev ThreeT := ThreeS × ThreeS
+private abbrev ThreeU := ThreeT × ThreeT
+private noncomputable abbrev ThreeM := ModuleCat.of ℚ ℚ
+
+open AlgebraicGeometry GLCSchemeModuleComposition GLCAffinePullbackCoherence GLCAffineTildeHomUnique
+local notation "f₃" => Spec.map (CommRingCat.ofHom (algebraMap ℚ ThreeS))
+local notation "g₃" => Spec.map (CommRingCat.ofHom (algebraMap ThreeS ThreeT))
+local notation "h₃" => Spec.map (CommRingCat.ofHom (algebraMap ThreeT ThreeU))
+local notation "N₃" => GLCAffineLocalizedBaseChange.Over (S := ThreeU) ThreeM
+
+example :
+    topApply ((((schemeAdj f₃).comp (schemeAdj g₃)).comp (schemeAdj h₃)).homEquiv
+      (tilde ThreeM) (tilde N₃) (outerPull (S := ThreeS) (T := ThreeT) (U := ThreeU) ThreeM))
+      (numerator ThreeM ⊤ 5) = numerator N₃ ⊤ ((1 : ThreeU) ⊗ₜ[ℚ] (5 : ThreeM)) :=
+  triple_numerator (S := ThreeS) (T := ThreeT) (U := ThreeU) ThreeM 5
+
+-- Each extension doubles the number of coordinates. The T scalar selects the
+-- first and fourth coordinates in each U block. Swapping the S entries changes both.
+example :
+    let s : ThreeS := (1,2)
+    let t : ThreeT := ((1,0),(0,1))
+    let v : ThreeU := (((2,3),(4,5)),((6,7),(8,9)))
+    let x := v ⊗ₜ[ThreeT] (t ⊗ₜ[ThreeS] (s ⊗ₜ[ℚ] (1 : ThreeM)))
+    let flip := v ⊗ₜ[ThreeT] (t ⊗ₜ[ThreeS] (s.swap ⊗ₜ[ℚ] (1 : ThreeM)))
+    let y : ThreeU := (((2,0),(0,10)),((6,0),(0,18)))
+    let a := GLCAffinePullbackThree.inner (S := ThreeS) (T := ThreeT) (U := ThreeU) ThreeM
+    let b := GLCAffinePullbackThree.outer (S := ThreeS) (T := ThreeT) (U := ThreeU) ThreeM
+    a x = b x ∧ TensorProduct.rid ℚ ThreeU (b x) = y ∧ b x ≠ 0 ∧ b x ≠ b flip := by
+  dsimp only
+  rw [cancel_assoc, outer_tmul, TensorProduct.rid_tmul, one_smul]
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · norm_num [Prod.smul_mk, smul_eq_mul]
+  · intro h
+    have e := congrArg (fun z : ThreeU ⊗[ℚ] ℚ => (TensorProduct.rid ℚ ThreeU z).1.1.1) h
+    norm_num [Prod.smul_mk, smul_eq_mul] at e
+  · rw [outer_tmul]
+    intro h
+    have e := congrArg (fun z : ThreeU ⊗[ℚ] ℚ => (TensorProduct.rid ℚ ThreeU z).1.1.1) h
+    norm_num [Prod.smul_mk, smul_eq_mul] at e
+end AffinePullbackThreeSmoke
+
 section AffinePullbackTowerSmoke
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat TensorProduct
 open GLCSchemeModulePullback GLCSchemeModuleComposition GLCAffineTildeFunctor
@@ -23447,6 +23508,40 @@ example :
 example : transported ℚ GB GM = geometric ℚ GB GM :=
   transported_eq_geometric ℚ GB GM
 end GeometricCechSmoke
+
+section GeometricSlotSmoke
+open CategoryTheory ModuleCat TensorProduct GLCAffineOverlapModule GLCAffineCechTransition
+open GLCAffinePullbackCoherence GLCAffineTildeHomUnique GLCAffineCechNumerator
+set_option maxHeartbeats 800000
+set_option maxRecDepth 2048
+local notation "Bₛ" => ℚ × ℚ
+private noncomputable abbrev MSlot := ModuleCat.of ℚ ℚ
+local notation "Pₛ" => GLCAffineLocalizedBaseChange.Over (S := Bₛ) MSlot
+local notation "Rₛ" => RightRing ℚ Bₛ
+local notation "Dₛ" => GLCAffineLocalizedBaseChange.Over (S := Rₛ) MSlot
+local notation "Lₛ" => ModuleCat.of Rₛ (LeftExtension ℚ Bₛ Pₛ)
+local notation "e₀" => ((1,0) : ℚ × ℚ)
+local notation "e₁" => ((0,1) : ℚ × ℚ)
+
+-- On the (first, second) component the geometric output is 1 and its flip is 0.
+example :
+    let y := topApply (readGeometric ℚ Bₛ MSlot)
+      (numerator Lₛ ⊤ (leftTmul ℚ Bₛ Pₛ (1 ⊗ₜ[ℚ] e₁) (e₀ ⊗ₜ[ℚ] (1 : MSlot))))
+    y = numerator Dₛ ⊤ ((show Rₛ from e₀ ⊗ₜ[ℚ] e₁) ⊗ₜ[ℚ] (1 : MSlot)) ∧
+    y ≠ numerator Dₛ ⊤ ((GLCAffineOverlapSwap.ringSwap ℚ Bₛ (e₀ ⊗ₜ[ℚ] e₁)) ⊗ₜ[ℚ] (1 : MSlot)) := by
+  dsimp only
+  rw [geometric_numerator, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
+  refine ⟨rfl, ?_⟩
+  rw [GLCAffineOverlapSwap.ringSwap_tmul]
+  intro h
+  have he := GLCAffineCartier.Geometry.numerator_injective Dₛ h
+  let pair : ((ℚ × ℚ) ⊗[ℚ] (ℚ × ℚ)) →ₗ[ℚ] ℚ :=
+    (LinearMap.mul' ℚ ℚ).comp (TensorProduct.map
+      (LinearMap.fst ℚ ℚ ℚ) (LinearMap.snd ℚ ℚ ℚ))
+  have bad := congrArg (fun x : ((ℚ × ℚ) ⊗[ℚ] (ℚ × ℚ)) ⊗[ℚ] ℚ =>
+    pair (TensorProduct.rid ℚ _ x)) he
+  simp [pair] at bad
+end GeometricSlotSmoke
 
 section CechRightSheafCancellationSmoke
 open CategoryTheory ModuleCat TensorProduct
@@ -30151,10 +30246,23 @@ expected = {
     "GLCAffinePullbackTowerPaths.iterated_numerator",
     "GLCAffinePullbackTowerPaths.transposes_equal",
     "GLCAffinePullbackTowerPaths.tower_path",
+    "GLCAffinePullbackThree.inner",
+    "GLCAffinePullbackThree.outer",
+    "GLCAffinePullbackThree.inner_tmul",
+    "GLCAffinePullbackThree.outer_tmul",
+    "GLCAffinePullbackThree.cancel_assoc",
+    "GLCAffinePullbackThree.innerPull",
+    "GLCAffinePullbackThree.outerPull",
+    "GLCAffinePullbackThree.pull_assoc",
+    "GLCAffinePullbackThree.triple_transpose",
+    "GLCAffinePullbackThree.triple_numerator",
+    "GLCAffinePullbackThree.mate_assoc",
     "GLCAffineCechGeometric.canonical_tmul",
     "GLCAffineCechGeometric.geometric",
     "GLCAffineCechGeometric.transported",
     "GLCAffineCechGeometric.transported_eq_geometric",
+    "GLCAffineCechNumerator.readGeometric",
+    "GLCAffineCechNumerator.geometric_numerator",
     "GLCAffineReuse.evalGlobal",
     "GLCAffineReuse.evalGlobal_naturality",
     "GLCAffineReuse.hom_ext_of_globalMap",

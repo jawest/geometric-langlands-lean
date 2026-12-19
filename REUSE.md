@@ -111,6 +111,56 @@ comparison compatible with fraction representatives and changes of frame. The sm
 test uses the fraction 3/X at the generic point of the affine line. The comparison is base-ring linear; gluing rank-one frames
 or constructing the global Poincaré line bundle remains separate.
 
+### Affine pullback and the fpqc comparison
+
+This compares Chris Dare’s DerivedAlgGeo at
+`0f72cbc21799dac75b232d0eaa8e4ca1561ef828` (Lean 4.35) with this
+repository's Lean 4.19 definitions. No cross-version import is needed.
+
+* For A → B, the forward map from the pullback of the associated sheaf
+  to the sheaf of B ⊗ₐ M has mate m ↦ 1 ⊗ m. Compare
+  [pullbackSpecMapTildeIso_unit_apply][dag-unit] with
+  [pullToTensor_transpose](GLCAffineTildeBaseChangeMap.lean) and
+  [toPush_numerator](GLCAffinePullbackHom.lean).
+  [Scheme.tildeStrongTrans][dag-strong] uses the **inverse** of this
+  forward map for naturality.
+* For A → B → C, [extendScalarsComp'_inv_app_tmul][dag-comp] takes
+  t ⊗ (s ⊗ m) to (t · image(s)) ⊗ m. Our
+  [cancelTensor_tmul](GLCAffinePullbackTower.lean) writes the coefficient
+  as s • t, equal by commutativity. [iterated_pull_transpose](GLCAffinePullbackCoherence.lean)
+  computes the mate of the iterated map including this cancellation.
+  [tower_path](GLCAffinePullbackTowerPaths.lean) proves equality with
+  the direct route after identifying the composite scheme map.
+* For a tower R → S → T → U with compatible algebra structures,
+  [pull_assoc](GLCAffinePullbackThree.lean) compares two maps from
+  the three successive scheme pullbacks to the sheaf of U ⊗ᵣ M.
+  Cancelling S first gives ((s • t) • v) ⊗ m on a tensor
+  v ⊗ (t ⊗ (s ⊗ m)). Cancelling T first gives (s • (t • v)) ⊗ m.
+  Naturality moves the first cancellation through the final pullback.
+  Reassociating the three adjunctions gives the same mate. It sends
+  each global numerator m to 1 ⊗ m.
+  The rational test in `AffinePullbackThreeSmoke` checks both orders
+  over ℚ → ℚ² → ℚ⁴ → ℚ⁸ and detects a swap of the two S coordinates.
+* [The affine fpqc step][dag-fpqc] transfers module descent using the
+  equivalence components of the strong transformation. Here the
+  [faithfully flat equivalence](GLCAmitsurModuleCategory.lean) uses
+  coactions. [Recovery](GLCAffineCechRecoverySquare.lean) compares
+  the associated sheaf maps and [the cocycle](GLCAffineCechSheafCocycle.lean)
+  checks the three faces. These checks concern the specified affine
+  data. They supply no cross-library equivalence or derived fpqc theorem.
+
+[geometric_numerator](GLCAffineCechNumerator.lean) follows the geometric
+comparison from first-projection coordinates through second-projection
+cancellation. For t in B ⊗ₐ B the output coefficient is t · (b ⊗ 1).
+In `GeometricSlotSmoke` in [check.sh](check.sh), B = ℚ × ℚ,
+b = (1,0) and t = 1 ⊗ (0,1). Evaluation at the first and second
+components gives 1 on the result and 0 after the overlap ring swap.
+
+[dag-unit]: https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/0f72cbc21799dac75b232d0eaa8e4ca1561ef828/DerivedAlgGeo/AlgebraicGeometry/Modules/Pullback/AffineSpec.lean#L91-L101
+[dag-strong]: https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/0f72cbc21799dac75b232d0eaa8e4ca1561ef828/DerivedAlgGeo/AlgebraicGeometry/Modules/Affine/StrongTrans.lean#L436-L457
+[dag-comp]: https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/0f72cbc21799dac75b232d0eaa8e4ca1561ef828/DerivedAlgGeo/Algebra/Category/ModuleCat/ChangeOfRings.lean#L75-L85
+[dag-fpqc]: https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/0f72cbc21799dac75b232d0eaa8e4ca1561ef828/DerivedAlgGeo/AlgebraicGeometry/Modules/Quasicoherent/Descent/Fpqc.lean#L73-L85
+
 ### Targeted scan: Alpöge, Axiom, Harmonic, OpenAI
 
 **Best next candidates after the affine operator trial.** These were
