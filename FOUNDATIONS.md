@@ -1709,10 +1709,32 @@ DG or geometric hypotheses of either part.
      retain an omitted nonzero class and two distinct coherent triangles
      with equal boundary on indices without countable cofinal sequences.
 
-   These fillers have source the mapped q on W. Initiality in spaces
-   for unrestricted J needs fillers at the original mapped b, compatible
-   across the whole diagram. The window proofs do not supply that
-   assembly. General filtered quasicategories and stable Ind remain open.
+   **Returning to the original source.** Work with a parameter inclusion
+   A ⊆ P and any coherent target cocone in Kan spaces. Fix one extension
+   of the apex family to P. A [chart](GLCOverlapChart.lean) extends the
+   prescribed A-family to P on part U of the diagram, keeping this apex
+   and the original source. [Compatible charts](GLCOverlapCombine.lean)
+   glue over arbitrary unions by agreement on all shared mixed simplices.
+
+   For a new window W take a comparison e from its mapped field colimit
+   to the original source restricted to W. [Overlap.available](GLCOverlapWindow.lean)
+   provides a filler N at the moved source and a cylinder on A over e.
+   [Chart.neighbor_iff](GLCOverlapIntersection.lean) characterizes when a
+   chart on W can agree with U. There must be a choice of N and boundary
+   cylinder whose restriction to the intersection extends over P to a
+   cylinder ending at the old family there. Even an empty intersection
+   retains the common apex. [Overlap.restore](GLCOverlapReturn.lean)
+   lifts this cylinder to W relative to A. The [rational test](GLCOverlapTest.lean)
+   recovers a nondegenerate face with coefficient −1 on the boundary of
+   Δ[2] and rules out a match when its projection is made degenerate.
+
+   [Overlap.initial_of_descent](GLCOverlapInitial.lean) proves initiality
+   conditional on [Descent](GLCOverlapDescent.lean) for every target and
+   parameter problem. This requires a single compatible apex extension
+   and a match for some enlarging window at every proper partial chart,
+   including limit stages. Establishing this sufficient condition for
+   unrestricted filtered ordinary indices remains open. There is no
+   general filtered quasicategory or stable Ind conclusion here.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate

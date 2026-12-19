@@ -131,6 +131,7 @@ import GLCSpaceBridgeTest
 import GLCCappedTest
 import GLCWideTest
 import GLCProbeTest
+import GLCOverlapTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16141,6 +16142,77 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.FilteredField.Overlap.Tail
+#print axioms GLCFoundations.FilteredField.Overlap.start
+#print axioms GLCFoundations.FilteredField.Overlap.changeBase
+#print axioms GLCFoundations.FilteredField.Overlap.base
+#print axioms GLCFoundations.FilteredField.Overlap.joint
+#print axioms GLCFoundations.FilteredField.Overlap.face
+#print axioms GLCFoundations.FilteredField.Overlap.last
+#print axioms GLCFoundations.FilteredField.Overlap.extra
+#print axioms GLCFoundations.FilteredField.Overlap.old
+#print axioms GLCFoundations.FilteredField.Overlap.top
+#print axioms GLCFoundations.FilteredField.Overlap.append
+#print axioms GLCFoundations.FilteredField.Overlap.joint_horn
+#print axioms GLCFoundations.FilteredField.Overlap.joint_left
+#print axioms GLCFoundations.FilteredField.Overlap.includeRight
+#print axioms GLCFoundations.FilteredField.Overlap.endpoint
+#print axioms GLCFoundations.FilteredField.Overlap.Match
+#print axioms GLCFoundations.FilteredField.Overlap.Solved
+#print axioms GLCFoundations.FilteredField.Overlap.restore
+#print axioms GLCFoundations.FilteredField.Overlap.fromOpposite
+#print axioms GLCFoundations.FilteredField.Overlap.moved
+#print axioms GLCFoundations.FilteredField.Overlap.necessary
+#print axioms GLCFoundations.FilteredField.Overlap.match_iff
+#print axioms GLCFoundations.FilteredField.Overlap.view
+#print axioms GLCFoundations.FilteredField.Overlap.seen
+#print axioms GLCFoundations.FilteredField.Overlap.cut
+#print axioms GLCFoundations.FilteredField.Overlap.Chart
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.Agree
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.Agree.symm
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.cell
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.cell_eq
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.assemble
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.combine
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.join
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.below
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.overlap
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.left
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.right
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.drop
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.old
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.drop_lifts
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.neighbor
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.neighbor_iff
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.upper
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.merge
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.maximal
+#print axioms GLCFoundations.FilteredField.Overlap.Chart.finish
+#print axioms GLCFoundations.FilteredField.Overlap.Fits
+#print axioms GLCFoundations.FilteredField.Overlap.assemble
+#print axioms GLCFoundations.FilteredField.Overlap.onPart
+#print axioms GLCFoundations.FilteredField.Overlap.part_end
+#print axioms GLCFoundations.FilteredField.Overlap.mapped
+#print axioms GLCFoundations.FilteredField.Overlap.Descent
+#print axioms GLCFoundations.FilteredField.Overlap.extend_family
+#print axioms GLCFoundations.FilteredField.Overlap.contracts
+#print axioms GLCFoundations.FilteredField.Overlap.initial_of_descent
+#print axioms GLCFoundations.FilteredField.Overlap.lift_parameter
+#print axioms GLCFoundations.FilteredField.Overlap.rim
+#print axioms GLCFoundations.FilteredField.Overlap.rim_zero
+#print axioms GLCFoundations.FilteredField.Overlap.available
+#print axioms GLCFoundations.FilteredField.Overlap.filling
+#print axioms GLCFoundations.FilteredField.Overlap.Replay
+#print axioms GLCFoundations.FilteredField.Overlap.replay
+#print axioms GLCFoundations.FilteredField.Overlap.moving_image
+#print axioms GLCFoundations.FilteredField.Overlap.pointDiagram
+#print axioms GLCFoundations.FilteredField.Overlap.starts
+#print axioms GLCFoundations.FilteredField.Overlap.Blocked
+#print axioms GLCFoundations.FilteredField.Overlap.blocked
+#print axioms GLCFoundations.FilteredField.Overlap.Carries
+#print axioms GLCFoundations.FilteredField.Overlap.carries
+#print axioms GLCFoundations.FilteredField.Overlap.Rational.path
+#print axioms GLCFoundations.FilteredField.Overlap.Rational.signed
 #print axioms GLCFoundations.FilteredField.Probe.diagonal
 #print axioms GLCFoundations.FilteredField.Probe.relative
 #print axioms GLCFoundations.FilteredField.Probe.backwards
@@ -27010,6 +27082,16 @@ example {J : Type} [SmallCategory J] [IsFiltered J]
       Ready FiberCone.Cospan.line w b V := by
   obtain ⟨s,h,v⟩ := eventual hw (FieldStages.Weights.Telescope.Compact.Example.line_good 0) V start
   exact ⟨s,h,fun b hb => ⟨through _ _ _,v b hb⟩⟩
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FilteredField.Overlap in
+example {J : Type} [SmallCategory J]
+    {g : FilteredField.shape J ⟶ FieldStages.Weights.ambient ℚ}
+    {w : ConeData g 0}
+    (h : ∀ (z : ConeData (g ≫ Spaces.toSpaces FiberCone.Cospan.line) 0) {P : SSet.{1}}
+      (A : P.Subcomplex) (m : (A : SSet) ⟶ FilteredField.SpaceBridge.Out (mapped FiberCone.Cospan.line w) z),
+        Descent FiberCone.Cospan.line w z m) :
+    IsColimitVertex (g ≫ Spaces.toSpaces FiberCone.Cospan.line) (mapped FiberCone.Cospan.line w) :=
+  initial_of_descent h
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42368,6 +42450,77 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.FilteredField.Overlap.Tail",
+    "GLCFoundations.FilteredField.Overlap.start",
+    "GLCFoundations.FilteredField.Overlap.changeBase",
+    "GLCFoundations.FilteredField.Overlap.base",
+    "GLCFoundations.FilteredField.Overlap.joint",
+    "GLCFoundations.FilteredField.Overlap.face",
+    "GLCFoundations.FilteredField.Overlap.last",
+    "GLCFoundations.FilteredField.Overlap.extra",
+    "GLCFoundations.FilteredField.Overlap.old",
+    "GLCFoundations.FilteredField.Overlap.top",
+    "GLCFoundations.FilteredField.Overlap.append",
+    "GLCFoundations.FilteredField.Overlap.joint_horn",
+    "GLCFoundations.FilteredField.Overlap.joint_left",
+    "GLCFoundations.FilteredField.Overlap.includeRight",
+    "GLCFoundations.FilteredField.Overlap.endpoint",
+    "GLCFoundations.FilteredField.Overlap.Match",
+    "GLCFoundations.FilteredField.Overlap.Solved",
+    "GLCFoundations.FilteredField.Overlap.restore",
+    "GLCFoundations.FilteredField.Overlap.fromOpposite",
+    "GLCFoundations.FilteredField.Overlap.moved",
+    "GLCFoundations.FilteredField.Overlap.necessary",
+    "GLCFoundations.FilteredField.Overlap.match_iff",
+    "GLCFoundations.FilteredField.Overlap.view",
+    "GLCFoundations.FilteredField.Overlap.seen",
+    "GLCFoundations.FilteredField.Overlap.cut",
+    "GLCFoundations.FilteredField.Overlap.Chart",
+    "GLCFoundations.FilteredField.Overlap.Chart.Agree",
+    "GLCFoundations.FilteredField.Overlap.Chart.Agree.symm",
+    "GLCFoundations.FilteredField.Overlap.Chart.cell",
+    "GLCFoundations.FilteredField.Overlap.Chart.cell_eq",
+    "GLCFoundations.FilteredField.Overlap.Chart.assemble",
+    "GLCFoundations.FilteredField.Overlap.Chart.combine",
+    "GLCFoundations.FilteredField.Overlap.Chart.join",
+    "GLCFoundations.FilteredField.Overlap.Chart.below",
+    "GLCFoundations.FilteredField.Overlap.Chart.overlap",
+    "GLCFoundations.FilteredField.Overlap.Chart.left",
+    "GLCFoundations.FilteredField.Overlap.Chart.right",
+    "GLCFoundations.FilteredField.Overlap.Chart.drop",
+    "GLCFoundations.FilteredField.Overlap.Chart.old",
+    "GLCFoundations.FilteredField.Overlap.Chart.drop_lifts",
+    "GLCFoundations.FilteredField.Overlap.Chart.neighbor",
+    "GLCFoundations.FilteredField.Overlap.Chart.neighbor_iff",
+    "GLCFoundations.FilteredField.Overlap.Chart.upper",
+    "GLCFoundations.FilteredField.Overlap.Chart.merge",
+    "GLCFoundations.FilteredField.Overlap.Chart.maximal",
+    "GLCFoundations.FilteredField.Overlap.Chart.finish",
+    "GLCFoundations.FilteredField.Overlap.Fits",
+    "GLCFoundations.FilteredField.Overlap.assemble",
+    "GLCFoundations.FilteredField.Overlap.onPart",
+    "GLCFoundations.FilteredField.Overlap.part_end",
+    "GLCFoundations.FilteredField.Overlap.mapped",
+    "GLCFoundations.FilteredField.Overlap.Descent",
+    "GLCFoundations.FilteredField.Overlap.extend_family",
+    "GLCFoundations.FilteredField.Overlap.contracts",
+    "GLCFoundations.FilteredField.Overlap.initial_of_descent",
+    "GLCFoundations.FilteredField.Overlap.lift_parameter",
+    "GLCFoundations.FilteredField.Overlap.rim",
+    "GLCFoundations.FilteredField.Overlap.rim_zero",
+    "GLCFoundations.FilteredField.Overlap.available",
+    "GLCFoundations.FilteredField.Overlap.filling",
+    "GLCFoundations.FilteredField.Overlap.Replay",
+    "GLCFoundations.FilteredField.Overlap.replay",
+    "GLCFoundations.FilteredField.Overlap.moving_image",
+    "GLCFoundations.FilteredField.Overlap.pointDiagram",
+    "GLCFoundations.FilteredField.Overlap.starts",
+    "GLCFoundations.FilteredField.Overlap.Blocked",
+    "GLCFoundations.FilteredField.Overlap.blocked",
+    "GLCFoundations.FilteredField.Overlap.Carries",
+    "GLCFoundations.FilteredField.Overlap.carries",
+    "GLCFoundations.FilteredField.Overlap.Rational.path",
+    "GLCFoundations.FilteredField.Overlap.Rational.signed",
     "GLCFoundations.FilteredField.Probe.diagonal",
     "GLCFoundations.FilteredField.Probe.relative",
     "GLCFoundations.FilteredField.Probe.backwards",
