@@ -4616,6 +4616,43 @@ No dependency or toolchain upgrade is required for the former.
    given Čech transition via recovery. For any map of coactions, the
    first projection uses the induced map of invariant sheaves followed
    by recovery, and the second uses recovery followed by the given map.
+   [Morphism descent](GLCAffineCechHom.lean) starts with associated sheaves
+   on Spec B equipped with coactions. A sheaf map commutes with the two
+   projection transitions exactly when its underlying module map preserves
+   the coactions. For faithfully flat A → B, pullback in the recovery frames
+   identifies maps between the invariant sheaves on Spec A with these
+   compatible maps on Spec B. The proof recovers the unique downstairs map
+   by restricting to invariants. The coactions on objects remain supplied.
+   [Geometric recognition](GLCAffineCechObject.lean) removes this last
+   input for the associated sheaf of a fixed B-module. The isomorphism
+   from the first to the second pullback and its actual Čech triangle
+   determine a unique coaction. [In tensor coordinates](GLCAffineCechRead.lean)
+   the image of `1 ⊗ p` gives the coaction on `p`. The triangle gives
+   coassociativity, and contraction followed by injectivity gives the
+   counit without a separate diagonal law. Recognition needs no flatness.
+   For flat A → B the recovery isomorphism identifies the pullback
+   transition with the original one. For faithfully flat A → B the Hom
+   comparison takes geometric cocycles at both ends. The chosen module
+   presentation on Spec B is still required.
+   [Ordinary categorical descent](GLCAffineCechCategory.lean) bundles these
+   comparisons for faithfully flat A → B. Downstairs the category is
+   induced by tilde on A-modules, with all scheme-module maps. Upstairs
+   the objects retain a B-module presentation, compatible A-action and
+   geometric Čech cocycle. Morphisms are sheaf maps commuting with the
+   two projections. The forward functor agrees naturally with scheme
+   pullback and its canonical transition. The inverse takes invariant
+   sheaves and acts by the geometric Hom comparison. In pullback
+   coordinates the counit is the recovery isomorphism, and applying
+   the unit followed by recovery gives the pullback comparison.
+   [Base change](GLCAffineCechBaseChange.lean) compares these equivalences
+   for a commuting square of faithfully flat affine covers over A → C.
+   It uses the invariant module to choose the new presentation. A natural
+   isomorphism identifies its underlying sheaf with ordinary pullback on
+   the cover. On the double overlap it intertwines the new transition
+   with the pullback of the old one along the induced map of fiber products.
+   The forward and inverse comparisons commute with the recovery counits.
+   This includes cartesian squares and retains the associated-module
+   presentations on both sides.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
    the two actual projection pullbacks by transporting the existing
    linear transition. On fractions it applies that map to the numerator.

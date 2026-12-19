@@ -767,6 +767,11 @@ import GLCAffineCechSheaf
 import GLCAffineCechMap
 import GLCAffineCechRecovery
 import GLCAffineCechRecoverySquare
+import GLCAffineCechHom
+import GLCAffineCechRead
+import GLCAffineCechObject
+import GLCAffineCechCategory
+import GLCAffineCechBaseChange
 import GLCAffineTripleOverlap
 import GLCAffineTripleSheaf
 import GLCAffineTripleScalar
@@ -936,6 +941,65 @@ set_option warningAsError true
 #print axioms GLCAffineCechRecovery.invariantTransition
 #print axioms GLCAffineCechRecovery.recoverIso_overlap
 #print axioms GLCAffineCechRecovery.recoverIso_geometric_natural
+#print axioms GLCAffineCechSheaf.preserves_of_cechSheafIso
+#print axioms GLCAffineCechHom.pull_injective
+#print axioms GLCAffineCechHom.Matches
+#print axioms GLCAffineCechHom.matches_iff
+#print axioms GLCAffineCechHom.extract
+#print axioms GLCAffineCechHom.descend
+#print axioms GLCAffineCechHom.ascend
+#print axioms GLCAffineCechHom.homEquiv
+#print axioms GLCAffineCechHom.tilde_faithful
+#print axioms GLCAffineTripleSheaf.cocycle_iff_normalized
+#print axioms GLCAffineCechRead.route12
+#print axioms GLCAffineCechRead.route13
+#print axioms GLCAffineCechRead.route23
+#print axioms GLCAffineCechRead.rho
+#print axioms GLCAffineCechRead.coassoc
+#print axioms GLCAffineCechRead.datum
+#print axioms GLCAffineCechRead.transition_datum
+#print axioms GLCAffineCechObject.Transition
+#print axioms GLCAffineCechObject.Cocycle
+#print axioms GLCAffineCechObject.liftEquiv
+#print axioms GLCAffineCechObject.recover
+#print axioms GLCAffineCechObject.recover_rho
+#print axioms GLCAffineCechObject.transition_recover
+#print axioms GLCAffineCechObject.recover_transition
+#print axioms GLCAffineCechObject.datumEquiv
+#print axioms GLCAffineCechObject.effective
+#print axioms GLCAffineCechObject.homEquiv
+#print axioms GLCAffineCechCategory.Associated
+#print axioms GLCAffineCechCategory.Descent
+#print axioms GLCAffineCechCategory.descentCategory
+#print axioms GLCAffineCechCategory.upstairs
+#print axioms GLCAffineCechCategory.realize
+#print axioms GLCAffineCechCategory.read
+#print axioms GLCAffineCechCategory.forward
+#print axioms GLCAffineCechCategory.invariant
+#print axioms GLCAffineCechCategory.counitAt
+#print axioms GLCAffineCechCategory.comparison
+#print axioms GLCAffineCechCategory.counit_comparison
+#print axioms GLCAffineCechCategory.comparison_transition
+#print axioms GLCAffineCechCategory.equivalence
+#print axioms GLCAffineCechCategory.mapEquiv
+#print axioms GLCAffineCechCategory.inverse_map
+#print axioms GLCAffineCechCategory.unit_comparison
+#print axioms GLCAffineCechBaseChange.turn
+#print axioms GLCAffineCechBaseChange.CounitSquare
+#print axioms GLCAffineCechBaseChange.base
+#print axioms GLCAffineCechBaseChange.baseIso
+#print axioms GLCAffineCechBaseChange.reindex
+#print axioms GLCAffineCechBaseChange.forwardSquare
+#print axioms GLCAffineCechBaseChange.inverseSquare
+#print axioms GLCAffineCechBaseChange.counit_square
+#print axioms GLCAffineCechBaseChange.recovery
+#print axioms GLCAffineCechBaseChange.extended
+#print axioms GLCAffineCechBaseChange.onCover
+#print axioms GLCAffineCechBaseChange.onCover_recovery
+#print axioms GLCAffineCechBaseChange.overlap
+#print axioms GLCAffineCechBaseChange.left
+#print axioms GLCAffineCechBaseChange.right
+#print axioms GLCAffineCechBaseChange.onOverlap
 #print axioms GLCAffineTripleOverlap.ring₁₂
 #print axioms GLCAffineTripleOverlap.ring₁₃
 #print axioms GLCAffineTripleOverlap.ring₂₃
@@ -23093,6 +23157,182 @@ open GLCRankOneUnitCocycle in
 example : datum ℚ B (ofDatum ℚ B (twist chartUnit)) = twist chartUnit :=
   datum_ofDatum ℚ B _
 
+section AffineCechHomSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat GLCAffineCechHom GLCAffineTildeFunctor
+set_option maxHeartbeats 240000
+set_option maxRecDepth 320
+
+private noncomputable abbrev chartModule := ModuleCat.of B B
+private noncomputable def unequalGauge : chartModule ⟶ chartModule :=
+  ModuleCat.ofHom (X := chartModule) (Y := chartModule) (LinearMap.mul B B (chartUnit : B))
+
+-- Multiplication by (2,3) takes the untwisted sheaf to the twisted one.
+private theorem twistedMatches :
+    Matches ℚ B (P := chartModule) (Q := chartModule) (twist 1) (twist chartUnit)
+      ((tildeFunctor B).map unequalGauge) := by
+  apply (matches_iff ℚ B (twist 1) (twist chartUnit) unequalGauge).mpr
+  intro x
+  change twistMap chartUnit ((chartUnit : B) * (x : B)) =
+    AlgebraTensorModule.lTensor B B (unequalGauge.hom.restrictScalars ℚ) (twistMap 1 x)
+  rw [twistMap_apply, twistMap_apply, AlgebraTensorModule.lTensor_tmul,
+    LinearMap.restrictScalars_apply]
+  change _ = ((x : B) * (↑((1 : Bˣ)⁻¹) : B)) ⊗ₜ[ℚ] ((chartUnit : B) * (↑(1 : Bˣ) : B))
+  rw [mul_comm (chartUnit : B) x, mul_assoc, Units.mul_inv, inv_one, Units.val_one,
+    mul_one, mul_one]
+
+example := descend ℚ B (P := chartModule) (Q := chartModule) (twist 1) (twist chartUnit)
+  ((tildeFunctor B).map unequalGauge) twistedMatches
+
+-- The identity fails on the mixed point. The transition there is 3/2.
+private theorem mixedMismatch : (twist chartUnit).rho 1 ≠ (twist 1).rho 1 := by
+  intro h
+  change twistMap chartUnit 1 = twistMap 1 1 at h
+  rw [twistMap_apply, twistMap_apply, one_mul, one_mul, inv_one, Units.val_one] at h
+  have t := congrArg mixedPoint h
+  change mixedPoint (((1 / 2, 1 / 3) : B) ⊗ₜ[ℚ] ((2, 3) : B)) =
+    mixedPoint ((1 : B) ⊗ₜ[ℚ] (1 : B)) at t
+  rw [mixedPoint, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lift_tmul] at t
+  norm_num at t
+
+example : ¬Matches ℚ B (P := chartModule) (Q := chartModule) (twist 1) (twist chartUnit)
+    ((tildeFunctor B).map (𝟙 chartModule)) := by
+  intro h
+  have e : GLCAmitsurRoundTrip.Preserves ℚ B (twist 1) (twist chartUnit) LinearMap.id :=
+    (matches_iff ℚ B (P := chartModule) (Q := chartModule) (twist 1) (twist chartUnit)
+      (𝟙 chartModule)).mp h
+  exact mixedMismatch ((e 1).trans (GLCAmitsurRoundTrip.preserves_id ℚ B (twist 1) 1).symm)
+
+section AffineCechObjectSmoke
+open GLCAffineOverlapScheme GLCSchemeModulePullback GLCAffineCechSheaf
+open GLCAffineCechObject (Transition Cocycle)
+
+private noncomputable def gaugeIso : tilde chartModule ≅ tilde chartModule :=
+  (tildeFunctor B).mapIso
+    (show chartModule ≅ chartModule from
+      (LinearEquiv.smulOfUnit chartUnit : B ≃ₗ[B] B).toModuleIso)
+
+-- Change the untwisted frame by (2,3) on the actual projection pullbacks.
+private noncomputable def changed : Transition ℚ B chartModule :=
+  ((pull (first ℚ B)).mapIso gaugeIso).symm ≪≫
+    cechSheafIso ℚ B chartModule (twist 1) ≪≫ (pull (second ℚ B)).mapIso gaugeIso
+
+private theorem changed_eq :
+    changed = cechSheafIso ℚ B chartModule (twist chartUnit) := by
+  apply Iso.ext
+  apply (cancel_epi ((pull (first ℚ B)).mapIso gaugeIso).hom).mp
+  unfold changed
+  rw [Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id_assoc]
+  exact twistedMatches.symm
+
+private theorem changed_cocycle : Cocycle ℚ B chartModule changed := by
+  rw [changed_eq]
+  exact GLCAffineTripleSheaf.cocycle ℚ B chartModule (twist chartUnit)
+
+-- Recover from the geometric isomorphism and its triangle only.
+private noncomputable def readChart : GLCAmitsurCoaction.Datum ℚ B B :=
+  GLCAffineCechObject.recover ℚ B chartModule changed changed_cocycle
+
+example : mixedPoint (readChart.rho 1) = 3 / 2 := by
+  have e : readChart = twist chartUnit := by
+    apply (GLCAffineCechObject.datumEquiv ℚ B chartModule).injective
+    apply Subtype.ext
+    exact (GLCAffineCechObject.transition_recover ℚ B chartModule changed changed_cocycle).trans
+      changed_eq
+  rw [e]
+  change mixedPoint (twistMap chartUnit 1) = _
+  rw [twistMap_apply, one_mul]
+  change mixedPoint (((1 / 2, 1 / 3) : B) ⊗ₜ[ℚ] ((2, 3) : B)) = _
+  rw [mixedPoint, Algebra.TensorProduct.lift_tmul]
+  norm_num
+
+example := GLCAffineCechObject.effective ℚ B chartModule changed changed_cocycle
+
+-- The nonidentity map also survives descent and pullback in the recovered frames.
+example := (GLCAffineCechObject.homEquiv ℚ B chartModule chartModule
+  (cechSheafIso ℚ B chartModule (twist 1)) changed
+  (GLCAffineTripleSheaf.cocycle ℚ B chartModule (twist 1)) changed_cocycle).apply_symm_apply
+    ⟨(tildeFunctor B).map unequalGauge, by rw [changed_eq]; exact twistedMatches⟩
+
+section AffineCechCategorySmoke
+open GLCAffineCechCategory
+local notation "FF" => GLCAffineCechCategory.equivalence ℚ B
+
+private noncomputable def fromPlain : Descent ℚ B :=
+  ⟨chartModule, cechSheafIso ℚ B chartModule (twist 1),
+    GLCAffineTripleSheaf.cocycle ℚ B chartModule (twist 1)⟩
+
+private noncomputable def toChanged : Descent ℚ B :=
+  ⟨chartModule, changed, changed_cocycle⟩
+
+private noncomputable def gaugeArrow : fromPlain ⟶ toChanged :=
+  ⟨(tildeFunctor B).map unequalGauge, by
+    change (pull (first ℚ B)).map ((tildeFunctor B).map unequalGauge) ≫ changed.hom =
+      (cechSheafIso ℚ B chartModule (twist 1)).hom ≫
+        (pull (second ℚ B)).map ((tildeFunctor B).map unequalGauge)
+    rw [changed_eq]
+    exact twistedMatches⟩
+
+-- The inverse on the (2,3) gauge is the previously computed map on invariants.
+example := GLCAffineCechCategory.inverse_map ℚ B gaugeArrow
+
+example :
+    (FF).functor.map ((FF).inverse.map gaugeArrow) ≫ (FF).counit.app toChanged =
+      (FF).counit.app fromPlain ≫ gaugeArrow :=
+  (FF).counit_naturality gaugeArrow
+
+-- The triangle on the invariant sheaf of the changed transition.
+example :
+    (FF).unit.app ((FF).inverse.obj toChanged) ≫ (FF).inverse.map ((FF).counit.app toChanged) =
+      𝟙 ((FF).inverse.obj toChanged) :=
+  (FF).unit_inverse_comp toChanged
+
+example := GLCAffineCechCategory.unit_comparison ℚ B ((FF).inverse.obj toChanged)
+example := GLCAffineCechCategory.comparison_transition ℚ B ((FF).inverse.obj toChanged)
+
+section AffineCechBaseChangeSmoke
+open GLCAffineCechBaseChange GLCAffinePullbackNatural
+local notation "BC" => (B ⊗[ℚ] B)
+local notation "RightB" => GLCAffineOverlapModule.RightRing ℚ B
+
+-- Pull the split cover back along itself. The new cover is first, the
+-- morphism to the original cover is second.
+private theorem splitSquare :
+    second ℚ B ≫ cover ℚ B = cover B BC ≫ cover ℚ B :=
+  (GLCAffineOverlapScheme.isPullback ℚ B).w.symm
+
+example := (onCover ℚ B B BC splitSquare).hom.naturality gaugeArrow
+example := onCover_recovery ℚ B B BC splitSquare toChanged
+example := onOverlap ℚ B B BC splitSquare toChanged
+example := counit_square ℚ B B BC toChanged
+
+-- In scalar-extension coordinates the same pulled-back sheaf arrow
+-- scales the mixed fibre by 3. Swapping factors would give 2.
+example := pullToTensor_natural (S := RightB) unequalGauge
+
+private noncomputable def gaugeValue : BC :=
+  AlgebraTensorModule.rid B RightB RightB
+    ((tensorFunctor B RightB).map unequalGauge ((1 : RightB) ⊗ₜ[B] (1 : B)))
+
+example : mixedPoint gaugeValue = 3 ∧
+    mixedPoint (Algebra.TensorProduct.comm ℚ B B gaugeValue) = 2 := by
+  have k : gaugeValue = (1 : B) ⊗ₜ[ℚ] (chartUnit : B) := by
+    unfold gaugeValue
+    rw [tensorFunctor_tmul]
+    change AlgebraTensorModule.rid B RightB RightB
+      ((1 : RightB) ⊗ₜ[B] ((chartUnit : B) * 1)) = _
+    rw [mul_one, AlgebraTensorModule.rid_tmul, Algebra.smul_def, mul_one]
+    rfl
+  rw [k, Algebra.TensorProduct.comm_tmul, mixedPoint, Algebra.TensorProduct.lift_tmul,
+    Algebra.TensorProduct.lift_tmul]
+  norm_num [chartUnit]
+
+end AffineCechBaseChangeSmoke
+end AffineCechCategorySmoke
+
+end AffineCechObjectSmoke
+
+end AffineCechHomSmoke
+
 end InvariantPairingSmoke
 
 section RankOneOpenSmoke
@@ -30766,6 +31006,65 @@ expected = {
     "GLCAffineCechRecovery.invariantTransition",
     "GLCAffineCechRecovery.recoverIso_overlap",
     "GLCAffineCechRecovery.recoverIso_geometric_natural",
+    "GLCAffineCechSheaf.preserves_of_cechSheafIso",
+    "GLCAffineCechHom.pull_injective",
+    "GLCAffineCechHom.Matches",
+    "GLCAffineCechHom.matches_iff",
+    "GLCAffineCechHom.extract",
+    "GLCAffineCechHom.descend",
+    "GLCAffineCechHom.ascend",
+    "GLCAffineCechHom.homEquiv",
+    "GLCAffineCechHom.tilde_faithful",
+    "GLCAffineTripleSheaf.cocycle_iff_normalized",
+    "GLCAffineCechRead.route12",
+    "GLCAffineCechRead.route13",
+    "GLCAffineCechRead.route23",
+    "GLCAffineCechRead.rho",
+    "GLCAffineCechRead.coassoc",
+    "GLCAffineCechRead.datum",
+    "GLCAffineCechRead.transition_datum",
+    "GLCAffineCechObject.Transition",
+    "GLCAffineCechObject.Cocycle",
+    "GLCAffineCechObject.liftEquiv",
+    "GLCAffineCechObject.recover",
+    "GLCAffineCechObject.recover_rho",
+    "GLCAffineCechObject.transition_recover",
+    "GLCAffineCechObject.recover_transition",
+    "GLCAffineCechObject.datumEquiv",
+    "GLCAffineCechObject.effective",
+    "GLCAffineCechObject.homEquiv",
+    "GLCAffineCechCategory.Associated",
+    "GLCAffineCechCategory.Descent",
+    "GLCAffineCechCategory.descentCategory",
+    "GLCAffineCechCategory.upstairs",
+    "GLCAffineCechCategory.realize",
+    "GLCAffineCechCategory.read",
+    "GLCAffineCechCategory.forward",
+    "GLCAffineCechCategory.invariant",
+    "GLCAffineCechCategory.counitAt",
+    "GLCAffineCechCategory.comparison",
+    "GLCAffineCechCategory.counit_comparison",
+    "GLCAffineCechCategory.comparison_transition",
+    "GLCAffineCechCategory.equivalence",
+    "GLCAffineCechCategory.mapEquiv",
+    "GLCAffineCechCategory.inverse_map",
+    "GLCAffineCechCategory.unit_comparison",
+    "GLCAffineCechBaseChange.turn",
+    "GLCAffineCechBaseChange.CounitSquare",
+    "GLCAffineCechBaseChange.base",
+    "GLCAffineCechBaseChange.baseIso",
+    "GLCAffineCechBaseChange.reindex",
+    "GLCAffineCechBaseChange.forwardSquare",
+    "GLCAffineCechBaseChange.inverseSquare",
+    "GLCAffineCechBaseChange.counit_square",
+    "GLCAffineCechBaseChange.recovery",
+    "GLCAffineCechBaseChange.extended",
+    "GLCAffineCechBaseChange.onCover",
+    "GLCAffineCechBaseChange.onCover_recovery",
+    "GLCAffineCechBaseChange.overlap",
+    "GLCAffineCechBaseChange.left",
+    "GLCAffineCechBaseChange.right",
+    "GLCAffineCechBaseChange.onOverlap",
     "GLCAffineTripleOverlap.ring₁₂",
     "GLCAffineTripleOverlap.ring₁₃",
     "GLCAffineTripleOverlap.ring₂₃",

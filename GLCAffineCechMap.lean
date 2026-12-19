@@ -163,5 +163,51 @@ theorem cechSheafIso_natural (f : P ⟶ Q) (hf : Preserves A B D D' f.hom) :
     (module_square A B f hf) (first_natural A B f) (second_natural A B f)
   exact h
 
+
+private theorem reflect_square {C : Type u} {H : Type v} [Category C] [Category H]
+    (T : C ⥤ H) [T.Faithful] {L L' R R' : C} {X X' Y Y' : H}
+    (i : L ≅ R) (j : L' ≅ R') (a : L ⟶ L') (b : R ⟶ R')
+    (l : X ≅ T.obj L) (l' : X' ≅ T.obj L') (r : Y ≅ T.obj R) (r' : Y' ≅ T.obj R')
+    (f : X ⟶ X') (g : Y ⟶ Y')
+    (hl : f ≫ l'.hom = l.hom ≫ T.map a) (hr : g ≫ r'.hom = r.hom ≫ T.map b)
+    (h : f ≫ (l' ≪≫ T.mapIso j ≪≫ r'.symm).hom =
+      (l ≪≫ T.mapIso i ≪≫ r.symm).hom ≫ g) :
+    a ≫ j.hom = i.hom ≫ b := by
+  apply T.map_injective
+  apply (cancel_epi l.hom).mp
+  have e := congrArg (fun z => z ≫ r'.hom) h
+  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Category.assoc,
+    Iso.inv_hom_id, Category.comp_id, hr, Iso.inv_hom_id_assoc] at e
+  rw [← Category.assoc, hl, Category.assoc] at e
+  rw [T.map_comp, T.map_comp]
+  exact e
+
+/-- Reflect the geometric square using faithfulness on the overlap.
+Testing the linear square at 1 ⊗ p recovers equivariance of the coactions. -/
+theorem preserves_of_cechSheafIso [Functor.Faithful (tildeFunctor (RightRing A B))]
+    (f : P ⟶ Q)
+    (h : (pull (first A B)).map ((tildeFunctor B).map f) ≫ (cechSheafIso A B Q D').hom =
+      (cechSheafIso A B P D).hom ≫ (pull (second A B)).map ((tildeFunctor B).map f)) :
+    Preserves A B D D' f.hom := by
+  have e := reflect_square (tildeFunctor RR)
+    (X := (pull (first A B)).obj (tilde P)) (X' := (pull (first A B)).obj (tilde Q))
+    (Y := (pull (second A B)).obj (tilde P)) (Y' := (pull (second A B)).obj (tilde Q))
+    (L := ModuleCat.of RR (LeftExtension A B P)) (L' := ModuleCat.of RR (LeftExtension A B Q))
+    (R := ModuleCat.of RR (RR ⊗[B] P)) (R' := ModuleCat.of RR (RR ⊗[B] Q))
+    (cechTransition A B P D).toModuleIso (cechTransition A B Q D').toModuleIso
+    (leftMap A B f) ((tensorFunctor B RR).map f)
+    (firstPullIso A B P) (firstPullIso A B Q) (secondPullIso A B P) (secondPullIso A B Q)
+    ((pull (first A B)).map ((tildeFunctor B).map f))
+    ((pull (second A B)).map ((tildeFunctor B).map f))
+    (first_natural A B f) (second_natural A B f) h
+  intro p
+  have k := congrArg (fun a : ModuleCat.of RR (LeftExtension A B P) ⟶
+    ModuleCat.of RR (RR ⊗[B] Q) => a.hom (leftTmul A B P 1 p)) e
+  change cechTransition A B Q D' (leftTmul A B Q 1 (f.hom p)) =
+    AlgebraTensorModule.lTensor RR RR f.hom
+      (cechTransition A B P D (leftTmul A B P 1 p)) at k
+  rw [unit_image, unit_image, right_natural] at k
+  exact (rightEquiv A B Q).symm.injective k
+
 end
 end GLCAffineCechSheaf
