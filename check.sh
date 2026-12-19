@@ -128,6 +128,7 @@ import GLCEnvelopeTest
 import GLCFilteredTest
 import GLCWindowTest
 import GLCSpaceBridgeTest
+import GLCCappedTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16138,6 +16139,90 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.FilteredField.Capped.round
+#print axioms GLCFoundations.FilteredField.Capped.split
+#print axioms GLCFoundations.FilteredField.Capped.reach_image
+#print axioms GLCFoundations.FilteredField.Capped.absolute
+#print axioms GLCFoundations.FilteredField.Capped.change
+#print axioms GLCFoundations.FilteredField.Capped.exhaust
+#print axioms GLCFoundations.FilteredField.Capped.unbounded
+#print axioms GLCFoundations.FilteredField.Capped.compare
+#print axioms GLCFoundations.FilteredField.Capped.identity
+#print axioms GLCFoundations.FilteredField.Capped.descend
+#print axioms GLCFoundations.FilteredField.Capped.restrict_both
+#print axioms GLCFoundations.FilteredField.Capped.exists_preserved
+#print axioms GLCFoundations.FilteredField.Capped.filtered
+#print axioms GLCFoundations.FilteredField.Capped.assemble
+#print axioms GLCFoundations.FilteredField.Capped.Internal
+#print axioms GLCFoundations.FilteredField.Capped.preserved
+#print axioms GLCFoundations.FilteredField.Capped.compact
+#print axioms GLCFoundations.FilteredField.Capped.forgetTime
+#print axioms GLCFoundations.FilteredField.Capped.atZero
+#print axioms GLCFoundations.FilteredField.Capped.delay
+#print axioms GLCFoundations.FilteredField.Capped.slide
+#print axioms GLCFoundations.FilteredField.Capped.start
+#print axioms GLCFoundations.FilteredField.Capped.finish
+#print axioms GLCFoundations.FilteredField.Capped.noTop
+#print axioms GLCFoundations.FilteredField.Capped.countable
+#print axioms GLCFoundations.FilteredField.Capped.restrict_initial
+#print axioms GLCFoundations.FilteredField.Capped.sweep
+#print axioms GLCFoundations.FilteredField.Capped.endClosure
+#print axioms GLCFoundations.FilteredField.Capped.reflect
+#print axioms GLCFoundations.FilteredField.Capped.Grid.grid
+#print axioms GLCFoundations.FilteredField.Capped.Grid.arrows
+#print axioms GLCFoundations.FilteredField.Capped.Grid.bit
+#print axioms GLCFoundations.FilteredField.Capped.Grid.common
+#print axioms GLCFoundations.FilteredField.Capped.Grid.diagram
+#print axioms GLCFoundations.FilteredField.Capped.Grid.flag
+#print axioms GLCFoundations.FilteredField.Capped.Grid.cells
+#print axioms GLCFoundations.FilteredField.Capped.Grid.image
+#print axioms GLCFoundations.FilteredField.Capped.Grid.read
+#print axioms GLCFoundations.FilteredField.Capped.Grid.read_eq
+#print axioms GLCFoundations.FilteredField.Capped.Grid.trace
+#print axioms GLCFoundations.FilteredField.Capped.Grid.changed
+#print axioms GLCFoundations.FilteredField.Capped.Grid.regression
+#print axioms GLCFoundations.FilteredField.Capped.ordinary_kan
+#print axioms GLCFoundations.FilteredField.Capped.Parallel.regression
+#print axioms GLCFoundations.FilteredField.Capped.image
+#print axioms GLCFoundations.FilteredField.Capped.seq_image
+#print axioms GLCFoundations.FilteredField.Capped.tiles
+#print axioms GLCFoundations.FilteredField.Capped.union_image
+#print axioms GLCFoundations.FilteredField.Capped.on_spine
+#print axioms GLCFoundations.FilteredField.Capped.spine_image
+#print axioms GLCFoundations.FilteredField.Capped.Closed
+#print axioms GLCFoundations.FilteredField.Capped.transport
+#print axioms GLCFoundations.FilteredField.Capped.Closed.word
+#print axioms GLCFoundations.FilteredField.Capped.Closed.inside
+#print axioms GLCFoundations.FilteredField.Capped.Closed.cap
+#print axioms GLCFoundations.FilteredField.Capped.NoWeakTop
+#print axioms GLCFoundations.FilteredField.Capped.fresh
+#print axioms GLCFoundations.FilteredField.Capped.close
+#print axioms GLCFoundations.FilteredField.Fixed.turnBack
+#print axioms GLCFoundations.FilteredField.Fixed.reverse_id
+#print axioms GLCFoundations.FilteredField.Fixed.rectified
+#print axioms GLCFoundations.FilteredField.Fixed.fixed
+#print axioms GLCFoundations.FilteredField.Fixed.initial
+#print axioms GLCFoundations.FilteredField.Fixed.reflexive
+#print axioms GLCFoundations.FilteredField.Fixed.face0
+#print axioms GLCFoundations.FilteredField.Fixed.face1
+#print axioms GLCFoundations.FilteredField.Fixed.flat
+#print axioms GLCFoundations.FilteredField.Fixed.swap
+#print axioms GLCFoundations.FilteredField.Fixed.flat3
+#print axioms GLCFoundations.FilteredField.Fixed.SliceAt
+#print axioms GLCFoundations.FilteredField.Fixed.proj
+#print axioms GLCFoundations.FilteredField.Fixed.moveIndex
+#print axioms GLCFoundations.FilteredField.Fixed.last_index
+#print axioms GLCFoundations.FilteredField.Fixed.pack
+#print axioms GLCFoundations.FilteredField.Fixed.project
+#print axioms GLCFoundations.FilteredField.Fixed.At
+#print axioms GLCFoundations.FilteredField.Fixed.unpack
+#print axioms GLCFoundations.FilteredField.Fixed.unpack_map
+#print axioms GLCFoundations.FilteredField.Fixed.rev_rev
+#print axioms GLCFoundations.FilteredField.Fixed.straighten
+#print axioms GLCFoundations.FilteredField.Fixed.travel
+#print axioms GLCFoundations.FilteredField.Fixed.travel_route
+#print axioms GLCFoundations.FilteredField.Fixed.stop
+#print axioms GLCFoundations.FilteredField.Fixed.stop_route
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.hom
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.start
 #print axioms GLCFoundations.EndpointPath.OverHomotopy.finish
@@ -26780,6 +26865,16 @@ example (E F G : CochainComplex (ModuleCat ℚ) ℤ) :
       (linearHomSourceBiprodIso ℚ E F G).hom ≫ biprod.fst).f (-1)) = 0 := by
   rw [linearHomSourceBiprodIso_inr_inv_assoc, linearHomSourceBiprodIso_hom_fst,
     ← precompose_comp, biprod.inl_snd, precompose_zero, HomologicalComplex.zero_f]
+
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FilteredField in
+example : IsColimitVertex Capped.Grid.image
+    (GLCFoundations.Spaces.applyCone
+      (GLCFoundations.Spaces.toSpaces GLCFoundations.FiberCone.Cospan.line)
+      Capped.Grid.regression.2.2.choose) := by
+  letI := Capped.Grid.arrows
+  exact Capped.filtered _ (FieldStages.Weights.Telescope.Compact.Example.line_good 0)
+    Capped.Grid.regression.2.2.choose_spec.1
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42138,6 +42233,90 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.FilteredField.Capped.round",
+    "GLCFoundations.FilteredField.Capped.split",
+    "GLCFoundations.FilteredField.Capped.reach_image",
+    "GLCFoundations.FilteredField.Capped.absolute",
+    "GLCFoundations.FilteredField.Capped.change",
+    "GLCFoundations.FilteredField.Capped.exhaust",
+    "GLCFoundations.FilteredField.Capped.unbounded",
+    "GLCFoundations.FilteredField.Capped.compare",
+    "GLCFoundations.FilteredField.Capped.identity",
+    "GLCFoundations.FilteredField.Capped.descend",
+    "GLCFoundations.FilteredField.Capped.restrict_both",
+    "GLCFoundations.FilteredField.Capped.exists_preserved",
+    "GLCFoundations.FilteredField.Capped.filtered",
+    "GLCFoundations.FilteredField.Capped.assemble",
+    "GLCFoundations.FilteredField.Capped.Internal",
+    "GLCFoundations.FilteredField.Capped.preserved",
+    "GLCFoundations.FilteredField.Capped.compact",
+    "GLCFoundations.FilteredField.Capped.forgetTime",
+    "GLCFoundations.FilteredField.Capped.atZero",
+    "GLCFoundations.FilteredField.Capped.delay",
+    "GLCFoundations.FilteredField.Capped.slide",
+    "GLCFoundations.FilteredField.Capped.start",
+    "GLCFoundations.FilteredField.Capped.finish",
+    "GLCFoundations.FilteredField.Capped.noTop",
+    "GLCFoundations.FilteredField.Capped.countable",
+    "GLCFoundations.FilteredField.Capped.restrict_initial",
+    "GLCFoundations.FilteredField.Capped.sweep",
+    "GLCFoundations.FilteredField.Capped.endClosure",
+    "GLCFoundations.FilteredField.Capped.reflect",
+    "GLCFoundations.FilteredField.Capped.Grid.grid",
+    "GLCFoundations.FilteredField.Capped.Grid.arrows",
+    "GLCFoundations.FilteredField.Capped.Grid.bit",
+    "GLCFoundations.FilteredField.Capped.Grid.common",
+    "GLCFoundations.FilteredField.Capped.Grid.diagram",
+    "GLCFoundations.FilteredField.Capped.Grid.flag",
+    "GLCFoundations.FilteredField.Capped.Grid.cells",
+    "GLCFoundations.FilteredField.Capped.Grid.image",
+    "GLCFoundations.FilteredField.Capped.Grid.read",
+    "GLCFoundations.FilteredField.Capped.Grid.read_eq",
+    "GLCFoundations.FilteredField.Capped.Grid.trace",
+    "GLCFoundations.FilteredField.Capped.Grid.changed",
+    "GLCFoundations.FilteredField.Capped.Grid.regression",
+    "GLCFoundations.FilteredField.Capped.ordinary_kan",
+    "GLCFoundations.FilteredField.Capped.Parallel.regression",
+    "GLCFoundations.FilteredField.Capped.image",
+    "GLCFoundations.FilteredField.Capped.seq_image",
+    "GLCFoundations.FilteredField.Capped.tiles",
+    "GLCFoundations.FilteredField.Capped.union_image",
+    "GLCFoundations.FilteredField.Capped.on_spine",
+    "GLCFoundations.FilteredField.Capped.spine_image",
+    "GLCFoundations.FilteredField.Capped.Closed",
+    "GLCFoundations.FilteredField.Capped.transport",
+    "GLCFoundations.FilteredField.Capped.Closed.word",
+    "GLCFoundations.FilteredField.Capped.Closed.inside",
+    "GLCFoundations.FilteredField.Capped.Closed.cap",
+    "GLCFoundations.FilteredField.Capped.NoWeakTop",
+    "GLCFoundations.FilteredField.Capped.fresh",
+    "GLCFoundations.FilteredField.Capped.close",
+    "GLCFoundations.FilteredField.Fixed.turnBack",
+    "GLCFoundations.FilteredField.Fixed.reverse_id",
+    "GLCFoundations.FilteredField.Fixed.rectified",
+    "GLCFoundations.FilteredField.Fixed.fixed",
+    "GLCFoundations.FilteredField.Fixed.initial",
+    "GLCFoundations.FilteredField.Fixed.reflexive",
+    "GLCFoundations.FilteredField.Fixed.face0",
+    "GLCFoundations.FilteredField.Fixed.face1",
+    "GLCFoundations.FilteredField.Fixed.flat",
+    "GLCFoundations.FilteredField.Fixed.swap",
+    "GLCFoundations.FilteredField.Fixed.flat3",
+    "GLCFoundations.FilteredField.Fixed.SliceAt",
+    "GLCFoundations.FilteredField.Fixed.proj",
+    "GLCFoundations.FilteredField.Fixed.moveIndex",
+    "GLCFoundations.FilteredField.Fixed.last_index",
+    "GLCFoundations.FilteredField.Fixed.pack",
+    "GLCFoundations.FilteredField.Fixed.project",
+    "GLCFoundations.FilteredField.Fixed.At",
+    "GLCFoundations.FilteredField.Fixed.unpack",
+    "GLCFoundations.FilteredField.Fixed.unpack_map",
+    "GLCFoundations.FilteredField.Fixed.rev_rev",
+    "GLCFoundations.FilteredField.Fixed.straighten",
+    "GLCFoundations.FilteredField.Fixed.travel",
+    "GLCFoundations.FilteredField.Fixed.travel_route",
+    "GLCFoundations.FilteredField.Fixed.stop",
+    "GLCFoundations.FilteredField.Fixed.stop_route",
     "GLCFoundations.EndpointPath.OverHomotopy.hom",
     "GLCFoundations.EndpointPath.OverHomotopy.start",
     "GLCFoundations.EndpointPath.OverHomotopy.finish",

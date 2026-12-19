@@ -1601,12 +1601,47 @@ DG or geometric hypotheses of either part.
      loops identical. The common image admits no based homotopy to zero
      in Map(A,colim D).
 
-   It remains to prove initiality of the ordinary Kan colimit cocone
-   in the full coherent cocone category. The local prisms move the
-   source and the stage choices need not agree across windows.
-   The linear retraction used above for field complexes is unavailable
-   for arbitrary Kan targets. General filtered compactness and stable
-   Ind remain open.
+   **Coherent diagrams on countable filtered nerves.** For any small
+   filtered ordinary category J with countably many arrows and **any**
+   simplicial map g from its lifted nerve to the field-complex nerve,
+   [Capped.filtered](GLCCappedFiltered.lean) proves that mapping from a
+   perfect A preserves each colimit cocone of g. No strict functor
+   representing g is required. The conclusion is initiality in the
+   full join-defined cocone category of the Kan-space nerve. For strict
+   diagrams, [ordinary_kan](GLCCappedTest.lean) discharges the earlier
+   based comparison's remaining initiality condition under this countability
+   hypothesis.
+
+   * On a shape with an internal cone on its identity, an initial cocone
+     gives a [splitting triangle](GLCCappedAbsolute.lean) in the full
+     cocone category. The [fixed-source contraction](GLCFixedContract.lean)
+     survives postcomposition using this triangle. In particular every
+     existing colimit of this shape is absolute.
+   * For a countable increasing exhaustion by internally capped pieces,
+     [postcomposition on mixed tiles](GLCCappedTower.lean) commutes with
+     both projection to the union and projection to the ordinal spine.
+     [Capped.compact](GLCCappedPreserve.lean) uses the coherent sequential
+     theorem on the diagram of apexes. The labels of nondegenerate cells
+     in each piece and each degree must be small in the field universe.
+   * In the absence of a weak terminal object, enlarge a [finite window](GLCCappedWindow.lean)
+     by a fresh tip, its identity, and legs commuting with all prescribed
+     arrows. The new window has its own cone. Enumerating arrows gives
+     an [exhaustion](GLCCappedCountable.lean) covering every flag, including
+     all its composite arrows.
+   * To handle arbitrary countable filtered J, first use J × ℕ and
+     [restrict to time zero](GLCCappedProduct.lean). A [cylinder lift](GLCCappedCylinder.lean)
+     supplies a comparison edge over the identity of the apex. The smaller
+     outgoing right mapping spaces are simplicial retracts of the larger
+     ones. This argument works before and after applying Map(A,−).
+   * The [rational grid regression](GLCCappedTest.lean) has two triangles
+     with identical mapped boundaries. Evaluating their tracks at the
+     identity recovers coefficients 1 and −1. The parallel-arrow test
+     retains the nonzero based loop while proving the ordinary Kan
+     cocone initial.
+
+   The countable argument does not settle arbitrary filtered ordinary
+   categories or general filtered quasicategories. Stable Ind-completion
+   remains open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
