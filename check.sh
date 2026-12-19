@@ -775,6 +775,8 @@ import GLCAffineCechRead
 import GLCAffineCechObject
 import GLCAffineCechCategory
 import GLCAffineCechBaseChange
+import GLCAffineFractions
+import GLCAffineCechIntrinsic
 import GLCAffineTripleOverlap
 import GLCAffineTripleSheaf
 import GLCAffineTripleScalar
@@ -1003,6 +1005,137 @@ set_option warningAsError true
 #print axioms GLCAffineCechBaseChange.left
 #print axioms GLCAffineCechBaseChange.right
 #print axioms GLCAffineCechBaseChange.onOverlap
+#print axioms GLCAffineCechCategory.chosen
+#print axioms GLCAffineFractions.Fractions
+#print axioms GLCAffineFractions.LocalizingBasis
+#print axioms GLCAffineFractions.of_basis
+#print axioms GLCAffineLocalFractions.res
+#print axioms GLCAffineLocalFractions.ClearOn
+#print axioms GLCAffineLocalFractions.Clear
+#print axioms GLCAffineLocalFractions.of_localized
+#print axioms GLCAffineLocalFractions.finite_clear
+#print axioms GLCAffineLocalFractions.of_cover
+#print axioms GLCAffineLocalFractions.nested
+#print axioms GLCAffineLocalFractions.obj
+#print axioms GLCAffineLocalFractions.scale
+#print axioms GLCAffineLocalFractions.down
+#print axioms GLCAffineLocalFractions.FreeClear
+#print axioms GLCAffineLocalFractions.unit_local
+#print axioms GLCAffineLocalFractions.unit_clear
+#print axioms GLCAffineLocalFractions.coproduct_clear
+#print axioms GLCAffineLocalFractions.PresentedAt
+#print axioms GLCAffineLocalFractions.clear_cokernel
+#print axioms GLCAffineLocalFractions.clear_retract
+#print axioms GLCAffineLocalFractions.of_line
+#print axioms GLCAffineLocalFractions.SectionTest
+#print axioms GLCAffineLocalFractions.of_data
+#print axioms GLCAffineLocalFractions.of_quasicoherent
+#print axioms GLCAffineLocalFractions.of_finite_data
+#print axioms GLCAffineLocalFractions.of_split_generators
+#print axioms GLCAffineLocalFractions.of_finite_presentation
+#print axioms GLCAffineCokernel.localized
+#print axioms GLCAffineCokernel.map_on_basic
+#print axioms GLCAffineCokernel.quotientModule
+#print axioms GLCAffineCokernel.projection
+#print axioms GLCAffineCokernel.map_right_exact
+#print axioms GLCAffineCokernel.sections
+#print axioms GLCAffineCokernel.condition
+#print axioms GLCAffineCokernel.isCokernel
+#print axioms GLCAffineCokernel.compare
+#print axioms GLCAffineCokernel.compare_π
+#print axioms GLCAffineCokernel.right_exact
+#print axioms GLCAffineCokernel.cokernelIso
+#print axioms GLCAffineCokernel.cokernelIso_π
+#print axioms GLCAffineCokernel.framed
+#print axioms GLCAffineCokernel.principal
+#print axioms GLCAffineCokernel.of_local_models
+#print axioms GLCAffineCokernel.globalSections
+#print axioms GLCAffineCokernel.adjunction
+#print axioms GLCAffineCokernel.freeModule
+#print axioms GLCAffineCokernel.freeIso
+#print axioms GLCAffineCokernel.presentationColimit
+#print axioms GLCAffineCokernel.presentation_sections
+#print axioms GLCAffineCokernel.of_presentations
+#print axioms GLCAffineCokernel.overMap
+#print axioms GLCAffineCokernel.presentedAt_restrict
+#print axioms GLCAffineSlice.image
+#print axioms GLCAffineSlice.imageFull
+#print axioms GLCAffineSlice.imageFaithful
+#print axioms GLCAffineSlice.imageContinuous
+#print axioms GLCAffineSlice.onRings
+#print axioms GLCAffineSlice.restrict
+#print axioms GLCAffineSlice.direct
+#print axioms GLCAffineSlice.toDirect
+#print axioms GLCAffineSlice.fromImage
+#print axioms GLCAffineSlice.imageAdjunction
+#print axioms GLCAffineSlice.sliceEquivalence
+#print axioms GLCAffineSlice.unitIso
+#print axioms GLCAffineSlice.restrictZero
+#print axioms GLCAffineSlice.freeTransport
+#print axioms GLCAffineSlice.cofork
+#print axioms GLCAffineSlice.sliceColimit
+#print axioms GLCAffineSlice.transportColimit
+#print axioms GLCAffineSlice.sections
+#print axioms GLCAffineSlice.clear_image
+#print axioms GLCAffineSlice.chart
+#print axioms GLCAffineSlice.chart_range
+#print axioms GLCAffineSlice.clear_slice
+#print axioms GLCAffineSlice.fractions
+#print axioms GLCAffineSlice.eval_isIso
+#print axioms GLCAffineFractions.of_basicOpen
+#print axioms GLCAffineFractions.injective
+#print axioms GLCAffineFractions.surjective
+#print axioms GLCAffineFractions.presentation
+#print axioms GLCAffineFractions.presentation_hom
+#print axioms GLCAffineFractions.natural
+#print axioms GLCAffineFractions.of_presentation
+#print axioms GLCAffineFractions.iff_presented
+#print axioms GLCAffineFractions.iff_eval
+#print axioms GLCAffineCechIntrinsic.Affine
+#print axioms GLCAffineCechIntrinsic.Triangle
+#print axioms GLCAffineCechIntrinsic.triangle_change
+#print axioms GLCAffineCechIntrinsic.Matching
+#print axioms GLCAffineCechIntrinsic.matchingCategory
+#print axioms GLCAffineCechIntrinsic.forgetCover
+#print axioms GLCAffineCechIntrinsic.recover
+#print axioms GLCAffineCechIntrinsic.recoverIso
+#print axioms GLCAffineCechIntrinsic.forgetBase
+#print axioms GLCAffineCechIntrinsic.baseEquiv
+#print axioms GLCAffineCechIntrinsic.coverEquiv
+#print axioms GLCAffineCechIntrinsic.equivalence
+#print axioms GLCAffineCechIntrinsic.recover_map
+#print axioms GLCAffineCechIntrinsic.baseSheaf
+#print axioms GLCAffineCechIntrinsic.coverSheaf
+#print axioms GLCAffineCechIntrinsic.comparisonAt
+#print axioms GLCAffineCechIntrinsic.comparison
+#print axioms GLCAffineCechIntrinsic.geometric
+#print axioms GLCAffineCechIntrinsic.comparison_transition
+#print axioms GLCAffineQCoh.onto
+#print axioms GLCAffineQCoh.onto_epi
+#print axioms GLCAffineQCoh.freeColimit
+#print axioms GLCAffineQCoh.present
+#print axioms GLCAffineQCoh.topEquiv
+#print axioms GLCAffineQCoh.freeTop
+#print axioms GLCAffineQCoh.of_iso
+#print axioms GLCAffineQCoh.iff_fractions
+#print axioms GLCAffineQCoh.QCoh
+#print axioms GLCAffineQCoh.underlying
+#print axioms GLCAffineQCoh.associate
+#print axioms GLCAffineQCoh.evaluate
+#print axioms GLCAffineQCoh.affine
+#print axioms GLCAffineQCoh.counit
+#print axioms GLCAffineQCoh.inverse_map
+#print axioms GLCAffineQCoh.toAffine
+#print axioms GLCAffineQCoh.base
+#print axioms GLCAffineQCoh.Datum
+#print axioms GLCAffineQCoh.read
+#print axioms GLCAffineQCoh.Descent
+#print axioms GLCAffineQCoh.write
+#print axioms GLCAffineQCoh.upstairs
+#print axioms GLCAffineQCoh.forgetDatum
+#print axioms GLCAffineQCoh.descent
+#print axioms GLCAffineQCoh.comparison
+#print axioms GLCAffineQCoh.read_write
 #print axioms GLCAffineTripleOverlap.ring₁₂
 #print axioms GLCAffineTripleOverlap.ring₁₃
 #print axioms GLCAffineTripleOverlap.ring₂₃
@@ -24831,6 +24964,294 @@ example :
   exact h
 end AffineRecoverySquareSmoke
 
+namespace AffineRecognitionSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffineTildeFromGlobal GLCAffineTildeHomEquiv
+open GLCAffineTildeHomUnique GLCAffineReuse GLCAffineFractions
+noncomputable section
+universe u
+set_option warningAsError true
+set_option quotPrecheck false
+set_option maxHeartbeats 420000
+variable (R : Type u) [CommRing R]
+local notation "OS" => SheafOfModules.unit (Spec (CommRingCat.of R)).ringCatSheaf
+local notation "D" => PrimeSpectrum.basicOpen
+
+private theorem unit_fractions : Fractions OS :=
+  of_basicOpen OS (fun r => GLCAffineLocalFractions.unit_local r)
+
+
+section Split
+local notation "Z" => SheafOfModules.unit (Spec (CommRingCat.of ℤ)).ringCatSheaf
+local notation "W" => PrimeSpectrum.basicOpen (6 : ℤ)
+local notation "Z6" => ((Spec.structureSheaf ℤ).val.obj (op W))
+
+example : D (2 : ℤ) ⊔ D (3 : ℤ) = ⊤ := by
+  apply top_unique
+  intro x _
+  change (2 : ℤ) ∉ x.asIdeal ∨ (3 : ℤ) ∉ x.asIdeal
+  by_contra! h
+  have e := x.asIdeal.sub_mem h.2 h.1
+  norm_num at e
+  exact x.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr e)
+
+private theorem cap : W = D (2 : ℤ) ⊓ D (3 : ℤ) := by
+  rw [← PrimeSpectrum.basicOpen_mul]
+  rfl
+
+-- Evaluate the fraction 1/n on D(n) in the recovered sheaf and restrict it.
+private def value (n : ℤ) (i : W ≤ D n) : Z6 :=
+  (Z).val.map (homOfLE i).op
+    ((presentation Z (unit_fractions ℤ)).hom.val.app (op (D n))
+      (Tilde.const (Global Z) (StructureSheaf.toOpen ℤ ⊤ 1) n (D n) (fun _ => id)))
+
+private theorem value_inv (n : ℤ) (i : W ≤ D n) :
+    algebraMap ℤ Z6 n * value n i = 1 := by
+  let m : Global Z := StructureSheaf.toOpen ℤ ⊤ 1
+  let a := 𝟙 (Global Z)
+  have h := fromGlobal_fraction (G := Z) a (D n) m n le_rfl
+  unfold value
+  change StructureSheaf.toOpen ℤ W n • (Z).val.map (homOfLE i).op
+    ((fromGlobal (G := Z) a).val.app _ (Tilde.const (Global Z) m n (D n) (fun _ => id))) = _
+  rw [h, quotient_res, scalar_quotient]
+  exact (CategoryTheory.congr_fun (StructureSheaf.toOpen_res ℤ ⊤ W (homOfLE le_top)) 1).trans
+    (map_one (StructureSheaf.toOpen ℤ W).hom)
+
+example : value 2 (cap.le.trans inf_le_left) ≠ value 3 (cap.le.trans inf_le_right) := by
+  intro h
+  have a := value_inv 2 (cap.le.trans inf_le_left)
+  have b := value_inv 3 (cap.le.trans inf_le_right)
+  rw [h] at a
+  apply (by decide : (2 : ℤ) ≠ 3)
+  apply IsLocalization.injective Z6
+    (powers_le_nonZeroDivisors_of_noZeroDivisors (by decide : (6 : ℤ) ≠ 0))
+  exact (isUnit_of_mul_eq_one_right _ _ b).mul_right_cancel (a.trans b.symm)
+
+end Split
+
+-- The equivalence accepts the structure sheaf directly.
+open GLCAffineCechIntrinsic
+private def regular : Affine ℚ :=
+  ⟨SheafOfModules.unit (Spec (CommRingCat.of ℚ)).ringCatSheaf, unit_fractions ℚ⟩
+
+example := GLCAffineCechIntrinsic.comparison_transition ℚ (ℚ × ℚ) regular
+
+end
+end AffineRecognitionSmoke
+
+namespace AffineLocalSmoke
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry ModuleCat
+open GLCAffineTildeLocalQuotient GLCAffineTildeHomEquiv
+open GLCAffineReuse GLCAffineFractions GLCAffineLocalFractions
+noncomputable section
+set_option warningAsError true
+set_option maxHeartbeats 550000
+set_option quotPrecheck false
+local notation "Z" => SheafOfModules.unit (Spec (CommRingCat.of ℤ)).ringCatSheaf
+local notation "D" => PrimeSpectrum.basicOpen
+private def chart (b : Bool) := D (if b then (2 : ℤ) else 3)
+
+private theorem cover (x : PrimeSpectrum ℤ) : ∃ i, x ∈ chart i := by
+  by_cases h : (2 : ℤ) ∈ x.asIdeal
+  · refine ⟨false, ?_⟩
+    intro h'
+    have e := x.asIdeal.sub_mem (show (3 : ℤ) ∈ x.asIdeal from h') h
+    norm_num at e
+    exact x.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr e)
+  exact ⟨true,h⟩
+
+-- Opposite signs of the two chosen frames on D(2) and D(3).
+private def frame (b : Bool) :
+    SheafOfModules.unit ((Spec (CommRingCat.of ℤ)).ringCatSheaf.over (chart b)) ≅
+      (Z).over (chart b) :=
+  if b then Iso.refl _ else
+    { hom := -(𝟙 _)
+      inv := -(𝟙 _)
+      hom_inv_id := by simp
+      inv_hom_id := by simp }
+
+example : Fractions Z := of_line Z chart cover (fun b => ⟨frame b⟩)
+
+example : IsIso (evalGlobal Z) := (iff_eval Z).mp
+  (of_line Z chart cover (fun b => ⟨frame b⟩))
+
+local notation "W" => D (6 : ℤ)
+local notation "Z6" => ((Spec.structureSheaf ℤ).val.obj (op W))
+
+private theorem overlap (b : Bool) : W ≤ chart b := by
+  have e : W = D (2 : ℤ) ⊓ D (3 : ℤ) := by
+    rw [← PrimeSpectrum.basicOpen_mul]; rfl
+  rw [e]
+  cases b
+  · exact inf_le_right
+  · exact inf_le_left
+
+private def value (b : Bool) : Z6 :=
+  (frame b).hom.val.app (obj (overlap b)) (1 : Z6)
+
+example : value true ≠ value false := by
+  intro h
+  change (1 : Z6) = -1 at h
+  apply (by decide : (1 : ℤ) ≠ -1)
+  apply IsLocalization.injective Z6
+    (powers_le_nonZeroDivisors_of_noZeroDivisors (by decide : (6 : ℤ) ≠ 0))
+  rw [map_one,map_neg,map_one]
+  exact h
+
+-- Exercise the pin's actual slice instances on Spec ℤ.
+attribute [local instance] Types.instFunLike Types.instConcreteCategory
+set_option synthInstance.maxHeartbeats 300000
+example (F : (Spec (CommRingCat.of ℤ)).Modules) [q : F.IsQuasicoherent]
+    (h : let data := q.nonempty_quasicoherentData.some
+         ∀ i, SectionTest F (data.presentation i)) : Fractions F :=
+  of_quasicoherent F h
+
+end
+end AffineLocalSmoke
+
+namespace AffineCokernelSmoke
+open CategoryTheory Opposite AlgebraicGeometry ModuleCat
+open GLCAffineTildeFunctor GLCAffineCokernel
+noncomputable section
+set_option warningAsError true
+set_option maxHeartbeats 550000
+set_option quotPrecheck false
+local notation "A" => ModuleCat.of ℤ ℤ
+local notation "D" => PrimeSpectrum.basicOpen
+
+private def twice : A ⟶ A := ModuleCat.ofHom ((2 : ℤ) • (LinearMap.id : ℤ →ₗ[ℤ] ℤ))
+private abbrev T := quotientModule twice
+private abbrev q := projection twice
+private def u : T := q (1 : ℤ)
+
+private theorem two_zero (x : T) : (2 : ℤ) • x = 0 := by
+  obtain ⟨a,rfl⟩ := (show Function.Surjective q from Submodule.mkQ_surjective _) x
+  exact (map_smul q.hom (2 : ℤ) a).symm.trans
+    ((Submodule.Quotient.mk_eq_zero _).mpr ⟨a,rfl⟩)
+
+private theorem odd (n : ℕ) : (3 : ℤ) ^ n • u ≠ 0 := by
+  intro h
+  change (3 : ℤ) ^ n • q.hom (1 : ℤ) = 0 at h
+  rw [← map_smul] at h
+  obtain ⟨x,hx⟩ := (Submodule.Quotient.mk_eq_zero (LinearMap.range twice.hom)).mp h
+  change (2 : ℤ) * x = 3 ^ n * 1 at hx
+  have en := congrArg (fun z : ℤ => (z : ZMod 2)) hx
+  simp [show (3 : ZMod 2) = 1 by decide, show (2 : ZMod 2) = 0 by decide] at en
+
+private theorem vanishes {R : Type} [CommRing R] (M : ModuleCat.{0} R) (r : R)
+    (h : ∀ x : M, r • x = 0) (s : (tilde M).val.obj (op (D r))) : s = 0 := by
+  let l := (Tilde.toOpen M (D r)).hom
+  haveI : IsLocalizedModule (Submonoid.powers r) l := localized M r
+  obtain ⟨⟨x,t⟩,e⟩ := IsLocalizedModule.surj (Submonoid.powers r) l s
+  have z : (r * (t : R)) • (show M.tildeInModuleCat.obj (op (D r)) from s) = 0 := by
+    change (t : R) • (show M.tildeInModuleCat.obj (op (D r)) from s) = l x at e
+    rw [mul_smul,e, ← map_smul,h,map_zero]
+  have ht : r * (t : R) ∈ Submonoid.powers r := mul_mem (Submonoid.mem_powers _) t.property
+  exact ((Module.End.isUnit_iff _).mp ((localized M r).map_units ⟨_,ht⟩)).injective
+    (z.trans (map_zero _).symm)
+
+-- The entire sheaf quotient vanishes on D(2).
+example (s : (tilde T).val.obj (op (D (2 : ℤ)))) : s = 0 := vanishes T 2 two_zero s
+
+-- The actual section [1] on D(3) survives.
+private theorem survives : Tilde.toOpen T (D (3 : ℤ)) u ≠ 0 := by
+  intro h
+  obtain ⟨t,ht⟩ := (localized T 3).exists_of_eq
+    (x₁ := u) (x₂ := 0) (h.trans (map_zero _).symm)
+  obtain ⟨n,hn⟩ := t.property
+  exact odd n (by rw [show (3 : ℤ) ^ n = (t : ℤ) from hn]; exact ht.trans (smul_zero _))
+
+-- No sheaf splitting, since any section would induce one over ℤ.
+private theorem nonsplit : ¬ IsSplitEpi ((tildeFunctor ℤ).map q) := by
+  intro hs
+  obtain ⟨j,hj⟩ := GLCAffineCartier.Full.tilde_full T (section_ ((tildeFunctor ℤ).map q))
+  have e : (tildeFunctor ℤ).map (j ≫ q) = 𝟙 _ := by
+    rw [Functor.map_comp,hj,IsSplitEpi.id]
+  have z : (2 : ℤ) * j u = 0 := by
+    change (2 : ℤ) • j.hom u = 0
+    rw [← map_smul, two_zero,map_zero]
+  have hj0 : j u = 0 := (mul_eq_zero.mp z).resolve_left (by decide)
+  have eq : (j ≫ q) u = u := by
+    apply GLCAffineCartier.Geometry.numerator_injective T
+    exact (GLCAffineTildeMap.onSections_toOpen (j ≫ q).hom ⊤ u).symm.trans
+      (congrArg (fun f : tilde T ⟶ tilde T =>
+        f.val.app (op ⊤) (Tilde.toOpen T ⊤ u)) e)
+  rw [ModuleCat.comp_apply, hj0, map_zero] at eq
+  exact odd 0 (by rw [← eq,smul_zero])
+
+-- Exercise the native categorical cokernel and the site presentation
+-- interfaces on this pin, without abstract instance parameters.
+attribute [local instance] Types.instFunLike Types.instConcreteCategory
+set_option synthInstance.maxHeartbeats 300000
+
+example : (tildeFunctor ℤ).map q ≫ (GLCAffineCokernel.cokernelIso twice).hom =
+    Limits.cokernel.π ((tildeFunctor ℤ).map twice) :=
+  GLCAffineCokernel.cokernelIso_π twice
+
+example (F : (Spec (CommRingCat.of ℤ)).Modules) (B : F.Presentation) :
+    GLCAffineFractions.Fractions F := (presentation_sections B).1
+
+example (F : (Spec (CommRingCat.of ℤ)).Modules) (B : F.Presentation) :
+    GLCAffineLocalFractions.PresentedAt F
+      (overMap (B.relations.π ≫ Limits.kernel.ι B.generators.π) (D (2 : ℤ)))
+      (overMap B.generators.π (D (2 : ℤ))) (PrimeSpectrum.basicOpen_mul_le_left (2 : ℤ) 3) :=
+  presentedAt_restrict B _ _ _
+
+open GLCAffineSlice
+
+-- Restrict the nonsplit quotient from the slice at D(3). On the chart
+-- it is nonzero, but it dies on the further principal open D(2/1).
+private abbrev onThree := (sliceEquivalence (chart (3 : ℤ)) (chart_range _).le
+  (chart_range _).ge).functor.obj
+  ((tilde T).over (D (3 : ℤ)))
+
+example : Nontrivial (onThree.val.obj (op ⊤)) := by
+  change Nontrivial ((tilde T).val.obj (op (chart (3 : ℤ) ''ᵁ ⊤)))
+  rw [Scheme.Hom.image_top_eq_opensRange, chart_range]
+  exact ⟨_,_,survives⟩
+
+example : Subsingleton (onThree.val.obj
+    (op (D (algebraMap ℤ (Localization.Away (3 : ℤ)) 2)))) := by
+  let j := chart (3 : ℤ)
+  change Subsingleton ((tilde T).val.obj (op (j ''ᵁ j ⁻¹ᵁ D (2 : ℤ))))
+  rw [j.image_preimage_eq_opensRange_inter, chart_range, ← PrimeSpectrum.basicOpen_mul]
+  have z : ∀ x : T, ((3 : ℤ) * 2) • x = 0 := fun x => by rw [mul_smul, two_zero, smul_zero]
+  exact ⟨fun a b => (vanishes T _ z a).trans (vanishes T _ z b).symm⟩
+
+example (F : (Spec (CommRingCat.of ℤ)).Modules) [F.IsQuasicoherent] :
+    IsIso (GLCAffineReuse.evalGlobal F) := eval_isIso F
+
+
+-- The nonsplit map from the free line to its quotient by 2 cannot
+-- split as a morphism of geometric descent data for the diagonal cover.
+open GLCAffineQCoh
+local notation "B₀" => ℤ × ℤ
+local notation "E₀" => GLCAffineQCoh.descent ℤ (B₀)
+
+example : ¬ IsSplitEpi ((E₀).functor.map ((associate ℤ).map q)) := by
+  intro h
+  let f := (associate ℤ).map q
+  let j := (E₀).functor.preimage (section_ ((E₀).functor.map f))
+  have w : j ≫ f = 𝟙 _ := by
+    apply (E₀).functor.map_injective
+    rw [(E₀).functor.map_comp, (E₀).functor.map_id]
+    unfold j
+    rw [(E₀).functor.map_preimage, IsSplitEpi.id]
+  apply nonsplit
+  exact ⟨⟨⟨(underlying ℤ).map j, w⟩⟩⟩
+
+example :
+    (GLCSchemeModulePullback.pull (GLCAffineOverlapScheme.cover ℤ (B₀))).map
+      ((tildeFunctor ℤ).map q) ≫
+      (GLCAffineQCoh.comparison ℤ (B₀)).hom.app ((associate ℤ).obj T) =
+    (GLCAffineQCoh.comparison ℤ (B₀)).hom.app ((associate ℤ).obj (A)) ≫
+      (forgetDatum ℤ (B₀)).map ((E₀).functor.map ((associate ℤ).map q)) :=
+  (GLCAffineQCoh.comparison ℤ (B₀)).hom.naturality ((associate ℤ).map q)
+
+
+end
+end AffineCokernelSmoke
+
 section AmitsurAlgebraSmoke
 set_option synthInstance.maxHeartbeats 100000
 set_option maxHeartbeats 500000
@@ -31373,6 +31794,137 @@ expected = {
     "GLCAffineCechBaseChange.left",
     "GLCAffineCechBaseChange.right",
     "GLCAffineCechBaseChange.onOverlap",
+    "GLCAffineCechCategory.chosen",
+    "GLCAffineFractions.Fractions",
+    "GLCAffineFractions.LocalizingBasis",
+    "GLCAffineFractions.of_basis",
+    "GLCAffineLocalFractions.res",
+    "GLCAffineLocalFractions.ClearOn",
+    "GLCAffineLocalFractions.Clear",
+    "GLCAffineLocalFractions.of_localized",
+    "GLCAffineLocalFractions.finite_clear",
+    "GLCAffineLocalFractions.of_cover",
+    "GLCAffineLocalFractions.nested",
+    "GLCAffineLocalFractions.obj",
+    "GLCAffineLocalFractions.scale",
+    "GLCAffineLocalFractions.down",
+    "GLCAffineLocalFractions.FreeClear",
+    "GLCAffineLocalFractions.unit_local",
+    "GLCAffineLocalFractions.unit_clear",
+    "GLCAffineLocalFractions.coproduct_clear",
+    "GLCAffineLocalFractions.PresentedAt",
+    "GLCAffineLocalFractions.clear_cokernel",
+    "GLCAffineLocalFractions.clear_retract",
+    "GLCAffineLocalFractions.of_line",
+    "GLCAffineLocalFractions.SectionTest",
+    "GLCAffineLocalFractions.of_data",
+    "GLCAffineLocalFractions.of_quasicoherent",
+    "GLCAffineLocalFractions.of_finite_data",
+    "GLCAffineLocalFractions.of_split_generators",
+    "GLCAffineLocalFractions.of_finite_presentation",
+    "GLCAffineCokernel.localized",
+    "GLCAffineCokernel.map_on_basic",
+    "GLCAffineCokernel.quotientModule",
+    "GLCAffineCokernel.projection",
+    "GLCAffineCokernel.map_right_exact",
+    "GLCAffineCokernel.sections",
+    "GLCAffineCokernel.condition",
+    "GLCAffineCokernel.isCokernel",
+    "GLCAffineCokernel.compare",
+    "GLCAffineCokernel.compare_π",
+    "GLCAffineCokernel.right_exact",
+    "GLCAffineCokernel.cokernelIso",
+    "GLCAffineCokernel.cokernelIso_π",
+    "GLCAffineCokernel.framed",
+    "GLCAffineCokernel.principal",
+    "GLCAffineCokernel.of_local_models",
+    "GLCAffineCokernel.globalSections",
+    "GLCAffineCokernel.adjunction",
+    "GLCAffineCokernel.freeModule",
+    "GLCAffineCokernel.freeIso",
+    "GLCAffineCokernel.presentationColimit",
+    "GLCAffineCokernel.presentation_sections",
+    "GLCAffineCokernel.of_presentations",
+    "GLCAffineCokernel.overMap",
+    "GLCAffineCokernel.presentedAt_restrict",
+    "GLCAffineSlice.image",
+    "GLCAffineSlice.imageFull",
+    "GLCAffineSlice.imageFaithful",
+    "GLCAffineSlice.imageContinuous",
+    "GLCAffineSlice.onRings",
+    "GLCAffineSlice.restrict",
+    "GLCAffineSlice.direct",
+    "GLCAffineSlice.toDirect",
+    "GLCAffineSlice.fromImage",
+    "GLCAffineSlice.imageAdjunction",
+    "GLCAffineSlice.sliceEquivalence",
+    "GLCAffineSlice.unitIso",
+    "GLCAffineSlice.restrictZero",
+    "GLCAffineSlice.freeTransport",
+    "GLCAffineSlice.cofork",
+    "GLCAffineSlice.sliceColimit",
+    "GLCAffineSlice.transportColimit",
+    "GLCAffineSlice.sections",
+    "GLCAffineSlice.clear_image",
+    "GLCAffineSlice.chart",
+    "GLCAffineSlice.chart_range",
+    "GLCAffineSlice.clear_slice",
+    "GLCAffineSlice.fractions",
+    "GLCAffineSlice.eval_isIso",
+    "GLCAffineFractions.of_basicOpen",
+    "GLCAffineFractions.injective",
+    "GLCAffineFractions.surjective",
+    "GLCAffineFractions.presentation",
+    "GLCAffineFractions.presentation_hom",
+    "GLCAffineFractions.natural",
+    "GLCAffineFractions.of_presentation",
+    "GLCAffineFractions.iff_presented",
+    "GLCAffineFractions.iff_eval",
+    "GLCAffineCechIntrinsic.Affine",
+    "GLCAffineCechIntrinsic.Triangle",
+    "GLCAffineCechIntrinsic.triangle_change",
+    "GLCAffineCechIntrinsic.Matching",
+    "GLCAffineCechIntrinsic.matchingCategory",
+    "GLCAffineCechIntrinsic.forgetCover",
+    "GLCAffineCechIntrinsic.recover",
+    "GLCAffineCechIntrinsic.recoverIso",
+    "GLCAffineCechIntrinsic.forgetBase",
+    "GLCAffineCechIntrinsic.baseEquiv",
+    "GLCAffineCechIntrinsic.coverEquiv",
+    "GLCAffineCechIntrinsic.equivalence",
+    "GLCAffineCechIntrinsic.recover_map",
+    "GLCAffineCechIntrinsic.baseSheaf",
+    "GLCAffineCechIntrinsic.coverSheaf",
+    "GLCAffineCechIntrinsic.comparisonAt",
+    "GLCAffineCechIntrinsic.comparison",
+    "GLCAffineCechIntrinsic.geometric",
+    "GLCAffineCechIntrinsic.comparison_transition",
+    "GLCAffineQCoh.onto",
+    "GLCAffineQCoh.onto_epi",
+    "GLCAffineQCoh.freeColimit",
+    "GLCAffineQCoh.present",
+    "GLCAffineQCoh.topEquiv",
+    "GLCAffineQCoh.freeTop",
+    "GLCAffineQCoh.of_iso",
+    "GLCAffineQCoh.iff_fractions",
+    "GLCAffineQCoh.QCoh",
+    "GLCAffineQCoh.underlying",
+    "GLCAffineQCoh.associate",
+    "GLCAffineQCoh.evaluate",
+    "GLCAffineQCoh.affine",
+    "GLCAffineQCoh.counit",
+    "GLCAffineQCoh.inverse_map",
+    "GLCAffineQCoh.toAffine",
+    "GLCAffineQCoh.base",
+    "GLCAffineQCoh.Datum",
+    "GLCAffineQCoh.read",
+    "GLCAffineQCoh.Descent",
+    "GLCAffineQCoh.write",
+    "GLCAffineQCoh.upstairs",
+    "GLCAffineQCoh.forgetDatum",
+    "GLCAffineQCoh.descent",
+    "GLCAffineQCoh.comparison",
+    "GLCAffineQCoh.read_write",
     "GLCAffineTripleOverlap.ring₁₂",
     "GLCAffineTripleOverlap.ring₁₃",
     "GLCAffineTripleOverlap.ring₂₃",

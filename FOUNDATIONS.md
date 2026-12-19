@@ -4713,6 +4713,64 @@ No dependency or toolchain upgrade is required for the former.
    The forward and inverse comparisons commute with the recovery counits.
    This includes cartesian squares and retains the associated-module
    presentations on both sides.
+   [Affine recognition](GLCAffineFractions.lean) removes this input. A
+   section must locally be a fraction of a global section, and each
+   global section vanishing near a prime must be annihilated by a scalar
+   outside that prime. These conditions are equivalent to the canonical
+   evaluation map from the associated sheaf of global sections being an
+   isomorphism. It suffices that restriction from the whole affine to a
+   basis of principal opens be module localization.
+   [Descent without presentations](GLCAffineCechIntrinsic.lean) proves
+   the ordinary faithfully flat equivalence for actual sheaves satisfying
+   this criterion. It transports the supplied geometric triangle by
+   evaluation and compares the forward functor and transition with scheme
+   pullback. The pin defines `SheafOfModules.IsQuasicoherent` via local
+   generators and relations. The slice argument below obtains the
+   localization criterion from those local presentations (Stacks, Tag 01I7).
+   [Local fractions](GLCAffineFractions.lean) proves the gluing
+   step on a finite principal refinement of the actual site cover. One
+   common power clears lifts and a second kills their differences on
+   overlaps. Locally split finite free generator maps suffice, including
+   local line frames. For a general Mathlib presentation (Tag 01BD),
+   `of_data` needs right exactness of its two maps on sections over each
+   principal subopen and denominator clearing for the free terms there.
+   `of_finite_presentation` proves the latter for finite coproducts, so
+   only right exactness remains in that case. A sheaf epimorphism alone
+   supplies no sectionwise surjectivity argument here.
+   [Affine cokernels](GLCAffineFractions.lean) closes this step for
+   a presentation on the whole affine chart. The affine mapping property
+   identifies the sheaf cokernel of an associated map with the associated
+   algebraic quotient. Independent localization of sections on D(r)
+   gives exactness and surjectivity. `presentation_sections` applies to
+   Mathlib’s generator and relation maps, and `presentedAt_restrict`
+   verifies the section test for their restrictions. The argument needs
+   neither a splitting nor finite rank. In `of_presentations` each member
+   of a cover can use a different ambient presented sheaf.
+   [Slice transport](GLCAffineFractions.lean) removes the ambient
+   presentation hypothesis. For an affine open immersion landing in U,
+   restriction by image opens is left adjoint to direct image on the
+   slice. At equality of opens, `sliceEquivalence` makes this an equivalence.
+   Restriction carries arbitrary free terms and the actual presentation
+   cokernel to the affine chart. `GLCAffineSlice.sections` proves right
+   exactness there on every principal open. Taking the charts Spec R_g
+   inside each U and tracking scalar actions gives `clear_slice`.
+   The finite refinement then gives `GLCAffineSlice.fractions` and
+   `eval_isIso` for any Mathlib `IsQuasicoherent` module on Spec R.
+   The nonsplit quotient by 2 is nonzero on the chart Spec ℤ[1/3] and
+   vanishes on its principal open D(2/1).
+   [Affine QCoh](GLCAffineCechIntrinsic.lean) proves the converse by
+   taking free covers of a module and the kernel of the first cover, then
+   transporting the cokernel to the terminal slice. Thus
+   `GLCAffineQCoh.affine` identifies modules with the full subcategory
+   cut out by Mathlib’s `IsQuasicoherent`. Its inverse uses actual global
+   sections and its counit is evaluation. For one faithfully flat affine
+   cover, `GLCAffineQCoh.descent` identifies the same subcategory
+   with quasi-coherent sheaves upstairs equipped with a geometric Čech
+   cocycle. The underlying forward functor is naturally isomorphic to
+   scheme pullback. Writing the matching datum and reading it back
+   preserves the transition exactly. The quotient by 2 remains nonsplit
+   as a morphism of descent data over the diagonal map ℤ → ℤ × ℤ.
+   This calculation is confined to ordinary affine descent.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
    the two actual projection pullbacks by transporting the existing
    linear transition. On fractions it applies that map to the numerator.

@@ -21,9 +21,9 @@ set_option quotPrecheck false
 set_option maxHeartbeats 380000
 set_option maxRecDepth 400
 
--- Keep the chosen object preimages and the specified counit. This avoids
--- replacing the invariant modules by arbitrary witnesses of essential surjectivity.
-private def chosen {C D : Type*} [Category C] [Category D]
+/-- Keep the chosen object preimages and the specified counit. This avoids
+replacing the invariant modules by arbitrary witnesses of essential surjectivity. -/
+def chosen {C D : Type*} [Category C] [Category D]
     (F : C ⥤ D) (h : F.FullyFaithful) (b : D → C) (k : ∀ X, F.obj (b X) ≅ X) :
     C ≌ D where
   functor := F
