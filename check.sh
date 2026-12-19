@@ -132,6 +132,7 @@ import GLCCappedTest
 import GLCWideTest
 import GLCProbeTest
 import GLCOverlapTest
+import GLCMatchingTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16142,6 +16143,53 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.FilteredField.Matching.select
+#print axioms GLCFoundations.FilteredField.Matching.select_pull
+#print axioms GLCFoundations.FilteredField.Matching.sweep
+#print axioms GLCFoundations.FilteredField.Matching.first
+#print axioms GLCFoundations.FilteredField.Matching.last
+#print axioms GLCFoundations.FilteredField.Matching.Preserved
+#print axioms GLCFoundations.FilteredField.Matching.old
+#print axioms GLCFoundations.FilteredField.Matching.inside
+#print axioms GLCFoundations.FilteredField.Matching.inj
+#print axioms GLCFoundations.FilteredField.Matching.track
+#print axioms GLCFoundations.FilteredField.Matching.sections
+#print axioms GLCFoundations.FilteredField.Matching.mixed_section
+#print axioms GLCFoundations.FilteredField.Matching.restriction
+#print axioms GLCFoundations.FilteredField.Matching.rim
+#print axioms GLCFoundations.FilteredField.Matching.grow
+#print axioms GLCFoundations.FilteredField.Matching.cylinder
+#print axioms GLCFoundations.FilteredField.Matching.enlarge
+#print axioms GLCFoundations.FilteredField.Matching.Data
+#print axioms GLCFoundations.FilteredField.Matching.Stable
+#print axioms GLCFoundations.FilteredField.Matching.Data.apexAt
+#print axioms GLCFoundations.FilteredField.Matching.Data.same
+#print axioms GLCFoundations.FilteredField.Matching.Data.chart
+#print axioms GLCFoundations.FilteredField.Matching.Data.gather
+#print axioms GLCFoundations.FilteredField.Matching.shrink
+#print axioms GLCFoundations.FilteredField.Matching.simultaneous
+#print axioms GLCFoundations.FilteredField.Matching.matched
+#print axioms GLCFoundations.FilteredField.Matching.piece
+#print axioms GLCFoundations.FilteredField.Matching.stable
+#print axioms GLCFoundations.FilteredField.Matching.contains
+#print axioms GLCFoundations.FilteredField.Matching.batch
+#print axioms GLCFoundations.FilteredField.Matching.one
+#print axioms GLCFoundations.FilteredField.Matching.Realizes
+#print axioms GLCFoundations.FilteredField.Matching.realizes
+#print axioms GLCFoundations.FilteredField.Matching.finite_windows
+#print axioms GLCFoundations.FilteredField.Matching.Rational.noTop
+#print axioms GLCFoundations.FilteredField.Matching.Rational.seed
+#print axioms GLCFoundations.FilteredField.Matching.Rational.request
+#print axioms GLCFoundations.FilteredField.Matching.Rational.seed_mem
+#print axioms GLCFoundations.FilteredField.Matching.Rational.Three
+#print axioms GLCFoundations.FilteredField.Matching.Rational.flags
+#print axioms GLCFoundations.FilteredField.Matching.Rational.missing
+#print axioms GLCFoundations.FilteredField.Matching.detect
+#print axioms GLCFoundations.FilteredField.Matching.unit
+#print axioms GLCFoundations.FilteredField.Matching.identity
+#print axioms GLCFoundations.FilteredField.Matching.control
+#print axioms GLCFoundations.FilteredField.Matching.Rational.domains
+#print axioms GLCFoundations.FilteredField.Matching.Rational.regression
 #print axioms GLCFoundations.FilteredField.Overlap.Tail
 #print axioms GLCFoundations.FilteredField.Overlap.start
 #print axioms GLCFoundations.FilteredField.Overlap.changeBase
@@ -27092,6 +27140,26 @@ example {J : Type} [SmallCategory J]
         Descent FiberCone.Cospan.line w z m) :
     IsColimitVertex (g ≫ Spaces.toSpaces FiberCone.Cospan.line) (mapped FiberCone.Cospan.line w) :=
   initial_of_descent h
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FilteredField.Matching in
+example {J : Type} [SmallCategory J] {w : FilteredField.Windows.Bounds J}
+    (c : FilteredField.Capped.Closed w)
+    {g : FilteredField.shape J ⟶ FieldStages.Weights.ambient ℚ}
+    {b : ConeData g 0} {y : ConeData (g ≫ Spaces.toSpaces FiberCone.Cospan.line) 0}
+    {P : SSet.{1}} {A : P.Subcomplex}
+    (a : (A : SSet) ⟶ FilteredField.SpaceBridge.Out
+      (FilteredField.Overlap.mapped FiberCone.Cospan.line b) y) :
+    (∃ H : P ⟶ FilteredField.SpaceBridge.Out
+        (FilteredField.Overlap.seen (FilteredField.Windows.part w)
+          (FilteredField.Overlap.mapped FiberCone.Cospan.line b))
+        (FilteredField.Overlap.seen (FilteredField.Windows.part w) y),
+      A.ι ≫ H = a ≫ FilteredField.Overlap.cut (FilteredField.Windows.part w) _ _) ↔
+    (∃ H : P ⟶ FilteredField.SpaceBridge.Out
+        (FilteredField.Overlap.seen (piece c ∅) (FilteredField.Overlap.mapped FiberCone.Cospan.line b))
+        (FilteredField.Overlap.seen (piece c ∅) y),
+      A.ι ≫ H = a ≫ FilteredField.Overlap.cut (piece c ∅) _ _) := by
+  letI := Spaces.quasicategory.{0}
+  exact FilteredField.Matching.one a c
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42450,6 +42518,53 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.FilteredField.Matching.select",
+    "GLCFoundations.FilteredField.Matching.select_pull",
+    "GLCFoundations.FilteredField.Matching.sweep",
+    "GLCFoundations.FilteredField.Matching.first",
+    "GLCFoundations.FilteredField.Matching.last",
+    "GLCFoundations.FilteredField.Matching.Preserved",
+    "GLCFoundations.FilteredField.Matching.old",
+    "GLCFoundations.FilteredField.Matching.inside",
+    "GLCFoundations.FilteredField.Matching.inj",
+    "GLCFoundations.FilteredField.Matching.track",
+    "GLCFoundations.FilteredField.Matching.sections",
+    "GLCFoundations.FilteredField.Matching.mixed_section",
+    "GLCFoundations.FilteredField.Matching.restriction",
+    "GLCFoundations.FilteredField.Matching.rim",
+    "GLCFoundations.FilteredField.Matching.grow",
+    "GLCFoundations.FilteredField.Matching.cylinder",
+    "GLCFoundations.FilteredField.Matching.enlarge",
+    "GLCFoundations.FilteredField.Matching.Data",
+    "GLCFoundations.FilteredField.Matching.Stable",
+    "GLCFoundations.FilteredField.Matching.Data.apexAt",
+    "GLCFoundations.FilteredField.Matching.Data.same",
+    "GLCFoundations.FilteredField.Matching.Data.chart",
+    "GLCFoundations.FilteredField.Matching.Data.gather",
+    "GLCFoundations.FilteredField.Matching.shrink",
+    "GLCFoundations.FilteredField.Matching.simultaneous",
+    "GLCFoundations.FilteredField.Matching.matched",
+    "GLCFoundations.FilteredField.Matching.piece",
+    "GLCFoundations.FilteredField.Matching.stable",
+    "GLCFoundations.FilteredField.Matching.contains",
+    "GLCFoundations.FilteredField.Matching.batch",
+    "GLCFoundations.FilteredField.Matching.one",
+    "GLCFoundations.FilteredField.Matching.Realizes",
+    "GLCFoundations.FilteredField.Matching.realizes",
+    "GLCFoundations.FilteredField.Matching.finite_windows",
+    "GLCFoundations.FilteredField.Matching.Rational.noTop",
+    "GLCFoundations.FilteredField.Matching.Rational.seed",
+    "GLCFoundations.FilteredField.Matching.Rational.request",
+    "GLCFoundations.FilteredField.Matching.Rational.seed_mem",
+    "GLCFoundations.FilteredField.Matching.Rational.Three",
+    "GLCFoundations.FilteredField.Matching.Rational.flags",
+    "GLCFoundations.FilteredField.Matching.Rational.missing",
+    "GLCFoundations.FilteredField.Matching.detect",
+    "GLCFoundations.FilteredField.Matching.unit",
+    "GLCFoundations.FilteredField.Matching.identity",
+    "GLCFoundations.FilteredField.Matching.control",
+    "GLCFoundations.FilteredField.Matching.Rational.domains",
+    "GLCFoundations.FilteredField.Matching.Rational.regression",
     "GLCFoundations.FilteredField.Overlap.Tail",
     "GLCFoundations.FilteredField.Overlap.start",
     "GLCFoundations.FilteredField.Overlap.changeBase",

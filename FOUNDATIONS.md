@@ -1736,6 +1736,31 @@ DG or geometric hypotheses of either part.
    unrestricted filtered ordinary indices remains open. There is no
    general filtered quasicategory or stable Ind conclusion here.
 
+   **Matching on a capped window.** Let W have an internal cone on its
+   identity and suppose U ∩ W contains the cone vertex and is closed
+   under appending the cone leg. [Matching.enlarge](GLCMatchingGrow.lean)
+   extends any chart on U to U ∪ W at the original source, relative
+   to its entire parameter boundary. The [restriction](GLCMatchingRestriction.lean)
+   of full cocone categories lifts every simplicial boundary. The proof
+   [moves the old section](GLCMatchingRelative.lean) during the indexing
+   contraction and returns it unchanged.
+
+   For a nonempty family of such pieces inside W, prescribe maps in
+   the right spaces on the pieces that agree on all shared mixed cells.
+   [Data.same](GLCMatchingFamily.lean) reads the common apex off the
+   shared vertex. [Matching.simultaneous](GLCMatchingSimultaneous.lean)
+   fills W, including simplices outside their union. For a small filtered
+   category with no weak terminal object, [finite_windows](GLCMatchingMapped.lean)
+   places any nonempty finite list of windows in a single such W and
+   supplies the field colimit comparison and its overlap match for these
+   prescriptions. The data must cover the enlarged pieces containing
+   the cap legs. [Matching.one](GLCMatchingWindows.lean) reduces existence
+   over W to existence over its tip-only piece, including any retained
+   endomorphisms there. [The rational test](GLCMatchingTest.lean) keeps
+   two different triangles with the same boundary outside both pieces.
+   Arbitrary old intersections need not contain the chosen legs. Extending
+   to those legs or choosing compatible caps at limit stages remains open.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate
