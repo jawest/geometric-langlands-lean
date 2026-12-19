@@ -133,6 +133,7 @@ import GLCWideTest
 import GLCProbeTest
 import GLCOverlapTest
 import GLCMatchingTest
+import GLCLegsTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16143,6 +16144,69 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.FilteredField.Legs.wall
+#print axioms GLCFoundations.FilteredField.Legs.paint
+#print axioms GLCFoundations.FilteredField.Legs.paint_old
+#print axioms GLCFoundations.FilteredField.Legs.paint_end
+#print axioms GLCFoundations.FilteredField.Legs.paint_natural
+#print axioms GLCFoundations.FilteredField.Legs.OnBoundary
+#print axioms GLCFoundations.FilteredField.Legs.compare
+#print axioms GLCFoundations.FilteredField.Legs.AtTip
+#print axioms GLCFoundations.FilteredField.Legs.lift_tip
+#print axioms GLCFoundations.FilteredField.Legs.reference
+#print axioms GLCFoundations.FilteredField.Legs.relative_iff
+#print axioms GLCFoundations.FilteredField.Legs.criterion
+#print axioms GLCFoundations.FilteredField.Legs.tip_covers
+#print axioms GLCFoundations.FilteredField.Legs.project
+#print axioms GLCFoundations.FilteredField.Legs.old_left
+#print axioms GLCFoundations.FilteredField.Legs.Pass
+#print axioms GLCFoundations.FilteredField.Legs.neighbor_iff
+#print axioms GLCFoundations.FilteredField.Legs.fits_iff
+#print axioms GLCFoundations.FilteredField.Legs.enlarge
+#print axioms GLCFoundations.FilteredField.Legs.family
+#print axioms GLCFoundations.FilteredField.Legs.Related
+#print axioms GLCFoundations.FilteredField.Legs.read_edge
+#print axioms GLCFoundations.FilteredField.Legs.move_relation
+#print axioms GLCFoundations.FilteredField.Legs.relation
+#print axioms GLCFoundations.FilteredField.Legs.image_vertex
+#print axioms GLCFoundations.FilteredField.Legs.action_vertex
+#print axioms GLCFoundations.FilteredField.Legs.detected
+#print axioms GLCFoundations.FilteredField.Legs.post_one
+#print axioms GLCFoundations.FilteredField.Legs.terminal_test
+#print axioms GLCFoundations.FilteredField.Legs.Rational.lost
+#print axioms GLCFoundations.FilteredField.Legs.backFace
+#print axioms GLCFoundations.FilteredField.Legs.topFace
+#print axioms GLCFoundations.FilteredField.Legs.faces
+#print axioms GLCFoundations.FilteredField.Legs.old
+#print axioms GLCFoundations.FilteredField.Legs.whole
+#print axioms GLCFoundations.FilteredField.Legs.origin
+#print axioms GLCFoundations.FilteredField.Legs.first
+#print axioms GLCFoundations.FilteredField.Legs.last
+#print axioms GLCFoundations.FilteredField.Legs.arrowCap
+#print axioms GLCFoundations.FilteredField.Legs.D
+#print axioms GLCFoundations.FilteredField.Legs.cone
+#print axioms GLCFoundations.FilteredField.Legs.first_leg
+#print axioms GLCFoundations.FilteredField.Legs.last_leg
+#print axioms GLCFoundations.FilteredField.Legs.arrow_tip
+#print axioms GLCFoundations.FilteredField.Legs.two
+#print axioms GLCFoundations.FilteredField.Legs.fixedSide
+#print axioms GLCFoundations.FilteredField.Legs.pair
+#print axioms GLCFoundations.FilteredField.Legs.good
+#print axioms GLCFoundations.FilteredField.Legs.rim
+#print axioms GLCFoundations.FilteredField.Legs.prescribe
+#print axioms GLCFoundations.FilteredField.Legs.tips
+#print axioms GLCFoundations.FilteredField.Legs.chart
+#print axioms GLCFoundations.FilteredField.Legs.forced
+#print axioms GLCFoundations.FilteredField.Legs.terminal
+#print axioms GLCFoundations.FilteredField.Legs.stable
+#print axioms GLCFoundations.FilteredField.Legs.colimit
+#print axioms GLCFoundations.FilteredField.Legs.blocked
+#print axioms GLCFoundations.FilteredField.Legs.prescription
+#print axioms GLCFoundations.FilteredField.Legs.obstruction
+#print axioms GLCFoundations.FilteredField.Legs.free
+#print axioms GLCFoundations.FilteredField.Legs.Rational.b
+#print axioms GLCFoundations.FilteredField.Legs.Rational.kept
+#print axioms GLCFoundations.FilteredField.Legs.Rational.counterexample
 #print axioms GLCFoundations.FilteredField.Matching.select
 #print axioms GLCFoundations.FilteredField.Matching.select_pull
 #print axioms GLCFoundations.FilteredField.Matching.sweep
@@ -27160,6 +27224,18 @@ example {J : Type} [SmallCategory J] {w : FilteredField.Windows.Bounds J}
       A.ι ≫ H = a ≫ FilteredField.Overlap.cut (piece c ∅) _ _) := by
   letI := Spaces.quasicategory.{0}
   exact FilteredField.Matching.one a c
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FilteredField.Legs in
+example :
+    ∃ v : (FilteredField.SpaceBridge.Out (FilteredField.Overlap.seen FilteredField.Legs.origin Rational.b)
+      (FilteredField.Overlap.seen FilteredField.Legs.origin Rational.b)).obj (Opposite.op (SimplexCategory.mk 0)),
+      ¬∃ H : two ⟶ FilteredField.SpaceBridge.Out
+        (FilteredField.Overlap.seen whole Rational.b) (FilteredField.Overlap.seen whole Rational.b),
+        fixedSide.ι ≫ H = rim Rational.b ≫ FilteredField.Overlap.cut whole Rational.b Rational.b ∧
+        H ≫ FilteredField.Matching.shrink Rational.b Rational.b
+          (show FilteredField.Legs.origin ≤ whole from le_top) = prescribe Rational.b v := by
+  obtain ⟨v,_,_,e⟩ := Rational.counterexample.2.2.2.2.2
+  exact ⟨v,e⟩
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42518,6 +42594,69 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.FilteredField.Legs.wall",
+    "GLCFoundations.FilteredField.Legs.paint",
+    "GLCFoundations.FilteredField.Legs.paint_old",
+    "GLCFoundations.FilteredField.Legs.paint_end",
+    "GLCFoundations.FilteredField.Legs.paint_natural",
+    "GLCFoundations.FilteredField.Legs.OnBoundary",
+    "GLCFoundations.FilteredField.Legs.compare",
+    "GLCFoundations.FilteredField.Legs.AtTip",
+    "GLCFoundations.FilteredField.Legs.lift_tip",
+    "GLCFoundations.FilteredField.Legs.reference",
+    "GLCFoundations.FilteredField.Legs.relative_iff",
+    "GLCFoundations.FilteredField.Legs.criterion",
+    "GLCFoundations.FilteredField.Legs.tip_covers",
+    "GLCFoundations.FilteredField.Legs.project",
+    "GLCFoundations.FilteredField.Legs.old_left",
+    "GLCFoundations.FilteredField.Legs.Pass",
+    "GLCFoundations.FilteredField.Legs.neighbor_iff",
+    "GLCFoundations.FilteredField.Legs.fits_iff",
+    "GLCFoundations.FilteredField.Legs.enlarge",
+    "GLCFoundations.FilteredField.Legs.family",
+    "GLCFoundations.FilteredField.Legs.Related",
+    "GLCFoundations.FilteredField.Legs.read_edge",
+    "GLCFoundations.FilteredField.Legs.move_relation",
+    "GLCFoundations.FilteredField.Legs.relation",
+    "GLCFoundations.FilteredField.Legs.image_vertex",
+    "GLCFoundations.FilteredField.Legs.action_vertex",
+    "GLCFoundations.FilteredField.Legs.detected",
+    "GLCFoundations.FilteredField.Legs.post_one",
+    "GLCFoundations.FilteredField.Legs.terminal_test",
+    "GLCFoundations.FilteredField.Legs.Rational.lost",
+    "GLCFoundations.FilteredField.Legs.backFace",
+    "GLCFoundations.FilteredField.Legs.topFace",
+    "GLCFoundations.FilteredField.Legs.faces",
+    "GLCFoundations.FilteredField.Legs.old",
+    "GLCFoundations.FilteredField.Legs.whole",
+    "GLCFoundations.FilteredField.Legs.origin",
+    "GLCFoundations.FilteredField.Legs.first",
+    "GLCFoundations.FilteredField.Legs.last",
+    "GLCFoundations.FilteredField.Legs.arrowCap",
+    "GLCFoundations.FilteredField.Legs.D",
+    "GLCFoundations.FilteredField.Legs.cone",
+    "GLCFoundations.FilteredField.Legs.first_leg",
+    "GLCFoundations.FilteredField.Legs.last_leg",
+    "GLCFoundations.FilteredField.Legs.arrow_tip",
+    "GLCFoundations.FilteredField.Legs.two",
+    "GLCFoundations.FilteredField.Legs.fixedSide",
+    "GLCFoundations.FilteredField.Legs.pair",
+    "GLCFoundations.FilteredField.Legs.good",
+    "GLCFoundations.FilteredField.Legs.rim",
+    "GLCFoundations.FilteredField.Legs.prescribe",
+    "GLCFoundations.FilteredField.Legs.tips",
+    "GLCFoundations.FilteredField.Legs.chart",
+    "GLCFoundations.FilteredField.Legs.forced",
+    "GLCFoundations.FilteredField.Legs.terminal",
+    "GLCFoundations.FilteredField.Legs.stable",
+    "GLCFoundations.FilteredField.Legs.colimit",
+    "GLCFoundations.FilteredField.Legs.blocked",
+    "GLCFoundations.FilteredField.Legs.prescription",
+    "GLCFoundations.FilteredField.Legs.obstruction",
+    "GLCFoundations.FilteredField.Legs.free",
+    "GLCFoundations.FilteredField.Legs.Rational.b",
+    "GLCFoundations.FilteredField.Legs.Rational.kept",
+    "GLCFoundations.FilteredField.Legs.Rational.counterexample",
     "GLCFoundations.FilteredField.Matching.select",
     "GLCFoundations.FilteredField.Matching.select_pull",
     "GLCFoundations.FilteredField.Matching.sweep",

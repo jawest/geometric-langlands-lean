@@ -1758,8 +1758,26 @@ DG or geometric hypotheses of either part.
    over W to existence over its tip-only piece, including any retained
    endomorphisms there. [The rational test](GLCMatchingTest.lean) keeps
    two different triangles with the same boundary outside both pieces.
-   Arbitrary old intersections need not contain the chosen legs. Extending
-   to those legs or choosing compatible caps at limit stages remains open.
+
+   **Extending old prescriptions to cone legs.** Old charts can omit
+   the common vertex and all the new legs. For a nonempty family with
+   common apex maps and agreement on overlaps, [Legs.family](GLCLegsFamily.lean)
+   assembles the old union and gives a necessary and sufficient test for
+   extending it over the capped window W, relative to the parameter
+   boundary A. Choose a family on the tip piece extending that boundary.
+   [Legs.tip_covers](GLCLegsWindow.lean) gives a reference extension over
+   W using only this choice and the boundary. Its restriction to the old
+   union must be homotopic to the old prescription relative to A.
+   [Legs.relative_iff](GLCLegsCriterion.lean) proves independence of the
+   reference and straightens such a homotopy to exact agreement.
+   The test can fail already for one arrow. [The rational projection](GLCLegsTest.lean)
+   of rank two on ℚ³ in degree
+   zero fixes the old leg under postcomposition. The terminal leg is the
+   identity. Extending would force the projection to act by the identity
+   on cohomology. Both the field and mapped cocones here are colimits and
+   the parameter boundary extends globally. This obstruction concerns
+   the extra old prescription. Constructing globally compatible choices
+   through limit stages remains open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
