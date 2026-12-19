@@ -1944,6 +1944,92 @@ DG or geometric hypotheses of either part.
    comparing pairs of labels. Further relations with prescribed
    higher cells and arbitrary filtered rectification remain open.
 
+   **Filtered parallel charts.** Adjoin a terminal point to
+   WalkingParallelFamily J using Mathlib's WithTerminal. The index
+   [is filtered](GLCChartColimitFamily.lean) and retains distinct
+   parallel arrows. For an arbitrary coherent diagram of field
+   complexes on its nerve, map a given cocone out of A, lift it
+   to simplicial modules, and apply simultaneous rectification.
+   The cotrident and last leg define an [ordinary diagram and
+   cocone](GLCChartColimitStrict.lean) on this same index.
+   [resolve_field](GLCChartColimitTest.lean) identifies the mixed
+   simplices of the replacement and proves an equivalence of
+   initiality tests in the full Kan-space cocone categories.
+   In particular [mapped_colimit](GLCChartColimitTransport.lean)
+   proves initiality for the strict replacement of a colimit.
+   No perfection assumption on A is needed for this terminal shape.
+
+   The [terminal test](GLCChartColimitTerminal.lean) detects
+   initiality by two inverse triangles on the leg at the top.
+   Its normalization identities are [verified](GLCChartColimitIndex.lean)
+   for ordinary terminal objects. The [slice comparison](GLCChartColimitSlice.lean)
+   and [triangle cancellation](GLCChartColimitTriangle.lean)
+   transport this test along the path bundle projection. The
+   [field example](GLCChartColimitField.lean) detects zero and
+   identity on the rational line. The [signed example](GLCChartColimitSigned.lean)
+   yields a universal strict cocone with three distinct arrows.
+   The family and field comparison here uses J and the field in
+   Type. The argument relies on an actual terminal point. It
+   supplies no compatibility between different charts in a
+   general filtered diagram.
+
+   **Parallel head and an infinite tail.** In GLCTailChartTest, take a
+   type J of parallel arrows and a field F, both in universe zero.
+   TailChart.Site J has the parallel family A ⇉ B, a common equalizing arrow
+   B → C₀, and a ray C₀ → C₁ → ⋯. It is filtered
+   and has no weak terminal object. Different labels remain distinct.
+   The chart at n includes the same A and B with Cₙ as terminal vertex.
+
+   For every coherent diagram into a quasicategory in SSet.{1}, restriction
+   of full join cocones to the ray lifts against every monomorphism
+   (relative). There is a section and a homotopy over the ray (retract).
+   The induced maps of all right mapping spaces lift simplicial boundaries
+   (outgoing). This uses an explicit reversed cylinder relative to the ray.
+   Colimit initiality is equivalent to initiality after restriction (test).
+   For field complexes, lifting the chosen signed telescope gives a
+   colimit preserved by mapping out of every perfect source (of_extension).
+   The comparison also holds for any other colimit cocone (preserves).
+
+   For each mapped cocone, assemble builds a strict sequence of simplicial
+   modules and an ordinary cocone with precisely the replaced chart legs.
+   Its successor maps store the given triangle tracks. The correction
+   offset carries the source path minus its constant endpoint path.
+   It makes both strict legs agree under composition. The projections
+   recover the tail arrows, and the constant sections recover their
+   tracks (readback). Rational.separates distinguishes +1 and −1.
+   The full cocone comparison uses restriction to the original ray.
+   No equivalence of all higher coherences with the strict sequence,
+   arbitrary filtered compactness, or Ind-completion is asserted.
+
+   **The strict sequence and the coherent telescope.** Take a coherent
+   diagram d on the entire nerve of the natural numbers in field complexes,
+   and map its chosen signed telescope cocone out of a complex A. Both the
+   field and its complexes are in universe zero. In GLCFoundations.Spaces.Ray,
+   models and cone assemble an ordinary simplicial-module sequence and
+   cocone over the same mapped telescope. For a TailChart extension of
+   the chosen cocone, model_edges checks both assembly equations with any
+   choice of local replacements. The resulting Kan diagram seq and
+   join cocone full are defined on every simplex of the ordinal nerve.
+
+   For every Kan test space, target_comparison gives a homotopy equivalence
+   of the simplicial spaces of compatible families with adjacent paths.
+   Under this equivalence the two maps from the apex mapping space are
+   simplicially homotopic. The input maps are computed from the actual
+   cocones by source_image and readings. Split.equivalent allows arbitrary
+   transition maps and only requires nodewise sections with deformations
+   over the projection. The proof lifts endpoint motions relative to the
+   whole image of the family map. The squares in joinSquares glue across
+   each successive seam. Signed.recover reads their boundary on a constant
+   section, distinguishing +1 from −1 over the rationals and detecting a
+   nondegenerate track for every nonzero coefficient.
+
+   For A perfect, both_initial proves colimit initiality for both full
+   ordinal cocones. The strict side uses the all-dimensional spine
+   restriction theorem and the outgoing mapping-space criterion.
+   This compares the two universal cocones through their test maps.
+   It gives no equivalence of entire diagram categories and makes no
+   claim of arbitrary filtered compactness or Ind-completion.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate

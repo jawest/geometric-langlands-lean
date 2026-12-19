@@ -142,6 +142,9 @@ import GLCChainRectTest
 import GLCPairRectTest
 import GLCEqualRectTest
 import GLCBranchRectTest
+import GLCChartColimitTest
+import GLCTailChartTest
+import GLCRayTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16364,6 +16367,234 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.Spaces.Ray.move
+#print axioms GLCFoundations.Spaces.Ray.Split
+#print axioms GLCFoundations.Spaces.Ray.Split.rid
+#print axioms GLCFoundations.Spaces.Ray.Split.motion
+#print axioms GLCFoundations.Spaces.Ray.Split.begin_motion
+#print axioms GLCFoundations.Spaces.Ray.Split.fixed_motion
+#print axioms GLCFoundations.Spaces.Ray.Split.change_legs
+#print axioms GLCFoundations.Spaces.Ray.Split.vary_fixed
+#print axioms GLCFoundations.Spaces.Ray.Split.equivalent
+#print axioms GLCFoundations.Spaces.Ray.Tiles
+#print axioms GLCFoundations.Spaces.Ray.Tiles.homotopy
+#print axioms GLCFoundations.Spaces.Ray.hom_transfer
+#print axioms GLCFoundations.Spaces.Ray.Tiles.transfer
+#print axioms GLCFoundations.Spaces.Ray.film
+#print axioms GLCFoundations.Spaces.Ray.read_film
+#print axioms GLCFoundations.Spaces.Ray.endpoint_film
+#print axioms GLCFoundations.Spaces.Ray.cutoff
+#print axioms GLCFoundations.Spaces.Ray.path_link
+#print axioms GLCFoundations.Spaces.Ray.earlier
+#print axioms GLCFoundations.Spaces.Ray.low
+#print axioms GLCFoundations.Spaces.Ray.high
+#print axioms GLCFoundations.Spaces.Ray.stepMap
+#print axioms GLCFoundations.Spaces.Ray.tile
+#print axioms GLCFoundations.Spaces.Ray.value
+#print axioms GLCFoundations.Spaces.Ray.difference
+#print axioms GLCFoundations.Spaces.Ray.first_end
+#print axioms GLCFoundations.Spaces.Ray.final_end
+#print axioms GLCFoundations.Spaces.Ray.entry
+#print axioms GLCFoundations.Spaces.Ray.sides
+#print axioms GLCFoundations.Spaces.Ray.erase
+#print axioms GLCFoundations.Spaces.Ray.plain
+#print axioms GLCFoundations.Spaces.Ray.strict_map
+#print axioms GLCFoundations.Spaces.Ray.seq
+#print axioms GLCFoundations.Spaces.Ray.patch
+#print axioms GLCFoundations.Spaces.Ray.augment
+#print axioms GLCFoundations.Spaces.Ray.full
+#print axioms GLCFoundations.Spaces.Ray.arrows
+#print axioms GLCFoundations.Spaces.Ray.front
+#print axioms GLCFoundations.Spaces.Ray.short
+#print axioms GLCFoundations.Spaces.Ray.adjacent
+#print axioms GLCFoundations.Spaces.Ray.track
+#print axioms GLCFoundations.Spaces.Ray.flat
+#print axioms GLCFoundations.Spaces.Ray.readings
+#print axioms GLCFoundations.Spaces.Ray.universal
+#print axioms GLCFoundations.Spaces.Ray.align
+#print axioms GLCFoundations.Spaces.Ray.node
+#print axioms GLCFoundations.Spaces.Ray.goal
+#print axioms GLCFoundations.Spaces.Ray.legAt
+#print axioms GLCFoundations.Spaces.Ray.advance
+#print axioms GLCFoundations.Spaces.Ray.old
+#print axioms GLCFoundations.Spaces.Ray.push_film
+#print axioms GLCFoundations.Spaces.Ray.read_old
+#print axioms GLCFoundations.Spaces.Ray.data_exists
+#print axioms GLCFoundations.Spaces.Ray.store
+#print axioms GLCFoundations.Spaces.Ray.object
+#print axioms GLCFoundations.Spaces.Ray.link
+#print axioms GLCFoundations.Spaces.Ray.project
+#print axioms GLCFoundations.Spaces.Ray.commute
+#print axioms GLCFoundations.Spaces.Ray.models
+#print axioms GLCFoundations.Spaces.Ray.cone
+#print axioms GLCFoundations.Spaces.Ray.forget
+#print axioms GLCFoundations.Spaces.Ray.kanCone
+#print axioms GLCFoundations.Spaces.Ray.ESeq
+#print axioms GLCFoundations.Spaces.Ray.DSeq
+#print axioms GLCFoundations.Spaces.Ray.east
+#print axioms GLCFoundations.Spaces.Ray.projection
+#print axioms GLCFoundations.Spaces.Ray.splitting
+#print axioms GLCFoundations.Spaces.Ray.joinSquares
+#print axioms GLCFoundations.Spaces.Ray.compare
+#print axioms GLCFoundations.Spaces.Ray.transfer
+#print axioms GLCFoundations.Spaces.Ray.film_injective
+#print axioms GLCFoundations.Spaces.Ray.constant_section
+#print axioms GLCFoundations.Spaces.Ray.Signed.display
+#print axioms GLCFoundations.Spaces.Ray.Signed.recover
+#print axioms GLCFoundations.Spaces.Ray.Signed.distinct
+#print axioms GLCFoundations.Spaces.Ray.Signed.nondegenerate
+#print axioms GLCFoundations.Spaces.Ray.model_edges
+#print axioms GLCFoundations.Spaces.Ray.both_initial
+#print axioms GLCFoundations.Spaces.Ray.identify_image
+#print axioms GLCFoundations.Spaces.Ray.source_image
+#print axioms GLCFoundations.Spaces.Ray.target_comparison
+#print axioms GLCFoundations.TailChart.Site
+#print axioms GLCFoundations.TailChart.ray
+#print axioms GLCFoundations.TailChart.level
+#print axioms GLCFoundations.TailChart.place
+#print axioms GLCFoundations.TailChart.up
+#print axioms GLCFoundations.TailChart.unique
+#print axioms GLCFoundations.TailChart.unbounded
+#print axioms GLCFoundations.TailChart.no_terminal
+#print axioms GLCFoundations.TailChart.stamp
+#print axioms GLCFoundations.TailChart.stage
+#print axioms GLCFoundations.TailChart.branches
+#print axioms GLCFoundations.TailChart.onShape
+#print axioms GLCFoundations.TailChart.stop
+#print axioms GLCFoundations.TailChart.end_unique
+#print axioms GLCFoundations.TailChart.slide
+#print axioms GLCFoundations.TailChart.still
+#print axioms GLCFoundations.TailChart.slide_id
+#print axioms GLCFoundations.TailChart.slide_comp
+#print axioms GLCFoundations.TailChart.shiftWord
+#print axioms GLCFoundations.TailChart.movie
+#print axioms GLCFoundations.TailChart.closure
+#print axioms GLCFoundations.TailChart.tail
+#print axioms GLCFoundations.TailChart.drop
+#print axioms GLCFoundations.TailChart.covers
+#print axioms GLCFoundations.TailChart.relative
+#print axioms GLCFoundations.TailChart.retract
+#print axioms GLCFoundations.TailChart.outgoing
+#print axioms GLCFoundations.TailChart.test
+#print axioms GLCFoundations.TailChart.mapped
+#print axioms GLCFoundations.TailChart.exists_extension
+#print axioms GLCFoundations.TailChart.of_extension
+#print axioms GLCFoundations.TailChart.preserves
+#print axioms GLCFoundations.TailChart.residual
+#print axioms GLCFoundations.TailChart.endpoint_zero
+#print axioms GLCFoundations.TailChart.offset
+#print axioms GLCFoundations.TailChart.offset_proj
+#print axioms GLCFoundations.TailChart.back_offset
+#print axioms GLCFoundations.TailChart.back_start
+#print axioms GLCFoundations.TailChart.offset_start
+#print axioms GLCFoundations.TailChart.transition
+#print axioms GLCFoundations.TailChart.square
+#print axioms GLCFoundations.TailChart.readback
+#print axioms GLCFoundations.TailChart.read_leg
+#print axioms GLCFoundations.TailChart.meet
+#print axioms GLCFoundations.TailChart.view
+#print axioms GLCFoundations.TailChart.capEdge
+#print axioms GLCFoundations.TailChart.Choice
+#print axioms GLCFoundations.TailChart.simultaneous
+#print axioms GLCFoundations.TailChart.cell
+#print axioms GLCFoundations.TailChart.point
+#print axioms GLCFoundations.TailChart.faces
+#print axioms GLCFoundations.TailChart.local_test
+#print axioms GLCFoundations.TailChart.identify
+#print axioms GLCFoundations.TailChart.connect
+#print axioms GLCFoundations.TailChart.assemble
+#print axioms GLCFoundations.TailChart.Rational.exampleD
+#print axioms GLCFoundations.TailChart.Rational.distinct
+#print axioms GLCFoundations.TailChart.Rational.regression
+#print axioms GLCFoundations.TailChart.Rational.decode
+#print axioms GLCFoundations.TailChart.Rational.exact_track
+#print axioms GLCFoundations.TailChart.Rational.separates
+#print axioms GLCFoundations.TailChart.resolved
+#print axioms GLCFoundations.ChartColimit.compose
+#print axioms GLCFoundations.ChartColimit.between
+#print axioms GLCFoundations.ChartColimit.test_edge
+#print axioms GLCFoundations.ChartColimit.pt
+#print axioms GLCFoundations.ChartColimit.pointCone
+#print axioms GLCFoundations.ChartColimit.point_read
+#print axioms GLCFoundations.ChartColimit.last_read
+#print axioms GLCFoundations.ChartColimit.point_faces
+#print axioms GLCFoundations.ChartColimit.triangle
+#print axioms GLCFoundations.ChartColimit.comparison
+#print axioms GLCFoundations.ChartColimit.Universal
+#print axioms GLCFoundations.ChartColimit.test
+#print axioms GLCFoundations.ChartColimit.criterion
+#print axioms GLCFoundations.ChartColimit.point_test
+#print axioms GLCFoundations.ChartColimit.post
+#print axioms GLCFoundations.ChartColimit.flip
+#print axioms GLCFoundations.ChartColimit.pre
+#print axioms GLCFoundations.ChartColimit.fold
+#print axioms GLCFoundations.ChartColimit.fold_front
+#print axioms GLCFoundations.ChartColimit.fold_tip
+#print axioms GLCFoundations.ChartColimit.fold_pair
+#print axioms GLCFoundations.ChartColimit.Normal
+#print axioms GLCFoundations.ChartColimit.base_flat
+#print axioms GLCFoundations.ChartColimit.terminal_colimit
+#print axioms GLCFoundations.ChartColimit.terminal_test
+#print axioms GLCFoundations.ChartColimit.word
+#print axioms GLCFoundations.ChartColimit.cap
+#print axioms GLCFoundations.ChartColimit.conjugate
+#print axioms GLCFoundations.ChartColimit.terminal_ext
+#print axioms GLCFoundations.ChartColimit.normal
+#print axioms GLCFoundations.ChartColimit.enter
+#print axioms GLCFoundations.ChartColimit.enter_iff
+#print axioms GLCFoundations.ChartColimit.mapped_iff
+#print axioms GLCFoundations.ChartColimit.leg_image
+#print axioms GLCFoundations.ChartColimit.Family
+#print axioms GLCFoundations.ChartColimit.Index
+#print axioms GLCFoundations.ChartColimit.top
+#print axioms GLCFoundations.ChartColimit.finalPoint
+#print axioms GLCFoundations.ChartColimit.filtered
+#print axioms GLCFoundations.ChartColimit.includeBase
+#print axioms GLCFoundations.ChartColimit.chart
+#print axioms GLCFoundations.ChartColimit.line
+#print axioms GLCFoundations.ChartColimit.parallel
+#print axioms GLCFoundations.ChartColimit.family_iff
+#print axioms GLCFoundations.ChartColimit.projection
+#print axioms GLCFoundations.ChartColimit.diagonal
+#print axioms GLCFoundations.ChartColimit.cancel
+#print axioms GLCFoundations.ChartColimit.model
+#print axioms GLCFoundations.ChartColimit.ordinary
+#print axioms GLCFoundations.ChartColimit.on_top
+#print axioms GLCFoundations.ChartColimit.on_line
+#print axioms GLCFoundations.ChartColimit.strict_map
+#print axioms GLCFoundations.ChartColimit.strictD
+#print axioms GLCFoundations.ChartColimit.tile
+#print axioms GLCFoundations.ChartColimit.extension
+#print axioms GLCFoundations.ChartColimit.cone
+#print axioms GLCFoundations.ChartColimit.leg
+#print axioms GLCFoundations.ChartColimit.recovered
+#print axioms GLCFoundations.ChartColimit.recover_tip
+#print axioms GLCFoundations.ChartColimit.recover_cell
+#print axioms GLCFoundations.ChartColimit.recover_node
+#print axioms GLCFoundations.ChartColimit.recover
+#print axioms GLCFoundations.ChartColimit.coincides
+#print axioms GLCFoundations.ChartColimit.recovers_base
+#print axioms GLCFoundations.ChartColimit.replacement
+#print axioms GLCFoundations.ChartColimit.strict_test
+#print axioms GLCFoundations.ChartColimit.chart_iff
+#print axioms GLCFoundations.ChartColimit.colimit_iff
+#print axioms GLCFoundations.ChartColimit.image
+#print axioms GLCFoundations.ChartColimit.field_iff
+#print axioms GLCFoundations.ChartColimit.mapped_colimit
+#print axioms GLCFoundations.ChartColimit.Example.rational
+#print axioms GLCFoundations.ChartColimit.Example.f
+#print axioms GLCFoundations.ChartColimit.Example.sequence
+#print axioms GLCFoundations.ChartColimit.Example.D
+#print axioms GLCFoundations.ChartColimit.Example.z
+#print axioms GLCFoundations.ChartColimit.Example.along
+#print axioms GLCFoundations.ChartColimit.Example.distinct
+#print axioms GLCFoundations.ChartColimit.Example.colimit
+#print axioms GLCFoundations.ChartColimit.Example.regression
+#print axioms GLCFoundations.ChartColimit.section_witness
+#print axioms GLCFoundations.ChartColimit.Signed.tip
+#print axioms GLCFoundations.ChartColimit.Signed.universal
+#print axioms GLCFoundations.ChartColimit.Signed.regression
+#print axioms GLCFoundations.ChartColimit.resolve_field
 #print axioms GLCFoundations.BranchRect.Input
 #print axioms GLCFoundations.BranchRect.Input.pull
 #print axioms GLCFoundations.BranchRect.Steps
@@ -28779,6 +29010,63 @@ example : ∃ p : BranchRect.Steps BranchRect.Sample.tiles,
       p.j 2 ≫ CategoryTheory.Limits.Cotrident.π p.fork := by
   obtain ⟨p⟩ := BranchRect.assemble BranchRect.Sample.tiles
   exact ⟨p,BranchRect.Sample.faithful BranchRect.Sample.separates rfl p,p.common 0 2⟩
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.ChartColimit in
+example :
+    IsColimitVertex (ChartColimit.Example.D ≫ Spaces.toSpaces ChartColimit.Example.rational)
+      (Spaces.applyCone (Spaces.toSpaces ChartColimit.Example.rational) ChartColimit.Example.z) :=
+  ChartColimit.Example.regression.2.2.1
+
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.ChartColimit in
+example : ∃ p : BranchRect.Steps BranchRect.Sample.tiles,
+    Function.Injective p.j ∧ IsColimitVertex (strictD p ≫ LinearPost.toKan ℚ)
+      (Spaces.applyCone (LinearPost.toKan ℚ) (cone p)) := by
+  obtain ⟨d,c,p,e,i,_,_,h⟩ := ChartColimit.Signed.regression
+  have q : ∀ t : BranchRect.Input (Fin 3) (LinearPost.nerve ℚ), t = BranchRect.Sample.tiles →
+      ∀ r : BranchRect.Steps t, Function.Injective r.j →
+        IsColimitVertex (strictD r ≫ LinearPost.toKan ℚ)
+          (Spaces.applyCone (LinearPost.toKan ℚ) (cone r)) →
+          ∃ p : BranchRect.Steps BranchRect.Sample.tiles,
+            Function.Injective p.j ∧ IsColimitVertex (strictD p ≫ LinearPost.toKan ℚ)
+              (Spaces.applyCone (LinearPost.toKan ℚ) (cone p)) := by
+    rintro _ rfl r u v
+    exact ⟨r,u,v⟩
+  exact q _ e p i h
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.TailChart in
+example :
+    ∃ z : ConeData Rational.exampleD 0, IsColimitVertex Rational.exampleD z ∧
+      IsColimitVertex (Rational.exampleD ≫ Spaces.toSpaces ChartColimit.Example.rational)
+        (Spaces.applyCone (Spaces.toSpaces ChartColimit.Example.rational) z) :=
+  Rational.regression.2.2.2
+
+open GLCFoundations.TailChart in
+example : Rational.decode 1 ≠ Rational.decode (-1) := Rational.separates
+
+open GLCFoundations GLCFoundations.TailChart in
+example (n : ℕ) :
+    (Rational.exampleD ≫ LinearPost.toModules ChartColimit.Example.rational).app _
+        (FilteredField.interval ((stage Bool n).map (ChartColimit.line false))) ≠
+    (Rational.exampleD ≫ LinearPost.toModules ChartColimit.Example.rational).app _
+        (FilteredField.interval ((stage Bool n).map (ChartColimit.line true))) :=
+  Rational.distinct n
+open scoped GLCFoundations.LinearPost in
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.Spaces.Ray in
+example : Spaces.Ray.Signed.display 1 ≠ Spaces.Ray.Signed.display (-1) :=
+  Spaces.Ray.Signed.distinct
+
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones in
+open scoped GLCFoundations.FieldStages.Weights in
+example (A : FieldStages.Weights.Ch ℚ)
+    (d : FieldStages.Weights.Telescope.naturals ⟶ FieldStages.Weights.ambient ℚ)
+    (h : PerfectNerve.Good A) :
+    IsColimitVertex (Spaces.Ray.seq (Spaces.Ray.models A d ⋙ Spaces.Ray.forget ℚ))
+      (Spaces.Ray.full (Spaces.Ray.kanCone A d)) := (Spaces.Ray.both_initial A d h).2
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -44340,6 +44628,234 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.Spaces.Ray.move",
+    "GLCFoundations.Spaces.Ray.Split",
+    "GLCFoundations.Spaces.Ray.Split.rid",
+    "GLCFoundations.Spaces.Ray.Split.motion",
+    "GLCFoundations.Spaces.Ray.Split.begin_motion",
+    "GLCFoundations.Spaces.Ray.Split.fixed_motion",
+    "GLCFoundations.Spaces.Ray.Split.change_legs",
+    "GLCFoundations.Spaces.Ray.Split.vary_fixed",
+    "GLCFoundations.Spaces.Ray.Split.equivalent",
+    "GLCFoundations.Spaces.Ray.Tiles",
+    "GLCFoundations.Spaces.Ray.Tiles.homotopy",
+    "GLCFoundations.Spaces.Ray.hom_transfer",
+    "GLCFoundations.Spaces.Ray.Tiles.transfer",
+    "GLCFoundations.Spaces.Ray.film",
+    "GLCFoundations.Spaces.Ray.read_film",
+    "GLCFoundations.Spaces.Ray.endpoint_film",
+    "GLCFoundations.Spaces.Ray.cutoff",
+    "GLCFoundations.Spaces.Ray.path_link",
+    "GLCFoundations.Spaces.Ray.earlier",
+    "GLCFoundations.Spaces.Ray.low",
+    "GLCFoundations.Spaces.Ray.high",
+    "GLCFoundations.Spaces.Ray.stepMap",
+    "GLCFoundations.Spaces.Ray.tile",
+    "GLCFoundations.Spaces.Ray.value",
+    "GLCFoundations.Spaces.Ray.difference",
+    "GLCFoundations.Spaces.Ray.first_end",
+    "GLCFoundations.Spaces.Ray.final_end",
+    "GLCFoundations.Spaces.Ray.entry",
+    "GLCFoundations.Spaces.Ray.sides",
+    "GLCFoundations.Spaces.Ray.erase",
+    "GLCFoundations.Spaces.Ray.plain",
+    "GLCFoundations.Spaces.Ray.strict_map",
+    "GLCFoundations.Spaces.Ray.seq",
+    "GLCFoundations.Spaces.Ray.patch",
+    "GLCFoundations.Spaces.Ray.augment",
+    "GLCFoundations.Spaces.Ray.full",
+    "GLCFoundations.Spaces.Ray.arrows",
+    "GLCFoundations.Spaces.Ray.front",
+    "GLCFoundations.Spaces.Ray.short",
+    "GLCFoundations.Spaces.Ray.adjacent",
+    "GLCFoundations.Spaces.Ray.track",
+    "GLCFoundations.Spaces.Ray.flat",
+    "GLCFoundations.Spaces.Ray.readings",
+    "GLCFoundations.Spaces.Ray.universal",
+    "GLCFoundations.Spaces.Ray.align",
+    "GLCFoundations.Spaces.Ray.node",
+    "GLCFoundations.Spaces.Ray.goal",
+    "GLCFoundations.Spaces.Ray.legAt",
+    "GLCFoundations.Spaces.Ray.advance",
+    "GLCFoundations.Spaces.Ray.old",
+    "GLCFoundations.Spaces.Ray.push_film",
+    "GLCFoundations.Spaces.Ray.read_old",
+    "GLCFoundations.Spaces.Ray.data_exists",
+    "GLCFoundations.Spaces.Ray.store",
+    "GLCFoundations.Spaces.Ray.object",
+    "GLCFoundations.Spaces.Ray.link",
+    "GLCFoundations.Spaces.Ray.project",
+    "GLCFoundations.Spaces.Ray.commute",
+    "GLCFoundations.Spaces.Ray.models",
+    "GLCFoundations.Spaces.Ray.cone",
+    "GLCFoundations.Spaces.Ray.forget",
+    "GLCFoundations.Spaces.Ray.kanCone",
+    "GLCFoundations.Spaces.Ray.ESeq",
+    "GLCFoundations.Spaces.Ray.DSeq",
+    "GLCFoundations.Spaces.Ray.east",
+    "GLCFoundations.Spaces.Ray.projection",
+    "GLCFoundations.Spaces.Ray.splitting",
+    "GLCFoundations.Spaces.Ray.joinSquares",
+    "GLCFoundations.Spaces.Ray.compare",
+    "GLCFoundations.Spaces.Ray.transfer",
+    "GLCFoundations.Spaces.Ray.film_injective",
+    "GLCFoundations.Spaces.Ray.constant_section",
+    "GLCFoundations.Spaces.Ray.Signed.display",
+    "GLCFoundations.Spaces.Ray.Signed.recover",
+    "GLCFoundations.Spaces.Ray.Signed.distinct",
+    "GLCFoundations.Spaces.Ray.Signed.nondegenerate",
+    "GLCFoundations.Spaces.Ray.model_edges",
+    "GLCFoundations.Spaces.Ray.both_initial",
+    "GLCFoundations.Spaces.Ray.identify_image",
+    "GLCFoundations.Spaces.Ray.source_image",
+    "GLCFoundations.Spaces.Ray.target_comparison",
+    "GLCFoundations.TailChart.Site",
+    "GLCFoundations.TailChart.ray",
+    "GLCFoundations.TailChart.level",
+    "GLCFoundations.TailChart.place",
+    "GLCFoundations.TailChart.up",
+    "GLCFoundations.TailChart.unique",
+    "GLCFoundations.TailChart.unbounded",
+    "GLCFoundations.TailChart.no_terminal",
+    "GLCFoundations.TailChart.stamp",
+    "GLCFoundations.TailChart.stage",
+    "GLCFoundations.TailChart.branches",
+    "GLCFoundations.TailChart.onShape",
+    "GLCFoundations.TailChart.stop",
+    "GLCFoundations.TailChart.end_unique",
+    "GLCFoundations.TailChart.slide",
+    "GLCFoundations.TailChart.still",
+    "GLCFoundations.TailChart.slide_id",
+    "GLCFoundations.TailChart.slide_comp",
+    "GLCFoundations.TailChart.shiftWord",
+    "GLCFoundations.TailChart.movie",
+    "GLCFoundations.TailChart.closure",
+    "GLCFoundations.TailChart.tail",
+    "GLCFoundations.TailChart.drop",
+    "GLCFoundations.TailChart.covers",
+    "GLCFoundations.TailChart.relative",
+    "GLCFoundations.TailChart.retract",
+    "GLCFoundations.TailChart.outgoing",
+    "GLCFoundations.TailChart.test",
+    "GLCFoundations.TailChart.mapped",
+    "GLCFoundations.TailChart.exists_extension",
+    "GLCFoundations.TailChart.of_extension",
+    "GLCFoundations.TailChart.preserves",
+    "GLCFoundations.TailChart.residual",
+    "GLCFoundations.TailChart.endpoint_zero",
+    "GLCFoundations.TailChart.offset",
+    "GLCFoundations.TailChart.offset_proj",
+    "GLCFoundations.TailChart.back_offset",
+    "GLCFoundations.TailChart.back_start",
+    "GLCFoundations.TailChart.offset_start",
+    "GLCFoundations.TailChart.transition",
+    "GLCFoundations.TailChart.square",
+    "GLCFoundations.TailChart.readback",
+    "GLCFoundations.TailChart.read_leg",
+    "GLCFoundations.TailChart.meet",
+    "GLCFoundations.TailChart.view",
+    "GLCFoundations.TailChart.capEdge",
+    "GLCFoundations.TailChart.Choice",
+    "GLCFoundations.TailChart.simultaneous",
+    "GLCFoundations.TailChart.cell",
+    "GLCFoundations.TailChart.point",
+    "GLCFoundations.TailChart.faces",
+    "GLCFoundations.TailChart.local_test",
+    "GLCFoundations.TailChart.identify",
+    "GLCFoundations.TailChart.connect",
+    "GLCFoundations.TailChart.assemble",
+    "GLCFoundations.TailChart.Rational.exampleD",
+    "GLCFoundations.TailChart.Rational.distinct",
+    "GLCFoundations.TailChart.Rational.regression",
+    "GLCFoundations.TailChart.Rational.decode",
+    "GLCFoundations.TailChart.Rational.exact_track",
+    "GLCFoundations.TailChart.Rational.separates",
+    "GLCFoundations.TailChart.resolved",
+    "GLCFoundations.ChartColimit.compose",
+    "GLCFoundations.ChartColimit.between",
+    "GLCFoundations.ChartColimit.test_edge",
+    "GLCFoundations.ChartColimit.pt",
+    "GLCFoundations.ChartColimit.pointCone",
+    "GLCFoundations.ChartColimit.point_read",
+    "GLCFoundations.ChartColimit.last_read",
+    "GLCFoundations.ChartColimit.point_faces",
+    "GLCFoundations.ChartColimit.triangle",
+    "GLCFoundations.ChartColimit.comparison",
+    "GLCFoundations.ChartColimit.Universal",
+    "GLCFoundations.ChartColimit.test",
+    "GLCFoundations.ChartColimit.criterion",
+    "GLCFoundations.ChartColimit.point_test",
+    "GLCFoundations.ChartColimit.post",
+    "GLCFoundations.ChartColimit.flip",
+    "GLCFoundations.ChartColimit.pre",
+    "GLCFoundations.ChartColimit.fold",
+    "GLCFoundations.ChartColimit.fold_front",
+    "GLCFoundations.ChartColimit.fold_tip",
+    "GLCFoundations.ChartColimit.fold_pair",
+    "GLCFoundations.ChartColimit.Normal",
+    "GLCFoundations.ChartColimit.base_flat",
+    "GLCFoundations.ChartColimit.terminal_colimit",
+    "GLCFoundations.ChartColimit.terminal_test",
+    "GLCFoundations.ChartColimit.word",
+    "GLCFoundations.ChartColimit.cap",
+    "GLCFoundations.ChartColimit.conjugate",
+    "GLCFoundations.ChartColimit.terminal_ext",
+    "GLCFoundations.ChartColimit.normal",
+    "GLCFoundations.ChartColimit.enter",
+    "GLCFoundations.ChartColimit.enter_iff",
+    "GLCFoundations.ChartColimit.mapped_iff",
+    "GLCFoundations.ChartColimit.leg_image",
+    "GLCFoundations.ChartColimit.Family",
+    "GLCFoundations.ChartColimit.Index",
+    "GLCFoundations.ChartColimit.top",
+    "GLCFoundations.ChartColimit.finalPoint",
+    "GLCFoundations.ChartColimit.filtered",
+    "GLCFoundations.ChartColimit.includeBase",
+    "GLCFoundations.ChartColimit.chart",
+    "GLCFoundations.ChartColimit.line",
+    "GLCFoundations.ChartColimit.parallel",
+    "GLCFoundations.ChartColimit.family_iff",
+    "GLCFoundations.ChartColimit.projection",
+    "GLCFoundations.ChartColimit.diagonal",
+    "GLCFoundations.ChartColimit.cancel",
+    "GLCFoundations.ChartColimit.model",
+    "GLCFoundations.ChartColimit.ordinary",
+    "GLCFoundations.ChartColimit.on_top",
+    "GLCFoundations.ChartColimit.on_line",
+    "GLCFoundations.ChartColimit.strict_map",
+    "GLCFoundations.ChartColimit.strictD",
+    "GLCFoundations.ChartColimit.tile",
+    "GLCFoundations.ChartColimit.extension",
+    "GLCFoundations.ChartColimit.cone",
+    "GLCFoundations.ChartColimit.leg",
+    "GLCFoundations.ChartColimit.recovered",
+    "GLCFoundations.ChartColimit.recover_tip",
+    "GLCFoundations.ChartColimit.recover_cell",
+    "GLCFoundations.ChartColimit.recover_node",
+    "GLCFoundations.ChartColimit.recover",
+    "GLCFoundations.ChartColimit.coincides",
+    "GLCFoundations.ChartColimit.recovers_base",
+    "GLCFoundations.ChartColimit.replacement",
+    "GLCFoundations.ChartColimit.strict_test",
+    "GLCFoundations.ChartColimit.chart_iff",
+    "GLCFoundations.ChartColimit.colimit_iff",
+    "GLCFoundations.ChartColimit.image",
+    "GLCFoundations.ChartColimit.field_iff",
+    "GLCFoundations.ChartColimit.mapped_colimit",
+    "GLCFoundations.ChartColimit.Example.rational",
+    "GLCFoundations.ChartColimit.Example.f",
+    "GLCFoundations.ChartColimit.Example.sequence",
+    "GLCFoundations.ChartColimit.Example.D",
+    "GLCFoundations.ChartColimit.Example.z",
+    "GLCFoundations.ChartColimit.Example.along",
+    "GLCFoundations.ChartColimit.Example.distinct",
+    "GLCFoundations.ChartColimit.Example.colimit",
+    "GLCFoundations.ChartColimit.Example.regression",
+    "GLCFoundations.ChartColimit.section_witness",
+    "GLCFoundations.ChartColimit.Signed.tip",
+    "GLCFoundations.ChartColimit.Signed.universal",
+    "GLCFoundations.ChartColimit.Signed.regression",
+    "GLCFoundations.ChartColimit.resolve_field",
     "GLCFoundations.BranchRect.Input",
     "GLCFoundations.BranchRect.Input.pull",
     "GLCFoundations.BranchRect.Steps",
