@@ -1639,9 +1639,50 @@ DG or geometric hypotheses of either part.
      retains the nonzero based loop while proving the ordinary Kan
      cocone initial.
 
-   The countable argument does not settle arbitrary filtered ordinary
-   categories or general filtered quasicategories. Stable Ind-completion
-   remains open.
+   **Arbitrary small filtered ordinary indices, coherent diagrams.**
+   Countability enters [Capped.exhaust](GLCCappedCountable.lean) through
+   its enumeration of all arrows. An exhaustion by internally capped
+   subcomplexes of a nerve already supplies a countable weakly cofinal
+   family of objects by taking their tips. The following results use the
+   directed set of all finite windows instead. Let g be any simplicial map
+   from the lifted nerve of a small filtered ordinary category J into the
+   field-complex nerve. No strict lift of g or bound on the number of
+   arrows is required.
+
+   * [Wide.field_iff](GLCWideCriterion.lean) characterizes initiality of
+     a given full coherent **field-complex** cocone. It is equivalent to
+     its actual legs inducing ordinary colimit cocones on cohomology
+     in every integer degree. The arrows of the latter diagrams read the
+     actual [edges and triangles](GLCWideLeg.lean) of g.
+   * The proof [detects](GLCWideDetect.lean) maps into a split target on
+     the legs and [realizes](GLCWideRealize.lean) compatible classes by
+     coherent cocones. [Averaging](GLCWideGlue.lean) triangles with fixed
+     first and long edges preserves a specified homotopy class. This
+     permits independent choices of cones on windows. Applying the
+     construction to linear maps out of a single degree proves the
+     [module universal property](GLCWideClasses.lean). For the converse,
+     the comparison from an initial cocone is a quasi-isomorphism.
+   * For perfect A, [Wide.mapping_colimit](GLCWideMapping.lean) proves
+     the ordinary colimit comparison for normalized homology of the
+     actual mapping modules in every nonnegative degree. It includes
+     finite-stage representatives and eventual equality. The comparison
+     is natural in the source. [Wide.lift_loop and Wide.meet_loop](GLCWideBased.lean)
+     use genuine simplicial squares with both vertical sides zero.
+     [Wide.same_loop](GLCWideCriterion.lean) witnesses eventual equality
+     along one arrow for two loops at the same stage. The existence of
+     a square descends, with no promise of descending a specified square.
+   * [Rational regressions](GLCWideTest.lean) show that every countable
+     sequence of finite subsums of a sum of copies of the rational
+     three-space indexed by sets of naturals misses a based loop up to
+     based homotopy. A second example pulls back the signed grid along
+     projection from its product with this index. Both tracks survive
+     mapping from the rational line and have identical boundary.
+
+   The outstanding Kan-space statement is initiality of the mapped
+   cocone against every coherent target for unrestricted J. Neither
+   classwise comparison nor the square calculation gives this extension
+   against arbitrary target tracks. General filtered quasicategories
+   and stable Ind-completion remain open.
 
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate

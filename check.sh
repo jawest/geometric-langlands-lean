@@ -129,6 +129,7 @@ import GLCFilteredTest
 import GLCWindowTest
 import GLCSpaceBridgeTest
 import GLCCappedTest
+import GLCWideTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16139,6 +16140,89 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.FilteredField.Wide.objAt
+#print axioms GLCFoundations.FilteredField.Wide.stage
+#print axioms GLCFoundations.FilteredField.Wide.tip
+#print axioms GLCFoundations.FilteredField.Wide.arrow_exists
+#print axioms GLCFoundations.FilteredField.Wide.along
+#print axioms GLCFoundations.FilteredField.Wide.leg_exists
+#print axioms GLCFoundations.FilteredField.Wide.inc
+#print axioms GLCFoundations.FilteredField.Wide.unit
+#print axioms GLCFoundations.FilteredField.Wide.pair
+#print axioms GLCFoundations.FilteredField.Wide.relation
+#print axioms GLCFoundations.FilteredField.Wide.post
+#print axioms GLCFoundations.FilteredField.Wide.readPost
+#print axioms GLCFoundations.FilteredField.Wide.detect
+#print axioms GLCFoundations.FilteredField.Wide.average
+#print axioms GLCFoundations.FilteredField.Wide.Family
+#print axioms GLCFoundations.FilteredField.Wide.Family.pick
+#print axioms GLCFoundations.FilteredField.Wide.Family.cell
+#print axioms GLCFoundations.FilteredField.Wide.Family.at_mem
+#print axioms GLCFoundations.FilteredField.Wide.Family.first
+#print axioms GLCFoundations.FilteredField.Wide.Family.last
+#print axioms GLCFoundations.FilteredField.Wide.Family.batch
+#print axioms GLCFoundations.FilteredField.Wide.Family.glue
+#print axioms GLCFoundations.FilteredField.Wide.named
+#print axioms GLCFoundations.FilteredField.Wide.Compatible
+#print axioms GLCFoundations.FilteredField.Wide.partialCone
+#print axioms GLCFoundations.FilteredField.Wide.realize
+#print axioms GLCFoundations.FilteredField.Wide.factor
+#print axioms GLCFoundations.FilteredField.Wide.coeff
+#print axioms GLCFoundations.FilteredField.Wide.invariant
+#print axioms GLCFoundations.FilteredField.Wide.pre
+#print axioms GLCFoundations.FilteredField.Wide.target
+#print axioms GLCFoundations.FilteredField.Wide.put
+#print axioms GLCFoundations.FilteredField.Wide.get_coeff
+#print axioms GLCFoundations.FilteredField.Wide.get_self
+#print axioms GLCFoundations.FilteredField.Wide.put_naturality
+#print axioms GLCFoundations.FilteredField.Wide.values
+#print axioms GLCFoundations.FilteredField.Wide.result
+#print axioms GLCFoundations.FilteredField.Wide.exists_desc
+#print axioms GLCFoundations.FilteredField.Wide.unique
+#print axioms GLCFoundations.FilteredField.Wide.classes
+#print axioms GLCFoundations.FilteredField.Wide.respects
+#print axioms GLCFoundations.FilteredField.Wide.system
+#print axioms GLCFoundations.FilteredField.Wide.cone
+#print axioms GLCFoundations.FilteredField.Wide.represent
+#print axioms GLCFoundations.FilteredField.Wide.meet
+#print axioms GLCFoundations.FilteredField.Wide.tuple_lift
+#print axioms GLCFoundations.FilteredField.Wide.tuple_meet
+#print axioms GLCFoundations.FilteredField.Wide.mapping_lift
+#print axioms GLCFoundations.FilteredField.Wide.mapping_meet
+#print axioms GLCFoundations.FilteredField.Wide.mapping_colimit
+#print axioms GLCFoundations.FilteredField.Wide.comparison
+#print axioms GLCFoundations.FilteredField.Wide.on_leg
+#print axioms GLCFoundations.FilteredField.Wide.square
+#print axioms GLCFoundations.FilteredField.Wide.loops
+#print axioms GLCFoundations.FilteredField.Wide.send
+#print axioms GLCFoundations.FilteredField.Wide.leg_in_spaces
+#print axioms GLCFoundations.FilteredField.Wide.transition_in_spaces
+#print axioms GLCFoundations.FilteredField.Wide.send_value
+#print axioms GLCFoundations.FilteredField.Wide.action
+#print axioms GLCFoundations.FilteredField.Wide.lift_loop
+#print axioms GLCFoundations.FilteredField.Wide.meet_loop
+#print axioms GLCFoundations.FilteredField.Wide.field_iff
+#print axioms GLCFoundations.FilteredField.Wide.sourceMap
+#print axioms GLCFoundations.FilteredField.Wide.natural
+#print axioms GLCFoundations.FilteredField.Wide.same_loop
+#print axioms GLCFoundations.FilteredField.Wide.lift_vertex
+#print axioms GLCFoundations.FilteredField.Wide.Rational.Index
+#print axioms GLCFoundations.FilteredField.Wide.Rational.family
+#print axioms GLCFoundations.FilteredField.Wide.Rational.total
+#print axioms GLCFoundations.FilteredField.Wide.Rational.x
+#print axioms GLCFoundations.FilteredField.Wide.Rational.putAt
+#print axioms GLCFoundations.FilteredField.Wide.Rational.project
+#print axioms GLCFoundations.FilteredField.Wide.Rational.leg_read
+#print axioms GLCFoundations.FilteredField.Wide.Rational.project_leg
+#print axioms GLCFoundations.FilteredField.Wide.Rational.nz
+#print axioms GLCFoundations.FilteredField.Wide.Rational.omitted
+#print axioms GLCFoundations.FilteredField.Wide.Rational.Big
+#print axioms GLCFoundations.FilteredField.Wide.Rational.forgetLabel
+#print axioms GLCFoundations.FilteredField.Wide.Rational.insertLabel
+#print axioms GLCFoundations.FilteredField.Wide.Rational.coherent
+#print axioms GLCFoundations.FilteredField.Wide.Rational.mapped
+#print axioms GLCFoundations.FilteredField.Wide.Rational.flag
+#print axioms GLCFoundations.FilteredField.Wide.Rational.tracks
 #print axioms GLCFoundations.FilteredField.Capped.round
 #print axioms GLCFoundations.FilteredField.Capped.split
 #print axioms GLCFoundations.FilteredField.Capped.reach_image
@@ -26875,6 +26959,16 @@ example : IsColimitVertex Capped.Grid.image
   letI := Capped.Grid.arrows
   exact Capped.filtered _ (FieldStages.Weights.Telescope.Compact.Example.line_good 0)
     Capped.Grid.regression.2.2.choose_spec.1
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FilteredField.Wide in
+example {J : Type} [SmallCategory J] [IsFiltered J]
+    {g : FilteredField.shape J ⟶ FieldStages.Weights.ambient ℚ}
+    {w : ConeData g 0} (h : ∀ n, Nonempty (Limits.IsColimit (result w n)))
+    (n : ℕ) :
+    Nonempty (Limits.IsColimit (GLCFoundations.FilteredField.Wide.cone w n
+      FiberCone.Cospan.line)) :=
+  ⟨mapping_colimit ((field_iff w).mpr h) n
+    (FieldStages.Weights.Telescope.Compact.Example.line_good 0)⟩
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42233,6 +42327,89 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.FilteredField.Wide.objAt",
+    "GLCFoundations.FilteredField.Wide.stage",
+    "GLCFoundations.FilteredField.Wide.tip",
+    "GLCFoundations.FilteredField.Wide.arrow_exists",
+    "GLCFoundations.FilteredField.Wide.along",
+    "GLCFoundations.FilteredField.Wide.leg_exists",
+    "GLCFoundations.FilteredField.Wide.inc",
+    "GLCFoundations.FilteredField.Wide.unit",
+    "GLCFoundations.FilteredField.Wide.pair",
+    "GLCFoundations.FilteredField.Wide.relation",
+    "GLCFoundations.FilteredField.Wide.post",
+    "GLCFoundations.FilteredField.Wide.readPost",
+    "GLCFoundations.FilteredField.Wide.detect",
+    "GLCFoundations.FilteredField.Wide.average",
+    "GLCFoundations.FilteredField.Wide.Family",
+    "GLCFoundations.FilteredField.Wide.Family.pick",
+    "GLCFoundations.FilteredField.Wide.Family.cell",
+    "GLCFoundations.FilteredField.Wide.Family.at_mem",
+    "GLCFoundations.FilteredField.Wide.Family.first",
+    "GLCFoundations.FilteredField.Wide.Family.last",
+    "GLCFoundations.FilteredField.Wide.Family.batch",
+    "GLCFoundations.FilteredField.Wide.Family.glue",
+    "GLCFoundations.FilteredField.Wide.named",
+    "GLCFoundations.FilteredField.Wide.Compatible",
+    "GLCFoundations.FilteredField.Wide.partialCone",
+    "GLCFoundations.FilteredField.Wide.realize",
+    "GLCFoundations.FilteredField.Wide.factor",
+    "GLCFoundations.FilteredField.Wide.coeff",
+    "GLCFoundations.FilteredField.Wide.invariant",
+    "GLCFoundations.FilteredField.Wide.pre",
+    "GLCFoundations.FilteredField.Wide.target",
+    "GLCFoundations.FilteredField.Wide.put",
+    "GLCFoundations.FilteredField.Wide.get_coeff",
+    "GLCFoundations.FilteredField.Wide.get_self",
+    "GLCFoundations.FilteredField.Wide.put_naturality",
+    "GLCFoundations.FilteredField.Wide.values",
+    "GLCFoundations.FilteredField.Wide.result",
+    "GLCFoundations.FilteredField.Wide.exists_desc",
+    "GLCFoundations.FilteredField.Wide.unique",
+    "GLCFoundations.FilteredField.Wide.classes",
+    "GLCFoundations.FilteredField.Wide.respects",
+    "GLCFoundations.FilteredField.Wide.system",
+    "GLCFoundations.FilteredField.Wide.cone",
+    "GLCFoundations.FilteredField.Wide.represent",
+    "GLCFoundations.FilteredField.Wide.meet",
+    "GLCFoundations.FilteredField.Wide.tuple_lift",
+    "GLCFoundations.FilteredField.Wide.tuple_meet",
+    "GLCFoundations.FilteredField.Wide.mapping_lift",
+    "GLCFoundations.FilteredField.Wide.mapping_meet",
+    "GLCFoundations.FilteredField.Wide.mapping_colimit",
+    "GLCFoundations.FilteredField.Wide.comparison",
+    "GLCFoundations.FilteredField.Wide.on_leg",
+    "GLCFoundations.FilteredField.Wide.square",
+    "GLCFoundations.FilteredField.Wide.loops",
+    "GLCFoundations.FilteredField.Wide.send",
+    "GLCFoundations.FilteredField.Wide.leg_in_spaces",
+    "GLCFoundations.FilteredField.Wide.transition_in_spaces",
+    "GLCFoundations.FilteredField.Wide.send_value",
+    "GLCFoundations.FilteredField.Wide.action",
+    "GLCFoundations.FilteredField.Wide.lift_loop",
+    "GLCFoundations.FilteredField.Wide.meet_loop",
+    "GLCFoundations.FilteredField.Wide.field_iff",
+    "GLCFoundations.FilteredField.Wide.sourceMap",
+    "GLCFoundations.FilteredField.Wide.natural",
+    "GLCFoundations.FilteredField.Wide.same_loop",
+    "GLCFoundations.FilteredField.Wide.lift_vertex",
+    "GLCFoundations.FilteredField.Wide.Rational.Index",
+    "GLCFoundations.FilteredField.Wide.Rational.family",
+    "GLCFoundations.FilteredField.Wide.Rational.total",
+    "GLCFoundations.FilteredField.Wide.Rational.x",
+    "GLCFoundations.FilteredField.Wide.Rational.putAt",
+    "GLCFoundations.FilteredField.Wide.Rational.project",
+    "GLCFoundations.FilteredField.Wide.Rational.leg_read",
+    "GLCFoundations.FilteredField.Wide.Rational.project_leg",
+    "GLCFoundations.FilteredField.Wide.Rational.nz",
+    "GLCFoundations.FilteredField.Wide.Rational.omitted",
+    "GLCFoundations.FilteredField.Wide.Rational.Big",
+    "GLCFoundations.FilteredField.Wide.Rational.forgetLabel",
+    "GLCFoundations.FilteredField.Wide.Rational.insertLabel",
+    "GLCFoundations.FilteredField.Wide.Rational.coherent",
+    "GLCFoundations.FilteredField.Wide.Rational.mapped",
+    "GLCFoundations.FilteredField.Wide.Rational.flag",
+    "GLCFoundations.FilteredField.Wide.Rational.tracks",
     "GLCFoundations.FilteredField.Capped.round",
     "GLCFoundations.FilteredField.Capped.split",
     "GLCFoundations.FilteredField.Capped.reach_image",
