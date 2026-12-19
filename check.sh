@@ -1143,6 +1143,81 @@ set_option warningAsError true
 #print axioms GLCAffineQCoh.descent
 #print axioms GLCAffineQCoh.comparison
 #print axioms GLCAffineQCoh.read_write
+#print axioms GLCAffineBundle.Charts
+#print axioms GLCAffineBundle.finite_presentation
+#print axioms GLCAffineBundle.charts_iff
+#print axioms GLCAffineBundle.Framed
+#print axioms GLCAffineBundle.LocallyFree
+#print axioms GLCAffineBundle.local_congr
+#print axioms GLCAffineBundle.freeCoordinates
+#print axioms GLCAffineBundle.framed_iff
+#print axioms GLCAffineBundle.restrictIso
+#print axioms GLCAffineBundle.local_iff
+#print axioms GLCAffineBundle.imagePull
+#print axioms GLCAffineBundle.onImage
+#print axioms GLCAffineBundle.chartPresentation
+#print axioms GLCAffineBundle.qc_of_local
+#print axioms GLCAffineBundle.cut
+#print axioms GLCAffineBundle.projective
+#print axioms GLCAffineBundle.bundle
+#print axioms GLCAffineBundle.matching
+#print axioms GLCAffineBundle.affineBundles
+#print axioms GLCAffineBundle.pull_iff
+#print axioms GLCAffineBundle.matching_iff
+#print axioms GLCAffineBundle.descentBundles
+#print axioms GLCAffineBundle.bundlePullback
+#print axioms GLCAffineBundle.ofLocal
+#print axioms GLCAffineBundle.ofMatching
+#print axioms GLCAffineBundle.rank
+#print axioms GLCAffineBundle.rank_pull
+#print axioms GLCAffineBundle.rank_forward
+#print axioms GLCAffineBundle.constant_rank
+#print axioms GLCAffineBundle.rank_congr
+#print axioms GLCAffineBundle.moduleRank
+#print axioms GLCAffineBundle.baseRank
+#print axioms GLCAffineBundle.coverRank
+#print axioms GLCAffineBundle.affineRank
+#print axioms GLCAffineBundle.descentRank
+#print axioms GLCAffineLine.coordinates
+#print axioms GLCAffineLine.scale
+#print axioms GLCAffineLine.square_iff
+#print axioms GLCAffineLine.Gauge
+#print axioms GLCAffineLine.gaugeGroupoid
+#print axioms GLCAffineLine.Framed
+#print axioms GLCAffineLine.framedGroupoid
+#print axioms GLCAffineLine.realize
+#print axioms GLCAffineLine.fullyFaithful
+#print axioms GLCAffineLine.read
+#print axioms GLCAffineLine.read_transition
+#print axioms GLCAffineLine.frameArrow
+#print axioms GLCAffineLine.equivalence
+#print axioms GLCAffineLine.splitOn
+#print axioms GLCAffineLine.admitsFrame
+#print axioms GLCAffineLine.forgetEquivalence
+#print axioms GLCAffineLine.lines
+#print axioms GLCAffineLine.product_reframe
+#print axioms GLCAffineLine.glued
+#print axioms GLCAffineLine.invariantIso
+#print axioms GLCAffineLine.tensorGlue
+#print axioms GLCAffineLine.sections
+#print axioms GLCAffineLine.tensorSections
+#print axioms GLCAffineLine.tensorSections_apply
+#print axioms GLCAffinePicard.sheafMap
+#print axioms GLCAffinePicard.gamma
+#print axioms GLCAffinePicard.sections_map
+#print axioms GLCAffinePicard.pullback
+#print axioms GLCAffinePicard.neutral
+#print axioms GLCAffinePicard.monoidal
+#print axioms GLCAffinePicard.symmetric
+#print axioms GLCAffinePicard.dual
+#print axioms GLCAffinePicard.cancel
+#print axioms GLCAffinePicard.comparison
+#print axioms GLCAffinePicard.strong
+#print axioms GLCAffinePicard.braided
+#print axioms GLCAffinePicard.tensor_comparison
+#print axioms GLCAffinePicard.evaluation
+#print axioms GLCAffinePicard.evaluation_tmul
+#print axioms GLCAffinePicard.dualSections
 #print axioms GLCAffineTripleOverlap.ring₁₂
 #print axioms GLCAffineTripleOverlap.ring₁₃
 #print axioms GLCAffineTripleOverlap.ring₂₃
@@ -25787,6 +25862,189 @@ example :
 end
 end AffineCokernelSmoke
 
+namespace AffineBundleSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineTildeFunctor GLCAffinePullbackNatural GLCAffineOverlapScheme GLCSchemeModulePullback
+open GLCAffineBundle
+noncomputable section
+set_option warningAsError true
+set_option maxHeartbeats 750000
+set_option synthInstance.maxHeartbeats 250000
+set_option maxRecDepth 650
+set_option quotPrecheck false
+
+-- The summand cut out by (1,0) on a disconnected affine. It is
+-- nonzero and annihilated by (0,1), so no single free frame exists.
+local notation "A₀" => ℚ × ℚ
+local notation "B₀" => (A₀) × (A₀)
+private def summand : Submodule (A₀) (A₀) where
+  carrier := {x | x.2 = 0}
+  add_mem' := by intro x y hx hy; exact (congrArg₂ (· + ·) hx hy).trans (add_zero _)
+  zero_mem' := rfl
+  smul_mem' := by intro a x hx; exact (congrArg (a.2 * ·) hx).trans (mul_zero _)
+
+private def proj : (A₀) →ₗ[A₀] summand where
+  toFun x := ⟨(x.1,0),rfl⟩
+  map_add' _ _ := Subtype.ext (Prod.ext rfl (add_zero _).symm)
+  map_smul' a _ := Subtype.ext (Prod.ext rfl (mul_zero a.2).symm)
+
+private theorem split : proj.comp summand.subtype = LinearMap.id :=
+  LinearMap.ext fun x => Subtype.ext (Prod.ext rfl (show x.val.2 = 0 from x.property).symm)
+
+private abbrev M := ModuleCat.of (A₀) summand
+private theorem fp : projective (A₀) M :=
+  ⟨Module.Finite.of_surjective proj (fun x => ⟨x.val,LinearMap.congr_fun split x⟩),
+   Module.Projective.of_split summand.subtype proj split⟩
+
+private instance nonzero : Nontrivial M :=
+  ⟨proj 1, 0, fun h => one_ne_zero (congrArg (fun x : summand => x.val.1) h)⟩
+
+private theorem ann (x : M) : ((0,1) : A₀) • x = 0 :=
+  Subtype.ext (Prod.ext (zero_mul _) ((one_mul _).trans x.property))
+
+private theorem localFrame : LocallyFree (tilde M) :=
+  (local_iff M (Iso.refl _)).mpr fp
+
+example : ¬ Framed (tilde M) := by
+  intro h
+  obtain ⟨_, hf⟩ := (framed_iff M (Iso.refl _)).mp h
+  have e : ((0,1) : A₀) = 0 :=
+    eq_of_smul_eq_smul (α := M) fun x => (ann x).trans (zero_smul _ x).symm
+  exact one_ne_zero (congrArg Prod.snd e)
+
+private abbrev D₀ := ofLocal (A₀) (tilde M) localFrame
+private abbrev upstairs :=
+  (GLCAffineQCoh.forgetDatum (A₀) (B₀)).obj
+    ((descentBundles (A₀) (B₀)).functor.obj D₀).obj
+
+example : LocallyFree upstairs :=
+  ((descentBundles (A₀) (B₀)).functor.obj D₀).property
+
+-- Even after the faithfully flat diagonal extension the descended
+-- datum has no global frame: the annihilator is still nonzero.
+example : ¬ Framed upstairs := by
+  let v : tilde ((tensorFunctor (A₀) (B₀)).obj M) ≅ upstairs :=
+    ((pullToTensorNatIso (R := A₀) (S := B₀)).app M).symm ≪≫
+      (bundlePullback (A₀) (B₀)).app D₀
+  intro h
+  haveI : Module.Free (B₀) ((B₀) ⊗[A₀] M) := ((framed_iff _ v).mp h).2
+  have e : algebraMap (A₀) (B₀) (0,1) = 0 := by
+    apply eq_of_smul_eq_smul (α := (B₀) ⊗[A₀] M)
+    intro x
+    rw [zero_smul]
+    induction x using TensorProduct.induction_on with
+    | zero => exact smul_zero _
+    | tmul b y =>
+      rw [IsScalarTower.algebraMap_smul, ← TensorProduct.tmul_smul, ann, tmul_zero]
+    | add x y hx hy => rw [smul_add, hx, hy, add_zero]
+  exact one_ne_zero (congrArg (fun z : B₀ => z.1.2) e)
+
+-- Check that a fixed rank forward functor agrees with unrestricted descent.
+example (M : (baseRank (A₀) 1).FullSubcategory) :
+    ((descentRank (A₀) (B₀) 1).functor.obj M).obj =
+    (descentBundles (A₀) (B₀)).functor.obj M.obj := rfl
+
+end
+end AffineBundleSmoke
+
+namespace AffineLineSmoke
+open CategoryTheory AlgebraicGeometry ModuleCat TensorProduct
+open GLCAffineLine GLCAffineOverlapScheme GLCSchemeModulePullback
+open GLCRankOneUnitCocycle GLCRankOneGauge GLCRankOneTensor
+noncomputable section
+set_option warningAsError true
+set_option maxHeartbeats 750000
+set_option synthInstance.maxHeartbeats 250000
+set_option maxRecDepth 650
+set_option quotPrecheck false
+
+local notation "S" => ℚ × ℚ
+local notation "C" => (S) ⊗[ℚ] (S)
+
+private def w : (S)ˣ :=
+  ⟨(2,5), (1/2,1/5), by ext <;> norm_num, by ext <;> norm_num⟩
+
+private def split : Cocycle ℚ (S) :=
+  ⟨1, map_one _, by
+    have e := coboundary_cocycle ℚ (S) 1
+    rw [coboundary_one] at e
+    exact e⟩
+
+private abbrev moved := reframe ℚ (S) split w
+
+private def point : (C) →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) (AlgHom.snd ℚ ℚ ℚ)
+    (fun _ _ => mul_comm _ _)
+
+private theorem value : point (moved.coeff : C) = 5 / 2 := by
+  rw [moved, reframe_coeff, show (split.coeff : C) = 1 from rfl, mul_one,
+    point, Algebra.TensorProduct.lift_tmul]
+  norm_num [w]
+
+-- Read the asymmetric coefficient back from the actual geometric triangle.
+example : point (((coordinates ℚ (S)).symm (coordinates ℚ (S) moved)).coeff : C) = 5 / 2 := by
+  rw [Equiv.symm_apply_apply, value]
+
+local notation "L" => pull (first ℚ (S))
+local notation "R" => pull (second ℚ (S))
+local notation "t[" U "]" => (coordinates ℚ (S) U).val
+
+example : (L).map (scale (S) w).hom ≫ (t[moved]).hom =
+    (t[split]).hom ≫ (R).map (scale (S) w).hom :=
+  (square_iff ℚ (S) split moved w).mpr rfl
+
+-- Reversing the factors replaces 5/2 by 2/5 and breaks the square.
+example : (L).map (scale (S) w⁻¹).hom ≫ (t[moved]).hom ≠
+    (t[split]).hom ≫ (R).map (scale (S) w⁻¹).hom := by
+  intro h
+  have e := (square_iff ℚ (S) split moved w⁻¹).mp h
+  have q : point ((reframe ℚ (S) split w⁻¹).coeff : C) = 5 / 2 := by rw [e, value]
+  rw [reframe_coeff, inv_inv, show (split.coeff : C) = 1 from rfl,
+    mul_one, point, Algebra.TensorProduct.lift_tmul] at q
+  norm_num [w] at q
+
+-- In the two frames the section (2,5) tensors with itself to (4,25).
+private def m : GLCAmitsurCoaction.invariants ℚ (S) (S) (datum ℚ (S) moved) :=
+  ⟨w.val, by
+    change (datum ℚ (S) moved).rho w.val = (1 : S) ⊗ₜ[ℚ] w.val
+    rw [datum_rho, moved, reframe_coeff, show (split.coeff : C) = 1 from rfl,
+      mul_one, Algebra.TensorProduct.tmul_mul_tmul, Units.mul_inv, one_mul]⟩
+
+private abbrev x := (sections ℚ (S) moved).symm m
+
+example : (sections ℚ (S) (product ℚ (S) moved moved)
+    (tensorSections ℚ (S) moved moved (x ⊗ₜ[ℚ] x))).val = ((4,25) : S) := by
+  rw [tensorSections_apply, x, LinearEquiv.apply_symm_apply]
+  change ((2,5) : S) * (2,5) = _
+  ext <;> norm_num
+
+section Picard
+open GLCAffinePicard CategoryTheory.MonoidalCategory
+private abbrev D : Gauge ℚ (S) := ⟨moved⟩
+
+-- Both tensor parenthesizations give (5/2)^3 at the mixed point.
+-- The associator acts by the identity gauge.
+example : point (((D ⊗ D) ⊗ D).u.coeff : C) = 125 / 8 ∧
+    point ((D ⊗ (D ⊗ D)).u.coeff : C) = 125 / 8 ∧ (α_ D D D).hom.val = 1 := by
+  change point (((moved.coeff : C) * (moved.coeff : C)) * (moved.coeff : C)) = _ ∧
+    point ((moved.coeff : C) * ((moved.coeff : C) * (moved.coeff : C))) = _ ∧ (1 : (S)ˣ) = 1
+  simp only [map_mul, value]
+  norm_num
+
+-- Scalar extension of evaluation is the product in the two cover frames.
+example (a : (gamma ℚ (S)).obj D) (b : (gamma ℚ (S)).obj (dual ℚ (S) D)) :
+    algebraMap ℚ (S) (evaluation ℚ (S) D (a ⊗ₜ[ℚ] b)) =
+      (sections ℚ (S) D.u a).val * (sections ℚ (S) (dual ℚ (S) D).u b).val :=
+  evaluation_tmul ℚ (S) D a b
+
+end Picard
+
+
+end
+end AffineLineSmoke
+
+
+
 section AmitsurAlgebraSmoke
 set_option synthInstance.maxHeartbeats 100000
 set_option maxHeartbeats 500000
@@ -32597,6 +32855,81 @@ expected = {
     "GLCAffineQCoh.descent",
     "GLCAffineQCoh.comparison",
     "GLCAffineQCoh.read_write",
+    "GLCAffineBundle.Charts",
+    "GLCAffineBundle.finite_presentation",
+    "GLCAffineBundle.charts_iff",
+    "GLCAffineBundle.Framed",
+    "GLCAffineBundle.LocallyFree",
+    "GLCAffineBundle.local_congr",
+    "GLCAffineBundle.freeCoordinates",
+    "GLCAffineBundle.framed_iff",
+    "GLCAffineBundle.restrictIso",
+    "GLCAffineBundle.local_iff",
+    "GLCAffineBundle.imagePull",
+    "GLCAffineBundle.onImage",
+    "GLCAffineBundle.chartPresentation",
+    "GLCAffineBundle.qc_of_local",
+    "GLCAffineBundle.cut",
+    "GLCAffineBundle.projective",
+    "GLCAffineBundle.bundle",
+    "GLCAffineBundle.matching",
+    "GLCAffineBundle.affineBundles",
+    "GLCAffineBundle.pull_iff",
+    "GLCAffineBundle.matching_iff",
+    "GLCAffineBundle.descentBundles",
+    "GLCAffineBundle.bundlePullback",
+    "GLCAffineBundle.ofLocal",
+    "GLCAffineBundle.ofMatching",
+    "GLCAffineBundle.rank",
+    "GLCAffineBundle.rank_pull",
+    "GLCAffineBundle.rank_forward",
+    "GLCAffineBundle.constant_rank",
+    "GLCAffineBundle.rank_congr",
+    "GLCAffineBundle.moduleRank",
+    "GLCAffineBundle.baseRank",
+    "GLCAffineBundle.coverRank",
+    "GLCAffineBundle.affineRank",
+    "GLCAffineBundle.descentRank",
+    "GLCAffineLine.coordinates",
+    "GLCAffineLine.scale",
+    "GLCAffineLine.square_iff",
+    "GLCAffineLine.Gauge",
+    "GLCAffineLine.gaugeGroupoid",
+    "GLCAffineLine.Framed",
+    "GLCAffineLine.framedGroupoid",
+    "GLCAffineLine.realize",
+    "GLCAffineLine.fullyFaithful",
+    "GLCAffineLine.read",
+    "GLCAffineLine.read_transition",
+    "GLCAffineLine.frameArrow",
+    "GLCAffineLine.equivalence",
+    "GLCAffineLine.splitOn",
+    "GLCAffineLine.admitsFrame",
+    "GLCAffineLine.forgetEquivalence",
+    "GLCAffineLine.lines",
+    "GLCAffineLine.product_reframe",
+    "GLCAffineLine.glued",
+    "GLCAffineLine.invariantIso",
+    "GLCAffineLine.tensorGlue",
+    "GLCAffineLine.sections",
+    "GLCAffineLine.tensorSections",
+    "GLCAffineLine.tensorSections_apply",
+    "GLCAffinePicard.sheafMap",
+    "GLCAffinePicard.gamma",
+    "GLCAffinePicard.sections_map",
+    "GLCAffinePicard.pullback",
+    "GLCAffinePicard.neutral",
+    "GLCAffinePicard.monoidal",
+    "GLCAffinePicard.symmetric",
+    "GLCAffinePicard.dual",
+    "GLCAffinePicard.cancel",
+    "GLCAffinePicard.comparison",
+    "GLCAffinePicard.strong",
+    "GLCAffinePicard.braided",
+    "GLCAffinePicard.tensor_comparison",
+    "GLCAffinePicard.evaluation",
+    "GLCAffinePicard.evaluation_tmul",
+    "GLCAffinePicard.dualSections",
     "GLCAffineTripleOverlap.ring₁₂",
     "GLCAffineTripleOverlap.ring₁₃",
     "GLCAffineTripleOverlap.ring₂₃",

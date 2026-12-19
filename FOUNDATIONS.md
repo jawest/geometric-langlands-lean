@@ -4964,6 +4964,37 @@ No dependency or toolchain upgrade is required for the former.
    preserves the transition exactly. The quotient by 2 remains nonsplit
    as a morphism of descent data over the diagonal map ℤ → ℤ × ℤ.
    This calculation is confined to ordinary affine descent.
+   [Affine vector bundles](GLCAffineCechIntrinsic.lean) uses actual
+   pullbacks to principal opens and finite coproducts of the structure
+   sheaf. Frames on this basis imply Mathlib quasi-coherence by the
+   slice comparison. Both `ofLocal` and `ofMatching` infer that predicate.
+   Localizing the relations of a finite free cover gives finite
+   presentation without Noetherian hypotheses. The free locus then
+   identifies the condition with finite projectivity. The equivalences
+   `GLCAffineBundle.affineBundles` and `descentBundles` retain all maps
+   and restrict further at every fixed rank. Rank is computed on the
+   localized global sections and agrees over primes lying above one
+   another by the residue-field comparison. The nonzero summand cut out
+   by (1,0) over ℚ × ℚ has no global free frame, even after the diagonal
+   faithfully flat extension to two copies of this ring.
+   [Framed affine lines](GLCAffineCechIntrinsic.lean) identifies actual
+   first-to-second pullback isomorphisms satisfying the triangle with
+   normalized units in B ⊗[A] B. A gauge w may change the chosen frame.
+   It multiplies the coefficient by w⁻¹ ⊗ w. The groupoid equivalence
+   `GLCAffineLine.lines` uses faithful flatness to descend to exactly
+   those bundles admitting a free line frame over the specified cover.
+   The tensor comparison uses the associated sheaf of the module tensor
+   product and computes multiplication on the actual global sections.
+   [Picard coherence](GLCAffineCechIntrinsic.lean) gives the gauge
+   groupoid its symmetric tensor and equips `GLCAffinePicard.gamma`
+   with Mathlib's strong braided structure. The functor takes global
+   sections of these descended sheaves. It uses the invariant
+   presentations to descend arrows and checks the original gauge
+   after pullback. Its tensorator is exactly `tensorSections`.
+   Inverting the coefficient gives a tensor inverse whose sections
+   are the linear dual, with evaluation computed by multiplication
+   upstairs. The cover remains fixed. No assertion is made that every
+   line bundle splits on it.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
    the two actual projection pullbacks by transporting the existing
    linear transition. On fractions it applies that map to the numerator.
