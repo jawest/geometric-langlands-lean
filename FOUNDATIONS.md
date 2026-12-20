@@ -5846,3 +5846,7 @@ strict diagram of field complexes and every source with bounded
 finite-dimensional cohomology. The input indexing category is ordinary
 and small in the field universe. The arbitrary homotopy-coherent
 diagram case remains open.
+
+### Naturality of Laurent augmentation Tor in the coefficient module
+
+`GLCSpectralCoeffMaps` computes the actual Mathlib first-slot morphisms in degrees one and zero under the existing kernel and cokernel isomorphisms. The proof uses the chosen second-slot resolution and the naturality of the right unitor, not a new balanced-Tor assumption. For the rational Jordan module with z acting as 1+epsilon, the inclusion of the trivial coefficient into the odd line is nonzero on Tor1 and zero on Tor0; the projection to the trivial coefficient has the opposite behavior. This is a first-slot morphism comparison, not a general derived base-change or exact-sequence connecting-map theorem.

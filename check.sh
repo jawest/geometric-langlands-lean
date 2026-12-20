@@ -238,6 +238,7 @@ import GLCSpectralLaurentAction
 import GLCSpectralConormalAction
 import GLCSpectralSplitConormal
 import GLCSpectralLaurentCoeff
+import GLCSpectralCoeffMaps
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -19978,6 +19979,49 @@ set_option warningAsError true
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_delta
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_apply
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_control
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.difference_natural
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.mapComplex
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.mapSc
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.map_middle
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_map
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scOne
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scOne_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scOne_boundary
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.dataOne
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.localKernelMap
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.local_homology_map
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.homology_sc_natural
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernelCompare
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernelCompare_read
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernel_compare_natural
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_one_read
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_one_natural
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.map_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scZero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scZero_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scZero_boundary
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.dataZero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.localCokernelMap
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.local_homology_map_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.homology_sc_zero_natural
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernelCompare
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernelCompare_read
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_compare_natural
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_zero_read
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_zero_natural
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordan_fst_T
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordan_fst
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordanIn
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordanOut
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.trivial_delta
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordanOut_in
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordanIn_difference
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.difference_jordanOut
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernel_jordanIn_ne_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernel_jordanOut_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_jordanIn_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_jordanOut_ne_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordan_tor_control
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -32550,6 +32594,23 @@ example :
   norm_num at a
 end
 end LaurentConormalActionSmoke
+
+namespace LaurentCoeffMapsSmoke
+open CategoryTheory GLCSpectral.LaurentUnit.Derived.Coeff.Maps
+attribute [local instance 5] GLCSpectral.LaurentUnit.residue
+attribute [local instance high] Semiring.toModule
+noncomputable section
+example :
+    ((Tor (ModuleCat.{0} (LaurentPolynomial ℚ)) 1).map (jordanIn ℚ)).app
+      (ModuleCat.of (LaurentPolynomial ℚ) ℚ) ≠ 0 ∧
+    ((Tor (ModuleCat.{0} (LaurentPolynomial ℚ)) 1).map (jordanOut ℚ)).app
+      (ModuleCat.of (LaurentPolynomial ℚ) ℚ) = 0 ∧
+    ((Tor (ModuleCat.{0} (LaurentPolynomial ℚ)) 0).map (jordanIn ℚ)).app
+      (ModuleCat.of (LaurentPolynomial ℚ) ℚ) = 0 ∧
+    ((Tor (ModuleCat.{0} (LaurentPolynomial ℚ)) 0).map (jordanOut ℚ)).app
+      (ModuleCat.of (LaurentPolynomial ℚ) ℚ) ≠ 0 := jordan_tor_control
+end
+end LaurentCoeffMapsSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -32600,6 +32661,49 @@ expected = {
     "GLCSpectral.LaurentUnit.Derived.Coeff.jordan_delta",
     "GLCSpectral.LaurentUnit.Derived.Coeff.jordan_apply",
     "GLCSpectral.LaurentUnit.Derived.Coeff.jordan_control",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.difference_natural",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.mapComplex",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.mapSc",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.map_middle",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_map",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scOne",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scOne_zero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scOne_boundary",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.dataOne",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.localKernelMap",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.local_homology_map",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.homology_sc_natural",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernelCompare",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernelCompare_read",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernel_compare_natural",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_one_read",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_one_natural",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.map_zero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scZero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scZero_zero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.scZero_boundary",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.dataZero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.localCokernelMap",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.local_homology_map_zero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.homology_sc_zero_natural",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernelCompare",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernelCompare_read",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_compare_natural",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_zero_read",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.tor_zero_natural",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordan_fst_T",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordan_fst",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordanIn",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordanOut",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.trivial_delta",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordanOut_in",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordanIn_difference",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.difference_jordanOut",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernel_jordanIn_ne_zero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.kernel_jordanOut_zero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_jordanIn_zero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_jordanOut_ne_zero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordan_tor_control",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
