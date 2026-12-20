@@ -235,6 +235,7 @@ import GLCSpectralKoszulTest
 import GLCSpectralLaurentUnit
 import GLCSpectralLaurentTor
 import GLCSpectralLaurentAction
+import GLCSpectralLaurentProfile
 import GLCSpectralShiftAlias
 import GLCSpectralWeightCharacter
 import GLCSpectralWeightDerivedSupport
@@ -8523,6 +8524,20 @@ set_option warningAsError true
 #print axioms GLCSpectral.LaurentUnit.Derived.Change.symbol_action
 #print axioms GLCSpectral.LaurentUnit.Derived.Change.nonzero
 #print axioms GLCSpectral.LaurentUnit.Derived.Change.signed
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.torZero
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.torHigher
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.composeLift
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.compose_components
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.on_classes
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.compose_action
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.change_comp
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.change_id
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.square_class
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.inverse_class
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.inverse_twice
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.mixed
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.characteristic_two
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.mixed_constant
 #print axioms GLCSpectral.Koszul.unitScalars
 #print axioms GLCSpectral.Koszul.freeScalars
 #print axioms GLCSpectral.Koszul.unitTower
@@ -21958,6 +21973,41 @@ example :
 end
 end LaurentActionSmoke
 
+namespace LaurentProfileSmoke
+open CategoryTheory CategoryTheory.Limits GLCSpectral.LaurentUnit GLCSpectral.LaurentUnit.Derived.Change
+noncomputable section
+set_option synthInstance.maxHeartbeats 130000
+set_option maxHeartbeats 750000
+local notation "A" => LaurentPolynomial ℚ
+attribute [local instance 5] GLCSpectral.LaurentUnit.residue
+attribute [local instance high] Semiring.toModule
+
+example (n : ℕ) :
+    Nonempty (((Tor (ModuleCat.{0} A) 0).obj (ModuleCat.of A ℚ)).obj (ModuleCat.of A ℚ) ≅ ModuleCat.of A ℚ) ∧
+    Nonempty (TorLine ℚ ≅ ModuleCat.of A ℚ) ∧
+    IsZero (((Tor (ModuleCat.{0} A) (n+2)).obj (ModuleCat.of A ℚ)).obj (ModuleCat.of A ℚ)) :=
+  ⟨⟨torZero ℚ⟩, ⟨Derived.torOne ℚ⟩, torHigher ℚ n⟩
+
+example : (composeLift ℚ (square ℚ) (inverse ℚ)).factor 0 ≠
+    ((inverse ℚ).factor * (square ℚ).factor) 0 := by
+  rw [(mixed_constant ℚ).1, (mixed_constant ℚ).2]
+  norm_num
+
+example :
+    let f := composeLift ℚ (square ℚ) (inverse ℚ)
+    (Derived.torOne ℚ).hom (changeTor ℚ f.sub f.preserves (cls ℚ 1)) = (-2 : ℚ) := by
+  dsimp only
+  rw [compose_action, (mixed ℚ).2, coordinate]
+
+example :
+    changeTor (ZMod 2) (square (ZMod 2)).sub (square (ZMod 2)).preserves = 0 ∧
+    changeTor (ZMod 2) (inverse (ZMod 2)).sub (inverse (ZMod 2)).preserves = 𝟙 (TorLine (ZMod 2)) ∧
+    cls (ZMod 2) 1 ≠ 0 :=
+  ⟨(characteristic_two _).1, (characteristic_two _).2, nonzero _⟩
+
+end
+end LaurentProfileSmoke
+
 namespace SpectralSumSmoke
 open GLCSpectral
 noncomputable section
@@ -33621,6 +33671,20 @@ expected = {
     "GLCSpectral.LaurentUnit.Derived.Change.symbol_action",
     "GLCSpectral.LaurentUnit.Derived.Change.nonzero",
     "GLCSpectral.LaurentUnit.Derived.Change.signed",
+    "GLCSpectral.LaurentUnit.Derived.Change.torZero",
+    "GLCSpectral.LaurentUnit.Derived.Change.torHigher",
+    "GLCSpectral.LaurentUnit.Derived.Change.composeLift",
+    "GLCSpectral.LaurentUnit.Derived.Change.compose_components",
+    "GLCSpectral.LaurentUnit.Derived.Change.on_classes",
+    "GLCSpectral.LaurentUnit.Derived.Change.compose_action",
+    "GLCSpectral.LaurentUnit.Derived.Change.change_comp",
+    "GLCSpectral.LaurentUnit.Derived.Change.change_id",
+    "GLCSpectral.LaurentUnit.Derived.Change.square_class",
+    "GLCSpectral.LaurentUnit.Derived.Change.inverse_class",
+    "GLCSpectral.LaurentUnit.Derived.Change.inverse_twice",
+    "GLCSpectral.LaurentUnit.Derived.Change.mixed",
+    "GLCSpectral.LaurentUnit.Derived.Change.characteristic_two",
+    "GLCSpectral.LaurentUnit.Derived.Change.mixed_constant",
     "GLCSpectral.Koszul.unitScalars",
     "GLCSpectral.Koszul.freeScalars",
     "GLCSpectral.Koszul.unitTower",

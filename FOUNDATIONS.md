@@ -5285,6 +5285,16 @@ No dependency or toolchain upgrade is required for the former.
    This comparison is specific to degree one and this augmented ring.
    It makes no assertion about multiplication on a derived algebra.
 
+   The [degree profile and composition law](GLCSpectralLaurentProfile.lean)
+   complete this calculation for k over A at z = 1. Mathlib’s module Tor
+   is isomorphic to k in degrees zero and one and vanishes above one.
+   On Tor₁, applying F and then H uses the lift coefficient
+   H.factor · H.sub(F.factor). The resulting comparison maps preserve
+   identity and composition. Squaring followed by inversion acts by −2.
+   In characteristic two squaring acts by zero and inversion acts by
+   the identity on the nonzero Tor₁ line. These are additive comparisons
+   for this Laurent augmentation only.
+
    The [K-projectivity test](GLCSpectralProjective.lean) lifts cycles
    recursively on this basis. Signed Hom from the resolution into any
    acyclic target with the exterior action is acyclic. The [countable
