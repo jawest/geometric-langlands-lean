@@ -232,6 +232,7 @@ import GLCSpectralReplacement
 import GLCSpectralPeriodLocalization
 import GLCSpectralCellLocalization
 import GLCSpectralKoszulTest
+import GLCSpectralLaurentUnit
 import GLCSpectralShiftAlias
 import GLCSpectralWeightCharacter
 import GLCSpectralWeightDerivedSupport
@@ -8425,6 +8426,49 @@ set_option warningAsError true
 #print axioms GLCSpectral.Koszul.variable_tensor
 #print axioms GLCSpectral.Koszul.period_times_inverse
 #print axioms GLCSpectral.Koszul.contrast
+#print axioms GLCSpectral.LaurentUnit.atOne
+#print axioms GLCSpectral.LaurentUnit.atOne_T
+#print axioms GLCSpectral.LaurentUnit.atOne_C
+#print axioms GLCSpectral.LaurentUnit.boundary
+#print axioms GLCSpectral.LaurentUnit.regular
+#print axioms GLCSpectral.LaurentUnit.exact_unit
+#print axioms GLCSpectral.LaurentUnit.d
+#print axioms GLCSpectral.LaurentUnit.d_apply
+#print axioms GLCSpectral.LaurentUnit.d_terms
+#print axioms GLCSpectral.LaurentUnit.d_squared
+#print axioms GLCSpectral.LaurentUnit.specialize
+#print axioms GLCSpectral.LaurentUnit.compare
+#print axioms GLCSpectral.LaurentUnit.tensor_formula
+#print axioms GLCSpectral.LaurentUnit.tensor_even
+#print axioms GLCSpectral.LaurentUnit.tensor_gen
+#print axioms GLCSpectral.LaurentUnit.back
+#print axioms GLCSpectral.LaurentUnit.decompose
+#print axioms GLCSpectral.LaurentUnit.back_even
+#print axioms GLCSpectral.LaurentUnit.exterior
+#print axioms GLCSpectral.LaurentUnit.leibniz
+#print axioms GLCSpectral.LaurentUnit.liftOdd
+#print axioms GLCSpectral.LaurentUnit.chain
+#print axioms GLCSpectral.LaurentUnit.square
+#print axioms GLCSpectral.LaurentUnit.inverse
+#print axioms GLCSpectral.LaurentUnit.liftOdd_fst
+#print axioms GLCSpectral.LaurentUnit.liftOdd_snd
+#print axioms GLCSpectral.LaurentUnit.substitute
+#print axioms GLCSpectral.LaurentUnit.baseChange_mul_zero
+#print axioms GLCSpectral.LaurentUnit.residue
+#print axioms GLCSpectral.LaurentUnit.resolution
+#print axioms GLCSpectral.LaurentUnit.arrow_zero
+#print axioms GLCSpectral.LaurentUnit.zero_after_tensor
+#print axioms GLCSpectral.LaurentUnit.odd
+#print axioms GLCSpectral.LaurentUnit.generator
+#print axioms GLCSpectral.LaurentUnit.carried
+#print axioms GLCSpectral.LaurentUnit.pure
+#print axioms GLCSpectral.LaurentUnit.induced
+#print axioms GLCSpectral.LaurentUnit.graded
+#print axioms GLCSpectral.LaurentUnit.intertwines
+#print axioms GLCSpectral.LaurentUnit.substitutions
+#print axioms GLCSpectral.LaurentUnit.multiplier
+#print axioms GLCSpectral.LaurentUnit.signs
+#print axioms GLCSpectral.LaurentUnit.lifted_signs
 #print axioms GLCSpectral.Koszul.unitScalars
 #print axioms GLCSpectral.Koszul.freeScalars
 #print axioms GLCSpectral.Koszul.unitTower
@@ -21754,6 +21798,42 @@ example : generator ℚ ≠ 0 ∧ product ℚ (generator ℚ) (generator ℚ) �
 end
 end SpectralSmoke
 
+namespace LaurentUnitSmoke
+open GLCSpectral.LaurentUnit DualNumber LaurentPolynomial
+open scoped TensorProduct
+noncomputable section
+set_option synthInstance.maxHeartbeats 130000
+set_option maxHeartbeats 600000
+local notation "B" => LaurentPolynomial ℚ
+attribute [local instance 5] GLCSpectral.LaurentUnit.residue
+attribute [local instance high] Semiring.toModule
+
+example : Function.Exact (boundary ℚ) (Algebra.linearMap B ℚ) ∧
+    Function.Injective (boundary ℚ) ∧ Function.Surjective (Algebra.linearMap B ℚ) :=
+  ⟨(resolution ℚ).2.2.1, regular ℚ, (resolution ℚ).2.2.2⟩
+
+example : LinearMap.baseChange ℚ (boundary ℚ) = 0 := arrow_zero ℚ
+
+example : LinearMap.baseChange ℚ (GLCSpectral.LaurentUnit.d ℚ) = 0 :=
+  zero_after_tensor ℚ
+
+example : odd ℚ ≠ 0 ∧ odd ℚ * odd ℚ = 0 ∧ exterior ℚ B (odd ℚ) ∈ GLCSpectral.part ℚ (-1) :=
+  ⟨(generator ℚ).2.2.1, (generator ℚ).2.2.2, (generator ℚ).2.1⟩
+
+example : exterior ℚ B (1 ⊗ₜ[B] liftOdd (square ℚ).sub (square ℚ).factor ε) = (2 : ℚ) • (ε : ℚ[ε]) ∧
+    exterior ℚ B (1 ⊗ₜ[B] liftOdd (inverse ℚ).sub (inverse ℚ).factor ε) = -(ε : ℚ[ε]) :=
+  lifted_signs ℚ
+
+example : (carried ℚ (square ℚ) ε).snd = 2 ∧ (carried ℚ (inverse ℚ) ε).snd = -1 ∧
+    carried ℚ (square ℚ) ε ≠ carried ℚ (inverse ℚ) ε := by
+  rw [(signs ℚ).1, (signs ℚ).2]
+  refine ⟨by norm_num, by norm_num, fun h => ?_⟩
+  have e := congrArg TrivSqZeroExt.snd h
+  norm_num at e
+
+end
+end LaurentUnitSmoke
+
 namespace SpectralSumSmoke
 open GLCSpectral
 noncomputable section
@@ -33322,6 +33402,49 @@ expected = {
     "GLCSpectral.Koszul.variable_tensor",
     "GLCSpectral.Koszul.period_times_inverse",
     "GLCSpectral.Koszul.contrast",
+    "GLCSpectral.LaurentUnit.atOne",
+    "GLCSpectral.LaurentUnit.atOne_T",
+    "GLCSpectral.LaurentUnit.atOne_C",
+    "GLCSpectral.LaurentUnit.boundary",
+    "GLCSpectral.LaurentUnit.regular",
+    "GLCSpectral.LaurentUnit.exact_unit",
+    "GLCSpectral.LaurentUnit.d",
+    "GLCSpectral.LaurentUnit.d_apply",
+    "GLCSpectral.LaurentUnit.d_terms",
+    "GLCSpectral.LaurentUnit.d_squared",
+    "GLCSpectral.LaurentUnit.specialize",
+    "GLCSpectral.LaurentUnit.compare",
+    "GLCSpectral.LaurentUnit.tensor_formula",
+    "GLCSpectral.LaurentUnit.tensor_even",
+    "GLCSpectral.LaurentUnit.tensor_gen",
+    "GLCSpectral.LaurentUnit.back",
+    "GLCSpectral.LaurentUnit.decompose",
+    "GLCSpectral.LaurentUnit.back_even",
+    "GLCSpectral.LaurentUnit.exterior",
+    "GLCSpectral.LaurentUnit.leibniz",
+    "GLCSpectral.LaurentUnit.liftOdd",
+    "GLCSpectral.LaurentUnit.chain",
+    "GLCSpectral.LaurentUnit.square",
+    "GLCSpectral.LaurentUnit.inverse",
+    "GLCSpectral.LaurentUnit.liftOdd_fst",
+    "GLCSpectral.LaurentUnit.liftOdd_snd",
+    "GLCSpectral.LaurentUnit.substitute",
+    "GLCSpectral.LaurentUnit.baseChange_mul_zero",
+    "GLCSpectral.LaurentUnit.residue",
+    "GLCSpectral.LaurentUnit.resolution",
+    "GLCSpectral.LaurentUnit.arrow_zero",
+    "GLCSpectral.LaurentUnit.zero_after_tensor",
+    "GLCSpectral.LaurentUnit.odd",
+    "GLCSpectral.LaurentUnit.generator",
+    "GLCSpectral.LaurentUnit.carried",
+    "GLCSpectral.LaurentUnit.pure",
+    "GLCSpectral.LaurentUnit.induced",
+    "GLCSpectral.LaurentUnit.graded",
+    "GLCSpectral.LaurentUnit.intertwines",
+    "GLCSpectral.LaurentUnit.substitutions",
+    "GLCSpectral.LaurentUnit.multiplier",
+    "GLCSpectral.LaurentUnit.signs",
+    "GLCSpectral.LaurentUnit.lifted_signs",
     "GLCSpectral.Koszul.unitScalars",
     "GLCSpectral.Koszul.freeScalars",
     "GLCSpectral.Koszul.unitTower",

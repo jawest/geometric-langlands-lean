@@ -5247,6 +5247,19 @@ No dependency or toolchain upgrade is required for the former.
    four. These calculations hold over any field. They give no
    identification with a stack of local systems or its sheaf cohomology.
 
+   At the unit of the one-dimensional torus, the [Laurent
+   calculation](GLCSpectralLaurentUnit.lean) resolves evaluation at 1
+   over A = k[z,z⁻¹] by the two free terms A → A in degrees −1 and 0,
+   with differential multiplication by z−1. Tensoring this resolution
+   over A with k gives zero differential. Its tensor algebra comparison
+   sends the odd basis element to the same nonzero ε above. The chain
+   lifts of z ↦ z² and z ↦ z⁻¹ have factors z+1 and −z⁻¹, so act by 2
+   and −1 on ε, respectively. This computes a free-resolution model
+   of k ⊗ᴸ_A k. The hemisphere description in [BZSV, Remark 13.4.1,
+   p. 285](https://math.jhu.edu/~sakellar/BZSVpaperV2.pdf#page=285)
+   motivates the unit self-intersection. Neither a Betti stack nor a
+   comparison with the based signed Čech complex is constructed here.
+
    The [K-projectivity test](GLCSpectralProjective.lean) lifts cycles
    recursively on this basis. Signed Hom from the resolution into any
    acyclic target with the exterior action is acyclic. The [countable
