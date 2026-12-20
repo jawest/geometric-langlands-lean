@@ -5315,6 +5315,11 @@ No dependency or toolchain upgrade is required for the former.
    generator to the actual augmentation-ideal class, then to the nonzero
    logarithmic differential at the unit. This is not a global comparison.
 
+   The [conormal action comparison](GLCSpectralConormalAction.lean) intertwines
+   the degree-one Tor action with Mathlib’s ideal-quotient map for every
+   coefficient-preserving lift and every class. The coordinates for squaring
+   and inversion are +2 and −1. This asserts no higher-dimensional comparison.
+
    The [K-projectivity test](GLCSpectralProjective.lean) lifts cycles
    recursively on this basis. Signed Hom from the resolution into any
    acyclic target with the exterior action is acyclic. The [countable

@@ -235,6 +235,7 @@ import GLCSpectralKoszulTest
 import GLCSpectralLaurentUnit
 import GLCSpectralLaurentTor
 import GLCSpectralLaurentAction
+import GLCSpectralConormalAction
 import GLCSpectralSplitConormal
 import GLCSpectralLaurentCoeff
 import GLCSpectralLaurentProfile
@@ -19993,6 +19994,13 @@ set_option warningAsError true
 #print axioms GLCSpectral.LaurentUnit.Conormal.fromTor_generator
 #print axioms GLCSpectral.LaurentUnit.Conormal.tor_log
 #print axioms GLCSpectral.LaurentUnit.Conormal.log_nonzero
+#print axioms GLCSpectral.LaurentUnit.Conormal.preserves_ideal
+#print axioms GLCSpectral.LaurentUnit.Conormal.conormalMap
+#print axioms GLCSpectral.LaurentUnit.Conormal.maps_equation
+#print axioms GLCSpectral.LaurentUnit.Conormal.maps_coordinate
+#print axioms GLCSpectral.LaurentUnit.Conormal.natural
+#print axioms GLCSpectral.LaurentUnit.Conormal.squareAlg
+#print axioms GLCSpectral.LaurentUnit.Conormal.signed_coordinates
 
 section MooreSmoke
 open GLCFoundations GLCFoundations.Moore Simplicial
@@ -32528,6 +32536,20 @@ example :
   log_nonzero ℚ
 end
 end LaurentConormalSmoke
+
+namespace LaurentConormalActionSmoke
+open LaurentPolynomial
+open GLCSpectral.LaurentUnit GLCSpectral.LaurentUnit.Conormal
+noncomputable section
+example :
+    conormalMap ℚ (square ℚ) (squareAlg ℚ) rfl ≠
+      conormalMap ℚ (inverse ℚ) invert.toAlgHom rfl := by
+  intro h
+  have a := (signed_coordinates ℚ).1
+  rw [h, (signed_coordinates ℚ).2] at a
+  norm_num at a
+end
+end LaurentConormalActionSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -32542,6 +32564,13 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCSpectral.LaurentUnit.Conormal.preserves_ideal",
+    "GLCSpectral.LaurentUnit.Conormal.conormalMap",
+    "GLCSpectral.LaurentUnit.Conormal.maps_equation",
+    "GLCSpectral.LaurentUnit.Conormal.maps_coordinate",
+    "GLCSpectral.LaurentUnit.Conormal.natural",
+    "GLCSpectral.LaurentUnit.Conormal.squareAlg",
+    "GLCSpectral.LaurentUnit.Conormal.signed_coordinates",
     "GLCSpectral.SplitConormal.surj",
     "GLCSpectral.SplitConormal.injective",
     "GLCSpectral.SplitConormal.surjective",
