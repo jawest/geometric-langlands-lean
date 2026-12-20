@@ -692,6 +692,10 @@ import GLCProjectiveRigidLineHorizontal
 import GLCProjectiveRigidLineConstants
 import GLCProjectiveRigidLineClassify
 import GLCProjectiveRigidLineExample
+import GLCProjectiveCoefficient
+import GLCProjectiveOrigin
+import GLCProjectiveOriginChange
+import GLCProjectiveOriginGalois
 import GLCProjectiveCubicGauge
 import GLCProjectiveCubicSpace
 import GLCProjectiveCubicOperator
@@ -1305,6 +1309,136 @@ set_option warningAsError true
 #print axioms GLCProjectiveGlobal.plain
 #print axioms GLCProjectiveGlobal.connection_iff
 #print axioms GLCProjectiveGlobal.horizontal_trivial
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.polynomial_pushout
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.affine_square
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.laurent
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.laurent_C
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.laurent_X
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.laurent_inverse
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.commute
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.chart_coeff
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.coefficients
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.chart_coefficients
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.common_coefficients
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.over_base
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.punctured_preimage
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.preimage
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.chart_cartesian
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.base_change
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.split
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.split_first
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.split_second
+#print axioms GLC1.ProjectiveLine.Cartier.FieldChange.endomorphism
+#print axioms GLCProjectiveGlobal.Origin.Bundle
+#print axioms GLCProjectiveGlobal.Origin.Arrow
+#print axioms GLCProjectiveGlobal.Origin.bundleCategory
+#print axioms GLCProjectiveGlobal.Origin.forgetLine
+#print axioms GLCProjectiveGlobal.Origin.trivial
+#print axioms GLCProjectiveGlobal.Origin.atZero
+#print axioms GLCProjectiveGlobal.Origin.evaluate
+#print axioms GLCProjectiveGlobal.Origin.evaluate_chart
+#print axioms GLCProjectiveGlobal.Origin.evaluate_constant
+#print axioms GLCProjectiveGlobal.Origin.constant_evaluate
+#print axioms GLCProjectiveGlobal.Origin.constants
+#print axioms GLCProjectiveGlobal.Origin.unitFiber
+#print axioms GLCProjectiveGlobal.Origin.scalar_eval
+#print axioms GLCProjectiveGlobal.Origin.arrow_ext
+#print axioms GLCProjectiveGlobal.Origin.free_bijective
+#print axioms GLCProjectiveGlobal.Origin.complete
+#print axioms GLCProjectiveGlobal.Origin.tensor_map
+#print axioms GLCProjectiveGlobal.Origin.fiber
+#print axioms GLCProjectiveGlobal.Origin.fiber_bijective
+#print axioms GLCProjectiveGlobal.Origin.fiber_rank
+#print axioms GLCProjectiveGlobal.Origin.oneDim
+#print axioms GLCProjectiveGlobal.Origin.fiberLine
+#print axioms GLCProjectiveGlobal.Origin.fiber_isEquivalence
+#print axioms GLCProjectiveGlobal.Origin.equivalence
+#print axioms GLCProjectiveGlobal.Origin.groupoid
+#print axioms GLCProjectiveGlobal.Origin.fullyFaithful
+#print axioms GLCProjectiveGlobal.Origin.autUnits
+#print axioms GLCProjectiveGlobal.Origin.aut_eval
+#print axioms GLCProjectiveGlobal.Origin.aut_chart
+#print axioms GLCProjectiveGlobal.Origin.value
+#print axioms GLCProjectiveGlobal.Origin.value_bijective
+#print axioms GLCProjectiveGlobal.Origin.value_map
+#print axioms GLCProjectiveGlobal.Origin.tensor_unique_at_origin
+#print axioms GLCProjectiveGlobal.Origin.tensorFiber
+#print axioms GLCProjectiveGlobal.Origin.tensor_value
+#print axioms GLCProjectiveGlobal.Origin.tensor_natural
+#print axioms GLCProjectiveGlobal.Origin.dual_at_origin
+#print axioms GLCProjectiveGlobal.Origin.Change.point_square
+#print axioms GLCProjectiveGlobal.Origin.Change.change_constant
+#print axioms GLCProjectiveGlobal.Origin.Change.inside
+#print axioms GLCProjectiveGlobal.Origin.Change.object
+#print axioms GLCProjectiveGlobal.Origin.Change.extend
+#print axioms GLCProjectiveGlobal.Origin.Change.extend_map
+#print axioms GLCProjectiveGlobal.Origin.Change.numeratorIso
+#print axioms GLCProjectiveGlobal.Origin.Change.evaluateFiber
+#print axioms GLCProjectiveGlobal.Origin.Change.forgetIso
+#print axioms GLCProjectiveGlobal.Origin.Change.geometricFiber
+#print axioms GLCProjectiveGlobal.Origin.Change.fiberComparison
+#print axioms GLCProjectiveGlobal.Origin.Change.horizontal_tmul
+#print axioms GLCProjectiveGlobal.Origin.Change.unit_square
+#print axioms GLCProjectiveGlobal.Origin.Change.unitCoordinate
+#print axioms GLCProjectiveGlobal.Origin.Change.unit_action
+#print axioms GLCProjectiveGlobal.Origin.Change.change_parameter
+#print axioms GLCProjectiveGlobal.Origin.Change.along
+#print axioms GLCProjectiveGlobal.Origin.Change.formsMate
+#print axioms GLCProjectiveGlobal.Origin.Change.formsMate_d
+#print axioms GLCProjectiveGlobal.Origin.Change.formsMap
+#print axioms GLCProjectiveGlobal.Origin.Change.formsMap_mate
+#print axioms GLCProjectiveGlobal.Origin.Change.coordinate_restrict
+#print axioms GLCProjectiveGlobal.Origin.Change.differential_basis
+#print axioms GLCProjectiveGlobal.Origin.Change.formsMap_isIso
+#print axioms GLCProjectiveGlobal.Origin.Change.targetIso
+#print axioms GLCProjectiveGlobal.Origin.Change.target_mate
+#print axioms GLCProjectiveGlobal.Origin.Change.chain_rule
+#print axioms GLCProjectiveGlobal.Origin.Change.target_natural
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.composite
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.successive
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.successive_base
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.composeIso
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.seed
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.seed_map
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.seed_unit
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.seed_comp
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.seed_turn
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.seed_one
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.value_seed
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.send
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.send_value
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.send_natural
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.send_one
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.send_comp
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.send_tensor
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.V
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.exists_vector
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.multiples
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.determined
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.readFiber
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.lift_vector
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.transport
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.send_ne
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.auto
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.fixed_base
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.Datum
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.act
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.act_mul
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.trace_ne_zero
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.action
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.act_ne
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.act_one
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.invariant
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.fromFrame
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.prescribed
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.canonical
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.canonical_act
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.Compatible
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.compatible_iff
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.effective
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.fixed_iff
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.descend_hom
+#print axioms GLCProjectiveGlobal.Origin.GaloisLine.signed
 #print axioms GLCAffineTripleOverlap.ring₁₂
 #print axioms GLCAffineTripleOverlap.ring₁₃
 #print axioms GLCAffineTripleOverlap.ring₂₃
@@ -26762,6 +26896,160 @@ example : ∃ (N : (model ℚ).Modules) (d : underlying (sheaf ℚ 0) ⟶ underl
 
 end
 end ProjectiveGlobalConnectionSmoke
+namespace ProjectiveOriginSmoke
+open CategoryTheory AlgebraicGeometry GLCProjectiveGlobal.Origin
+open GLC1.ProjectiveLine TwoChart Cohomology Polynomial
+noncomputable section
+set_option maxHeartbeats 850000
+
+example : (fiberLine ℚ).IsEquivalence := inferInstance
+
+example : Core (Bundle ℚ) ≌ Core (oneDim ℚ).FullSubcategory := groupoid ℚ
+
+private def two : ℚˣ := ⟨2,1/2,by norm_num,by norm_num⟩
+
+example : (autUnits ℚ).symm two ≠ 1 := by
+  intro h
+  have e := congrArg (autUnits ℚ) h
+  rw [MulEquiv.apply_symm_apply, map_one] at e
+  have t : (2 : ℚ) = 1 := congrArg Units.val e
+  norm_num at t
+
+-- In the actual pulled back unit, multiplication by two carries 3 to 6.
+example : (fiber ℚ).map ((autUnits ℚ).symm two).hom ((unitFiber (k := ℚ)).hom 3) =
+    (unitFiber (k := ℚ)).hom 6 := by
+  rw [aut_eval, MulEquiv.apply_symm_apply]
+  norm_num [two]
+
+-- 1+X agrees with the identity at the origin but cannot occur on the zero chart.
+example (e : Aut (GLCProjectiveGlobal.Origin.trivial ℚ)) :
+    Sections.chartScalar ℚ Side.zero (RigidLine.coordEnd (model ℚ) e.hom.base) ≠ X + 1 := by
+  rw [aut_chart]
+  intro h
+  have t := congrArg (fun p : ℚ[X] => p.coeff 1) h
+  simp [coeff_one] at t
+
+end
+end ProjectiveOriginSmoke
+
+namespace ProjectiveFieldChangeSmoke
+open CategoryTheory AlgebraicGeometry Polynomial
+open GLC1.ProjectiveLine TwoChart GLCProjectiveGlobal.Origin GLCProjectiveGlobal.Origin.Change
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 1200
+
+-- One truly larger field and a coefficient automorphism that moves t.
+local notation "L" => FractionRing ℚ[X]
+local instance : CharZero L := by
+  constructor
+  intro m n h
+  apply Nat.cast_injective (R := ℚ[X])
+  apply IsFractionRing.injective ℚ[X] L
+  rwa [map_natCast,map_natCast]
+private def t : L := algebraMap ℚ[X] L X
+private theorem tn : t ≠ 0 :=
+  (map_ne_zero_iff _ (IsFractionRing.injective ℚ[X] L)).mpr X_ne_zero
+private def negX : ℚ[X] ≃ₐ[ℚ] ℚ[X] :=
+  algEquivOfCompEqX (-X) (-X) (by simp) (by simp)
+private def σ : L →+* L :=
+  IsFractionRing.lift (K := L) (g := (algebraMap ℚ[X] L).comp negX.toRingEquiv.toRingHom)
+    ((IsFractionRing.injective ℚ[X] L).comp negX.injective)
+private theorem move : σ t = -t := by
+  unfold σ t
+  rw [IsFractionRing.lift_algebraMap]
+  change algebraMap ℚ[X] L (negX X) = _
+  simp [negX]
+
+example : σ t ≠ t := by
+  rw [move]
+  exact fun h => tn (CharZero.neg_eq_self_iff.mp h)
+
+example : (fiber L).map ((Change.extend σ).map
+    ((autUnits L).symm (Units.mk0 t tn)).hom) ((unitCoordinate σ).hom 1) =
+    (unitCoordinate σ).hom (-t) := by
+  rw [unit_action, MulEquiv.apply_symm_apply, one_mul]
+  exact congrArg (unitCoordinate σ).hom move
+
+example : Change.extend (algebraMap ℚ L) ⋙ fiber L ≅
+    fiber ℚ ⋙ GLCAffinePullbackNatural.tensorFunctor ℚ L := fiberComparison
+
+open GLCProjectiveGlobal.Origin.GaloisLine
+set_option quotPrecheck false
+set_option maxHeartbeats 220000
+
+-- The fixed field of t ↦ −t gives an actual finite Galois extension.
+private theorem square : Function.Involutive σ := by
+  have e : σ.comp σ = RingHom.id L := by
+    apply IsFractionRing.ringHom_ext (A := ℚ[X])
+    intro p
+    have r (q : ℚ[X]) : σ (algebraMap ℚ[X] L q) = algebraMap ℚ[X] L (negX q) :=
+      IsFractionRing.lift_algebraMap _ q
+    change σ (σ (algebraMap ℚ[X] L p)) = algebraMap ℚ[X] L p
+    rw [r,r]
+    exact congrArg (algebraMap ℚ[X] L) (negX.symm_apply_apply p)
+  exact fun x => RingHom.congr_fun e x
+
+private def τ : RingAut L := RingEquiv.ofRingHom σ σ
+  (RingHom.ext square) (RingHom.ext square)
+local notation "H" => Subgroup.zpowers τ
+local instance : Finite H := by
+  have h : IsOfFinOrder τ := isOfFinOrder_iff_pow_eq_one.mpr ⟨2,by decide,by
+    rw [pow_two]
+    exact RingEquiv.ext square⟩
+  exact Finite.of_equiv _ (finEquivZPowers h)
+
+local notation "B" => ↥(FixedPoints.subfield H L)
+private def twist : L ≃ₐ[B] L :=
+  MulSemiringAction.toAlgAut H B L ⟨τ, Subgroup.mem_zpowers τ⟩
+
+example : IsGalois B L := inferInstance
+example : FiniteDimensional B L := inferInstance
+example : twist ≠ 1 := by
+  intro h
+  have a : twist t = -t := move
+  rw [h] at a
+  exact tn (CharZero.neg_eq_self_iff.mp a.symm)
+
+private def v : V (trivial L) := unitFiber.hom 1
+example : ∃ D : Datum B (trivial L),
+    act D twist v = -v ∧ act D twist (t • v) = t • v ∧
+    ∃ e : (Change.extend (algebraMap B L)).obj (trivial B) ≅ trivial L,
+      Compatible (canonical L (trivial B)) D e.hom := by
+  have hv : v ≠ 0 := (unitFiber (k := L)).toLinearEquiv.map_ne_zero_iff.mpr one_ne_zero
+  obtain ⟨D,s,r⟩ := GaloisLine.signed hv twist tn (show twist t = -t from move)
+  refine ⟨D,?_,s twist, effective D (trivial B)⟩
+  simpa only [map_one,one_smul,neg_smul] using r 1
+
+end
+end ProjectiveFieldChangeSmoke
+
+namespace ProjectiveCoefficientSmoke
+open CategoryTheory AlgebraicGeometry Polynomial
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Cartier
+noncomputable section
+set_option maxHeartbeats 850000
+local notation "L" => FractionRing ℚ[X]
+
+-- The general projection specializes to the untouched self-base-change API.
+example (f : L →+* L) :
+    FieldChange.coefficients L f = Relative.coefficients L f :=
+  FieldChange.endomorphism L f
+
+-- The actual cartesian square and signed differential for a larger field.
+example : IsPullback (FieldChange.coefficients ℚ (algebraMap ℚ L))
+    (Sections.base L) (Sections.base ℚ) (Spec.map (CommRingCat.ofHom (algebraMap ℚ L))) :=
+  FieldChange.base_change ℚ _
+
+example : FieldChange.laurent ℚ (algebraMap ℚ L) (LaurentPolynomial.T (-1)) =
+    LaurentPolynomial.T (-1) := FieldChange.laurent_inverse ℚ _
+
+example : IsIso (GLCProjectiveGlobal.Origin.Change.formsMap (algebraMap ℚ L)) :=
+  GLCProjectiveGlobal.Origin.Change.formsMap_isIso _
+
+end
+end ProjectiveCoefficientSmoke
 
 
 
@@ -33965,6 +34253,136 @@ expected = {
     "GLCProjectiveGlobal.plain",
     "GLCProjectiveGlobal.connection_iff",
     "GLCProjectiveGlobal.horizontal_trivial",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.polynomial_pushout",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.affine_square",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.laurent",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.laurent_C",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.laurent_X",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.laurent_inverse",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.commute",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.chart_coeff",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.coefficients",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.chart_coefficients",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.common_coefficients",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.over_base",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.punctured_preimage",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.preimage",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.chart_cartesian",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.base_change",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.split",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.split_first",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.split_second",
+    "GLC1.ProjectiveLine.Cartier.FieldChange.endomorphism",
+    "GLCProjectiveGlobal.Origin.Bundle",
+    "GLCProjectiveGlobal.Origin.Arrow",
+    "GLCProjectiveGlobal.Origin.bundleCategory",
+    "GLCProjectiveGlobal.Origin.forgetLine",
+    "GLCProjectiveGlobal.Origin.trivial",
+    "GLCProjectiveGlobal.Origin.atZero",
+    "GLCProjectiveGlobal.Origin.evaluate",
+    "GLCProjectiveGlobal.Origin.evaluate_chart",
+    "GLCProjectiveGlobal.Origin.evaluate_constant",
+    "GLCProjectiveGlobal.Origin.constant_evaluate",
+    "GLCProjectiveGlobal.Origin.constants",
+    "GLCProjectiveGlobal.Origin.unitFiber",
+    "GLCProjectiveGlobal.Origin.scalar_eval",
+    "GLCProjectiveGlobal.Origin.arrow_ext",
+    "GLCProjectiveGlobal.Origin.free_bijective",
+    "GLCProjectiveGlobal.Origin.complete",
+    "GLCProjectiveGlobal.Origin.tensor_map",
+    "GLCProjectiveGlobal.Origin.fiber",
+    "GLCProjectiveGlobal.Origin.fiber_bijective",
+    "GLCProjectiveGlobal.Origin.fiber_rank",
+    "GLCProjectiveGlobal.Origin.oneDim",
+    "GLCProjectiveGlobal.Origin.fiberLine",
+    "GLCProjectiveGlobal.Origin.fiber_isEquivalence",
+    "GLCProjectiveGlobal.Origin.equivalence",
+    "GLCProjectiveGlobal.Origin.groupoid",
+    "GLCProjectiveGlobal.Origin.fullyFaithful",
+    "GLCProjectiveGlobal.Origin.autUnits",
+    "GLCProjectiveGlobal.Origin.aut_eval",
+    "GLCProjectiveGlobal.Origin.aut_chart",
+    "GLCProjectiveGlobal.Origin.value",
+    "GLCProjectiveGlobal.Origin.value_bijective",
+    "GLCProjectiveGlobal.Origin.value_map",
+    "GLCProjectiveGlobal.Origin.tensor_unique_at_origin",
+    "GLCProjectiveGlobal.Origin.tensorFiber",
+    "GLCProjectiveGlobal.Origin.tensor_value",
+    "GLCProjectiveGlobal.Origin.tensor_natural",
+    "GLCProjectiveGlobal.Origin.dual_at_origin",
+    "GLCProjectiveGlobal.Origin.Change.point_square",
+    "GLCProjectiveGlobal.Origin.Change.change_constant",
+    "GLCProjectiveGlobal.Origin.Change.inside",
+    "GLCProjectiveGlobal.Origin.Change.object",
+    "GLCProjectiveGlobal.Origin.Change.extend",
+    "GLCProjectiveGlobal.Origin.Change.extend_map",
+    "GLCProjectiveGlobal.Origin.Change.numeratorIso",
+    "GLCProjectiveGlobal.Origin.Change.evaluateFiber",
+    "GLCProjectiveGlobal.Origin.Change.forgetIso",
+    "GLCProjectiveGlobal.Origin.Change.geometricFiber",
+    "GLCProjectiveGlobal.Origin.Change.fiberComparison",
+    "GLCProjectiveGlobal.Origin.Change.horizontal_tmul",
+    "GLCProjectiveGlobal.Origin.Change.unit_square",
+    "GLCProjectiveGlobal.Origin.Change.unitCoordinate",
+    "GLCProjectiveGlobal.Origin.Change.unit_action",
+    "GLCProjectiveGlobal.Origin.Change.change_parameter",
+    "GLCProjectiveGlobal.Origin.Change.along",
+    "GLCProjectiveGlobal.Origin.Change.formsMate",
+    "GLCProjectiveGlobal.Origin.Change.formsMate_d",
+    "GLCProjectiveGlobal.Origin.Change.formsMap",
+    "GLCProjectiveGlobal.Origin.Change.formsMap_mate",
+    "GLCProjectiveGlobal.Origin.Change.coordinate_restrict",
+    "GLCProjectiveGlobal.Origin.Change.differential_basis",
+    "GLCProjectiveGlobal.Origin.Change.formsMap_isIso",
+    "GLCProjectiveGlobal.Origin.Change.targetIso",
+    "GLCProjectiveGlobal.Origin.Change.target_mate",
+    "GLCProjectiveGlobal.Origin.Change.chain_rule",
+    "GLCProjectiveGlobal.Origin.Change.target_natural",
+    "GLCProjectiveGlobal.Origin.GaloisLine.composite",
+    "GLCProjectiveGlobal.Origin.GaloisLine.successive",
+    "GLCProjectiveGlobal.Origin.GaloisLine.successive_base",
+    "GLCProjectiveGlobal.Origin.GaloisLine.composeIso",
+    "GLCProjectiveGlobal.Origin.GaloisLine.seed",
+    "GLCProjectiveGlobal.Origin.GaloisLine.seed_map",
+    "GLCProjectiveGlobal.Origin.GaloisLine.seed_unit",
+    "GLCProjectiveGlobal.Origin.GaloisLine.seed_comp",
+    "GLCProjectiveGlobal.Origin.GaloisLine.seed_turn",
+    "GLCProjectiveGlobal.Origin.GaloisLine.seed_one",
+    "GLCProjectiveGlobal.Origin.GaloisLine.value_seed",
+    "GLCProjectiveGlobal.Origin.GaloisLine.send",
+    "GLCProjectiveGlobal.Origin.GaloisLine.send_value",
+    "GLCProjectiveGlobal.Origin.GaloisLine.send_natural",
+    "GLCProjectiveGlobal.Origin.GaloisLine.send_one",
+    "GLCProjectiveGlobal.Origin.GaloisLine.send_comp",
+    "GLCProjectiveGlobal.Origin.GaloisLine.send_tensor",
+    "GLCProjectiveGlobal.Origin.GaloisLine.V",
+    "GLCProjectiveGlobal.Origin.GaloisLine.exists_vector",
+    "GLCProjectiveGlobal.Origin.GaloisLine.multiples",
+    "GLCProjectiveGlobal.Origin.GaloisLine.determined",
+    "GLCProjectiveGlobal.Origin.GaloisLine.readFiber",
+    "GLCProjectiveGlobal.Origin.GaloisLine.lift_vector",
+    "GLCProjectiveGlobal.Origin.GaloisLine.transport",
+    "GLCProjectiveGlobal.Origin.GaloisLine.send_ne",
+    "GLCProjectiveGlobal.Origin.GaloisLine.auto",
+    "GLCProjectiveGlobal.Origin.GaloisLine.fixed_base",
+    "GLCProjectiveGlobal.Origin.GaloisLine.Datum",
+    "GLCProjectiveGlobal.Origin.GaloisLine.act",
+    "GLCProjectiveGlobal.Origin.GaloisLine.act_mul",
+    "GLCProjectiveGlobal.Origin.GaloisLine.trace_ne_zero",
+    "GLCProjectiveGlobal.Origin.GaloisLine.action",
+    "GLCProjectiveGlobal.Origin.GaloisLine.act_ne",
+    "GLCProjectiveGlobal.Origin.GaloisLine.act_one",
+    "GLCProjectiveGlobal.Origin.GaloisLine.invariant",
+    "GLCProjectiveGlobal.Origin.GaloisLine.fromFrame",
+    "GLCProjectiveGlobal.Origin.GaloisLine.prescribed",
+    "GLCProjectiveGlobal.Origin.GaloisLine.canonical",
+    "GLCProjectiveGlobal.Origin.GaloisLine.canonical_act",
+    "GLCProjectiveGlobal.Origin.GaloisLine.Compatible",
+    "GLCProjectiveGlobal.Origin.GaloisLine.compatible_iff",
+    "GLCProjectiveGlobal.Origin.GaloisLine.effective",
+    "GLCProjectiveGlobal.Origin.GaloisLine.fixed_iff",
+    "GLCProjectiveGlobal.Origin.GaloisLine.descend_hom",
+    "GLCProjectiveGlobal.Origin.GaloisLine.signed",
     "GLCAffineTripleOverlap.ring₁₂",
     "GLCAffineTripleOverlap.ring₁₃",
     "GLCAffineTripleOverlap.ring₂₃",
