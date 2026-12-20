@@ -245,6 +245,7 @@ import GLCIdealKernel
 import GLCIdealShift
 import GLCTorusConormal
 import GLCIdealChange
+import GLCTorusTwoResolution
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20321,6 +20322,57 @@ set_option warningAsError true
 #print axioms GLCIdealChange.Lifts.one
 #print axioms GLCIdealChange.Lifts.aug
 #print axioms GLCIdealChange.Lifts.chain
+#print axioms GLCTorusTwoResolution.A
+#print axioms GLCTorusTwoResolution.I
+#print axioms GLCTorusTwoResolution.U
+#print axioms GLCTorusTwoResolution.V
+#print axioms GLCTorusTwoResolution.U_mem
+#print axioms GLCTorusTwoResolution.V_mem
+#print axioms GLCTorusTwoResolution.U_ne_zero
+#print axioms GLCTorusTwoResolution.V_ne_zero
+#print axioms GLCTorusTwoResolution.congrWeights
+#print axioms GLCTorusTwoResolution.weight_split
+#print axioms GLCTorusTwoResolution.eraseX
+#print axioms GLCTorusTwoResolution.specialize
+#print axioms GLCTorusTwoResolution.specialize_χ
+#print axioms GLCTorusTwoResolution.eraseX_axis0
+#print axioms GLCTorusTwoResolution.eraseX_axis1
+#print axioms GLCTorusTwoResolution.specialize_U
+#print axioms GLCTorusTwoResolution.specialize_V
+#print axioms GLCTorusTwoResolution.specialize_diff
+#print axioms GLCTorusTwoResolution.specialize_kernel
+#print axioms GLCTorusTwoResolution.aug_diff
+#print axioms GLCTorusTwoResolution.ideal_span
+#print axioms GLCTorusTwoResolution.regular_pair
+#print axioms GLCTorusTwoResolution.syzygy
+#print axioms GLCTorusTwoResolution.generators
+#print axioms GLCTorusTwoResolution.syzygy_injective
+#print axioms GLCTorusTwoResolution.generators_surjective
+#print axioms GLCTorusTwoResolution.syzygy_exact
+#print axioms GLCTorusTwoResolution.TwoTerm.terms
+#print axioms GLCTorusTwoResolution.TwoTerm.arrow
+#print axioms GLCTorusTwoResolution.TwoTerm.complex
+#print axioms GLCTorusTwoResolution.TwoTerm.first
+#print axioms GLCTorusTwoResolution.TwoTerm.higher
+#print axioms GLCTorusTwoResolution.TwoTerm.exact_pos
+#print axioms GLCTorusTwoResolution.TwoTerm.projectiveResolution
+#print axioms GLCTorusTwoResolution.TwoTerm.H₁
+#print axioms GLCTorusTwoResolution.TwoTerm.H_higher_zero
+#print axioms GLCTorusTwoResolution.idealResolution
+#print axioms GLCTorusTwoResolution.residueObj
+#print axioms GLCTorusTwoResolution.syzygy_reduced_zero
+#print axioms GLCTorusTwoResolution.torTwo
+#print axioms GLCTorusTwoResolution.tor_higher_zero
+#print axioms GLCTorusTwoResolution.augmentation_surj
+#print axioms GLCTorusTwoResolution.residueField
+#print axioms GLCTorusTwoResolution.residueField_mk
+#print axioms GLCTorusTwoResolution.residue_nonzero
+#print axioms GLCTorusTwoResolution.topTensorToTor
+#print axioms GLCTorusTwoResolution.topTensor_read
+#print axioms GLCTorusTwoResolution.topClass
+#print axioms GLCTorusTwoResolution.topClass_read
+#print axioms GLCTorusTwoResolution.topClass_nonzero
+#print axioms GLCTorusTwoResolution.torTwo_nonzero
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33001,6 +33053,16 @@ example :
   shear_controls
 end
 end IdealChangeSmoke
+
+namespace TorusTwoSmoke
+open CategoryTheory CategoryTheory.Limits GLCTorusTwoResolution
+noncomputable section
+example : topClass ℚ ≠ 0 ∧ (torTwo ℚ).hom (topClass ℚ) = 1 :=
+  ⟨topClass_nonzero ℚ, topClass_read ℚ⟩
+example : IsZero (((Tor (ModuleCat.{0} (A ℚ)) 3).obj (residueObj ℚ)).obj (residueObj ℚ)) :=
+  tor_higher_zero ℚ 0
+end
+end TorusTwoSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33387,6 +33449,57 @@ expected = {
     "GLCIdealChange.Lifts.one",
     "GLCIdealChange.Lifts.aug",
     "GLCIdealChange.Lifts.chain",
+    "GLCTorusTwoResolution.A",
+    "GLCTorusTwoResolution.I",
+    "GLCTorusTwoResolution.U",
+    "GLCTorusTwoResolution.V",
+    "GLCTorusTwoResolution.U_mem",
+    "GLCTorusTwoResolution.V_mem",
+    "GLCTorusTwoResolution.U_ne_zero",
+    "GLCTorusTwoResolution.V_ne_zero",
+    "GLCTorusTwoResolution.congrWeights",
+    "GLCTorusTwoResolution.weight_split",
+    "GLCTorusTwoResolution.eraseX",
+    "GLCTorusTwoResolution.specialize",
+    "GLCTorusTwoResolution.specialize_χ",
+    "GLCTorusTwoResolution.eraseX_axis0",
+    "GLCTorusTwoResolution.eraseX_axis1",
+    "GLCTorusTwoResolution.specialize_U",
+    "GLCTorusTwoResolution.specialize_V",
+    "GLCTorusTwoResolution.specialize_diff",
+    "GLCTorusTwoResolution.specialize_kernel",
+    "GLCTorusTwoResolution.aug_diff",
+    "GLCTorusTwoResolution.ideal_span",
+    "GLCTorusTwoResolution.regular_pair",
+    "GLCTorusTwoResolution.syzygy",
+    "GLCTorusTwoResolution.generators",
+    "GLCTorusTwoResolution.syzygy_injective",
+    "GLCTorusTwoResolution.generators_surjective",
+    "GLCTorusTwoResolution.syzygy_exact",
+    "GLCTorusTwoResolution.TwoTerm.terms",
+    "GLCTorusTwoResolution.TwoTerm.arrow",
+    "GLCTorusTwoResolution.TwoTerm.complex",
+    "GLCTorusTwoResolution.TwoTerm.first",
+    "GLCTorusTwoResolution.TwoTerm.higher",
+    "GLCTorusTwoResolution.TwoTerm.exact_pos",
+    "GLCTorusTwoResolution.TwoTerm.projectiveResolution",
+    "GLCTorusTwoResolution.TwoTerm.H₁",
+    "GLCTorusTwoResolution.TwoTerm.H_higher_zero",
+    "GLCTorusTwoResolution.idealResolution",
+    "GLCTorusTwoResolution.residueObj",
+    "GLCTorusTwoResolution.syzygy_reduced_zero",
+    "GLCTorusTwoResolution.torTwo",
+    "GLCTorusTwoResolution.tor_higher_zero",
+    "GLCTorusTwoResolution.augmentation_surj",
+    "GLCTorusTwoResolution.residueField",
+    "GLCTorusTwoResolution.residueField_mk",
+    "GLCTorusTwoResolution.residue_nonzero",
+    "GLCTorusTwoResolution.topTensorToTor",
+    "GLCTorusTwoResolution.topTensor_read",
+    "GLCTorusTwoResolution.topClass",
+    "GLCTorusTwoResolution.topClass_read",
+    "GLCTorusTwoResolution.topClass_nonzero",
+    "GLCTorusTwoResolution.torTwo_nonzero",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
