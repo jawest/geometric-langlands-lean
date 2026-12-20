@@ -696,6 +696,7 @@ import GLCProjectiveCoefficient
 import GLCProjectiveOrigin
 import GLCProjectiveOriginChange
 import GLCProjectiveOriginGalois
+import GLCProjectiveStandardFiber
 import GLCProjectiveCubicGauge
 import GLCProjectiveCubicSpace
 import GLCProjectiveCubicOperator
@@ -1439,6 +1440,312 @@ set_option warningAsError true
 #print axioms GLCProjectiveGlobal.Origin.GaloisLine.fixed_iff
 #print axioms GLCProjectiveGlobal.Origin.GaloisLine.descend_hom
 #print axioms GLCProjectiveGlobal.Origin.GaloisLine.signed
+#print axioms GLC1.ProjectiveLine.Standard.homogeneous_scale
+#print axioms GLC1.ProjectiveLine.Standard.Chart
+#print axioms GLC1.ProjectiveLine.Standard.linear
+#print axioms GLC1.ProjectiveLine.Standard.ratio
+#print axioms GLC1.ProjectiveLine.Standard.constZero
+#print axioms GLC1.ProjectiveLine.Standard.coeff
+#print axioms GLC1.ProjectiveLine.Standard.write
+#print axioms GLC1.ProjectiveLine.Standard.write_C
+#print axioms GLC1.ProjectiveLine.Standard.write_X
+#print axioms GLC1.ProjectiveLine.Standard.substitute
+#print axioms GLC1.ProjectiveLine.Standard.substitute_self
+#print axioms GLC1.ProjectiveLine.Standard.substitute_other
+#print axioms GLC1.ProjectiveLine.Standard.read
+#print axioms GLC1.ProjectiveLine.Standard.read_mk
+#print axioms GLC1.ProjectiveLine.Standard.read_ratio
+#print axioms GLC1.ProjectiveLine.Standard.val_coeff
+#print axioms GLC1.ProjectiveLine.Standard.read_coeff
+#print axioms GLC1.ProjectiveLine.Standard.ratio_mul
+#print axioms GLC1.ProjectiveLine.Standard.write_read
+#print axioms GLC1.ProjectiveLine.Standard.read_write
+#print axioms GLC1.ProjectiveLine.Standard.coordinate
+#print axioms GLC1.ProjectiveLine.Standard.ProjLine
+#print axioms GLC1.ProjectiveLine.Standard.patch
+#print axioms GLC1.ProjectiveLine.Standard.affine
+#print axioms GLC1.ProjectiveLine.Standard.onSections
+#print axioms GLC1.ProjectiveLine.Standard.onSections_X
+#print axioms GLC1.ProjectiveLine.Standard.inclusion
+#print axioms GLC1.ProjectiveLine.Standard.inclusion_open
+#print axioms GLC1.ProjectiveLine.Standard.image
+#print axioms GLC1.ProjectiveLine.Standard.irrelevant
+#print axioms GLC1.ProjectiveLine.Standard.covers
+#print axioms GLC1.ProjectiveLine.Standard.Joint
+#print axioms GLC1.ProjectiveLine.Standard.first
+#print axioms GLC1.ProjectiveLine.Standard.second
+#print axioms GLC1.ProjectiveLine.Standard.jointAlgebra
+#print axioms GLC1.ProjectiveLine.Standard.jointLocalization
+#print axioms GLC1.ProjectiveLine.Standard.laurent
+#print axioms GLC1.ProjectiveLine.Standard.laurent_first
+#print axioms GLC1.ProjectiveLine.Standard.units
+#print axioms GLC1.ProjectiveLine.Standard.laurent_second_X
+#print axioms GLC1.ProjectiveLine.Standard.laurent_second
+#print axioms GLC1.ProjectiveLine.Standard.plane
+#print axioms GLC1.ProjectiveLine.Standard.jointIso
+#print axioms GLC1.ProjectiveLine.Standard.joint_coordinates
+#print axioms GLC1.ProjectiveLine.Standard.coordinates_ext
+#print axioms GLC1.ProjectiveLine.Standard.first_leg
+#print axioms GLC1.ProjectiveLine.Standard.second_leg
+#print axioms GLC1.ProjectiveLine.Standard.square
+#print axioms GLC1.ProjectiveLine.Standard.index
+#print axioms GLC1.ProjectiveLine.Standard.comparison
+#print axioms GLC1.ProjectiveLine.Standard.comparison_chart
+#print axioms GLC1.ProjectiveLine.Standard.inverse_chart
+#print axioms GLC1.ProjectiveLine.Standard.structureMap
+#print axioms GLC1.ProjectiveLine.Standard.inclusion_base
+#print axioms GLC1.ProjectiveLine.Standard.comparison_base
+#print axioms GLC1.ProjectiveLine.Standard.overBase
+#print axioms GLC1.ProjectiveLine.Shift.Weight
+#print axioms GLC1.ProjectiveLine.Shift.weight_mul
+#print axioms GLC1.ProjectiveLine.Shift.weight_zero
+#print axioms GLC1.ProjectiveLine.Shift.weight_pow
+#print axioms GLC1.ProjectiveLine.Shift.frame_weight
+#print axioms GLC1.ProjectiveLine.Shift.times
+#print axioms GLC1.ProjectiveLine.Shift.piece
+#print axioms GLC1.ProjectiveLine.Shift.basis
+#print axioms GLC1.ProjectiveLine.Shift.basis_val
+#print axioms GLC1.ProjectiveLine.Shift.mem_piece
+#print axioms GLC1.ProjectiveLine.Shift.basis_product
+#print axioms GLC1.ProjectiveLine.Shift.generator
+#print axioms GLC1.ProjectiveLine.Shift.chart_piece
+#print axioms GLC1.ProjectiveLine.Shift.factor
+#print axioms GLC1.ProjectiveLine.Shift.restrict
+#print axioms GLC1.ProjectiveLine.Shift.common
+#print axioms GLC1.ProjectiveLine.Shift.common_val
+#print axioms GLC1.ProjectiveLine.Shift.joint_piece
+#print axioms GLC1.ProjectiveLine.Shift.leg
+#print axioms GLC1.ProjectiveLine.Shift.restrict_val
+#print axioms GLC1.ProjectiveLine.Shift.restrict_basis
+#print axioms GLC1.ProjectiveLine.Shift.restrict_mem
+#print axioms GLC1.ProjectiveLine.Shift.multiply
+#print axioms GLC1.ProjectiveLine.Shift.multiply_val
+#print axioms GLC1.ProjectiveLine.Shift.restriction
+#print axioms GLC1.ProjectiveLine.Shift.restriction_multiply
+#print axioms GLC1.ProjectiveLine.Shift.power
+#print axioms GLC1.ProjectiveLine.Shift.power_add
+#print axioms GLC1.ProjectiveLine.Shift.power_one
+#print axioms GLC1.ProjectiveLine.Shift.change_one
+#print axioms GLC1.ProjectiveLine.Shift.change
+#print axioms GLC1.ProjectiveLine.Shift.reverse_change
+#print axioms GLC1.ProjectiveLine.Shift.change_basis
+#print axioms GLC1.ProjectiveLine.Shift.change_iff
+#print axioms GLC1.ProjectiveLine.Shift.reverse_iff
+#print axioms GLC1.ProjectiveLine.Shift.restriction_zero
+#print axioms GLC1.ProjectiveLine.Shift.restriction_infinity
+#print axioms GLC1.ProjectiveLine.Shift.localValue
+#print axioms GLC1.ProjectiveLine.Shift.Matches
+#print axioms GLC1.ProjectiveLine.Shift.match_laurent
+#print axioms GLC1.ProjectiveLine.Shift.match_twist
+#print axioms GLC1.ProjectiveLine.Shift.match_section
+#print axioms GLC1.ProjectiveLine.Shift.associated
+#print axioms GLC1.ProjectiveLine.Shift.onChart
+#print axioms GLC1.ProjectiveLine.Shift.trivialize
+#print axioms GLC1.ProjectiveLine.Shift.boundary_natural
+#print axioms GLC1.ProjectiveLine.Shift.transport
+#print axioms GLC1.ProjectiveLine.Shift.basic_leg
+#print axioms GLC1.ProjectiveLine.Shift.chartIdentification
+#print axioms GLC1.ProjectiveLine.Shift.shiftSection
+#print axioms GLC1.ProjectiveLine.Shift.shiftSection_eq
+#print axioms GLC1.ProjectiveLine.Shift.shiftSection_mul
+#print axioms GLC1.ProjectiveLine.Shift.comparisonMap
+#print axioms GLC1.ProjectiveLine.Shift.comparisonMap_eq
+#print axioms GLC1.ProjectiveLine.Shift.zeroArrow
+#print axioms GLC1.ProjectiveLine.Shift.infinityArrow
+#print axioms GLC1.ProjectiveLine.Shift.zero_square
+#print axioms GLC1.ProjectiveLine.Shift.infinity_square
+#print axioms GLC1.ProjectiveLine.Shift.joint_pull
+#print axioms GLC1.ProjectiveLine.Shift.shiftSection_pull
+#print axioms GLC1.ProjectiveLine.Shift.left
+#print axioms GLC1.ProjectiveLine.Shift.right
+#print axioms GLC1.ProjectiveLine.Shift.model_square
+#print axioms GLC1.ProjectiveLine.Shift.zero
+#print axioms GLC1.ProjectiveLine.Shift.infinity
+#print axioms GLC1.ProjectiveLine.Shift.sheaf
+#print axioms GLC1.ProjectiveLine.Shift.proj_square
+#print axioms GLC1.ProjectiveLine.Shift.direct
+#print axioms GLC1.ProjectiveLine.Shift.direct_zero
+#print axioms GLC1.ProjectiveLine.Shift.direct_infinity
+#print axioms GLC1.ProjectiveLine.Shift.pullTwist
+#print axioms GLC1.ProjectiveLine.Shift.identify
+#print axioms GLC1.ProjectiveLine.Shift.basic
+#print axioms GLC1.ProjectiveLine.Shift.plane_basic
+#print axioms GLC1.ProjectiveLine.Shift.onBasic
+#print axioms GLC1.ProjectiveLine.Shift.basicIso
+#print axioms GLC1.ProjectiveLine.ShiftProduct.value
+#print axioms GLC1.ProjectiveLine.ShiftProduct.Coordinates
+#print axioms GLC1.ProjectiveLine.ShiftProduct.patches
+#print axioms GLC1.ProjectiveLine.ShiftProduct.read_res
+#print axioms GLC1.ProjectiveLine.ShiftProduct.detect
+#print axioms GLC1.ProjectiveLine.ShiftProduct.read_add
+#print axioms GLC1.ProjectiveLine.ShiftProduct.read_smul
+#print axioms GLC1.ProjectiveLine.ShiftProduct.times
+#print axioms GLC1.ProjectiveLine.ShiftProduct.times_read
+#print axioms GLC1.ProjectiveLine.ShiftProduct.pairing
+#print axioms GLC1.ProjectiveLine.ShiftProduct.universal
+#print axioms GLC1.ProjectiveLine.ShiftProduct.unitHom
+#print axioms GLC1.ProjectiveLine.ShiftProduct.unit_read
+#print axioms GLC1.ProjectiveLine.ShiftProduct.unitIso
+#print axioms GLC1.ProjectiveLine.ShiftProduct.move
+#print axioms GLC1.ProjectiveLine.ShiftProduct.move_read
+#print axioms GLC1.ProjectiveLine.ShiftProduct.associate
+#print axioms GLC1.ProjectiveLine.ShiftProduct.exchange
+#print axioms GLC1.ProjectiveLine.ShiftProduct.unit_left
+#print axioms GLC1.ProjectiveLine.ShiftProduct.unit_right
+#print axioms GLC1.ProjectiveLine.ShiftProduct.lift
+#print axioms GLC1.ProjectiveLine.ShiftProduct.lift_apply
+#print axioms GLC1.ProjectiveLine.ShiftProduct.unique
+#print axioms GLC1.ProjectiveLine.ShiftProduct.compare
+#print axioms GLC1.ProjectiveLine.ShiftProduct.compare_apply
+#print axioms GLC1.ProjectiveLine.ShiftProduct.move_unique
+#print axioms GLC1.ProjectiveLine.ShiftProduct.pre
+#print axioms GLC1.ProjectiveLine.ShiftProduct.tensorHom
+#print axioms GLC1.ProjectiveLine.ShiftProduct.tensorHom_apply
+#print axioms GLC1.ProjectiveLine.ShiftProduct.tensormove
+#print axioms GLC1.ProjectiveLine.ShiftProduct.tensorLeft
+#print axioms GLC1.ProjectiveLine.ShiftProduct.tensorRight
+#print axioms GLC1.ProjectiveLine.ShiftProduct.compose
+#print axioms GLC1.ProjectiveLine.ShiftProduct.pentagon
+#print axioms GLC1.ProjectiveLine.ShiftProduct.triangle
+#print axioms GLC1.ProjectiveLine.ShiftProduct.hexagon
+#print axioms GLC1.ProjectiveLine.ShiftProduct.second_hexagon
+#print axioms GLC1.ProjectiveLine.ShiftProduct.symmetry
+#print axioms GLC1.ProjectiveLine.ShiftProduct.forward
+#print axioms GLC1.ProjectiveLine.ShiftProduct.forward_times
+#print axioms GLC1.ProjectiveLine.ShiftProduct.forward_unit
+#print axioms GLC1.ProjectiveLine.ShiftProduct.cut
+#print axioms GLC1.ProjectiveLine.ShiftProduct.parameter
+#print axioms GLC1.ProjectiveLine.ShiftProduct.polynomial
+#print axioms GLC1.ProjectiveLine.ShiftProduct.polynomial_times
+#print axioms GLC1.ProjectiveLine.ShiftProduct.shifted
+#print axioms GLC1.ProjectiveLine.ShiftProduct.shifted_times
+#print axioms GLC1.ProjectiveLine.ShiftProduct.mapRing
+#print axioms GLC1.ProjectiveLine.ShiftProduct.localWeight
+#print axioms GLC1.ProjectiveLine.ShiftProduct.relation
+#print axioms GLC1.ProjectiveLine.ShiftProduct.assemble
+#print axioms GLC1.ProjectiveLine.ShiftProduct.make
+#print axioms GLC1.ProjectiveLine.ShiftProduct.chartFrame
+#print axioms GLC1.ProjectiveLine.ShiftProduct.readings
+#print axioms GLC1.ProjectiveLine.ShiftProduct.zeroLeg
+#print axioms GLC1.ProjectiveLine.ShiftProduct.infinityLeg
+#print axioms GLC1.ProjectiveLine.ShiftProduct.square
+#print axioms GLC1.ProjectiveLine.ShiftProduct.iso_bijective
+#print axioms GLC1.ProjectiveLine.ShiftProduct.free
+#print axioms GLC1.ProjectiveLine.ShiftProduct.power_add
+#print axioms GLC1.ProjectiveLine.ShiftProduct.power_zero
+#print axioms GLC1.ProjectiveLine.ShiftProduct.coords
+#print axioms GLC1.ProjectiveLine.ShiftProduct.chart
+#print axioms GLC1.ProjectiveLine.ShiftProduct.chart_eq
+#print axioms GLC1.ProjectiveLine.ShiftProduct.standard
+#print axioms GLC1.ProjectiveLine.ShiftProduct.isTensor
+#print axioms GLC1.ProjectiveLine.ShiftProduct.tensorIso
+#print axioms GLC1.ProjectiveLine.ShiftProduct.unit
+#print axioms GLC1.ProjectiveLine.ShiftProduct.gluing
+#print axioms GLC1.ProjectiveLine.ShiftProduct.gluing_unit
+#print axioms GLCProjectiveGlobal.OnProj.cover_opens
+#print axioms GLCProjectiveGlobal.OnProj.reflect_le
+#print axioms GLCProjectiveGlobal.OnProj.reindex
+#print axioms GLCProjectiveGlobal.OnProj.rings
+#print axioms GLCProjectiveGlobal.OnProj.round
+#print axioms GLCProjectiveGlobal.OnProj.modules
+#print axioms GLCProjectiveGlobal.OnProj.functionsIso
+#print axioms GLCProjectiveGlobal.OnProj.back_add
+#print axioms GLCProjectiveGlobal.OnProj.read_functions
+#print axioms GLCProjectiveGlobal.OnProj.Line
+#print axioms GLCProjectiveGlobal.OnProj.line_pull
+#print axioms GLCProjectiveGlobal.OnProj.indexOf
+#print axioms GLCProjectiveGlobal.OnProj.roundPull
+#print axioms GLCProjectiveGlobal.OnProj.index_iff
+#print axioms GLCProjectiveGlobal.OnProj.Relative
+#print axioms GLCProjectiveGlobal.OnProj.in_chart
+#print axioms GLCProjectiveGlobal.OnProj.differential
+#print axioms GLCProjectiveGlobal.OnProj.derivative
+#print axioms GLCProjectiveGlobal.OnProj.additive
+#print axioms GLCProjectiveGlobal.OnProj.back_relative
+#print axioms GLCProjectiveGlobal.OnProj.universal
+#print axioms GLCProjectiveGlobal.OnProj.Connection
+#print axioms GLCProjectiveGlobal.OnProj.changeSource
+#print axioms GLCProjectiveGlobal.OnProj.ordinary
+#print axioms GLCProjectiveGlobal.OnProj.action
+#print axioms GLCProjectiveGlobal.OnProj.ordinary_connection
+#print axioms GLCProjectiveGlobal.OnProj.Normalized
+#print axioms GLCProjectiveGlobal.OnProj.normalize_target
+#print axioms GLCProjectiveGlobal.OnProj.back_connection
+#print axioms GLCProjectiveGlobal.OnProj.obstruction
+#print axioms GLCProjectiveGlobal.OnProj.Admits
+#print axioms GLCProjectiveGlobal.OnProj.shift_criterion
+#print axioms GLCProjectiveGlobal.OnProj.criterion
+#print axioms GLCProjectiveGlobal.OnProj.in_standard_frame
+#print axioms GLCProjectiveGlobal.OnProj.horizontal
+#print axioms GLCProjectiveGlobal.OnProj.overlap
+#print axioms GLCProjectiveGlobal.OnProj.coordinate
+#print axioms GLCProjectiveGlobal.OnProj.coordinate_eq
+#print axioms GLCProjectiveGlobal.OnProj.coefficient
+#print axioms GLCProjectiveGlobal.OnProj.coefficient_smul
+#print axioms GLCProjectiveGlobal.OnProj.overlap_D
+#print axioms GLCProjectiveGlobal.OnProj.factor
+#print axioms GLCProjectiveGlobal.OnProj.factor_eq
+#print axioms GLCProjectiveGlobal.OnProj.factor_inverse
+#print axioms GLCProjectiveGlobal.OnProj.logarithmic
+#print axioms GLCProjectiveGlobal.OnProj.signed_residue
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.Bundle
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.Arrow
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.bundleCategory
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.forgetLine
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.unit_line
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.trivial
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.transportD
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.cancel_ordinary
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.point
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.point_base
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.atZero
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.evaluate
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.baseScalars
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.evaluate_constant
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.globals_constant
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.constant_evaluate
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.constants
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.fieldSections
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.unitFiber
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.scalar_eval
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.coordEnd
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.coord_comp
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.unit_bijective
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.free_bijective
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.free
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.no_forms
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.horizontal_section
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.form_unique
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.arrow_ext
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.tensor_lift
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.complete
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.tensor_map
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.fiber
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.fiber_bijective
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.fiber_rank
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.oneDim
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.fiberLine
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.fiber_isEquivalence
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.equivalence
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.groupoid
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.globalHom
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.value
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.coordinate
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.sectionOf
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.all_sections
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.value_frame
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.value_bijective
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.value_map
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.mulPair
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.product_frame
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.tensor_unique_at_origin
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.tensorFiber
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.tensor_value
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.tensor_natural
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.mul_tensor
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.product
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.scale
+#print axioms GLCProjectiveGlobal.OnProj.AtOrigin.scale_apply
 #print axioms GLCAffineTripleOverlap.ring₁₂
 #print axioms GLCAffineTripleOverlap.ring₁₃
 #print axioms GLCAffineTripleOverlap.ring₂₃
@@ -27051,6 +27358,225 @@ example : IsIso (GLCProjectiveGlobal.Origin.Change.formsMap (algebraMap ℚ L)) 
 end
 end ProjectiveCoefficientSmoke
 
+namespace ProjectiveStandardSmoke
+open CategoryTheory AlgebraicGeometry GLC1.ProjectiveLine GLC1.ProjectiveLine.Standard
+attribute [local instance] MvPolynomial.gradedAlgebra
+local notation "T" => (MvPolynomial.X : Fin 2 → MvPolynomial (Fin 2) ℚ)
+local notation "C" => (MvPolynomial.C : ℚ →+* MvPolynomial (Fin 2) ℚ)
+local notation "G" => MvPolynomial.homogeneousSubmodule (Fin 2) ℚ
+
+example : (coordinate ℚ 0).symm Polynomial.X =
+    HomogeneousLocalization.Away.mk G (linear ℚ 0) 1 (T 1) (by simpa using linear ℚ 1) :=
+  write_X ℚ 0
+
+-- (T₁² + 3 T₁ T₀ - 2 T₀²) / T₀² on the first chart.
+example : read ℚ 0 (HomogeneousLocalization.Away.mk G (linear ℚ 0) 2
+    (T 1 ^ 2 + C 3 * T 1 * T 0 - C 2 * T 0 ^ 2)
+    (by
+      change MvPolynomial.IsHomogeneous _ 2
+      exact ((MvPolynomial.isHomogeneous_X_pow _ _).add
+        ((MvPolynomial.isHomogeneous_C_mul_X _ _).mul (MvPolynomial.isHomogeneous_X _ _))).sub
+          (MvPolynomial.isHomogeneous_C_mul_X_pow _ _ _))) =
+    Polynomial.X ^ 2 + Polynomial.C 3 * Polynomial.X - Polynomial.C 2 := by
+  rw [read_mk]
+  simp [substitute, MvPolynomial.eval₂Hom_X']
+
+example : first ℚ (ratio ℚ 0) * second ℚ (ratio ℚ 1) = 1 := units ℚ
+
+example : laurent ℚ (second ℚ (ratio ℚ 1)) = LaurentPolynomial.T (-1) :=
+  laurent_second_X ℚ
+
+example : first ℚ (ratio ℚ 0) ≠ second ℚ (ratio ℚ 1) := by
+  intro h
+  have e := congrArg (laurent ℚ) h
+  rw [laurent_first, read_ratio, Polynomial.toLaurent_X, laurent_second_X] at e
+  have bad := congrArg (fun p : LaurentPolynomial ℚ => p (-1)) e
+  simp only [LaurentPolynomial.T_apply, if_neg (show (1 : ℤ) ≠ -1 by decide), if_pos rfl] at bad
+  exact zero_ne_one bad
+
+example : TwoChart.chartMap ℚ .infinity ≫ (comparison ℚ).hom = inclusion ℚ 1 :=
+  comparison_chart ℚ .infinity
+
+example : (comparison ℚ).hom ≫ structureMap ℚ = Sections.base ℚ :=
+  comparison_base ℚ
+end ProjectiveStandardSmoke
+namespace ProjectiveShiftSmoke
+noncomputable section
+open CategoryTheory AlgebraicGeometry GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.Shift
+open LaurentPolynomial (T)
+attribute [local instance] MvPolynomial.gradedAlgebra
+set_option maxHeartbeats 600000
+
+example : Matches ℚ 1 Polynomial.X 1 := by
+  rw [match_laurent, Polynomial.toLaurent_X, map_one, map_one, one_mul]
+
+example : ¬ Matches ℚ (-1) Polynomial.X 1 := by
+  rw [match_laurent, Polynomial.toLaurent_X, map_one, map_one, one_mul]
+  intro h
+  have bad := congrArg (fun p : LaurentPolynomial ℚ => p (-1)) h
+  simp only [LaurentPolynomial.T_apply, if_neg (show (1 : ℤ) ≠ -1 by decide), if_pos rfl] at bad
+  exact zero_ne_one bad
+
+example : Matches ℚ 1 (Polynomial.X + Polynomial.C 3)
+    (1 + Polynomial.C 3 * Polynomial.X) := by
+  rw [match_laurent]
+  simp only [map_add, map_mul, map_one, Polynomial.toLaurent_X, Polynomial.toLaurent_C,
+    LaurentPolynomial.invert_T, LaurentPolynomial.invert_C, add_mul, one_mul, mul_assoc,
+    ← LaurentPolynomial.T_add, neg_add_cancel, LaurentPolynomial.T_zero, mul_one]
+
+example : ((Standard.laurent ℚ).symm (T 1)).val * ↑(common ℚ 0 ^ (1 : ℤ)) =
+    ↑(common ℚ 1 ^ (1 : ℤ)) := change ℚ 1
+
+example : ((Standard.laurent ℚ).symm (T (-1))).val * ↑(common ℚ 1 ^ (1 : ℤ)) =
+    ↑(common ℚ 0 ^ (1 : ℤ)) := reverse_change ℚ 1
+
+example : ((Standard.laurent ℚ).symm (T (-1))).val * ↑(common ℚ 0 ^ (-1 : ℤ)) =
+    ↑(common ℚ 1 ^ (-1 : ℤ)) := change ℚ (-1)
+
+example : ((Standard.laurent ℚ).symm (T 1)).val * ↑(common ℚ 1 ^ (-1 : ℤ)) =
+    ↑(common ℚ 0 ^ (-1 : ℤ)) := by simpa only [neg_neg] using reverse_change ℚ (-1)
+
+open GLCSchemeModulePullback
+example : (pull (Standard.overBase ℚ).hom.left).obj (sheaf ℚ (-1)) ≅ Equalizer.sheaf ℚ (-1) :=
+  pullTwist ℚ (-1)
+
+example : (pull (basic ℚ 1)).obj (sheaf ℚ 1) ≅ associated ℚ 1 1 :=
+  basicIso ℚ 1 .infinity
+
+example : shiftSection ℚ 1 * shiftSection ℚ (-1) = 1 := by
+  rw [shiftSection_eq, shiftSection_eq]
+  exact Twist.power_inv ℚ 1
+end
+end ProjectiveShiftSmoke
+namespace ProjectiveShiftProductSmoke
+noncomputable section
+open CategoryTheory Opposite AlgebraicGeometry GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.ShiftProduct GLCAffineCartier.Forms
+set_option maxHeartbeats 700000
+local notation "C₀" => ShiftProduct.standard ℚ
+
+example : IsTensor (pairing C₀ 2 (-3)) := isTensor ℚ 2 (-3)
+
+example : functions (Standard.ProjLine ℚ) ≅ Shift.sheaf ℚ 0 := ShiftProduct.unit ℚ
+
+example {T : (Standard.ProjLine ℚ).Modules}
+    {b : Bilinear (Shift.sheaf ℚ 2) (Shift.sheaf ℚ (-3)) T} (h : IsTensor b) :
+    T ≅ Shift.sheaf ℚ (2 + -3) := tensorIso ℚ 2 (-3) h
+
+-- Actual chart sections in degrees 2 and -3 have nonzero product in degree -1.
+example :
+    let i : TwoChart.Side := .infinity
+    let x := (polynomial C₀ 2 i).symm (Polynomial.X + 3)
+    let y := (polynomial C₀ (-3) i).symm (Polynomial.X - 2)
+    polynomial C₀ (2 + -3) i (times C₀ 2 (-3) _ x y) =
+      Polynomial.X ^ 2 + Polynomial.X - 6 := by
+  dsimp only
+  rw [polynomial_times, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  ring
+
+example :
+    let i : TwoChart.Side := .zero
+    let x := (polynomial C₀ 2 i).symm 2
+    let y := (polynomial C₀ (-3) i).symm 3
+    polynomial C₀ (2 + -3) i (times C₀ 2 (-3) _ x y) ≠ 0 := by
+  dsimp only
+  rw [polynomial_times, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  exact mul_ne_zero (by norm_num) (by norm_num)
+
+example :
+    Twist.coeff ℚ (Shift.shiftSection ℚ 2 * Shift.shiftSection ℚ (-3)) ≠
+      LaurentPolynomial.T 1 := by
+  rw [← Shift.shiftSection_mul, Shift.shiftSection_eq, Twist.power, RingEquiv.apply_symm_apply]
+  intro h
+  have bad := congrArg (fun p : LaurentPolynomial ℚ => p (-1)) h
+  simp only [LaurentPolynomial.T_apply, if_pos (show (2 : ℤ) + -3 = -1 by decide),
+    if_neg (show (1 : ℤ) ≠ -1 by decide)] at bad
+  exact one_ne_zero bad
+end
+end ProjectiveShiftProductSmoke
+namespace ProjectiveStandardConnectionSmoke
+open CategoryTheory AlgebraicGeometry GLC1.ProjectiveLine GLCProjectiveGlobal.OnProj
+open GLCAffineCartier.Forms (functions)
+noncomputable section
+set_option maxHeartbeats 900000
+
+-- The transported form is a section of the actual graded shift on the Proj overlap.
+example : DeRham.residue ℚ ((Cech.overlapCoordinate ℚ).symm
+    (coefficient (logarithmic ℚ (2 + -5)))) = -3 := by
+  rw [signed_residue]
+  norm_num
+
+example : DeRham.residue ℚ ((Cech.overlapCoordinate ℚ).symm
+    (coefficient (logarithmic ℚ (5 + -2)))) = 3 := by
+  rw [signed_residue]
+  norm_num
+
+example : ¬ Admits (Shift.sheaf ℚ (-3)) := by rw [shift_criterion]; decide
+example : ¬ Admits (Shift.sheaf ℚ 3) := by rw [shift_criterion]; decide
+example : Admits (Shift.sheaf ℚ (3 + -3)) := (shift_criterion _).mpr (by decide)
+
+example : Connection (ordinary (k := ℚ)) := ordinary_connection
+
+-- The horizontal frame is the actual structure-module isomorphism of shift zero.
+example :
+    let F := SheafOfModules.toSheaf (Standard.ProjLine ℚ).ringCatSheaf
+    let e := ShiftProduct.unit ℚ
+    let d := F.map e.inv ≫ ordinary
+    Connection d ∧ F.map e.hom ≫ d = ordinary := by
+  dsimp only
+  refine ⟨changeSource (ShiftProduct.unit ℚ).symm ordinary_connection, ?_⟩
+  rw [← Category.assoc, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.id_comp]
+
+example {M N : (Standard.ProjLine ℚ).Modules} (h : Line M)
+    {d : Cohomology.underlying M ⟶ Cohomology.underlying N} (hd : Connection d) :
+    ∃ (v : functions (Standard.ProjLine ℚ) ≅ M) (w : N ≅ Shift.sheaf ℚ (-2)),
+      (SheafOfModules.toSheaf _).map v.hom ≫ d ≫
+        (SheafOfModules.toSheaf _).map w.hom = ordinary :=
+  horizontal h hd
+
+end
+end ProjectiveStandardConnectionSmoke
+namespace ProjectiveStandardFiberSmoke
+open AlgebraicGeometry CategoryTheory GLC1.ProjectiveLine
+open GLCProjectiveGlobal.OnProj.AtOrigin
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 900000
+
+example : point ℚ ≫ Standard.structureMap ℚ = 𝟙 _ := point_base
+
+example : Bundle ℚ ≌ (oneDim ℚ).FullSubcategory := equivalence ℚ
+
+example (A B : Bundle ℚ) : Function.Bijective (fun f : A ⟶ B => (fiber ℚ).map f) :=
+  fiber_bijective A B
+
+example : (fiber ℚ).map (scale (-2 : ℚ)) (unitFiber.hom 3) = unitFiber.hom (-6) := by
+  rw [scale_apply]
+  norm_num
+
+example : (fiber ℚ).map (scale (-2 : ℚ)) (unitFiber.hom 3) ≠ unitFiber.hom 6 := by
+  rw [scale_apply]
+  intro h
+  have h' : (3 : ℚ) * (-2) = 6 := (ConcreteCategory.bijective_of_isIso unitFiber.hom).1 h
+  norm_num at h'
+
+example :
+    let A := trivial ℚ
+    let v := value A
+    let b := mulPair (k := ℚ)
+    tensorFiber (A := A) (B := A) (T := A) b mul_tensor
+      (v (baseScalars ℚ (-2)) ⊗ₜ[ℚ] v (baseScalars ℚ 3)) =
+        v (baseScalars ℚ (-6)) := by
+  dsimp only
+  rw [tensor_value]
+  change value (trivial ℚ) (show Γ(Standard.ProjLine ℚ,⊤) from baseScalars ℚ (-2) * baseScalars ℚ 3) = _
+  rw [← map_mul]
+  norm_num
+
+end
+end ProjectiveStandardFiberSmoke
+
 
 
 
@@ -34383,6 +34909,312 @@ expected = {
     "GLCProjectiveGlobal.Origin.GaloisLine.fixed_iff",
     "GLCProjectiveGlobal.Origin.GaloisLine.descend_hom",
     "GLCProjectiveGlobal.Origin.GaloisLine.signed",
+    "GLC1.ProjectiveLine.Standard.homogeneous_scale",
+    "GLC1.ProjectiveLine.Standard.Chart",
+    "GLC1.ProjectiveLine.Standard.linear",
+    "GLC1.ProjectiveLine.Standard.ratio",
+    "GLC1.ProjectiveLine.Standard.constZero",
+    "GLC1.ProjectiveLine.Standard.coeff",
+    "GLC1.ProjectiveLine.Standard.write",
+    "GLC1.ProjectiveLine.Standard.write_C",
+    "GLC1.ProjectiveLine.Standard.write_X",
+    "GLC1.ProjectiveLine.Standard.substitute",
+    "GLC1.ProjectiveLine.Standard.substitute_self",
+    "GLC1.ProjectiveLine.Standard.substitute_other",
+    "GLC1.ProjectiveLine.Standard.read",
+    "GLC1.ProjectiveLine.Standard.read_mk",
+    "GLC1.ProjectiveLine.Standard.read_ratio",
+    "GLC1.ProjectiveLine.Standard.val_coeff",
+    "GLC1.ProjectiveLine.Standard.read_coeff",
+    "GLC1.ProjectiveLine.Standard.ratio_mul",
+    "GLC1.ProjectiveLine.Standard.write_read",
+    "GLC1.ProjectiveLine.Standard.read_write",
+    "GLC1.ProjectiveLine.Standard.coordinate",
+    "GLC1.ProjectiveLine.Standard.ProjLine",
+    "GLC1.ProjectiveLine.Standard.patch",
+    "GLC1.ProjectiveLine.Standard.affine",
+    "GLC1.ProjectiveLine.Standard.onSections",
+    "GLC1.ProjectiveLine.Standard.onSections_X",
+    "GLC1.ProjectiveLine.Standard.inclusion",
+    "GLC1.ProjectiveLine.Standard.inclusion_open",
+    "GLC1.ProjectiveLine.Standard.image",
+    "GLC1.ProjectiveLine.Standard.irrelevant",
+    "GLC1.ProjectiveLine.Standard.covers",
+    "GLC1.ProjectiveLine.Standard.Joint",
+    "GLC1.ProjectiveLine.Standard.first",
+    "GLC1.ProjectiveLine.Standard.second",
+    "GLC1.ProjectiveLine.Standard.jointAlgebra",
+    "GLC1.ProjectiveLine.Standard.jointLocalization",
+    "GLC1.ProjectiveLine.Standard.laurent",
+    "GLC1.ProjectiveLine.Standard.laurent_first",
+    "GLC1.ProjectiveLine.Standard.units",
+    "GLC1.ProjectiveLine.Standard.laurent_second_X",
+    "GLC1.ProjectiveLine.Standard.laurent_second",
+    "GLC1.ProjectiveLine.Standard.plane",
+    "GLC1.ProjectiveLine.Standard.jointIso",
+    "GLC1.ProjectiveLine.Standard.joint_coordinates",
+    "GLC1.ProjectiveLine.Standard.coordinates_ext",
+    "GLC1.ProjectiveLine.Standard.first_leg",
+    "GLC1.ProjectiveLine.Standard.second_leg",
+    "GLC1.ProjectiveLine.Standard.square",
+    "GLC1.ProjectiveLine.Standard.index",
+    "GLC1.ProjectiveLine.Standard.comparison",
+    "GLC1.ProjectiveLine.Standard.comparison_chart",
+    "GLC1.ProjectiveLine.Standard.inverse_chart",
+    "GLC1.ProjectiveLine.Standard.structureMap",
+    "GLC1.ProjectiveLine.Standard.inclusion_base",
+    "GLC1.ProjectiveLine.Standard.comparison_base",
+    "GLC1.ProjectiveLine.Standard.overBase",
+    "GLC1.ProjectiveLine.Shift.Weight",
+    "GLC1.ProjectiveLine.Shift.weight_mul",
+    "GLC1.ProjectiveLine.Shift.weight_zero",
+    "GLC1.ProjectiveLine.Shift.weight_pow",
+    "GLC1.ProjectiveLine.Shift.frame_weight",
+    "GLC1.ProjectiveLine.Shift.times",
+    "GLC1.ProjectiveLine.Shift.piece",
+    "GLC1.ProjectiveLine.Shift.basis",
+    "GLC1.ProjectiveLine.Shift.basis_val",
+    "GLC1.ProjectiveLine.Shift.mem_piece",
+    "GLC1.ProjectiveLine.Shift.basis_product",
+    "GLC1.ProjectiveLine.Shift.generator",
+    "GLC1.ProjectiveLine.Shift.chart_piece",
+    "GLC1.ProjectiveLine.Shift.factor",
+    "GLC1.ProjectiveLine.Shift.restrict",
+    "GLC1.ProjectiveLine.Shift.common",
+    "GLC1.ProjectiveLine.Shift.common_val",
+    "GLC1.ProjectiveLine.Shift.joint_piece",
+    "GLC1.ProjectiveLine.Shift.leg",
+    "GLC1.ProjectiveLine.Shift.restrict_val",
+    "GLC1.ProjectiveLine.Shift.restrict_basis",
+    "GLC1.ProjectiveLine.Shift.restrict_mem",
+    "GLC1.ProjectiveLine.Shift.multiply",
+    "GLC1.ProjectiveLine.Shift.multiply_val",
+    "GLC1.ProjectiveLine.Shift.restriction",
+    "GLC1.ProjectiveLine.Shift.restriction_multiply",
+    "GLC1.ProjectiveLine.Shift.power",
+    "GLC1.ProjectiveLine.Shift.power_add",
+    "GLC1.ProjectiveLine.Shift.power_one",
+    "GLC1.ProjectiveLine.Shift.change_one",
+    "GLC1.ProjectiveLine.Shift.change",
+    "GLC1.ProjectiveLine.Shift.reverse_change",
+    "GLC1.ProjectiveLine.Shift.change_basis",
+    "GLC1.ProjectiveLine.Shift.change_iff",
+    "GLC1.ProjectiveLine.Shift.reverse_iff",
+    "GLC1.ProjectiveLine.Shift.restriction_zero",
+    "GLC1.ProjectiveLine.Shift.restriction_infinity",
+    "GLC1.ProjectiveLine.Shift.localValue",
+    "GLC1.ProjectiveLine.Shift.Matches",
+    "GLC1.ProjectiveLine.Shift.match_laurent",
+    "GLC1.ProjectiveLine.Shift.match_twist",
+    "GLC1.ProjectiveLine.Shift.match_section",
+    "GLC1.ProjectiveLine.Shift.associated",
+    "GLC1.ProjectiveLine.Shift.onChart",
+    "GLC1.ProjectiveLine.Shift.trivialize",
+    "GLC1.ProjectiveLine.Shift.boundary_natural",
+    "GLC1.ProjectiveLine.Shift.transport",
+    "GLC1.ProjectiveLine.Shift.basic_leg",
+    "GLC1.ProjectiveLine.Shift.chartIdentification",
+    "GLC1.ProjectiveLine.Shift.shiftSection",
+    "GLC1.ProjectiveLine.Shift.shiftSection_eq",
+    "GLC1.ProjectiveLine.Shift.shiftSection_mul",
+    "GLC1.ProjectiveLine.Shift.comparisonMap",
+    "GLC1.ProjectiveLine.Shift.comparisonMap_eq",
+    "GLC1.ProjectiveLine.Shift.zeroArrow",
+    "GLC1.ProjectiveLine.Shift.infinityArrow",
+    "GLC1.ProjectiveLine.Shift.zero_square",
+    "GLC1.ProjectiveLine.Shift.infinity_square",
+    "GLC1.ProjectiveLine.Shift.joint_pull",
+    "GLC1.ProjectiveLine.Shift.shiftSection_pull",
+    "GLC1.ProjectiveLine.Shift.left",
+    "GLC1.ProjectiveLine.Shift.right",
+    "GLC1.ProjectiveLine.Shift.model_square",
+    "GLC1.ProjectiveLine.Shift.zero",
+    "GLC1.ProjectiveLine.Shift.infinity",
+    "GLC1.ProjectiveLine.Shift.sheaf",
+    "GLC1.ProjectiveLine.Shift.proj_square",
+    "GLC1.ProjectiveLine.Shift.direct",
+    "GLC1.ProjectiveLine.Shift.direct_zero",
+    "GLC1.ProjectiveLine.Shift.direct_infinity",
+    "GLC1.ProjectiveLine.Shift.pullTwist",
+    "GLC1.ProjectiveLine.Shift.identify",
+    "GLC1.ProjectiveLine.Shift.basic",
+    "GLC1.ProjectiveLine.Shift.plane_basic",
+    "GLC1.ProjectiveLine.Shift.onBasic",
+    "GLC1.ProjectiveLine.Shift.basicIso",
+    "GLC1.ProjectiveLine.ShiftProduct.value",
+    "GLC1.ProjectiveLine.ShiftProduct.Coordinates",
+    "GLC1.ProjectiveLine.ShiftProduct.patches",
+    "GLC1.ProjectiveLine.ShiftProduct.read_res",
+    "GLC1.ProjectiveLine.ShiftProduct.detect",
+    "GLC1.ProjectiveLine.ShiftProduct.read_add",
+    "GLC1.ProjectiveLine.ShiftProduct.read_smul",
+    "GLC1.ProjectiveLine.ShiftProduct.times",
+    "GLC1.ProjectiveLine.ShiftProduct.times_read",
+    "GLC1.ProjectiveLine.ShiftProduct.pairing",
+    "GLC1.ProjectiveLine.ShiftProduct.universal",
+    "GLC1.ProjectiveLine.ShiftProduct.unitHom",
+    "GLC1.ProjectiveLine.ShiftProduct.unit_read",
+    "GLC1.ProjectiveLine.ShiftProduct.unitIso",
+    "GLC1.ProjectiveLine.ShiftProduct.move",
+    "GLC1.ProjectiveLine.ShiftProduct.move_read",
+    "GLC1.ProjectiveLine.ShiftProduct.associate",
+    "GLC1.ProjectiveLine.ShiftProduct.exchange",
+    "GLC1.ProjectiveLine.ShiftProduct.unit_left",
+    "GLC1.ProjectiveLine.ShiftProduct.unit_right",
+    "GLC1.ProjectiveLine.ShiftProduct.lift",
+    "GLC1.ProjectiveLine.ShiftProduct.lift_apply",
+    "GLC1.ProjectiveLine.ShiftProduct.unique",
+    "GLC1.ProjectiveLine.ShiftProduct.compare",
+    "GLC1.ProjectiveLine.ShiftProduct.compare_apply",
+    "GLC1.ProjectiveLine.ShiftProduct.move_unique",
+    "GLC1.ProjectiveLine.ShiftProduct.pre",
+    "GLC1.ProjectiveLine.ShiftProduct.tensorHom",
+    "GLC1.ProjectiveLine.ShiftProduct.tensorHom_apply",
+    "GLC1.ProjectiveLine.ShiftProduct.tensormove",
+    "GLC1.ProjectiveLine.ShiftProduct.tensorLeft",
+    "GLC1.ProjectiveLine.ShiftProduct.tensorRight",
+    "GLC1.ProjectiveLine.ShiftProduct.compose",
+    "GLC1.ProjectiveLine.ShiftProduct.pentagon",
+    "GLC1.ProjectiveLine.ShiftProduct.triangle",
+    "GLC1.ProjectiveLine.ShiftProduct.hexagon",
+    "GLC1.ProjectiveLine.ShiftProduct.second_hexagon",
+    "GLC1.ProjectiveLine.ShiftProduct.symmetry",
+    "GLC1.ProjectiveLine.ShiftProduct.forward",
+    "GLC1.ProjectiveLine.ShiftProduct.forward_times",
+    "GLC1.ProjectiveLine.ShiftProduct.forward_unit",
+    "GLC1.ProjectiveLine.ShiftProduct.cut",
+    "GLC1.ProjectiveLine.ShiftProduct.parameter",
+    "GLC1.ProjectiveLine.ShiftProduct.polynomial",
+    "GLC1.ProjectiveLine.ShiftProduct.polynomial_times",
+    "GLC1.ProjectiveLine.ShiftProduct.shifted",
+    "GLC1.ProjectiveLine.ShiftProduct.shifted_times",
+    "GLC1.ProjectiveLine.ShiftProduct.mapRing",
+    "GLC1.ProjectiveLine.ShiftProduct.localWeight",
+    "GLC1.ProjectiveLine.ShiftProduct.relation",
+    "GLC1.ProjectiveLine.ShiftProduct.assemble",
+    "GLC1.ProjectiveLine.ShiftProduct.make",
+    "GLC1.ProjectiveLine.ShiftProduct.chartFrame",
+    "GLC1.ProjectiveLine.ShiftProduct.readings",
+    "GLC1.ProjectiveLine.ShiftProduct.zeroLeg",
+    "GLC1.ProjectiveLine.ShiftProduct.infinityLeg",
+    "GLC1.ProjectiveLine.ShiftProduct.square",
+    "GLC1.ProjectiveLine.ShiftProduct.iso_bijective",
+    "GLC1.ProjectiveLine.ShiftProduct.free",
+    "GLC1.ProjectiveLine.ShiftProduct.power_add",
+    "GLC1.ProjectiveLine.ShiftProduct.power_zero",
+    "GLC1.ProjectiveLine.ShiftProduct.coords",
+    "GLC1.ProjectiveLine.ShiftProduct.chart",
+    "GLC1.ProjectiveLine.ShiftProduct.chart_eq",
+    "GLC1.ProjectiveLine.ShiftProduct.standard",
+    "GLC1.ProjectiveLine.ShiftProduct.isTensor",
+    "GLC1.ProjectiveLine.ShiftProduct.tensorIso",
+    "GLC1.ProjectiveLine.ShiftProduct.unit",
+    "GLC1.ProjectiveLine.ShiftProduct.gluing",
+    "GLC1.ProjectiveLine.ShiftProduct.gluing_unit",
+    "GLCProjectiveGlobal.OnProj.cover_opens",
+    "GLCProjectiveGlobal.OnProj.reflect_le",
+    "GLCProjectiveGlobal.OnProj.reindex",
+    "GLCProjectiveGlobal.OnProj.rings",
+    "GLCProjectiveGlobal.OnProj.round",
+    "GLCProjectiveGlobal.OnProj.modules",
+    "GLCProjectiveGlobal.OnProj.functionsIso",
+    "GLCProjectiveGlobal.OnProj.back_add",
+    "GLCProjectiveGlobal.OnProj.read_functions",
+    "GLCProjectiveGlobal.OnProj.Line",
+    "GLCProjectiveGlobal.OnProj.line_pull",
+    "GLCProjectiveGlobal.OnProj.indexOf",
+    "GLCProjectiveGlobal.OnProj.roundPull",
+    "GLCProjectiveGlobal.OnProj.index_iff",
+    "GLCProjectiveGlobal.OnProj.Relative",
+    "GLCProjectiveGlobal.OnProj.in_chart",
+    "GLCProjectiveGlobal.OnProj.differential",
+    "GLCProjectiveGlobal.OnProj.derivative",
+    "GLCProjectiveGlobal.OnProj.additive",
+    "GLCProjectiveGlobal.OnProj.back_relative",
+    "GLCProjectiveGlobal.OnProj.universal",
+    "GLCProjectiveGlobal.OnProj.Connection",
+    "GLCProjectiveGlobal.OnProj.changeSource",
+    "GLCProjectiveGlobal.OnProj.ordinary",
+    "GLCProjectiveGlobal.OnProj.action",
+    "GLCProjectiveGlobal.OnProj.ordinary_connection",
+    "GLCProjectiveGlobal.OnProj.Normalized",
+    "GLCProjectiveGlobal.OnProj.normalize_target",
+    "GLCProjectiveGlobal.OnProj.back_connection",
+    "GLCProjectiveGlobal.OnProj.obstruction",
+    "GLCProjectiveGlobal.OnProj.Admits",
+    "GLCProjectiveGlobal.OnProj.shift_criterion",
+    "GLCProjectiveGlobal.OnProj.criterion",
+    "GLCProjectiveGlobal.OnProj.in_standard_frame",
+    "GLCProjectiveGlobal.OnProj.horizontal",
+    "GLCProjectiveGlobal.OnProj.overlap",
+    "GLCProjectiveGlobal.OnProj.coordinate",
+    "GLCProjectiveGlobal.OnProj.coordinate_eq",
+    "GLCProjectiveGlobal.OnProj.coefficient",
+    "GLCProjectiveGlobal.OnProj.coefficient_smul",
+    "GLCProjectiveGlobal.OnProj.overlap_D",
+    "GLCProjectiveGlobal.OnProj.factor",
+    "GLCProjectiveGlobal.OnProj.factor_eq",
+    "GLCProjectiveGlobal.OnProj.factor_inverse",
+    "GLCProjectiveGlobal.OnProj.logarithmic",
+    "GLCProjectiveGlobal.OnProj.signed_residue",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.Bundle",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.Arrow",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.bundleCategory",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.forgetLine",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.unit_line",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.trivial",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.transportD",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.cancel_ordinary",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.point",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.point_base",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.atZero",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.evaluate",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.baseScalars",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.evaluate_constant",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.globals_constant",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.constant_evaluate",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.constants",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.fieldSections",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.unitFiber",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.scalar_eval",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.coordEnd",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.coord_comp",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.unit_bijective",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.free_bijective",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.free",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.no_forms",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.horizontal_section",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.form_unique",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.arrow_ext",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.tensor_lift",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.complete",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.tensor_map",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.fiber",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.fiber_bijective",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.fiber_rank",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.oneDim",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.fiberLine",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.fiber_isEquivalence",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.equivalence",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.groupoid",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.globalHom",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.value",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.coordinate",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.sectionOf",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.all_sections",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.value_frame",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.value_bijective",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.value_map",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.mulPair",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.product_frame",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.tensor_unique_at_origin",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.tensorFiber",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.tensor_value",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.tensor_natural",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.mul_tensor",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.product",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.scale",
+    "GLCProjectiveGlobal.OnProj.AtOrigin.scale_apply",
     "GLCAffineTripleOverlap.ring₁₂",
     "GLCAffineTripleOverlap.ring₁₃",
     "GLCAffineTripleOverlap.ring₂₃",

@@ -5177,6 +5177,25 @@ No dependency or toolchain upgrade is required for the former.
    degree zero. `horizontal_trivial` identifies each such operator with
    the ordinary relative differential as a sheaf arrow. This calculation
    uses only the glued two-chart scheme.
+   [Standard binary Proj](GLCProjectiveStandard.lean) identifies
+   that scheme over Spec k by sending the first affine coordinate to
+   T₁/T₀. The shift sheaves use the degree-n fractions in the basic
+   open localizations and the inversion transition X^n. Their
+   [tensor comparison](GLCProjectiveShiftProduct.lean) identifies
+   multiplication of homogeneous fractions with addition of twists.
+   [Relative line connections](GLCProjectiveStandardConnection.lean)
+   use the universal k-derivation on Proj with values in shift −2.
+   The signed residue of the transition is n. Over a characteristic-zero
+   field a connection exists exactly in degree zero.
+   [Fiber at the origin](GLCProjectiveStandardFiber.lean) uses pullback at
+   T₁/T₀ = 0 and sections on Spec k. For actual sheaves locally free of
+   rank one on both charts, `GLCProjectiveGlobal.OnProj.AtOrigin.equivalence`
+   identifies horizontal maps with linear maps of one-dimensional
+   vector spaces. Its `groupoid` restricts to isomorphisms, giving the
+   ordinary field-valued line-connection calculation relevant to
+   rank-one de Rham local systems. `tensor_natural` compares represented
+   tensor products. The core proofs use Leibniz and leave
+   curvature, families, stacks and derived comparisons to separate steps.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
    the two actual projection pullbacks by transporting the existing
    linear transition. On fractions it applies that map to the numerator.
