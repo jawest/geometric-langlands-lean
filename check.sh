@@ -155,6 +155,8 @@ import GLCApexNetTest
 import GLCApexGlueTest
 import GLCApexSplitTest
 import GLCApexFillTest
+import GLCApexCutRational
+import GLCApexCutAbsolute
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16590,6 +16592,73 @@ set_option warningAsError true
 #print axioms GLCFoundations.ApexFill.compatible
 #print axioms GLCFoundations.ApexFill.normal_support
 #print axioms GLCFoundations.ApexFill.Example.supported
+#print axioms GLCFoundations.ApexCut.Outside
+#print axioms GLCFoundations.ApexCut.add
+#print axioms GLCFoundations.ApexCut.remove
+#print axioms GLCFoundations.ApexCut.close
+#print axioms GLCFoundations.ApexCut.back
+#print axioms GLCFoundations.ApexCut.contains
+#print axioms GLCFoundations.ApexCut.image
+#print axioms GLCFoundations.ApexCut.reflects
+#print axioms GLCFoundations.ApexCut.inclusion
+#print axioms GLCFoundations.ApexCut.closure
+#print axioms GLCFoundations.ApexCut.tail
+#print axioms GLCFoundations.ApexCut.drop
+#print axioms GLCFoundations.ApexCut.covers
+#print axioms GLCFoundations.ApexCut.relative
+#print axioms GLCFoundations.ApexCut.outgoing
+#print axioms GLCFoundations.ApexCut.final_iff
+#print axioms GLCFoundations.ApexCut.realize
+#print axioms GLCFoundations.ApexCut.mapped_iff
+#print axioms GLCFoundations.ApexCut.transfer
+#print axioms GLCFoundations.ApexCut.Rational.interval
+#print axioms GLCFoundations.ApexCut.Rational.addDisk
+#print axioms GLCFoundations.ApexCut.Rational.removeDisk
+#print axioms GLCFoundations.ApexCut.Rational.contraction
+#print axioms GLCFoundations.ApexCut.Rational.triangles
+#print axioms GLCFoundations.ApexCut.Rational.signed
+#print axioms GLCFoundations.ApexCut.Rational.noniso
+#print axioms GLCFoundations.ApexCut.Rational.lost
+#print axioms GLCFoundations.ApexCut.Rational.cut
+#print axioms GLCFoundations.ApexCut.Rational.later
+#print axioms GLCFoundations.ApexCut.Rational.level
+#print axioms GLCFoundations.ApexCut.Rational.inc
+#print axioms GLCFoundations.ApexCut.Rational.classify
+#print axioms GLCFoundations.ApexCut.Rational.face
+#print axioms GLCFoundations.ApexCut.Rational.diagram
+#print axioms GLCFoundations.ApexCut.Rational.readEdge
+#print axioms GLCFoundations.ApexCut.Rational.before
+#print axioms GLCFoundations.ApexCut.Rational.beyond
+#print axioms GLCFoundations.ApexCut.Principal.chart
+#print axioms GLCFoundations.ApexCut.Principal.append
+#print axioms GLCFoundations.ApexCut.Principal.cap
+#print axioms GLCFoundations.ApexCut.Principal.ext
+#print axioms GLCFoundations.ApexCut.Principal.normal
+#print axioms GLCFoundations.ApexCut.Principal.increasing
+#print axioms GLCFoundations.ApexCut.Principal.cover
+#print axioms GLCFoundations.ApexCut.Principal.local_to_global
+#print axioms GLCFoundations.ApexCut.absolute
+#print axioms GLCFoundations.ApexCut.root
+#print axioms GLCFoundations.ApexCut.start
+#print axioms GLCFoundations.ApexCut.sweep
+#print axioms GLCFoundations.ApexCut.endpoints
+#print axioms GLCFoundations.ApexCut.spoke
+#print axioms GLCFoundations.ApexCut.spoke_eq
+#print axioms GLCFoundations.ApexCut.Reversible
+#print axioms GLCFoundations.ApexCut.legs
+#print axioms GLCFoundations.ApexCut.tail_spoke
+#print axioms GLCFoundations.ApexCut.reversible_iff
+#print axioms GLCFoundations.ApexCut.marked
+#print axioms GLCFoundations.ApexCut.root_iso
+#print axioms GLCFoundations.ApexCut.inverse_iff
+#print axioms GLCFoundations.ApexCut.root_leg
+#print axioms GLCFoundations.ApexCut.field_test
+#print axioms GLCFoundations.ApexCut.preserved
+#print axioms GLCFoundations.ApexCut.exists_absolute
+#print axioms GLCFoundations.ApexCut.Rational.blocked
+#print axioms GLCFoundations.ApexCut.Rational.beyond_cut
+#print axioms GLCFoundations.ApexCut.Rational.absolute_test
+#print axioms GLCFoundations.ApexCut.Rational.regression
 #print axioms GLCFoundations.ApexFill.Example.regression
 #print axioms GLCFoundations.ApexSplit.assembly
 #print axioms GLCFoundations.ApexSplit.windowLift
@@ -30563,6 +30632,39 @@ open GLCFoundations in
 example : ¬ Countable (Rungs.Core Neighborhood.Example.wide) :=
   ApexFill.Example.regression.1
 
+open scoped GLCFoundations.FieldStages.Weights in
+open GLCFoundations GLCFoundations.ApexCut.Rational in
+example : ¬ IsIso (NerveEdge.edgeClass (CoherentNerve.edge
+    FieldStages.Weights.Telescope.Idem.Rational.projection)) := GLCFoundations.ApexCut.Rational.lost
+
+open scoped GLCFoundations.FieldStages.Weights in
+open GLCFoundations GLCFoundations.ApexCut.Rational in
+example : Nonempty (NerveEdge.InverseTriangles (CoherentNerve.edge addDisk)) ∧
+    ¬ IsIso addDisk := ⟨⟨triangles⟩, noniso⟩
+
+open scoped GLCFoundations.FieldStages.Weights in
+open GLCFoundations GLCFoundations.ApexCut.Rational in
+example : FieldStages.Weights.Telescope.Idem.Projector.Example.measure
+    (removeDisk ≫ addDisk - 𝟙 FieldStages.Weights.Telescope.Idem.Projector.Example.complex) =
+    -1 := GLCFoundations.ApexCut.Rational.signed
+
+open GLCFoundations.ApexCut GLCFoundations.ApexCut.Rational
+    GLCFoundations.CoherentNerve.Cocones in
+example : ∃ z : ConeData (tail cut diagram) 0, IsColimitVertex _ z ∧
+    ∃ x : ConeData diagram 0, (drop cut diagram).app _ x = z ∧
+      x.tip = z.tip ∧ IsColimitVertex _ x :=
+  GLCFoundations.ApexCut.Rational.regression.2.2.2.2
+open GLCFoundations.ApexCut GLCFoundations.ApexCut.Rational in
+example : ¬ Reversible diagram := blocked
+
+open GLCFoundations.ApexCut GLCFoundations.ApexCut.Rational in
+example : Reversible (tail cut diagram) := beyond_cut
+
+open GLCFoundations GLCFoundations.ApexCut GLCFoundations.ApexCut.Rational
+    GLCFoundations.CoherentNerve.Cocones GLCFoundations.FieldStages.Weights in
+example : ∃ z : ConeData diagram 0, IsColimitVertex diagram z ∧
+    ∀ A : Ch ℚ, IsColimitVertex _ (Spaces.applyCone (Spaces.toSpaces A) z) :=
+  ApexCut.Rational.absolute_test.2.2.2.2.2
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -46337,6 +46439,73 @@ expected = {
     "GLCFoundations.ApexFill.compatible",
     "GLCFoundations.ApexFill.normal_support",
     "GLCFoundations.ApexFill.Example.supported",
+    "GLCFoundations.ApexCut.Outside",
+    "GLCFoundations.ApexCut.add",
+    "GLCFoundations.ApexCut.remove",
+    "GLCFoundations.ApexCut.close",
+    "GLCFoundations.ApexCut.back",
+    "GLCFoundations.ApexCut.contains",
+    "GLCFoundations.ApexCut.image",
+    "GLCFoundations.ApexCut.reflects",
+    "GLCFoundations.ApexCut.inclusion",
+    "GLCFoundations.ApexCut.closure",
+    "GLCFoundations.ApexCut.tail",
+    "GLCFoundations.ApexCut.drop",
+    "GLCFoundations.ApexCut.covers",
+    "GLCFoundations.ApexCut.relative",
+    "GLCFoundations.ApexCut.outgoing",
+    "GLCFoundations.ApexCut.final_iff",
+    "GLCFoundations.ApexCut.realize",
+    "GLCFoundations.ApexCut.mapped_iff",
+    "GLCFoundations.ApexCut.transfer",
+    "GLCFoundations.ApexCut.Rational.interval",
+    "GLCFoundations.ApexCut.Rational.addDisk",
+    "GLCFoundations.ApexCut.Rational.removeDisk",
+    "GLCFoundations.ApexCut.Rational.contraction",
+    "GLCFoundations.ApexCut.Rational.triangles",
+    "GLCFoundations.ApexCut.Rational.signed",
+    "GLCFoundations.ApexCut.Rational.noniso",
+    "GLCFoundations.ApexCut.Rational.lost",
+    "GLCFoundations.ApexCut.Rational.cut",
+    "GLCFoundations.ApexCut.Rational.later",
+    "GLCFoundations.ApexCut.Rational.level",
+    "GLCFoundations.ApexCut.Rational.inc",
+    "GLCFoundations.ApexCut.Rational.classify",
+    "GLCFoundations.ApexCut.Rational.face",
+    "GLCFoundations.ApexCut.Rational.diagram",
+    "GLCFoundations.ApexCut.Rational.readEdge",
+    "GLCFoundations.ApexCut.Rational.before",
+    "GLCFoundations.ApexCut.Rational.beyond",
+    "GLCFoundations.ApexCut.Principal.chart",
+    "GLCFoundations.ApexCut.Principal.append",
+    "GLCFoundations.ApexCut.Principal.cap",
+    "GLCFoundations.ApexCut.Principal.ext",
+    "GLCFoundations.ApexCut.Principal.normal",
+    "GLCFoundations.ApexCut.Principal.increasing",
+    "GLCFoundations.ApexCut.Principal.cover",
+    "GLCFoundations.ApexCut.Principal.local_to_global",
+    "GLCFoundations.ApexCut.absolute",
+    "GLCFoundations.ApexCut.root",
+    "GLCFoundations.ApexCut.start",
+    "GLCFoundations.ApexCut.sweep",
+    "GLCFoundations.ApexCut.endpoints",
+    "GLCFoundations.ApexCut.spoke",
+    "GLCFoundations.ApexCut.spoke_eq",
+    "GLCFoundations.ApexCut.Reversible",
+    "GLCFoundations.ApexCut.legs",
+    "GLCFoundations.ApexCut.tail_spoke",
+    "GLCFoundations.ApexCut.reversible_iff",
+    "GLCFoundations.ApexCut.marked",
+    "GLCFoundations.ApexCut.root_iso",
+    "GLCFoundations.ApexCut.inverse_iff",
+    "GLCFoundations.ApexCut.root_leg",
+    "GLCFoundations.ApexCut.field_test",
+    "GLCFoundations.ApexCut.preserved",
+    "GLCFoundations.ApexCut.exists_absolute",
+    "GLCFoundations.ApexCut.Rational.blocked",
+    "GLCFoundations.ApexCut.Rational.beyond_cut",
+    "GLCFoundations.ApexCut.Rational.absolute_test",
+    "GLCFoundations.ApexCut.Rational.regression",
     "GLCFoundations.ApexFill.Example.regression",
     "GLCFoundations.ApexSplit.assembly",
     "GLCFoundations.ApexSplit.windowLift",

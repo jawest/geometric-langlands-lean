@@ -5696,3 +5696,42 @@ total boundary of the one-edge Laurent function X−1 still gives the
 negative ordered degree-four class on multiplication by the original
 lift. This is a calculation in this cosimplicial de Rham model.
 Comparison with stack hypercohomology remains open.
+
+## Restriction above a finite subset
+
+`GLCApexCutFinal` specializes the reflective inclusion theorem to the
+full subposet of finite subsets containing a fixed finite set. For an
+arbitrary coherent diagram in a quasicategory, restriction of the
+join-defined cocone category lifts against every monic parameter map
+and induces boundary lifts on outgoing right mapping spaces. It detects
+and preserves colimit vertices. A given colimit cocone on the upper
+interval lifts with its whole restriction and apex fixed. Preservation
+by a simplicial map between quasicategories transfers from the upper
+interval to the full diagram. No reversibility or countability is required.
+
+`GLCApexCutRational` tests a rank-two projection before the cut and
+the inclusion of a contractible summand afterward. The inverse composite
+minus the identity reads −1 on the disk. The test lifts an actual
+colimit cocone for the restricted diagram. General preservation without
+the restricted preservation hypothesis is outside this result.
+
+## Absolute colimits beyond a reversible cut
+
+In `GLCApexCutField`, let a coherent diagram of field complexes be indexed
+by finite subsets of any type in the field universe. Fix a finite subset
+s and assume every comparison from s to a superset admits two inverse
+triangles. Theorem `ApexCut.field_test` detects initiality in the full
+join cocone category by that same inverse-triangle test on the single
+leg at s. Such a colimit exists and every such colimit is preserved by
+every simplicial map to a quasicategory in the nerve universe, including
+mapping out of any field complex.
+
+The least-vertex prism in `GLCApexCutSweep` transports the marked leg
+through the actual mixed triangles. The terminal test on finite principal
+charts and the relative filling operations of ApexFill then give
+initiality after mapping. This implication works in any quasicategory
+with that leg marked. The converse and existence here use the field
+model and the ordinary colimit of the actual cohomology legs.
+`GLCApexCutAbsolute` checks the signed rational projection and disk
+example. The projection prevents moving the cut to the empty set.
+The argument only applies under the stated reversibility assumption.
