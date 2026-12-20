@@ -5079,6 +5079,39 @@ No dependency or toolchain upgrade is required for the former.
    are the linear dual, with evaluation computed by multiplication
    upstairs. The cover remains fixed. No assertion is made that every
    line bundle splits on it.
+   [Degree on the two-chart line](GLCAffineCechIntrinsic.lean) applies
+   affine recognition to the actual chart sheaves of
+   [Twist.Datum](GLCProjectiveLineTwist.lean) over a field. Local finite
+   freeness and rank one at every prime give chart frames over the PID
+   k[X]. In these frames the infinity-to-zero transition is c X^z.
+   `GLCProjectiveDegree.classify` gives the unique twist up to chart
+   isomorphisms commuting with all transitions. In tensor frames the
+   transitions multiply, so the exponents add. This classifies gluing
+   data on this cover and does not compare to arbitrary sheaves on Proj.
+   [Global degree](GLCTwoChartReverseDescent.lean) applies this result
+   on the glued scheme `TwoChart.model k`. The definition
+   `GLCProjectiveGlobal.Line` tests local finite freeness and rank one
+   on both actual chart pullbacks, without supplied frames.
+   `classify_line` gives a unique integer twist up to global isomorphism,
+   using the matching-pair reconstruction and its chart comparison.
+   Conversely `effective` realizes every rank-one gluing datum on this
+   cover. Multiplication of chart coordinates glues on arbitrary opens
+   and represents the sheaf tensor product against all module sheaves.
+   The resulting degree adds. No identification with Mathlib's Proj
+   or general Picard stack is used.
+   [Ordinary line connections](GLCTwoChartReverseDescent.lean) on this
+   same model use the relative differential into the twist −2.
+   `signed_universal` proves its universal property against arbitrary
+   module sheaves, with Kähler frames dX and −dY on the charts.
+   `IsConnection` asks for an additive sheaf arrow satisfying Leibniz
+   on every open with a target representing the sheaf tensor product.
+   `chart_law` and `extract_forms` recover regular chart potentials
+   from that arrow. The infinity generator is X^z times the zero
+   generator, so the logarithmic class has residue z and must vanish.
+   In characteristic zero `connection_iff` gives existence exactly in
+   degree zero. `horizontal_trivial` identifies each such operator with
+   the ordinary relative differential as a sheaf arrow. This calculation
+   uses only the glued two-chart scheme.
    [The affine Čech sheaf transition](GLCAffineCechSheaf.lean) identifies
    the two actual projection pullbacks by transporting the existing
    linear transition. On fractions it applies that map to the numerator.

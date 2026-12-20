@@ -1,5 +1,8 @@
 import GLCAffineFractions
 import GLCAffineCechCategory
+import GLCProjectiveLineLogClass
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 import GLCRankOneTensor
 import Mathlib.CategoryTheory.Core
@@ -1610,3 +1613,402 @@ end Global
 
 end
 end GLCAffinePicard
+
+/-!
+# Degree on the signed two-chart projective line
+
+Classify `Twist.Datum` with locally free chart sheaves of rank one over
+a field. Equivalence uses sheaf isomorphisms commuting with every change
+map. The degree reads the exponent of the infinity-to-zero transition.
+This calculation concerns gluing data on the specified cover.
+-/
+
+namespace GLCProjectiveDegree
+open CategoryTheory Opposite AlgebraicGeometry Polynomial
+open GLCSchemeModulePullback GLCSchemeModuleScalar
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.TwoChart GLC1.ProjectiveLine.Twist
+open LaurentPolynomial (T)
+noncomputable section
+universe u
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 700000
+set_option maxRecDepth 768
+variable {k : Type u} [Field k]
+
+local notation "Cₗ" => LaurentPolynomial.C
+
+/-- Clearing the two denominators turns a Laurent unit and its inverse into
+polynomial factors of a power of X. -/
+theorem monomial (g : (LaurentPolynomial k)ˣ) :
+    ∃ z : ℤ, ∃ c : kˣ, g.val = Cₗ c.val * T z := by
+  obtain ⟨n, p, hp⟩ := LaurentPolynomial.exists_T_pow g.val
+  obtain ⟨m, q, hq⟩ := LaurentPolynomial.exists_T_pow g.inv
+  have h : p * q = X ^ (n + m) := by
+    apply Polynomial.toLaurent_injective
+    rw [map_mul, hp, hq, toLaurent_X_pow, Nat.cast_add, LaurentPolynomial.T_add,
+      mul_mul_mul_comm, g.val_inv, one_mul]
+  obtain ⟨j, _, hj⟩ := (dvd_prime_pow Polynomial.prime_X (n + m)).mp
+    (show p ∣ X ^ (n + m) from ⟨q, h.symm⟩)
+  obtain ⟨v, hv⟩ := hj.symm
+  obtain ⟨c, hc, he⟩ := Polynomial.isUnit_iff.mp v.isUnit
+  refine ⟨j - (n : ℤ), hc.unit, ?_⟩
+  change g.val = Cₗ c * _
+  rw [sub_eq_add_neg, LaurentPolynomial.T_add, ← mul_assoc, ← toLaurent_X_pow,
+    ← toLaurent_C, ← map_mul, he, mul_comm v.val, hv, hp, mul_assoc,
+    ← LaurentPolynomial.T_add, add_neg_cancel, LaurentPolynomial.T_zero, mul_one]
+
+def exponent (g : (LaurentPolynomial k)ˣ) : ℤ := (monomial g).choose
+
+theorem exponent_of_eq {g : (LaurentPolynomial k)ˣ} {z : ℤ} {c : kˣ}
+    (h : g.val = Cₗ c.val * T z) : exponent g = z := by
+  obtain ⟨d, hd⟩ := (monomial g).choose_spec
+  have e := congrArg LaurentPolynomial.degree (hd.symm.trans h)
+  rw [LaurentPolynomial.degree_C_mul_T _ _ d.ne_zero,
+      LaurentPolynomial.degree_C_mul_T _ _ c.ne_zero] at e
+  exact WithBot.coe_eq_coe.mp e
+
+theorem exponent_mul (g h : (LaurentPolynomial k)ˣ) :
+    exponent (g * h) = exponent g + exponent h := by
+  obtain ⟨c, hc⟩ := (monomial g).choose_spec
+  obtain ⟨d, hd⟩ := (monomial h).choose_spec
+  apply exponent_of_eq (c := c * d)
+  rw [Units.val_mul, Units.val_mul, hc, hd, map_mul, LaurentPolynomial.T_add, mul_mul_mul_comm]
+  rfl
+
+theorem exponent_eq_iff (g h : (LaurentPolynomial k)ˣ) :
+    exponent g = exponent h ↔ ∃ c : kˣ, g.val * Cₗ c.val = h.val := by
+  obtain ⟨a, ha⟩ := (monomial g).choose_spec
+  change g.val = Cₗ a.val * T (exponent g) at ha
+  constructor
+  · intro e
+    obtain ⟨b, hb⟩ := (monomial h).choose_spec
+    refine ⟨a⁻¹ * b, ?_⟩
+    rw [ha, hb, e, mul_right_comm, ← map_mul, ← Units.val_mul, mul_inv_cancel_left]
+    rfl
+  · rintro ⟨c, hc⟩
+    symm
+    apply exponent_of_eq (c := a * c)
+    rw [← hc, ha, mul_right_comm, Units.val_mul, map_mul]
+
+local notation "𝒪₁" Z => SheafOfModules.unit (Scheme.ringCatSheaf Z)
+local notation "A₀" => Spec (CommRingCat.of k[X])
+local notation "W₀" => Scheme.Opens.toScheme (Overlap.punctured k)
+
+open GLCAffineTildeLocalQuotient GLCAffineBundle
+
+/-- No chart basis is supplied. Projectivity embeds the finite module
+in a free one, hence it is free over the PID k[X]. -/
+def affineFrame (F : (A₀).Modules) (h : LocallyFree F)
+    (r : ∀ p, rank k[X] F p = 1) : F ≅ (𝒪₁ A₀) := by
+  let e := GLCAffineFractions.presentation F
+    ((GLCAffineQCoh.iff_fractions F).mp (qc_of_local h))
+  obtain ⟨hf, hp⟩ := (local_iff _ e).mp h
+  haveI : NoZeroSMulDivisors k[X] (Global F) := by
+    obtain ⟨s, hs⟩ := Module.projective_def.mp hp
+    constructor
+    intro a m hm
+    have he : a • s m = 0 := by rw [← map_smul, hm, map_zero]
+    exact (smul_eq_zero.mp he).imp_right (fun h' => hs.injective (h'.trans (map_zero s).symm))
+  haveI : Module.Free k[X] (Global F) := Module.free_of_finite_type_torsion_free'
+  let p : PrimeSpectrum k[X] := ⟨⊥, Ideal.bot_prime⟩
+  haveI : p.asIdeal.IsPrime := p.isPrime
+  have hr := r p
+  unfold rank Module.rankAtStalk at hr
+  rw [(LocalizedModule.equivTensorProduct p.asIdeal.primeCompl (Global F)).finrank_eq,
+    Module.finrank_baseChange] at hr
+  exact e.symm ≪≫ GLCAffineTildeUnit.frameIso (M := Global F)
+    (LinearEquiv.ofFinrankEq (R := k[X]) (Global F) k[X] (by rw [hr, Module.finrank_self]))
+
+section Scalars
+variable {Z : Scheme.{u}}
+
+private theorem scalar_comp (a b : Γ(Z, ⊤)) : scalar a ≫ scalar b = scalar (a * b) := by
+  apply ((𝒪₁ Z).unitHomEquiv.trans (sectionsTop _)).injective
+  change (scalar b).val.app (op (⊤ : Z.Opens))
+      ((scalar a).val.app (op (⊤ : Z.Opens)) (1 : Γ(Z, ⊤))) =
+    (scalar (a * b)).val.app (op (⊤ : Z.Opens)) (1 : Γ(Z, ⊤))
+  rw [scalar_atOne, scalar_atOne, scalar_app]
+  change a * Z.presheaf.map (𝟙 _) b = a * b
+  rw [Z.presheaf.map_id]
+  rfl
+
+private theorem scalar_one' : scalar (1 : Γ(Z, ⊤)) = 𝟙 (𝒪₁ Z) := by
+  apply ((𝒪₁ Z).unitHomEquiv.trans (sectionsTop _)).injective
+  exact scalar_atOne _
+
+private theorem scalar_injective : Function.Injective (scalar (Z := Z)) :=
+  ((𝒪₁ Z).unitHomEquiv.trans (sectionsTop _)).symm.injective
+
+private def scaleBy (u : Γ(Z, ⊤)ˣ) : (𝒪₁ Z) ≅ (𝒪₁ Z) where
+  hom := scalar u.val
+  inv := scalar u.inv
+  hom_inv_id := by rw [scalar_comp, u.val_inv, scalar_one']
+  inv_hom_id := by rw [scalar_comp, u.inv_val, scalar_one']
+
+private theorem readScalar (e : (𝒪₁ Z) ≅ (𝒪₁ Z)) :
+    ∃ u : Γ(Z, ⊤)ˣ, e.hom = scalar u.val := by
+  let t := (𝒪₁ Z).unitHomEquiv.trans (sectionsTop _)
+  have h (f : (𝒪₁ Z) ⟶ (𝒪₁ Z)) : scalar (t f) = f := t.symm_apply_apply f
+  refine ⟨⟨t e.hom, t e.inv, ?_, ?_⟩, (h _).symm⟩
+  · apply scalar_injective
+    rw [← scalar_comp, h, h, e.hom_inv_id, scalar_one']
+  · apply scalar_injective
+    rw [← scalar_comp, h, h, e.inv_hom_id, scalar_one']
+
+end Scalars
+
+local notation "ι₀" => Side.zero
+local notation "ι∞" => Side.infinity
+local notation "πₐ" i => projection k i
+
+variable {D E : Datum k}
+
+abbrev Frames (D : Datum k) := ∀ i, D.obj i ≅ (𝒪₁ A₀)
+
+def onOverlap (d : Frames D) (i : Side.{u}) :
+    (pull (πₐ i)).obj (D.obj i) ≅ (𝒪₁ W₀) :=
+  (pull (πₐ i)).mapIso (d i) ≪≫ pullUnitIso (πₐ i)
+
+private theorem readChange (d : Frames D) :
+    ∃ u : Γ(W₀, ⊤)ˣ, (D.change ι∞ ι₀).hom ≫ (onOverlap d ι₀).hom =
+      (onOverlap d ι∞).hom ≫ scalar u.val := by
+  obtain ⟨u, hu⟩ := readScalar ((onOverlap d ι∞).symm ≪≫ D.change ι∞ ι₀ ≪≫ onOverlap d ι₀)
+  refine ⟨u, ?_⟩
+  rw [← hu, Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id_assoc, Iso.trans_hom]
+
+/-- Actual transition from infinity to zero in the given coordinates. -/
+def entry (d : Frames D) : (LaurentPolynomial k)ˣ :=
+  Units.map (coeff k).toMonoidHom (readChange d).choose
+
+private theorem entry_spec (d : Frames D) :
+    (D.change ι∞ ι₀).hom ≫ (onOverlap d ι₀).hom =
+      (onOverlap d ι∞).hom ≫ scalar ((coeff k).symm (entry d).val) := by
+  change _ = _ ≫ scalar ((coeff k).symm (coeff k (readChange d).choose.val))
+  rw [RingEquiv.symm_apply_apply]
+  exact (readChange d).choose_spec
+
+def standard (k : Type u) [Field k] (z : ℤ) : Frames (twist k z) :=
+  fun _ => GLCAffineTildeUnit.frameIso (M := ModuleCat.of k[X] k[X]) (LinearEquiv.refl _ _)
+
+theorem entry_standard (k : Type u) [Field k] (z : ℤ) :
+    entry (standard k z) = LogClass.transition k z := by
+  apply Units.ext
+  change _ = LogClass.entry k z 1
+  rw [LogClass.entry_one]
+  apply (coeff k).symm.injective
+  apply scalar_injective
+  apply (cancel_epi (onOverlap (standard k z) ι∞).hom).mp
+  rw [← entry_spec]
+  exact change_frame k z
+
+def deg (d : Frames D) : ℤ := exponent (entry d)
+
+theorem deg_standard (k : Type u) [Field k] (z : ℤ) : deg (standard k z) = z := by
+  rw [deg, entry_standard]
+  apply exponent_of_eq (c := (1 : kˣ))
+  change LogClass.entry k z 1 = Cₗ (1 : k) * _
+  rw [LogClass.entry_one, map_one, one_mul]
+
+abbrev Changes (D E : Datum k) := ∀ i, D.obj i ≅ E.obj i
+
+/-- Commutation with all the given geometric transition maps. -/
+def Compatible (f : Changes D E) : Prop :=
+  ∀ i j, (D.change i j).hom ≫ (pull (πₐ j)).map (f j).hom =
+    (pull (πₐ i)).map (f i).hom ≫ (E.change i j).hom
+
+def Equivalent (D E : Datum k) := ∃ f : Changes D E, Compatible f
+
+private theorem compatible_iff (f : Changes D E) : Compatible f ↔
+    (D.change ι∞ ι₀).hom ≫ (pull (πₐ ι₀)).map (f ι₀).hom =
+    (pull (πₐ ι∞)).map (f ι∞).hom ≫ (E.change ι∞ ι₀).hom := by
+  refine ⟨fun h => h _ _, fun h i j => ?_⟩
+  cases i <;> cases j
+  · rw [D.identity, E.identity, Category.id_comp, Category.comp_id]
+  · apply (cancel_epi (D.change ι∞ ι₀).hom).mp
+    rw [← Category.assoc, D.cocycle, D.identity, Category.id_comp,
+      ← Category.assoc, h, Category.assoc, E.cocycle, E.identity, Category.comp_id]
+  · exact h
+  · rw [D.identity, E.identity, Category.id_comp, Category.comp_id]
+
+private def constant (c : kˣ) : Γ(A₀, ⊤)ˣ :=
+  Units.map (Scheme.ΓSpecIso (CommRingCat.of k[X])).symm.commRingCatIsoToRingEquiv.toMonoidHom
+    (Units.map Polynomial.C.toMonoidHom c)
+
+private theorem constant_exhaust (u : Γ(A₀, ⊤)ˣ) : ∃ c : kˣ, u = constant c := by
+  let r := (Scheme.ΓSpecIso (CommRingCat.of k[X])).commRingCatIsoToRingEquiv
+  have h : IsUnit (r u.val : k[X]) := u.isUnit.map r
+  obtain ⟨c, hc, he⟩ := Polynomial.isUnit_iff.mp h
+  refine ⟨hc.unit, Units.ext ?_⟩
+  change u.val = r.symm (Polynomial.C c)
+  rw [he, RingEquiv.symm_apply_apply]
+
+private theorem constant_pull (i : Side.{u}) (c : kˣ) :
+    (πₐ i).appTop (constant c).val = (coeff k).symm (Cₗ c.val) := by
+  apply (coeff k).injective
+  rw [RingEquiv.apply_symm_apply]
+  change coordinates k (πₐ i) (Polynomial.C c.val) = _
+  cases i
+  · exact (first_polynomial k _).trans (Polynomial.toLaurent_C _)
+  · exact (second_polynomial k _).trans (by rw [toLaurent_C, LaurentPolynomial.invert_C])
+
+/-- Chart coordinates of an actual sheaf isomorphism. -/
+def Represents (d : Frames D) (e : Frames E) (f : Changes D E) (c : Side.{u} → kˣ) :=
+  ∀ i, (f i).hom ≫ (e i).hom = (d i).hom ≫ scalar (constant (c i)).val
+
+theorem represents_exists (d : Frames D) (e : Frames E) (f : Changes D E) :
+    ∃ c, Represents d e f c := by
+  suffices h : ∀ i, ∃ c : kˣ, (f i).hom ≫ (e i).hom =
+      (d i).hom ≫ scalar (constant c).val by
+    choose c hc using h
+    exact ⟨c, hc⟩
+  intro i
+  obtain ⟨u, hu⟩ := readScalar ((d i).symm ≪≫ f i ≪≫ e i)
+  obtain ⟨c, rfl⟩ := constant_exhaust u
+  refine ⟨c, ?_⟩
+  rw [← hu, Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id_assoc, Iso.trans_hom]
+
+def gauge (d : Frames D) (e : Frames E) (c : Side.{u} → kˣ) : Changes D E :=
+  fun i => d i ≪≫ scaleBy (constant (c i)) ≪≫ (e i).symm
+
+theorem represents_gauge (d : Frames D) (e : Frames E) (c : Side.{u} → kˣ) :
+    Represents d e (gauge d e c) c := by
+  intro i
+  rw [gauge, Iso.trans_hom, Iso.trans_hom, Iso.symm_hom, Category.assoc, Category.assoc,
+    Iso.inv_hom_id, Category.comp_id]
+  rfl
+
+private theorem represents_pull {d : Frames D} {e : Frames E} {f : Changes D E}
+    {c : Side.{u} → kˣ} (h : Represents d e f c) (i : Side.{u}) :
+    (pull (πₐ i)).map (f i).hom ≫ (onOverlap e i).hom =
+      (onOverlap d i).hom ≫ scalar ((coeff k).symm (Cₗ (c i).val)) := by
+  change _ ≫ (pull (πₐ i)).map (e i).hom ≫ (pullUnitIso (πₐ i)).hom =
+    ((pull (πₐ i)).map (d i).hom ≫ (pullUnitIso (πₐ i)).hom) ≫ _
+  rw [← Category.assoc, ← Functor.map_comp, h i, Functor.map_comp, Category.assoc,
+    pullUnitIso_scalar, constant_pull, Category.assoc]
+
+/-- The full overlap condition, in infinity-to-zero orientation. -/
+theorem gauge_iff {d : Frames D} {e : Frames E} {f : Changes D E}
+    {c : Side.{u} → kˣ} (h : Represents d e f c) :
+    Compatible f ↔ (entry d).val * Cₗ (c ι₀).val = Cₗ (c ι∞).val * (entry e).val := by
+  rw [compatible_iff, ← cancel_mono (onOverlap e ι₀).hom, Category.assoc, Category.assoc,
+    represents_pull h ι₀, entry_spec, ← Category.assoc, ← Category.assoc _ (onOverlap e ι∞).hom,
+    entry_spec, represents_pull h ι∞, Category.assoc, Category.assoc,
+    cancel_epi, scalar_comp, scalar_comp, scalar_injective.eq_iff, ← map_mul,
+    ← map_mul, (coeff k).symm.injective.eq_iff]
+
+theorem equivalent_iff (d : Frames D) (e : Frames E) :
+    Equivalent D E ↔ deg d = deg e := by
+  rw [deg, deg, exponent_eq_iff]
+  constructor
+  · rintro ⟨f, hf⟩
+    obtain ⟨c, hc⟩ := represents_exists d e f
+    refine ⟨c ι₀ * (c ι∞)⁻¹, ?_⟩
+    rw [Units.val_mul, map_mul, ← mul_assoc, (gauge_iff hc).mp hf,
+      mul_right_comm, ← map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, map_one, one_mul]
+  · rintro ⟨a, ha⟩
+    let c : Side.{u} → kˣ := fun i => match i with | .zero => a | .infinity => 1
+    refine ⟨gauge d e c, (gauge_iff (represents_gauge d e c)).mpr ?_⟩
+    change (entry d).val * Cₗ a.val = Cₗ (1 : k) * _
+    rw [ha, map_one, one_mul]
+
+/-- Local finite freeness on each affine chart, with rank one at every
+prime. This condition contains no choice of chart trivializations. -/
+def IsLine (D : Datum k) : Prop :=
+  ∀ i, LocallyFree (D.obj i) ∧ ∀ p, rank k[X] (D.obj i) p = 1
+
+def framesOfLine (h : IsLine D) : Frames D :=
+  fun i => affineFrame (D.obj i) (h i).1 (h i).2
+
+theorem isLine_of_frames (d : Frames D) : IsLine D := by
+  intro i
+  let M := ModuleCat.of k[X] k[X]
+  let v : ModuleCat.tilde M ≅ D.obj i :=
+    GLCAffineTildeUnit.frameIso (M := M) (LinearEquiv.refl _ _) ≪≫ (d i).symm
+  refine ⟨(local_iff M v).mpr ⟨inferInstance, inferInstance⟩, fun p => ?_⟩
+  let m : Global (D.obj i) ≅ M :=
+    (GLCAffineQCoh.affine k[X]).fullyFaithfulFunctor.preimageIso
+      (InducedCategory.isoMk
+        (GLCAffineFractions.presentation _ (GLCAffineFractions.of_presentation _ v) ≪≫ v.symm))
+  refine (rank_congr k[X] m p).trans ?_
+  unfold Module.rankAtStalk
+  rw [(LocalizedModule.equivTensorProduct p.asIdeal.primeCompl M).finrank_eq,
+    Module.finrank_baseChange]
+  exact Module.finrank_self _
+
+theorem deg_independent (d e : Frames D) : deg d = deg e :=
+  (equivalent_iff d e).mp ⟨fun _ => Iso.refl _, by
+    intro i j
+    rw [Iso.refl_hom, Iso.refl_hom, (pull (πₐ j)).map_id, (pull (πₐ i)).map_id,
+      Category.id_comp, Category.comp_id]⟩
+
+/-- Every rank-one datum on this cover is equivalent, by actual
+compatible sheaf isomorphisms, to a unique integer twist. -/
+theorem classify (h : IsLine D) : ∃! z : ℤ, Equivalent D (twist k z) := by
+  let d := framesOfLine h
+  refine ⟨deg d, (equivalent_iff d (standard k _)).mpr (deg_standard k _).symm, ?_⟩
+  intro z hz
+  exact (deg_standard k z).symm.trans ((equivalent_iff d (standard k z)).mp hz).symm
+
+theorem twists_iff (k : Type u) [Field k] (m n : ℤ) :
+    Equivalent (twist k m) (twist k n) ↔ m = n := by
+  rw [equivalent_iff (standard k m) (standard k n), deg_standard, deg_standard]
+
+/-- In the two coordinates, glue regular chart modules by an arbitrary
+Laurent unit. The second projection already incorporates inversion. -/
+def fromUnit (g : (LaurentPolynomial k)ˣ) : Datum k :=
+  let r := scaleBy (Z := W₀) (Units.map (coeff k).symm.toMonoidHom g)
+  let a : ∀ i, restricted k i ≅ (𝒪₁ W₀) := fun i => match i with
+    | .zero => trivial (πₐ ι₀)
+    | .infinity => trivial (πₐ ι∞) ≪≫ r
+  { obj := fun _ => chartLine k
+    change := fun i j => a i ≪≫ (a j).symm
+    identity := fun i => (a i).hom_inv_id
+    cocycle := by
+      intro i j l
+      simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc] }
+
+def coordinatesOfUnit (g : (LaurentPolynomial k)ˣ) : Frames (fromUnit g) :=
+  fun _ => GLCAffineTildeUnit.frameIso (M := ModuleCat.of k[X] k[X]) (LinearEquiv.refl _ _)
+
+theorem entry_fromUnit (g : (LaurentPolynomial k)ˣ) : entry (coordinatesOfUnit g) = g := by
+  apply Units.ext
+  apply (coeff k).symm.injective
+  apply scalar_injective
+  apply (cancel_epi (onOverlap (coordinatesOfUnit g) ι∞).hom).mp
+  rw [← entry_spec]
+  change (((trivial (πₐ ι∞)).hom ≫ scalar ((coeff k).symm g.val)) ≫
+      (trivial (πₐ ι₀)).inv) ≫ (trivial (πₐ ι₀)).hom = _
+  rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+  rfl
+
+/-- The product transition in tensor frames, up to the same geometric
+equivalence. In particular it is independent of both frame choices. -/
+theorem product_twist (d : Frames D) (e : Frames E) (z : ℤ) :
+    Equivalent (fromUnit (entry d * entry e)) (twist k z) ↔ deg d + deg e = z := by
+  rw [equivalent_iff (coordinatesOfUnit _) (standard k z), deg_standard,
+    deg, entry_fromUnit, exponent_mul]
+  rfl
+
+local notation "L₀" => LaurentPolynomial k
+
+/-- Multiplication identifies the tensor of the two overlap actions
+with the transition used in the product. -/
+theorem tensor_entry (d : Frames D) (e : Frames E) :
+    (TensorProduct.congr
+      (LinearEquiv.smulOfUnit (entry d) : L₀ ≃ₗ[L₀] L₀)
+      (LinearEquiv.smulOfUnit (entry e) : L₀ ≃ₗ[L₀] L₀)).trans
+        (TensorProduct.lid L₀ L₀) =
+    (TensorProduct.lid L₀ L₀).trans
+      (LinearEquiv.smulOfUnit (entry (coordinatesOfUnit (entry d * entry e)))) := by
+  rw [entry_fromUnit]
+  apply LinearEquiv.ext
+  intro v
+  obtain ⟨x, rfl⟩ := (TensorProduct.lid L₀ L₀).symm.surjective v
+  rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
+    TensorProduct.lid_symm_apply, TensorProduct.congr_tmul, TensorProduct.lid_tmul]
+  change ((entry d).val * 1) * ((entry e).val * x) = ((entry d).val * (entry e).val) * x
+  rw [mul_one, mul_assoc]
+
+end
+end GLCProjectiveDegree

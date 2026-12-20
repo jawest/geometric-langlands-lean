@@ -1222,6 +1222,85 @@ set_option warningAsError true
 #print axioms GLCAffinePicard.evaluation
 #print axioms GLCAffinePicard.evaluation_tmul
 #print axioms GLCAffinePicard.dualSections
+#print axioms GLCProjectiveDegree.monomial
+#print axioms GLCProjectiveDegree.exponent
+#print axioms GLCProjectiveDegree.exponent_of_eq
+#print axioms GLCProjectiveDegree.exponent_mul
+#print axioms GLCProjectiveDegree.exponent_eq_iff
+#print axioms GLCProjectiveDegree.affineFrame
+#print axioms GLCProjectiveDegree.Frames
+#print axioms GLCProjectiveDegree.onOverlap
+#print axioms GLCProjectiveDegree.entry
+#print axioms GLCProjectiveDegree.standard
+#print axioms GLCProjectiveDegree.entry_standard
+#print axioms GLCProjectiveDegree.deg
+#print axioms GLCProjectiveDegree.deg_standard
+#print axioms GLCProjectiveDegree.Changes
+#print axioms GLCProjectiveDegree.Compatible
+#print axioms GLCProjectiveDegree.Equivalent
+#print axioms GLCProjectiveDegree.Represents
+#print axioms GLCProjectiveDegree.represents_exists
+#print axioms GLCProjectiveDegree.gauge
+#print axioms GLCProjectiveDegree.represents_gauge
+#print axioms GLCProjectiveDegree.gauge_iff
+#print axioms GLCProjectiveDegree.equivalent_iff
+#print axioms GLCProjectiveDegree.IsLine
+#print axioms GLCProjectiveDegree.framesOfLine
+#print axioms GLCProjectiveDegree.isLine_of_frames
+#print axioms GLCProjectiveDegree.deg_independent
+#print axioms GLCProjectiveDegree.classify
+#print axioms GLCProjectiveDegree.twists_iff
+#print axioms GLCProjectiveDegree.fromUnit
+#print axioms GLCProjectiveDegree.coordinatesOfUnit
+#print axioms GLCProjectiveDegree.entry_fromUnit
+#print axioms GLCProjectiveDegree.product_twist
+#print axioms GLCProjectiveDegree.tensor_entry
+#print axioms GLCProjectiveGlobal.via
+#print axioms GLCProjectiveGlobal.restrict
+#print axioms GLCProjectiveGlobal.restrict_iso
+#print axioms GLCProjectiveGlobal.chartIso
+#print axioms GLCProjectiveGlobal.chart_compatible
+#print axioms GLCProjectiveGlobal.Normal
+#print axioms GLCProjectiveGlobal.readAt
+#print axioms GLCProjectiveGlobal.normalize
+#print axioms GLCProjectiveGlobal.paired
+#print axioms GLCProjectiveGlobal.paired_chart
+#print axioms GLCProjectiveGlobal.realize
+#print axioms GLCProjectiveGlobal.twist_iff
+#print axioms GLCProjectiveGlobal.Line
+#print axioms GLCProjectiveGlobal.twist_line
+#print axioms GLCProjectiveGlobal.classify_line
+#print axioms GLCProjectiveGlobal.degree
+#print axioms GLCProjectiveGlobal.iso_degree
+#print axioms GLCProjectiveGlobal.degree_eq
+#print axioms GLCProjectiveGlobal.same_degree
+#print axioms GLCProjectiveGlobal.effective
+#print axioms GLCProjectiveGlobal.tensor_normal
+#print axioms GLCProjectiveGlobal.tensor_twist
+#print axioms GLCProjectiveGlobal.tensor_iso
+#print axioms GLCProjectiveGlobal.tensor_degree
+#print axioms GLCProjectiveGlobal.openIntersection
+#print axioms GLCProjectiveGlobal.localCoord
+#print axioms GLCProjectiveGlobal.inside
+#print axioms GLCProjectiveGlobal.toEdge
+#print axioms GLCProjectiveGlobal.overlap_coord
+#print axioms GLCProjectiveGlobal.signedDifferential
+#print axioms GLCProjectiveGlobal.signed_polynomial
+#print axioms GLCProjectiveGlobal.signed_edge
+#print axioms GLCProjectiveGlobal.signed_universal
+#print axioms GLCProjectiveGlobal.IsConnection
+#print axioms GLCProjectiveGlobal.act
+#print axioms GLCProjectiveGlobal.edgeValue
+#print axioms GLCProjectiveGlobal.chart_law
+#print axioms GLCProjectiveGlobal.extract_forms
+#print axioms GLCProjectiveGlobal.residue_obstruction
+#print axioms GLCProjectiveGlobal.degree_zero
+#print axioms GLCProjectiveGlobal.trivialization
+#print axioms GLCProjectiveGlobal.trivialization_read
+#print axioms GLCProjectiveGlobal.in_frame
+#print axioms GLCProjectiveGlobal.plain
+#print axioms GLCProjectiveGlobal.connection_iff
+#print axioms GLCProjectiveGlobal.horizontal_trivial
 #print axioms GLCAffineTripleOverlap.ring₁₂
 #print axioms GLCAffineTripleOverlap.ring₁₃
 #print axioms GLCAffineTripleOverlap.ring₂₃
@@ -26345,6 +26424,132 @@ end Picard
 end
 end AffineLineSmoke
 
+namespace ProjectiveDegreeSmoke
+open GLCProjectiveDegree GLC1.ProjectiveLine GLC1.ProjectiveLine.TwoChart
+open LaurentPolynomial (T)
+noncomputable section
+set_option maxHeartbeats 750000
+
+-- The direction matters. A change by 2 at zero and 5 at infinity
+-- removes the coefficient 5/2 from the degree −3 transition.
+private def mixed : (LaurentPolynomial ℚ)ˣ :=
+  Units.map LaurentPolynomial.C.toMonoidHom (Units.mk0 (5/2 : ℚ) (by norm_num)) *
+    LogClass.transition ℚ (-3)
+
+private def factors (a b : ℚˣ) : Side.{0} → ℚˣ
+  | .zero => a
+  | .infinity => b
+
+private theorem oriented (a b : ℚˣ) :
+    Compatible (gauge (coordinatesOfUnit mixed) (standard ℚ (-3)) (factors a b)) ↔
+      5/2 * a.val = b.val := by
+  rw [gauge_iff (represents_gauge _ _ _), entry_fromUnit, entry_standard]
+  change LaurentPolynomial.C (5/2 : ℚ) * LogClass.entry ℚ (-3) 1 *
+    LaurentPolynomial.C a.val = LaurentPolynomial.C b.val * LogClass.entry ℚ (-3) 1 ↔ _
+  rw [LogClass.entry_one, mul_right_comm, ← map_mul,
+    (LaurentPolynomial.isUnit_T (-3)).mul_left_inj, ← Polynomial.toLaurent_C,
+    ← Polynomial.toLaurent_C, Polynomial.toLaurent_inj, Polynomial.C_inj]
+
+example : Compatible (gauge (coordinatesOfUnit mixed) (standard ℚ (-3))
+    (factors (Units.mk0 2 (by norm_num)) (Units.mk0 5 (by norm_num)))) := by
+  rw [oriented]
+  norm_num
+
+example : ¬ Compatible (gauge (coordinatesOfUnit mixed) (standard ℚ (-3))
+    (factors (Units.mk0 5 (by norm_num)) (Units.mk0 2 (by norm_num)))) := by
+  rw [oriented]
+  norm_num
+
+example : ∃! z, Equivalent (fromUnit mixed) (Twist.twist ℚ z) :=
+  classify (isLine_of_frames (coordinatesOfUnit mixed))
+
+example : Equivalent (fromUnit (entry (standard ℚ (-3)) * entry (standard ℚ 2)))
+    (Twist.twist ℚ (-1)) := by
+  rw [product_twist, deg_standard, deg_standard]
+  norm_num
+
+end
+end ProjectiveDegreeSmoke
+
+namespace ProjectiveGlobalSmoke
+open CategoryTheory GLCProjectiveGlobal
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.Equalizer GLC1.ProjectiveLine.TwoChart
+open GLCAffineCartier.Forms
+noncomputable section
+set_option maxHeartbeats 800000
+
+example : degree (twist_line ℚ (-3)) = -3 :=
+  (degree_eq _ _).mpr ⟨Iso.refl _⟩
+
+example : ¬ Nonempty (sheaf ℚ (-3) ≅ sheaf ℚ 2) := by
+  rw [same_degree (twist_line ℚ (-3)) (twist_line ℚ 2),
+    (degree_eq (twist_line ℚ (-3)) (-3)).mpr ⟨Iso.refl _⟩,
+    (degree_eq (twist_line ℚ 2) 2).mpr ⟨Iso.refl _⟩]
+  norm_num
+
+-- Restrict both charts of a negative twist to the actual intersection.
+-- The numerator X at infinity is inverted before multiplication.
+example : LogClass.entry ℚ (-3) Polynomial.X = LaurentPolynomial.T (-4) := by
+  rw [LogClass.entry_eq]
+  change LaurentPolynomial.invert (Polynomial.toLaurent Polynomial.X) *
+    LaurentPolynomial.T (-3) = (LaurentPolynomial.T (-4) : LaurentPolynomial ℚ)
+  rw [Polynomial.toLaurent_X, LaurentPolynomial.invert_T, ← LaurentPolynomial.T_add]
+  rfl
+
+example : GLCProjectiveDegree.Compatible (chartIso ℚ (-3)) :=
+  chart_compatible ℚ (-3)
+
+example : ∃ b : Bilinear (sheaf ℚ (-3)) (sheaf ℚ 2) (sheaf ℚ (-1)), IsTensor b := by
+  have h := tensor_twist (twist_line ℚ (-3)) (twist_line ℚ 2)
+  rw [(degree_eq (twist_line ℚ (-3)) (-3)).mpr ⟨Iso.refl _⟩,
+    (degree_eq (twist_line ℚ 2) 2).mpr ⟨Iso.refl _⟩] at h
+  exact h
+
+end
+end ProjectiveGlobalSmoke
+
+namespace ProjectiveGlobalConnectionSmoke
+open CategoryTheory AlgebraicGeometry GLCProjectiveGlobal
+open GLC1.ProjectiveLine TwoChart Equalizer Cohomology
+open LaurentPolynomial (T)
+noncomputable section
+set_option maxHeartbeats 800000
+attribute [local instance] GLCProjectiveGlobal.openIntersection
+
+-- The relative differential of the actual Laurent section X⁻¹ has
+-- coefficient −X⁻² in the zero frame. The signed infinity frame is −dY.
+example : edgeValue (normalize _ (chart_compatible ℚ (-2))) Side.zero
+    (signedDifferential.app _ ((toEdge (k := ℚ)).symm (T (-1)))) =
+    -(T (-2) : LaurentPolynomial ℚ) := by
+  rw [edgeValue, signed_edge, RingEquiv.apply_symm_apply, Forms.D_inverse,
+    map_smul, Forms.laurentFrame_dX, smul_eq_mul, mul_one]
+
+-- Evaluate the sheaf logarithmic derivative of the actual transition.
+example : let g := LogClass.transition ℚ (-3)
+    DeRham.residue ℚ ((Cech.overlapCoordinate ℚ).symm ((g⁻¹).val *
+      edgeValue (normalize _ (chart_compatible ℚ (-2))) Side.zero
+        (signedDifferential.app _ ((toEdge (k := ℚ)).symm g.val)))) = -3 := by
+  intro g
+  rw [edgeValue, signed_edge, RingEquiv.apply_symm_apply, ← smul_eq_mul, ← map_smul]
+  change DeRham.degreeTwo ℚ (LogClass.twistClass ℚ (-3)) = -3
+  rw [LogClass.class_residue]
+  norm_num
+
+example : ¬ ∃ (N : (model ℚ).Modules) (d : underlying (sheaf ℚ (-3)) ⟶ underlying N),
+    IsConnection d := by
+  rw [connection_iff (twist_line ℚ (-3)),
+    (degree_eq (twist_line ℚ (-3)) (-3)).mpr ⟨Iso.refl _⟩]
+  decide
+
+example : ∃ (N : (model ℚ).Modules) (d : underlying (sheaf ℚ 0) ⟶ underlying N),
+    IsConnection d := by
+  rw [connection_iff (twist_line ℚ 0)]
+  exact (degree_eq _ _).mpr ⟨Iso.refl _⟩
+
+end
+end ProjectiveGlobalConnectionSmoke
+
+
 
 
 section AmitsurAlgebraSmoke
@@ -33377,6 +33582,85 @@ expected = {
     "GLCAffinePicard.evaluation",
     "GLCAffinePicard.evaluation_tmul",
     "GLCAffinePicard.dualSections",
+    "GLCProjectiveDegree.monomial",
+    "GLCProjectiveDegree.exponent",
+    "GLCProjectiveDegree.exponent_of_eq",
+    "GLCProjectiveDegree.exponent_mul",
+    "GLCProjectiveDegree.exponent_eq_iff",
+    "GLCProjectiveDegree.affineFrame",
+    "GLCProjectiveDegree.Frames",
+    "GLCProjectiveDegree.onOverlap",
+    "GLCProjectiveDegree.entry",
+    "GLCProjectiveDegree.standard",
+    "GLCProjectiveDegree.entry_standard",
+    "GLCProjectiveDegree.deg",
+    "GLCProjectiveDegree.deg_standard",
+    "GLCProjectiveDegree.Changes",
+    "GLCProjectiveDegree.Compatible",
+    "GLCProjectiveDegree.Equivalent",
+    "GLCProjectiveDegree.Represents",
+    "GLCProjectiveDegree.represents_exists",
+    "GLCProjectiveDegree.gauge",
+    "GLCProjectiveDegree.represents_gauge",
+    "GLCProjectiveDegree.gauge_iff",
+    "GLCProjectiveDegree.equivalent_iff",
+    "GLCProjectiveDegree.IsLine",
+    "GLCProjectiveDegree.framesOfLine",
+    "GLCProjectiveDegree.isLine_of_frames",
+    "GLCProjectiveDegree.deg_independent",
+    "GLCProjectiveDegree.classify",
+    "GLCProjectiveDegree.twists_iff",
+    "GLCProjectiveDegree.fromUnit",
+    "GLCProjectiveDegree.coordinatesOfUnit",
+    "GLCProjectiveDegree.entry_fromUnit",
+    "GLCProjectiveDegree.product_twist",
+    "GLCProjectiveDegree.tensor_entry",
+    "GLCProjectiveGlobal.via",
+    "GLCProjectiveGlobal.restrict",
+    "GLCProjectiveGlobal.restrict_iso",
+    "GLCProjectiveGlobal.chartIso",
+    "GLCProjectiveGlobal.chart_compatible",
+    "GLCProjectiveGlobal.Normal",
+    "GLCProjectiveGlobal.readAt",
+    "GLCProjectiveGlobal.normalize",
+    "GLCProjectiveGlobal.paired",
+    "GLCProjectiveGlobal.paired_chart",
+    "GLCProjectiveGlobal.realize",
+    "GLCProjectiveGlobal.twist_iff",
+    "GLCProjectiveGlobal.Line",
+    "GLCProjectiveGlobal.twist_line",
+    "GLCProjectiveGlobal.classify_line",
+    "GLCProjectiveGlobal.degree",
+    "GLCProjectiveGlobal.iso_degree",
+    "GLCProjectiveGlobal.degree_eq",
+    "GLCProjectiveGlobal.same_degree",
+    "GLCProjectiveGlobal.effective",
+    "GLCProjectiveGlobal.tensor_normal",
+    "GLCProjectiveGlobal.tensor_twist",
+    "GLCProjectiveGlobal.tensor_iso",
+    "GLCProjectiveGlobal.tensor_degree",
+    "GLCProjectiveGlobal.openIntersection",
+    "GLCProjectiveGlobal.localCoord",
+    "GLCProjectiveGlobal.inside",
+    "GLCProjectiveGlobal.toEdge",
+    "GLCProjectiveGlobal.overlap_coord",
+    "GLCProjectiveGlobal.signedDifferential",
+    "GLCProjectiveGlobal.signed_polynomial",
+    "GLCProjectiveGlobal.signed_edge",
+    "GLCProjectiveGlobal.signed_universal",
+    "GLCProjectiveGlobal.IsConnection",
+    "GLCProjectiveGlobal.act",
+    "GLCProjectiveGlobal.edgeValue",
+    "GLCProjectiveGlobal.chart_law",
+    "GLCProjectiveGlobal.extract_forms",
+    "GLCProjectiveGlobal.residue_obstruction",
+    "GLCProjectiveGlobal.degree_zero",
+    "GLCProjectiveGlobal.trivialization",
+    "GLCProjectiveGlobal.trivialization_read",
+    "GLCProjectiveGlobal.in_frame",
+    "GLCProjectiveGlobal.plain",
+    "GLCProjectiveGlobal.connection_iff",
+    "GLCProjectiveGlobal.horizontal_trivial",
     "GLCAffineTripleOverlap.ring₁₂",
     "GLCAffineTripleOverlap.ring₁₃",
     "GLCAffineTripleOverlap.ring₂₃",
