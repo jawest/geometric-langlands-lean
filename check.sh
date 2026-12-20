@@ -240,6 +240,7 @@ import GLCSpectralSplitConormal
 import GLCSpectralLaurentCoeff
 import GLCSpectralCoeffMaps
 import GLCIdealResolution
+import GLCIdealMixed
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20058,6 +20059,71 @@ set_option warningAsError true
 #print axioms GLCIdealResolution.bottom_tor_zero
 #print axioms GLCIdealResolution.epsilon_normalized
 #print axioms GLCIdealResolution.tensorCokernelIso_read_assoc
+#print axioms GLCIdealResolution.Mixed.Killed
+#print axioms GLCIdealResolution.Mixed.coefficientTensor
+#print axioms GLCIdealResolution.Mixed.tensor_subtype_zero
+#print axioms GLCIdealResolution.Mixed.tensorResolution
+#print axioms GLCIdealResolution.Mixed.tensor_out_zero
+#print axioms GLCIdealResolution.Mixed.tensor_in
+#print axioms GLCIdealResolution.Mixed.tensorCokernel
+#print axioms GLCIdealResolution.Mixed.tensorCokernelIso
+#print axioms GLCIdealResolution.Mixed.tensorCokernelIso_read
+#print axioms GLCIdealResolution.Mixed.torObject
+#print axioms GLCIdealResolution.Mixed.torTensor
+#print axioms GLCIdealResolution.Mixed.classMap
+#print axioms GLCIdealResolution.Mixed.classMap_read
+#print axioms GLCIdealResolution.Mixed.classMap_pure
+#print axioms GLCIdealResolution.Mixed.classMap_epi
+#print axioms GLCIdealResolution.Mixed.mapComplex
+#print axioms GLCIdealResolution.Mixed.mapSc
+#print axioms GLCIdealResolution.Mixed.scData
+#print axioms GLCIdealResolution.Mixed.cokernelMap
+#print axioms GLCIdealResolution.Mixed.sc_homology_natural
+#print axioms GLCIdealResolution.Mixed.sc_homology_inv_natural
+#print axioms GLCIdealResolution.Mixed.homology_sc_natural
+#print axioms GLCIdealResolution.Mixed.homology_sc_inv_natural
+#print axioms GLCIdealResolution.Mixed.tor_map
+#print axioms GLCIdealResolution.Mixed.classMap_natural
+#print axioms GLCIdealResolution.Mixed.natural
+#print axioms GLCIdealResolution.Mixed.killedQuotient
+#print axioms GLCIdealResolution.Mixed.quotientTensor
+#print axioms GLCIdealResolution.Mixed.mixedQuotient
+#print axioms GLCIdealResolution.Mixed.mixedQuotient_class_one
+#print axioms GLCIdealResolution.Mixed.quotientMap
+#print axioms GLCIdealResolution.Mixed.idealInclusion
+#print axioms GLCIdealResolution.Mixed.quotientMap_mk
+#print axioms GLCIdealResolution.Mixed.inclusion_comp
+#print axioms GLCIdealResolution.Mixed.idealLift
+#print axioms GLCIdealResolution.Mixed.spliceLift
+#print axioms GLCIdealResolution.Mixed.spliceLift_zero
+#print axioms GLCIdealResolution.Mixed.resolvedComplex
+#print axioms GLCIdealResolution.Mixed.resolvedSc
+#print axioms GLCIdealResolution.Mixed.resolvedCokernel
+#print axioms GLCIdealResolution.Mixed.resolved_sc_natural
+#print axioms GLCIdealResolution.Mixed.resolved_sc_inv_natural
+#print axioms GLCIdealResolution.Mixed.resolved_homology_natural
+#print axioms GLCIdealResolution.Mixed.resolved_homology_inv_natural
+#print axioms GLCIdealResolution.Mixed.resolved_tor_map
+#print axioms GLCIdealResolution.Mixed.resolved_class_natural
+#print axioms GLCIdealResolution.Mixed.resolved_natural
+#print axioms GLCIdealResolution.Mixed.diagonal
+#print axioms GLCIdealResolution.Mixed.cotangentMap
+#print axioms GLCIdealResolution.Mixed.cotangentMap_class
+#print axioms GLCIdealResolution.Mixed.cotangent_square
+#print axioms GLCIdealResolution.Mixed.cotangent_comparison
+#print axioms GLCIdealResolution.Mixed.diagonal_natural
+#print axioms GLCIdealResolution.Mixed.diagonal_natural_chosen
+#print axioms GLCIdealResolution.Mixed.diagonal_zero
+#print axioms GLCIdealResolution.Mixed.diagonal_nonzero
+#print axioms GLCIdealResolution.Mixed.polynomialIdeal
+#print axioms GLCIdealResolution.Mixed.power_not_mem
+#print axioms GLCIdealResolution.Mixed.powerElement
+#print axioms GLCIdealResolution.Mixed.power_class_nonzero
+#print axioms GLCIdealResolution.Mixed.square_to_first_zero
+#print axioms GLCIdealResolution.Mixed.cube_to_square_nonzero
+#print axioms GLCIdealResolution.Mixed.diagonal_class
+#print axioms GLCIdealResolution.Mixed.polynomial_controls
+#print axioms GLCIdealResolution.Mixed.tensorCokernelIso_read_assoc
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -32661,6 +32727,21 @@ example : IsZero (((Tor (ModuleCat.{0} ℚ) 1).obj
     (ModuleCat.of ℚ (ℚ ⧸ (⊥ : Ideal ℚ)))).obj (ModuleCat.of ℚ (ℚ ⧸ (⊥ : Ideal ℚ)))) := bottom_tor_zero
 end
 end IdealResolutionSmoke
+
+namespace IdealMixedSmoke
+open CategoryTheory CategoryTheory.Limits GLCIdealResolution GLCIdealResolution.Mixed
+open scoped Polynomial TensorProduct
+noncomputable section
+example :
+    ((polynomialIdeal ^ 2).toCotangent (powerElement 2) ≠ 0) ∧
+    diagonal (polynomialIdeal ^ 2) polynomialIdeal (Ideal.pow_le_self (by decide)) = 0 ∧
+    (torOneCotangent (polynomialIdeal ^ 2)).hom
+      (diagonal (polynomialIdeal ^ 3) (polynomialIdeal ^ 2) (Ideal.pow_le_pow_right (by decide))
+        ((torOneCotangent (polynomialIdeal ^ 3)).inv ((polynomialIdeal ^ 3).toCotangent (powerElement 3)))) ≠ 0 := polynomial_controls
+example :
+    diagonal (polynomialIdeal ^ 3) (polynomialIdeal ^ 2) (Ideal.pow_le_pow_right (by decide)) ≠ 0 := cube_to_square_nonzero
+end
+end IdealMixedSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -32789,6 +32870,71 @@ expected = {
     "GLCIdealResolution.bottom_tor_zero",
     "GLCIdealResolution.epsilon_normalized",
     "GLCIdealResolution.tensorCokernelIso_read_assoc",
+    "GLCIdealResolution.Mixed.Killed",
+    "GLCIdealResolution.Mixed.coefficientTensor",
+    "GLCIdealResolution.Mixed.tensor_subtype_zero",
+    "GLCIdealResolution.Mixed.tensorResolution",
+    "GLCIdealResolution.Mixed.tensor_out_zero",
+    "GLCIdealResolution.Mixed.tensor_in",
+    "GLCIdealResolution.Mixed.tensorCokernel",
+    "GLCIdealResolution.Mixed.tensorCokernelIso",
+    "GLCIdealResolution.Mixed.tensorCokernelIso_read",
+    "GLCIdealResolution.Mixed.torObject",
+    "GLCIdealResolution.Mixed.torTensor",
+    "GLCIdealResolution.Mixed.classMap",
+    "GLCIdealResolution.Mixed.classMap_read",
+    "GLCIdealResolution.Mixed.classMap_pure",
+    "GLCIdealResolution.Mixed.classMap_epi",
+    "GLCIdealResolution.Mixed.mapComplex",
+    "GLCIdealResolution.Mixed.mapSc",
+    "GLCIdealResolution.Mixed.scData",
+    "GLCIdealResolution.Mixed.cokernelMap",
+    "GLCIdealResolution.Mixed.sc_homology_natural",
+    "GLCIdealResolution.Mixed.sc_homology_inv_natural",
+    "GLCIdealResolution.Mixed.homology_sc_natural",
+    "GLCIdealResolution.Mixed.homology_sc_inv_natural",
+    "GLCIdealResolution.Mixed.tor_map",
+    "GLCIdealResolution.Mixed.classMap_natural",
+    "GLCIdealResolution.Mixed.natural",
+    "GLCIdealResolution.Mixed.killedQuotient",
+    "GLCIdealResolution.Mixed.quotientTensor",
+    "GLCIdealResolution.Mixed.mixedQuotient",
+    "GLCIdealResolution.Mixed.mixedQuotient_class_one",
+    "GLCIdealResolution.Mixed.quotientMap",
+    "GLCIdealResolution.Mixed.idealInclusion",
+    "GLCIdealResolution.Mixed.quotientMap_mk",
+    "GLCIdealResolution.Mixed.inclusion_comp",
+    "GLCIdealResolution.Mixed.idealLift",
+    "GLCIdealResolution.Mixed.spliceLift",
+    "GLCIdealResolution.Mixed.spliceLift_zero",
+    "GLCIdealResolution.Mixed.resolvedComplex",
+    "GLCIdealResolution.Mixed.resolvedSc",
+    "GLCIdealResolution.Mixed.resolvedCokernel",
+    "GLCIdealResolution.Mixed.resolved_sc_natural",
+    "GLCIdealResolution.Mixed.resolved_sc_inv_natural",
+    "GLCIdealResolution.Mixed.resolved_homology_natural",
+    "GLCIdealResolution.Mixed.resolved_homology_inv_natural",
+    "GLCIdealResolution.Mixed.resolved_tor_map",
+    "GLCIdealResolution.Mixed.resolved_class_natural",
+    "GLCIdealResolution.Mixed.resolved_natural",
+    "GLCIdealResolution.Mixed.diagonal",
+    "GLCIdealResolution.Mixed.cotangentMap",
+    "GLCIdealResolution.Mixed.cotangentMap_class",
+    "GLCIdealResolution.Mixed.cotangent_square",
+    "GLCIdealResolution.Mixed.cotangent_comparison",
+    "GLCIdealResolution.Mixed.diagonal_natural",
+    "GLCIdealResolution.Mixed.diagonal_natural_chosen",
+    "GLCIdealResolution.Mixed.diagonal_zero",
+    "GLCIdealResolution.Mixed.diagonal_nonzero",
+    "GLCIdealResolution.Mixed.polynomialIdeal",
+    "GLCIdealResolution.Mixed.power_not_mem",
+    "GLCIdealResolution.Mixed.powerElement",
+    "GLCIdealResolution.Mixed.power_class_nonzero",
+    "GLCIdealResolution.Mixed.square_to_first_zero",
+    "GLCIdealResolution.Mixed.cube_to_square_nonzero",
+    "GLCIdealResolution.Mixed.diagonal_class",
+    "GLCIdealResolution.Mixed.polynomial_controls",
+    "GLCIdealResolution.Mixed.tensorCokernelIso_read_assoc",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
