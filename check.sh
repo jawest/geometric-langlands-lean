@@ -244,6 +244,7 @@ import GLCIdealMixed
 import GLCIdealKernel
 import GLCIdealShift
 import GLCTorusConormal
+import GLCIdealChange
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20265,6 +20266,61 @@ set_option warningAsError true
 #print axioms GLCTorusConormal.inverse_conormal_one
 #print axioms GLCTorusConormal.shear_coordinates
 #print axioms GLCTorusConormal.shear_not_diagonal
+#print axioms GLCIdealChange.idealMap
+#print axioms GLCIdealChange.idealMap_val
+#print axioms GLCIdealChange.reduce_le
+#print axioms GLCIdealChange.reduce
+#print axioms GLCIdealChange.reduce_one
+#print axioms GLCIdealChange.tensor_one_surjective
+#print axioms GLCIdealChange.Lifts
+#print axioms GLCIdealChange.restrict
+#print axioms GLCIdealChange.restrictMap
+#print axioms GLCIdealChange.zeroLift
+#print axioms GLCIdealChange.zeroLift_aug
+#print axioms GLCIdealChange.targetShort
+#print axioms GLCIdealChange.targetExact
+#print axioms GLCIdealChange.zeroLift_cycle
+#print axioms GLCIdealChange.oneLift
+#print axioms GLCIdealChange.oneLift_chain
+#print axioms GLCIdealChange.chosenLifts
+#print axioms GLCIdealChange.torObj
+#print axioms GLCIdealChange.reducedOne
+#print axioms GLCIdealChange.reducedTwo
+#print axioms GLCIdealChange.reducedOne_read
+#print axioms GLCIdealChange.reducedTwo_read
+#print axioms GLCIdealChange.reduced_chain
+#print axioms GLCIdealChange.fromCoker
+#print axioms GLCIdealChange.fromCoker_read
+#print axioms GLCIdealChange.classEpi
+#print axioms GLCIdealChange.class_boundary
+#print axioms GLCIdealChange.reduced_boundary
+#print axioms GLCIdealChange.induced
+#print axioms GLCIdealChange.induced_read
+#print axioms GLCIdealChange.torMap
+#print axioms GLCIdealChange.torMap_one
+#print axioms GLCIdealChange.torMap_class
+#print axioms GLCIdealChange.lift_independent
+#print axioms GLCIdealChange.conormalMap
+#print axioms GLCIdealChange.conormalMap_class
+#print axioms GLCIdealChange.conormal_natural
+#print axioms GLCIdealChange.comparison_independent
+#print axioms GLCIdealChange.resolution_independent
+#print axioms GLCIdealChange.fixed_ring
+#print axioms GLCIdealChange.composition
+#print axioms GLCIdealChange.actual_mapCotangent
+#print axioms GLCIdealChange.torusMap
+#print axioms GLCIdealChange.torusMap_read
+#print axioms GLCIdealChange.torusMap_matrix
+#print axioms GLCIdealChange.torusMap_character
+#print axioms GLCIdealChange.torusMap_coordinate
+#print axioms GLCIdealChange.squareProject
+#print axioms GLCIdealChange.squareProject_controls
+#print axioms GLCIdealChange.shear_controls
+#print axioms GLCIdealChange.Lifts.mk
+#print axioms GLCIdealChange.Lifts.zero
+#print axioms GLCIdealChange.Lifts.one
+#print axioms GLCIdealChange.Lifts.aug
+#print axioms GLCIdealChange.Lifts.chain
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -32927,6 +32983,24 @@ example :
     conormalPull ℚ 2 shear (characterClass ℚ 2 (axis 0)) ≠ characterClass ℚ 2 (axis 0) := GLCTorusConormal.shear_not_diagonal
 end
 end TorusConormalSmoke
+
+namespace IdealChangeSmoke
+open CategoryTheory GLCTorusFrame GLCTorusConormal GLCIdealResolution GLCIdealChange
+noncomputable section
+example :
+    coordinate ℚ 2 0 ((torOneCotangent (ideal ℚ 2)).hom
+      (torusMap ℚ 2 2 squareProject (torCharacter ℚ 2 (axis 0)))) = 2 ∧
+    torusMap ℚ 2 2 squareProject (torCharacter ℚ 2 (axis 1)) = 0 :=
+  squareProject_controls
+
+example :
+    coordinate ℚ 2 1 ((torOneCotangent (ideal ℚ 2)).hom
+      (torusMap ℚ 2 2 shear (torCharacter ℚ 2 (axis 0)))) = 1 ∧
+    coordinate ℚ 2 1 ((torOneCotangent (ideal ℚ 2)).hom
+      (torusMap ℚ 2 2 inverseShear (torCharacter ℚ 2 (axis 0)))) = -1 :=
+  shear_controls
+end
+end IdealChangeSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33258,6 +33332,61 @@ expected = {
     "GLCTorusConormal.inverse_conormal_one",
     "GLCTorusConormal.shear_coordinates",
     "GLCTorusConormal.shear_not_diagonal",
+    "GLCIdealChange.idealMap",
+    "GLCIdealChange.idealMap_val",
+    "GLCIdealChange.reduce_le",
+    "GLCIdealChange.reduce",
+    "GLCIdealChange.reduce_one",
+    "GLCIdealChange.tensor_one_surjective",
+    "GLCIdealChange.Lifts",
+    "GLCIdealChange.restrict",
+    "GLCIdealChange.restrictMap",
+    "GLCIdealChange.zeroLift",
+    "GLCIdealChange.zeroLift_aug",
+    "GLCIdealChange.targetShort",
+    "GLCIdealChange.targetExact",
+    "GLCIdealChange.zeroLift_cycle",
+    "GLCIdealChange.oneLift",
+    "GLCIdealChange.oneLift_chain",
+    "GLCIdealChange.chosenLifts",
+    "GLCIdealChange.torObj",
+    "GLCIdealChange.reducedOne",
+    "GLCIdealChange.reducedTwo",
+    "GLCIdealChange.reducedOne_read",
+    "GLCIdealChange.reducedTwo_read",
+    "GLCIdealChange.reduced_chain",
+    "GLCIdealChange.fromCoker",
+    "GLCIdealChange.fromCoker_read",
+    "GLCIdealChange.classEpi",
+    "GLCIdealChange.class_boundary",
+    "GLCIdealChange.reduced_boundary",
+    "GLCIdealChange.induced",
+    "GLCIdealChange.induced_read",
+    "GLCIdealChange.torMap",
+    "GLCIdealChange.torMap_one",
+    "GLCIdealChange.torMap_class",
+    "GLCIdealChange.lift_independent",
+    "GLCIdealChange.conormalMap",
+    "GLCIdealChange.conormalMap_class",
+    "GLCIdealChange.conormal_natural",
+    "GLCIdealChange.comparison_independent",
+    "GLCIdealChange.resolution_independent",
+    "GLCIdealChange.fixed_ring",
+    "GLCIdealChange.composition",
+    "GLCIdealChange.actual_mapCotangent",
+    "GLCIdealChange.torusMap",
+    "GLCIdealChange.torusMap_read",
+    "GLCIdealChange.torusMap_matrix",
+    "GLCIdealChange.torusMap_character",
+    "GLCIdealChange.torusMap_coordinate",
+    "GLCIdealChange.squareProject",
+    "GLCIdealChange.squareProject_controls",
+    "GLCIdealChange.shear_controls",
+    "GLCIdealChange.Lifts.mk",
+    "GLCIdealChange.Lifts.zero",
+    "GLCIdealChange.Lifts.one",
+    "GLCIdealChange.Lifts.aug",
+    "GLCIdealChange.Lifts.chain",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
