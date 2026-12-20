@@ -5260,6 +5260,17 @@ No dependency or toolchain upgrade is required for the former.
    motivates the unit self-intersection. Neither a Betti stack nor a
    comparison with the based signed Čech complex is constructed here.
 
+   The [projective resolution comparison](GLCSpectralLaurentTor.lean)
+   reindexes the two terms in homological degrees 1 and 0. The
+   augmentation is a quasi-isomorphism in A-modules. Under Mathlib's
+   left-derived functor of tensoring with k in the first slot, evaluation
+   on k identifies with the tensor of this resolution in the homotopy
+   category. The proof uses the zero tensor differential to obtain
+   Tor₁ᴬ(k,k) ≅ k as A-modules, with A acting by evaluation at 1.
+   The multiplication and signed lifts above remain computations on
+   the explicit resolution. No comparison of derived algebra structures
+   or functoriality of Tor under a change of rings is asserted.
+
    The [K-projectivity test](GLCSpectralProjective.lean) lifts cycles
    recursively on this basis. Signed Hom from the resolution into any
    acyclic target with the exterior action is acyclic. The [countable

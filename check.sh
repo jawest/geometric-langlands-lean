@@ -233,6 +233,7 @@ import GLCSpectralPeriodLocalization
 import GLCSpectralCellLocalization
 import GLCSpectralKoszulTest
 import GLCSpectralLaurentUnit
+import GLCSpectralLaurentTor
 import GLCSpectralShiftAlias
 import GLCSpectralWeightCharacter
 import GLCSpectralWeightDerivedSupport
@@ -8469,6 +8470,19 @@ set_option warningAsError true
 #print axioms GLCSpectral.LaurentUnit.multiplier
 #print axioms GLCSpectral.LaurentUnit.signs
 #print axioms GLCSpectral.LaurentUnit.lifted_signs
+#print axioms GLCSpectral.LaurentUnit.Derived.terms
+#print axioms GLCSpectral.LaurentUnit.Derived.arrow
+#print axioms GLCSpectral.LaurentUnit.Derived.two
+#print axioms GLCSpectral.LaurentUnit.Derived.first
+#print axioms GLCSpectral.LaurentUnit.Derived.higher
+#print axioms GLCSpectral.LaurentUnit.Derived.acyclic_pos
+#print axioms GLCSpectral.LaurentUnit.Derived.free
+#print axioms GLCSpectral.LaurentUnit.Derived.tensorBy
+#print axioms GLCSpectral.LaurentUnit.Derived.H₁
+#print axioms GLCSpectral.LaurentUnit.Derived.atUnit
+#print axioms GLCSpectral.LaurentUnit.Derived.comparison
+#print axioms GLCSpectral.LaurentUnit.Derived.tensor_zero
+#print axioms GLCSpectral.LaurentUnit.Derived.torOne
 #print axioms GLCSpectral.Koszul.unitScalars
 #print axioms GLCSpectral.Koszul.freeScalars
 #print axioms GLCSpectral.Koszul.unitTower
@@ -21834,6 +21848,38 @@ example : (carried ℚ (square ℚ) ε).snd = 2 ∧ (carried ℚ (inverse ℚ) �
 end
 end LaurentUnitSmoke
 
+namespace LaurentTorSmoke
+open CategoryTheory GLCSpectral.LaurentUnit
+noncomputable section
+set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 650000
+local notation "B" => LaurentPolynomial ℚ
+attribute [local instance 5] GLCSpectral.LaurentUnit.residue
+attribute [local instance high] Semiring.toModule
+
+example : QuasiIso (Derived.atUnit ℚ).π := (Derived.atUnit ℚ).quasiIso
+
+example : Nonempty
+    (((Derived.tensorBy (R := B) ℚ).leftDerivedToHomotopyCategory.obj (ModuleCat.of B ℚ)) ≅
+     (((Derived.tensorBy (R := B) ℚ).mapHomologicalComplex (ComplexShape.down ℕ) ⋙
+       HomotopyCategory.quotient _ _).obj (Derived.two (boundary ℚ)))) :=
+  ⟨Derived.comparison ℚ⟩
+
+example :
+    ∃ x : ((Tor (ModuleCat.{0} B) 1).obj (ModuleCat.of B ℚ)).obj (ModuleCat.of B ℚ),
+      x ≠ 0 ∧ (Derived.torOne ℚ).hom x = (1 : ℚ) := by
+  let e := Derived.torOne ℚ
+  have h : e.hom (e.inv (1 : ℚ)) = (1 : ℚ) := by
+    rw [← ModuleCat.comp_apply, e.inv_hom_id]
+    rfl
+  refine ⟨e.inv (1 : ℚ), ?_, h⟩
+  intro hz
+  rw [hz, map_zero] at h
+  exact zero_ne_one h
+
+end
+end LaurentTorSmoke
+
 namespace SpectralSumSmoke
 open GLCSpectral
 noncomputable section
@@ -33445,6 +33491,19 @@ expected = {
     "GLCSpectral.LaurentUnit.multiplier",
     "GLCSpectral.LaurentUnit.signs",
     "GLCSpectral.LaurentUnit.lifted_signs",
+    "GLCSpectral.LaurentUnit.Derived.terms",
+    "GLCSpectral.LaurentUnit.Derived.arrow",
+    "GLCSpectral.LaurentUnit.Derived.two",
+    "GLCSpectral.LaurentUnit.Derived.first",
+    "GLCSpectral.LaurentUnit.Derived.higher",
+    "GLCSpectral.LaurentUnit.Derived.acyclic_pos",
+    "GLCSpectral.LaurentUnit.Derived.free",
+    "GLCSpectral.LaurentUnit.Derived.tensorBy",
+    "GLCSpectral.LaurentUnit.Derived.H₁",
+    "GLCSpectral.LaurentUnit.Derived.atUnit",
+    "GLCSpectral.LaurentUnit.Derived.comparison",
+    "GLCSpectral.LaurentUnit.Derived.tensor_zero",
+    "GLCSpectral.LaurentUnit.Derived.torOne",
     "GLCSpectral.Koszul.unitScalars",
     "GLCSpectral.Koszul.freeScalars",
     "GLCSpectral.Koszul.unitTower",
