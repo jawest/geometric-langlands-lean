@@ -5271,6 +5271,20 @@ No dependency or toolchain upgrade is required for the former.
    the explicit resolution. No comparison of derived algebra structures
    or functoriality of Tor under a change of rings is asserted.
 
+   For this Laurent augmentation the subsequent [change-of-rings
+   calculation](GLCSpectralLaurentAction.lean) constructs the degree-one
+   comparison on Mathlib’s Tor object. For an endomorphism σ of A
+   preserving evaluation, it lifts the identity on k to a chain map
+   from the free resolution to its restriction along σ. The induced
+   tensor map sends a ⊗ x to a ⊗ g(x) in both degrees. Applying homology
+   and the projective-resolution comparison gives the same Tor map for
+   every such lift of this resolution. The explicit lifts above give
+   precisely this map. The exterior coordinate intertwines it with the
+   action on the odd line. Over ℚ the nonzero class with coordinate 1
+   goes to coordinates 2 and −1 under squaring and inversion.
+   This comparison is specific to degree one and this augmented ring.
+   It makes no assertion about multiplication on a derived algebra.
+
    The [K-projectivity test](GLCSpectralProjective.lean) lifts cycles
    recursively on this basis. Signed Hom from the resolution into any
    acyclic target with the exterior action is acyclic. The [countable

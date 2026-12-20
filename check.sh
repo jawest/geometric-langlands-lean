@@ -234,6 +234,7 @@ import GLCSpectralCellLocalization
 import GLCSpectralKoszulTest
 import GLCSpectralLaurentUnit
 import GLCSpectralLaurentTor
+import GLCSpectralLaurentAction
 import GLCSpectralShiftAlias
 import GLCSpectralWeightCharacter
 import GLCSpectralWeightDerivedSupport
@@ -8483,6 +8484,45 @@ set_option warningAsError true
 #print axioms GLCSpectral.LaurentUnit.Derived.comparison
 #print axioms GLCSpectral.LaurentUnit.Derived.tensor_zero
 #print axioms GLCSpectral.LaurentUnit.Derived.torOne
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.read_window
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.read
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.twist
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.value
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.eval
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.pair
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.tensorPair
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.applyTensor
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.coord
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.on_pure
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.tensored
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.inducedChain
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.pure_components
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.TorLine
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.torMap
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.termIso
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.term_square
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.cls
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.to_term
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.on_class
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.relation
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.explicitLift
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.lifts_id
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.lifted_odd
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.factor
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.exists_factor
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.exists_lift
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.changeTor
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.any_lift
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.acts
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.independent
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.explicit_agrees
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.coordinate
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.cls_injective
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.symbol
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.symbol_cls
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.symbol_action
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.nonzero
+#print axioms GLCSpectral.LaurentUnit.Derived.Change.signed
 #print axioms GLCSpectral.Koszul.unitScalars
 #print axioms GLCSpectral.Koszul.freeScalars
 #print axioms GLCSpectral.Koszul.unitTower
@@ -21880,6 +21920,44 @@ example :
 end
 end LaurentTorSmoke
 
+namespace LaurentActionSmoke
+open CategoryTheory GLCSpectral.LaurentUnit GLCSpectral.LaurentUnit.Derived.Change
+noncomputable section
+set_option synthInstance.maxHeartbeats 130000
+set_option maxHeartbeats 750000
+local notation "A" => LaurentPolynomial ℚ
+attribute [local instance 5] GLCSpectral.LaurentUnit.residue
+attribute [local instance high] Semiring.toModule
+
+example (f : Lift ℚ) :
+    changeTor ℚ f.sub f.preserves = torMap ℚ f.sub (explicitLift ℚ f) :=
+  explicit_agrees ℚ f
+
+example (f : Lift ℚ) (x : TorLine ℚ) :
+    symbol ℚ (changeTor ℚ f.sub f.preserves x) = carried ℚ f (symbol ℚ x) :=
+  symbol_action ℚ f x
+
+example :
+    ∃ x : ((Tor (ModuleCat.{0} A) 1).obj (ModuleCat.of A ℚ)).obj (ModuleCat.of A ℚ),
+      x ≠ 0 ∧ (Derived.torOne ℚ).hom x = (1 : ℚ) ∧
+      (Derived.torOne ℚ).hom (changeTor ℚ (square ℚ).sub (square ℚ).preserves x) = (2 : ℚ) ∧
+      (Derived.torOne ℚ).hom (changeTor ℚ (inverse ℚ).sub (inverse ℚ).preserves x) = (-1 : ℚ) := by
+  refine ⟨cls ℚ 1, nonzero ℚ, coordinate ℚ 1, ?_⟩
+  rw [(signed ℚ).1, (signed ℚ).2, coordinate, coordinate]
+  exact ⟨rfl,rfl⟩
+
+example :
+    changeTor ℚ (square ℚ).sub (square ℚ).preserves ≠
+    changeTor ℚ (inverse ℚ).sub (inverse ℚ).preserves := by
+  intro h
+  have e := (signed ℚ).1
+  rw [h,(signed ℚ).2] at e
+  have bad := cls_injective ℚ e
+  norm_num at bad
+
+end
+end LaurentActionSmoke
+
 namespace SpectralSumSmoke
 open GLCSpectral
 noncomputable section
@@ -33504,6 +33582,45 @@ expected = {
     "GLCSpectral.LaurentUnit.Derived.comparison",
     "GLCSpectral.LaurentUnit.Derived.tensor_zero",
     "GLCSpectral.LaurentUnit.Derived.torOne",
+    "GLCSpectral.LaurentUnit.Derived.Change.read_window",
+    "GLCSpectral.LaurentUnit.Derived.Change.read",
+    "GLCSpectral.LaurentUnit.Derived.Change.twist",
+    "GLCSpectral.LaurentUnit.Derived.Change.value",
+    "GLCSpectral.LaurentUnit.Derived.Change.eval",
+    "GLCSpectral.LaurentUnit.Derived.Change.pair",
+    "GLCSpectral.LaurentUnit.Derived.Change.tensorPair",
+    "GLCSpectral.LaurentUnit.Derived.Change.applyTensor",
+    "GLCSpectral.LaurentUnit.Derived.Change.coord",
+    "GLCSpectral.LaurentUnit.Derived.Change.on_pure",
+    "GLCSpectral.LaurentUnit.Derived.Change.tensored",
+    "GLCSpectral.LaurentUnit.Derived.Change.inducedChain",
+    "GLCSpectral.LaurentUnit.Derived.Change.pure_components",
+    "GLCSpectral.LaurentUnit.Derived.Change.TorLine",
+    "GLCSpectral.LaurentUnit.Derived.Change.torMap",
+    "GLCSpectral.LaurentUnit.Derived.Change.termIso",
+    "GLCSpectral.LaurentUnit.Derived.Change.term_square",
+    "GLCSpectral.LaurentUnit.Derived.Change.cls",
+    "GLCSpectral.LaurentUnit.Derived.Change.to_term",
+    "GLCSpectral.LaurentUnit.Derived.Change.on_class",
+    "GLCSpectral.LaurentUnit.Derived.Change.relation",
+    "GLCSpectral.LaurentUnit.Derived.Change.explicitLift",
+    "GLCSpectral.LaurentUnit.Derived.Change.lifts_id",
+    "GLCSpectral.LaurentUnit.Derived.Change.lifted_odd",
+    "GLCSpectral.LaurentUnit.Derived.Change.factor",
+    "GLCSpectral.LaurentUnit.Derived.Change.exists_factor",
+    "GLCSpectral.LaurentUnit.Derived.Change.exists_lift",
+    "GLCSpectral.LaurentUnit.Derived.Change.changeTor",
+    "GLCSpectral.LaurentUnit.Derived.Change.any_lift",
+    "GLCSpectral.LaurentUnit.Derived.Change.acts",
+    "GLCSpectral.LaurentUnit.Derived.Change.independent",
+    "GLCSpectral.LaurentUnit.Derived.Change.explicit_agrees",
+    "GLCSpectral.LaurentUnit.Derived.Change.coordinate",
+    "GLCSpectral.LaurentUnit.Derived.Change.cls_injective",
+    "GLCSpectral.LaurentUnit.Derived.Change.symbol",
+    "GLCSpectral.LaurentUnit.Derived.Change.symbol_cls",
+    "GLCSpectral.LaurentUnit.Derived.Change.symbol_action",
+    "GLCSpectral.LaurentUnit.Derived.Change.nonzero",
+    "GLCSpectral.LaurentUnit.Derived.Change.signed",
     "GLCSpectral.Koszul.unitScalars",
     "GLCSpectral.Koszul.freeScalars",
     "GLCSpectral.Koszul.unitTower",
