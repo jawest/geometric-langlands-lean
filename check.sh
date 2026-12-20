@@ -241,6 +241,7 @@ import GLCSpectralLaurentCoeff
 import GLCSpectralCoeffMaps
 import GLCIdealResolution
 import GLCIdealMixed
+import GLCIdealKernel
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20124,6 +20125,66 @@ set_option warningAsError true
 #print axioms GLCIdealResolution.Mixed.diagonal_class
 #print axioms GLCIdealResolution.Mixed.polynomial_controls
 #print axioms GLCIdealResolution.Mixed.tensorCokernelIso_read_assoc
+#print axioms GLCIdealResolution.Kernel.inclusionTensor
+#print axioms GLCIdealResolution.Kernel.action
+#print axioms GLCIdealResolution.Kernel.action_pure
+#print axioms GLCIdealResolution.Kernel.sc
+#print axioms GLCIdealResolution.Kernel.sc_in
+#print axioms GLCIdealResolution.Kernel.sc_out
+#print axioms GLCIdealResolution.Kernel.sc_p_zero
+#print axioms GLCIdealResolution.Kernel.scCokernel
+#print axioms GLCIdealResolution.Kernel.sc_desc
+#print axioms GLCIdealResolution.Kernel.scData
+#print axioms GLCIdealResolution.Kernel.torKernel
+#print axioms GLCIdealResolution.Kernel.torAction
+#print axioms GLCIdealResolution.Kernel.data_g
+#print axioms GLCIdealResolution.Kernel.inclusion_natural
+#print axioms GLCIdealResolution.Kernel.kernelMap
+#print axioms GLCIdealResolution.Kernel.coefficientMapData
+#print axioms GLCIdealResolution.Kernel.torKernel_natural
+#print axioms GLCIdealResolution.Kernel.action_natural
+#print axioms GLCIdealResolution.Kernel.actionMap
+#print axioms GLCIdealResolution.Kernel.action_kernel_compare
+#print axioms GLCIdealResolution.Kernel.torAction_natural
+#print axioms GLCIdealResolution.Kernel.torZero
+#print axioms GLCIdealResolution.Kernel.reduction
+#print axioms GLCIdealResolution.Kernel.reduction_square
+#print axioms GLCIdealResolution.Kernel.action_reduction_zero
+#print axioms GLCIdealResolution.Kernel.action_reduction_exact
+#print axioms GLCIdealResolution.Kernel.torInclusion
+#print axioms GLCIdealResolution.Kernel.torInclusion_exact
+#print axioms GLCIdealResolution.Kernel.torInclusion_mono
+#print axioms GLCIdealResolution.Kernel.reduction_epi
+#print axioms GLCIdealResolution.Kernel.torZeroMap
+#print axioms GLCIdealResolution.Kernel.torZeroMap_epi
+#print axioms GLCIdealResolution.Kernel.action_torZero_exact
+#print axioms GLCIdealResolution.Kernel.free_action
+#print axioms GLCIdealResolution.Kernel.free_action_mono
+#print axioms GLCIdealResolution.Kernel.free_tor_zero
+#print axioms GLCIdealResolution.Kernel.polynomialIdeal
+#print axioms GLCIdealResolution.Kernel.polynomial_free_nonzero
+#print axioms GLCIdealResolution.Kernel.nonannihilated_control
+#print axioms GLCIdealResolution.Kernel.resolved_inclusion
+#print axioms GLCIdealResolution.Kernel.resolvedKernelMap
+#print axioms GLCIdealResolution.Kernel.resolvedMapData
+#print axioms GLCIdealResolution.Kernel.resolved_natural
+#print axioms GLCIdealResolution.Kernel.quotientAction
+#print axioms GLCIdealResolution.Kernel.quotientAction_mk
+#print axioms GLCIdealResolution.Kernel.quotient_action_square
+#print axioms GLCIdealResolution.Kernel.quotientTorKernel
+#print axioms GLCIdealResolution.Kernel.intersectionMap
+#print axioms GLCIdealResolution.Kernel.intersection_surjective
+#print axioms GLCIdealResolution.Kernel.intersection_ker
+#print axioms GLCIdealResolution.Kernel.intersectionTor
+#print axioms GLCIdealResolution.Kernel.comaximal_tor_zero
+#print axioms GLCIdealResolution.Kernel.polyFirst
+#print axioms GLCIdealResolution.Kernel.polySecond
+#print axioms GLCIdealResolution.Kernel.polyIntersection
+#print axioms GLCIdealResolution.Kernel.poly_intersection_nonzero
+#print axioms GLCIdealResolution.Kernel.poly_tor_nonzero
+#print axioms GLCIdealResolution.Kernel.poly_action_nonzero
+#print axioms GLCIdealResolution.Kernel.mixed_nonannihilated_control
+#print axioms GLCIdealResolution.Kernel.action_kernel_compare_assoc
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -32742,6 +32803,20 @@ example :
     diagonal (polynomialIdeal ^ 3) (polynomialIdeal ^ 2) (Ideal.pow_le_pow_right (by decide)) ≠ 0 := cube_to_square_nonzero
 end
 end IdealMixedSmoke
+
+namespace IdealKernelSmoke
+open CategoryTheory CategoryTheory.Limits GLCIdealResolution.Kernel
+open GLCIdealResolution.Mixed (torObject)
+open scoped Polynomial TensorProduct
+noncomputable section
+example :
+    IsZero (torObject (polynomialIdeal ^ 1) (ModuleCat.of ℚ[X] ℚ[X])) ∧
+      (1 : ℚ[X]) ⊗ₜ[ℚ[X]] (GLCIdealResolution.Mixed.powerElement 1 : ↥(polynomialIdeal ^ 1)) ≠ 0 := nonannihilated_control
+example :
+    action polyFirst (ModuleCat.of ℚ[X] (ℚ[X] ⧸ polySecond)) ≠ 0 ∧
+      ∃ x : torObject polyFirst (ModuleCat.of ℚ[X] (ℚ[X] ⧸ polySecond)), x ≠ 0 := mixed_nonannihilated_control
+end
+end IdealKernelSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -32935,6 +33010,66 @@ expected = {
     "GLCIdealResolution.Mixed.diagonal_class",
     "GLCIdealResolution.Mixed.polynomial_controls",
     "GLCIdealResolution.Mixed.tensorCokernelIso_read_assoc",
+    "GLCIdealResolution.Kernel.inclusionTensor",
+    "GLCIdealResolution.Kernel.action",
+    "GLCIdealResolution.Kernel.action_pure",
+    "GLCIdealResolution.Kernel.sc",
+    "GLCIdealResolution.Kernel.sc_in",
+    "GLCIdealResolution.Kernel.sc_out",
+    "GLCIdealResolution.Kernel.sc_p_zero",
+    "GLCIdealResolution.Kernel.scCokernel",
+    "GLCIdealResolution.Kernel.sc_desc",
+    "GLCIdealResolution.Kernel.scData",
+    "GLCIdealResolution.Kernel.torKernel",
+    "GLCIdealResolution.Kernel.torAction",
+    "GLCIdealResolution.Kernel.data_g",
+    "GLCIdealResolution.Kernel.inclusion_natural",
+    "GLCIdealResolution.Kernel.kernelMap",
+    "GLCIdealResolution.Kernel.coefficientMapData",
+    "GLCIdealResolution.Kernel.torKernel_natural",
+    "GLCIdealResolution.Kernel.action_natural",
+    "GLCIdealResolution.Kernel.actionMap",
+    "GLCIdealResolution.Kernel.action_kernel_compare",
+    "GLCIdealResolution.Kernel.torAction_natural",
+    "GLCIdealResolution.Kernel.torZero",
+    "GLCIdealResolution.Kernel.reduction",
+    "GLCIdealResolution.Kernel.reduction_square",
+    "GLCIdealResolution.Kernel.action_reduction_zero",
+    "GLCIdealResolution.Kernel.action_reduction_exact",
+    "GLCIdealResolution.Kernel.torInclusion",
+    "GLCIdealResolution.Kernel.torInclusion_exact",
+    "GLCIdealResolution.Kernel.torInclusion_mono",
+    "GLCIdealResolution.Kernel.reduction_epi",
+    "GLCIdealResolution.Kernel.torZeroMap",
+    "GLCIdealResolution.Kernel.torZeroMap_epi",
+    "GLCIdealResolution.Kernel.action_torZero_exact",
+    "GLCIdealResolution.Kernel.free_action",
+    "GLCIdealResolution.Kernel.free_action_mono",
+    "GLCIdealResolution.Kernel.free_tor_zero",
+    "GLCIdealResolution.Kernel.polynomialIdeal",
+    "GLCIdealResolution.Kernel.polynomial_free_nonzero",
+    "GLCIdealResolution.Kernel.nonannihilated_control",
+    "GLCIdealResolution.Kernel.resolved_inclusion",
+    "GLCIdealResolution.Kernel.resolvedKernelMap",
+    "GLCIdealResolution.Kernel.resolvedMapData",
+    "GLCIdealResolution.Kernel.resolved_natural",
+    "GLCIdealResolution.Kernel.quotientAction",
+    "GLCIdealResolution.Kernel.quotientAction_mk",
+    "GLCIdealResolution.Kernel.quotient_action_square",
+    "GLCIdealResolution.Kernel.quotientTorKernel",
+    "GLCIdealResolution.Kernel.intersectionMap",
+    "GLCIdealResolution.Kernel.intersection_surjective",
+    "GLCIdealResolution.Kernel.intersection_ker",
+    "GLCIdealResolution.Kernel.intersectionTor",
+    "GLCIdealResolution.Kernel.comaximal_tor_zero",
+    "GLCIdealResolution.Kernel.polyFirst",
+    "GLCIdealResolution.Kernel.polySecond",
+    "GLCIdealResolution.Kernel.polyIntersection",
+    "GLCIdealResolution.Kernel.poly_intersection_nonzero",
+    "GLCIdealResolution.Kernel.poly_tor_nonzero",
+    "GLCIdealResolution.Kernel.poly_action_nonzero",
+    "GLCIdealResolution.Kernel.mixed_nonannihilated_control",
+    "GLCIdealResolution.Kernel.action_kernel_compare_assoc",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
