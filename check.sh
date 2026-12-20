@@ -235,6 +235,7 @@ import GLCSpectralKoszulTest
 import GLCSpectralLaurentUnit
 import GLCSpectralLaurentTor
 import GLCSpectralLaurentAction
+import GLCSpectralSplitConormal
 import GLCSpectralLaurentCoeff
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
@@ -19976,6 +19977,22 @@ set_option warningAsError true
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_delta
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_apply
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_control
+#print axioms GLCSpectral.SplitConormal.surj
+#print axioms GLCSpectral.SplitConormal.injective
+#print axioms GLCSpectral.SplitConormal.surjective
+#print axioms GLCSpectral.SplitConormal.comparison
+#print axioms GLCSpectral.SplitConormal.comparison_apply
+#print axioms GLCSpectral.LaurentUnit.Conormal.cotangent
+#print axioms GLCSpectral.LaurentUnit.Conormal.equation
+#print axioms GLCSpectral.LaurentUnit.Conormal.generator_log
+#print axioms GLCSpectral.LaurentUnit.Conormal.principal
+#print axioms GLCSpectral.LaurentUnit.Conormal.principal_one
+#print axioms GLCSpectral.LaurentUnit.Conormal.linearCoordinate
+#print axioms GLCSpectral.LaurentUnit.Conormal.linearCoordinate_equation
+#print axioms GLCSpectral.LaurentUnit.Conormal.fromTor
+#print axioms GLCSpectral.LaurentUnit.Conormal.fromTor_generator
+#print axioms GLCSpectral.LaurentUnit.Conormal.tor_log
+#print axioms GLCSpectral.LaurentUnit.Conormal.log_nonzero
 
 section MooreSmoke
 open GLCFoundations GLCFoundations.Moore Simplicial
@@ -32497,6 +32514,20 @@ example :
   jordan_control
 end
 end LaurentCoeffSmoke
+
+namespace LaurentConormalSmoke
+open GLCSpectral.LaurentUnit GLCSpectral.LaurentUnit.Conormal
+open LaurentPolynomial KaehlerDifferential
+open scoped TensorProduct
+attribute [local instance 5] GLCSpectral.LaurentUnit.residue
+attribute [local instance high] Semiring.toModule
+noncomputable section
+example :
+    (1 : ℚ) ⊗ₜ[LaurentPolynomial ℚ]
+      ((T (-1) : LaurentPolynomial ℚ) • D ℚ (LaurentPolynomial ℚ) (T 1)) ≠ 0 :=
+  log_nonzero ℚ
+end
+end LaurentConormalSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -32511,6 +32542,22 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCSpectral.SplitConormal.surj",
+    "GLCSpectral.SplitConormal.injective",
+    "GLCSpectral.SplitConormal.surjective",
+    "GLCSpectral.SplitConormal.comparison",
+    "GLCSpectral.SplitConormal.comparison_apply",
+    "GLCSpectral.LaurentUnit.Conormal.cotangent",
+    "GLCSpectral.LaurentUnit.Conormal.equation",
+    "GLCSpectral.LaurentUnit.Conormal.generator_log",
+    "GLCSpectral.LaurentUnit.Conormal.principal",
+    "GLCSpectral.LaurentUnit.Conormal.principal_one",
+    "GLCSpectral.LaurentUnit.Conormal.linearCoordinate",
+    "GLCSpectral.LaurentUnit.Conormal.linearCoordinate_equation",
+    "GLCSpectral.LaurentUnit.Conormal.fromTor",
+    "GLCSpectral.LaurentUnit.Conormal.fromTor_generator",
+    "GLCSpectral.LaurentUnit.Conormal.tor_log",
+    "GLCSpectral.LaurentUnit.Conormal.log_nonzero",
     "GLCSpectral.LaurentUnit.Derived.Coeff.coeffTensor",
     "GLCSpectral.LaurentUnit.Derived.Coeff.difference",
     "GLCSpectral.LaurentUnit.Derived.Coeff.boundary_square",

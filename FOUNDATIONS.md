@@ -5310,6 +5310,11 @@ No dependency or toolchain upgrade is required for the former.
    The rational unipotent test sends 1 to a nonzero ε in the kernel which
    vanishes in the cokernel. Only the second input is resolved.
 
+   The [split conormal comparison](GLCSpectralSplitConormal.lean) uses Mathlib’s
+   square-zero section/retraction equivalence. It takes the degree-one Tor
+   generator to the actual augmentation-ideal class, then to the nonzero
+   logarithmic differential at the unit. This is not a global comparison.
+
    The [K-projectivity test](GLCSpectralProjective.lean) lifts cycles
    recursively on this basis. Signed Hom from the resolution into any
    acyclic target with the exterior action is acyclic. The [countable
