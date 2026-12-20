@@ -242,6 +242,7 @@ import GLCSpectralCoeffMaps
 import GLCIdealResolution
 import GLCIdealMixed
 import GLCIdealKernel
+import GLCIdealShift
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20185,6 +20186,35 @@ set_option warningAsError true
 #print axioms GLCIdealResolution.Kernel.poly_action_nonzero
 #print axioms GLCIdealResolution.Kernel.mixed_nonannihilated_control
 #print axioms GLCIdealResolution.Kernel.action_kernel_compare_assoc
+#print axioms GLCIdealResolution.Shift.idealTensorComplex
+#print axioms GLCIdealResolution.Shift.tensor_succ_succ
+#print axioms GLCIdealResolution.Shift.window
+#print axioms GLCIdealResolution.Shift.dimensionShift
+#print axioms GLCIdealResolution.Shift.shiftChosen
+#print axioms GLCIdealResolution.Shift.homologyShift
+#print axioms GLCIdealResolution.Shift.idealMap
+#print axioms GLCIdealResolution.Shift.window_naturality
+#print axioms GLCIdealResolution.Shift.homologyShift_natural
+#print axioms GLCIdealResolution.Shift.dimensionShift_natural
+#print axioms GLCIdealResolution.Shift.idealResolvedMap
+#print axioms GLCIdealResolution.Shift.resolved_window_naturality
+#print axioms GLCIdealResolution.Shift.resolved_homologyShift
+#print axioms GLCIdealResolution.Shift.resolved_dimensionShift
+#print axioms GLCIdealResolution.Shift.epsMul
+#print axioms GLCIdealResolution.Shift.epsMul_surjective
+#print axioms GLCIdealResolution.Shift.epsMul_kernel
+#print axioms GLCIdealResolution.Shift.epsPeriodicIso
+#print axioms GLCIdealResolution.Shift.period
+#print axioms GLCIdealResolution.Shift.periodicPositive
+#print axioms GLCIdealResolution.Shift.positive_nonzero
+#print axioms GLCIdealResolution.Shift.higher_control
+#print axioms GLCIdealResolution.Shift.quotientMap_self
+#print axioms GLCIdealResolution.Shift.idealInclusion_self
+#print axioms GLCIdealResolution.Shift.shift_independent
+#print axioms GLCIdealResolution.Shift.higher_zero_of_projective
+#print axioms GLCIdealResolution.Shift.principalIso
+#print axioms GLCIdealResolution.Shift.higher_zero_of_regular
+#print axioms GLCIdealResolution.Shift.polynomial_higher_zero
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -32817,6 +32847,22 @@ example :
       ∃ x : torObject polyFirst (ModuleCat.of ℚ[X] (ℚ[X] ⧸ polySecond)), x ≠ 0 := mixed_nonannihilated_control
 end
 end IdealKernelSmoke
+
+namespace IdealShiftSmoke
+open CategoryTheory CategoryTheory.Limits GLCIdealResolution.Shift DualNumber
+open scoped Polynomial TensorProduct
+local notation "D" => DualNumber ℚ
+local notation "B" => ModuleCat.of D (D ⧸ GLCIdealResolution.epsilonIdeal)
+noncomputable section
+example :
+    (∃ x : ((Tor (ModuleCat.{0} D) 2).obj B).obj B, x ≠ 0) ∧
+    (∃ x : ((Tor (ModuleCat.{0} D) 5).obj B).obj B, x ≠ 0) := higher_control
+example (n : ℕ) :
+    IsZero (((Tor (ModuleCat.{0} ℚ[X]) (n+2)).obj
+      (ModuleCat.of ℚ[X] (ℚ[X] ⧸ (Ideal.span {Polynomial.X} : Ideal ℚ[X])))).obj
+      (ModuleCat.of ℚ[X] (ℚ[X] ⧸ (Ideal.span {Polynomial.X} : Ideal ℚ[X])))) := polynomial_higher_zero n
+end
+end IdealShiftSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33070,6 +33116,35 @@ expected = {
     "GLCIdealResolution.Kernel.poly_action_nonzero",
     "GLCIdealResolution.Kernel.mixed_nonannihilated_control",
     "GLCIdealResolution.Kernel.action_kernel_compare_assoc",
+    "GLCIdealResolution.Shift.idealTensorComplex",
+    "GLCIdealResolution.Shift.tensor_succ_succ",
+    "GLCIdealResolution.Shift.window",
+    "GLCIdealResolution.Shift.dimensionShift",
+    "GLCIdealResolution.Shift.shiftChosen",
+    "GLCIdealResolution.Shift.homologyShift",
+    "GLCIdealResolution.Shift.idealMap",
+    "GLCIdealResolution.Shift.window_naturality",
+    "GLCIdealResolution.Shift.homologyShift_natural",
+    "GLCIdealResolution.Shift.dimensionShift_natural",
+    "GLCIdealResolution.Shift.idealResolvedMap",
+    "GLCIdealResolution.Shift.resolved_window_naturality",
+    "GLCIdealResolution.Shift.resolved_homologyShift",
+    "GLCIdealResolution.Shift.resolved_dimensionShift",
+    "GLCIdealResolution.Shift.epsMul",
+    "GLCIdealResolution.Shift.epsMul_surjective",
+    "GLCIdealResolution.Shift.epsMul_kernel",
+    "GLCIdealResolution.Shift.epsPeriodicIso",
+    "GLCIdealResolution.Shift.period",
+    "GLCIdealResolution.Shift.periodicPositive",
+    "GLCIdealResolution.Shift.positive_nonzero",
+    "GLCIdealResolution.Shift.higher_control",
+    "GLCIdealResolution.Shift.quotientMap_self",
+    "GLCIdealResolution.Shift.idealInclusion_self",
+    "GLCIdealResolution.Shift.shift_independent",
+    "GLCIdealResolution.Shift.higher_zero_of_projective",
+    "GLCIdealResolution.Shift.principalIso",
+    "GLCIdealResolution.Shift.higher_zero_of_regular",
+    "GLCIdealResolution.Shift.polynomial_higher_zero",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
