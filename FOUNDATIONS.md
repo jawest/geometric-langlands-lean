@@ -5754,3 +5754,22 @@ model and the ordinary colimit of the actual cohomology legs.
 `GLCApexCutAbsolute` checks the signed rational projection and disk
 example. The projection prevents moving the cut to the empty set.
 The argument only applies under the stated reversibility assumption.
+
+### Strict diagrams and full coherent Kan-space cocones
+
+In `GLCFoundations.Spaces.Resolution`, `filtered` promotes a strict
+cocone of a small ordinary filtered diagram of Kan complexes to a
+colimiting join cocone whenever its underlying simplicial sets give an
+ordinary colimit. It uses a final diagram of finite subsets, a
+replacement by subcomplexes with exact intersections, and two marked
+rows comparing full cocones. The maps of the original diagram can
+identify distinct simplices.
+
+`ordinary` and `outgoing` apply this to the ordinary simplicial mapping
+colimit. `relative` extends a prescribed outgoing family from any
+simplicial subcomplex of parameters. `perfect` discharges
+`RightExact.residual_iff` for every colimiting coherent cocone over a
+strict diagram of field complexes and every source with bounded
+finite-dimensional cohomology. The input indexing category is ordinary
+and small in the field universe. The arbitrary homotopy-coherent
+diagram case remains open.
