@@ -236,6 +236,7 @@ import GLCSpectralLaurentUnit
 import GLCSpectralLaurentTor
 import GLCSpectralLaurentAction
 import GLCSpectralLaurentProfile
+import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
 import GLCSpectralWeightCharacter
 import GLCSpectralWeightDerivedSupport
@@ -8538,6 +8539,22 @@ set_option warningAsError true
 #print axioms GLCSpectral.LaurentUnit.Derived.Change.mixed
 #print axioms GLCSpectral.LaurentUnit.Derived.Change.characteristic_two
 #print axioms GLCSpectral.LaurentUnit.Derived.Change.mixed_constant
+#print axioms GLCSpectral.LaurentUnit.Sign.line
+#print axioms GLCSpectral.LaurentUnit.Sign.coefficient
+#print axioms GLCSpectral.LaurentUnit.Sign.identify
+#print axioms GLCSpectral.LaurentUnit.Sign.read
+#print axioms GLCSpectral.LaurentUnit.Sign.formula
+#print axioms GLCSpectral.LaurentUnit.Sign.tensor
+#print axioms GLCSpectral.LaurentUnit.Sign.basis
+#print axioms GLCSpectral.LaurentUnit.Sign.normalized
+#print axioms GLCSpectral.LaurentUnit.Sign.transport
+#print axioms GLCSpectral.LaurentUnit.Sign.transport_tensor
+#print axioms GLCSpectral.LaurentUnit.Sign.effect
+#print axioms GLCSpectral.LaurentUnit.Sign.doubling
+#print axioms GLCSpectral.LaurentUnit.Sign.reciprocal
+#print axioms GLCSpectral.LaurentUnit.Sign.reciprocal_coeff
+#print axioms GLCSpectral.LaurentUnit.Sign.reciprocal_class
+#print axioms GLCSpectral.LaurentUnit.Sign.inversion
 #print axioms GLCSpectral.Koszul.unitScalars
 #print axioms GLCSpectral.Koszul.freeScalars
 #print axioms GLCSpectral.Koszul.unitTower
@@ -22008,6 +22025,40 @@ example :
 end
 end LaurentProfileSmoke
 
+namespace LaurentSignSmoke
+open CategoryTheory GLCSpectral.LaurentUnit GLCSpectral.LaurentUnit.Sign
+open GLC1.ProjectiveLine TrivSqZeroExt
+open scoped TensorProduct
+noncomputable section
+set_option synthInstance.maxHeartbeats 130000
+set_option maxHeartbeats 750000
+local notation "A" => LaurentPolynomial ℚ
+attribute [local instance 5] GLCSpectral.LaurentUnit.residue
+attribute [local instance high] Semiring.toModule
+
+example : (basis ℚ).val ≠ 0 ∧ (basis ℚ).val * (basis ℚ).val = 0 ∧
+    (Rigid.shifted ℚ).hom (identify ℚ (basis ℚ)) = (1 : ℚ) := by
+  rw [normalized, Rigid.witness]
+  exact ⟨(generator ℚ).2.2.1, (generator ℚ).2.2.2, rfl⟩
+
+example : (Rigid.shifted ℚ).hom (identify ℚ (transport ℚ (square ℚ) (basis ℚ))) = (2 : ℚ) := by
+  rw [doubling, normalized, Rigid.scale_test]
+
+example : (Rigid.shifted ℚ).hom (identify ℚ (transport ℚ (inverse ℚ) (basis ℚ))) = (-1 : ℚ) := by
+  rw [inversion, reciprocal_class, map_neg, map_smul, map_smul, Rigid.witness,
+    show (basis ℚ).val = odd ℚ from rfl, (generator ℚ).1]
+  norm_num
+
+example :
+    let b : A := LaurentPolynomial.T (-3) + 1
+    (Rigid.shifted ℚ).hom (identify ℚ ⟨(3 : ℚ) ⊗ₜ[A] inr b, (graded ℚ 3 b).2⟩) = (6 : ℚ) := by
+  dsimp only
+  rw [tensor, map_smul, Rigid.witness]
+  norm_num
+
+end
+end LaurentSignSmoke
+
 namespace SpectralSumSmoke
 open GLCSpectral
 noncomputable section
@@ -33685,6 +33736,22 @@ expected = {
     "GLCSpectral.LaurentUnit.Derived.Change.mixed",
     "GLCSpectral.LaurentUnit.Derived.Change.characteristic_two",
     "GLCSpectral.LaurentUnit.Derived.Change.mixed_constant",
+    "GLCSpectral.LaurentUnit.Sign.line",
+    "GLCSpectral.LaurentUnit.Sign.coefficient",
+    "GLCSpectral.LaurentUnit.Sign.identify",
+    "GLCSpectral.LaurentUnit.Sign.read",
+    "GLCSpectral.LaurentUnit.Sign.formula",
+    "GLCSpectral.LaurentUnit.Sign.tensor",
+    "GLCSpectral.LaurentUnit.Sign.basis",
+    "GLCSpectral.LaurentUnit.Sign.normalized",
+    "GLCSpectral.LaurentUnit.Sign.transport",
+    "GLCSpectral.LaurentUnit.Sign.transport_tensor",
+    "GLCSpectral.LaurentUnit.Sign.effect",
+    "GLCSpectral.LaurentUnit.Sign.doubling",
+    "GLCSpectral.LaurentUnit.Sign.reciprocal",
+    "GLCSpectral.LaurentUnit.Sign.reciprocal_coeff",
+    "GLCSpectral.LaurentUnit.Sign.reciprocal_class",
+    "GLCSpectral.LaurentUnit.Sign.inversion",
     "GLCSpectral.Koszul.unitScalars",
     "GLCSpectral.Koszul.freeScalars",
     "GLCSpectral.Koszul.unitTower",

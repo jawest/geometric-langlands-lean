@@ -5295,6 +5295,15 @@ No dependency or toolchain upgrade is required for the former.
    the identity on the nonzero Tor₁ line. These are additive comparisons
    for this Laurent augmentation only.
 
+   The [signed test-line comparison](GLCSpectralLaurentSign.lean)
+   identifies the degree −1 line in the tensored free resolution with
+   degree-zero homology of the based Čech–de Rham test for a coefficient
+   in degree −1. It sends 1 ⊗ ε to the shifted class of dX/X with residue
+   one. Squaring intertwines the existing doubling action. Pulling back
+   overlap forms by X ↦ X⁻¹ with Čech order fixed gives the minus sign.
+   Swapping the charts would introduce another sign and move the base
+   point. This is a chosen linear identification of test vectors only.
+
    The [K-projectivity test](GLCSpectralProjective.lean) lifts cycles
    recursively on this basis. Signed Hom from the resolution into any
    acyclic target with the exterior action is acyclic. The [countable
