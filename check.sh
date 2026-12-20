@@ -239,6 +239,7 @@ import GLCSpectralConormalAction
 import GLCSpectralSplitConormal
 import GLCSpectralLaurentCoeff
 import GLCSpectralCoeffMaps
+import GLCIdealResolution
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20022,6 +20023,41 @@ set_option warningAsError true
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_jordanIn_zero
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_jordanOut_ne_zero
 #print axioms GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordan_tor_control
+#print axioms GLCIdealResolution.spliceComplex
+#print axioms GLCIdealResolution.spliceMap
+#print axioms GLCIdealResolution.splice_map_zero
+#print axioms GLCIdealResolution.splice_zero_exact
+#print axioms GLCIdealResolution.splice_one_exact
+#print axioms GLCIdealResolution.splice_higher_exact
+#print axioms GLCIdealResolution.splice
+#print axioms GLCIdealResolution.idealSequence
+#print axioms GLCIdealResolution.ideal_shortExact
+#print axioms GLCIdealResolution.quotientResolution
+#print axioms GLCIdealResolution.residueTensor
+#print axioms GLCIdealResolution.tensor_subtype_zero
+#print axioms GLCIdealResolution.tensorResolution
+#print axioms GLCIdealResolution.tensor_out_zero
+#print axioms GLCIdealResolution.tensor_in
+#print axioms GLCIdealResolution.tensorCotangent
+#print axioms GLCIdealResolution.tensorCotangent_one
+#print axioms GLCIdealResolution.quotientTensorCokernel
+#print axioms GLCIdealResolution.tensorCokernelIso
+#print axioms GLCIdealResolution.tensorCokernelIso_read
+#print axioms GLCIdealResolution.torOneCotangentWith
+#print axioms GLCIdealResolution.torOneCotangent
+#print axioms GLCIdealResolution.classMap
+#print axioms GLCIdealResolution.classMap_read
+#print axioms GLCIdealResolution.classMap_one
+#print axioms GLCIdealResolution.bottomResolution
+#print axioms GLCIdealResolution.incoming_nonzero
+#print axioms GLCIdealResolution.incoming_control
+#print axioms GLCIdealResolution.epsilonIdeal
+#print axioms GLCIdealResolution.epsilonElement
+#print axioms GLCIdealResolution.epsilon_nonzero
+#print axioms GLCIdealResolution.epsilon_tor_nonzero
+#print axioms GLCIdealResolution.bottom_tor_zero
+#print axioms GLCIdealResolution.epsilon_normalized
+#print axioms GLCIdealResolution.tensorCokernelIso_read_assoc
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -32611,6 +32647,20 @@ example :
       (ModuleCat.of (LaurentPolynomial ℚ) ℚ) ≠ 0 := jordan_tor_control
 end
 end LaurentCoeffMapsSmoke
+
+namespace IdealResolutionSmoke
+open CategoryTheory CategoryTheory.Limits GLCIdealResolution DualNumber
+noncomputable section
+example :
+    (tensorResolution (⊥ : Ideal ℚ) bottomResolution).d 1 0 = 0 ∧
+    (tensorResolution (⊥ : Ideal ℚ) bottomResolution).d 2 1 ≠ 0 := incoming_control
+example : ∃ x : (((Tor (ModuleCat.{0} (DualNumber ℚ)) 1).obj
+    (ModuleCat.of (DualNumber ℚ) ((DualNumber ℚ) ⧸ epsilonIdeal))).obj
+    (ModuleCat.of (DualNumber ℚ) ((DualNumber ℚ) ⧸ epsilonIdeal))), x ≠ 0 := epsilon_tor_nonzero
+example : IsZero (((Tor (ModuleCat.{0} ℚ) 1).obj
+    (ModuleCat.of ℚ (ℚ ⧸ (⊥ : Ideal ℚ)))).obj (ModuleCat.of ℚ (ℚ ⧸ (⊥ : Ideal ℚ)))) := bottom_tor_zero
+end
+end IdealResolutionSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -32704,6 +32754,41 @@ expected = {
     "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_jordanIn_zero",
     "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.cokernel_jordanOut_ne_zero",
     "GLCSpectral.LaurentUnit.Derived.Coeff.Maps.jordan_tor_control",
+    "GLCIdealResolution.spliceComplex",
+    "GLCIdealResolution.spliceMap",
+    "GLCIdealResolution.splice_map_zero",
+    "GLCIdealResolution.splice_zero_exact",
+    "GLCIdealResolution.splice_one_exact",
+    "GLCIdealResolution.splice_higher_exact",
+    "GLCIdealResolution.splice",
+    "GLCIdealResolution.idealSequence",
+    "GLCIdealResolution.ideal_shortExact",
+    "GLCIdealResolution.quotientResolution",
+    "GLCIdealResolution.residueTensor",
+    "GLCIdealResolution.tensor_subtype_zero",
+    "GLCIdealResolution.tensorResolution",
+    "GLCIdealResolution.tensor_out_zero",
+    "GLCIdealResolution.tensor_in",
+    "GLCIdealResolution.tensorCotangent",
+    "GLCIdealResolution.tensorCotangent_one",
+    "GLCIdealResolution.quotientTensorCokernel",
+    "GLCIdealResolution.tensorCokernelIso",
+    "GLCIdealResolution.tensorCokernelIso_read",
+    "GLCIdealResolution.torOneCotangentWith",
+    "GLCIdealResolution.torOneCotangent",
+    "GLCIdealResolution.classMap",
+    "GLCIdealResolution.classMap_read",
+    "GLCIdealResolution.classMap_one",
+    "GLCIdealResolution.bottomResolution",
+    "GLCIdealResolution.incoming_nonzero",
+    "GLCIdealResolution.incoming_control",
+    "GLCIdealResolution.epsilonIdeal",
+    "GLCIdealResolution.epsilonElement",
+    "GLCIdealResolution.epsilon_nonzero",
+    "GLCIdealResolution.epsilon_tor_nonzero",
+    "GLCIdealResolution.bottom_tor_zero",
+    "GLCIdealResolution.epsilon_normalized",
+    "GLCIdealResolution.tensorCokernelIso_read_assoc",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
