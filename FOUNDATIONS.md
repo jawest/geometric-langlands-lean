@@ -2221,6 +2221,71 @@ DG or geometric hypotheses of either part.
    Perfect-source preservation in Kan spaces for general filtered
    diagrams and stable Ind remain separate questions.
 
+   **Mapping from a perfect complex to the assembled apex.**
+   [ApexSplit](GLCApexSplitAssembly.lean) keeps the same size hypotheses.
+   The nerve of the neighborhood poset is isomorphic to the lifted nerve
+   of a small poset in which every countable set has an upper bound.
+   For an actual coherent apex diagram with field colimit q, taking
+   split cohomology models of its vertices, arrows and legs gives a
+   [strict ordinary colimit](GLCApexSplitModel.lean). The ordinary
+   simplicial colimit of maps from a perfect A into these models maps to
+   the actual space of maps from A into the tip of q by a
+   [simplicial homotopy equivalence](GLCApexSplitInverse.lean).
+   The individual comparisons for transitions and legs are homotopies.
+
+   For a parameter with countably many nondegenerate simplices and any
+   subcomplex, `windowLift` descends a global parameter map up to
+   homotopy when its restriction is homotopic to a specified stage map
+   followed by the leg. The new restriction is exactly that stage map
+   followed by the actual transition. The final homotopy need not
+   realize the supplied boundary homotopy. [The cylinder
+   test](GLCApexSplitSupport.lean) keeps both stage endpoints exact.
+
+   The [change of tip](GLCApexSplitRetip.lean) is an edge in the full
+   cocone category over the original mapped K-diagram. It preserves and
+   reflects initiality. Its new tip is the strict simplicial colimit.
+   A triangle on each window has long edge over projection to the
+   split model followed by the colimit port. [Pairwise matching
+   triangles](GLCApexSplitPairs.lean) use initiality on countable
+   windows. The [signed test](GLCApexSplitTest.lean) reads mixed cells
+   of the change of tip itself. To prove global preservation it remains
+   to contract the compatible outgoing right maps of the new cocone
+   for every Kan target cocone. The triangle choices have no asserted
+   simultaneous higher coherence. This leaves general filtered
+   compactness and stable Ind open.
+
+   **Relative matching when the split colimit is already visible locally.**
+   Fix a small simplicial set of cells as above. For each countable
+   filtered neighborhood take the chosen field colimit and its split
+   cohomology model. The [support test](GLCApexFillSupport.lean)
+   asks that every neighborhood enlarge to one whose ordinary leg
+   into the strict algebraic colimit of these models is an isomorphism.
+   This includes injectivity in every degree. The hypothesis makes
+   no demand on Kan-space colimits. Under it, `ApexFill.preserves`
+   constructs a coherent colimit of the original diagram which mapping
+   from any given perfect complex carries to a colimit in Kan spaces.
+   The proof cancels the [strict comparison](GLCApexFillPort.lean)
+   up to simplicial homotopy, then uses the actual long edges of
+   ApexSplit to obtain cofinally many universal restrictions.
+
+   For each target cocone, `ApexFill.simultaneous` supplies one
+   extension operation for compatible outgoing right maps from
+   the cocone with strict tip. All prescribed parameter faces stay
+   fixed. A [relative cylinder](GLCApexFillRule.lean) adjusts an
+   operation to commute with an earlier one along a restriction.
+   [Chains of operations](GLCApexFillChain.lean) glue at their union.
+   [Finite batches](GLCApexFillBatches.lean) reduce general directed
+   gluing to these chains, keeping every possible extra finite batch
+   in the induction hypothesis. The result commutes with restriction
+   on each output family. Choices may depend on the whole input family.
+
+   [Normal caps](GLCApexFillCap.lean) give examples by closing each
+   countable window under the cap, horn fillers and finite cones.
+   The [rational test](GLCApexFillTest.lean) reads two unequal signed
+   tracks on the common part of incomparable windows in the filled
+   family itself. The support test need not hold for a growing union.
+   Unrestricted filtered preservation and stable Ind remain open.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate

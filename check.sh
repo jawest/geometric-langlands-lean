@@ -153,6 +153,8 @@ import GLCNeighborhoodTest
 import GLCWindowGlueTest
 import GLCApexNetTest
 import GLCApexGlueTest
+import GLCApexSplitTest
+import GLCApexFillTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16529,6 +16531,149 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.ApexFill.split_iso
+#print axioms GLCFoundations.ApexFill.pass
+#print axioms GLCFoundations.ApexFill.support
+#print axioms GLCFoundations.ApexFill.contain
+#print axioms GLCFoundations.ApexFill.batch
+#print axioms GLCFoundations.ApexFill.batch_mono
+#print axioms GLCFoundations.ApexFill.insertBatch
+#print axioms GLCFoundations.ApexFill.finiteUnion
+#print axioms GLCFoundations.ApexFill.tags
+#print axioms GLCFoundations.ApexFill.run
+#print axioms GLCFoundations.ApexFill.grows
+#print axioms GLCFoundations.ApexFill.closed
+#print axioms GLCFoundations.ApexFill.adds
+#print axioms GLCFoundations.ApexFill.tag
+#print axioms GLCFoundations.ApexFill.capWindow
+#print axioms GLCFoundations.ApexFill.within
+#print axioms GLCFoundations.ApexFill.cofinal
+#print axioms GLCFoundations.ApexFill.chain_state
+#print axioms GLCFoundations.ApexFill.Full
+#print axioms GLCFoundations.ApexFill.chain
+#print axioms GLCFoundations.ApexFill.Frequent
+#print axioms GLCFoundations.ApexFill.stage
+#print axioms GLCFoundations.ApexFill.select
+#print axioms GLCFoundations.ApexFill.spec
+#print axioms GLCFoundations.ApexFill.cover
+#print axioms GLCFoundations.ApexFill.finish
+#print axioms GLCFoundations.ApexFill.vertex
+#print axioms GLCFoundations.ApexFill.boundaries
+#print axioms GLCFoundations.ApexFill.Rule.contracts
+#print axioms GLCFoundations.ApexFill.directed
+#print axioms GLCFoundations.ApexFill.initial
+#print axioms GLCFoundations.ApexFill.cancel
+#print axioms GLCFoundations.ApexFill.fromLeg
+#print axioms GLCFoundations.ApexFill.Rule
+#print axioms GLCFoundations.ApexFill.Rule.ofCovers
+#print axioms GLCFoundations.ApexFill.Rule.transport
+#print axioms GLCFoundations.ApexFill.Rule.Along
+#print axioms GLCFoundations.ApexFill.Rule.relative
+#print axioms GLCFoundations.ApexFill.Rule.adjust
+#print axioms GLCFoundations.ApexFill.Rule.lift
+#print axioms GLCFoundations.ApexFill.localOut
+#print axioms GLCFoundations.ApexFill.State
+#print axioms GLCFoundations.ApexFill.Extends
+#print axioms GLCFoundations.ApexFill.order
+#print axioms GLCFoundations.ApexFill.dom_le
+#print axioms GLCFoundations.ApexFill.emptyMap
+#print axioms GLCFoundations.ApexFill.raw
+#print axioms GLCFoundations.ApexFill.eq_of_cover
+#print axioms GLCFoundations.ApexFill.answer
+#print axioms GLCFoundations.ApexFill.agree
+#print axioms GLCFoundations.ApexFill.combine
+#print axioms GLCFoundations.ApexFill.Supported
+#print axioms GLCFoundations.ApexFill.localRule
+#print axioms GLCFoundations.ApexFill.simultaneous
+#print axioms GLCFoundations.ApexFill.preserves
+#print axioms GLCFoundations.ApexFill.response
+#print axioms GLCFoundations.ApexFill.compatible
+#print axioms GLCFoundations.ApexFill.normal_support
+#print axioms GLCFoundations.ApexFill.Example.supported
+#print axioms GLCFoundations.ApexFill.Example.regression
+#print axioms GLCFoundations.ApexSplit.assembly
+#print axioms GLCFoundations.ApexSplit.windowLift
+#print axioms GLCFoundations.ApexSplit.union
+#print axioms GLCFoundations.ApexSplit.unionKan
+#print axioms GLCFoundations.ApexSplit.port
+#print axioms GLCFoundations.ApexSplit.apexIso
+#print axioms GLCFoundations.ApexSplit.legs
+#print axioms GLCFoundations.ApexSplit.augment
+#print axioms GLCFoundations.ApexSplit.on_port
+#print axioms GLCFoundations.ApexSplit.enter
+#print axioms GLCFoundations.ApexSplit.commutes
+#print axioms GLCFoundations.ApexSplit.moves
+#print axioms GLCFoundations.ApexSplit.count_rules
+#print axioms GLCFoundations.ApexSplit.impose
+#print axioms GLCFoundations.ApexSplit.eventual
+#print axioms GLCFoundations.ApexSplit.generators
+#print axioms GLCFoundations.ApexSplit.reconcile
+#print axioms GLCFoundations.ApexSplit.factor
+#print axioms GLCFoundations.ApexSplit.relative
+#print axioms GLCFoundations.ApexSplit.countCylinder
+#print axioms GLCFoundations.ApexSplit.lift_path
+#print axioms GLCFoundations.ApexSplit.meet_path
+#print axioms GLCFoundations.ApexSplit.comparison
+#print axioms GLCFoundations.ApexSplit.recovery
+#print axioms GLCFoundations.ApexSplit.Bounds
+#print axioms GLCFoundations.ApexSplit.small
+#print axioms GLCFoundations.ApexSplit.Label
+#print axioms GLCFoundations.ApexSplit.index
+#print axioms GLCFoundations.ApexSplit.order
+#print axioms GLCFoundations.ApexSplit.bounds
+#print axioms GLCFoundations.ApexSplit.filtered
+#print axioms GLCFoundations.ApexSplit.up
+#print axioms GLCFoundations.ApexSplit.down
+#print axioms GLCFoundations.ApexSplit.labels
+#print axioms GLCFoundations.ApexSplit.shrinkCone
+#print axioms GLCFoundations.ApexSplit.smallCone
+#print axioms GLCFoundations.ApexSplit.smallInitial
+#print axioms GLCFoundations.ApexSplit.smallDiagram
+#print axioms GLCFoundations.ApexSplit.tested
+#print axioms GLCFoundations.ApexSplit.applied
+#print axioms GLCFoundations.ApexSplit.mapped
+#print axioms GLCFoundations.ApexSplit.mapped_end
+#print axioms GLCFoundations.ApexSplit.localStep
+#print axioms GLCFoundations.ApexSplit.res
+#print axioms GLCFoundations.ApexSplit.start
+#print axioms GLCFoundations.ApexSplit.finish
+#print axioms GLCFoundations.ApexSplit.topLeg
+#print axioms GLCFoundations.ApexSplit.top
+#print axioms GLCFoundations.ApexSplit.R
+#print axioms GLCFoundations.ApexSplit.kan
+#print axioms GLCFoundations.ApexSplit.pr
+#print axioms GLCFoundations.ApexSplit.sec
+#print axioms GLCFoundations.ApexSplit.retract
+#print axioms GLCFoundations.ApexSplit.based
+#print axioms GLCFoundations.ApexSplit.restore
+#print axioms GLCFoundations.ApexSplit.incoming
+#print axioms GLCFoundations.ApexSplit.outgoing
+#print axioms GLCFoundations.ApexSplit.roundtrip
+#print axioms GLCFoundations.ApexSplit.strict
+#print axioms GLCFoundations.ApexSplit.split
+#print axioms GLCFoundations.ApexSplit.piece
+#print axioms GLCFoundations.ApexSplit.descend
+#print axioms GLCFoundations.ApexSplit.ordinary
+#print axioms GLCFoundations.ApexSplit.G
+#print axioms GLCFoundations.ApexSplit.read_port
+#print axioms GLCFoundations.ApexSplit.long
+#print axioms GLCFoundations.ApexSplit.reach
+#print axioms GLCFoundations.ApexSplit.matchPair
+#print axioms GLCFoundations.ApexSplit.Tiles
+#print axioms GLCFoundations.ApexSplit.tiles
+#print axioms GLCFoundations.ApexSplit.reduce
+#print axioms GLCFoundations.ApexSplit.changeWall
+#print axioms GLCFoundations.ApexSplit.relativeSplit
+#print axioms GLCFoundations.ApexSplit.witness
+#print axioms GLCFoundations.ApexSplit.stageUnion
+#print axioms GLCFoundations.ApexSplit.retip
+#print axioms GLCFoundations.ApexSplit.subCount
+#print axioms GLCFoundations.ApexSplit.descendPath
+#print axioms GLCFoundations.ApexSplit.Example.regression
+#print axioms GLCFoundations.ApexSplit.triangle
+#print axioms GLCFoundations.ApexSplit.entry
+#print axioms GLCFoundations.ApexSplit.entry_path
+#print axioms GLCFoundations.ApexSplit.liftRelative
 #print axioms GLCFoundations.ApexGlue.Family
 #print axioms GLCFoundations.ApexGlue.Family.pick
 #print axioms GLCFoundations.ApexGlue.Family.cell
@@ -30361,6 +30506,63 @@ example : (¬ piece 1 ≤ piece 2) ∧ (¬ piece 2 ≤ piece 1) ∧
     ∃ q : ConeData plan.apex 0, IsColimitVertex plan.apex q := by
   obtain ⟨_,s,t,q,_,hq,_⟩ := GLCFoundations.ApexGlue.Example.regression
   exact ⟨s,t,q,hq⟩
+open GLCFoundations.ApexSplit GLCFoundations.CoherentNerve.Cocones in
+example {I : Type} [Preorder I] (u : Bounds I) : IsFiltered I := filtered u
+
+open GLCFoundations.ApexSplit GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FieldStages.Weights GLCFoundations GLCFoundations.FilteredField in
+example {J : Type} [SmallCategory J] [IsFiltered J] {g : shape J ⟶ ambient ℚ}
+    {w : ConeData g 0} (hw : IsColimitVertex g w) :
+    Nonempty (Limits.IsColimit (ApexSplit.split w)) := ⟨ordinary hw⟩
+
+open GLCFoundations.ApexSplit GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FieldStages.Weights GLCFoundations GLCFoundations.FilteredField in
+example {J : Type} [SmallCategory J] [IsFiltered J] {g : shape J ⟶ ambient ℚ}
+    {w : ConeData g 0} (hw : IsColimitVertex g w)
+    {A : Ch ℚ} (a : PerfectNerve.Good A) :
+    ∃ b : (R A).obj (Wide.tip w) ⟶ ApexSplit.union A g,
+      Spaces.Straight.Hom (𝟙 _) (ApexSplit.augment A hw ≫ b) ∧
+      Spaces.Straight.Hom (𝟙 _) (b ≫ ApexSplit.augment A hw) := comparison a hw
+
+open GLCFoundations.ApexSplit GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FieldStages.Weights GLCFoundations GLCFoundations.FilteredField in
+example {K : SSet.{1}} [Small.{0} (Rungs.Cell K)] [SSet.Quasicategory K]
+    (h : Neighborhood.coneCondition K) (d : K ⟶ ambient ℚ)
+    {A : Ch ℚ} (a : PerfectNerve.Good A) :
+    ∃ (q : ConeData (ApexNet.comparison d).apex 0) (z : ApexGlue.Joined (ApexNet.comparison d) q)
+      (e : ConeData (ApexSplit.tested A d) 1),
+      IsColimitVertex d z.cone ∧ Tiles A z e := by
+  obtain ⟨q,z,e,_,s,_,_,m,_⟩ := assembly h d a
+  exact ⟨q,z,e,s,m⟩
+
+open GLCFoundations in
+example : ¬ Countable (Rungs.Core Neighborhood.Example.wide) :=
+  ApexSplit.Example.regression.1
+open GLCFoundations.ApexFill GLCFoundations.CoherentNerve.Cocones in
+example {X : SSet.{1}} (r : Rule X) : GLCFoundations.CoherentNerve.Reflection.contracts X :=
+  r.contracts
+
+open GLCFoundations.ApexFill GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations GLCFoundations.FilteredField in
+example {K S : SSet.{1}} [SSet.Quasicategory S] [SSet.Quasicategory K]
+    {d : K ⟶ S} (h : Neighborhood.coneCondition K) (b y : ConeData d 0)
+    (s : Frequent (fun i : Neighborhood.Window K => IsColimitVertex _ (Overlap.seen i.val b))) :
+    Nonempty (Rule (WindowGlue.localMaps b y).sections) := directed h b s y
+
+open GLCFoundations.ApexFill GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FieldStages.Weights GLCFoundations in
+example {K : SSet.{1}} [Small.{0} (Rungs.Cell K)] [SSet.Quasicategory K]
+    (h : Neighborhood.coneCondition K) (D : K ⟶ ambient ℚ)
+    {T : Ch ℚ} (a : PerfectNerve.Good T)
+    (s : letI := ApexSplit.filtered (ApexSplit.bounds h); Supported (ApexSplit.G D)) :
+    ∃ b : ConeData D 0, IsColimitVertex D b ∧
+      IsColimitVertex (ApexSplit.tested T D) (Spaces.applyCone (Spaces.toSpaces T) b) :=
+  preserves h a s
+
+open GLCFoundations in
+example : ¬ Countable (Rungs.Core Neighborhood.Example.wide) :=
+  ApexFill.Example.regression.1
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -46076,6 +46278,149 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.ApexFill.split_iso",
+    "GLCFoundations.ApexFill.pass",
+    "GLCFoundations.ApexFill.support",
+    "GLCFoundations.ApexFill.contain",
+    "GLCFoundations.ApexFill.batch",
+    "GLCFoundations.ApexFill.batch_mono",
+    "GLCFoundations.ApexFill.insertBatch",
+    "GLCFoundations.ApexFill.finiteUnion",
+    "GLCFoundations.ApexFill.tags",
+    "GLCFoundations.ApexFill.run",
+    "GLCFoundations.ApexFill.grows",
+    "GLCFoundations.ApexFill.closed",
+    "GLCFoundations.ApexFill.adds",
+    "GLCFoundations.ApexFill.tag",
+    "GLCFoundations.ApexFill.capWindow",
+    "GLCFoundations.ApexFill.within",
+    "GLCFoundations.ApexFill.cofinal",
+    "GLCFoundations.ApexFill.chain_state",
+    "GLCFoundations.ApexFill.Full",
+    "GLCFoundations.ApexFill.chain",
+    "GLCFoundations.ApexFill.Frequent",
+    "GLCFoundations.ApexFill.stage",
+    "GLCFoundations.ApexFill.select",
+    "GLCFoundations.ApexFill.spec",
+    "GLCFoundations.ApexFill.cover",
+    "GLCFoundations.ApexFill.finish",
+    "GLCFoundations.ApexFill.vertex",
+    "GLCFoundations.ApexFill.boundaries",
+    "GLCFoundations.ApexFill.Rule.contracts",
+    "GLCFoundations.ApexFill.directed",
+    "GLCFoundations.ApexFill.initial",
+    "GLCFoundations.ApexFill.cancel",
+    "GLCFoundations.ApexFill.fromLeg",
+    "GLCFoundations.ApexFill.Rule",
+    "GLCFoundations.ApexFill.Rule.ofCovers",
+    "GLCFoundations.ApexFill.Rule.transport",
+    "GLCFoundations.ApexFill.Rule.Along",
+    "GLCFoundations.ApexFill.Rule.relative",
+    "GLCFoundations.ApexFill.Rule.adjust",
+    "GLCFoundations.ApexFill.Rule.lift",
+    "GLCFoundations.ApexFill.localOut",
+    "GLCFoundations.ApexFill.State",
+    "GLCFoundations.ApexFill.Extends",
+    "GLCFoundations.ApexFill.order",
+    "GLCFoundations.ApexFill.dom_le",
+    "GLCFoundations.ApexFill.emptyMap",
+    "GLCFoundations.ApexFill.raw",
+    "GLCFoundations.ApexFill.eq_of_cover",
+    "GLCFoundations.ApexFill.answer",
+    "GLCFoundations.ApexFill.agree",
+    "GLCFoundations.ApexFill.combine",
+    "GLCFoundations.ApexFill.Supported",
+    "GLCFoundations.ApexFill.localRule",
+    "GLCFoundations.ApexFill.simultaneous",
+    "GLCFoundations.ApexFill.preserves",
+    "GLCFoundations.ApexFill.response",
+    "GLCFoundations.ApexFill.compatible",
+    "GLCFoundations.ApexFill.normal_support",
+    "GLCFoundations.ApexFill.Example.supported",
+    "GLCFoundations.ApexFill.Example.regression",
+    "GLCFoundations.ApexSplit.assembly",
+    "GLCFoundations.ApexSplit.windowLift",
+    "GLCFoundations.ApexSplit.union",
+    "GLCFoundations.ApexSplit.unionKan",
+    "GLCFoundations.ApexSplit.port",
+    "GLCFoundations.ApexSplit.apexIso",
+    "GLCFoundations.ApexSplit.legs",
+    "GLCFoundations.ApexSplit.augment",
+    "GLCFoundations.ApexSplit.on_port",
+    "GLCFoundations.ApexSplit.enter",
+    "GLCFoundations.ApexSplit.commutes",
+    "GLCFoundations.ApexSplit.moves",
+    "GLCFoundations.ApexSplit.count_rules",
+    "GLCFoundations.ApexSplit.impose",
+    "GLCFoundations.ApexSplit.eventual",
+    "GLCFoundations.ApexSplit.generators",
+    "GLCFoundations.ApexSplit.reconcile",
+    "GLCFoundations.ApexSplit.factor",
+    "GLCFoundations.ApexSplit.relative",
+    "GLCFoundations.ApexSplit.countCylinder",
+    "GLCFoundations.ApexSplit.lift_path",
+    "GLCFoundations.ApexSplit.meet_path",
+    "GLCFoundations.ApexSplit.comparison",
+    "GLCFoundations.ApexSplit.recovery",
+    "GLCFoundations.ApexSplit.Bounds",
+    "GLCFoundations.ApexSplit.small",
+    "GLCFoundations.ApexSplit.Label",
+    "GLCFoundations.ApexSplit.index",
+    "GLCFoundations.ApexSplit.order",
+    "GLCFoundations.ApexSplit.bounds",
+    "GLCFoundations.ApexSplit.filtered",
+    "GLCFoundations.ApexSplit.up",
+    "GLCFoundations.ApexSplit.down",
+    "GLCFoundations.ApexSplit.labels",
+    "GLCFoundations.ApexSplit.shrinkCone",
+    "GLCFoundations.ApexSplit.smallCone",
+    "GLCFoundations.ApexSplit.smallInitial",
+    "GLCFoundations.ApexSplit.smallDiagram",
+    "GLCFoundations.ApexSplit.tested",
+    "GLCFoundations.ApexSplit.applied",
+    "GLCFoundations.ApexSplit.mapped",
+    "GLCFoundations.ApexSplit.mapped_end",
+    "GLCFoundations.ApexSplit.localStep",
+    "GLCFoundations.ApexSplit.res",
+    "GLCFoundations.ApexSplit.start",
+    "GLCFoundations.ApexSplit.finish",
+    "GLCFoundations.ApexSplit.topLeg",
+    "GLCFoundations.ApexSplit.top",
+    "GLCFoundations.ApexSplit.R",
+    "GLCFoundations.ApexSplit.kan",
+    "GLCFoundations.ApexSplit.pr",
+    "GLCFoundations.ApexSplit.sec",
+    "GLCFoundations.ApexSplit.retract",
+    "GLCFoundations.ApexSplit.based",
+    "GLCFoundations.ApexSplit.restore",
+    "GLCFoundations.ApexSplit.incoming",
+    "GLCFoundations.ApexSplit.outgoing",
+    "GLCFoundations.ApexSplit.roundtrip",
+    "GLCFoundations.ApexSplit.strict",
+    "GLCFoundations.ApexSplit.split",
+    "GLCFoundations.ApexSplit.piece",
+    "GLCFoundations.ApexSplit.descend",
+    "GLCFoundations.ApexSplit.ordinary",
+    "GLCFoundations.ApexSplit.G",
+    "GLCFoundations.ApexSplit.read_port",
+    "GLCFoundations.ApexSplit.long",
+    "GLCFoundations.ApexSplit.reach",
+    "GLCFoundations.ApexSplit.matchPair",
+    "GLCFoundations.ApexSplit.Tiles",
+    "GLCFoundations.ApexSplit.tiles",
+    "GLCFoundations.ApexSplit.reduce",
+    "GLCFoundations.ApexSplit.changeWall",
+    "GLCFoundations.ApexSplit.relativeSplit",
+    "GLCFoundations.ApexSplit.witness",
+    "GLCFoundations.ApexSplit.stageUnion",
+    "GLCFoundations.ApexSplit.retip",
+    "GLCFoundations.ApexSplit.subCount",
+    "GLCFoundations.ApexSplit.descendPath",
+    "GLCFoundations.ApexSplit.Example.regression",
+    "GLCFoundations.ApexSplit.triangle",
+    "GLCFoundations.ApexSplit.entry",
+    "GLCFoundations.ApexSplit.entry_path",
+    "GLCFoundations.ApexSplit.liftRelative",
     "GLCFoundations.ApexGlue.Family",
     "GLCFoundations.ApexGlue.Family.pick",
     "GLCFoundations.ApexGlue.Family.cell",
