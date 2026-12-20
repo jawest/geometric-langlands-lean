@@ -243,6 +243,7 @@ import GLCIdealResolution
 import GLCIdealMixed
 import GLCIdealKernel
 import GLCIdealShift
+import GLCTorusConormal
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20215,6 +20216,55 @@ set_option warningAsError true
 #print axioms GLCIdealResolution.Shift.principalIso
 #print axioms GLCIdealResolution.Shift.higher_zero_of_regular
 #print axioms GLCIdealResolution.Shift.polynomial_higher_zero
+#print axioms GLCTorusConormal.augmentation
+#print axioms GLCTorusConormal.augmentation_χ
+#print axioms GLCTorusConormal.ideal
+#print axioms GLCTorusConormal.equation
+#print axioms GLCTorusConormal.characterClass
+#print axioms GLCTorusConormal.characterClass_read
+#print axioms GLCTorusConormal.pull
+#print axioms GLCTorusConormal.pull_χ
+#print axioms GLCTorusConormal.augmentation_pull
+#print axioms GLCTorusConormal.ideal_pull
+#print axioms GLCTorusConormal.conormalPull
+#print axioms GLCTorusConormal.character_pull
+#print axioms GLCTorusConormal.logComparison
+#print axioms GLCTorusConormal.logComparison_character
+#print axioms GLCTorusConormal.coordinate
+#print axioms GLCTorusConormal.coordinate_character
+#print axioms GLCTorusConormal.augmentDifference
+#print axioms GLCTorusConormal.difference_character
+#print axioms GLCTorusConormal.difference_ideal
+#print axioms GLCTorusConormal.axisAssemble
+#print axioms GLCTorusConormal.axisRead
+#print axioms GLCTorusConormal.axisRead_assemble
+#print axioms GLCTorusConormal.character_in_range
+#print axioms GLCTorusConormal.differenceClass
+#print axioms GLCTorusConormal.difference_in_range
+#print axioms GLCTorusConormal.axisAssemble_surjective
+#print axioms GLCTorusConormal.conormalFrame
+#print axioms GLCTorusConormal.conormalFrame_read
+#print axioms GLCTorusConormal.weightMatrix
+#print axioms GLCTorusConormal.matrix_on_assemble
+#print axioms GLCTorusConormal.matrix_on_all
+#print axioms GLCTorusConormal.TorObject
+#print axioms GLCTorusConormal.torCharacter
+#print axioms GLCTorusConormal.tor_character_read
+#print axioms GLCTorusConormal.tor_character_coordinate
+#print axioms GLCTorusConormal.shear
+#print axioms GLCTorusConormal.inverseShear
+#print axioms GLCTorusConormal.inverse_shear
+#print axioms GLCTorusConormal.shear_inverse
+#print axioms GLCTorusConormal.shear_axis_zero
+#print axioms GLCTorusConormal.shear_axis_one
+#print axioms GLCTorusConormal.inverse_axis_zero
+#print axioms GLCTorusConormal.inverse_axis_one
+#print axioms GLCTorusConormal.shear_conormal_zero
+#print axioms GLCTorusConormal.shear_conormal_one
+#print axioms GLCTorusConormal.inverse_conormal_zero
+#print axioms GLCTorusConormal.inverse_conormal_one
+#print axioms GLCTorusConormal.shear_coordinates
+#print axioms GLCTorusConormal.shear_not_diagonal
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -32863,6 +32913,20 @@ example (n : ℕ) :
       (ModuleCat.of ℚ[X] (ℚ[X] ⧸ (Ideal.span {Polynomial.X} : Ideal ℚ[X])))) := polynomial_higher_zero n
 end
 end IdealShiftSmoke
+
+namespace TorusConormalSmoke
+open GLCTorusConormal GLCTorusFrame
+noncomputable section
+example :
+    coordinate ℚ 2 0 (conormalPull ℚ 2 shear (characterClass ℚ 2 (axis 0))) = 1 ∧
+    coordinate ℚ 2 1 (conormalPull ℚ 2 shear (characterClass ℚ 2 (axis 0))) = 1 ∧
+    coordinate ℚ 2 0 (conormalPull ℚ 2 shear (characterClass ℚ 2 (axis 1))) = 0 ∧
+    coordinate ℚ 2 1 (conormalPull ℚ 2 shear (characterClass ℚ 2 (axis 1))) = 1 ∧
+    coordinate ℚ 2 1 (conormalPull ℚ 2 inverseShear (characterClass ℚ 2 (axis 0))) = -1 := GLCTorusConormal.shear_coordinates
+example :
+    conormalPull ℚ 2 shear (characterClass ℚ 2 (axis 0)) ≠ characterClass ℚ 2 (axis 0) := GLCTorusConormal.shear_not_diagonal
+end
+end TorusConormalSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33145,6 +33209,55 @@ expected = {
     "GLCIdealResolution.Shift.principalIso",
     "GLCIdealResolution.Shift.higher_zero_of_regular",
     "GLCIdealResolution.Shift.polynomial_higher_zero",
+    "GLCTorusConormal.augmentation",
+    "GLCTorusConormal.augmentation_χ",
+    "GLCTorusConormal.ideal",
+    "GLCTorusConormal.equation",
+    "GLCTorusConormal.characterClass",
+    "GLCTorusConormal.characterClass_read",
+    "GLCTorusConormal.pull",
+    "GLCTorusConormal.pull_χ",
+    "GLCTorusConormal.augmentation_pull",
+    "GLCTorusConormal.ideal_pull",
+    "GLCTorusConormal.conormalPull",
+    "GLCTorusConormal.character_pull",
+    "GLCTorusConormal.logComparison",
+    "GLCTorusConormal.logComparison_character",
+    "GLCTorusConormal.coordinate",
+    "GLCTorusConormal.coordinate_character",
+    "GLCTorusConormal.augmentDifference",
+    "GLCTorusConormal.difference_character",
+    "GLCTorusConormal.difference_ideal",
+    "GLCTorusConormal.axisAssemble",
+    "GLCTorusConormal.axisRead",
+    "GLCTorusConormal.axisRead_assemble",
+    "GLCTorusConormal.character_in_range",
+    "GLCTorusConormal.differenceClass",
+    "GLCTorusConormal.difference_in_range",
+    "GLCTorusConormal.axisAssemble_surjective",
+    "GLCTorusConormal.conormalFrame",
+    "GLCTorusConormal.conormalFrame_read",
+    "GLCTorusConormal.weightMatrix",
+    "GLCTorusConormal.matrix_on_assemble",
+    "GLCTorusConormal.matrix_on_all",
+    "GLCTorusConormal.TorObject",
+    "GLCTorusConormal.torCharacter",
+    "GLCTorusConormal.tor_character_read",
+    "GLCTorusConormal.tor_character_coordinate",
+    "GLCTorusConormal.shear",
+    "GLCTorusConormal.inverseShear",
+    "GLCTorusConormal.inverse_shear",
+    "GLCTorusConormal.shear_inverse",
+    "GLCTorusConormal.shear_axis_zero",
+    "GLCTorusConormal.shear_axis_one",
+    "GLCTorusConormal.inverse_axis_zero",
+    "GLCTorusConormal.inverse_axis_one",
+    "GLCTorusConormal.shear_conormal_zero",
+    "GLCTorusConormal.shear_conormal_one",
+    "GLCTorusConormal.inverse_conormal_zero",
+    "GLCTorusConormal.inverse_conormal_one",
+    "GLCTorusConormal.shear_coordinates",
+    "GLCTorusConormal.shear_not_diagonal",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
