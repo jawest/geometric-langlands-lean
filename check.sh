@@ -246,6 +246,7 @@ import GLCIdealShift
 import GLCTorusConormal
 import GLCIdealChange
 import GLCTorusTwoResolution
+import GLCTorusTwoDeterminant
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20373,6 +20374,62 @@ set_option warningAsError true
 #print axioms GLCTorusTwoResolution.topClass_read
 #print axioms GLCTorusTwoResolution.topClass_nonzero
 #print axioms GLCTorusTwoResolution.torTwo_nonzero
+#print axioms GLCTorusTwoDeterminant.Columns
+#print axioms GLCTorusTwoDeterminant.columns_exist
+#print axioms GLCTorusTwoDeterminant.chosen
+#print axioms GLCTorusTwoDeterminant.determinant
+#print axioms GLCTorusTwoDeterminant.liftZero
+#print axioms GLCTorusTwoDeterminant.liftOne
+#print axioms GLCTorusTwoDeterminant.lift_aug
+#print axioms GLCTorusTwoDeterminant.lift_chain
+#print axioms GLCTorusTwoDeterminant.chainLifts
+#print axioms GLCTorusTwoDeterminant.C
+#print axioms GLCTorusTwoDeterminant.S
+#print axioms GLCTorusTwoDeterminant.res
+#print axioms GLCTorusTwoDeterminant.zero_in
+#print axioms GLCTorusTwoDeterminant.zero_out
+#print axioms GLCTorusTwoDeterminant.windowMap
+#print axioms GLCTorusTwoDeterminant.T₂
+#print axioms GLCTorusTwoDeterminant.toWindow
+#print axioms GLCTorusTwoDeterminant.windowData
+#print axioms GLCTorusTwoDeterminant.restrict_zero_in
+#print axioms GLCTorusTwoDeterminant.restrict_zero_out
+#print axioms GLCTorusTwoDeterminant.targetData
+#print axioms GLCTorusTwoDeterminant.topTensor_window
+#print axioms GLCTorusTwoDeterminant.targetToTor
+#print axioms GLCTorusTwoDeterminant.induced
+#print axioms GLCTorusTwoDeterminant.torAction
+#print axioms GLCTorusTwoDeterminant.window_action
+#print axioms GLCTorusTwoDeterminant.induced_read
+#print axioms GLCTorusTwoDeterminant.windowMap_read
+#print axioms GLCTorusTwoDeterminant.action_tensor
+#print axioms GLCTorusTwoDeterminant.action_top
+#print axioms GLCTorusTwoDeterminant.action_field
+#print axioms GLCTorusTwoDeterminant.column_read
+#print axioms GLCTorusTwoDeterminant.determinant_independent
+#print axioms GLCTorusTwoDeterminant.action_independent
+#print axioms GLCTorusTwoDeterminant.generator_coordinates
+#print axioms GLCTorusTwoDeterminant.character_column_coordinates
+#print axioms GLCTorusTwoDeterminant.actual_weight_determinant
+#print axioms GLCTorusTwoDeterminant.shearCols
+#print axioms GLCTorusTwoDeterminant.invertX
+#print axioms GLCTorusTwoDeterminant.invertX_axis0
+#print axioms GLCTorusTwoDeterminant.invertX_axis1
+#print axioms GLCTorusTwoDeterminant.invertCols
+#print axioms GLCTorusTwoDeterminant.square_axis0
+#print axioms GLCTorusTwoDeterminant.square_axis1
+#print axioms GLCTorusTwoDeterminant.squareCols
+#print axioms GLCTorusTwoDeterminant.shear_control
+#print axioms GLCTorusTwoDeterminant.invert_control
+#print axioms GLCTorusTwoDeterminant.square_control
+#print axioms GLCTorusTwoDeterminant.square_degree_difference
+#print axioms GLCTorusTwoDeterminant.Columns.mk
+#print axioms GLCTorusTwoDeterminant.Columns.a
+#print axioms GLCTorusTwoDeterminant.Columns.b
+#print axioms GLCTorusTwoDeterminant.Columns.c
+#print axioms GLCTorusTwoDeterminant.Columns.d
+#print axioms GLCTorusTwoDeterminant.Columns.first
+#print axioms GLCTorusTwoDeterminant.Columns.second
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33063,6 +33120,23 @@ example : IsZero (((Tor (ModuleCat.{0} (A ℚ)) 3).obj (residueObj ℚ)).obj (re
   tor_higher_zero ℚ 0
 end
 end TorusTwoSmoke
+
+namespace TorusDetSmoke
+open CategoryTheory GLCTorusFrame GLCTorusConormal GLCTorusTwoResolution GLCIdealChange GLCTorusTwoDeterminant
+noncomputable section
+example :
+    residueField ℚ ((torTwo ℚ).hom
+      (torAction ℚ (pull ℚ 2 shear).toRingHom (ideal_pull ℚ 2 shear) (shearCols ℚ) (topClass ℚ))) = 1 ∧
+    residueField ℚ ((torTwo ℚ).hom
+      (torAction ℚ (pull ℚ 2 invertX).toRingHom (ideal_pull ℚ 2 invertX) (invertCols ℚ) (topClass ℚ))) = -1 :=
+  ⟨shear_control ℚ, invert_control ℚ⟩
+example :
+    torAction ℚ (pull ℚ 2 squareProject).toRingHom (ideal_pull ℚ 2 squareProject)
+      (squareCols ℚ) (topClass ℚ) = 0 ∧
+    torusMap ℚ 2 2 squareProject (torCharacter ℚ 2 (axis 0)) ≠ 0 :=
+  square_degree_difference
+end
+end TorusDetSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33500,6 +33574,62 @@ expected = {
     "GLCTorusTwoResolution.topClass_read",
     "GLCTorusTwoResolution.topClass_nonzero",
     "GLCTorusTwoResolution.torTwo_nonzero",
+    "GLCTorusTwoDeterminant.Columns",
+    "GLCTorusTwoDeterminant.columns_exist",
+    "GLCTorusTwoDeterminant.chosen",
+    "GLCTorusTwoDeterminant.determinant",
+    "GLCTorusTwoDeterminant.liftZero",
+    "GLCTorusTwoDeterminant.liftOne",
+    "GLCTorusTwoDeterminant.lift_aug",
+    "GLCTorusTwoDeterminant.lift_chain",
+    "GLCTorusTwoDeterminant.chainLifts",
+    "GLCTorusTwoDeterminant.C",
+    "GLCTorusTwoDeterminant.S",
+    "GLCTorusTwoDeterminant.res",
+    "GLCTorusTwoDeterminant.zero_in",
+    "GLCTorusTwoDeterminant.zero_out",
+    "GLCTorusTwoDeterminant.windowMap",
+    "GLCTorusTwoDeterminant.T₂",
+    "GLCTorusTwoDeterminant.toWindow",
+    "GLCTorusTwoDeterminant.windowData",
+    "GLCTorusTwoDeterminant.restrict_zero_in",
+    "GLCTorusTwoDeterminant.restrict_zero_out",
+    "GLCTorusTwoDeterminant.targetData",
+    "GLCTorusTwoDeterminant.topTensor_window",
+    "GLCTorusTwoDeterminant.targetToTor",
+    "GLCTorusTwoDeterminant.induced",
+    "GLCTorusTwoDeterminant.torAction",
+    "GLCTorusTwoDeterminant.window_action",
+    "GLCTorusTwoDeterminant.induced_read",
+    "GLCTorusTwoDeterminant.windowMap_read",
+    "GLCTorusTwoDeterminant.action_tensor",
+    "GLCTorusTwoDeterminant.action_top",
+    "GLCTorusTwoDeterminant.action_field",
+    "GLCTorusTwoDeterminant.column_read",
+    "GLCTorusTwoDeterminant.determinant_independent",
+    "GLCTorusTwoDeterminant.action_independent",
+    "GLCTorusTwoDeterminant.generator_coordinates",
+    "GLCTorusTwoDeterminant.character_column_coordinates",
+    "GLCTorusTwoDeterminant.actual_weight_determinant",
+    "GLCTorusTwoDeterminant.shearCols",
+    "GLCTorusTwoDeterminant.invertX",
+    "GLCTorusTwoDeterminant.invertX_axis0",
+    "GLCTorusTwoDeterminant.invertX_axis1",
+    "GLCTorusTwoDeterminant.invertCols",
+    "GLCTorusTwoDeterminant.square_axis0",
+    "GLCTorusTwoDeterminant.square_axis1",
+    "GLCTorusTwoDeterminant.squareCols",
+    "GLCTorusTwoDeterminant.shear_control",
+    "GLCTorusTwoDeterminant.invert_control",
+    "GLCTorusTwoDeterminant.square_control",
+    "GLCTorusTwoDeterminant.square_degree_difference",
+    "GLCTorusTwoDeterminant.Columns.mk",
+    "GLCTorusTwoDeterminant.Columns.a",
+    "GLCTorusTwoDeterminant.Columns.b",
+    "GLCTorusTwoDeterminant.Columns.c",
+    "GLCTorusTwoDeterminant.Columns.d",
+    "GLCTorusTwoDeterminant.Columns.first",
+    "GLCTorusTwoDeterminant.Columns.second",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
