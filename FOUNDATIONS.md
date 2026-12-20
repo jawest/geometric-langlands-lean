@@ -2137,6 +2137,90 @@ DG or geometric hypotheses of either part.
    distinct mapped mixed tetrahedra with equal underlying triangle
    boundaries. This leaves uncountable filtered shapes and stable Ind open.
 
+   **Countable neighborhoods in a filtered quasicategory.** Import
+   `GLCNeighborhoodTest`. For any K in SSet.{u+1} assume inner horn
+   filling and a cone for each simplicial diagram in K with finitely
+   many nondegenerate cells in total, including the empty diagram.
+   `Neighborhood.prescribed_core` puts any countable set of nondegenerate
+   cells in a countable subcomplex with both properties. Each step
+   adjoins inner horn fillers and cones on finitely generated hulls.
+   `finite_image` factors any finite diagram through such a hull.
+   `upper` gives a common neighborhood for every countable family.
+   `union_eq` proves their supremum is the entire simplicial set.
+   `together` factors countably many countable parameters through one
+   neighborhood. `local_test` applies RayCone on each neighborhood.
+   In the uncountable example every sequence of neighborhoods misses
+   a nondegenerate triangle, while a single neighborhood carries the
+   entire rational signed test. Passing from local tests to preservation
+   for the full diagram remains open.
+
+   **Coherent assembly over countable neighborhoods.** Import
+   `GLCWindowGlueTest` with the hypotheses of Neighborhood above.
+   `WindowGlue.comparison` identifies the full join cocone simplicial
+   set of any diagram K → S in SSet.{u+1} with compatible local
+   cocones on all countable filtered neighborhoods. `Family.overlap`
+   checks equality on the full intersection, even when that intersection
+   is not filtered. `limit` works over arbitrary simplicial parameters.
+   `tower` recovers the earlier Union comparison on a parameter tower
+   whose stages factor through windows. `mapping` and `map_limit` give
+   the corresponding strict inverse limit for outgoing right mapping
+   spaces with both endpoints restricted. `relative_iff` keeps a chosen
+   apex family, boundary and old chart via Viable's directed union.
+   `tested_iff` reduces preservation to contractions of compatible
+   right mapping families against every target family. It still requires
+   contractions of the limit, and the local colimits from RayCone can
+   have different apexes. In the uncountable regression a normalized
+   global cap supplies the compatible cones. Two incomparable countable
+   windows share a signed rational diagram and distinguish its tracks
+   in the mixed simplices. This argument uses the special cap and leaves
+   arbitrary filtered preservation and stable Ind open.
+
+   **Coherent transitions between neighborhood colimits.** Import
+   `GLCApexNetTest`. For any diagram d from K to S in universe u+1,
+   a choice of actual colimit vertices on the countable filtered
+   neighborhoods gives [relative extension of comparisons](GLCApexNetPlan.lean)
+   over any simplicial parameter mapping to the nerve of the neighborhood
+   order. On each flag the comparison is a cone simplex over the first
+   neighborhood. The zeroth face restricts the later comparison to that
+   neighborhood. All face and degeneracy identities hold, and old data
+   on a parameter subcomplex stay fixed. `Plan.between` joins any two
+   such systems with the same local vertices through a cylinder.
+   For field complexes `ApexNet.comparison` uses RayCone vertices
+   on every neighborhood at once. Their tips form a coherent diagram
+   of apices. `test_apex` identifies its perfect-source image with
+   the tips of the tested comparisons. Two flags through incomparable
+   neighborhoods have the same long comparison edge, retaining the
+   two distinct signed rational tracks in its mixed cells.
+
+   **Assembly from the diagram of local apices.** Import
+   `GLCApexGlueTest`. Let K in universe u+1 be a quasicategory with
+   `Neighborhood.coneCondition K` and u-small nondegenerate simplices
+   in each degree. `ApexGlue.small_cells` makes the total cell type
+   u-small, and `small_index` proves the same degreewise bound for
+   the entire neighborhood nerve. For field complexes over a field in
+   universe u the small colimit theorem therefore applies to both K
+   and the diagram of apices. [Assembly](GLCApexGlueJoin.lean) takes
+   a supplied colimiting apex cocone to a global colimiting cocone with
+   the exact same tip. Each comparison from a local colimit to its
+   restriction has the supplied apex leg as its tip. The proof compares
+   against an auxiliary small colimit using detection and realization
+   of chain homotopy classes on finite subcomplexes. The comparison
+   edges have triangles along inclusions. No agreement with a specific
+   prescribed higher filler is required.
+
+   For any such paired cones `Joined.initial_iff` proves initiality in
+   either direction. For each global target there is a paired apex
+   target. [The outgoing comparison](GLCApexGlueCompare.lean) gives a
+   simplicial homotopy equivalence between the right mapping space out
+   of the apex colimit and the simplicial set of compatible local right
+   maps between restrictions of the two global cones. The comparison
+   maps preserve the tip simplex exactly. The inverse homotopies are
+   in simplicial sets. The choices can depend on the target. A rational
+   example with uncountably many labels retains the distinct signed
+   tracks on two overlapping windows after testing from the line.
+   Perfect-source preservation in Kan spaces for general filtered
+   diagrams and stable Ind remain separate questions.
+
    **Bounded-dimensional colimits.** Let k be a field in universe u
    and K a simplicial set in universe u+1. If every nondegenerate
    simplex has dimension below n and the type of nondegenerate

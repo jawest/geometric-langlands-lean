@@ -149,6 +149,10 @@ import GLCLadderTest
 import GLCStairsTest
 import GLCRungsTest
 import GLCRayConeTest
+import GLCNeighborhoodTest
+import GLCWindowGlueTest
+import GLCApexNetTest
+import GLCApexGlueTest
 import GLCDgConeContractibility
 import GLCDgConeExact
 import GLCFieldDgLocalization
@@ -16446,6 +16450,304 @@ set_option warningAsError true
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.equalized
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.after
 #print axioms GLCFoundations.FilteredField.SpaceBridge.Example.regression
+#print axioms GLCFoundations.ApexGlue.Family
+#print axioms GLCFoundations.ApexGlue.Family.pick
+#print axioms GLCFoundations.ApexGlue.Family.cell
+#print axioms GLCFoundations.ApexGlue.Family.at_mem
+#print axioms GLCFoundations.ApexGlue.Family.first
+#print axioms GLCFoundations.ApexGlue.Family.last
+#print axioms GLCFoundations.ApexGlue.Family.batch
+#print axioms GLCFoundations.ApexGlue.Family.glue
+#print axioms GLCFoundations.ApexGlue.cap_index
+#print axioms GLCFoundations.ApexGlue.window_small
+#print axioms GLCFoundations.ApexGlue.transport
+#print axioms GLCFoundations.ApexGlue.comparison
+#print axioms GLCFoundations.ApexGlue.field
+#print axioms GLCFoundations.ApexGlue.lift
+#print axioms GLCFoundations.ApexGlue.left
+#print axioms GLCFoundations.ApexGlue.vertex
+#print axioms GLCFoundations.ApexGlue.constant_first
+#print axioms GLCFoundations.ApexGlue.right_first
+#print axioms GLCFoundations.ApexGlue.boundaries
+#print axioms GLCFoundations.ApexGlue.Deforms
+#print axioms GLCFoundations.ApexGlue.deform
+#print axioms GLCFoundations.ApexGlue.detect_flat
+#print axioms GLCFoundations.ApexGlue.detect
+#print axioms GLCFoundations.ApexGlue.via
+#print axioms GLCFoundations.ApexGlue.higher
+#print axioms GLCFoundations.ApexGlue.independent
+#print axioms GLCFoundations.ApexGlue.route
+#print axioms GLCFoundations.ApexGlue.route_eq
+#print axioms GLCFoundations.ApexGlue.route_compatible
+#print axioms GLCFoundations.ApexGlue.forward
+#print axioms GLCFoundations.ApexGlue.into_window
+#print axioms GLCFoundations.ApexGlue.out
+#print axioms GLCFoundations.ApexGlue.out_eq
+#print axioms GLCFoundations.ApexGlue.out_natural
+#print axioms GLCFoundations.ApexGlue.byNode
+#print axioms GLCFoundations.ApexGlue.read_node
+#print axioms GLCFoundations.ApexGlue.out_compatible
+#print axioms GLCFoundations.ApexGlue.inverse
+#print axioms GLCFoundations.ApexGlue.iso
+#print axioms GLCFoundations.ApexGlue.Joined
+#print axioms GLCFoundations.ApexGlue.join
+#print axioms GLCFoundations.ApexGlue.assemble
+#print axioms GLCFoundations.ApexGlue.leg
+#print axioms GLCFoundations.ApexGlue.Compatible
+#print axioms GLCFoundations.ApexGlue.compatible
+#print axioms GLCFoundations.ApexGlue.triangle
+#print axioms GLCFoundations.ApexGlue.cancel_model
+#print axioms GLCFoundations.ApexGlue.exact_edge
+#print axioms GLCFoundations.ApexGlue.Joined.tips
+#print axioms GLCFoundations.ApexGlue.Joined.to_global
+#print axioms GLCFoundations.ApexGlue.Joined.to_apices
+#print axioms GLCFoundations.ApexGlue.factor
+#print axioms GLCFoundations.ApexGlue.named_exists
+#print axioms GLCFoundations.ApexGlue.named
+#print axioms GLCFoundations.ApexGlue.tip_eq
+#print axioms GLCFoundations.ApexGlue.named_leg
+#print axioms GLCFoundations.ApexGlue.named_compatible
+#print axioms GLCFoundations.ApexGlue.named_detect
+#print axioms GLCFoundations.ApexGlue.named_factor
+#print axioms GLCFoundations.ApexGlue.pair_target
+#print axioms GLCFoundations.ApexGlue.read_edge
+#print axioms GLCFoundations.ApexGlue.Joined.target
+#print axioms GLCFoundations.ApexGlue.Joined.path
+#print axioms GLCFoundations.ApexGlue.Joined.agrees
+#print axioms GLCFoundations.ApexGlue.Joined.tile
+#print axioms GLCFoundations.ApexGlue.Joined.reflects
+#print axioms GLCFoundations.ApexGlue.partialCone
+#print axioms GLCFoundations.ApexGlue.realize
+#print axioms GLCFoundations.ApexGlue.factor_flat
+#print axioms GLCFoundations.ApexGlue.small_cells
+#print axioms GLCFoundations.ApexGlue.small_window
+#print axioms GLCFoundations.ApexGlue.small_index
+#print axioms GLCFoundations.ApexGlue.has_apex_colimit
+#print axioms GLCFoundations.ApexGlue.Slots
+#print axioms GLCFoundations.ApexGlue.panel
+#print axioms GLCFoundations.ApexGlue.nested
+#print axioms GLCFoundations.ApexGlue.covers
+#print axioms GLCFoundations.ApexGlue.Caps
+#print axioms GLCFoundations.ApexGlue.of_finite
+#print axioms GLCFoundations.ApexGlue.Example.wide_quasi
+#print axioms GLCFoundations.ApexGlue.Example.small_wide
+#print axioms GLCFoundations.ApexGlue.Example.plan
+#print axioms GLCFoundations.ApexGlue.Example.regression
+#print axioms GLCFoundations.ApexGlue.node
+#print axioms GLCFoundations.ApexGlue.stage
+#print axioms GLCFoundations.ApexGlue.name
+#print axioms GLCFoundations.ApexGlue.inside
+#print axioms GLCFoundations.ApexGlue.arrow
+#print axioms GLCFoundations.ApexGlue.source
+#print axioms GLCFoundations.ApexGlue.dest
+#print axioms GLCFoundations.ApexGlue.transition_exists
+#print axioms GLCFoundations.ApexGlue.transition
+#print axioms GLCFoundations.ApexGlue.commute
+#print axioms GLCFoundations.ApexGlue.stage_detect
+#print axioms GLCFoundations.ApexGlue.along
+#print axioms GLCFoundations.ApexGlue.Joined.iso_iff
+#print axioms GLCFoundations.ApexGlue.Joined.initial_iff
+#print axioms GLCFoundations.ApexGlue.Joined.outgoing
+#print axioms GLCFoundations.ApexNet.Index
+#print axioms GLCFoundations.ApexNet.first
+#print axioms GLCFoundations.ApexNet.step
+#print axioms GLCFoundations.ApexNet.start
+#print axioms GLCFoundations.ApexNet.start_zero
+#print axioms GLCFoundations.ApexNet.first_start
+#print axioms GLCFoundations.ApexNet.start_face
+#print axioms GLCFoundations.ApexNet.tailShell
+#print axioms GLCFoundations.ApexNet.fill
+#print axioms GLCFoundations.ApexNet.U
+#print axioms GLCFoundations.ApexNet.cut
+#print axioms GLCFoundations.ApexNet.Local
+#print axioms GLCFoundations.ApexNet.Local.at_eq
+#print axioms GLCFoundations.ApexNet.Draft
+#print axioms GLCFoundations.ApexNet.Draft.back
+#print axioms GLCFoundations.ApexNet.Draft.add
+#print axioms GLCFoundations.ApexNet.Plan.cylinder
+#print axioms GLCFoundations.ApexNet.Plan.ends
+#print axioms GLCFoundations.ApexNet.Plan.between
+#print axioms GLCFoundations.ApexNet.Draft.upper
+#print axioms GLCFoundations.ApexNet.Draft.extend
+#print axioms GLCFoundations.ApexNet.Draft.empty
+#print axioms GLCFoundations.ApexNet.Local.image
+#print axioms GLCFoundations.ApexNet.Plan.image
+#print axioms GLCFoundations.ApexNet.Plan.image_apex
+#print axioms GLCFoundations.ApexNet.resolution
+#print axioms GLCFoundations.ApexNet.vertices
+#print axioms GLCFoundations.ApexNet.preserved
+#print axioms GLCFoundations.ApexNet.comparison
+#print axioms GLCFoundations.ApexNet.tested
+#print axioms GLCFoundations.ApexNet.test_apex
+#print axioms GLCFoundations.ApexNet.Plan
+#print axioms GLCFoundations.ApexNet.Plan.complete
+#print axioms GLCFoundations.ApexNet.Plan.relative
+#print axioms GLCFoundations.ApexNet.Plan.choose
+#print axioms GLCFoundations.ApexNet.Plan.apex
+#print axioms GLCFoundations.ApexNet.Plan.at_vertex
+#print axioms GLCFoundations.ApexNet.Plan.at_simplex
+#print axioms GLCFoundations.ApexNet.Plan.pull
+#print axioms GLCFoundations.ApexNet.Plan.pull_apex
+#print axioms GLCFoundations.ApexNet.Draft.draftPreorder
+#print axioms GLCFoundations.ApexNet.Draft.val_eq
+#print axioms GLCFoundations.ApexNet.Draft.wall
+#print axioms GLCFoundations.ApexNet.Draft.based
+#print axioms GLCFoundations.ApexNet.Draft.solve
+#print axioms GLCFoundations.ApexNet.Example.wide_quasi
+#print axioms GLCFoundations.ApexNet.Example.bottom
+#print axioms GLCFoundations.ApexNet.Example.signedPlan
+#print axioms GLCFoundations.ApexNet.Example.B
+#print axioms GLCFoundations.ApexNet.Example.readCell
+#print axioms GLCFoundations.ApexNet.Example.difference
+#print axioms GLCFoundations.ApexNet.Example.regression
+#print axioms GLCFoundations.ApexNet.flag
+#print axioms GLCFoundations.ApexNet.edge
+#print axioms GLCFoundations.ApexNet.triangle
+#print axioms GLCFoundations.ApexNet.ends
+#print axioms GLCFoundations.ApexNet.face
+#print axioms GLCFoundations.ApexNet.faces
+#print axioms GLCFoundations.WindowGlue.origin
+#print axioms GLCFoundations.WindowGlue.Family.tip_eq
+#print axioms GLCFoundations.WindowGlue.Family.up
+#print axioms GLCFoundations.WindowGlue.Family.agree_cell
+#print axioms GLCFoundations.WindowGlue.Family.overlap
+#print axioms GLCFoundations.WindowGlue.Family.cell
+#print axioms GLCFoundations.WindowGlue.Family.cell_eq
+#print axioms GLCFoundations.WindowGlue.Family.glue
+#print axioms GLCFoundations.WindowGlue.Example.index_quasi
+#print axioms GLCFoundations.WindowGlue.Example.patches
+#print axioms GLCFoundations.WindowGlue.Example.recover
+#print axioms GLCFoundations.WindowGlue.Example.colimit
+#print axioms GLCFoundations.WindowGlue.Example.carried
+#print axioms GLCFoundations.WindowGlue.Example.contracted
+#print axioms GLCFoundations.WindowGlue.Example.mixedAt
+#print axioms GLCFoundations.WindowGlue.Example.same
+#print axioms GLCFoundations.WindowGlue.Example.front
+#print axioms GLCFoundations.WindowGlue.read_glue
+#print axioms GLCFoundations.WindowGlue.glue_read
+#print axioms GLCFoundations.WindowGlue.bijective
+#print axioms GLCFoundations.WindowGlue.comparison
+#print axioms GLCFoundations.WindowGlue.projection
+#print axioms GLCFoundations.WindowGlue.tip
+#print axioms GLCFoundations.WindowGlue.detect
+#print axioms GLCFoundations.WindowGlue.limit
+#print axioms GLCFoundations.WindowGlue.test
+#print axioms GLCFoundations.WindowGlue.test_glue
+#print axioms GLCFoundations.WindowGlue.Matches
+#print axioms GLCFoundations.WindowGlue.Extends
+#print axioms GLCFoundations.WindowGlue.restrict_all
+#print axioms GLCFoundations.WindowGlue.room
+#print axioms GLCFoundations.WindowGlue.assemble
+#print axioms GLCFoundations.WindowGlue.relative_iff
+#print axioms GLCFoundations.WindowGlue.localMaps
+#print axioms GLCFoundations.WindowGlue.observe
+#print axioms GLCFoundations.WindowGlue.forgetEnds
+#print axioms GLCFoundations.WindowGlue.reassemble
+#print axioms GLCFoundations.WindowGlue.maps_bijective
+#print axioms GLCFoundations.WindowGlue.mapping
+#print axioms GLCFoundations.WindowGlue.map_limit
+#print axioms GLCFoundations.WindowGlue.initial_iff
+#print axioms GLCFoundations.WindowGlue.System
+#print axioms GLCFoundations.WindowGlue.System.Section
+#print axioms GLCFoundations.WindowGlue.System.sections
+#print axioms GLCFoundations.WindowGlue.System.proj
+#print axioms GLCFoundations.WindowGlue.System.pack
+#print axioms GLCFoundations.WindowGlue.System.unique
+#print axioms GLCFoundations.WindowGlue.localCones
+#print axioms GLCFoundations.WindowGlue.Family
+#print axioms GLCFoundations.WindowGlue.read
+#print axioms GLCFoundations.WindowGlue.read_proj
+#print axioms GLCFoundations.WindowGlue.Example.stripe
+#print axioms GLCFoundations.WindowGlue.Example.stripe_count
+#print axioms GLCFoundations.WindowGlue.Example.project
+#print axioms GLCFoundations.WindowGlue.Example.retract
+#print axioms GLCFoundations.WindowGlue.Example.stripe_quasi
+#print axioms GLCFoundations.WindowGlue.Example.piece
+#print axioms GLCFoundations.WindowGlue.Example.common
+#print axioms GLCFoundations.WindowGlue.Example.separate
+#print axioms GLCFoundations.WindowGlue.Example.normal_labels
+#print axioms GLCFoundations.WindowGlue.Example.square_ext
+#print axioms GLCFoundations.WindowGlue.Example.normal_square
+#print axioms GLCFoundations.WindowGlue.Example.summit
+#print axioms GLCFoundations.WindowGlue.Example.normal
+#print axioms GLCFoundations.WindowGlue.Example.universal
+#print axioms GLCFoundations.WindowGlue.Example.D
+#print axioms GLCFoundations.WindowGlue.Example.tested
+#print axioms GLCFoundations.WindowGlue.Example.signs
+#print axioms GLCFoundations.WindowGlue.Example.mixed_ne
+#print axioms GLCFoundations.WindowGlue.Example.wide_quasi
+#print axioms GLCFoundations.WindowGlue.Example.signedPatches
+#print axioms GLCFoundations.WindowGlue.Example.regression
+#print axioms GLCFoundations.WindowGlue.criterion
+#print axioms GLCFoundations.WindowGlue.test_vertex
+#print axioms GLCFoundations.WindowGlue.tested_iff
+#print axioms GLCFoundations.WindowGlue.tower
+#print axioms GLCFoundations.Neighborhood.all_cells
+#print axioms GLCFoundations.Neighborhood.core_count
+#print axioms GLCFoundations.Neighborhood.spanCells
+#print axioms GLCFoundations.Neighborhood.contains
+#print axioms GLCFoundations.Neighborhood.span_count
+#print axioms GLCFoundations.Neighborhood.lands
+#print axioms GLCFoundations.Neighborhood.into
+#print axioms GLCFoundations.Neighborhood.finite_image
+#print axioms GLCFoundations.Neighborhood.map_count
+#print axioms GLCFoundations.Neighborhood.sub_simplex
+#print axioms GLCFoundations.Neighborhood.Demand
+#print axioms GLCFoundations.Neighborhood.demands
+#print axioms GLCFoundations.Neighborhood.along
+#print axioms GLCFoundations.Neighborhood.inside
+#print axioms GLCFoundations.Neighborhood.Wanted
+#print axioms GLCFoundations.Neighborhood.wanted_count
+#print axioms GLCFoundations.Neighborhood.cap
+#print axioms GLCFoundations.Neighborhood.solution
+#print axioms GLCFoundations.Neighborhood.mark
+#print axioms GLCFoundations.Neighborhood.nextStage
+#print axioms GLCFoundations.Neighborhood.next_count
+#print axioms GLCFoundations.Neighborhood.increase
+#print axioms GLCFoundations.Neighborhood.inc
+#print axioms GLCFoundations.Neighborhood.fill_in
+#print axioms GLCFoundations.Neighborhood.cone_in
+#print axioms GLCFoundations.Neighborhood.together
+#print axioms GLCFoundations.Neighborhood.local_test
+#print axioms GLCFoundations.Neighborhood.Example.uncountable
+#print axioms GLCFoundations.Neighborhood.Example.no_sequence
+#print axioms GLCFoundations.Neighborhood.Example.diagram
+#print axioms GLCFoundations.Neighborhood.Example.Separated
+#print axioms GLCFoundations.Neighborhood.Example.tracks
+#print axioms GLCFoundations.Neighborhood.Example.regression
+#print axioms GLCFoundations.Neighborhood.sup_count
+#print axioms GLCFoundations.Neighborhood.stage
+#print axioms GLCFoundations.Neighborhood.tower
+#print axioms GLCFoundations.Neighborhood.grows
+#print axioms GLCFoundations.Neighborhood.close
+#print axioms GLCFoundations.Neighborhood.extends_seed
+#print axioms GLCFoundations.Neighborhood.close_count
+#print axioms GLCFoundations.Neighborhood.close_quasi
+#print axioms GLCFoundations.Neighborhood.close_cones
+#print axioms GLCFoundations.Neighborhood.Example.wide
+#print axioms GLCFoundations.Neighborhood.Example.atCoord
+#print axioms GLCFoundations.Neighborhood.Example.diagonal
+#print axioms GLCFoundations.Neighborhood.Example.quasi
+#print axioms GLCFoundations.Neighborhood.Example.cone
+#print axioms GLCFoundations.Neighborhood.Example.filtered
+#print axioms GLCFoundations.Neighborhood.Example.labels
+#print axioms GLCFoundations.Neighborhood.Example.read
+#print axioms GLCFoundations.Neighborhood.Example.recover
+#print axioms GLCFoundations.Neighborhood.Example.genuine_labels
+#print axioms GLCFoundations.Neighborhood.Example.fixed_edges
+#print axioms GLCFoundations.Neighborhood.Example.missing
+#print axioms GLCFoundations.Neighborhood.Example.escape
+#print axioms GLCFoundations.Neighborhood.Window
+#print axioms GLCFoundations.Neighborhood.coneCondition
+#print axioms GLCFoundations.Neighborhood.window_cones
+#print axioms GLCFoundations.Neighborhood.grow
+#print axioms GLCFoundations.Neighborhood.prescribed
+#print axioms GLCFoundations.Neighborhood.prescribed_core
+#print axioms GLCFoundations.Neighborhood.factor
+#print axioms GLCFoundations.Neighborhood.upper
+#print axioms GLCFoundations.Neighborhood.directed
+#print axioms GLCFoundations.Neighborhood.covers
+#print axioms GLCFoundations.Neighborhood.union_eq
 #print axioms GLCFoundations.RayCone.Example.pt
 #print axioms GLCFoundations.RayCone.Example.bits
 #print axioms GLCFoundations.RayCone.Example.cell
@@ -29709,6 +30011,151 @@ example : ∃ y : ConeData testedDiagram 0, IsColimitVertex testedDiagram y ∧
     y.cells.app _ (cell 1 1 0) ≠ y.cells.app _ (cell 2 0 1) := by
   obtain ⟨R,_,h,e⟩ := regression
   exact ⟨_,h.2.1,e⟩
+open GLCFoundations.Neighborhood GLCFoundations.CoherentNerve.Cocones in
+example {K : SSet.{1}} [SSet.Quasicategory K]
+    (h : ∀ {L : SSet.{1}}, Finite (Σ n, L.nonDegenerate n) →
+      ∀ f : L ⟶ K, Nonempty (ConeData f 0))
+    (s : Set (Σ n, K.nonDegenerate n)) (q : s.Countable) :
+    ∃ A : K.Subcomplex, Countable (Σ n, (A : SSet).nonDegenerate n) ∧
+      SSet.Quasicategory (A : SSet) ∧ coneCondition (A : SSet) ∧
+      ∀ a ∈ s, a.2.val ∈ A.obj (Opposite.op (SimplexCategory.mk a.1)) := by
+  obtain ⟨W,e⟩ := prescribed_core h s q
+  exact ⟨W.val,W.property.1,W.property.2.1,window_cones W,e⟩
+
+open GLCFoundations.Neighborhood in
+example {K : SSet.{1}} [SSet.Quasicategory K] (h : coneCondition K)
+    (s : Finset (GLCFoundations.Rungs.Cell K)) :
+    ∃ W : Window K, GLCFoundations.Rungs.hull s ≤ W.val := by
+  obtain ⟨W,e⟩ := prescribed h _ s.countable_toSet
+  exact ⟨W,GLCFoundations.Rungs.hull_le (fun a t => e a t)⟩
+
+open GLCFoundations.Neighborhood in
+example {K : SSet.{1}} [SSet.Quasicategory K] (h : coneCondition K) :
+    Directed (· ≤ ·) (fun W : Window K => W.val) ∧ (⨆ W : Window K, W.val) = ⊤ :=
+  ⟨directed h,union_eq h⟩
+
+open GLCFoundations.Neighborhood GLCFoundations.Neighborhood.Example in
+example (a : ℕ → Window wide) :
+    ¬ Countable (GLCFoundations.Rungs.Core wide) ∧
+    (¬ ∀ W : Window wide, ∃ j, W ≤ a j) ∧
+    ∃ v, labels v ∈ wide.nonDegenerate 2 ∧ ∀ j, labels v ∉ (a j).val.obj (Opposite.op (SimplexCategory.mk 2)) := by
+  obtain ⟨v,e,f,_⟩ := escape a
+  exact ⟨uncountable,no_sequence a,v,e,f⟩
+
+open GLCFoundations.Neighborhood GLCFoundations.Neighborhood.Example in
+example : ∃ (W : Window wide) (g : GLCFoundations.RayCone.Example.sheet ⟶ (W.val : SSet)),
+    g ≫ W.val.ι = diagonal ∧ ∃ v, labels v ∉ W.val.obj (Opposite.op (SimplexCategory.mk 2)) := by
+  obtain ⟨W,g,e,h,_⟩ := regression
+  exact ⟨W,g,e,h⟩
+open GLCFoundations.WindowGlue GLCFoundations.CoherentNerve.Cocones in
+example {K S : SSet.{1}} [SSet.Quasicategory K]
+    (h : GLCFoundations.Neighborhood.coneCondition K) (d : K ⟶ S)
+    (n : ℕ) (x : Family d n) :
+    (read d).app (Opposite.op (SimplexCategory.mk n)) (Family.glue h x) = x :=
+  read_glue h d x
+
+open GLCFoundations.WindowGlue GLCFoundations.CoherentNerve.Cocones in
+example {K S : SSet.{1}} [SSet.Quasicategory K]
+    (h : GLCFoundations.Neighborhood.coneCondition K) (d : K ⟶ S)
+    (b y : ConeData d 0) :
+    Nonempty (GLCFoundations.FilteredField.SpaceBridge.Out b y ≅ (localMaps b y).sections) :=
+  ⟨mapping b y h⟩
+
+open GLCFoundations.WindowGlue GLCFoundations.CoherentNerve.Cocones in
+example {K S : SSet.{1}} [SSet.Quasicategory K] [SSet.Quasicategory S]
+    (h : GLCFoundations.Neighborhood.coneCondition K) (d : K ⟶ S) (x : Family d 0) :
+    IsColimitVertex d (Family.glue h x) ↔ ∀ y : Family d 0,
+      GLCFoundations.CoherentNerve.Reflection.contracts (localMaps (Family.glue h x) (Family.glue h y)).sections :=
+  criterion h d x
+
+open GLCFoundations.WindowGlue.Example GLCFoundations.RayCone.Example in
+example : (¬ piece 1 ≤ piece 2) ∧ (¬ piece 2 ≤ piece 1) ∧
+    mixedAt tested signedPatches 1 (cell 1 1 0) ≠ mixedAt tested signedPatches 2 (cell 2 0 1) :=
+  ⟨GLCFoundations.WindowGlue.Example.regression.1,GLCFoundations.WindowGlue.Example.regression.2.1,GLCFoundations.WindowGlue.Example.regression.2.2.2.1⟩
+
+open GLCFoundations.WindowGlue GLCFoundations.WindowGlue.Example in
+example : ∃ x : GLCFoundations.CoherentNerve.Cocones.ConeData tested 0,
+    GLCFoundations.CoherentNerve.Cocones.IsColimitVertex tested x :=
+  ⟨_,GLCFoundations.WindowGlue.Example.regression.2.2.2.2.2.1⟩
+open GLCFoundations.ApexNet GLCFoundations.CoherentNerve.Cocones in
+example {K S P : SSet.{1}} {d : K ⟶ S} {x : Local d} {p : P ⟶ Index K}
+    (A : P.Subcomplex) (a : Plan x (A.ι ≫ p)) :
+    ∃ b : Plan x p, ∀ t (z : A.obj t) i l, b.val z.val i l = a.val z i l :=
+  Plan.relative A a
+
+open GLCFoundations.ApexNet GLCFoundations.PathExtension in
+example {K S P : SSet.{1}} {d : K ⟶ S} {x : Local d} {p : P ⟶ Index K}
+    (a : Fin 2 → Plan x p) :
+    ∃ b : Plan x (Plan.cylinder p), ∀ j, endpoint P j ≫ b.apex = (a j).apex := by
+  obtain ⟨b,_,h⟩ := Plan.between a
+  exact ⟨b,h⟩
+
+open GLCFoundations.ApexNet GLCFoundations.Neighborhood in
+example {K S : SSet.{1}} {d : K ⟶ S} {x : Local d} (a : Plan x (𝟙 (Index K)))
+    {i j k : Window K} (e : i ≤ j) (g : j ≤ k) :
+    (U d i).δ 1 (triangle a e g) = edge a (e.trans g) :=
+  (faces a e g).2.1
+
+open GLCFoundations.ApexNet GLCFoundations.FieldStages.Weights in
+example {K : SSet.{1}} (D : K ⟶ ambient ℚ) (A : Ch ℚ) (h : GLCFoundations.PerfectNerve.Good A) :
+    (tested D A h).apex = (comparison D).apex ≫ GLCFoundations.Spaces.toSpaces A :=
+  test_apex D A h
+
+open GLCFoundations.ApexNet GLCFoundations.ApexNet.Example GLCFoundations.WindowGlue.Example
+  GLCFoundations.RayCone.Example in
+example : ∃ W : GLCFoundations.Neighborhood.Window GLCFoundations.Neighborhood.Example.wide,
+    ∃ (g : piece 1 ≤ W) (h : piece 2 ≤ W),
+      let t := triangle signedPlan (bottom 1) g
+      let s := triangle signedPlan (bottom 2) h
+      B.δ 1 t = B.δ 1 s ∧
+      readCell (B.δ 1 t) (cell 1 1 0) ≠ readCell (B.δ 1 s) (cell 2 0 1) := by
+  obtain ⟨W,g,h,e,_,_,r⟩ := GLCFoundations.ApexNet.Example.regression.2.2
+  exact ⟨W,g,h,e,r⟩
+open GLCFoundations.ApexGlue GLCFoundations.CoherentNerve.Cocones in
+example {K : SSet.{1}} (size : ∀ i, Small.{0} (K.nonDegenerate i)) (m : ℕ) :
+    Small.{0} ((GLCFoundations.ApexNet.Index K).nonDegenerate m) := by
+  letI := small_cells size
+  exact small_index m
+
+open GLCFoundations.ApexGlue GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FieldStages.Weights GLCFoundations in
+example {K : SSet.{1}} [SSet.Quasicategory K] (h : Neighborhood.coneCondition K)
+    [Small.{0} (Rungs.Cell K)] (d : K ⟶ ambient ℚ)
+    (q : ConeData (ApexNet.comparison d).apex 0)
+    (hq : IsColimitVertex (ApexNet.comparison d).apex q) :
+    ∃ z : Joined (ApexNet.comparison d) q, IsColimitVertex d z.cone ∧ z.cone.tip = q.tip := by
+  obtain ⟨z,hz⟩ := assemble _ q h hq
+  exact ⟨z,hz,z.atTip⟩
+
+open GLCFoundations.ApexGlue GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FieldStages.Weights GLCFoundations in
+example {K : SSet.{1}} [SSet.Quasicategory K] (h : Neighborhood.coneCondition K)
+    [Small.{0} (Rungs.Cell K)] (d : K ⟶ ambient ℚ)
+    (q : ConeData (ApexNet.comparison d).apex 0) (z : Joined (ApexNet.comparison d) q) :
+    IsColimitVertex (ApexNet.comparison d).apex q ↔ ∀ y : ConeData d 0,
+      CoherentNerve.Reflection.contracts (WindowGlue.localMaps z.cone y).sections :=
+  z.outgoing h
+
+open GLCFoundations.ApexGlue GLCFoundations.CoherentNerve.Cocones
+  GLCFoundations.FieldStages.Weights GLCFoundations in
+example {K : SSet.{1}} [SSet.Quasicategory K] (h : Neighborhood.coneCondition K)
+    [Small.{0} (Rungs.Cell K)] (d : K ⟶ ambient ℚ)
+    (q : ConeData (ApexNet.comparison d).apex 0) (z : Joined (ApexNet.comparison d) q)
+    (hq : IsColimitVertex (ApexNet.comparison d).apex q) (y : ConeData d 0) :
+    ∃ (r : ConeData (ApexNet.comparison d).apex 0) (w : Joined (ApexNet.comparison d) r),
+      w.cone = y ∧ ∃ (F : FilteredField.SpaceBridge.Out q r ⟶
+        (WindowGlue.localMaps z.cone w.cone).sections)
+        (G : (WindowGlue.localMaps z.cone w.cone).sections ⟶ FilteredField.SpaceBridge.Out q r),
+      Deforms (F ≫ G) ∧ Deforms (G ≫ F) := by
+  obtain ⟨r,w,e,F,G,_,_,l,p⟩ := GLCFoundations.ApexGlue.comparison h z hq y
+  exact ⟨r,w,e,F,G,l,p⟩
+
+open GLCFoundations.ApexGlue.Example GLCFoundations.WindowGlue.Example
+  GLCFoundations.CoherentNerve.Cocones in
+example : (¬ piece 1 ≤ piece 2) ∧ (¬ piece 2 ≤ piece 1) ∧
+    ∃ q : ConeData plan.apex 0, IsColimitVertex plan.apex q := by
+  obtain ⟨_,s,t,q,_,hq,_⟩ := GLCFoundations.ApexGlue.Example.regression
+  exact ⟨s,t,q,hq⟩
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -45345,6 +45792,304 @@ expected = {
     "GLCFoundations.FilteredField.SpaceBridge.Example.equalized",
     "GLCFoundations.FilteredField.SpaceBridge.Example.after",
     "GLCFoundations.FilteredField.SpaceBridge.Example.regression",
+    "GLCFoundations.ApexGlue.Family",
+    "GLCFoundations.ApexGlue.Family.pick",
+    "GLCFoundations.ApexGlue.Family.cell",
+    "GLCFoundations.ApexGlue.Family.at_mem",
+    "GLCFoundations.ApexGlue.Family.first",
+    "GLCFoundations.ApexGlue.Family.last",
+    "GLCFoundations.ApexGlue.Family.batch",
+    "GLCFoundations.ApexGlue.Family.glue",
+    "GLCFoundations.ApexGlue.cap_index",
+    "GLCFoundations.ApexGlue.window_small",
+    "GLCFoundations.ApexGlue.transport",
+    "GLCFoundations.ApexGlue.comparison",
+    "GLCFoundations.ApexGlue.field",
+    "GLCFoundations.ApexGlue.lift",
+    "GLCFoundations.ApexGlue.left",
+    "GLCFoundations.ApexGlue.vertex",
+    "GLCFoundations.ApexGlue.constant_first",
+    "GLCFoundations.ApexGlue.right_first",
+    "GLCFoundations.ApexGlue.boundaries",
+    "GLCFoundations.ApexGlue.Deforms",
+    "GLCFoundations.ApexGlue.deform",
+    "GLCFoundations.ApexGlue.detect_flat",
+    "GLCFoundations.ApexGlue.detect",
+    "GLCFoundations.ApexGlue.via",
+    "GLCFoundations.ApexGlue.higher",
+    "GLCFoundations.ApexGlue.independent",
+    "GLCFoundations.ApexGlue.route",
+    "GLCFoundations.ApexGlue.route_eq",
+    "GLCFoundations.ApexGlue.route_compatible",
+    "GLCFoundations.ApexGlue.forward",
+    "GLCFoundations.ApexGlue.into_window",
+    "GLCFoundations.ApexGlue.out",
+    "GLCFoundations.ApexGlue.out_eq",
+    "GLCFoundations.ApexGlue.out_natural",
+    "GLCFoundations.ApexGlue.byNode",
+    "GLCFoundations.ApexGlue.read_node",
+    "GLCFoundations.ApexGlue.out_compatible",
+    "GLCFoundations.ApexGlue.inverse",
+    "GLCFoundations.ApexGlue.iso",
+    "GLCFoundations.ApexGlue.Joined",
+    "GLCFoundations.ApexGlue.join",
+    "GLCFoundations.ApexGlue.assemble",
+    "GLCFoundations.ApexGlue.leg",
+    "GLCFoundations.ApexGlue.Compatible",
+    "GLCFoundations.ApexGlue.compatible",
+    "GLCFoundations.ApexGlue.triangle",
+    "GLCFoundations.ApexGlue.cancel_model",
+    "GLCFoundations.ApexGlue.exact_edge",
+    "GLCFoundations.ApexGlue.Joined.tips",
+    "GLCFoundations.ApexGlue.Joined.to_global",
+    "GLCFoundations.ApexGlue.Joined.to_apices",
+    "GLCFoundations.ApexGlue.factor",
+    "GLCFoundations.ApexGlue.named_exists",
+    "GLCFoundations.ApexGlue.named",
+    "GLCFoundations.ApexGlue.tip_eq",
+    "GLCFoundations.ApexGlue.named_leg",
+    "GLCFoundations.ApexGlue.named_compatible",
+    "GLCFoundations.ApexGlue.named_detect",
+    "GLCFoundations.ApexGlue.named_factor",
+    "GLCFoundations.ApexGlue.pair_target",
+    "GLCFoundations.ApexGlue.read_edge",
+    "GLCFoundations.ApexGlue.Joined.target",
+    "GLCFoundations.ApexGlue.Joined.path",
+    "GLCFoundations.ApexGlue.Joined.agrees",
+    "GLCFoundations.ApexGlue.Joined.tile",
+    "GLCFoundations.ApexGlue.Joined.reflects",
+    "GLCFoundations.ApexGlue.partialCone",
+    "GLCFoundations.ApexGlue.realize",
+    "GLCFoundations.ApexGlue.factor_flat",
+    "GLCFoundations.ApexGlue.small_cells",
+    "GLCFoundations.ApexGlue.small_window",
+    "GLCFoundations.ApexGlue.small_index",
+    "GLCFoundations.ApexGlue.has_apex_colimit",
+    "GLCFoundations.ApexGlue.Slots",
+    "GLCFoundations.ApexGlue.panel",
+    "GLCFoundations.ApexGlue.nested",
+    "GLCFoundations.ApexGlue.covers",
+    "GLCFoundations.ApexGlue.Caps",
+    "GLCFoundations.ApexGlue.of_finite",
+    "GLCFoundations.ApexGlue.Example.wide_quasi",
+    "GLCFoundations.ApexGlue.Example.small_wide",
+    "GLCFoundations.ApexGlue.Example.plan",
+    "GLCFoundations.ApexGlue.Example.regression",
+    "GLCFoundations.ApexGlue.node",
+    "GLCFoundations.ApexGlue.stage",
+    "GLCFoundations.ApexGlue.name",
+    "GLCFoundations.ApexGlue.inside",
+    "GLCFoundations.ApexGlue.arrow",
+    "GLCFoundations.ApexGlue.source",
+    "GLCFoundations.ApexGlue.dest",
+    "GLCFoundations.ApexGlue.transition_exists",
+    "GLCFoundations.ApexGlue.transition",
+    "GLCFoundations.ApexGlue.commute",
+    "GLCFoundations.ApexGlue.stage_detect",
+    "GLCFoundations.ApexGlue.along",
+    "GLCFoundations.ApexGlue.Joined.iso_iff",
+    "GLCFoundations.ApexGlue.Joined.initial_iff",
+    "GLCFoundations.ApexGlue.Joined.outgoing",
+    "GLCFoundations.ApexNet.Index",
+    "GLCFoundations.ApexNet.first",
+    "GLCFoundations.ApexNet.step",
+    "GLCFoundations.ApexNet.start",
+    "GLCFoundations.ApexNet.start_zero",
+    "GLCFoundations.ApexNet.first_start",
+    "GLCFoundations.ApexNet.start_face",
+    "GLCFoundations.ApexNet.tailShell",
+    "GLCFoundations.ApexNet.fill",
+    "GLCFoundations.ApexNet.U",
+    "GLCFoundations.ApexNet.cut",
+    "GLCFoundations.ApexNet.Local",
+    "GLCFoundations.ApexNet.Local.at_eq",
+    "GLCFoundations.ApexNet.Draft",
+    "GLCFoundations.ApexNet.Draft.back",
+    "GLCFoundations.ApexNet.Draft.add",
+    "GLCFoundations.ApexNet.Plan.cylinder",
+    "GLCFoundations.ApexNet.Plan.ends",
+    "GLCFoundations.ApexNet.Plan.between",
+    "GLCFoundations.ApexNet.Draft.upper",
+    "GLCFoundations.ApexNet.Draft.extend",
+    "GLCFoundations.ApexNet.Draft.empty",
+    "GLCFoundations.ApexNet.Local.image",
+    "GLCFoundations.ApexNet.Plan.image",
+    "GLCFoundations.ApexNet.Plan.image_apex",
+    "GLCFoundations.ApexNet.resolution",
+    "GLCFoundations.ApexNet.vertices",
+    "GLCFoundations.ApexNet.preserved",
+    "GLCFoundations.ApexNet.comparison",
+    "GLCFoundations.ApexNet.tested",
+    "GLCFoundations.ApexNet.test_apex",
+    "GLCFoundations.ApexNet.Plan",
+    "GLCFoundations.ApexNet.Plan.complete",
+    "GLCFoundations.ApexNet.Plan.relative",
+    "GLCFoundations.ApexNet.Plan.choose",
+    "GLCFoundations.ApexNet.Plan.apex",
+    "GLCFoundations.ApexNet.Plan.at_vertex",
+    "GLCFoundations.ApexNet.Plan.at_simplex",
+    "GLCFoundations.ApexNet.Plan.pull",
+    "GLCFoundations.ApexNet.Plan.pull_apex",
+    "GLCFoundations.ApexNet.Draft.draftPreorder",
+    "GLCFoundations.ApexNet.Draft.val_eq",
+    "GLCFoundations.ApexNet.Draft.wall",
+    "GLCFoundations.ApexNet.Draft.based",
+    "GLCFoundations.ApexNet.Draft.solve",
+    "GLCFoundations.ApexNet.Example.wide_quasi",
+    "GLCFoundations.ApexNet.Example.bottom",
+    "GLCFoundations.ApexNet.Example.signedPlan",
+    "GLCFoundations.ApexNet.Example.B",
+    "GLCFoundations.ApexNet.Example.readCell",
+    "GLCFoundations.ApexNet.Example.difference",
+    "GLCFoundations.ApexNet.Example.regression",
+    "GLCFoundations.ApexNet.flag",
+    "GLCFoundations.ApexNet.edge",
+    "GLCFoundations.ApexNet.triangle",
+    "GLCFoundations.ApexNet.ends",
+    "GLCFoundations.ApexNet.face",
+    "GLCFoundations.ApexNet.faces",
+    "GLCFoundations.WindowGlue.origin",
+    "GLCFoundations.WindowGlue.Family.tip_eq",
+    "GLCFoundations.WindowGlue.Family.up",
+    "GLCFoundations.WindowGlue.Family.agree_cell",
+    "GLCFoundations.WindowGlue.Family.overlap",
+    "GLCFoundations.WindowGlue.Family.cell",
+    "GLCFoundations.WindowGlue.Family.cell_eq",
+    "GLCFoundations.WindowGlue.Family.glue",
+    "GLCFoundations.WindowGlue.Example.index_quasi",
+    "GLCFoundations.WindowGlue.Example.patches",
+    "GLCFoundations.WindowGlue.Example.recover",
+    "GLCFoundations.WindowGlue.Example.colimit",
+    "GLCFoundations.WindowGlue.Example.carried",
+    "GLCFoundations.WindowGlue.Example.contracted",
+    "GLCFoundations.WindowGlue.Example.mixedAt",
+    "GLCFoundations.WindowGlue.Example.same",
+    "GLCFoundations.WindowGlue.Example.front",
+    "GLCFoundations.WindowGlue.read_glue",
+    "GLCFoundations.WindowGlue.glue_read",
+    "GLCFoundations.WindowGlue.bijective",
+    "GLCFoundations.WindowGlue.comparison",
+    "GLCFoundations.WindowGlue.projection",
+    "GLCFoundations.WindowGlue.tip",
+    "GLCFoundations.WindowGlue.detect",
+    "GLCFoundations.WindowGlue.limit",
+    "GLCFoundations.WindowGlue.test",
+    "GLCFoundations.WindowGlue.test_glue",
+    "GLCFoundations.WindowGlue.Matches",
+    "GLCFoundations.WindowGlue.Extends",
+    "GLCFoundations.WindowGlue.restrict_all",
+    "GLCFoundations.WindowGlue.room",
+    "GLCFoundations.WindowGlue.assemble",
+    "GLCFoundations.WindowGlue.relative_iff",
+    "GLCFoundations.WindowGlue.localMaps",
+    "GLCFoundations.WindowGlue.observe",
+    "GLCFoundations.WindowGlue.forgetEnds",
+    "GLCFoundations.WindowGlue.reassemble",
+    "GLCFoundations.WindowGlue.maps_bijective",
+    "GLCFoundations.WindowGlue.mapping",
+    "GLCFoundations.WindowGlue.map_limit",
+    "GLCFoundations.WindowGlue.initial_iff",
+    "GLCFoundations.WindowGlue.System",
+    "GLCFoundations.WindowGlue.System.Section",
+    "GLCFoundations.WindowGlue.System.sections",
+    "GLCFoundations.WindowGlue.System.proj",
+    "GLCFoundations.WindowGlue.System.pack",
+    "GLCFoundations.WindowGlue.System.unique",
+    "GLCFoundations.WindowGlue.localCones",
+    "GLCFoundations.WindowGlue.Family",
+    "GLCFoundations.WindowGlue.read",
+    "GLCFoundations.WindowGlue.read_proj",
+    "GLCFoundations.WindowGlue.Example.stripe",
+    "GLCFoundations.WindowGlue.Example.stripe_count",
+    "GLCFoundations.WindowGlue.Example.project",
+    "GLCFoundations.WindowGlue.Example.retract",
+    "GLCFoundations.WindowGlue.Example.stripe_quasi",
+    "GLCFoundations.WindowGlue.Example.piece",
+    "GLCFoundations.WindowGlue.Example.common",
+    "GLCFoundations.WindowGlue.Example.separate",
+    "GLCFoundations.WindowGlue.Example.normal_labels",
+    "GLCFoundations.WindowGlue.Example.square_ext",
+    "GLCFoundations.WindowGlue.Example.normal_square",
+    "GLCFoundations.WindowGlue.Example.summit",
+    "GLCFoundations.WindowGlue.Example.normal",
+    "GLCFoundations.WindowGlue.Example.universal",
+    "GLCFoundations.WindowGlue.Example.D",
+    "GLCFoundations.WindowGlue.Example.tested",
+    "GLCFoundations.WindowGlue.Example.signs",
+    "GLCFoundations.WindowGlue.Example.mixed_ne",
+    "GLCFoundations.WindowGlue.Example.wide_quasi",
+    "GLCFoundations.WindowGlue.Example.signedPatches",
+    "GLCFoundations.WindowGlue.Example.regression",
+    "GLCFoundations.WindowGlue.criterion",
+    "GLCFoundations.WindowGlue.test_vertex",
+    "GLCFoundations.WindowGlue.tested_iff",
+    "GLCFoundations.WindowGlue.tower",
+    "GLCFoundations.Neighborhood.all_cells",
+    "GLCFoundations.Neighborhood.core_count",
+    "GLCFoundations.Neighborhood.spanCells",
+    "GLCFoundations.Neighborhood.contains",
+    "GLCFoundations.Neighborhood.span_count",
+    "GLCFoundations.Neighborhood.lands",
+    "GLCFoundations.Neighborhood.into",
+    "GLCFoundations.Neighborhood.finite_image",
+    "GLCFoundations.Neighborhood.map_count",
+    "GLCFoundations.Neighborhood.sub_simplex",
+    "GLCFoundations.Neighborhood.Demand",
+    "GLCFoundations.Neighborhood.demands",
+    "GLCFoundations.Neighborhood.along",
+    "GLCFoundations.Neighborhood.inside",
+    "GLCFoundations.Neighborhood.Wanted",
+    "GLCFoundations.Neighborhood.wanted_count",
+    "GLCFoundations.Neighborhood.cap",
+    "GLCFoundations.Neighborhood.solution",
+    "GLCFoundations.Neighborhood.mark",
+    "GLCFoundations.Neighborhood.nextStage",
+    "GLCFoundations.Neighborhood.next_count",
+    "GLCFoundations.Neighborhood.increase",
+    "GLCFoundations.Neighborhood.inc",
+    "GLCFoundations.Neighborhood.fill_in",
+    "GLCFoundations.Neighborhood.cone_in",
+    "GLCFoundations.Neighborhood.together",
+    "GLCFoundations.Neighborhood.local_test",
+    "GLCFoundations.Neighborhood.Example.uncountable",
+    "GLCFoundations.Neighborhood.Example.no_sequence",
+    "GLCFoundations.Neighborhood.Example.diagram",
+    "GLCFoundations.Neighborhood.Example.Separated",
+    "GLCFoundations.Neighborhood.Example.tracks",
+    "GLCFoundations.Neighborhood.Example.regression",
+    "GLCFoundations.Neighborhood.sup_count",
+    "GLCFoundations.Neighborhood.stage",
+    "GLCFoundations.Neighborhood.tower",
+    "GLCFoundations.Neighborhood.grows",
+    "GLCFoundations.Neighborhood.close",
+    "GLCFoundations.Neighborhood.extends_seed",
+    "GLCFoundations.Neighborhood.close_count",
+    "GLCFoundations.Neighborhood.close_quasi",
+    "GLCFoundations.Neighborhood.close_cones",
+    "GLCFoundations.Neighborhood.Example.wide",
+    "GLCFoundations.Neighborhood.Example.atCoord",
+    "GLCFoundations.Neighborhood.Example.diagonal",
+    "GLCFoundations.Neighborhood.Example.quasi",
+    "GLCFoundations.Neighborhood.Example.cone",
+    "GLCFoundations.Neighborhood.Example.filtered",
+    "GLCFoundations.Neighborhood.Example.labels",
+    "GLCFoundations.Neighborhood.Example.read",
+    "GLCFoundations.Neighborhood.Example.recover",
+    "GLCFoundations.Neighborhood.Example.genuine_labels",
+    "GLCFoundations.Neighborhood.Example.fixed_edges",
+    "GLCFoundations.Neighborhood.Example.missing",
+    "GLCFoundations.Neighborhood.Example.escape",
+    "GLCFoundations.Neighborhood.Window",
+    "GLCFoundations.Neighborhood.coneCondition",
+    "GLCFoundations.Neighborhood.window_cones",
+    "GLCFoundations.Neighborhood.grow",
+    "GLCFoundations.Neighborhood.prescribed",
+    "GLCFoundations.Neighborhood.prescribed_core",
+    "GLCFoundations.Neighborhood.factor",
+    "GLCFoundations.Neighborhood.upper",
+    "GLCFoundations.Neighborhood.directed",
+    "GLCFoundations.Neighborhood.covers",
+    "GLCFoundations.Neighborhood.union_eq",
     "GLCFoundations.RayCone.Example.pt",
     "GLCFoundations.RayCone.Example.bits",
     "GLCFoundations.RayCone.Example.cell",
