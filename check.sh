@@ -235,6 +235,7 @@ import GLCSpectralKoszulTest
 import GLCSpectralLaurentUnit
 import GLCSpectralLaurentTor
 import GLCSpectralLaurentAction
+import GLCSpectralLaurentCoeff
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -19962,6 +19963,19 @@ set_option warningAsError true
 #print axioms GLCFoundations.splitFieldHZeroDerivedEquivalence
 #print axioms GLCFoundations.fieldChainToDgHZero
 #print axioms GLCFoundations.fieldDgHZeroDerivedComparisonIso
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.coeffTensor
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.difference
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.boundary_square
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.coeffComplex
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.torOne
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.torZero
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.torHigher
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordanUnit
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordanEval
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_delta
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_apply
+#print axioms GLCSpectral.LaurentUnit.Derived.Coeff.jordan_control
 
 section MooreSmoke
 open GLCFoundations GLCFoundations.Moore Simplicial
@@ -32470,6 +32484,19 @@ example : readSign v = 1 ∧ readSign (-v) = -1 :=
 example : thick.map (loop LiftWindow.Signed.point Sign.plus) ≠
     thick.map (loop LiftWindow.Signed.point Sign.minus) := signed_pair.2.2.1
 end JoinedSmoke
+
+namespace LaurentCoeffSmoke
+open CategoryTheory CategoryTheory.Limits DualNumber
+open GLCSpectral.LaurentUnit.Derived.Coeff
+noncomputable section
+example :
+    (ε : DualNumber ℚ) ≠ 0 ∧
+    (difference ℚ (jordan ℚ)) (1 : DualNumber ℚ) = (ε : DualNumber ℚ) ∧
+    (difference ℚ (jordan ℚ)) (ε : DualNumber ℚ) = 0 ∧
+    (cokernel.π (difference ℚ (jordan ℚ))) (ε : DualNumber ℚ) = 0 :=
+  jordan_control
+end
+end LaurentCoeffSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -32484,6 +32511,19 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCSpectral.LaurentUnit.Derived.Coeff.coeffTensor",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.difference",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.boundary_square",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.coeffComplex",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.torOne",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.torZero",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.torHigher",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.jordanUnit",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.jordanEval",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.jordan",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.jordan_delta",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.jordan_apply",
+    "GLCSpectral.LaurentUnit.Derived.Coeff.jordan_control",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

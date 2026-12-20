@@ -5304,6 +5304,12 @@ No dependency or toolchain upgrade is required for the former.
    Swapping the charts would introduce another sign and move the base
    point. This is a chosen linear identification of test vectors only.
 
+   For arbitrary Laurent coefficient modules, the same resolution computes the
+   [Tor profile](GLCSpectralLaurentCoeff.lean): the kernel of multiplication by
+   z−1 in degree one, its cokernel in degree zero, and zero above degree one.
+   The rational unipotent test sends 1 to a nonzero ε in the kernel which
+   vanishes in the cokernel. Only the second input is resolved.
+
    The [K-projectivity test](GLCSpectralProjective.lean) lifts cycles
    recursively on this basis. Signed Hom from the resolution into any
    acyclic target with the exterior action is acyclic. The [countable
