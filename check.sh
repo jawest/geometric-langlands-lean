@@ -256,6 +256,7 @@ import GLCExteriorComplex
 import GLCExteriorReduction
 import GLCExteriorBaseChange
 import GLCExteriorAugmentation
+import GLCProjectiveHomotopy
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20891,6 +20892,26 @@ set_option warningAsError true
 #print axioms GLCExteriorAugmentation.torGenerator_square
 #print axioms GLCExteriorAugmentation.torGenerator_nonzero
 #print axioms GLCExteriorAugmentation.zero_coordinate_exact
+#print axioms GLCProjectiveHomotopy.nullLiftZero
+#print axioms GLCProjectiveHomotopy.nullLiftZero_comp
+#print axioms GLCProjectiveHomotopy.nullLiftOne
+#print axioms GLCProjectiveHomotopy.nullLiftOne_comp
+#print axioms GLCProjectiveHomotopy.nullLiftSucc
+#print axioms GLCProjectiveHomotopy.nullLiftSucc_comp
+#print axioms GLCProjectiveHomotopy.nullLift
+#print axioms GLCProjectiveHomotopy.compare
+#print axioms GLCProjectiveHomotopy.eq_of_zero_d
+#print axioms GLCProjectiveHomotopy.map_eq
+#print axioms GLCProjectiveHomotopy.map_eq_succ
+#print axioms GLCProjectiveHomotopy.Regression.source
+#print axioms GLCProjectiveHomotopy.Regression.source_projective
+#print axioms GLCProjectiveHomotopy.Regression.sourceProjectiveInstance
+#print axioms GLCProjectiveHomotopy.Regression.source_not_exact
+#print axioms GLCProjectiveHomotopy.Regression.nonzeroMap
+#print axioms GLCProjectiveHomotopy.Regression.augmentation_equal
+#print axioms GLCProjectiveHomotopy.Regression.comparison
+#print axioms GLCProjectiveHomotopy.Regression.nonzeroMap_ne_zero
+#print axioms GLCProjectiveHomotopy.Regression.homotopy_nonzero
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33795,6 +33816,25 @@ example (x : T ℚ 3 1) (y : T ℚ 3 1) (z : T ℚ 3 1) :
   torProduct_assoc ℚ 3 x y z
 end
 end ExteriorAugmentationSmoke
+
+namespace ProjectiveHomotopySmoke
+open CategoryTheory GLCProjectiveHomotopy GLCProjectiveHomotopy.Regression
+open GLCExteriorAugmentation GLCKoszulIteration
+noncomputable section
+example : ¬ source.ExactAt 1 := source_not_exact
+example : nonzeroMap ≠ 0 := nonzeroMap_ne_zero
+example : comparison.hom 0 1 ≠ 0 := homotopy_nonzero
+example (f g : (torusCanonicalResolution ℚ 2).complex ⟶
+    (torusCanonicalResolution ℚ 2).complex)
+    (h : f.f 0 ≫ (torusCanonicalResolution ℚ 2).π.f 0 =
+      g.f 0 ≫ (torusCanonicalResolution ℚ 2).π.f 0) :
+    ((GLCExteriorReduction.F (torusResidue ℚ 2)).mapHomologicalComplex
+      (ComplexShape.down ℕ)).map f =
+    ((GLCExteriorReduction.F (torusResidue ℚ 2)).mapHomologicalComplex
+      (ComplexShape.down ℕ)).map g :=
+  map_eq_succ f g h _ (torusCanonical_reduced ℚ 2) (torusCanonical_reduced ℚ 2)
+end
+end ProjectiveHomotopySmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -34740,6 +34780,26 @@ expected = {
     "GLCExteriorAugmentation.torGenerator_square",
     "GLCExteriorAugmentation.torGenerator_nonzero",
     "GLCExteriorAugmentation.zero_coordinate_exact",
+    "GLCProjectiveHomotopy.nullLiftZero",
+    "GLCProjectiveHomotopy.nullLiftZero_comp",
+    "GLCProjectiveHomotopy.nullLiftOne",
+    "GLCProjectiveHomotopy.nullLiftOne_comp",
+    "GLCProjectiveHomotopy.nullLiftSucc",
+    "GLCProjectiveHomotopy.nullLiftSucc_comp",
+    "GLCProjectiveHomotopy.nullLift",
+    "GLCProjectiveHomotopy.compare",
+    "GLCProjectiveHomotopy.eq_of_zero_d",
+    "GLCProjectiveHomotopy.map_eq",
+    "GLCProjectiveHomotopy.map_eq_succ",
+    "GLCProjectiveHomotopy.Regression.source",
+    "GLCProjectiveHomotopy.Regression.source_projective",
+    "GLCProjectiveHomotopy.Regression.sourceProjectiveInstance",
+    "GLCProjectiveHomotopy.Regression.source_not_exact",
+    "GLCProjectiveHomotopy.Regression.nonzeroMap",
+    "GLCProjectiveHomotopy.Regression.augmentation_equal",
+    "GLCProjectiveHomotopy.Regression.comparison",
+    "GLCProjectiveHomotopy.Regression.nonzeroMap_ne_zero",
+    "GLCProjectiveHomotopy.Regression.homotopy_nonzero",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
