@@ -255,6 +255,7 @@ import GLCExteriorSplit
 import GLCExteriorComplex
 import GLCExteriorReduction
 import GLCExteriorBaseChange
+import GLCExteriorAugmentation
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20832,6 +20833,64 @@ set_option warningAsError true
 #print axioms GLCExteriorBaseChange.coordinateBaseChangeModule
 #print axioms GLCExteriorBaseChange.Residue
 #print axioms GLCExteriorBaseChange.torusTorResidueExterior
+#print axioms GLCExteriorAugmentation.augmentation
+#print axioms GLCExteriorAugmentation.augmentation_scalar
+#print axioms GLCExteriorAugmentation.augmentation_generator
+#print axioms GLCExteriorAugmentation.augmentation_positive
+#print axioms GLCExteriorAugmentation.augmentation_D
+#print axioms GLCExteriorAugmentation.degreeZeroAug
+#print axioms GLCExteriorAugmentation.degreeZeroAug_scalar
+#print axioms GLCExteriorAugmentation.degreeZeroAug_read
+#print axioms GLCExteriorAugmentation.degreeZeroAug_surj
+#print axioms GLCExteriorAugmentation.aug_diff_zero
+#print axioms GLCExteriorAugmentation.chainAug
+#print axioms GLCExteriorAugmentation.chainAug_zero
+#print axioms GLCExteriorAugmentation.scalarRead_diff_ι
+#print axioms GLCExteriorAugmentation.diff_ι
+#print axioms GLCExteriorAugmentation.degreeOne_surj
+#print axioms GLCExteriorAugmentation.exact_degreeZero
+#print axioms GLCExteriorAugmentation.coordIdeal
+#print axioms GLCExteriorAugmentation.coordinate_expansion
+#print axioms GLCExteriorAugmentation.value_mem
+#print axioms GLCExteriorAugmentation.coordIdeal_range
+#print axioms GLCExteriorAugmentation.coord_mem
+#print axioms GLCExteriorAugmentation.coord_aug_exact
+#print axioms GLCExteriorAugmentation.mem_of_range
+#print axioms GLCExteriorAugmentation.canonicalResolutionOfIdeal
+#print axioms GLCExteriorAugmentation.canonicalResolution
+#print axioms GLCExteriorAugmentation.canonicalResolutionOfIdeal_aug_scalar
+#print axioms GLCExteriorAugmentation.canonicalResolution_aug_scalar
+#print axioms GLCExteriorAugmentation.torusIdeal_eq
+#print axioms GLCExteriorAugmentation.torusIdeal_range
+#print axioms GLCExteriorAugmentation.torusCanonicalResolution
+#print axioms GLCExteriorAugmentation.torusCanonical_scalar
+#print axioms GLCExteriorAugmentation.torusCanonical_unit
+#print axioms GLCExteriorAugmentation.torusCanonical_reduced
+#print axioms GLCExteriorAugmentation.torusAug_D
+#print axioms GLCExteriorAugmentation.torusCanonicalTor
+#print axioms GLCExteriorAugmentation.torusCanonicalTensor
+#print axioms GLCExteriorAugmentation.T
+#print axioms GLCExteriorAugmentation.RT
+#print axioms GLCExteriorAugmentation.tensorRead
+#print axioms GLCExteriorAugmentation.tensorWrite
+#print axioms GLCExteriorAugmentation.read_write
+#print axioms GLCExteriorAugmentation.write_read
+#print axioms GLCExteriorAugmentation.tensorRead_injective
+#print axioms GLCExteriorAugmentation.torProduct
+#print axioms GLCExteriorAugmentation.torProduct_read
+#print axioms GLCExteriorAugmentation.torProduct_pure
+#print axioms GLCExteriorAugmentation.torReindex
+#print axioms GLCExteriorAugmentation.torReindex_read
+#print axioms GLCExteriorAugmentation.torProduct_assoc
+#print axioms GLCExteriorAugmentation.torUnit
+#print axioms GLCExteriorAugmentation.torUnit_read
+#print axioms GLCExteriorAugmentation.torProduct_left_unit
+#print axioms GLCExteriorAugmentation.torProduct_right_unit
+#print axioms GLCExteriorAugmentation.torGenerator
+#print axioms GLCExteriorAugmentation.torGenerator_anticomm
+#print axioms GLCExteriorAugmentation.torGenerator_square
+#print axioms GLCExteriorAugmentation.torGenerator_nonzero
+#print axioms GLCExteriorAugmentation.zero_coordinate_exact
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33712,6 +33771,30 @@ example : tensorGradeMul ℤ (ZMod 3) (Fin 2 → ℤ)
   tensorGradeMul_anticomm ℤ (ZMod 3) (Fin 2 → ℤ) _ _ _ _
 end
 end ExteriorBaseChangeSmoke
+
+namespace ExteriorAugmentationSmoke
+open CategoryTheory GLCExteriorAugmentation GLCExteriorBaseChange GLCKoszulExterior
+open GLCExteriorSplit GLCExteriorComplex GLCKoszulIteration
+noncomputable section
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 100000
+example : (torusCanonicalResolution ℚ 3).π.f 0
+    (scalarGradeMap (V:=Vectors ℚ 3) 1) = (1 : Residue ℚ 3) :=
+  torusCanonical_unit ℚ 3
+example : torGenerator ℚ 2 0 ≠ 0 :=
+  torGenerator_nonzero ℚ 2 0
+example :
+    torProduct ℚ 2 (torGenerator ℚ 2 0) (torGenerator ℚ 2 1) +
+      torProduct ℚ 2 (torGenerator ℚ 2 1) (torGenerator ℚ 2 0) = 0 :=
+  torGenerator_anticomm ℚ 2 0 1
+example : torProduct ℚ 2 (torGenerator ℚ 2 1) (torGenerator ℚ 2 1) = 0 :=
+  torGenerator_square ℚ 2 1
+example (x : T ℚ 3 1) (y : T ℚ 3 1) (z : T ℚ 3 1) :
+    torReindex ℚ 3 (Nat.add_assoc 1 1 1) (torProduct ℚ 3 (torProduct ℚ 3 x y) z) =
+      torProduct ℚ 3 x (torProduct ℚ 3 y z) :=
+  torProduct_assoc ℚ 3 x y z
+end
+end ExteriorAugmentationSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -34599,6 +34682,64 @@ expected = {
     "GLCExteriorBaseChange.coordinateBaseChangeModule",
     "GLCExteriorBaseChange.Residue",
     "GLCExteriorBaseChange.torusTorResidueExterior",
+    "GLCExteriorAugmentation.augmentation",
+    "GLCExteriorAugmentation.augmentation_scalar",
+    "GLCExteriorAugmentation.augmentation_generator",
+    "GLCExteriorAugmentation.augmentation_positive",
+    "GLCExteriorAugmentation.augmentation_D",
+    "GLCExteriorAugmentation.degreeZeroAug",
+    "GLCExteriorAugmentation.degreeZeroAug_scalar",
+    "GLCExteriorAugmentation.degreeZeroAug_read",
+    "GLCExteriorAugmentation.degreeZeroAug_surj",
+    "GLCExteriorAugmentation.aug_diff_zero",
+    "GLCExteriorAugmentation.chainAug",
+    "GLCExteriorAugmentation.chainAug_zero",
+    "GLCExteriorAugmentation.scalarRead_diff_ι",
+    "GLCExteriorAugmentation.diff_ι",
+    "GLCExteriorAugmentation.degreeOne_surj",
+    "GLCExteriorAugmentation.exact_degreeZero",
+    "GLCExteriorAugmentation.coordIdeal",
+    "GLCExteriorAugmentation.coordinate_expansion",
+    "GLCExteriorAugmentation.value_mem",
+    "GLCExteriorAugmentation.coordIdeal_range",
+    "GLCExteriorAugmentation.coord_mem",
+    "GLCExteriorAugmentation.coord_aug_exact",
+    "GLCExteriorAugmentation.mem_of_range",
+    "GLCExteriorAugmentation.canonicalResolutionOfIdeal",
+    "GLCExteriorAugmentation.canonicalResolution",
+    "GLCExteriorAugmentation.canonicalResolutionOfIdeal_aug_scalar",
+    "GLCExteriorAugmentation.canonicalResolution_aug_scalar",
+    "GLCExteriorAugmentation.torusIdeal_eq",
+    "GLCExteriorAugmentation.torusIdeal_range",
+    "GLCExteriorAugmentation.torusCanonicalResolution",
+    "GLCExteriorAugmentation.torusCanonical_scalar",
+    "GLCExteriorAugmentation.torusCanonical_unit",
+    "GLCExteriorAugmentation.torusCanonical_reduced",
+    "GLCExteriorAugmentation.torusAug_D",
+    "GLCExteriorAugmentation.torusCanonicalTor",
+    "GLCExteriorAugmentation.torusCanonicalTensor",
+    "GLCExteriorAugmentation.T",
+    "GLCExteriorAugmentation.RT",
+    "GLCExteriorAugmentation.tensorRead",
+    "GLCExteriorAugmentation.tensorWrite",
+    "GLCExteriorAugmentation.read_write",
+    "GLCExteriorAugmentation.write_read",
+    "GLCExteriorAugmentation.tensorRead_injective",
+    "GLCExteriorAugmentation.torProduct",
+    "GLCExteriorAugmentation.torProduct_read",
+    "GLCExteriorAugmentation.torProduct_pure",
+    "GLCExteriorAugmentation.torReindex",
+    "GLCExteriorAugmentation.torReindex_read",
+    "GLCExteriorAugmentation.torProduct_assoc",
+    "GLCExteriorAugmentation.torUnit",
+    "GLCExteriorAugmentation.torUnit_read",
+    "GLCExteriorAugmentation.torProduct_left_unit",
+    "GLCExteriorAugmentation.torProduct_right_unit",
+    "GLCExteriorAugmentation.torGenerator",
+    "GLCExteriorAugmentation.torGenerator_anticomm",
+    "GLCExteriorAugmentation.torGenerator_square",
+    "GLCExteriorAugmentation.torGenerator_nonzero",
+    "GLCExteriorAugmentation.zero_coordinate_exact",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
