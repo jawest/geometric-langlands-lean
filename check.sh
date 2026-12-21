@@ -254,6 +254,7 @@ import GLCKoszulExterior
 import GLCExteriorSplit
 import GLCExteriorComplex
 import GLCExteriorReduction
+import GLCExteriorBaseChange
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20767,6 +20768,70 @@ set_option warningAsError true
 #print axioms GLCExteriorReduction.torusTorZero
 #print axioms GLCExteriorReduction.actual_torus_reduced
 #print axioms GLCExteriorReduction.rational_unit_nonzero
+#print axioms GLCExteriorBaseChange.Old
+#print axioms GLCExteriorBaseChange.New
+#print axioms GLCExteriorBaseChange.BC
+#print axioms GLCExteriorBaseChange.newAlgebra
+#print axioms GLCExteriorBaseChange.newTower
+#print axioms GLCExteriorBaseChange.generators
+#print axioms GLCExteriorBaseChange.generators_apply
+#print axioms GLCExteriorBaseChange.oldMap
+#print axioms GLCExteriorBaseChange.oldMap_ι
+#print axioms GLCExteriorBaseChange.forward
+#print axioms GLCExteriorBaseChange.forward_tmul
+#print axioms GLCExteriorBaseChange.forward_generator
+#print axioms GLCExteriorBaseChange.inverseGenerators
+#print axioms GLCExteriorBaseChange.inverseGenerators_tmul
+#print axioms GLCExteriorBaseChange.inverseGenerators_anticomm
+#print axioms GLCExteriorBaseChange.inverseGenerators_sq
+#print axioms GLCExteriorBaseChange.backward
+#print axioms GLCExteriorBaseChange.backward_ι
+#print axioms GLCExteriorBaseChange.backward_generator
+#print axioms GLCExteriorBaseChange.forward_backward
+#print axioms GLCExteriorBaseChange.backward_old
+#print axioms GLCExteriorBaseChange.backward_forward
+#print axioms GLCExteriorBaseChange.baseChange
+#print axioms GLCExteriorBaseChange.baseChange_generator
+#print axioms GLCExteriorBaseChange.baseChange_symm_generator
+#print axioms GLCExteriorBaseChange.oldMap_grade
+#print axioms GLCExteriorBaseChange.gradeIncl
+#print axioms GLCExteriorBaseChange.gradeIncl_tmul
+#print axioms GLCExteriorBaseChange.gradeProj
+#print axioms GLCExteriorBaseChange.gradeProj_incl
+#print axioms GLCExteriorBaseChange.gradeRead
+#print axioms GLCExteriorBaseChange.gradeRead_incl
+#print axioms GLCExteriorBaseChange.gradeIncl_injective
+#print axioms GLCExteriorBaseChange.forward_grade
+#print axioms GLCExteriorBaseChange.gradeIncl_wedge
+#print axioms GLCExteriorBaseChange.inverseGenerators_mul_range
+#print axioms GLCExteriorBaseChange.backward_grade
+#print axioms GLCExteriorBaseChange.forwardGrade
+#print axioms GLCExteriorBaseChange.backwardGrade
+#print axioms GLCExteriorBaseChange.backGrade_forward
+#print axioms GLCExteriorBaseChange.forwardGrade_back
+#print axioms GLCExteriorBaseChange.gradeBaseChange
+#print axioms GLCExteriorBaseChange.gradeBaseChange_read
+#print axioms GLCExteriorBaseChange.gradeBaseChange_coe
+#print axioms GLCExteriorBaseChange.gradeMul
+#print axioms GLCExteriorBaseChange.tensorGradeMul
+#print axioms GLCExteriorBaseChange.tensorGradeMul_read
+#print axioms GLCExteriorBaseChange.tensorGradeMul_tmul
+#print axioms GLCExteriorBaseChange.reindex
+#print axioms GLCExteriorBaseChange.gradeIncl_reindex
+#print axioms GLCExteriorBaseChange.tensorGradeMul_assoc
+#print axioms GLCExteriorBaseChange.tensorUnit
+#print axioms GLCExteriorBaseChange.tensorUnit_read
+#print axioms GLCExteriorBaseChange.tensorGradeMul_left_unit
+#print axioms GLCExteriorBaseChange.tensorGradeMul_right_unit
+#print axioms GLCExteriorBaseChange.degreeOne
+#print axioms GLCExteriorBaseChange.tensorGradeMul_anticomm
+#print axioms GLCExteriorBaseChange.tensorGradeMul_square
+#print axioms GLCExteriorBaseChange.coordinateBaseChange
+#print axioms GLCExteriorBaseChange.coordinate_vector
+#print axioms GLCExteriorBaseChange.restrictTensorIso
+#print axioms GLCExteriorBaseChange.coordinateBaseChangeModule
+#print axioms GLCExteriorBaseChange.Residue
+#print axioms GLCExteriorBaseChange.torusTorResidueExterior
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33614,6 +33679,39 @@ example :
     (GLCExteriorComplex.torusResolution ℚ 2) (GLCExteriorComplex.torusResolution_complex ℚ 2) 1
 end
 end ExteriorReductionSmoke
+
+namespace ExteriorBaseChangeSmoke
+open CategoryTheory ExteriorAlgebra GLCExteriorBaseChange GLCKoszulExterior GLCExteriorSplit
+open GLCKoszulIteration
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+example : Nonempty (BC ℤ (ZMod 3) (Fin 2 → ℤ) ≃ₐ[ZMod 3] New ℤ (ZMod 3) (Fin 2 → ℤ)) :=
+  ⟨baseChange ℤ (ZMod 3) (Fin 2 → ℤ)⟩
+example :
+    baseChange ℤ (ZMod 3) (Fin 2 → ℤ)
+      (((1 : ZMod 3) ⊗ₜ[ℤ] ι ℤ (Pi.single (0 : Fin 2) 1)) *
+      ((2 : ZMod 3) ⊗ₜ[ℤ] ι ℤ (Pi.single (1 : Fin 2) 1))) =
+    ι (ZMod 3) ((1 : ZMod 3) ⊗ₜ[ℤ] Pi.single (0 : Fin 2) 1) *
+    ι (ZMod 3) ((2 : ZMod 3) ⊗ₜ[ℤ] Pi.single (1 : Fin 2) 1) := by
+  rw [map_mul,baseChange_generator,baseChange_generator]
+example : Nonempty ((ZMod 3) ⊗[ℤ] grade ℤ (Fin 2 → ℤ) 2 ≃ₗ[ZMod 3]
+    grade (ZMod 3) (Fin 2 → ZMod 3) 2) :=
+  ⟨coordinateBaseChange ℤ (ZMod 3) 2 2⟩
+example : Nonempty (((Tor (ModuleCat.{0} (A ℚ 3)) 2).obj (torusResidue ℚ 3)).obj (torusResidue ℚ 3) ≅
+    (ModuleCat.restrictScalars (algebraMap (A ℚ 3) (Residue ℚ 3))).obj
+      (ModuleCat.of (Residue ℚ 3) (grade (Residue ℚ 3) (Fin 3 → Residue ℚ 3) 2))) :=
+  ⟨torusTorResidueExterior ℚ 3 2⟩
+example : tensorGradeMul ℤ (ZMod 3) (Fin 2 → ℤ)
+    ((1:ZMod 3) ⊗ₜ[ℤ] degreeOne ℤ (Fin 2 → ℤ) (Pi.single 0 1))
+    ((2:ZMod 3) ⊗ₜ[ℤ] degreeOne ℤ (Fin 2 → ℤ) (Pi.single 1 1)) +
+    tensorGradeMul ℤ (ZMod 3) (Fin 2 → ℤ)
+    ((2:ZMod 3) ⊗ₜ[ℤ] degreeOne ℤ (Fin 2 → ℤ) (Pi.single 1 1))
+    ((1:ZMod 3) ⊗ₜ[ℤ] degreeOne ℤ (Fin 2 → ℤ) (Pi.single 0 1)) = 0 :=
+  tensorGradeMul_anticomm ℤ (ZMod 3) (Fin 2 → ℤ) _ _ _ _
+end
+end ExteriorBaseChangeSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -34437,6 +34535,70 @@ expected = {
     "GLCExteriorReduction.torusTorZero",
     "GLCExteriorReduction.actual_torus_reduced",
     "GLCExteriorReduction.rational_unit_nonzero",
+    "GLCExteriorBaseChange.Old",
+    "GLCExteriorBaseChange.New",
+    "GLCExteriorBaseChange.BC",
+    "GLCExteriorBaseChange.newAlgebra",
+    "GLCExteriorBaseChange.newTower",
+    "GLCExteriorBaseChange.generators",
+    "GLCExteriorBaseChange.generators_apply",
+    "GLCExteriorBaseChange.oldMap",
+    "GLCExteriorBaseChange.oldMap_ι",
+    "GLCExteriorBaseChange.forward",
+    "GLCExteriorBaseChange.forward_tmul",
+    "GLCExteriorBaseChange.forward_generator",
+    "GLCExteriorBaseChange.inverseGenerators",
+    "GLCExteriorBaseChange.inverseGenerators_tmul",
+    "GLCExteriorBaseChange.inverseGenerators_anticomm",
+    "GLCExteriorBaseChange.inverseGenerators_sq",
+    "GLCExteriorBaseChange.backward",
+    "GLCExteriorBaseChange.backward_ι",
+    "GLCExteriorBaseChange.backward_generator",
+    "GLCExteriorBaseChange.forward_backward",
+    "GLCExteriorBaseChange.backward_old",
+    "GLCExteriorBaseChange.backward_forward",
+    "GLCExteriorBaseChange.baseChange",
+    "GLCExteriorBaseChange.baseChange_generator",
+    "GLCExteriorBaseChange.baseChange_symm_generator",
+    "GLCExteriorBaseChange.oldMap_grade",
+    "GLCExteriorBaseChange.gradeIncl",
+    "GLCExteriorBaseChange.gradeIncl_tmul",
+    "GLCExteriorBaseChange.gradeProj",
+    "GLCExteriorBaseChange.gradeProj_incl",
+    "GLCExteriorBaseChange.gradeRead",
+    "GLCExteriorBaseChange.gradeRead_incl",
+    "GLCExteriorBaseChange.gradeIncl_injective",
+    "GLCExteriorBaseChange.forward_grade",
+    "GLCExteriorBaseChange.gradeIncl_wedge",
+    "GLCExteriorBaseChange.inverseGenerators_mul_range",
+    "GLCExteriorBaseChange.backward_grade",
+    "GLCExteriorBaseChange.forwardGrade",
+    "GLCExteriorBaseChange.backwardGrade",
+    "GLCExteriorBaseChange.backGrade_forward",
+    "GLCExteriorBaseChange.forwardGrade_back",
+    "GLCExteriorBaseChange.gradeBaseChange",
+    "GLCExteriorBaseChange.gradeBaseChange_read",
+    "GLCExteriorBaseChange.gradeBaseChange_coe",
+    "GLCExteriorBaseChange.gradeMul",
+    "GLCExteriorBaseChange.tensorGradeMul",
+    "GLCExteriorBaseChange.tensorGradeMul_read",
+    "GLCExteriorBaseChange.tensorGradeMul_tmul",
+    "GLCExteriorBaseChange.reindex",
+    "GLCExteriorBaseChange.gradeIncl_reindex",
+    "GLCExteriorBaseChange.tensorGradeMul_assoc",
+    "GLCExteriorBaseChange.tensorUnit",
+    "GLCExteriorBaseChange.tensorUnit_read",
+    "GLCExteriorBaseChange.tensorGradeMul_left_unit",
+    "GLCExteriorBaseChange.tensorGradeMul_right_unit",
+    "GLCExteriorBaseChange.degreeOne",
+    "GLCExteriorBaseChange.tensorGradeMul_anticomm",
+    "GLCExteriorBaseChange.tensorGradeMul_square",
+    "GLCExteriorBaseChange.coordinateBaseChange",
+    "GLCExteriorBaseChange.coordinate_vector",
+    "GLCExteriorBaseChange.restrictTensorIso",
+    "GLCExteriorBaseChange.coordinateBaseChangeModule",
+    "GLCExteriorBaseChange.Residue",
+    "GLCExteriorBaseChange.torusTorResidueExterior",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
