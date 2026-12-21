@@ -252,6 +252,7 @@ import GLCRegularQuotientResolution
 import GLCKoszulIteration
 import GLCKoszulExterior
 import GLCExteriorSplit
+import GLCExteriorComplex
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20682,6 +20683,58 @@ set_option warningAsError true
 #print axioms GLCExteriorSplit.lastDual_old
 #print axioms GLCExteriorSplit.coordinate_pair_read
 #print axioms GLCExteriorSplit.coordinate_pair_reverse
+#print axioms GLCExteriorComplex.Obj
+#print axioms GLCExteriorComplex.diff
+#print axioms GLCExteriorComplex.diff_apply
+#print axioms GLCExteriorComplex.diff_square
+#print axioms GLCExteriorComplex.complex
+#print axioms GLCExteriorComplex.differential
+#print axioms GLCExteriorComplex.grade_map_diff
+#print axioms GLCExteriorComplex.complexIso
+#print axioms GLCExteriorComplex.scalarGradeMap
+#print axioms GLCExteriorComplex.scalarRead
+#print axioms GLCExteriorComplex.scalarRead_write
+#print axioms GLCExteriorComplex.scalarWrite_read
+#print axioms GLCExteriorComplex.scalarEquiv
+#print axioms GLCExteriorComplex.higher_grade_zero
+#print axioms GLCExteriorComplex.zeroRankIso
+#print axioms GLCExteriorComplex.X
+#print axioms GLCExteriorComplex.d
+#print axioms GLCExteriorComplex.terms
+#print axioms GLCExteriorComplex.first
+#print axioms GLCExteriorComplex.upper
+#print axioms GLCExteriorComplex.first_apply
+#print axioms GLCExteriorComplex.upper_apply
+#print axioms GLCExteriorComplex.arrow
+#print axioms GLCExteriorComplex.d_d
+#print axioms GLCExteriorComplex.arrow_square
+#print axioms GLCExteriorComplex.cone
+#print axioms GLCExteriorComplex.cone_diff
+#print axioms GLCExteriorComplex.cone_resolution
+#print axioms GLCExteriorComplex.splitComponent
+#print axioms GLCExteriorComplex.splitComponent_zero
+#print axioms GLCExteriorComplex.splitComponent_succ
+#print axioms GLCExteriorComplex.first_split
+#print axioms GLCExteriorComplex.splitIso
+#print axioms GLCExteriorComplex.coneComponent
+#print axioms GLCExteriorComplex.chain_comm
+#print axioms GLCExteriorComplex.coneCongr
+#print axioms GLCExteriorComplex.prefixDual
+#print axioms GLCExteriorComplex.prefixDual_apply
+#print axioms GLCExteriorComplex.coordinateSplitIso
+#print axioms GLCExteriorComplex.prefixDual_axis
+#print axioms GLCExteriorComplex.rebase
+#print axioms GLCExteriorComplex.values
+#print axioms GLCExteriorComplex.values_zero
+#print axioms GLCExteriorComplex.values_succ
+#print axioms GLCExteriorComplex.snocQuotIso
+#print axioms GLCExteriorComplex.exteriorResolutionData
+#print axioms GLCExteriorComplex.exteriorResolution
+#print axioms GLCExteriorComplex.exteriorResolution_complex
+#print axioms GLCExteriorComplex.torus_values
+#print axioms GLCExteriorComplex.torus_values_regular
+#print axioms GLCExteriorComplex.torusResolution
+#print axioms GLCExteriorComplex.torusResolution_complex
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33490,6 +33543,19 @@ example :
   coordinate_pair_reverse ℚ 2 0
 end
 end ExteriorSplitSmoke
+
+namespace ExteriorComplexSmoke
+open CategoryTheory GLCExteriorComplex GLCKoszulExterior
+noncomputable section
+example : (torusResolution ℚ 3).complex = complex (scalarFunctional ℚ 3) :=
+  torusResolution_complex ℚ 3
+example : (torusResolution ℚ 0).complex = complex (scalarFunctional ℚ 0) :=
+  torusResolution_complex ℚ 0
+example (l : Module.Dual ℚ (Fin 2 → ℚ)) :
+    Nonempty (cone (complex (prefixDual l)) (l (GLCExteriorSplit.lastAxis ℚ 1)) ≅ complex l) :=
+  ⟨coordinateSplitIso l⟩
+end
+end ExteriorComplexSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -34230,6 +34296,58 @@ expected = {
     "GLCExteriorSplit.lastDual_old",
     "GLCExteriorSplit.coordinate_pair_read",
     "GLCExteriorSplit.coordinate_pair_reverse",
+    "GLCExteriorComplex.Obj",
+    "GLCExteriorComplex.diff",
+    "GLCExteriorComplex.diff_apply",
+    "GLCExteriorComplex.diff_square",
+    "GLCExteriorComplex.complex",
+    "GLCExteriorComplex.differential",
+    "GLCExteriorComplex.grade_map_diff",
+    "GLCExteriorComplex.complexIso",
+    "GLCExteriorComplex.scalarGradeMap",
+    "GLCExteriorComplex.scalarRead",
+    "GLCExteriorComplex.scalarRead_write",
+    "GLCExteriorComplex.scalarWrite_read",
+    "GLCExteriorComplex.scalarEquiv",
+    "GLCExteriorComplex.higher_grade_zero",
+    "GLCExteriorComplex.zeroRankIso",
+    "GLCExteriorComplex.X",
+    "GLCExteriorComplex.d",
+    "GLCExteriorComplex.terms",
+    "GLCExteriorComplex.first",
+    "GLCExteriorComplex.upper",
+    "GLCExteriorComplex.first_apply",
+    "GLCExteriorComplex.upper_apply",
+    "GLCExteriorComplex.arrow",
+    "GLCExteriorComplex.d_d",
+    "GLCExteriorComplex.arrow_square",
+    "GLCExteriorComplex.cone",
+    "GLCExteriorComplex.cone_diff",
+    "GLCExteriorComplex.cone_resolution",
+    "GLCExteriorComplex.splitComponent",
+    "GLCExteriorComplex.splitComponent_zero",
+    "GLCExteriorComplex.splitComponent_succ",
+    "GLCExteriorComplex.first_split",
+    "GLCExteriorComplex.splitIso",
+    "GLCExteriorComplex.coneComponent",
+    "GLCExteriorComplex.chain_comm",
+    "GLCExteriorComplex.coneCongr",
+    "GLCExteriorComplex.prefixDual",
+    "GLCExteriorComplex.prefixDual_apply",
+    "GLCExteriorComplex.coordinateSplitIso",
+    "GLCExteriorComplex.prefixDual_axis",
+    "GLCExteriorComplex.rebase",
+    "GLCExteriorComplex.values",
+    "GLCExteriorComplex.values_zero",
+    "GLCExteriorComplex.values_succ",
+    "GLCExteriorComplex.snocQuotIso",
+    "GLCExteriorComplex.exteriorResolutionData",
+    "GLCExteriorComplex.exteriorResolution",
+    "GLCExteriorComplex.exteriorResolution_complex",
+    "GLCExteriorComplex.torus_values",
+    "GLCExteriorComplex.torus_values_regular",
+    "GLCExteriorComplex.torusResolution",
+    "GLCExteriorComplex.torusResolution_complex",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
