@@ -5935,3 +5935,20 @@ of additive sheaves. Regressions include the existing unframed line category, no
 gauge and inverse signs over Q, and the zero exterior square over the field Z/2.
 This identifies curvature in the ordinary relative sheaf interface; not families, a moduli
 stack, or the derived de Rham local-system category.
+
+### Signed contraction of the two-chart de Rham model
+
+`GLCProjectiveDeRhamContraction` uses the actual two-chart section rings and previously
+verified signed total differential to construct a Mathlib cochain homotopy equivalence over
+any field with the zero-differential complex having a copy of the field in degrees 0 and 2
+and zero elsewhere. The degree-zero projection reads the zero-chart constant coefficient;
+the normalized linear function lift is unique. The degree-two projection is residue and
+the inclusion is dlog of residue 1. The form difference is inverted on its actual image.
+The three homotopy equations are proved, including the negative chart derivative in the
+degree-one equation, as are normalization and square-zero of the homotopy. The inclusion
+followed by projection is strictly the identity, and projection followed by inclusion is
+homotopic to the identity in the actual Mathlib complex. The rational X² test gives +2X
+on the chart lift and −2X on the degree-two homotopy contribution, and proves opposite
+signs are distinct. This preserves the degree-two class, not merely the ordinary rank-one
+connection classification. No identification of this total model with derived globals
+on standard Proj, or with the tangent of actual derived LocSys, is inferred here.

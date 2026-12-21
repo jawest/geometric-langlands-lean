@@ -258,6 +258,7 @@ import GLCExteriorBaseChange
 import GLCExteriorAugmentation
 import GLCProjectiveHomotopy
 import GLCProjectiveStandardCurvature
+import GLCProjectiveDeRhamContraction
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20943,6 +20944,53 @@ set_option warningAsError true
 #print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.rec
 #print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.recOn
 #print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.casesOn
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.readZero
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.readZero_diagonal
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.rawSection
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.rawSection_right
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sectionZero
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sectionZero_right
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sectionZero_read
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.function_kernel
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sectionZero_unique
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.range_forms
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.readTop
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.readTop_apply
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.readTop_range
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.formsEquiv
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sectionTop
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sectionTop_right
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.residue_dOne
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.hOne
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.hTwo
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.contract_zero
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.middle_form
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.contract_middle
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.contract_top
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.top_class_homotopy
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.homotopy_square
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.homotopy_normalized
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sample
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.samplePair
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sample_lift
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sample_derivative
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.sample_negative
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.terms
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.arrows
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.arrows_sq
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.complex
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.cohomologyTerms
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.cohomologyArrows
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.cohomology_sq
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.cohomologyModel
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.projectionF
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.inclusionF
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.projection
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.inclusion
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.retract
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.homComponent
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.deformation
+#print axioms GLC1.ProjectiveLine.DeRham.Contraction.homotopyEquiv
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33915,6 +33963,30 @@ example : IsWedge (nullPair (Z := Standard.ProjLine (ZMod 2))
   zero_wedge
 end
 end ProjectiveStandardCurvatureSmoke
+
+namespace ProjectiveDeRhamContractionSmoke
+open CategoryTheory Polynomial
+open GLC1.ProjectiveLine GLC1.ProjectiveLine.DeRham
+open GLC1.ProjectiveLine.DeRham.Contraction
+open GLC1.ProjectiveLine.TwoChart GLC1.ProjectiveLine.Sections
+noncomputable section
+set_option maxHeartbeats 950000
+example : HomotopyEquiv (complex ℚ) (cohomologyModel ℚ) := homotopyEquiv ℚ
+example : inclusion ℚ ≫ projection ℚ = 𝟙 (cohomologyModel ℚ) := retract ℚ
+example : residue ℚ (dlog ℚ) = 1 := residue_dlog ℚ
+example : hTwo ℚ (dlog ℚ) = 0 := top_class_homotopy ℚ
+example : coordinate ℚ Side.zero (chartD ℚ (samplePair ℚ)).1 =
+    (2 : ℚ[X]) * X := sample_derivative ℚ
+example : coordinate ℚ Side.zero (sectionTop ℚ (dOne ℚ (sample ℚ, 0))).1 =
+    -((2 : ℚ[X]) * X) := sample_negative ℚ
+example : coordinate ℚ Side.zero (sectionTop ℚ (dOne ℚ (sample ℚ, 0))).1 ≠
+    (2 : ℚ[X]) * X := by
+  rw [sample_negative]
+  intro h
+  have e := congrArg (fun p : ℚ[X] => p.coeff 1) h
+  norm_num [coeff_X, coeff_neg, coeff_mul_X] at e
+end
+end ProjectiveDeRhamContractionSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -34910,6 +34982,53 @@ expected = {
     "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.rec",
     "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.recOn",
     "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.casesOn",
+    "GLC1.ProjectiveLine.DeRham.Contraction.readZero",
+    "GLC1.ProjectiveLine.DeRham.Contraction.readZero_diagonal",
+    "GLC1.ProjectiveLine.DeRham.Contraction.rawSection",
+    "GLC1.ProjectiveLine.DeRham.Contraction.rawSection_right",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sectionZero",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sectionZero_right",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sectionZero_read",
+    "GLC1.ProjectiveLine.DeRham.Contraction.function_kernel",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sectionZero_unique",
+    "GLC1.ProjectiveLine.DeRham.Contraction.range_forms",
+    "GLC1.ProjectiveLine.DeRham.Contraction.readTop",
+    "GLC1.ProjectiveLine.DeRham.Contraction.readTop_apply",
+    "GLC1.ProjectiveLine.DeRham.Contraction.readTop_range",
+    "GLC1.ProjectiveLine.DeRham.Contraction.formsEquiv",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sectionTop",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sectionTop_right",
+    "GLC1.ProjectiveLine.DeRham.Contraction.residue_dOne",
+    "GLC1.ProjectiveLine.DeRham.Contraction.hOne",
+    "GLC1.ProjectiveLine.DeRham.Contraction.hTwo",
+    "GLC1.ProjectiveLine.DeRham.Contraction.contract_zero",
+    "GLC1.ProjectiveLine.DeRham.Contraction.middle_form",
+    "GLC1.ProjectiveLine.DeRham.Contraction.contract_middle",
+    "GLC1.ProjectiveLine.DeRham.Contraction.contract_top",
+    "GLC1.ProjectiveLine.DeRham.Contraction.top_class_homotopy",
+    "GLC1.ProjectiveLine.DeRham.Contraction.homotopy_square",
+    "GLC1.ProjectiveLine.DeRham.Contraction.homotopy_normalized",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sample",
+    "GLC1.ProjectiveLine.DeRham.Contraction.samplePair",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sample_lift",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sample_derivative",
+    "GLC1.ProjectiveLine.DeRham.Contraction.sample_negative",
+    "GLC1.ProjectiveLine.DeRham.Contraction.terms",
+    "GLC1.ProjectiveLine.DeRham.Contraction.arrows",
+    "GLC1.ProjectiveLine.DeRham.Contraction.arrows_sq",
+    "GLC1.ProjectiveLine.DeRham.Contraction.complex",
+    "GLC1.ProjectiveLine.DeRham.Contraction.cohomologyTerms",
+    "GLC1.ProjectiveLine.DeRham.Contraction.cohomologyArrows",
+    "GLC1.ProjectiveLine.DeRham.Contraction.cohomology_sq",
+    "GLC1.ProjectiveLine.DeRham.Contraction.cohomologyModel",
+    "GLC1.ProjectiveLine.DeRham.Contraction.projectionF",
+    "GLC1.ProjectiveLine.DeRham.Contraction.inclusionF",
+    "GLC1.ProjectiveLine.DeRham.Contraction.projection",
+    "GLC1.ProjectiveLine.DeRham.Contraction.inclusion",
+    "GLC1.ProjectiveLine.DeRham.Contraction.retract",
+    "GLC1.ProjectiveLine.DeRham.Contraction.homComponent",
+    "GLC1.ProjectiveLine.DeRham.Contraction.deformation",
+    "GLC1.ProjectiveLine.DeRham.Contraction.homotopyEquiv",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
