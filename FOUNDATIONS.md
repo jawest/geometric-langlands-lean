@@ -6093,3 +6093,17 @@ totals, not merely algebraic arrays. Comparison of the augmented total
 with the cone of the map to the nonaugmented total, its actual augmentation
 quasi-isomorphism, the unbounded product total, and coherent descent remain
 separate.
+
+### Nonnegative Amitsur augmentation quasi-isomorphism
+
+`GLCAmitsurAugmentation.lean` constructs the map from a nonnegative
+cochain complex into the actual nonaugmented Amitsur total. The
+augmented total splits degreewise into the original column and the
+remaining diagonal, with the latter reindexed and rescaled by the parity
+of its horizontal degree. The two signed differential formulas give
+an explicit cycle-and-boundary proof of the augmentation
+quasi-isomorphism for every faithfully flat algebra. In degree zero,
+there is no preceding tail summand. Rational regressions check the
+odd-column sign and nonvanishing of the unit and of its induced map on
+a nonzero cohomology class. This is not yet an identification with a
+derived limit or a proof of coherent derived descent.

@@ -266,6 +266,7 @@ import GLCProjectiveRGammaHomeomorph
 import GLCFaithfullyFlatComplex
 import GLCAmitsurAllDegrees
 import GLCAmitsurTotal
+import GLCAmitsurAugmentation
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21222,6 +21223,52 @@ set_option warningAsError true
 #print axioms GLCAmitsurTotal.totalContraction
 #print axioms GLCAmitsurTotal.extTotal_acyclic
 #print axioms GLCAmitsurTotal.total_acyclic
+#print axioms GLCAmitsurAugmentation.row
+#print axioms GLCAmitsurAugmentation.row_d
+#print axioms GLCAmitsurAugmentation.rowMap
+#print axioms GLCAmitsurAugmentation.rowFunctor
+#print axioms GLCAmitsurAugmentation.row_additive
+#print axioms GLCAmitsurAugmentation.bicomplex
+#print axioms GLCAmitsurAugmentation.total
+#print axioms GLCAmitsurAugmentation.horizontal
+#print axioms GLCAmitsurAugmentation.vertical
+#print axioms GLCAmitsurAugmentation.d_read
+#print axioms GLCAmitsurAugmentation.augmentation
+#print axioms GLCAmitsurAugmentation.headIn
+#print axioms GLCAmitsurAugmentation.headOut
+#print axioms GLCAmitsurAugmentation.head_split
+#print axioms GLCAmitsurAugmentation.tailIn
+#print axioms GLCAmitsurAugmentation.tailOut
+#print axioms GLCAmitsurAugmentation.ι_tailIn
+#print axioms GLCAmitsurAugmentation.ι_tailOut
+#print axioms GLCAmitsurAugmentation.tail_split
+#print axioms GLCAmitsurAugmentation.head_tail
+#print axioms GLCAmitsurAugmentation.tail_head
+#print axioms GLCAmitsurAugmentation.split_succ
+#print axioms GLCAmitsurAugmentation.split_zero
+#print axioms GLCAmitsurAugmentation.augmented_d_read
+#print axioms GLCAmitsurAugmentation.head_d
+#print axioms GLCAmitsurAugmentation.tail_d
+#print axioms GLCAmitsurAugmentation.out_d
+#print axioms GLCAmitsurAugmentation.next_eq
+#print axioms GLCAmitsurAugmentation.prev_zero
+#print axioms GLCAmitsurAugmentation.prev_succ
+#print axioms GLCAmitsurAugmentation.apply_comp_eq
+#print axioms GLCAmitsurAugmentation.apply_comp_eq_comp
+#print axioms GLCAmitsurAugmentation.apply_comp_id
+#print axioms GLCAmitsurAugmentation.apply_comp_zero
+#print axioms GLCAmitsurAugmentation.cycle_condition
+#print axioms GLCAmitsurAugmentation.cycleRep
+#print axioms GLCAmitsurAugmentation.iCycles_cycleRep
+#print axioms GLCAmitsurAugmentation.cycleClass
+#print axioms GLCAmitsurAugmentation.cycleClass_lift
+#print axioms GLCAmitsurAugmentation.cycleClass_zero_iff
+#print axioms GLCAmitsurAugmentation.cycleClass_map
+#print axioms GLCAmitsurAugmentation.cycleClass_add
+#print axioms GLCAmitsurAugmentation.hasPrimitive
+#print axioms GLCAmitsurAugmentation.injectiveClass
+#print axioms GLCAmitsurAugmentation.surjectiveClass
+#print axioms GLCAmitsurAugmentation.augmentation_quasiIso
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34459,6 +34506,69 @@ example : termMap ℚ ℚ (stepC.d 0 1) 1 ((1 : ℚ) ⊗ₜ[ℚ] (1 : ℚ)) ≠ 
   norm_num at hh
 end
 end AmitsurTotalSmoke
+
+namespace AmitsurAugmentationSmoke
+
+open CategoryTheory TensorProduct GLCAmitsurAllDegrees GLCAmitsurAugmentation
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 1000000
+set_option autoImplicit false
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+local notation "Q" => ModuleCat.of ℚ ℚ
+local notation "up" => ComplexShape.up ℕ
+
+def stepD (n : ℕ) : Q ⟶ Q := if n=0 then 𝟙 Q + 𝟙 Q else 0
+def stepC : CochainComplex (ModuleCat ℚ) ℕ :=
+  CochainComplex.of (fun _ => Q) stepD (by intro n; simp [stepD])
+
+example : QuasiIso (augmentation ℚ ℚ stepC) := augmentation_quasiIso ℚ ℚ stepC
+
+example :
+    (bicomplex ℚ ℚ stepC).ιTotal up 1 0 1 rfl ≫ tailIn ℚ ℚ stepC 1 =
+      -(GLCAmitsurTotal.bicomplex ℚ ℚ stepC).ιTotal up 2 0 2 rfl := by
+  simpa only [pow_one, Units.neg_smul, one_smul] using ι_tailIn ℚ ℚ stepC 1 0 1 rfl
+
+def zeroOut : (total ℚ ℚ stepC).X 0 ⟶ term ℚ ℚ (stepC.X 0) 1 :=
+  (bicomplex ℚ ℚ stepC).totalDesc (fun p q (h : p+q=0) =>
+    eqToHom (by
+      obtain rfl : p=0 := by omega
+      obtain rfl : q=0 := by omega
+      rfl))
+
+example : (augmentation ℚ ℚ stepC).f 0 (1 : ℚ) ≠ 0 := by
+  intro h
+  have hh := congrArg zeroOut h
+  have hp : (augmentation ℚ ℚ stepC).f 0 ≫ zeroOut =
+      ModuleCat.ofHom (δ ℚ ℚ (stepC.X 0) 0) := by
+    change (ModuleCat.ofHom (δ ℚ ℚ (stepC.X 0) 0) ≫
+      (bicomplex ℚ ℚ stepC).ιTotal up 0 0 0 rfl) ≫ zeroOut = _
+    simp [zeroOut, Category.assoc]
+    exact Category.comp_id _
+  rw [map_zero, ← ModuleCat.comp_apply, hp] at hh
+  have hn := congrArg (TensorProduct.lid ℚ ℚ) hh
+  change (TensorProduct.lid ℚ ℚ) ((1 : ℚ) ⊗ₜ[ℚ] (1 : ℚ)) =
+    (TensorProduct.lid ℚ ℚ) 0 at hn
+  norm_num at hn
+def flatC : CochainComplex (ModuleCat ℚ) ℕ :=
+  CochainComplex.of (fun _ => Q) (fun _ => 0) (by simp)
+
+theorem flatC_d0 : flatC.d 0 1 = 0 := CochainComplex.of_d _ _ _ 0
+
+/-- The quasi-isomorphism does not merely compare acyclic complexes. -/
+example : HomologicalComplex.homologyMap (augmentation ℚ ℚ flatC) 0
+    (cycleClass flatC 0 (1 : ℚ) (by rw [flatC_d0]; rfl)) ≠ 0 := by
+  intro h
+  have hh := injectiveClass ℚ ℚ flatC 0 (1 : ℚ) (by rw [flatC_d0]; rfl) h
+  obtain ⟨x, hx⟩ := (cycleClass_zero_iff flatC 0 (1 : ℚ)
+    (by rw [flatC_d0]; rfl)).mp hh
+  rw [flatC.shape _ _ (by rw [prev_zero]; decide)] at hx
+  change (0 : ℚ) = 1 at hx
+  exact zero_ne_one hx
+
+
+end
+end AmitsurAugmentationSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35725,6 +35835,52 @@ expected = {
     "GLCAmitsurTotal.totalContraction",
     "GLCAmitsurTotal.extTotal_acyclic",
     "GLCAmitsurTotal.total_acyclic",
+    "GLCAmitsurAugmentation.row",
+    "GLCAmitsurAugmentation.row_d",
+    "GLCAmitsurAugmentation.rowMap",
+    "GLCAmitsurAugmentation.rowFunctor",
+    "GLCAmitsurAugmentation.row_additive",
+    "GLCAmitsurAugmentation.bicomplex",
+    "GLCAmitsurAugmentation.total",
+    "GLCAmitsurAugmentation.horizontal",
+    "GLCAmitsurAugmentation.vertical",
+    "GLCAmitsurAugmentation.d_read",
+    "GLCAmitsurAugmentation.augmentation",
+    "GLCAmitsurAugmentation.headIn",
+    "GLCAmitsurAugmentation.headOut",
+    "GLCAmitsurAugmentation.head_split",
+    "GLCAmitsurAugmentation.tailIn",
+    "GLCAmitsurAugmentation.tailOut",
+    "GLCAmitsurAugmentation.ι_tailIn",
+    "GLCAmitsurAugmentation.ι_tailOut",
+    "GLCAmitsurAugmentation.tail_split",
+    "GLCAmitsurAugmentation.head_tail",
+    "GLCAmitsurAugmentation.tail_head",
+    "GLCAmitsurAugmentation.split_succ",
+    "GLCAmitsurAugmentation.split_zero",
+    "GLCAmitsurAugmentation.augmented_d_read",
+    "GLCAmitsurAugmentation.head_d",
+    "GLCAmitsurAugmentation.tail_d",
+    "GLCAmitsurAugmentation.out_d",
+    "GLCAmitsurAugmentation.next_eq",
+    "GLCAmitsurAugmentation.prev_zero",
+    "GLCAmitsurAugmentation.prev_succ",
+    "GLCAmitsurAugmentation.apply_comp_eq",
+    "GLCAmitsurAugmentation.apply_comp_eq_comp",
+    "GLCAmitsurAugmentation.apply_comp_id",
+    "GLCAmitsurAugmentation.apply_comp_zero",
+    "GLCAmitsurAugmentation.cycle_condition",
+    "GLCAmitsurAugmentation.cycleRep",
+    "GLCAmitsurAugmentation.iCycles_cycleRep",
+    "GLCAmitsurAugmentation.cycleClass",
+    "GLCAmitsurAugmentation.cycleClass_lift",
+    "GLCAmitsurAugmentation.cycleClass_zero_iff",
+    "GLCAmitsurAugmentation.cycleClass_map",
+    "GLCAmitsurAugmentation.cycleClass_add",
+    "GLCAmitsurAugmentation.hasPrimitive",
+    "GLCAmitsurAugmentation.injectiveClass",
+    "GLCAmitsurAugmentation.surjectiveClass",
+    "GLCAmitsurAugmentation.augmentation_quasiIso",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
