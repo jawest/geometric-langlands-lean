@@ -260,6 +260,7 @@ import GLCProjectiveHomotopy
 import GLCProjectiveStandardCurvature
 import GLCProjectiveDeRhamContraction
 import GLCExteriorSubstitution
+import GLCSemilinearHomotopy
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21042,6 +21043,38 @@ set_option warningAsError true
 #print axioms GLCExteriorSubstitution.Regression.image02
 #print axioms GLCExteriorSubstitution.Regression.image12
 #print axioms GLCExteriorSubstitution.Regression.top_ne_zero
+#print axioms GLCSemilinearHomotopy.restrictEpi
+#print axioms GLCSemilinearHomotopy.extend_projective
+#print axioms GLCSemilinearHomotopy.extended
+#print axioms GLCSemilinearHomotopy.restricted
+#print axioms GLCSemilinearHomotopy.transpose
+#print axioms GLCSemilinearHomotopy.extended_projective
+#print axioms GLCSemilinearHomotopy.transpose_read
+#print axioms GLCSemilinearHomotopy.compareExtended
+#print axioms GLCSemilinearHomotopy.unitChain
+#print axioms GLCSemilinearHomotopy.unit_transpose
+#print axioms GLCSemilinearHomotopy.compareRestricted
+#print axioms GLCSemilinearHomotopy.reduceComponent
+#print axioms GLCSemilinearHomotopy.reduceComponent_one
+#print axioms GLCSemilinearHomotopy.reduced_eq_of_homotopy
+#print axioms GLCSemilinearHomotopy.reduced_eq_of_aug
+#print axioms GLCSemilinearHomotopy.exterior_reduction_zero
+#print axioms GLCSemilinearHomotopy.exterior_aug_eq
+#print axioms GLCSemilinearHomotopy.exterior_reduced_eq
+#print axioms GLCSemilinearHomotopy.Torus.torMapFor
+#print axioms GLCSemilinearHomotopy.Torus.torMapFor_eq
+#print axioms GLCSemilinearHomotopy.Regression.syzygy
+#print axioms GLCSemilinearHomotopy.Regression.syzygy_cycle
+#print axioms GLCSemilinearHomotopy.Regression.syzygy_nonzero
+#print axioms GLCSemilinearHomotopy.Regression.plain
+#print axioms GLCSemilinearHomotopy.Regression.alteredColumns
+#print axioms GLCSemilinearHomotopy.Regression.altered
+#print axioms GLCSemilinearHomotopy.Regression.plain_functional
+#print axioms GLCSemilinearHomotopy.Regression.altered_functional
+#print axioms GLCSemilinearHomotopy.Regression.distinct
+#print axioms GLCSemilinearHomotopy.Regression.self_ideal
+#print axioms GLCSemilinearHomotopy.Regression.distinct_gradeOne
+#print axioms GLCSemilinearHomotopy.Regression.same_reduced
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34073,6 +34106,32 @@ example : image (ZMod 2) 0 1 = 0 ∧ image (ZMod 2) 0 2 = 0 := by
 example : image (ZMod 2) 1 2 ≠ 0 := by rw [image12]; exact top_ne_zero _
 end
 end ExteriorSubstitutionSmoke
+
+namespace SemilinearHomotopySmoke
+open CategoryTheory GLCKoszulExterior GLCExteriorAugmentation GLCTorusConormal
+open GLCExteriorSubstitution GLCExteriorSubstitution.Torus
+open GLCSemilinearHomotopy GLCSemilinearHomotopy.Regression
+noncomputable section
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+example : plain ℚ ≠ altered ℚ := distinct ℚ
+example : gradeMapSemi (plain ℚ) 1 ≠ gradeMapSemi (altered ℚ) 1 := distinct_gradeOne ℚ
+example (i : ℕ) :
+    reducedGrade (plain ℚ) (ideal ℚ 2) (ideal ℚ 2) (self_ideal ℚ) i =
+      reducedGrade (altered ℚ) (ideal ℚ 2) (ideal ℚ 2) (self_ideal ℚ) i :=
+  same_reduced ℚ i
+example (i : ℕ) :
+    Projective ((ModuleCat.extendScalars (pull ℚ 2 firstProjection).toRingHom).obj
+      ((torusCanonicalResolution ℚ 2).complex.X i)) :=
+  extend_projective _ _ ((torusCanonicalResolution ℚ 2).projective i)
+example (g : Vectors ℚ 2 →ₛₗ[(pull ℚ 2 firstProjection).toRingHom] Vectors ℚ 1)
+    (hg : ∀ v, scalarFunctional ℚ 1 (g v) = (pull ℚ 2 firstProjection) (scalarFunctional ℚ 2 v))
+    (i : ℕ) :
+    GLCSemilinearHomotopy.Torus.torMapFor ℚ firstProjection g i =
+      actualTorMap ℚ firstProjection i :=
+  GLCSemilinearHomotopy.Torus.torMapFor_eq ℚ firstProjection g hg i
+end
+end SemilinearHomotopySmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35165,6 +35224,38 @@ expected = {
     "GLCExteriorSubstitution.Regression.image02",
     "GLCExteriorSubstitution.Regression.image12",
     "GLCExteriorSubstitution.Regression.top_ne_zero",
+    "GLCSemilinearHomotopy.restrictEpi",
+    "GLCSemilinearHomotopy.extend_projective",
+    "GLCSemilinearHomotopy.extended",
+    "GLCSemilinearHomotopy.restricted",
+    "GLCSemilinearHomotopy.transpose",
+    "GLCSemilinearHomotopy.extended_projective",
+    "GLCSemilinearHomotopy.transpose_read",
+    "GLCSemilinearHomotopy.compareExtended",
+    "GLCSemilinearHomotopy.unitChain",
+    "GLCSemilinearHomotopy.unit_transpose",
+    "GLCSemilinearHomotopy.compareRestricted",
+    "GLCSemilinearHomotopy.reduceComponent",
+    "GLCSemilinearHomotopy.reduceComponent_one",
+    "GLCSemilinearHomotopy.reduced_eq_of_homotopy",
+    "GLCSemilinearHomotopy.reduced_eq_of_aug",
+    "GLCSemilinearHomotopy.exterior_reduction_zero",
+    "GLCSemilinearHomotopy.exterior_aug_eq",
+    "GLCSemilinearHomotopy.exterior_reduced_eq",
+    "GLCSemilinearHomotopy.Torus.torMapFor",
+    "GLCSemilinearHomotopy.Torus.torMapFor_eq",
+    "GLCSemilinearHomotopy.Regression.syzygy",
+    "GLCSemilinearHomotopy.Regression.syzygy_cycle",
+    "GLCSemilinearHomotopy.Regression.syzygy_nonzero",
+    "GLCSemilinearHomotopy.Regression.plain",
+    "GLCSemilinearHomotopy.Regression.alteredColumns",
+    "GLCSemilinearHomotopy.Regression.altered",
+    "GLCSemilinearHomotopy.Regression.plain_functional",
+    "GLCSemilinearHomotopy.Regression.altered_functional",
+    "GLCSemilinearHomotopy.Regression.distinct",
+    "GLCSemilinearHomotopy.Regression.self_ideal",
+    "GLCSemilinearHomotopy.Regression.distinct_gradeOne",
+    "GLCSemilinearHomotopy.Regression.same_reduced",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

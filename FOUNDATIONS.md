@@ -5973,3 +5973,24 @@ columns (2,0), (0,-1), (1,1), giving top wedge coefficients -2,+2,+1, a nonzero 
 and over F2 only the third survives. The identification of the chosen Laurent reduction
 with this matrix is still open; an actual rank-three to rank-two character map is checked
 to yield zero on Tor3.
+
+### Independence of semilinear Koszul lifts
+
+`GLCSemilinearHomotopy` proves that extension of scalars sends projective source terms
+to projective terms, using the actual adjunction and the fact that restriction preserves
+epimorphisms. Two semilinear chain maps to a target projective resolution with equal
+degree-zero augmented composites transpose to maps from the extended source, which need
+not be exact. The existing projective-source comparison gives a genuine homotopy;
+restriction and the adjunction unit give a homotopy of the original semilinear maps.
+If both residue reductions kill their differentials, reducing each component yields
+strict equality in every degree, by evaluating the homotopy equation on the tensor of
+one with a source element. This works for arbitrary source and target ideals with
+the source ideal mapped into the target, without flatness or equality of the extended
+ideal and target ideal. Canonical regular exterior resolutions satisfy these hypotheses:
+the augmentation square and zero reduced differential give independence for arbitrary
+functional-compatible exterior lifts. In particular the actual all-rank Tor map of
+a character-lattice map is independent of the compatible exterior lift. The rank-two
+regression changes the first column by a nonzero syzygy; the actual degree-one exterior
+maps differ before reduction, yet all their reduced degrees agree. The identification
+of the resulting reduced columns with the conormal matrix and comparison with an
+independent canonical derived multiplication remain separate.
