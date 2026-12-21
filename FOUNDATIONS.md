@@ -5919,3 +5919,19 @@ on both complexes sends the compared maps to equal chain maps, including residue
 of the canonical exterior resolution. This establishes the uniqueness step needed for a
 projective tensor-total source, not its projectivity, wedge chain map, or a comparison
 with an independently defined derived multiplication.
+
+### Ordinary curvature on standard binary Proj
+
+`GLCProjectiveStandardCurvature` proves integrability of ordinary relative connections
+on actual standard binary Proj over any field, with no horizontal trivialization, no rank
+restriction, and no characteristic-zero assumption. The public signed polynomial formula
+gives the coordinate differential as a basis on each chart subopen. Its actual module
+exterior square there is zero, and all alternating bilinear sheaf pairings vanish by
+separatedness. The zero sheaf represents the exterior square for the stated alternating
+universal property. For the given representing tensor pairings, the degree-one extension
+of the covariant derivative exists uniquely, satisfies the forms-first signed rule
+dα ⊗ s − α ∧ ∇s, and its composite with the original connection is zero as a map
+of additive sheaves. Regressions include the existing unframed line category, nonconstant
+gauge and inverse signs over Q, and the zero exterior square over the field Z/2.
+This identifies curvature in the ordinary relative sheaf interface; not families, a moduli
+stack, or the derived de Rham local-system category.

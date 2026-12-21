@@ -257,6 +257,7 @@ import GLCExteriorReduction
 import GLCExteriorBaseChange
 import GLCExteriorAugmentation
 import GLCProjectiveHomotopy
+import GLCProjectiveStandardCurvature
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20912,6 +20913,36 @@ set_option warningAsError true
 #print axioms GLCProjectiveHomotopy.Regression.comparison
 #print axioms GLCProjectiveHomotopy.Regression.nonzeroMap_ne_zero
 #print axioms GLCProjectiveHomotopy.Regression.homotopy_nonzero
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.signed_chart_generator
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.chart_generator
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.chart_exterior
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.alternating_zero
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.nullPair
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.zero_wedge
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.wedge_isZero
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.zero_section
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.wedge_sections
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.tensor_zero
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.tensor_isZero
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.additive_isZero
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.IsExteriorD
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.exteriorD
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.WedgeAction
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.wedgeAction
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.Extends
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.extend
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.integrable
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.gauge
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.gauge_nonconstant
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.inverse_sign
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.log_nonzero
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.mk
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.alt
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.universal
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.rec
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.recOn
+#print axioms GLCProjectiveGlobal.OnProj.Curvature.IsWedge.casesOn
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33835,6 +33866,55 @@ example (f g : (torusCanonicalResolution ℚ 2).complex ⟶
   map_eq_succ f g h _ (torusCanonical_reduced ℚ 2) (torusCanonical_reduced ℚ 2)
 end
 end ProjectiveHomotopySmoke
+
+namespace ProjectiveStandardCurvatureSmoke
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open GLCAffineCartier.Forms GLC1.ProjectiveLine
+open GLCProjectiveGlobal.OnProj GLCProjectiveGlobal.OnProj.Curvature
+open scoped ZeroObject
+noncomputable section
+set_option maxHeartbeats 900000
+
+-- Instantiate the theorem on the existing category of unframed lines.
+example {k : Type} [Field k] [CharZero k] (A : AtOrigin.Bundle k)
+    {W T : (Standard.ProjLine k).Modules}
+    {w : Bilinear (Shift.sheaf k (-2)) (Shift.sheaf k (-2)) W}
+    {t : Bilinear W A.source T} (hw : IsWedge w) (ht : IsTensor t) :
+    ∃ b δ a, IsTensor b ∧ IsExteriorD w δ ∧ WedgeAction w b t a ∧
+      ∃! D, Extends A.d b δ t a D ∧ A.d ≫ D = 0 := by
+  obtain ⟨b, hb, _, h⟩ := Curvature.integrable A.law
+  obtain ⟨δ, a, hδ, ha, ⟨D, hD, uniq⟩, hz⟩ := h hw ht
+  exact ⟨b, δ, a, hb, hδ, ha, D, ⟨hD, hz D hD⟩, fun E he => uniq E he.1⟩
+
+local notation "P" => Standard.ProjLine ℚ
+local notation "Ω" => Shift.sheaf ℚ (-2)
+local notation "d" => differential.app (overlap ℚ)
+local notation "x" => factor ℚ 1
+local notation "y" => factor ℚ (-1)
+
+example (A : AtOrigin.Bundle ℚ) :
+    IsWedge (nullPair Ω Ω 0) ∧ IsTensor (nullPair (0 : (P).Modules) A.source 0) :=
+  ⟨zero_wedge, tensor_zero (isZero_zero _) _⟩
+
+example (a : ℚ) : coordinate x ≠ LaurentPolynomial.C a := gauge_nonconstant a
+example : y * x = 1 := factor_inverse 1
+example (r : Γ(P, overlap ℚ)) :
+    y • d (x * r) = d r + r • logarithmic ℚ 1 := gauge 1 r
+example : logarithmic ℚ 1 ≠ 0 := log_nonzero ℚ
+example : d y = -(factor ℚ (-2) • d x) := inverse_sign
+
+-- The inverse unit contributes the opposite residue on the same open.
+example : DeRham.residue ℚ ((Cech.overlapCoordinate ℚ).symm
+    (coefficient (logarithmic ℚ (-1)))) ≠ 1 := by
+  rw [signed_residue]
+  norm_num
+
+local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+example : IsWedge (nullPair (Z := Standard.ProjLine (ZMod 2))
+    (Shift.sheaf (ZMod 2) (-2)) (Shift.sheaf (ZMod 2) (-2)) 0) :=
+  zero_wedge
+end
+end ProjectiveStandardCurvatureSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -34800,6 +34880,36 @@ expected = {
     "GLCProjectiveHomotopy.Regression.comparison",
     "GLCProjectiveHomotopy.Regression.nonzeroMap_ne_zero",
     "GLCProjectiveHomotopy.Regression.homotopy_nonzero",
+    "GLCProjectiveGlobal.OnProj.Curvature.signed_chart_generator",
+    "GLCProjectiveGlobal.OnProj.Curvature.chart_generator",
+    "GLCProjectiveGlobal.OnProj.Curvature.chart_exterior",
+    "GLCProjectiveGlobal.OnProj.Curvature.IsWedge",
+    "GLCProjectiveGlobal.OnProj.Curvature.alternating_zero",
+    "GLCProjectiveGlobal.OnProj.Curvature.nullPair",
+    "GLCProjectiveGlobal.OnProj.Curvature.zero_wedge",
+    "GLCProjectiveGlobal.OnProj.Curvature.wedge_isZero",
+    "GLCProjectiveGlobal.OnProj.Curvature.zero_section",
+    "GLCProjectiveGlobal.OnProj.Curvature.wedge_sections",
+    "GLCProjectiveGlobal.OnProj.Curvature.tensor_zero",
+    "GLCProjectiveGlobal.OnProj.Curvature.tensor_isZero",
+    "GLCProjectiveGlobal.OnProj.Curvature.additive_isZero",
+    "GLCProjectiveGlobal.OnProj.Curvature.IsExteriorD",
+    "GLCProjectiveGlobal.OnProj.Curvature.exteriorD",
+    "GLCProjectiveGlobal.OnProj.Curvature.WedgeAction",
+    "GLCProjectiveGlobal.OnProj.Curvature.wedgeAction",
+    "GLCProjectiveGlobal.OnProj.Curvature.Extends",
+    "GLCProjectiveGlobal.OnProj.Curvature.extend",
+    "GLCProjectiveGlobal.OnProj.Curvature.integrable",
+    "GLCProjectiveGlobal.OnProj.Curvature.gauge",
+    "GLCProjectiveGlobal.OnProj.Curvature.gauge_nonconstant",
+    "GLCProjectiveGlobal.OnProj.Curvature.inverse_sign",
+    "GLCProjectiveGlobal.OnProj.Curvature.log_nonzero",
+    "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.mk",
+    "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.alt",
+    "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.universal",
+    "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.rec",
+    "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.recOn",
+    "GLCProjectiveGlobal.OnProj.Curvature.IsWedge.casesOn",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
