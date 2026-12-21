@@ -6072,3 +6072,24 @@ insertions read zero, the middle insertion reads minus one. This checks the
 horizontal input to the next bounded-below signed total construction;
 no assertion of an infinity-categorical totalization or coherent effectivity
 is made here.
+
+
+`GLCAmitsurTotal` constructs the actual finite-diagonal Mathlib total of
+the functorial augmented Amitsur row on an arbitrary nonnegative cochain
+complex. The horizontal degree indexes all augmented tensor terms, with
+no truncation in that degree. The total differential on a summand is
+the signed insertions horizontally and (-1)^p times the original
+cochain differential vertically. After tensoring by the cover, preservation
+of the coproducts gives the actual summand universal property. Descend
+the first-two-factor multiplication on each summand, lowering its
+horizontal degree, to define a genuine contracting homotopy of that
+tensor-extended total. The two vertical cross terms cancel by naturality
+and opposite parity; the horizontal contraction gives the identity,
+including the original degree-zero term. Faithful flatness then reflects
+acyclicity of the augmented total. The rational test reads the negative
+vertical differential in odd horizontal degree, where the chosen
+vertical map is nonzero. These are actual nonnegative complexes and
+totals, not merely algebraic arrays. Comparison of the augmented total
+with the cone of the map to the nonaugmented total, its actual augmentation
+quasi-isomorphism, the unbounded product total, and coherent descent remain
+separate.

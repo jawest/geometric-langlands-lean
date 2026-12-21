@@ -265,6 +265,7 @@ import GLCExteriorTensorProduct
 import GLCProjectiveRGammaHomeomorph
 import GLCFaithfullyFlatComplex
 import GLCAmitsurAllDegrees
+import GLCAmitsurTotal
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21189,6 +21190,38 @@ set_option warningAsError true
 #print axioms GLCAmitsurAllDegrees.termMap_id
 #print axioms GLCAmitsurAllDegrees.termMap_comp
 #print axioms GLCAmitsurAllDegrees.rowFunctor
+#print axioms GLCAmitsurTotal.termMap_add
+#print axioms GLCAmitsurTotal.row_additive
+#print axioms GLCAmitsurTotal.upNatSigns
+#print axioms GLCAmitsurTotal.bicomplex
+#print axioms GLCAmitsurTotal.total
+#print axioms GLCAmitsurTotal.bidegree
+#print axioms GLCAmitsurTotal.horizontal
+#print axioms GLCAmitsurTotal.vertical
+#print axioms GLCAmitsurTotal.d_read
+#print axioms GLCAmitsurTotal.extTotal
+#print axioms GLCAmitsurTotal.inj
+#print axioms GLCAmitsurTotal.extCofan
+#print axioms GLCAmitsurTotal.extCofanColimit
+#print axioms GLCAmitsurTotal.extDesc
+#print axioms GLCAmitsurTotal.inj_extDesc
+#print axioms GLCAmitsurTotal.ext_hom_ext
+#print axioms GLCAmitsurTotal.ext_d_read
+#print axioms GLCAmitsurTotal.ext_d_read_at
+#print axioms GLCAmitsurTotal.lowerSummand
+#print axioms GLCAmitsurTotal.lowerOne
+#print axioms GLCAmitsurTotal.inj_lower_zero
+#print axioms GLCAmitsurTotal.inj_lower_succ
+#print axioms GLCAmitsurTotal.horizontal_contract_zero
+#print axioms GLCAmitsurTotal.horizontal_contract_succ
+#print axioms GLCAmitsurTotal.vertical_commute
+#print axioms GLCAmitsurTotal.contraction_zero
+#print axioms GLCAmitsurTotal.contraction_succ
+#print axioms GLCAmitsurTotal.totalHom
+#print axioms GLCAmitsurTotal.totalHom_read
+#print axioms GLCAmitsurTotal.totalContraction
+#print axioms GLCAmitsurTotal.extTotal_acyclic
+#print axioms GLCAmitsurTotal.total_acyclic
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34383,6 +34416,49 @@ example : reader (δ ℚ B M 2 ((1, 0) ⊗ₜ[ℚ] ((1, 0) ⊗ₜ[ℚ] (1 : ℚ)
 
 end
 end AmitsurAllDegreesSmoke
+
+namespace AmitsurTotalSmoke
+open CategoryTheory TensorProduct GLCAmitsurAllDegrees GLCAmitsurTotal
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 1000000
+set_option autoImplicit false
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+local notation "Q" => ModuleCat.of ℚ ℚ
+local notation "up" => ComplexShape.up ℕ
+
+example (C : CochainComplex (ModuleCat ℚ) ℕ) :
+    Homotopy (𝟙 (extTotal ℚ (ℚ×ℚ) C)) 0 := totalContraction ℚ (ℚ×ℚ) C
+
+example (C : CochainComplex (ModuleCat ℚ) ℕ) : (total ℚ ℚ C).Acyclic :=
+  total_acyclic ℚ ℚ C
+
+def stepD (n : ℕ) : Q ⟶ Q := if n=0 then 𝟙 Q + 𝟙 Q else 0
+def stepC : CochainComplex (ModuleCat ℚ) ℕ :=
+  CochainComplex.of (fun _ => Q) stepD (by intro n; simp [stepD])
+
+theorem stepC_d0 : stepC.d 0 1 = 𝟙 Q + 𝟙 Q := by
+  unfold stepC
+  exact (CochainComplex.of_d _ _ _ 0).trans (by simp [stepD])
+
+/-- The vertical component in odd horizontal degree is really negative. -/
+example :
+    (bicomplex ℚ ℚ stepC).ιTotal up 1 0 1 rfl ≫ (total ℚ ℚ stepC).d 1 2 =
+      ModuleCat.ofHom (δ ℚ ℚ (stepC.X 0) 1) ≫
+        (bicomplex ℚ ℚ stepC).ιTotal up 2 0 2 rfl -
+      ModuleCat.ofHom (termMap ℚ ℚ (stepC.d 0 1) 1) ≫
+        (bicomplex ℚ ℚ stepC).ιTotal up 1 1 2 rfl := by
+  simpa only [pow_one, Units.neg_smul, one_smul, sub_eq_add_neg] using
+    d_read ℚ ℚ stepC 1 0
+
+example : termMap ℚ ℚ (stepC.d 0 1) 1 ((1 : ℚ) ⊗ₜ[ℚ] (1 : ℚ)) ≠ 0 := by
+  rw [termMap_succ, termMap_zero, stepC_d0]
+  intro h
+  have hh := congrArg (TensorProduct.lid ℚ ℚ) h
+  change (TensorProduct.lid ℚ ℚ) ((1 : ℚ) ⊗ₜ[ℚ] (1+1 : ℚ)) = _ at hh
+  norm_num at hh
+end
+end AmitsurTotalSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35617,6 +35693,38 @@ expected = {
     "GLCAmitsurAllDegrees.termMap_id",
     "GLCAmitsurAllDegrees.termMap_comp",
     "GLCAmitsurAllDegrees.rowFunctor",
+    "GLCAmitsurTotal.termMap_add",
+    "GLCAmitsurTotal.row_additive",
+    "GLCAmitsurTotal.upNatSigns",
+    "GLCAmitsurTotal.bicomplex",
+    "GLCAmitsurTotal.total",
+    "GLCAmitsurTotal.bidegree",
+    "GLCAmitsurTotal.horizontal",
+    "GLCAmitsurTotal.vertical",
+    "GLCAmitsurTotal.d_read",
+    "GLCAmitsurTotal.extTotal",
+    "GLCAmitsurTotal.inj",
+    "GLCAmitsurTotal.extCofan",
+    "GLCAmitsurTotal.extCofanColimit",
+    "GLCAmitsurTotal.extDesc",
+    "GLCAmitsurTotal.inj_extDesc",
+    "GLCAmitsurTotal.ext_hom_ext",
+    "GLCAmitsurTotal.ext_d_read",
+    "GLCAmitsurTotal.ext_d_read_at",
+    "GLCAmitsurTotal.lowerSummand",
+    "GLCAmitsurTotal.lowerOne",
+    "GLCAmitsurTotal.inj_lower_zero",
+    "GLCAmitsurTotal.inj_lower_succ",
+    "GLCAmitsurTotal.horizontal_contract_zero",
+    "GLCAmitsurTotal.horizontal_contract_succ",
+    "GLCAmitsurTotal.vertical_commute",
+    "GLCAmitsurTotal.contraction_zero",
+    "GLCAmitsurTotal.contraction_succ",
+    "GLCAmitsurTotal.totalHom",
+    "GLCAmitsurTotal.totalHom_read",
+    "GLCAmitsurTotal.totalContraction",
+    "GLCAmitsurTotal.extTotal_acyclic",
+    "GLCAmitsurTotal.total_acyclic",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
