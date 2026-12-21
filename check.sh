@@ -251,6 +251,7 @@ import GLCTorusRegularCoordinates
 import GLCRegularQuotientResolution
 import GLCKoszulIteration
 import GLCKoszulExterior
+import GLCExteriorSplit
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20628,6 +20629,59 @@ set_option warningAsError true
 #print axioms GLCKoszulExterior.vectors_regular
 #print axioms GLCKoszulExterior.torusComparison
 #print axioms GLCKoszulExterior.torusComparison_chain
+#print axioms GLCExteriorSplit.D_zero
+#print axioms GLCExteriorSplit.D_map
+#print axioms GLCExteriorSplit.map_grade
+#print axioms GLCExteriorSplit.K
+#print axioms GLCExteriorSplit.q
+#print axioms GLCExteriorSplit.q_apply
+#print axioms GLCExteriorSplit.p_q
+#print axioms GLCExteriorSplit.q_v
+#print axioms GLCExteriorSplit.retract
+#print axioms GLCExteriorSplit.incl
+#print axioms GLCExteriorSplit.retract_include
+#print axioms GLCExteriorSplit.include_retract
+#print axioms GLCExteriorSplit.split_anticomm
+#print axioms GLCExteriorSplit.project_formula
+#print axioms GLCExteriorSplit.D_include
+#print axioms GLCExteriorSplit.D_project
+#print axioms GLCExteriorSplit.retract_wedge
+#print axioms GLCExteriorSplit.retract_include_apply
+#print axioms GLCExteriorSplit.include_retract_apply
+#print axioms GLCExteriorSplit.read
+#print axioms GLCExteriorSplit.assemble
+#print axioms GLCExteriorSplit.read_apply
+#print axioms GLCExteriorSplit.assemble_apply
+#print axioms GLCExteriorSplit.assemble_read
+#print axioms GLCExteriorSplit.read_assemble
+#print axioms GLCExteriorSplit.splitEquiv
+#print axioms GLCExteriorSplit.read_first_grade
+#print axioms GLCExteriorSplit.read_second_grade
+#print axioms GLCExteriorSplit.read_second_zero
+#print axioms GLCExteriorSplit.assemble_grade
+#print axioms GLCExteriorSplit.grade
+#print axioms GLCExteriorSplit.gradeRead
+#print axioms GLCExteriorSplit.gradeAssemble
+#print axioms GLCExteriorSplit.gradeRead_assemble
+#print axioms GLCExteriorSplit.gradeAssemble_read
+#print axioms GLCExteriorSplit.gradeEquiv
+#print axioms GLCExteriorSplit.zeroRead
+#print axioms GLCExteriorSplit.zeroAssemble
+#print axioms GLCExteriorSplit.zeroEquiv
+#print axioms GLCExteriorSplit.D_assemble
+#print axioms GLCExteriorSplit.read_D_assemble
+#print axioms GLCExteriorSplit.gradeMap
+#print axioms GLCExteriorSplit.map_equiv_symm
+#print axioms GLCExteriorSplit.gradeMapEquiv
+#print axioms GLCExteriorSplit.lastAxis
+#print axioms GLCExteriorSplit.lastDual
+#print axioms GLCExteriorSplit.lastDual_axis
+#print axioms GLCExteriorSplit.kerLastEquiv
+#print axioms GLCExteriorSplit.coordinateGradeEquiv
+#print axioms GLCExteriorSplit.coordinateZeroEquiv
+#print axioms GLCExteriorSplit.lastDual_old
+#print axioms GLCExteriorSplit.coordinate_pair_read
+#print axioms GLCExteriorSplit.coordinate_pair_reverse
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33409,6 +33463,33 @@ example (u v w : ℚ) :
   simp [pickWord]
 end
 end KoszulExteriorSmoke
+
+namespace ExteriorSplitSmoke
+open GLCExteriorSplit GLCKoszulExterior ExteriorAlgebra
+noncomputable section
+example : Nonempty (grade ℚ (Fin 3 → ℚ) 2 ≃ₗ[ℚ]
+    (grade ℚ (Fin 2 → ℚ) 2 × grade ℚ (Fin 2 → ℚ) 1)) :=
+  ⟨coordinateGradeEquiv ℚ 2 1⟩
+example :
+    (read (lastDual ℚ 2) (lastAxis ℚ 2) (lastDual_axis ℚ 2)
+      (ι ℚ (lastAxis ℚ 2) * ι ℚ (Pi.single (Fin.castSucc (0 : Fin 2)) 1))).2 ≠ 0 := by
+  rw [(coordinate_pair_read ℚ 2 0).2]
+  intro hz
+  have h := (ι_eq_zero_iff (R:=ℚ) _).mp hz
+  have hv := congrArg (fun x : K (lastDual ℚ 2) => x.val (0 : Fin 3)) h
+  change q (lastDual ℚ 2) (lastAxis ℚ 2) (Pi.single (Fin.castSucc (0 : Fin 2)) 1) 0 = 0 at hv
+  rw [q_apply,lastDual_old,zero_smul,sub_zero] at hv
+  have hidx : Fin.castSucc (0 : Fin 2) = (0 : Fin 3) := rfl
+  rw [hidx,Pi.single_eq_same] at hv
+  exact one_ne_zero hv
+example :
+    (read (lastDual ℚ 2) (lastAxis ℚ 2) (lastDual_axis ℚ 2)
+      (ι ℚ (Pi.single (Fin.castSucc (0 : Fin 2)) 1) * ι ℚ (lastAxis ℚ 2))).2 =
+      -ι ℚ (retract (lastDual ℚ 2) (lastAxis ℚ 2) (lastDual_axis ℚ 2)
+        (Pi.single (Fin.castSucc (0 : Fin 2)) 1)) :=
+  coordinate_pair_reverse ℚ 2 0
+end
+end ExteriorSplitSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -34096,6 +34177,59 @@ expected = {
     "GLCKoszulExterior.vectors_regular",
     "GLCKoszulExterior.torusComparison",
     "GLCKoszulExterior.torusComparison_chain",
+    "GLCExteriorSplit.D_zero",
+    "GLCExteriorSplit.D_map",
+    "GLCExteriorSplit.map_grade",
+    "GLCExteriorSplit.K",
+    "GLCExteriorSplit.q",
+    "GLCExteriorSplit.q_apply",
+    "GLCExteriorSplit.p_q",
+    "GLCExteriorSplit.q_v",
+    "GLCExteriorSplit.retract",
+    "GLCExteriorSplit.incl",
+    "GLCExteriorSplit.retract_include",
+    "GLCExteriorSplit.include_retract",
+    "GLCExteriorSplit.split_anticomm",
+    "GLCExteriorSplit.project_formula",
+    "GLCExteriorSplit.D_include",
+    "GLCExteriorSplit.D_project",
+    "GLCExteriorSplit.retract_wedge",
+    "GLCExteriorSplit.retract_include_apply",
+    "GLCExteriorSplit.include_retract_apply",
+    "GLCExteriorSplit.read",
+    "GLCExteriorSplit.assemble",
+    "GLCExteriorSplit.read_apply",
+    "GLCExteriorSplit.assemble_apply",
+    "GLCExteriorSplit.assemble_read",
+    "GLCExteriorSplit.read_assemble",
+    "GLCExteriorSplit.splitEquiv",
+    "GLCExteriorSplit.read_first_grade",
+    "GLCExteriorSplit.read_second_grade",
+    "GLCExteriorSplit.read_second_zero",
+    "GLCExteriorSplit.assemble_grade",
+    "GLCExteriorSplit.grade",
+    "GLCExteriorSplit.gradeRead",
+    "GLCExteriorSplit.gradeAssemble",
+    "GLCExteriorSplit.gradeRead_assemble",
+    "GLCExteriorSplit.gradeAssemble_read",
+    "GLCExteriorSplit.gradeEquiv",
+    "GLCExteriorSplit.zeroRead",
+    "GLCExteriorSplit.zeroAssemble",
+    "GLCExteriorSplit.zeroEquiv",
+    "GLCExteriorSplit.D_assemble",
+    "GLCExteriorSplit.read_D_assemble",
+    "GLCExteriorSplit.gradeMap",
+    "GLCExteriorSplit.map_equiv_symm",
+    "GLCExteriorSplit.gradeMapEquiv",
+    "GLCExteriorSplit.lastAxis",
+    "GLCExteriorSplit.lastDual",
+    "GLCExteriorSplit.lastDual_axis",
+    "GLCExteriorSplit.kerLastEquiv",
+    "GLCExteriorSplit.coordinateGradeEquiv",
+    "GLCExteriorSplit.coordinateZeroEquiv",
+    "GLCExteriorSplit.lastDual_old",
+    "GLCExteriorSplit.coordinate_pair_read",
+    "GLCExteriorSplit.coordinate_pair_reverse",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
