@@ -261,6 +261,7 @@ import GLCProjectiveStandardCurvature
 import GLCProjectiveDeRhamContraction
 import GLCExteriorSubstitution
 import GLCSemilinearHomotopy
+import GLCExteriorTensorProduct
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21075,6 +21076,32 @@ set_option warningAsError true
 #print axioms GLCSemilinearHomotopy.Regression.self_ideal
 #print axioms GLCSemilinearHomotopy.Regression.distinct_gradeOne
 #print axioms GLCSemilinearHomotopy.Regression.same_reduced
+#print axioms GLCExteriorTensorProduct.wedgePair
+#print axioms GLCExteriorTensorProduct.wedgeTensor
+#print axioms GLCExteriorTensorProduct.wedgeTensor_tmul
+#print axioms GLCExteriorTensorProduct.curriedAdditive
+#print axioms GLCExteriorTensorProduct.totalTensor
+#print axioms GLCExteriorTensorProduct.component
+#print axioms GLCExteriorTensorProduct.component_read
+#print axioms GLCExteriorTensorProduct.wedgeF
+#print axioms GLCExteriorTensorProduct.ι_wedgeF
+#print axioms GLCExteriorTensorProduct.wedgeF_read
+#print axioms GLCExteriorTensorProduct.sign_smul
+#print axioms GLCExteriorTensorProduct.d₁_read
+#print axioms GLCExteriorTensorProduct.sign_morphism_eval
+#print axioms GLCExteriorTensorProduct.sign_morphism_map
+#print axioms GLCExteriorTensorProduct.d₂_read
+#print axioms GLCExteriorTensorProduct.multiplication
+#print axioms GLCExteriorTensorProduct.multiplication_read
+#print axioms GLCExteriorTensorProduct.tensorTermProjective
+#print axioms GLCExteriorTensorProduct.totalTensorProjective
+#print axioms GLCExteriorTensorProduct.resolution
+#print axioms GLCExteriorTensorProduct.multiplication_aug
+#print axioms GLCExteriorTensorProduct.multiplication_compare
+#print axioms GLCExteriorTensorProduct.multiplication_homology_eq
+#print axioms GLCExteriorTensorProduct.scaledMultiplication
+#print axioms GLCExteriorTensorProduct.scaled_aug
+#print axioms GLCExteriorTensorProduct.scaled_ne
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34132,6 +34159,46 @@ example (g : Vectors ℚ 2 →ₛₗ[(pull ℚ 2 firstProjection).toRingHom] Vec
   GLCSemilinearHomotopy.Torus.torMapFor_eq ℚ firstProjection g hg i
 end
 end SemilinearHomotopySmoke
+
+namespace ExteriorTensorProductSmoke
+open CategoryTheory GLCKoszulExterior GLCExteriorSplit GLCExteriorComplex
+open GLCExteriorAugmentation GLCTorusRegularCoordinates GLCTorusConormal GLCExteriorBaseChange
+open GLCExteriorTensorProduct
+open HomologicalComplex
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+attribute [local instance] GLCExteriorTensorProduct.curriedAdditive
+example : totalTensor (scalarFunctional ℚ 2) ⟶ complex (scalarFunctional ℚ 2) :=
+  multiplication _
+example (i : ℕ) : Projective ((totalTensor (scalarFunctional ℚ 2)).X i) := by
+  letI : ∀ i, Projective ((complex (scalarFunctional ℚ 2)).X i) :=
+    (torusCanonicalResolution ℚ 2).projective
+  exact totalTensorProjective _ _ i
+example : scaledMultiplication (scalarFunctional ℚ 1) (1+coord ℚ 1 0) ≠
+    multiplication (scalarFunctional ℚ 1) :=
+  scaled_ne _ _ (coord_ne_zero ℚ 1 0)
+example (i : ℕ) :
+    homologyMap (((GLCExteriorReduction.F (ModuleCat.of (A ℚ 1) (Residue ℚ 1))).mapHomologicalComplex
+      (ComplexShape.down ℕ)).map (scaledMultiplication (scalarFunctional ℚ 1) (1+coord ℚ 1 0))) i =
+    homologyMap (((GLCExteriorReduction.F (ModuleCat.of (A ℚ 1) (Residue ℚ 1))).mapHomologicalComplex
+      (ComplexShape.down ℕ)).map (multiplication (scalarFunctional ℚ 1))) i := by
+  apply multiplication_homology_eq (scalarFunctional ℚ 1) (ideal ℚ 1)
+    (torusIdeal_range ℚ 1) (torus_values_regular ℚ 1)
+  exact scaled_aug (scalarFunctional ℚ 1) (ideal ℚ 1) (torusIdeal_range ℚ 1)
+    (torus_values_regular ℚ 1) (coord ℚ 1 0) (by
+      rw [torusIdeal_range]
+      exact ⟨axisVector ℚ 1 0,scalarFunctional_axis ℚ 1 0⟩)
+example (x y : grade ℚ (Fin 2 → ℚ) 1)
+    (l : Module.Dual ℚ (Fin 2 → ℚ)) :
+    (Subtype.val (show grade ℚ (Fin 2 → ℚ) 1 from
+      wedgeF l 1 (mapBifunctor.d₂ (complex l) (complex l) (CategoryTheory.MonoidalCategory.curriedTensor (ModuleCat ℚ))
+        (ComplexShape.down ℕ) 1 1 1 (x ⊗ₜ[ℚ] y)))) =
+      -((x : E ℚ (Fin 2 → ℚ)) * D l y) := by
+  rw [d₂_read l 1 1 1 (by decide),pow_one,neg_one_smul]
+end
+end ExteriorTensorProductSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35256,6 +35323,32 @@ expected = {
     "GLCSemilinearHomotopy.Regression.self_ideal",
     "GLCSemilinearHomotopy.Regression.distinct_gradeOne",
     "GLCSemilinearHomotopy.Regression.same_reduced",
+    "GLCExteriorTensorProduct.wedgePair",
+    "GLCExteriorTensorProduct.wedgeTensor",
+    "GLCExteriorTensorProduct.wedgeTensor_tmul",
+    "GLCExteriorTensorProduct.curriedAdditive",
+    "GLCExteriorTensorProduct.totalTensor",
+    "GLCExteriorTensorProduct.component",
+    "GLCExteriorTensorProduct.component_read",
+    "GLCExteriorTensorProduct.wedgeF",
+    "GLCExteriorTensorProduct.ι_wedgeF",
+    "GLCExteriorTensorProduct.wedgeF_read",
+    "GLCExteriorTensorProduct.sign_smul",
+    "GLCExteriorTensorProduct.d₁_read",
+    "GLCExteriorTensorProduct.sign_morphism_eval",
+    "GLCExteriorTensorProduct.sign_morphism_map",
+    "GLCExteriorTensorProduct.d₂_read",
+    "GLCExteriorTensorProduct.multiplication",
+    "GLCExteriorTensorProduct.multiplication_read",
+    "GLCExteriorTensorProduct.tensorTermProjective",
+    "GLCExteriorTensorProduct.totalTensorProjective",
+    "GLCExteriorTensorProduct.resolution",
+    "GLCExteriorTensorProduct.multiplication_aug",
+    "GLCExteriorTensorProduct.multiplication_compare",
+    "GLCExteriorTensorProduct.multiplication_homology_eq",
+    "GLCExteriorTensorProduct.scaledMultiplication",
+    "GLCExteriorTensorProduct.scaled_aug",
+    "GLCExteriorTensorProduct.scaled_ne",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

@@ -5994,3 +5994,24 @@ regression changes the first column by a nonzero syzygy; the actual degree-one e
 maps differ before reduction, yet all their reduced degrees agree. The identification
 of the resulting reduced columns with the conormal matrix and comparison with an
 independent canonical derived multiplication remain separate.
+
+### Exterior multiplication on the actual tensor complex
+
+`GLCExteriorTensorProduct` uses pinned Mathlib's nonnegative homological tensor total
+complex directly. Wedge is bilinear on actual homogeneous powers and descends from the
+coproduct of all bidegree summands. The two actual total differential contributions
+read as contraction of the first factor times the second, and the contraction of the
+second multiplied by the first with the sign of its degree. The signed Leibniz rule gives
+a genuine chain map from the tensor complex to the exterior Koszul complex. Terms of the
+tensor of any two termwise projective complexes of modules are projective by the universal
+coproduct property and projectivity of tensor products of projective modules; the tensor
+source need not itself be a resolution. Wedge lifts ordinary quotient multiplication in
+degree zero under the canonical exterior augmentation. Any other chain map from that
+same tensor complex lifting quotient multiplication is homotopic to wedge. After any
+coefficient tensor functor those maps induce equal homology maps. A distinct-lift
+control scales wedge by 1+r with a nonzero ideal element r; this differs as a chain map
+yet gives the same augmentation and homology map. Verified for the rank-one Laurent
+coordinate equation, with the odd second-differential sign checked separately.
+A general construction on arbitrary projective resolutions, comparison of the induced
+pairing with the published reduced exterior product via the tensor-basechange comparison,
+and an independently defined monoidal derived tensor product remain separate.
