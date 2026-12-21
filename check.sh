@@ -262,6 +262,7 @@ import GLCProjectiveDeRhamContraction
 import GLCExteriorSubstitution
 import GLCSemilinearHomotopy
 import GLCExteriorTensorProduct
+import GLCProjectiveRGammaHomeomorph
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21102,6 +21103,27 @@ set_option warningAsError true
 #print axioms GLCExteriorTensorProduct.scaledMultiplication
 #print axioms GLCExteriorTensorProduct.scaled_aug
 #print axioms GLCExteriorTensorProduct.scaled_ne
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.globalIso
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.global_natural
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.pushedInjectives
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.pushed_bound
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.pushed_injective
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.pushedUnit
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.pushed_quasi
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.compare
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.transported
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.transportedColimit
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.transported_unit
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.proj_homeomorph
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.onProj
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.projPoint
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.projColimit
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.proj_unit
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.projReadout
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.projLog
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.proj_trace
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.proj_log_ne
+#print axioms GLC1.ProjectiveLine.CechHomeomorph.proj_hasRGamma
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34199,6 +34221,27 @@ example (x y : grade ℚ (Fin 2 → ℚ) 1)
   rw [d₂_read l 1 1 1 (by decide),pow_one,neg_one_smul]
 end
 end ExteriorTensorProductSmoke
+
+namespace ProjectiveRGammaHomeomorphSmoke
+open CategoryTheory CategoryTheory.Limits Opposite
+open AlgebraicGeometry GLC1.ProjectiveLine
+open GLC1.ProjectiveLine.CechHomeomorph
+open GLC1.ProjectiveLine.Cartier.RGamma
+open GLC1.ProjectiveLine.Cartier.Augmentation
+open DerivedCategory
+attribute [local instance] HasDerivedCategory.standard Cohomology.enough
+noncomputable section
+set_option maxHeartbeats 800000
+
+example : IsColimit (projPoint ℚ) := projColimit ℚ
+example : (projReadout ℚ).f 2 (projLog ℚ) = (1 : ℚ) := proj_trace ℚ
+example : (projReadout ℚ).f 2 (-projLog ℚ) = (-1 : ℚ) := by
+  rw [map_neg, proj_trace]
+example : projLog ℚ ≠ 0 := proj_log_ne ℚ
+example : Functor.HasPointwiseLeftKanExtensionAt Q (value (Standard.ProjLine ℚ).carrier)
+    (Q.obj (onProj ℚ)) := proj_hasRGamma ℚ
+end
+end ProjectiveRGammaHomeomorphSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35349,6 +35392,27 @@ expected = {
     "GLCExteriorTensorProduct.scaledMultiplication",
     "GLCExteriorTensorProduct.scaled_aug",
     "GLCExteriorTensorProduct.scaled_ne",
+    "GLC1.ProjectiveLine.CechHomeomorph.globalIso",
+    "GLC1.ProjectiveLine.CechHomeomorph.global_natural",
+    "GLC1.ProjectiveLine.CechHomeomorph.pushedInjectives",
+    "GLC1.ProjectiveLine.CechHomeomorph.pushed_bound",
+    "GLC1.ProjectiveLine.CechHomeomorph.pushed_injective",
+    "GLC1.ProjectiveLine.CechHomeomorph.pushedUnit",
+    "GLC1.ProjectiveLine.CechHomeomorph.pushed_quasi",
+    "GLC1.ProjectiveLine.CechHomeomorph.compare",
+    "GLC1.ProjectiveLine.CechHomeomorph.transported",
+    "GLC1.ProjectiveLine.CechHomeomorph.transportedColimit",
+    "GLC1.ProjectiveLine.CechHomeomorph.transported_unit",
+    "GLC1.ProjectiveLine.CechHomeomorph.proj_homeomorph",
+    "GLC1.ProjectiveLine.CechHomeomorph.onProj",
+    "GLC1.ProjectiveLine.CechHomeomorph.projPoint",
+    "GLC1.ProjectiveLine.CechHomeomorph.projColimit",
+    "GLC1.ProjectiveLine.CechHomeomorph.proj_unit",
+    "GLC1.ProjectiveLine.CechHomeomorph.projReadout",
+    "GLC1.ProjectiveLine.CechHomeomorph.projLog",
+    "GLC1.ProjectiveLine.CechHomeomorph.proj_trace",
+    "GLC1.ProjectiveLine.CechHomeomorph.proj_log_ne",
+    "GLC1.ProjectiveLine.CechHomeomorph.proj_hasRGamma",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

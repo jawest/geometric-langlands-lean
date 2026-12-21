@@ -6015,3 +6015,21 @@ coordinate equation, with the odd second-differential sign checked separately.
 A general construction on arbitrary projective resolutions, comparison of the induced
 pairing with the published reduced exterior product via the tensor-basechange comparison,
 and an independently defined monoidal derived tensor product remain separate.
+
+
+`GLCProjectiveRGammaHomeomorph` gives a reusable pointwise derived-sections
+comparison for any homeomorphic direct image of complexes of abelian sheaves,
+where the source complex admits a specified quasi-isomorphism to a nonnegative
+termwise Γ-acyclic replacement. The direct image functor is an equivalence
+and transports the injective model, including its quasi-isomorphism and
+lower bound. Global sections after direct image agree with global sections
+on the source; the universal comparison along the actual localization
+preserves the unit at the identity. Applying this to the scheme isomorphism
+from the glued projective line to the actual standard binary Proj transports
+the previously verified signed ordinary complex and its two-mode readout
+to Proj, with the localization unit and nonzero logarithmic residue class
+of trace one. The rational regression checks trace one and trace minus one.
+This concerns the transported complex of abelian sheaves; a chain
+identification with the independently constructed standard-Proj ordinary
+differential, a k-linear derived comparison, and a derived LocSys
+interpretation remain separate.
