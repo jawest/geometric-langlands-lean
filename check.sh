@@ -248,6 +248,7 @@ import GLCIdealChange
 import GLCTorusTwoResolution
 import GLCTorusTwoDeterminant
 import GLCTorusRegularCoordinates
+import GLCRegularQuotientResolution
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20490,6 +20491,43 @@ set_option warningAsError true
 #print axioms GLCTorusRegularCoordinates.rank_three_regular
 #print axioms GLCTorusRegularCoordinates.repeated_rank_three
 #print axioms GLCTorusRegularCoordinates.rank_three_projection
+#print axioms GLCRegularQuotientResolution.X
+#print axioms GLCRegularQuotientResolution.d
+#print axioms GLCRegularQuotientResolution.aug
+#print axioms GLCRegularQuotientResolution.d_d
+#print axioms GLCRegularQuotientResolution.aug_d
+#print axioms GLCRegularQuotientResolution.aug_surj
+#print axioms GLCRegularQuotientResolution.exact_aug
+#print axioms GLCRegularQuotientResolution.exact_d
+#print axioms GLCRegularQuotientResolution.product_projective
+#print axioms GLCRegularQuotientResolution.terms
+#print axioms GLCRegularQuotientResolution.firstArrow
+#print axioms GLCRegularQuotientResolution.upperArrow
+#print axioms GLCRegularQuotientResolution.firstArrow_apply
+#print axioms GLCRegularQuotientResolution.upperArrow_apply
+#print axioms GLCRegularQuotientResolution.arrow
+#print axioms GLCRegularQuotientResolution.arrow_square
+#print axioms GLCRegularQuotientResolution.complex
+#print axioms GLCRegularQuotientResolution.differential
+#print axioms GLCRegularQuotientResolution.exact_upper
+#print axioms GLCRegularQuotientResolution.exact_first
+#print axioms GLCRegularQuotientResolution.augQuot
+#print axioms GLCRegularQuotientResolution.augQuot_surj
+#print axioms GLCRegularQuotientResolution.exact_zero
+#print axioms GLCRegularQuotientResolution.resolution
+#print axioms GLCRegularQuotientResolution.term_isZero
+#print axioms GLCRegularQuotientResolution.resolution_length_bound
+#print axioms GLCRegularQuotientResolution.regular_of_exact_first
+#print axioms GLCRegularQuotientResolution.exact_first_iff
+#print axioms GLCRegularQuotientResolution.tor_length_bound
+#print axioms GLCRegularQuotientResolution.F
+#print axioms GLCRegularQuotientResolution.termTensorIso
+#print axioms GLCRegularQuotientResolution.old_reduced_pure
+#print axioms GLCRegularQuotientResolution.reduced_zero
+#print axioms GLCRegularQuotientResolution.torTerms
+#print axioms GLCRegularQuotientResolution.torPositiveTerms
+#print axioms GLCRegularQuotientResolution.torus_residue_nonregular
+#print axioms GLCRegularQuotientResolution.polynomial_quotient_tor_higher
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33215,6 +33253,24 @@ example : coordIdeal ℚ 0 ∅ = ⊥ ∧ coordIdeal ℚ 3 Finset.univ = ideal �
   ⟨coordIdeal_empty ℚ 0, coordIdeal_full ℚ 3⟩
 end
 end TorusRegularSmoke
+
+namespace RegularConeSmoke
+open CategoryTheory CategoryTheory.Limits GLCRegularQuotientResolution
+open GLCTorusTwoResolution GLCIdealResolution
+open scoped Polynomial
+noncomputable section
+example :
+    ¬ Function.Exact
+      (upperArrow (quotientResolution (I ℚ) (idealResolution ℚ)) (U ℚ) 0)
+      (firstArrow (quotientResolution (I ℚ) (idealResolution ℚ)) (U ℚ)) :=
+  torus_residue_nonregular
+example :
+    IsZero (((Tor (ModuleCat.{0} ℚ[X]) 2).obj
+      (ModuleCat.of ℚ[X] (ℚ[X] ⧸ (Ideal.span {Polynomial.X} : Ideal ℚ[X])))).obj
+      (ModuleCat.of ℚ[X] (QuotSMulTop (Polynomial.X : ℚ[X]) ℚ[X]))) :=
+  polynomial_quotient_tor_higher 0
+end
+end RegularConeSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33767,6 +33823,43 @@ expected = {
     "GLCTorusRegularCoordinates.rank_three_regular",
     "GLCTorusRegularCoordinates.repeated_rank_three",
     "GLCTorusRegularCoordinates.rank_three_projection",
+    "GLCRegularQuotientResolution.X",
+    "GLCRegularQuotientResolution.d",
+    "GLCRegularQuotientResolution.aug",
+    "GLCRegularQuotientResolution.d_d",
+    "GLCRegularQuotientResolution.aug_d",
+    "GLCRegularQuotientResolution.aug_surj",
+    "GLCRegularQuotientResolution.exact_aug",
+    "GLCRegularQuotientResolution.exact_d",
+    "GLCRegularQuotientResolution.product_projective",
+    "GLCRegularQuotientResolution.terms",
+    "GLCRegularQuotientResolution.firstArrow",
+    "GLCRegularQuotientResolution.upperArrow",
+    "GLCRegularQuotientResolution.firstArrow_apply",
+    "GLCRegularQuotientResolution.upperArrow_apply",
+    "GLCRegularQuotientResolution.arrow",
+    "GLCRegularQuotientResolution.arrow_square",
+    "GLCRegularQuotientResolution.complex",
+    "GLCRegularQuotientResolution.differential",
+    "GLCRegularQuotientResolution.exact_upper",
+    "GLCRegularQuotientResolution.exact_first",
+    "GLCRegularQuotientResolution.augQuot",
+    "GLCRegularQuotientResolution.augQuot_surj",
+    "GLCRegularQuotientResolution.exact_zero",
+    "GLCRegularQuotientResolution.resolution",
+    "GLCRegularQuotientResolution.term_isZero",
+    "GLCRegularQuotientResolution.resolution_length_bound",
+    "GLCRegularQuotientResolution.regular_of_exact_first",
+    "GLCRegularQuotientResolution.exact_first_iff",
+    "GLCRegularQuotientResolution.tor_length_bound",
+    "GLCRegularQuotientResolution.F",
+    "GLCRegularQuotientResolution.termTensorIso",
+    "GLCRegularQuotientResolution.old_reduced_pure",
+    "GLCRegularQuotientResolution.reduced_zero",
+    "GLCRegularQuotientResolution.torTerms",
+    "GLCRegularQuotientResolution.torPositiveTerms",
+    "GLCRegularQuotientResolution.torus_residue_nonregular",
+    "GLCRegularQuotientResolution.polynomial_quotient_tor_higher",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
