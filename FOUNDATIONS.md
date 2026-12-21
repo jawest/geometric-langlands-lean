@@ -5952,3 +5952,24 @@ on the chart lift and −2X on the degree-two homotopy contribution, and proves 
 signs are distinct. This preserves the degree-two class, not merely the ordinary rank-one
 connection classification. No identification of this total model with derived globals
 on standard Proj, or with the tangent of actual derived LocSys, is inferred here.
+
+### Semilinear exterior Koszul chain maps
+
+`GLCExteriorSubstitution` extends a semilinear vector map along an arbitrary commutative
+ring algebra map to the actual exterior algebra, preserving every homogeneous degree.
+If the coordinate functional square commutes, the contraction commutes on every exterior
+element, with the signed insertion rule; the resulting degree maps are a genuine chain
+map to the restriction of scalars of the target. The quotient augmentation square and
+actual residue-tensor chain map are verified without flatness hypotheses. Arbitrary
+rectangular columns lifting the images of coordinate values exist when the source ideal
+maps into the target and both coordinate functionals have the stated ideal images.
+For any character-lattice homomorphism between finite split tori this constructs an actual
+map of canonical exterior projective resolutions and their residue-reduced complexes;
+using the latter's zero-differential identification gives a map on actual Mathlib Tor
+in every degree, with the pure-tensor formula and zero above the target rank.
+This is the map associated to the chosen exterior lift, not yet lift independence or
+canonical multiplicative Tor functoriality. A separate exterior matrix regression has
+columns (2,0), (0,-1), (1,1), giving top wedge coefficients -2,+2,+1, a nonzero top wedge,
+and over F2 only the third survives. The identification of the chosen Laurent reduction
+with this matrix is still open; an actual rank-three to rank-two character map is checked
+to yield zero on Tor3.

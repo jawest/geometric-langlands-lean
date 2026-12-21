@@ -259,6 +259,7 @@ import GLCExteriorAugmentation
 import GLCProjectiveHomotopy
 import GLCProjectiveStandardCurvature
 import GLCProjectiveDeRhamContraction
+import GLCExteriorSubstitution
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20991,6 +20992,56 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.DeRham.Contraction.homComponent
 #print axioms GLC1.ProjectiveLine.DeRham.Contraction.deformation
 #print axioms GLC1.ProjectiveLine.DeRham.Contraction.homotopyEquiv
+#print axioms GLCExteriorSubstitution.generators
+#print axioms GLCExteriorSubstitution.exteriorMap
+#print axioms GLCExteriorSubstitution.exteriorMap_ι
+#print axioms GLCExteriorSubstitution.exteriorMap_scalar
+#print axioms GLCExteriorSubstitution.exteriorMap_smul
+#print axioms GLCExteriorSubstitution.exteriorMap_grade
+#print axioms GLCExteriorSubstitution.exteriorMap_D
+#print axioms GLCExteriorSubstitution.gradeMapSemi
+#print axioms GLCExteriorSubstitution.gradeMapSemi_apply
+#print axioms GLCExteriorSubstitution.gradeMapSemi_diff
+#print axioms GLCExteriorSubstitution.chainMap
+#print axioms GLCExteriorSubstitution.quotientMap
+#print axioms GLCExteriorSubstitution.quotientMap_mk
+#print axioms GLCExteriorSubstitution.augmentation_comm
+#print axioms GLCExteriorSubstitution.degreeZeroAug_comm
+#print axioms GLCExteriorSubstitution.columns_exist
+#print axioms GLCExteriorSubstitution.columns
+#print axioms GLCExteriorSubstitution.columns_spec
+#print axioms GLCExteriorSubstitution.columnMap
+#print axioms GLCExteriorSubstitution.columnMap_basis
+#print axioms GLCExteriorSubstitution.columnMap_functional
+#print axioms GLCExteriorSubstitution.chosenColumnMap
+#print axioms GLCExteriorSubstitution.chosenColumnMap_functional
+#print axioms GLCExteriorSubstitution.reducedGrade
+#print axioms GLCExteriorSubstitution.reducedGrade_one
+#print axioms GLCExteriorSubstitution.residueComplex
+#print axioms GLCExteriorSubstitution.reducedChain
+#print axioms GLCExteriorSubstitution.Torus.lift
+#print axioms GLCExteriorSubstitution.Torus.lift_functional
+#print axioms GLCExteriorSubstitution.Torus.gradeLift
+#print axioms GLCExteriorSubstitution.Torus.resolutionMap
+#print axioms GLCExteriorSubstitution.Torus.reductionMap
+#print axioms GLCExteriorSubstitution.Torus.actualTorMap
+#print axioms GLCExteriorSubstitution.Torus.actualTorMap_read
+#print axioms GLCExteriorSubstitution.Torus.actualTorMap_reduction
+#print axioms GLCExteriorSubstitution.Torus.firstProjection
+#print axioms GLCExteriorSubstitution.Torus.projection_functional
+#print axioms GLCExteriorSubstitution.Torus.actualTorMap_high
+#print axioms GLCExteriorSubstitution.Regression.e
+#print axioms GLCExteriorSubstitution.Regression.a
+#print axioms GLCExteriorSubstitution.Regression.b
+#print axioms GLCExteriorSubstitution.Regression.cols
+#print axioms GLCExteriorSubstitution.Regression.matrix
+#print axioms GLCExteriorSubstitution.Regression.top
+#print axioms GLCExteriorSubstitution.Regression.image
+#print axioms GLCExteriorSubstitution.Regression.matrix_basis
+#print axioms GLCExteriorSubstitution.Regression.image01
+#print axioms GLCExteriorSubstitution.Regression.image02
+#print axioms GLCExteriorSubstitution.Regression.image12
+#print axioms GLCExteriorSubstitution.Regression.top_ne_zero
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33987,6 +34038,41 @@ example : coordinate ℚ Side.zero (sectionTop ℚ (dOne ℚ (sample ℚ, 0))).1
   norm_num [coeff_X, coeff_neg, coeff_mul_X] at e
 end
 end ProjectiveDeRhamContractionSmoke
+
+namespace ExteriorSubstitutionSmoke
+open CategoryTheory GLCExteriorAugmentation GLCKoszulExterior GLCExteriorSplit
+open GLCExteriorSubstitution.Torus GLCExteriorSubstitution.Regression
+noncomputable section
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+def weights : GLCTorusFrame.W 3 →+ GLCTorusFrame.W 2 where
+  toFun x j := if j = 0 then 2*x 0 + x 2 else -x 1 + x 2
+  map_zero' := by funext j; split <;> simp
+  map_add' x y := by funext j; by_cases h : j = 0 <;> simp [h] <;> ring
+example (x : Vectors ℚ 3) :
+    scalarFunctional ℚ 2 (lift ℚ weights x) =
+      (GLCTorusConormal.pull ℚ 3 weights) (scalarFunctional ℚ 3 x) :=
+  lift_functional ℚ weights x
+example (x : T ℚ 3 3) : actualTorMap ℚ weights 3 x = 0 :=
+  actualTorMap_high ℚ weights 3 (by decide) x
+example : image ℚ 0 1 = (-2 : ℚ) • top ℚ := image01 ℚ
+example : image ℚ 0 2 = (2 : ℚ) • top ℚ := image02 ℚ
+example : image ℚ 1 2 = top ℚ ∧ top ℚ ≠ 0 := ⟨image12 ℚ,top_ne_zero ℚ⟩
+example : image ℚ 0 1 ≠ image ℚ 0 2 := by
+  rw [image01,image02]
+  intro e
+  have h : ((-2 : ℚ) - 2) • top ℚ = 0 := by rw [sub_smul,e,sub_self]
+  rcases smul_eq_zero.mp h with h|h
+  · norm_num at h
+  · exact top_ne_zero ℚ h
+local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+example : image (ZMod 2) 0 1 = 0 ∧ image (ZMod 2) 0 2 = 0 := by
+  rw [image01,image02]
+  have h : (2 : ZMod 2) = 0 := rfl
+  simp [h]
+example : image (ZMod 2) 1 2 ≠ 0 := by rw [image12]; exact top_ne_zero _
+end
+end ExteriorSubstitutionSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35029,6 +35115,56 @@ expected = {
     "GLC1.ProjectiveLine.DeRham.Contraction.homComponent",
     "GLC1.ProjectiveLine.DeRham.Contraction.deformation",
     "GLC1.ProjectiveLine.DeRham.Contraction.homotopyEquiv",
+    "GLCExteriorSubstitution.generators",
+    "GLCExteriorSubstitution.exteriorMap",
+    "GLCExteriorSubstitution.exteriorMap_ι",
+    "GLCExteriorSubstitution.exteriorMap_scalar",
+    "GLCExteriorSubstitution.exteriorMap_smul",
+    "GLCExteriorSubstitution.exteriorMap_grade",
+    "GLCExteriorSubstitution.exteriorMap_D",
+    "GLCExteriorSubstitution.gradeMapSemi",
+    "GLCExteriorSubstitution.gradeMapSemi_apply",
+    "GLCExteriorSubstitution.gradeMapSemi_diff",
+    "GLCExteriorSubstitution.chainMap",
+    "GLCExteriorSubstitution.quotientMap",
+    "GLCExteriorSubstitution.quotientMap_mk",
+    "GLCExteriorSubstitution.augmentation_comm",
+    "GLCExteriorSubstitution.degreeZeroAug_comm",
+    "GLCExteriorSubstitution.columns_exist",
+    "GLCExteriorSubstitution.columns",
+    "GLCExteriorSubstitution.columns_spec",
+    "GLCExteriorSubstitution.columnMap",
+    "GLCExteriorSubstitution.columnMap_basis",
+    "GLCExteriorSubstitution.columnMap_functional",
+    "GLCExteriorSubstitution.chosenColumnMap",
+    "GLCExteriorSubstitution.chosenColumnMap_functional",
+    "GLCExteriorSubstitution.reducedGrade",
+    "GLCExteriorSubstitution.reducedGrade_one",
+    "GLCExteriorSubstitution.residueComplex",
+    "GLCExteriorSubstitution.reducedChain",
+    "GLCExteriorSubstitution.Torus.lift",
+    "GLCExteriorSubstitution.Torus.lift_functional",
+    "GLCExteriorSubstitution.Torus.gradeLift",
+    "GLCExteriorSubstitution.Torus.resolutionMap",
+    "GLCExteriorSubstitution.Torus.reductionMap",
+    "GLCExteriorSubstitution.Torus.actualTorMap",
+    "GLCExteriorSubstitution.Torus.actualTorMap_read",
+    "GLCExteriorSubstitution.Torus.actualTorMap_reduction",
+    "GLCExteriorSubstitution.Torus.firstProjection",
+    "GLCExteriorSubstitution.Torus.projection_functional",
+    "GLCExteriorSubstitution.Torus.actualTorMap_high",
+    "GLCExteriorSubstitution.Regression.e",
+    "GLCExteriorSubstitution.Regression.a",
+    "GLCExteriorSubstitution.Regression.b",
+    "GLCExteriorSubstitution.Regression.cols",
+    "GLCExteriorSubstitution.Regression.matrix",
+    "GLCExteriorSubstitution.Regression.top",
+    "GLCExteriorSubstitution.Regression.image",
+    "GLCExteriorSubstitution.Regression.matrix_basis",
+    "GLCExteriorSubstitution.Regression.image01",
+    "GLCExteriorSubstitution.Regression.image02",
+    "GLCExteriorSubstitution.Regression.image12",
+    "GLCExteriorSubstitution.Regression.top_ne_zero",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
