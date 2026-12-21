@@ -249,6 +249,7 @@ import GLCTorusTwoResolution
 import GLCTorusTwoDeterminant
 import GLCTorusRegularCoordinates
 import GLCRegularQuotientResolution
+import GLCKoszulIteration
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20528,6 +20529,51 @@ set_option warningAsError true
 #print axioms GLCRegularQuotientResolution.torPositiveTerms
 #print axioms GLCRegularQuotientResolution.torus_residue_nonregular
 #print axioms GLCRegularQuotientResolution.polynomial_quotient_tor_higher
+#print axioms GLCKoszulIteration.listQuot
+#print axioms GLCKoszulIteration.transport
+#print axioms GLCKoszulIteration.nilIso
+#print axioms GLCKoszulIteration.consIso
+#print axioms GLCKoszulIteration.iterate
+#print axioms GLCKoszulIteration.iterate_nil
+#print axioms GLCKoszulIteration.iterate_cons
+#print axioms GLCKoszulIteration.iterate_length
+#print axioms GLCKoszulIteration.iterate_reduced
+#print axioms GLCKoszulIteration.actualTorTerms
+#print axioms GLCKoszulIteration.actualTor_high
+#print axioms GLCKoszulIteration.copies
+#print axioms GLCKoszulIteration.combineCopies
+#print axioms GLCKoszulIteration.binomialStep
+#print axioms GLCKoszulIteration.iterateBinomial
+#print axioms GLCKoszulIteration.ringResolution
+#print axioms GLCKoszulIteration.ringResolution_length
+#print axioms GLCKoszulIteration.ringResolution_reduced
+#print axioms GLCKoszulIteration.ringResolutionBinomial
+#print axioms GLCKoszulIteration.torBinomial
+#print axioms GLCKoszulIteration.coords
+#print axioms GLCKoszulIteration.coords_length
+#print axioms GLCKoszulIteration.coords_regular
+#print axioms GLCKoszulIteration.coords_span
+#print axioms GLCKoszulIteration.torusResidue
+#print axioms GLCKoszulIteration.quotientIso
+#print axioms GLCKoszulIteration.residue_killed
+#print axioms GLCKoszulIteration.torusResolution
+#print axioms GLCKoszulIteration.torusResolution_freeTerms
+#print axioms GLCKoszulIteration.torusResolution_length
+#print axioms GLCKoszulIteration.torusResolution_reduced
+#print axioms GLCKoszulIteration.torusTor
+#print axioms GLCKoszulIteration.torusTor_high
+#print axioms GLCKoszulIteration.torusTop
+#print axioms GLCKoszulIteration.residue_one_nonzero
+#print axioms GLCKoszulIteration.residueFieldEquiv
+#print axioms GLCKoszulIteration.residueFieldEquiv_mk
+#print axioms GLCKoszulIteration.topClass
+#print axioms GLCKoszulIteration.topClass_read
+#print axioms GLCKoszulIteration.topClass_nonzero
+#print axioms GLCKoszulIteration.rank_three_top_nonzero
+#print axioms GLCKoszulIteration.rank_three_high
+#print axioms GLCKoszulIteration.rank_three_middle_one
+#print axioms GLCKoszulIteration.rank_three_middle_two
+#print axioms GLCKoszulIteration.rank_zero_high
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33271,6 +33317,24 @@ example :
   polynomial_quotient_tor_higher 0
 end
 end RegularConeSmoke
+
+namespace KoszulIterationSmoke
+open CategoryTheory CategoryTheory.Limits GLCKoszulIteration
+noncomputable section
+example :
+    Nonempty (((Tor (ModuleCat.{0} (GLCTorusFrame.R ℚ 3)) 1).obj (torusResidue ℚ 3)).obj (torusResidue ℚ 3) ≅
+      copies (torusResidue ℚ 3) 3) ∧
+    Nonempty (((Tor (ModuleCat.{0} (GLCTorusFrame.R ℚ 3)) 2).obj (torusResidue ℚ 3)).obj (torusResidue ℚ 3) ≅
+      copies (torusResidue ℚ 3) 3) :=
+  ⟨⟨rank_three_middle_one⟩,⟨rank_three_middle_two⟩⟩
+example : topClass ℚ 3 ≠ 0 ∧
+    IsZero (((Tor (ModuleCat.{0} (GLCTorusFrame.R ℚ 3)) 4).obj (torusResidue ℚ 3)).obj (torusResidue ℚ 3)) :=
+  ⟨rank_three_top_nonzero,rank_three_high⟩
+example :
+    IsZero (((Tor (ModuleCat.{0} (GLCTorusFrame.R ℚ 0)) 1).obj (torusResidue ℚ 0)).obj (torusResidue ℚ 0)) :=
+  rank_zero_high
+end
+end KoszulIterationSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33860,6 +33924,51 @@ expected = {
     "GLCRegularQuotientResolution.torPositiveTerms",
     "GLCRegularQuotientResolution.torus_residue_nonregular",
     "GLCRegularQuotientResolution.polynomial_quotient_tor_higher",
+    "GLCKoszulIteration.listQuot",
+    "GLCKoszulIteration.transport",
+    "GLCKoszulIteration.nilIso",
+    "GLCKoszulIteration.consIso",
+    "GLCKoszulIteration.iterate",
+    "GLCKoszulIteration.iterate_nil",
+    "GLCKoszulIteration.iterate_cons",
+    "GLCKoszulIteration.iterate_length",
+    "GLCKoszulIteration.iterate_reduced",
+    "GLCKoszulIteration.actualTorTerms",
+    "GLCKoszulIteration.actualTor_high",
+    "GLCKoszulIteration.copies",
+    "GLCKoszulIteration.combineCopies",
+    "GLCKoszulIteration.binomialStep",
+    "GLCKoszulIteration.iterateBinomial",
+    "GLCKoszulIteration.ringResolution",
+    "GLCKoszulIteration.ringResolution_length",
+    "GLCKoszulIteration.ringResolution_reduced",
+    "GLCKoszulIteration.ringResolutionBinomial",
+    "GLCKoszulIteration.torBinomial",
+    "GLCKoszulIteration.coords",
+    "GLCKoszulIteration.coords_length",
+    "GLCKoszulIteration.coords_regular",
+    "GLCKoszulIteration.coords_span",
+    "GLCKoszulIteration.torusResidue",
+    "GLCKoszulIteration.quotientIso",
+    "GLCKoszulIteration.residue_killed",
+    "GLCKoszulIteration.torusResolution",
+    "GLCKoszulIteration.torusResolution_freeTerms",
+    "GLCKoszulIteration.torusResolution_length",
+    "GLCKoszulIteration.torusResolution_reduced",
+    "GLCKoszulIteration.torusTor",
+    "GLCKoszulIteration.torusTor_high",
+    "GLCKoszulIteration.torusTop",
+    "GLCKoszulIteration.residue_one_nonzero",
+    "GLCKoszulIteration.residueFieldEquiv",
+    "GLCKoszulIteration.residueFieldEquiv_mk",
+    "GLCKoszulIteration.topClass",
+    "GLCKoszulIteration.topClass_read",
+    "GLCKoszulIteration.topClass_nonzero",
+    "GLCKoszulIteration.rank_three_top_nonzero",
+    "GLCKoszulIteration.rank_three_high",
+    "GLCKoszulIteration.rank_three_middle_one",
+    "GLCKoszulIteration.rank_three_middle_two",
+    "GLCKoszulIteration.rank_zero_high",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
