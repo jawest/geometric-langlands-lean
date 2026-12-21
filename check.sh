@@ -247,6 +247,7 @@ import GLCTorusConormal
 import GLCIdealChange
 import GLCTorusTwoResolution
 import GLCTorusTwoDeterminant
+import GLCTorusRegularCoordinates
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20430,6 +20431,65 @@ set_option warningAsError true
 #print axioms GLCTorusTwoDeterminant.Columns.d
 #print axioms GLCTorusTwoDeterminant.Columns.first
 #print axioms GLCTorusTwoDeterminant.Columns.second
+#print axioms GLCTorusRegularCoordinates.coord
+#print axioms GLCTorusRegularCoordinates.coordIdeal
+#print axioms GLCTorusRegularCoordinates.coord_mem
+#print axioms GLCTorusRegularCoordinates.coord_ne_zero
+#print axioms GLCTorusRegularCoordinates.congrWeights
+#print axioms GLCTorusRegularCoordinates.erase
+#print axioms GLCTorusRegularCoordinates.erase_axis_in
+#print axioms GLCTorusRegularCoordinates.erase_axis_out
+#print axioms GLCTorusRegularCoordinates.erase_idempotent
+#print axioms GLCTorusRegularCoordinates.weight_split
+#print axioms GLCTorusRegularCoordinates.specialize
+#print axioms GLCTorusRegularCoordinates.specialize_χ
+#print axioms GLCTorusRegularCoordinates.erase_union
+#print axioms GLCTorusRegularCoordinates.specialize_union
+#print axioms GLCTorusRegularCoordinates.specialize_coord_in
+#print axioms GLCTorusRegularCoordinates.specialize_coord_out
+#print axioms GLCTorusRegularCoordinates.deleted_weight
+#print axioms GLCTorusRegularCoordinates.specialize_diff
+#print axioms GLCTorusRegularCoordinates.specialize_kernel
+#print axioms GLCTorusRegularCoordinates.specialize_idempotent
+#print axioms GLCTorusRegularCoordinates.fresh_regular
+#print axioms GLCTorusRegularCoordinates.coord_membership
+#print axioms GLCTorusRegularCoordinates.coordIdeal_proper
+#print axioms GLCTorusRegularCoordinates.coordIdeal_empty
+#print axioms GLCTorusRegularCoordinates.erase_empty
+#print axioms GLCTorusRegularCoordinates.erase_full
+#print axioms GLCTorusRegularCoordinates.specialize_full
+#print axioms GLCTorusRegularCoordinates.coordIdeal_full
+#print axioms GLCTorusRegularCoordinates.coordIdeal_mono
+#print axioms GLCTorusRegularCoordinates.coordIdeal_insert
+#print axioms GLCTorusRegularCoordinates.Remaining
+#print axioms GLCTorusRegularCoordinates.RemainingWeights
+#print axioms GLCTorusRegularCoordinates.RemainingRing
+#print axioms GLCTorusRegularCoordinates.restrictWeight
+#print axioms GLCTorusRegularCoordinates.extendWeight
+#print axioms GLCTorusRegularCoordinates.restrict_extend
+#print axioms GLCTorusRegularCoordinates.extend_restrict
+#print axioms GLCTorusRegularCoordinates.project
+#print axioms GLCTorusRegularCoordinates.sectionMap
+#print axioms GLCTorusRegularCoordinates.project_section
+#print axioms GLCTorusRegularCoordinates.section_project
+#print axioms GLCTorusRegularCoordinates.project_surjective
+#print axioms GLCTorusRegularCoordinates.section_injective
+#print axioms GLCTorusRegularCoordinates.project_kernel
+#print axioms GLCTorusRegularCoordinates.quotientRemaining
+#print axioms GLCTorusRegularCoordinates.quotient_domain
+#print axioms GLCTorusRegularCoordinates.quotientRemaining_mk
+#print axioms GLCTorusRegularCoordinates.quotient_mul_injective
+#print axioms GLCTorusRegularCoordinates.quotient_coord_zero_iff
+#print axioms GLCTorusRegularCoordinates.repeated_not_regular
+#print axioms GLCTorusRegularCoordinates.fresh_iff
+#print axioms GLCTorusRegularCoordinates.ofList_coords
+#print axioms GLCTorusRegularCoordinates.coord_smul_top
+#print axioms GLCTorusRegularCoordinates.no_repeat_take
+#print axioms GLCTorusRegularCoordinates.coordinate_sequence_regular
+#print axioms GLCTorusRegularCoordinates.coordinate_sequence_iff
+#print axioms GLCTorusRegularCoordinates.rank_three_regular
+#print axioms GLCTorusRegularCoordinates.repeated_rank_three
+#print axioms GLCTorusRegularCoordinates.rank_three_projection
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33137,6 +33197,24 @@ example :
   square_degree_difference
 end
 end TorusDetSmoke
+
+namespace TorusRegularSmoke
+open GLCTorusFrame GLCTorusConormal GLCTorusRegularCoordinates RingTheory.Sequence
+noncomputable section
+example :
+    IsRegular (R ℚ 3) (([2,0,1] : List (Fin 3)).map (coord ℚ 3)) ∧
+    ¬ IsRegular (R ℚ 3) (([0,2,0] : List (Fin 3)).map (coord ℚ 3)) :=
+  ⟨rank_three_regular, repeated_rank_three⟩
+example :
+    Ideal.Quotient.mk (coordIdeal ℚ 3 {0,2}) (coord ℚ 3 0) = 0 ∧
+    Ideal.Quotient.mk (coordIdeal ℚ 3 {0,2}) (coord ℚ 3 2) = 0 ∧
+    Ideal.Quotient.mk (coordIdeal ℚ 3 {0,2}) (coord ℚ 3 1) ≠ 0 ∧
+    IsSMulRegular (R ℚ 3 ⧸ coordIdeal ℚ 3 {0,2}) (coord ℚ 3 1) :=
+  rank_three_projection
+example : coordIdeal ℚ 0 ∅ = ⊥ ∧ coordIdeal ℚ 3 Finset.univ = ideal ℚ 3 :=
+  ⟨coordIdeal_empty ℚ 0, coordIdeal_full ℚ 3⟩
+end
+end TorusRegularSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33630,6 +33708,65 @@ expected = {
     "GLCTorusTwoDeterminant.Columns.d",
     "GLCTorusTwoDeterminant.Columns.first",
     "GLCTorusTwoDeterminant.Columns.second",
+    "GLCTorusRegularCoordinates.coord",
+    "GLCTorusRegularCoordinates.coordIdeal",
+    "GLCTorusRegularCoordinates.coord_mem",
+    "GLCTorusRegularCoordinates.coord_ne_zero",
+    "GLCTorusRegularCoordinates.congrWeights",
+    "GLCTorusRegularCoordinates.erase",
+    "GLCTorusRegularCoordinates.erase_axis_in",
+    "GLCTorusRegularCoordinates.erase_axis_out",
+    "GLCTorusRegularCoordinates.erase_idempotent",
+    "GLCTorusRegularCoordinates.weight_split",
+    "GLCTorusRegularCoordinates.specialize",
+    "GLCTorusRegularCoordinates.specialize_χ",
+    "GLCTorusRegularCoordinates.erase_union",
+    "GLCTorusRegularCoordinates.specialize_union",
+    "GLCTorusRegularCoordinates.specialize_coord_in",
+    "GLCTorusRegularCoordinates.specialize_coord_out",
+    "GLCTorusRegularCoordinates.deleted_weight",
+    "GLCTorusRegularCoordinates.specialize_diff",
+    "GLCTorusRegularCoordinates.specialize_kernel",
+    "GLCTorusRegularCoordinates.specialize_idempotent",
+    "GLCTorusRegularCoordinates.fresh_regular",
+    "GLCTorusRegularCoordinates.coord_membership",
+    "GLCTorusRegularCoordinates.coordIdeal_proper",
+    "GLCTorusRegularCoordinates.coordIdeal_empty",
+    "GLCTorusRegularCoordinates.erase_empty",
+    "GLCTorusRegularCoordinates.erase_full",
+    "GLCTorusRegularCoordinates.specialize_full",
+    "GLCTorusRegularCoordinates.coordIdeal_full",
+    "GLCTorusRegularCoordinates.coordIdeal_mono",
+    "GLCTorusRegularCoordinates.coordIdeal_insert",
+    "GLCTorusRegularCoordinates.Remaining",
+    "GLCTorusRegularCoordinates.RemainingWeights",
+    "GLCTorusRegularCoordinates.RemainingRing",
+    "GLCTorusRegularCoordinates.restrictWeight",
+    "GLCTorusRegularCoordinates.extendWeight",
+    "GLCTorusRegularCoordinates.restrict_extend",
+    "GLCTorusRegularCoordinates.extend_restrict",
+    "GLCTorusRegularCoordinates.project",
+    "GLCTorusRegularCoordinates.sectionMap",
+    "GLCTorusRegularCoordinates.project_section",
+    "GLCTorusRegularCoordinates.section_project",
+    "GLCTorusRegularCoordinates.project_surjective",
+    "GLCTorusRegularCoordinates.section_injective",
+    "GLCTorusRegularCoordinates.project_kernel",
+    "GLCTorusRegularCoordinates.quotientRemaining",
+    "GLCTorusRegularCoordinates.quotient_domain",
+    "GLCTorusRegularCoordinates.quotientRemaining_mk",
+    "GLCTorusRegularCoordinates.quotient_mul_injective",
+    "GLCTorusRegularCoordinates.quotient_coord_zero_iff",
+    "GLCTorusRegularCoordinates.repeated_not_regular",
+    "GLCTorusRegularCoordinates.fresh_iff",
+    "GLCTorusRegularCoordinates.ofList_coords",
+    "GLCTorusRegularCoordinates.coord_smul_top",
+    "GLCTorusRegularCoordinates.no_repeat_take",
+    "GLCTorusRegularCoordinates.coordinate_sequence_regular",
+    "GLCTorusRegularCoordinates.coordinate_sequence_iff",
+    "GLCTorusRegularCoordinates.rank_three_regular",
+    "GLCTorusRegularCoordinates.repeated_rank_three",
+    "GLCTorusRegularCoordinates.rank_three_projection",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
