@@ -253,6 +253,7 @@ import GLCKoszulIteration
 import GLCKoszulExterior
 import GLCExteriorSplit
 import GLCExteriorComplex
+import GLCExteriorReduction
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20735,6 +20736,37 @@ set_option warningAsError true
 #print axioms GLCExteriorComplex.torus_values_regular
 #print axioms GLCExteriorComplex.torusResolution
 #print axioms GLCExteriorComplex.torusResolution_complex
+#print axioms GLCExteriorReduction.wedge
+#print axioms GLCExteriorReduction.wedge_apply
+#print axioms GLCExteriorReduction.predDiff
+#print axioms GLCExteriorReduction.predDiff_zero
+#print axioms GLCExteriorReduction.predDiff_succ
+#print axioms GLCExteriorReduction.predDiff_add
+#print axioms GLCExteriorReduction.diff_wedge_zero
+#print axioms GLCExteriorReduction.diff_wedge_succ
+#print axioms GLCExteriorReduction.scalarTensor
+#print axioms GLCExteriorReduction.scalarTensor_tmul
+#print axioms GLCExteriorReduction.Ch
+#print axioms GLCExteriorReduction.out_zero
+#print axioms GLCExteriorReduction.zeroHomology
+#print axioms GLCExteriorReduction.zeroHomology_natural
+#print axioms GLCExteriorReduction.predDiff_tmul_zero
+#print axioms GLCExteriorReduction.diff_tmul_zero
+#print axioms GLCExteriorReduction.F
+#print axioms GLCExteriorReduction.reduced_diff
+#print axioms GLCExteriorReduction.torReduced
+#print axioms GLCExteriorReduction.torReduced_natural
+#print axioms GLCExteriorReduction.actualTorExterior
+#print axioms GLCExteriorReduction.actualTorExterior_natural
+#print axioms GLCExteriorReduction.killed_of_first_zero
+#print axioms GLCExteriorReduction.first_zero_iff
+#print axioms GLCExteriorReduction.all_zero_iff
+#print axioms GLCExteriorReduction.functional_mem_ideal
+#print axioms GLCExteriorReduction.functional_kills
+#print axioms GLCExteriorReduction.torusTorExterior
+#print axioms GLCExteriorReduction.torusTorZero
+#print axioms GLCExteriorReduction.actual_torus_reduced
+#print axioms GLCExteriorReduction.rational_unit_nonzero
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33556,6 +33588,32 @@ example (l : Module.Dual ℚ (Fin 2 → ℚ)) :
   ⟨coordinateSplitIso l⟩
 end
 end ExteriorComplexSmoke
+
+namespace ExteriorReductionSmoke
+open CategoryTheory CategoryTheory.MonoidalCategory GLCExteriorReduction GLCKoszulExterior
+open GLCExteriorComplex GLCExteriorSplit GLCKoszulIteration
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+example : (F (ModuleCat.of ℚ ℚ)).map ((complex (LinearMap.id : ℚ →ₗ[ℚ] ℚ)).d 1 0) ≠ 0 :=
+  rational_unit_nonzero
+example : Nonempty (((Tor (ModuleCat.{0} (A ℚ 3)) 2).obj (torusResidue ℚ 3)).obj (torusResidue ℚ 3) ≅
+    ModuleCat.of (A ℚ 3) (torusResidue ℚ 3 ⊗[A ℚ 3] grade (A ℚ 3) (Vectors ℚ 3) 2)) :=
+  ⟨torusTorExterior ℚ 3 2⟩
+example (i : ℕ) :
+    (F (torusResidue ℚ 2)).map ((GLCExteriorComplex.torusResolution ℚ 2).complex.d (i+1) i) = 0 :=
+  actual_torus_reduced ℚ 2 i
+example :
+    ((Tor (ModuleCat.{0} (A ℚ 2)) 1).map (-(𝟙 (torusResidue ℚ 2)))).app (torusResidue ℚ 2) ≫
+      (torusTorExterior ℚ 2 1).hom =
+    (torusTorExterior ℚ 2 1).hom ≫ ((-(𝟙 (torusResidue ℚ 2))) ▷ Obj (A ℚ 2) (Vectors ℚ 2) 1) := by
+  unfold torusTorExterior
+  exact actualTorExterior_natural (torusResidue ℚ 2) (scalarFunctional ℚ 2) (functional_kills ℚ 2)
+    (-(𝟙 (torusResidue ℚ 2))) (functional_kills ℚ 2)
+    (GLCExteriorComplex.torusResolution ℚ 2) (GLCExteriorComplex.torusResolution_complex ℚ 2) 1
+end
+end ExteriorReductionSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -34348,6 +34406,37 @@ expected = {
     "GLCExteriorComplex.torus_values_regular",
     "GLCExteriorComplex.torusResolution",
     "GLCExteriorComplex.torusResolution_complex",
+    "GLCExteriorReduction.wedge",
+    "GLCExteriorReduction.wedge_apply",
+    "GLCExteriorReduction.predDiff",
+    "GLCExteriorReduction.predDiff_zero",
+    "GLCExteriorReduction.predDiff_succ",
+    "GLCExteriorReduction.predDiff_add",
+    "GLCExteriorReduction.diff_wedge_zero",
+    "GLCExteriorReduction.diff_wedge_succ",
+    "GLCExteriorReduction.scalarTensor",
+    "GLCExteriorReduction.scalarTensor_tmul",
+    "GLCExteriorReduction.Ch",
+    "GLCExteriorReduction.out_zero",
+    "GLCExteriorReduction.zeroHomology",
+    "GLCExteriorReduction.zeroHomology_natural",
+    "GLCExteriorReduction.predDiff_tmul_zero",
+    "GLCExteriorReduction.diff_tmul_zero",
+    "GLCExteriorReduction.F",
+    "GLCExteriorReduction.reduced_diff",
+    "GLCExteriorReduction.torReduced",
+    "GLCExteriorReduction.torReduced_natural",
+    "GLCExteriorReduction.actualTorExterior",
+    "GLCExteriorReduction.actualTorExterior_natural",
+    "GLCExteriorReduction.killed_of_first_zero",
+    "GLCExteriorReduction.first_zero_iff",
+    "GLCExteriorReduction.all_zero_iff",
+    "GLCExteriorReduction.functional_mem_ideal",
+    "GLCExteriorReduction.functional_kills",
+    "GLCExteriorReduction.torusTorExterior",
+    "GLCExteriorReduction.torusTorZero",
+    "GLCExteriorReduction.actual_torus_reduced",
+    "GLCExteriorReduction.rational_unit_nonzero",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
