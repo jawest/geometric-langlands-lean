@@ -250,6 +250,7 @@ import GLCTorusTwoDeterminant
 import GLCTorusRegularCoordinates
 import GLCRegularQuotientResolution
 import GLCKoszulIteration
+import GLCKoszulExterior
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -20574,6 +20575,59 @@ set_option warningAsError true
 #print axioms GLCKoszulIteration.rank_three_middle_one
 #print axioms GLCKoszulIteration.rank_three_middle_two
 #print axioms GLCKoszulIteration.rank_zero_high
+#print axioms GLCKoszulExterior.E
+#print axioms GLCKoszulExterior.D
+#print axioms GLCKoszulExterior.D_insert
+#print axioms GLCKoszulExterior.D_square
+#print axioms GLCKoszulExterior.D_scalar
+#print axioms GLCKoszulExterior.wedge_grade
+#print axioms GLCKoszulExterior.D_grade
+#print axioms GLCKoszulExterior.extendMap
+#print axioms GLCKoszulExterior.extend_zero
+#print axioms GLCKoszulExterior.extend_succ
+#print axioms GLCKoszulExterior.extend_grade
+#print axioms GLCKoszulExterior.extend_chain
+#print axioms GLCKoszulExterior.iterateMap
+#print axioms GLCKoszulExterior.iterateMap_grade
+#print axioms GLCKoszulExterior.iterateMap_chain
+#print axioms GLCKoszulExterior.seed
+#print axioms GLCKoszulExterior.seed_grade
+#print axioms GLCKoszulExterior.seed_chain
+#print axioms GLCKoszulExterior.comparison
+#print axioms GLCKoszulExterior.comparison_grade
+#print axioms GLCKoszulExterior.comparison_chain
+#print axioms GLCKoszulExterior.D_leibniz
+#print axioms GLCKoszulExterior.topTwo
+#print axioms GLCKoszulExterior.topTwo_read
+#print axioms GLCKoszulExterior.topThree
+#print axioms GLCKoszulExterior.topThree_read
+#print axioms GLCKoszulExterior.D_pair
+#print axioms GLCKoszulExterior.topTwo_old_orientation
+#print axioms GLCKoszulExterior.topThree_boundary
+#print axioms GLCKoszulExterior.Pick
+#print axioms GLCKoszulExterior.Pick.nil
+#print axioms GLCKoszulExterior.Pick.skip
+#print axioms GLCKoszulExterior.Pick.take
+#print axioms GLCKoszulExterior.Pick.rec
+#print axioms GLCKoszulExterior.Pick.recOn
+#print axioms GLCKoszulExterior.Pick.casesOn
+#print axioms GLCKoszulExterior.skipTerm
+#print axioms GLCKoszulExterior.extend_skip
+#print axioms GLCKoszulExterior.extend_take
+#print axioms GLCKoszulExterior.pickWord
+#print axioms GLCKoszulExterior.pickTerm
+#print axioms GLCKoszulExterior.iterateMap_pick
+#print axioms GLCKoszulExterior.comparison_pick
+#print axioms GLCKoszulExterior.A
+#print axioms GLCKoszulExterior.Vectors
+#print axioms GLCKoszulExterior.axisVector
+#print axioms GLCKoszulExterior.scalarFunctional
+#print axioms GLCKoszulExterior.scalarFunctional_axis
+#print axioms GLCKoszulExterior.vectors
+#print axioms GLCKoszulExterior.vectors_values
+#print axioms GLCKoszulExterior.vectors_regular
+#print axioms GLCKoszulExterior.torusComparison
+#print axioms GLCKoszulExterior.torusComparison_chain
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -33335,6 +33389,26 @@ example :
   rank_zero_high
 end
 end KoszulIterationSmoke
+
+namespace KoszulExteriorSmoke
+open GLCKoszulExterior GLCTorusRegularCoordinates ExteriorAlgebra
+noncomputable section
+example : scalarFunctional ℚ 3 (axisVector ℚ 3 1) = coord ℚ 3 1 :=
+  scalarFunctional_axis ℚ 3 1
+example :
+    D (scalarFunctional ℚ 3) (ι (A ℚ 3) (axisVector ℚ 3 2) * ι (A ℚ 3) (axisVector ℚ 3 0)) =
+      coord ℚ 3 2 • ι (A ℚ 3) (axisVector ℚ 3 0) -
+      coord ℚ 3 0 • ι (A ℚ 3) (axisVector ℚ 3 2) := by
+  rw [D_pair, scalarFunctional_axis, scalarFunctional_axis]
+example (x : E (A ℚ 3) (Vectors ℚ 3)) :
+    D (scalarFunctional ℚ 3) (D (scalarFunctional ℚ 3) x) = 0 :=
+  D_square _ _
+example (u v w : ℚ) :
+    pickWord (R:=ℚ) (Pick.take (v:=u) (Pick.skip (v:=v) (Pick.take (v:=w) (Pick.nil 2)))) 1 =
+      ι ℚ w * (ι ℚ u) := by
+  simp [pickWord]
+end
+end KoszulExteriorSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -33969,6 +34043,59 @@ expected = {
     "GLCKoszulIteration.rank_three_middle_one",
     "GLCKoszulIteration.rank_three_middle_two",
     "GLCKoszulIteration.rank_zero_high",
+    "GLCKoszulExterior.E",
+    "GLCKoszulExterior.D",
+    "GLCKoszulExterior.D_insert",
+    "GLCKoszulExterior.D_square",
+    "GLCKoszulExterior.D_scalar",
+    "GLCKoszulExterior.wedge_grade",
+    "GLCKoszulExterior.D_grade",
+    "GLCKoszulExterior.extendMap",
+    "GLCKoszulExterior.extend_zero",
+    "GLCKoszulExterior.extend_succ",
+    "GLCKoszulExterior.extend_grade",
+    "GLCKoszulExterior.extend_chain",
+    "GLCKoszulExterior.iterateMap",
+    "GLCKoszulExterior.iterateMap_grade",
+    "GLCKoszulExterior.iterateMap_chain",
+    "GLCKoszulExterior.seed",
+    "GLCKoszulExterior.seed_grade",
+    "GLCKoszulExterior.seed_chain",
+    "GLCKoszulExterior.comparison",
+    "GLCKoszulExterior.comparison_grade",
+    "GLCKoszulExterior.comparison_chain",
+    "GLCKoszulExterior.D_leibniz",
+    "GLCKoszulExterior.topTwo",
+    "GLCKoszulExterior.topTwo_read",
+    "GLCKoszulExterior.topThree",
+    "GLCKoszulExterior.topThree_read",
+    "GLCKoszulExterior.D_pair",
+    "GLCKoszulExterior.topTwo_old_orientation",
+    "GLCKoszulExterior.topThree_boundary",
+    "GLCKoszulExterior.Pick",
+    "GLCKoszulExterior.Pick.nil",
+    "GLCKoszulExterior.Pick.skip",
+    "GLCKoszulExterior.Pick.take",
+    "GLCKoszulExterior.Pick.rec",
+    "GLCKoszulExterior.Pick.recOn",
+    "GLCKoszulExterior.Pick.casesOn",
+    "GLCKoszulExterior.skipTerm",
+    "GLCKoszulExterior.extend_skip",
+    "GLCKoszulExterior.extend_take",
+    "GLCKoszulExterior.pickWord",
+    "GLCKoszulExterior.pickTerm",
+    "GLCKoszulExterior.iterateMap_pick",
+    "GLCKoszulExterior.comparison_pick",
+    "GLCKoszulExterior.A",
+    "GLCKoszulExterior.Vectors",
+    "GLCKoszulExterior.axisVector",
+    "GLCKoszulExterior.scalarFunctional",
+    "GLCKoszulExterior.scalarFunctional_axis",
+    "GLCKoszulExterior.vectors",
+    "GLCKoszulExterior.vectors_values",
+    "GLCKoszulExterior.vectors_regular",
+    "GLCKoszulExterior.torusComparison",
+    "GLCKoszulExterior.torusComparison_chain",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
