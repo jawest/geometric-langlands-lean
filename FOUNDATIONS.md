@@ -6107,3 +6107,15 @@ there is no preceding tail summand. Rational regressions check the
 odd-column sign and nonvanishing of the unit and of its induced map on
 a nonzero cohomology class. This is not yet an identification with a
 derived limit or a proof of coherent derived descent.
+
+### First-quadrant coordinates and the column-zero edge
+
+`GLCFirstQuadrantCoordinates.lean` gives projections to every
+finite-diagonal summand of the actual signed Mathlib total, with their
+sum recovering the identity. It computes the interior and bottom
+differential coordinates, and identifies the left projection as a
+chain map. The induced cohomology map factors through the actual
+kernel of the first horizontal map on vertical cohomology. A rational
+test combines two nonzero incoming terms and detects their relative
+sign. This is the edge map and kernel factorization, not yet the
+isomorphism deduced from exactness in positive columns.

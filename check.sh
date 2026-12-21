@@ -267,6 +267,7 @@ import GLCFaithfullyFlatComplex
 import GLCAmitsurAllDegrees
 import GLCAmitsurTotal
 import GLCAmitsurAugmentation
+import GLCFirstQuadrantCoordinates
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21269,6 +21270,23 @@ set_option warningAsError true
 #print axioms GLCAmitsurAugmentation.injectiveClass
 #print axioms GLCAmitsurAugmentation.surjectiveClass
 #print axioms GLCAmitsurAugmentation.augmentation_quasiIso
+#print axioms GLCFirstQuadrantCoordinates.project
+#print axioms GLCFirstQuadrantCoordinates.ι_project
+#print axioms GLCFirstQuadrantCoordinates.ι_project_other
+#print axioms GLCFirstQuadrantCoordinates.coord_degree
+#print axioms GLCFirstQuadrantCoordinates.coordinate
+#print axioms GLCFirstQuadrantCoordinates.summandIn
+#print axioms GLCFirstQuadrantCoordinates.sum_coordinates
+#print axioms GLCFirstQuadrantCoordinates.differential_from
+#print axioms GLCFirstQuadrantCoordinates.edge
+#print axioms GLCFirstQuadrantCoordinates.differential_to_interior
+#print axioms GLCFirstQuadrantCoordinates.differential_to_bottom
+#print axioms GLCFirstQuadrantCoordinates.edge_class_closed
+#print axioms GLCFirstQuadrantCoordinates.homology_edge_comp
+#print axioms GLCFirstQuadrantCoordinates.edgeToKernel
+#print axioms GLCFirstQuadrantCoordinates.edgeToKernel_read
+#print axioms GLCFirstQuadrantCoordinates.verticalHomologyRow
+#print axioms GLCFirstQuadrantCoordinates.verticalHomologyRow_d
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34569,6 +34587,72 @@ example : HomologicalComplex.homologyMap (augmentation ℚ ℚ flatC) 0
 
 end
 end AmitsurAugmentationSmoke
+
+namespace FirstQuadrantCoordinatesSmoke
+
+open CategoryTheory TensorProduct GLCFirstQuadrantCoordinates GLCAmitsurAllDegrees
+open scoped TensorProduct BigOperators
+noncomputable section
+set_option maxHeartbeats 1000000
+set_option autoImplicit false
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+local notation "Q" => ModuleCat.of ℚ ℚ
+local notation "up" => ComplexShape.up ℕ
+
+def stepD (n : ℕ) : Q ⟶ Q := if n=0 then 𝟙 Q + 𝟙 Q else 0
+def stepC : CochainComplex (ModuleCat ℚ) ℕ :=
+  CochainComplex.of (fun _ => Q) stepD (by intro n; simp [stepD])
+theorem stepC_d0 : stepC.d 0 1 = 𝟙 Q + 𝟙 Q :=
+  (CochainComplex.of_d _ _ _ 0).trans (by simp [stepD])
+
+local notation "K" => GLCAmitsurTotal.bicomplex ℚ ℚ stepC
+local notation "T" => GLCAmitsurTotal.total ℚ ℚ stepC
+
+example : (edge (K)).f 0 = project (K) 0 0 0 rfl := rfl
+
+theorem interior01 :
+    (T).d 1 2 ≫ project (K) 1 1 2 rfl =
+      project (K) 0 1 1 rfl ≫ ((K).d 0 1).f 1 -
+        project (K) 1 0 1 rfl ≫ ((K).X 1).d 0 1 := by
+  simpa only [Nat.zero_add, pow_one, Units.neg_smul, one_smul, sub_eq_add_neg] using
+    differential_to_interior (K) 0 0 1 rfl
+
+theorem horizontalRead :
+    (K).ιTotal up 0 1 1 rfl ≫ (T).d 1 2 ≫ project (K) 1 1 2 rfl =
+      ((K).d 0 1).f 1 := by
+  rw [interior01, sub_eq_add_neg, Preadditive.comp_add, Preadditive.comp_neg,
+    ι_project_assoc, ι_project_other_assoc _ _ _ _ _ _ _ _ (by decide), Limits.zero_comp,
+    neg_zero, add_zero]
+
+theorem verticalRead :
+    (K).ιTotal up 1 0 1 rfl ≫ (T).d 1 2 ≫ project (K) 1 1 2 rfl =
+      -((K).X 1).d 0 1 := by
+  rw [interior01, sub_eq_add_neg, Preadditive.comp_add, Preadditive.comp_neg,
+    ι_project_other_assoc _ _ _ _ _ _ _ _ (by decide), Limits.zero_comp,
+    ι_project_assoc, zero_add]
+
+/-- Both genuine incoming terms contribute: one minus two is minus one. -/
+example :
+    (TensorProduct.lid ℚ ℚ)
+      (project (K) 1 1 2 rfl ((T).d 1 2
+        ((K).ιTotal up 0 1 1 rfl (1 : ℚ) +
+          (K).ιTotal up 1 0 1 rfl ((1 : ℚ) ⊗ₜ[ℚ] (1 : ℚ))))) = -1 := by
+  rw [map_add, map_add, map_add]
+  have h₁ := CategoryTheory.congr_fun horizontalRead (1 : ℚ)
+  have h₂ := CategoryTheory.congr_fun verticalRead ((1 : ℚ) ⊗ₜ[ℚ] (1 : ℚ))
+  simp only [ModuleCat.comp_apply] at h₁ h₂
+  rw [h₁, h₂, GLCAmitsurTotal.horizontal, GLCAmitsurTotal.vertical]
+  change (TensorProduct.lid ℚ ℚ) (δ ℚ ℚ (stepC.X 1) 0 (1 : ℚ)) +
+    (TensorProduct.lid ℚ ℚ) (-termMap ℚ ℚ (stepC.d 0 1) 1 ((1 : ℚ) ⊗ₜ[ℚ] (1 : ℚ))) = -1
+  rw [stepC_d0, termMap_succ, termMap_zero]
+  change (TensorProduct.lid ℚ ℚ) ((1 : ℚ) ⊗ₜ[ℚ] (1 : ℚ)) +
+    (TensorProduct.lid ℚ ℚ) (-((1 : ℚ) ⊗ₜ[ℚ] (1+1 : ℚ))) = -1
+  norm_num
+
+example : (∑ i : Fin 3, coordinate (K) 2 i ≫ summandIn (K) 2 i) =
+    𝟙 ((T).X 2) := sum_coordinates (K) 2
+end
+end FirstQuadrantCoordinatesSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35881,6 +35965,23 @@ expected = {
     "GLCAmitsurAugmentation.injectiveClass",
     "GLCAmitsurAugmentation.surjectiveClass",
     "GLCAmitsurAugmentation.augmentation_quasiIso",
+    "GLCFirstQuadrantCoordinates.project",
+    "GLCFirstQuadrantCoordinates.ι_project",
+    "GLCFirstQuadrantCoordinates.ι_project_other",
+    "GLCFirstQuadrantCoordinates.coord_degree",
+    "GLCFirstQuadrantCoordinates.coordinate",
+    "GLCFirstQuadrantCoordinates.summandIn",
+    "GLCFirstQuadrantCoordinates.sum_coordinates",
+    "GLCFirstQuadrantCoordinates.differential_from",
+    "GLCFirstQuadrantCoordinates.edge",
+    "GLCFirstQuadrantCoordinates.differential_to_interior",
+    "GLCFirstQuadrantCoordinates.differential_to_bottom",
+    "GLCFirstQuadrantCoordinates.edge_class_closed",
+    "GLCFirstQuadrantCoordinates.homology_edge_comp",
+    "GLCFirstQuadrantCoordinates.edgeToKernel",
+    "GLCFirstQuadrantCoordinates.edgeToKernel_read",
+    "GLCFirstQuadrantCoordinates.verticalHomologyRow",
+    "GLCFirstQuadrantCoordinates.verticalHomologyRow_d",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
