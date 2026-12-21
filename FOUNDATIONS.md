@@ -6033,3 +6033,23 @@ This concerns the transported complex of abelian sheaves; a chain
 identification with the independently constructed standard-Proj ordinary
 differential, a k-linear derived comparison, and a derived LocSys
 interpretation remain separate.
+
+
+`GLCFaithfullyFlatComplex` is the first derived affine descent bridge: take
+the actual scalar extension underlying the existing ordinary Amitsur coaction
+and prove exactness for flat scalar extension. Preservation of the kernel
+and cokernel is proved using exact sequences and their mono/epi conditions,
+giving Mathlib's PreservesHomology and preservation of quasi-isomorphisms
+for unbounded integer-indexed cochain complexes. Faithfully flat extension
+also reflects exactness, isomorphisms and quasi-isomorphisms. The induced
+actual functor on the ordinary derived localization is conservative on
+every arrow, not just strict chain maps; use the essential surjectivity
+of the localization on arrow categories and the homotopy quotient to
+represent arbitrary arrows up to isomorphism. A natural isomorphism on
+tensor generators compares the Amitsur extension with pinned Mathlib's
+ModuleCat.extendScalars; it induces an isomorphism of their derived
+functors. The integer doubling map is not invertible, becomes invertible
+after extension to the rationals, and becomes zero mod two; faithful
+flatness cannot be silently omitted. The full signed Amitsur totalization
+comparison and homotopy-coherent effectivity are further milestones, not
+consequences asserted here.

@@ -263,6 +263,7 @@ import GLCExteriorSubstitution
 import GLCSemilinearHomotopy
 import GLCExteriorTensorProduct
 import GLCProjectiveRGammaHomeomorph
+import GLCFaithfullyFlatComplex
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21124,6 +21125,41 @@ set_option warningAsError true
 #print axioms GLC1.ProjectiveLine.CechHomeomorph.proj_trace
 #print axioms GLC1.ProjectiveLine.CechHomeomorph.proj_log_ne
 #print axioms GLC1.ProjectiveLine.CechHomeomorph.proj_hasRGamma
+#print axioms GLCFaithfullyFlatComplex.forgetCoaction
+#print axioms GLCFaithfullyFlatComplex.extend
+#print axioms GLCFaithfullyFlatComplex.extend_map
+#print axioms GLCFaithfullyFlatComplex.extend_additive
+#print axioms GLCFaithfullyFlatComplex.exact_map
+#print axioms GLCFaithfullyFlatComplex.mono_map
+#print axioms GLCFaithfullyFlatComplex.epi_map
+#print axioms GLCFaithfullyFlatComplex.preserves_kernel
+#print axioms GLCFaithfullyFlatComplex.preserves_cokernel
+#print axioms GLCFaithfullyFlatComplex.extend_homology
+#print axioms GLCFaithfullyFlatComplex.chainExtend
+#print axioms GLCFaithfullyFlatComplex.preserves_quasi
+#print axioms GLCFaithfullyFlatComplex.derivedExtend
+#print axioms GLCFaithfullyFlatComplex.localizationSquare
+#print axioms GLCFaithfullyFlatComplex.reflects_exact
+#print axioms GLCFaithfullyFlatComplex.extend_reflects_iso
+#print axioms GLCFaithfullyFlatComplex.reflects_quasi
+#print axioms GLCFaithfullyFlatComplex.derived_reflects_Q
+#print axioms GLCFaithfullyFlatComplex.arrow_of_chain
+#print axioms GLCFaithfullyFlatComplex.derived_reflects_iso
+#print axioms GLCFaithfullyFlatComplex.scalarFactor
+#print axioms GLCFaithfullyFlatComplex.compareAt
+#print axioms GLCFaithfullyFlatComplex.compare_tmul
+#print axioms GLCFaithfullyFlatComplex.standardCompare
+#print axioms GLCFaithfullyFlatComplex.standardExtension
+#print axioms GLCFaithfullyFlatComplex.standard_additive
+#print axioms GLCFaithfullyFlatComplex.standard_homology
+#print axioms GLCFaithfullyFlatComplex.standardDerived
+#print axioms GLCFaithfullyFlatComplex.derivedComparison
+#print axioms GLCFaithfullyFlatComplex.standard_conservative
+#print axioms GLCFaithfullyFlatComplex.double
+#print axioms GLCFaithfullyFlatComplex.double_not_iso
+#print axioms GLCFaithfullyFlatComplex.rational_double_iso
+#print axioms GLCFaithfullyFlatComplex.mod_two_double_zero
+#print axioms GLCFaithfullyFlatComplex.rational_not_faithful_flat
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34242,6 +34278,26 @@ example : Functor.HasPointwiseLeftKanExtensionAt Q (value (Standard.ProjLine ℚ
     (Q.obj (onProj ℚ)) := proj_hasRGamma ℚ
 end
 end ProjectiveRGammaHomeomorphSmoke
+
+namespace FaithfullyFlatComplexSmoke
+open CategoryTheory GLCFaithfullyFlatComplex
+open DerivedCategory
+attribute [local instance] HasDerivedCategory.standard
+noncomputable section
+set_option maxHeartbeats 800000
+
+example : ¬ IsIso double := double_not_iso
+example : IsIso ((extend ℤ ℚ).map double) := rational_double_iso
+example : (extend ℤ (ZMod 2)).map double = 0 := mod_two_double_zero
+example : ¬ Module.FaithfullyFlat ℤ ℚ := rational_not_faithful_flat
+example : (standardDerived ℚ ℚ).ReflectsIsomorphisms := standard_conservative ℚ ℚ
+example {X Y : DerivedCategory (ModuleCat ℚ)} (f : X ⟶ Y)
+    (h : IsIso ((standardDerived ℚ ℚ).map f)) : IsIso f :=
+  (standard_conservative ℚ ℚ).reflects f
+example {K L : CochainComplex (ModuleCat ℚ) ℤ} (f : K ⟶ L) :
+    QuasiIso ((chainExtend ℚ ℚ).map f) ↔ QuasiIso f := reflects_quasi ℚ ℚ f
+end
+end FaithfullyFlatComplexSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35413,6 +35469,41 @@ expected = {
     "GLC1.ProjectiveLine.CechHomeomorph.proj_trace",
     "GLC1.ProjectiveLine.CechHomeomorph.proj_log_ne",
     "GLC1.ProjectiveLine.CechHomeomorph.proj_hasRGamma",
+    "GLCFaithfullyFlatComplex.forgetCoaction",
+    "GLCFaithfullyFlatComplex.extend",
+    "GLCFaithfullyFlatComplex.extend_map",
+    "GLCFaithfullyFlatComplex.extend_additive",
+    "GLCFaithfullyFlatComplex.exact_map",
+    "GLCFaithfullyFlatComplex.mono_map",
+    "GLCFaithfullyFlatComplex.epi_map",
+    "GLCFaithfullyFlatComplex.preserves_kernel",
+    "GLCFaithfullyFlatComplex.preserves_cokernel",
+    "GLCFaithfullyFlatComplex.extend_homology",
+    "GLCFaithfullyFlatComplex.chainExtend",
+    "GLCFaithfullyFlatComplex.preserves_quasi",
+    "GLCFaithfullyFlatComplex.derivedExtend",
+    "GLCFaithfullyFlatComplex.localizationSquare",
+    "GLCFaithfullyFlatComplex.reflects_exact",
+    "GLCFaithfullyFlatComplex.extend_reflects_iso",
+    "GLCFaithfullyFlatComplex.reflects_quasi",
+    "GLCFaithfullyFlatComplex.derived_reflects_Q",
+    "GLCFaithfullyFlatComplex.arrow_of_chain",
+    "GLCFaithfullyFlatComplex.derived_reflects_iso",
+    "GLCFaithfullyFlatComplex.scalarFactor",
+    "GLCFaithfullyFlatComplex.compareAt",
+    "GLCFaithfullyFlatComplex.compare_tmul",
+    "GLCFaithfullyFlatComplex.standardCompare",
+    "GLCFaithfullyFlatComplex.standardExtension",
+    "GLCFaithfullyFlatComplex.standard_additive",
+    "GLCFaithfullyFlatComplex.standard_homology",
+    "GLCFaithfullyFlatComplex.standardDerived",
+    "GLCFaithfullyFlatComplex.derivedComparison",
+    "GLCFaithfullyFlatComplex.standard_conservative",
+    "GLCFaithfullyFlatComplex.double",
+    "GLCFaithfullyFlatComplex.double_not_iso",
+    "GLCFaithfullyFlatComplex.rational_double_iso",
+    "GLCFaithfullyFlatComplex.mod_two_double_zero",
+    "GLCFaithfullyFlatComplex.rational_not_faithful_flat",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
