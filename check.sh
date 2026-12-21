@@ -264,6 +264,7 @@ import GLCSemilinearHomotopy
 import GLCExteriorTensorProduct
 import GLCProjectiveRGammaHomeomorph
 import GLCFaithfullyFlatComplex
+import GLCAmitsurAllDegrees
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21160,6 +21161,34 @@ set_option warningAsError true
 #print axioms GLCFaithfullyFlatComplex.rational_double_iso
 #print axioms GLCFaithfullyFlatComplex.mod_two_double_zero
 #print axioms GLCFaithfullyFlatComplex.rational_not_faithful_flat
+#print axioms GLCAmitsurAllDegrees.term
+#print axioms GLCAmitsurAllDegrees.δ
+#print axioms GLCAmitsurAllDegrees.δ_zero
+#print axioms GLCAmitsurAllDegrees.δ_succ
+#print axioms GLCAmitsurAllDegrees.δ_square
+#print axioms GLCAmitsurAllDegrees.s
+#print axioms GLCAmitsurAllDegrees.s_read
+#print axioms GLCAmitsurAllDegrees.lower_contract
+#print axioms GLCAmitsurAllDegrees.upper_contract
+#print axioms GLCAmitsurAllDegrees.tensor_exact
+#print axioms GLCAmitsurAllDegrees.exact_row
+#print axioms GLCAmitsurAllDegrees.augmented
+#print axioms GLCAmitsurAllDegrees.augmented_d
+#print axioms GLCAmitsurAllDegrees.augmented_acyclic
+#print axioms GLCAmitsurAllDegrees.termMap
+#print axioms GLCAmitsurAllDegrees.termMap_zero
+#print axioms GLCAmitsurAllDegrees.termMap_succ
+#print axioms GLCAmitsurAllDegrees.δ_natural
+#print axioms GLCAmitsurAllDegrees.s_natural
+#print axioms GLCAmitsurAllDegrees.rowMap
+#print axioms GLCAmitsurAllDegrees.extended
+#print axioms GLCAmitsurAllDegrees.extended_d
+#print axioms GLCAmitsurAllDegrees.contractComponent
+#print axioms GLCAmitsurAllDegrees.contractComponent_read
+#print axioms GLCAmitsurAllDegrees.contraction
+#print axioms GLCAmitsurAllDegrees.termMap_id
+#print axioms GLCAmitsurAllDegrees.termMap_comp
+#print axioms GLCAmitsurAllDegrees.rowFunctor
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34298,6 +34327,62 @@ example {K L : CochainComplex (ModuleCat ℚ) ℤ} (f : K ⟶ L) :
     QuasiIso ((chainExtend ℚ ℚ).map f) ↔ QuasiIso f := reflects_quasi ℚ ℚ f
 end
 end FaithfullyFlatComplexSmoke
+
+namespace AmitsurAllDegreesSmoke
+open CategoryTheory TensorProduct GLCAmitsurAllDegrees
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 1000000
+set_option autoImplicit false
+
+local notation "M" => ModuleCat.of ℚ ℚ
+local notation "B" => ℚ × ℚ
+
+example (n : ℕ) : (augmented ℚ ℚ M).ExactAt n :=
+  augmented_acyclic ℚ ℚ M n
+example : Homotopy (𝟙 (extended ℚ B M)) 0 :=
+  contraction ℚ B M
+example (n : ℕ) (f : M ⟶ M) :
+    (δ ℚ B M n).comp (termMap ℚ B f n) =
+      (termMap ℚ B f (n+1)).comp (δ ℚ B M n) :=
+  δ_natural ℚ B f n
+example (n : ℕ) : termMap ℚ B (𝟙 M) n = LinearMap.id :=
+  termMap_id ℚ B n
+example (n : ℕ) :
+    contractComponent ℚ B M (n+1) n = ModuleCat.ofHom (s ℚ B M n) :=
+  contractComponent_read ℚ B M n
+
+/-- Read a pure four-factor tensor at the indicated coordinates.
+The middle coordinate kills the outside terms of δ₂ for the two
+identical nonzero idempotents, leaving exactly the negative middle. -/
+def readMul {X : Type} [AddCommGroup X] [Module ℚ X] (f : B →ₗ[ℚ] ℚ)
+    (g : X →ₗ[ℚ] ℚ) : B ⊗[ℚ] X →ₗ[ℚ] ℚ :=
+  (TensorProduct.lid ℚ ℚ).toLinearMap.comp (TensorProduct.map f g)
+
+theorem readMul_tmul {X : Type} [AddCommGroup X] [Module ℚ X] (f : B →ₗ[ℚ] ℚ)
+    (g : X →ₗ[ℚ] ℚ) (b : B) (x : X) :
+    readMul f g (b ⊗ₜ[ℚ] x) = f b * g x := by
+  simp [readMul, smul_eq_mul]
+
+def reader : B ⊗[ℚ] (B ⊗[ℚ] (B ⊗[ℚ] ℚ)) →ₗ[ℚ] ℚ :=
+  readMul (LinearMap.fst ℚ ℚ ℚ)
+    (readMul (LinearMap.snd ℚ ℚ ℚ) (readMul (LinearMap.fst ℚ ℚ ℚ) LinearMap.id))
+
+example : reader (δ ℚ B M 2 ((1, 0) ⊗ₜ[ℚ] ((1, 0) ⊗ₜ[ℚ] (1 : ℚ)))) = -1 := by
+  rw [δ_succ ℚ B M 1 (1,0) ((1,0) ⊗ₜ[ℚ] (1 : ℚ)), δ_succ ℚ B M 0 (1,0) (1 : ℚ), δ_zero]
+  letI : AddCommGroup (B ⊗[ℚ] ℚ) := TensorProduct.addCommGroup
+  letI : AddCommGroup (B ⊗[ℚ] (B ⊗[ℚ] ℚ)) := TensorProduct.addCommGroup
+  letI : AddCommGroup (B ⊗[ℚ] (B ⊗[ℚ] (B ⊗[ℚ] ℚ))) := TensorProduct.addCommGroup
+  let b : B := (1,0)
+  change reader ((1 : B) ⊗ₜ[ℚ] (b ⊗ₜ[ℚ] (b ⊗ₜ[ℚ] (1 : ℚ))) -
+    b ⊗ₜ[ℚ] ((1 : B) ⊗ₜ[ℚ] (b ⊗ₜ[ℚ] (1 : ℚ)) -
+      b ⊗ₜ[ℚ] ((1 : B) ⊗ₜ[ℚ] (1 : ℚ)))) = -1
+  rw [TensorProduct.tmul_sub, reader.map_sub, reader.map_sub]
+  simp only [reader, readMul_tmul, LinearMap.id_apply, LinearMap.fst_apply, LinearMap.snd_apply, b]
+  norm_num
+
+end
+end AmitsurAllDegreesSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35504,6 +35589,34 @@ expected = {
     "GLCFaithfullyFlatComplex.rational_double_iso",
     "GLCFaithfullyFlatComplex.mod_two_double_zero",
     "GLCFaithfullyFlatComplex.rational_not_faithful_flat",
+    "GLCAmitsurAllDegrees.term",
+    "GLCAmitsurAllDegrees.δ",
+    "GLCAmitsurAllDegrees.δ_zero",
+    "GLCAmitsurAllDegrees.δ_succ",
+    "GLCAmitsurAllDegrees.δ_square",
+    "GLCAmitsurAllDegrees.s",
+    "GLCAmitsurAllDegrees.s_read",
+    "GLCAmitsurAllDegrees.lower_contract",
+    "GLCAmitsurAllDegrees.upper_contract",
+    "GLCAmitsurAllDegrees.tensor_exact",
+    "GLCAmitsurAllDegrees.exact_row",
+    "GLCAmitsurAllDegrees.augmented",
+    "GLCAmitsurAllDegrees.augmented_d",
+    "GLCAmitsurAllDegrees.augmented_acyclic",
+    "GLCAmitsurAllDegrees.termMap",
+    "GLCAmitsurAllDegrees.termMap_zero",
+    "GLCAmitsurAllDegrees.termMap_succ",
+    "GLCAmitsurAllDegrees.δ_natural",
+    "GLCAmitsurAllDegrees.s_natural",
+    "GLCAmitsurAllDegrees.rowMap",
+    "GLCAmitsurAllDegrees.extended",
+    "GLCAmitsurAllDegrees.extended_d",
+    "GLCAmitsurAllDegrees.contractComponent",
+    "GLCAmitsurAllDegrees.contractComponent_read",
+    "GLCAmitsurAllDegrees.contraction",
+    "GLCAmitsurAllDegrees.termMap_id",
+    "GLCAmitsurAllDegrees.termMap_comp",
+    "GLCAmitsurAllDegrees.rowFunctor",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

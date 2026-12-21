@@ -6053,3 +6053,22 @@ after extension to the rationals, and becomes zero mod two; faithful
 flatness cannot be silently omitted. The full signed Amitsur totalization
 comparison and homotopy-coherent effectivity are further milestones, not
 consequences asserted here.
+
+
+`GLCAmitsurAllDegrees` constructs the entire augmented horizontal Amitsur
+row of a module under a commutative algebra map, with the input in degree
+zero. Its right-associated iterated tensor terms have the signed insertion
+differential, given recursively by the outer insertion minus the tensor of
+the preceding differential. The square vanishes in every degree. After
+tensoring by the cover, multiplication of the first two factors is the
+actual contracting homotopy to zero, including the augmentation degree;
+no flatness is needed for this contraction. Faithful flatness reflects
+exactness to the original augmented row, yielding an acyclic actual
+Mathlib nonnegative cochain complex. The differential and contraction are
+natural in the module, and the augmented row defines a functor with strict
+identity and composition. The rational split algebra test reads the
+degree-two differential on two identical coordinate idempotents: the outer
+insertions read zero, the middle insertion reads minus one. This checks the
+horizontal input to the next bounded-below signed total construction;
+no assertion of an infinity-categorical totalization or coherent effectivity
+is made here.
