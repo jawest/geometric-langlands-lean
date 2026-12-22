@@ -6147,3 +6147,14 @@ it is not a chain isomorphism. An explicit two-term identity disk
 over the rationals tests that distinction. This comparison does not
 yet build the full coface diagram, prove flatness of all its maps,
 or apply ordinary effectivity and identify the vertical rows.
+
+### Actual Amitsur coface algebra maps
+
+`GLCAmitsurCofaceAlgebra` defines the right-associated powers of a commutative
+algebra over its base, beginning with the base ring itself. Its typed cofaces
+insert a unit at a specified tensor position as actual algebra maps, and
+`face_comm` proves the two-insertion identities for every valid pair of positions,
+without flatness or a splitting. The rational product-algebra regression
+reads the two insertions on the same pure tensor and obtains distinct values
+(5 and −2). Flatness of these individual maps and the comparison of their
+alternating sum with the module Amitsur differential are separate steps.

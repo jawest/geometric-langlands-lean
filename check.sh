@@ -270,6 +270,7 @@ import GLCAmitsurAugmentation
 import GLCFirstQuadrantCoordinates
 import GLCFirstQuadrantElimination
 import GLCFlatCofaceHomology
+import GLCAmitsurCofaceAlgebra
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21334,6 +21335,15 @@ set_option warningAsError true
 #print axioms GLCFlatCofaceHomology.cohomologyCoface
 #print axioms GLCFlatCofaceHomology.cohomologyCoface_eq
 #print axioms GLCFlatCofaceHomology.cohomologyCoface_isIso
+#print axioms GLCAmitsurCofaceAlgebra.Stage
+#print axioms GLCAmitsurCofaceAlgebra.stageCoeSort
+#print axioms GLCAmitsurCofaceAlgebra.power
+#print axioms GLCAmitsurCofaceAlgebra.insert
+#print axioms GLCAmitsurCofaceAlgebra.face
+#print axioms GLCAmitsurCofaceAlgebra.insert_zero_apply
+#print axioms GLCAmitsurCofaceAlgebra.insert_succ_tmul
+#print axioms GLCAmitsurCofaceAlgebra.insert_comm
+#print axioms GLCAmitsurCofaceAlgebra.face_comm
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34891,6 +34901,50 @@ example :
 
 end
 end FlatCofaceSmoke
+
+namespace AmitsurCofaceAlgebraSmoke
+
+open GLCAmitsurCofaceAlgebra
+open scoped TensorProduct
+
+noncomputable section
+
+private abbrev B := ℚ × ℚ
+
+private def eval1 : power ℚ B 1 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ)
+    (fun _ _ => Commute.all _ _)
+
+private def eval2 : power ℚ B 2 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1
+    (fun _ _ => Commute.all _ _)
+
+private def input : power ℚ B 1 := ((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ)
+
+example : eval2 (face ℚ B 1 0 input) = 5 := by
+  change eval2 (insert ℚ B 1 0 input) = 5
+  rw [insert_zero_apply]
+  change Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1 _
+    ((1 : B) ⊗ₜ[ℚ] input) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]
+  change Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ) _
+    (((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ)) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, mul_one]
+  rfl
+
+example : eval2 (face ℚ B 1 1 input) = -2 := by
+  change eval2 (insert ℚ B (0+1) (0+1) (((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [insert_succ_tmul, insert_zero_apply]
+  change Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1 _
+    (((-2, 5) : B) ⊗ₜ[ℚ] ((1 : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [Algebra.TensorProduct.lift_tmul]
+  change (-2 : ℚ) * (Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ) _
+    ((1 : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, map_one, one_mul, mul_one]
+
+end
+
+end AmitsurCofaceAlgebraSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -36265,6 +36319,15 @@ expected = {
     "GLCFlatCofaceHomology.cohomologyCoface",
     "GLCFlatCofaceHomology.cohomologyCoface_eq",
     "GLCFlatCofaceHomology.cohomologyCoface_isIso",
+    "GLCAmitsurCofaceAlgebra.Stage",
+    "GLCAmitsurCofaceAlgebra.stageCoeSort",
+    "GLCAmitsurCofaceAlgebra.power",
+    "GLCAmitsurCofaceAlgebra.insert",
+    "GLCAmitsurCofaceAlgebra.face",
+    "GLCAmitsurCofaceAlgebra.insert_zero_apply",
+    "GLCAmitsurCofaceAlgebra.insert_succ_tmul",
+    "GLCAmitsurCofaceAlgebra.insert_comm",
+    "GLCAmitsurCofaceAlgebra.face_comm",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
