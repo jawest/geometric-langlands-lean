@@ -6276,3 +6276,14 @@ bijectively to families of coordinate maps satisfying the signed
 recurrence. This is an ordinary chain-level universal property, not a
 homotopy-limit universal property. The regressions check signed,
 nonzero coordinates rather than just a zero diagram.
+
+### Canonical cosimplicial complexes and the alternating total
+
+The canonical construction has a genuine Mathlib cosimplicial codomain, all
+simplex maps act by the previously checked tensor-slot maps, and all
+coefficient maps commute with the simplex maps. The actual Mathlib alternating
+coface bicomplex equals the signed canonical Amitsur bicomplex. On its
+finite-diagonal total the canonical augmentation is a quasi-isomorphism under
+faithful flatness. A split product-cover regression checks the transported
+nonzero degree-one generator. This compares unnormalized ordinary complexes;
+it is neither a derived-limit computation nor homotopy-coherent descent.

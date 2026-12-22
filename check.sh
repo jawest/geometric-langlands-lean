@@ -294,6 +294,9 @@ import GLCAmitsurCodegeneracy
 import GLCAmitsurPowerMaps
 import GLCAmitsurTotalOverlapHomotopy
 import GLCAmitsurTotalCone
+import GLCAmitsurCanonicalCosimplicial
+import GLCAmitsurCanonicalCosimplicialComparison
+import GLCAmitsurCanonicalCosimplicialMap
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21623,6 +21626,18 @@ set_option warningAsError true
 #print axioms GLCAmitsurTotalCone.cone_ext
 #print axioms GLCAmitsurTotalCone.read_assemble
 #print axioms GLCAmitsurTotalCone.coneEquiv
+#print axioms GLCAmitsurCanonicalCosimplicial.canonical
+#print axioms GLCAmitsurCanonicalCosimplicial.canonical_face
+#print axioms GLCAmitsurCanonicalCosimplicial.canonical_degeneracy
+#print axioms GLCAmitsurCanonicalCosimplicial.alternating_read
+#print axioms GLCAmitsurCanonicalCosimplicial.alternating_eq
+#print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialTotal
+#print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialTotalIso
+#print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialUnit
+#print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialUnit_compare
+#print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialUnit_quasiIso
+#print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialMap
+#print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialFunctor
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35836,6 +35851,35 @@ example :
 end
 end AmitsurCanonicalFunctorSmoke
 
+namespace AmitsurCanonicalCosimplicialComparisonSmoke
+open CategoryTheory TensorProduct
+open scoped TensorProduct
+open GLCAmitsurCofaceAlgebra GLCAmitsurCohomologyRows GLCAmitsurCanonicalDiagram
+  GLCAmitsurCanonicalFunctor GLCAmitsurCanonicalCosimplicial
+  GLCAmitsurEffectiveTotal
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private abbrev B := ℚ × ℚ
+private abbrev up := ComplexShape.up ℕ
+private def X : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ) (fun _ => 0) (fun _ => by simp)
+private abbrev D := diagram (B := B) X
+private abbrev K := bicomplex D
+
+/-- Split nontrivial faithfully-flat cover, with actual Mathlib alternating total. -/
+example : QuasiIso (cosimplicialUnit (B := B) X) := cosimplicialUnit_quasiIso X
+
+/-- The transported unit in degree one has the same signed vertex coordinate. -/
+example :
+    GLCFirstQuadrantCoordinates.project K 0 1 1 rfl
+      (((cosimplicialUnit (B := B) X ≫ (cosimplicialTotalIso (B := B) X).hom).f 1)
+        (-3 : ℚ)) = ((1 : power ℚ B 1) ⊗ₜ[ℚ] (-3 : ℚ) : (power ℚ B 1) ⊗[ℚ] ℚ) := by
+  rw [cosimplicialUnit_compare, unit_read]
+  exact GLCAmitsurAugmentation.apply_comp_id (GLCFirstQuadrantCoordinates.ι_project K 0 1 1 rfl) _
+
+end
+end AmitsurCanonicalCosimplicialComparisonSmoke
+
 namespace AmitsurEffectiveTotalSmoke
 open CategoryTheory TensorProduct
 open GLCAmitsurTotalOverlapHomotopy GLCAmitsurTotalCone GLCFirstQuadrantCoordinates
@@ -37553,6 +37597,18 @@ expected = {
     "GLCAmitsurTotalCone.cone_ext",
     "GLCAmitsurTotalCone.read_assemble",
     "GLCAmitsurTotalCone.coneEquiv",
+    "GLCAmitsurCanonicalCosimplicial.canonical",
+    "GLCAmitsurCanonicalCosimplicial.canonical_face",
+    "GLCAmitsurCanonicalCosimplicial.canonical_degeneracy",
+    "GLCAmitsurCanonicalCosimplicial.alternating_read",
+    "GLCAmitsurCanonicalCosimplicial.alternating_eq",
+    "GLCAmitsurCanonicalCosimplicial.cosimplicialTotal",
+    "GLCAmitsurCanonicalCosimplicial.cosimplicialTotalIso",
+    "GLCAmitsurCanonicalCosimplicial.cosimplicialUnit",
+    "GLCAmitsurCanonicalCosimplicial.cosimplicialUnit_compare",
+    "GLCAmitsurCanonicalCosimplicial.cosimplicialUnit_quasiIso",
+    "GLCAmitsurCanonicalCosimplicial.cosimplicialMap",
+    "GLCAmitsurCanonicalCosimplicial.cosimplicialFunctor",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
