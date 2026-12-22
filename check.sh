@@ -299,6 +299,9 @@ import GLCAmitsurCanonicalCosimplicialComparison
 import GLCAmitsurCanonicalCosimplicialMap
 import GLCAmitsurTotalDetect
 import GLCAmitsurStrictLocalization
+import GLCFirstQuadrantTotalHomotopy
+import GLCAmitsurDualNormalization
+import GLCAmitsurNormalizedTotal
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21652,6 +21655,29 @@ set_option warningAsError true
 #print axioms GLCAmitsurStrictLocalization.localizedTotal
 #print axioms GLCAmitsurStrictLocalization.localizedCanonical
 #print axioms GLCAmitsurStrictLocalization.localizedRetract
+#print axioms GLCFirstQuadrantTotalHomotopy.lowerSummand
+#print axioms GLCFirstQuadrantTotalHomotopy.lowerOne
+#print axioms GLCFirstQuadrantTotalHomotopy.ι_lower_zero
+#print axioms GLCFirstQuadrantTotalHomotopy.ι_lower_succ
+#print axioms GLCFirstQuadrantTotalHomotopy.horizontal_zero
+#print axioms GLCFirstQuadrantTotalHomotopy.horizontal_succ
+#print axioms GLCFirstQuadrantTotalHomotopy.comm_zero
+#print axioms GLCFirstQuadrantTotalHomotopy.comm_succ
+#print axioms GLCFirstQuadrantTotalHomotopy.totalHom
+#print axioms GLCFirstQuadrantTotalHomotopy.totalHom_read
+#print axioms GLCFirstQuadrantTotalHomotopy.totalHomotopy
+#print axioms GLCFirstQuadrantTotalHomotopy.totalHomotopyEquiv
+#print axioms GLCAmitsurDualNormalization.unopHomotopy
+#print axioms GLCAmitsurDualNormalization.unopEquiv
+#print axioms GLCAmitsurDualNormalization.dual
+#print axioms GLCAmitsurDualNormalization.dualAlternatingIso
+#print axioms GLCAmitsurDualNormalization.normalized
+#print axioms GLCAmitsurDualNormalization.normalizedEquiv
+#print axioms GLCAmitsurNormalizedTotal.normalizedBicomplex
+#print axioms GLCAmitsurNormalizedTotal.normalizedTotal
+#print axioms GLCAmitsurNormalizedTotal.normalizationEquiv
+#print axioms GLCAmitsurNormalizedTotal.normalizedUnit
+#print axioms GLCAmitsurNormalizedTotal.normalizedUnit_quasiIso
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35956,6 +35982,66 @@ example :
 end
 end AmitsurStrictLocalizationSmoke
 
+namespace FirstQuadrantTotalHomotopySmoke
+open CategoryTheory CategoryTheory.Limits
+open GLCFirstQuadrantCoordinates GLCFirstQuadrantTotalHomotopy
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private abbrev up := ComplexShape.up ℕ
+private def C : CochainComplex (ModuleCat ℚ) ℕ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ)
+    (fun n => if n = 0 then 𝟙 _ else 0) (fun n => by simp)
+private def K : HomologicalComplex₂ (ModuleCat ℚ) up up :=
+  CochainComplex.of (fun _ => C) (fun _ => 0) (fun _ => by simp)
+private abbrev T := K.total up
+private def step (i j : ℕ) (_ : up.Rel j i) : K.X i ⟶ K.X j :=
+  show C ⟶ C from 𝟙 C
+private def h := Homotopy.nullHomotopy' step
+
+/-- The vertical term before lowering is negative in odd horizontal degree;
+after lowering it is positive. Both coordinates are nonzero. -/
+example :
+    K.ιTotal up 1 0 1 rfl ≫ T.d 1 2 ≫ lowerOne h 1 ≫ project K 0 1 1 rfl = -(𝟙 _) ∧
+    K.ιTotal up 1 0 1 rfl ≫ lowerOne h 0 ≫ T.d 0 1 ≫ project K 0 1 1 rfl = 𝟙 _ := by
+  have hor (p : ℕ) : K.d p (p+1) = 0 := CochainComplex.of_d _ _ _ p
+  have vert (p : ℕ) : (K.X p).d 0 1 = 𝟙 _ := by
+    change C.d 0 (0+1) = 𝟙 (C.X 0)
+    have eq := CochainComplex.of_d (fun _ => ModuleCat.of ℚ ℚ)
+      (fun n => if n = 0 then 𝟙 _ else 0) (fun n => by simp) 0
+    exact eq.trans (by change (if 0 = 0 then 𝟙 (ModuleCat.of ℚ ℚ) else 0) = 𝟙 (ModuleCat.of ℚ ℚ); simp)
+  have hh (p q : ℕ) : (h.hom (p+1) p).f q = 𝟙 _ := by
+    change ((Homotopy.nullHomotopy' step).hom (p+1) p).f q = _
+    have hh : up.Rel p (p+1) := rfl
+    simp only [Homotopy.nullHomotopy'_hom, dif_pos hh]
+    rfl
+  constructor
+  · rw [← Category.assoc (K.ιTotal up 1 0 1 rfl) (T.d 1 2), differential_from,
+      hor, vert, HomologicalComplex.zero_f, zero_comp, zero_add, Category.id_comp,
+      pow_one, Units.neg_smul, one_smul, Preadditive.neg_comp, ← Category.assoc,
+      ι_lower_succ, hh, Category.id_comp, ι_project]
+    rfl
+  · rw [← Category.assoc (K.ιTotal up 1 0 1 rfl) (lowerOne h 0), ι_lower_succ,
+      hh, Category.id_comp, ← Category.assoc, differential_from, hor, vert,
+      HomologicalComplex.zero_f, zero_comp, zero_add, Category.id_comp, pow_zero, one_smul, ι_project]
+    rfl
+
+end
+end FirstQuadrantTotalHomotopySmoke
+
+namespace AmitsurNormalizedTotalSmoke
+open CategoryTheory
+open GLCAmitsurCohomologyRows GLCAmitsurNormalizedTotal
+noncomputable section
+private abbrev B := ℚ × ℚ
+private def X : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ)
+    (fun n => if n = 0 then 𝟙 _ else 0) (fun n => by simp [Nat.succ_ne_zero])
+/-- This chart has nonzero vertical maps. The actual normalized total
+still receives a canonical quasi-isomorphism over the split product cover. -/
+example : QuasiIso (normalizedUnit (B := B) X) := normalizedUnit_quasiIso X
+end
+end AmitsurNormalizedTotalSmoke
+
 namespace AmitsurEffectiveTotalSmoke
 open CategoryTheory TensorProduct
 open GLCAmitsurTotalOverlapHomotopy GLCAmitsurTotalCone GLCFirstQuadrantCoordinates
@@ -37697,6 +37783,29 @@ expected = {
     "GLCAmitsurStrictLocalization.localizedTotal",
     "GLCAmitsurStrictLocalization.localizedCanonical",
     "GLCAmitsurStrictLocalization.localizedRetract",
+    "GLCFirstQuadrantTotalHomotopy.lowerSummand",
+    "GLCFirstQuadrantTotalHomotopy.lowerOne",
+    "GLCFirstQuadrantTotalHomotopy.ι_lower_zero",
+    "GLCFirstQuadrantTotalHomotopy.ι_lower_succ",
+    "GLCFirstQuadrantTotalHomotopy.horizontal_zero",
+    "GLCFirstQuadrantTotalHomotopy.horizontal_succ",
+    "GLCFirstQuadrantTotalHomotopy.comm_zero",
+    "GLCFirstQuadrantTotalHomotopy.comm_succ",
+    "GLCFirstQuadrantTotalHomotopy.totalHom",
+    "GLCFirstQuadrantTotalHomotopy.totalHom_read",
+    "GLCFirstQuadrantTotalHomotopy.totalHomotopy",
+    "GLCFirstQuadrantTotalHomotopy.totalHomotopyEquiv",
+    "GLCAmitsurDualNormalization.unopHomotopy",
+    "GLCAmitsurDualNormalization.unopEquiv",
+    "GLCAmitsurDualNormalization.dual",
+    "GLCAmitsurDualNormalization.dualAlternatingIso",
+    "GLCAmitsurDualNormalization.normalized",
+    "GLCAmitsurDualNormalization.normalizedEquiv",
+    "GLCAmitsurNormalizedTotal.normalizedBicomplex",
+    "GLCAmitsurNormalizedTotal.normalizedTotal",
+    "GLCAmitsurNormalizedTotal.normalizationEquiv",
+    "GLCAmitsurNormalizedTotal.normalizedUnit",
+    "GLCAmitsurNormalizedTotal.normalizedUnit_quasiIso",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

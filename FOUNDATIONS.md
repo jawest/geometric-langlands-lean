@@ -6297,3 +6297,15 @@ faithfully flat scalar extension. The construction and totalization descend to
 ordinary localizations; canonical construction followed by totalization is
 naturally isomorphic to the identity on the base localization. No inverse
 comparison on the diagram localization, or coherent descent, is asserted.
+
+### Moore normalization and horizontal homotopies of signed totals
+
+An actual horizontal homotopy between maps of first-quadrant bicomplexes
+induces a homotopy of their finite-diagonal totals. The vertical terms
+cancel because the horizontal degree drops by one; a regression checks
+both nonzero opposite signs. Dualizing Mathlib's normalized Moore
+complex and its homotopy equivalence gives normalized cochains.
+The normalized Amitsur total is homotopy equivalent to the alternating
+one and its augmentation is a quasi-isomorphism under faithful flatness.
+This comparison is on ordinary signed complexes; it does not identify
+the total with a derived or homotopy-coherent limit.
