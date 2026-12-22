@@ -323,6 +323,9 @@ import GLCFirstQuadrantMappingCone
 import GLCFirstQuadrantTotalQuasiIso
 import GLCFirstQuadrantTotalFlipNaturality
 import GLCCosimplicialPointwiseTotal
+import GLCCosimplicialAcyclicComplexTotal
+import GLCCosimplicialTotalLocalization
+import GLCCosimplicialAcyclicReplacement
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21869,6 +21872,24 @@ set_option warningAsError true
 #print axioms GLCCosimplicialPointwiseTotal.totalMap
 #print axioms GLCCosimplicialPointwiseTotal.rowAt_eq
 #print axioms GLCCosimplicialPointwiseTotal.totalMap_quasiIso
+#print axioms GLCCosimplicialAcyclicComplexTotal.degreewiseLimit
+#print axioms GLCCosimplicialAcyclicComplexTotal.bicomplex
+#print axioms GLCCosimplicialAcyclicComplexTotal.bottom
+#print axioms GLCCosimplicialAcyclicComplexTotal.limit_to_total_of_acyclic
+#print axioms GLCCosimplicialAcyclicComplexTotal.limit_to_total_natural
+#print axioms GLCCosimplicialTotalLocalization.Inputs
+#print axioms GLCCosimplicialTotalLocalization.Outputs
+#print axioms GLCCosimplicialTotalLocalization.pointwiseQis
+#print axioms GLCCosimplicialTotalLocalization.totalFunctor
+#print axioms GLCCosimplicialTotalLocalization.targetQis
+#print axioms GLCCosimplicialTotalLocalization.total_inverts
+#print axioms GLCCosimplicialTotalLocalization.localizedTotal
+#print axioms GLCCosimplicialTotalLocalization.localizedTotalFac
+#print axioms GLCCosimplicialTotalLocalization.localizedTotal_natural
+#print axioms GLCCosimplicialAcyclicReplacement.LimAcyclic
+#print axioms GLCCosimplicialAcyclicReplacement.replacementIso
+#print axioms GLCCosimplicialAcyclicReplacement.replacement_post
+#print axioms GLCCosimplicialAcyclicReplacement.replacement_refinement
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36483,6 +36504,54 @@ end
 
 end FirstQuadrantMappingConeSmoke
 
+namespace CosimplicialAcyclicReplacementSmoke
+open CategoryTheory CategoryTheory.Limits
+open GLCCosimplicialResolutionLimitComparison GLCCosimplicialRightDerivedLimit
+open GLCCosimplicialPointwiseTotal GLCCosimplicialTotalLocalization GLCCosimplicialAcyclicReplacement
+noncomputable section
+
+private abbrev Q : ModuleCat.{0} ℚ := ModuleCat.of ℚ ℚ
+private abbrev Y : Inputs ℚ :=
+  (CochainComplex.single₀ (SimplexCategory ⥤ ModuleCat.{0} ℚ)).obj
+    (GLCSimplexCofreeCochains.family (fun _ => Q))
+local instance : EnoughInjectives (SimplexCategory ⥤ ModuleCat.{0} ℚ) :=
+  GLCSimplexCofreeCochains.enoughInjectives (A := ℚ)
+
+private theorem Y_acyclic : LimAcyclic Y := by
+  intro q p
+  cases q with
+  | zero =>
+    let c := GLCSimplexCofreeCochains.family (fun _ => Q)
+    change IsZero (((cosimplicialLim (R := ℚ)).rightDerived (p+1)).obj c)
+    have hz := (HomologicalComplex.exactAt_iff_isZero_homology _ _).mp
+      (GLCSimplexCofreeCochains.family_exact_succ (fun _ => Q) p)
+    exact hz.of_iso ((rightDerivedLimitNatIso (R := ℚ) (p+1)).app c)
+  | succ q =>
+    let H' := GLCCosimplicialResolutionBicomplex.alternating (R := ℚ) ⋙ H (R := ℚ) (p+1)
+    have hz : IsZero (H'.obj (Y.X (q+1))) :=
+      H'.map_isZero (HomologicalComplex.isZero_single_obj_X _ _ _ _ (by simp))
+    exact hz.of_iso ((rightDerivedLimitNatIso (R := ℚ) (p+1)).app _ )
+
+private theorem Y_identity : pointwiseQis ℚ (𝟙 Y) := by
+  intro p
+  rw [CategoryTheory.Functor.map_id]
+  infer_instance
+
+/-- Concrete cofree limit-acyclic replacement: the comparison after the actual
+localized bottom map is the identity on the signed total. -/
+example :
+    (replacementIso (𝟙 Y) Y_identity Y_acyclic).hom ≫ (targetQis ℚ).Q.map
+      (GLCFirstQuadrantBottom.bottomMap (GLCCosimplicialAcyclicComplexTotal.bottom Y)) =
+      𝟙 ((targetQis ℚ).Q.obj (cofaceTotal Y)) := by
+  rw [replacement_post]
+  change (targetQis ℚ).Q.map ((totalFunctor ℚ).map (𝟙 Y)) = _
+  rw [CategoryTheory.Functor.map_id,CategoryTheory.Functor.map_id]
+  rfl
+
+end
+
+end CosimplicialAcyclicReplacementSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -38339,6 +38408,24 @@ expected = {
     "GLCCosimplicialPointwiseTotal.totalMap",
     "GLCCosimplicialPointwiseTotal.rowAt_eq",
     "GLCCosimplicialPointwiseTotal.totalMap_quasiIso",
+    "GLCCosimplicialAcyclicComplexTotal.degreewiseLimit",
+    "GLCCosimplicialAcyclicComplexTotal.bicomplex",
+    "GLCCosimplicialAcyclicComplexTotal.bottom",
+    "GLCCosimplicialAcyclicComplexTotal.limit_to_total_of_acyclic",
+    "GLCCosimplicialAcyclicComplexTotal.limit_to_total_natural",
+    "GLCCosimplicialTotalLocalization.Inputs",
+    "GLCCosimplicialTotalLocalization.Outputs",
+    "GLCCosimplicialTotalLocalization.pointwiseQis",
+    "GLCCosimplicialTotalLocalization.totalFunctor",
+    "GLCCosimplicialTotalLocalization.targetQis",
+    "GLCCosimplicialTotalLocalization.total_inverts",
+    "GLCCosimplicialTotalLocalization.localizedTotal",
+    "GLCCosimplicialTotalLocalization.localizedTotalFac",
+    "GLCCosimplicialTotalLocalization.localizedTotal_natural",
+    "GLCCosimplicialAcyclicReplacement.LimAcyclic",
+    "GLCCosimplicialAcyclicReplacement.replacementIso",
+    "GLCCosimplicialAcyclicReplacement.replacement_post",
+    "GLCCosimplicialAcyclicReplacement.replacement_refinement",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

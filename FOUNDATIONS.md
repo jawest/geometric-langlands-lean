@@ -6372,3 +6372,15 @@ induce quasi-isomorphisms of their actual alternating totals. The
 regressions detect both a negative off-diagonal entry and the nonzero
 odd-column interchange sign. No unbounded total or coherent descent
 equivalence is asserted.
+
+
+### Localized strict cosimplicial totals and limit-acyclic replacements
+
+The signed alternating total induces an actual functor from the
+ordinary localization at pointwise quasi-isomorphisms. For a supplied
+pointwise quasi-isomorphic replacement with each term acyclic for
+ordinary cosimplicial limits, the degreewise limit and the original
+total are canonically compared in the target localization. This
+comparison respects refinements of supplied replacements. No
+existence of such replacements, equivalence with a higher categorical
+limit, or unbounded totalization is claimed here.
