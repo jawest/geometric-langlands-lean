@@ -297,6 +297,8 @@ import GLCAmitsurTotalCone
 import GLCAmitsurCanonicalCosimplicial
 import GLCAmitsurCanonicalCosimplicialComparison
 import GLCAmitsurCanonicalCosimplicialMap
+import GLCAmitsurTotalDetect
+import GLCAmitsurStrictLocalization
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21638,6 +21640,18 @@ set_option warningAsError true
 #print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialUnit_quasiIso
 #print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialMap
 #print axioms GLCAmitsurCanonicalCosimplicial.cosimplicialFunctor
+#print axioms GLCAmitsurTotalDetect.standardExtend_quasiIso_iff
+#print axioms GLCAmitsurTotalDetect.totalMap_quasiIso_iff_vertex
+#print axioms GLCAmitsurStrictLocalization.Strict
+#print axioms GLCAmitsurStrictLocalization.baseWeak
+#print axioms GLCAmitsurStrictLocalization.strictWeak
+#print axioms GLCAmitsurStrictLocalization.strictTotal
+#print axioms GLCAmitsurStrictLocalization.strictCanonical
+#print axioms GLCAmitsurStrictLocalization.strictTotal_quasiIso_iff
+#print axioms GLCAmitsurStrictLocalization.strictCanonical_quasiIso_iff
+#print axioms GLCAmitsurStrictLocalization.localizedTotal
+#print axioms GLCAmitsurStrictLocalization.localizedCanonical
+#print axioms GLCAmitsurStrictLocalization.localizedRetract
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35880,6 +35894,68 @@ example :
 end
 end AmitsurCanonicalCosimplicialComparisonSmoke
 
+namespace AmitsurTotalDetectSmoke
+open CategoryTheory CategoryTheory.Limits
+open GLCAmitsurCohomologyRows GLCAmitsurCanonicalDiagram GLCAmitsurCanonicalCartesian
+  GLCAmitsurCanonicalFunctor GLCAmitsurTotalNaturality GLCAmitsurTotalDetect
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private abbrev B := ℚ × ℚ
+private def X : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ) (fun _ => 0) (fun _ => by simp)
+
+private theorem zero_not_qi : ¬ QuasiIso (0 : X ⟶ X) := by
+  intro h
+  letI := h
+  have hIso : IsIso (HomologicalComplex.homologyMap (0 : X ⟶ X) 0) := inferInstance
+  rw [HomologicalComplex.homologyMap_zero] at hIso
+  letI := hIso
+  let e : X.homology 0 ≅ ModuleCat.of ℚ ℚ :=
+    X.homologyIsoSc' 0 0 1 (by simp) (by simp) ≪≫
+      (ShortComplex.LeftHomologyData.ofZeros (X.sc' 0 0 1)
+        (show X.d 0 0 = 0 from X.shape 0 0 (by simp))
+        (show X.d 0 1 = 0 from CochainComplex.of_d _ _ _ 0)).homologyIso
+  have hz : e.inv = 0 := (cancel_mono (0 : X.homology 0 ⟶ X.homology 0)).mp (by simp)
+  have he := e.inv_hom_id
+  rw [hz, zero_comp] at he
+  have hc := congrArg (fun f : ModuleCat.of ℚ ℚ ⟶ ModuleCat.of ℚ ℚ => f (1 : ℚ)) he.symm
+  change (1 : ℚ) = 0 at hc
+  norm_num at hc
+
+/-- The actual vertex detector distinguishes a zero map from an equivalence. -/
+example : QuasiIso (totalMap (canonicalMap (B := B) (𝟙 X))) ∧
+    ¬ QuasiIso (stageMap (canonicalMap (B := B) (0 : X ⟶ X)) 0) := by
+  refine ⟨(totalMap_canonical_quasiIso_iff (B := B) _).mpr inferInstance, ?_⟩
+  intro h
+  have hX : Cartesian (diagram (B := B) X) := (cartesian (B := B) X).property
+  exact zero_not_qi ((totalMap_canonical_quasiIso_iff (B := B) _).mp
+    ((totalMap_quasiIso_iff_vertex hX hX _).mpr h))
+
+end
+end AmitsurTotalDetectSmoke
+
+namespace AmitsurStrictLocalizationSmoke
+open CategoryTheory
+open GLCAmitsurCohomologyRows GLCAmitsurStrictLocalization
+noncomputable section
+private abbrev B := ℚ × ℚ
+private def X : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ) (fun _ => 0) (fun _ => by simp)
+private abbrev Q := (baseWeak ℚ).Q
+private abbrev F := localizedCanonical ℚ B ⋙ localizedTotal ℚ B
+private abbrev e := localizedRetract ℚ B
+
+/-- On a nontrivial split cover the actual localized maps compose back
+to the identity, and the retract commutes with the localized negation. -/
+example :
+    e.hom.app (Q.obj X) ≫ e.inv.app (Q.obj X) = 𝟙 (Q.obj X) ∧
+      Q.map (-(𝟙 X)) ≫ e.hom.app (Q.obj X) =
+        e.hom.app (Q.obj X) ≫ F.map (Q.map (-(𝟙 X))) :=
+  ⟨Iso.hom_inv_id_app e _, e.hom.naturality _⟩
+
+end
+end AmitsurStrictLocalizationSmoke
+
 namespace AmitsurEffectiveTotalSmoke
 open CategoryTheory TensorProduct
 open GLCAmitsurTotalOverlapHomotopy GLCAmitsurTotalCone GLCFirstQuadrantCoordinates
@@ -37609,6 +37685,18 @@ expected = {
     "GLCAmitsurCanonicalCosimplicial.cosimplicialUnit_quasiIso",
     "GLCAmitsurCanonicalCosimplicial.cosimplicialMap",
     "GLCAmitsurCanonicalCosimplicial.cosimplicialFunctor",
+    "GLCAmitsurTotalDetect.standardExtend_quasiIso_iff",
+    "GLCAmitsurTotalDetect.totalMap_quasiIso_iff_vertex",
+    "GLCAmitsurStrictLocalization.Strict",
+    "GLCAmitsurStrictLocalization.baseWeak",
+    "GLCAmitsurStrictLocalization.strictWeak",
+    "GLCAmitsurStrictLocalization.strictTotal",
+    "GLCAmitsurStrictLocalization.strictCanonical",
+    "GLCAmitsurStrictLocalization.strictTotal_quasiIso_iff",
+    "GLCAmitsurStrictLocalization.strictCanonical_quasiIso_iff",
+    "GLCAmitsurStrictLocalization.localizedTotal",
+    "GLCAmitsurStrictLocalization.localizedCanonical",
+    "GLCAmitsurStrictLocalization.localizedRetract",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

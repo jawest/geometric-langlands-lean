@@ -6287,3 +6287,13 @@ finite-diagonal total the canonical augmentation is a quasi-isomorphism under
 faithful flatness. A split product-cover regression checks the transported
 nonzero degree-one generator. This compares unnormalized ordinary complexes;
 it is neither a derived-limit computation nor homotopy-coherent descent.
+
+### Vertex detection and one-sided localization of strict descent
+
+For strict cartesian diagrams over a faithfully flat cover, a map of totals
+is a quasi-isomorphism exactly when the reconstructed semilinear vertex map
+is. This follows from naturality of the vertex counit and detection by
+faithfully flat scalar extension. The construction and totalization descend to
+ordinary localizations; canonical construction followed by totalization is
+naturally isomorphic to the identity on the base localization. No inverse
+comparison on the diagram localization, or coherent descent, is asserted.
