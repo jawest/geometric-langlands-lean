@@ -6217,3 +6217,23 @@ identifies its invariants with the degree-zero equalizer. Flat recovery
 shows the vertex comparison is bijective. Under faithful flatness, front
 cartesian adjoints and the opposite vertex adjoint imply positive-column
 exactness of a strict row. This is not yet coherent or unbounded descent.
+
+### The effective counit for strict nonnegative Amitsur descent
+
+`GLCAmitsurCofaceCancellation` pairs the two halves of the double coface
+sum without dividing by two. `GLCAmitsurCohomologyRows` forms the actual
+first-quadrant bicomplex of a strict semilinear diagram and identifies
+its vertical-cohomology rows with the earlier cartesian row construction.
+
+`GLCAmitsurStageComplex` reconstructs complexes over their stage scalar
+rings, with the actual scalar adjoints of the cofaces.
+`GLCAmitsurStageCohomology` compares the cohomology adjoints under the
+stage-linear cycle-class isomorphism and obtains the total edge
+isomorphism from quasi-isomorphisms on the specified chain adjoints.
+`GLCAmitsurEffectiveTotal` identifies the actual scalar-extension adjoint
+of the total edge with ordinary vertex recovery on cohomology. Under
+faithful flatness and the front and opposite-vertex chain quasi-isomorphism
+hypotheses, this total counit is a quasi-isomorphism. The identity-cover
+regression checks this conclusion with nonzero chain groups and tests
+signed edge and non-edge summands. This is neither a coherent or
+unbounded descent theorem nor a derived-limit identification.

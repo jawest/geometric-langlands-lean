@@ -280,6 +280,11 @@ import GLCAmitsurFrontCartesian
 import GLCAmitsurCounitFromOverlap
 import GLCAmitsurNormalizedCoassoc
 import GLCAmitsurOppositeVertex
+import GLCAmitsurCofaceCancellation
+import GLCAmitsurCohomologyRows
+import GLCAmitsurStageComplex
+import GLCAmitsurStageCohomology
+import GLCAmitsurEffectiveTotal
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21455,6 +21460,66 @@ set_option warningAsError true
 #print axioms GLCAmitsurOppositeVertex.vertexFixed_eq
 #print axioms GLCAmitsurOppositeVertex.vertexCompare_bijective
 #print axioms GLCAmitsurOppositeVertex.cartesianExact
+#print axioms GLCAmitsurCofaceCancellation.cancelPairs
+#print axioms GLCAmitsurCohomologyRows.Complex
+#print axioms GLCAmitsurCohomologyRows.hFunctor
+#print axioms GLCAmitsurCohomologyRows.cohomology_smul
+#print axioms GLCAmitsurCohomologyRows.Diagram
+#print axioms GLCAmitsurCohomologyRows.cohomologyAction
+#print axioms GLCAmitsurCohomologyRows.cohomologyRow
+#print axioms GLCAmitsurCohomologyRows.differential
+#print axioms GLCAmitsurCohomologyRows.differential_square
+#print axioms GLCAmitsurCohomologyRows.bicomplex
+#print axioms GLCAmitsurCohomologyRows.differential_cohomology
+#print axioms GLCAmitsurCohomologyRows.verticalRow_d
+#print axioms GLCAmitsurCohomologyRows.positiveExact_of_cohomology
+#print axioms GLCAmitsurCohomologyRows.edge_of_cohomology
+#print axioms GLCAmitsurStageComplex.actionAt
+#print axioms GLCAmitsurStageComplex.stageModuleAt
+#print axioms GLCAmitsurStageComplex.stageTowerAt
+#print axioms GLCAmitsurStageComplex.stageObjAt
+#print axioms GLCAmitsurStageComplex.stageDiff
+#print axioms GLCAmitsurStageComplex.stageDiff_apply
+#print axioms GLCAmitsurStageComplex.stageComplex
+#print axioms GLCAmitsurStageComplex.stageComplex_d
+#print axioms GLCAmitsurStageComplex.forgetStage
+#print axioms GLCAmitsurStageComplex.forgetStageComplex
+#print axioms GLCAmitsurStageComplex.restrictAt
+#print axioms GLCAmitsurStageComplex.restrictComplex
+#print axioms GLCAmitsurStageComplex.cofaceRing
+#print axioms GLCAmitsurStageComplex.restrictCoface
+#print axioms GLCAmitsurStageComplex.extendCoface
+#print axioms GLCAmitsurStageComplex.stageFaceAt
+#print axioms GLCAmitsurStageComplex.stageFace
+#print axioms GLCAmitsurStageComplex.stageAdjoint
+#print axioms GLCAmitsurStageCohomology.cycleClass_smul
+#print axioms GLCAmitsurStageCohomology.stageH
+#print axioms GLCAmitsurStageCohomology.stageH_read
+#print axioms GLCAmitsurStageCohomology.stageH_action
+#print axioms GLCAmitsurStageCohomology.stageHLinear
+#print axioms GLCAmitsurStageCohomology.stageAdjoint_unit
+#print axioms GLCAmitsurStageCohomology.rowArrow
+#print axioms GLCAmitsurStageCohomology.rowAdjoint
+#print axioms GLCAmitsurStageCohomology.cohomologyAdjoint_square
+#print axioms GLCAmitsurStageCohomology.rowAdjoint_isIso
+#print axioms GLCAmitsurStageCohomology.edge_of_cartesian_chain
+#print axioms GLCAmitsurEffectiveTotal.total
+#print axioms GLCAmitsurEffectiveTotal.firstMap
+#print axioms GLCAmitsurEffectiveTotal.firstMap_read
+#print axioms GLCAmitsurEffectiveTotal.kernelFixed
+#print axioms GLCAmitsurEffectiveTotal.kernelFixed_read
+#print axioms GLCAmitsurEffectiveTotal.edgeFixed
+#print axioms GLCAmitsurEffectiveTotal.edgeFixed_read
+#print axioms GLCAmitsurEffectiveTotal.edgeFixed_isIso
+#print axioms GLCAmitsurEffectiveTotal.totalEdge
+#print axioms GLCAmitsurEffectiveTotal.totalCounit
+#print axioms GLCAmitsurEffectiveTotal.totalCounit_unit
+#print axioms GLCAmitsurEffectiveTotal.fixedObj
+#print axioms GLCAmitsurEffectiveTotal.vertexInclusion
+#print axioms GLCAmitsurEffectiveTotal.vertexAdjoint
+#print axioms GLCAmitsurEffectiveTotal.vertexAdjoint_isIso
+#print axioms GLCAmitsurEffectiveTotal.totalCounit_square
+#print axioms GLCAmitsurEffectiveTotal.totalCounit_quasiIso
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35467,6 +35532,127 @@ example : theta S (front_bijective 0) ((-2 : ℚ) ⊗ₜ[ℚ] (3 : ℚ)) =
 
 end
 end AmitsurOppositeVertexSmoke
+
+namespace AmitsurEffectiveTotalSmoke
+open CategoryTheory TensorProduct
+open scoped TensorProduct
+open GLCAmitsurCofaceAlgebra GLCAmitsurCohomologyRows
+  GLCAmitsurEffectiveTotal GLCFirstQuadrantCoordinates GLCAmitsurStageComplex
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private def eval : (n : ℕ) → power ℚ ℚ n →ₐ[ℚ] ℚ
+  | 0 => AlgHom.id ℚ ℚ
+  | n+1 => Algebra.TensorProduct.lift (AlgHom.id ℚ ℚ) (eval n) (fun _ _ => Commute.all _ _)
+
+private theorem eval_insert (n i : ℕ) :
+    (eval (n+1)).comp (insert ℚ ℚ n i) = eval n := by
+  induction n generalizing i with
+  | zero =>
+    cases i <;> apply DFunLike.ext <;> intro x <;>
+      change (1 : ℚ) * (show ℚ from x) = (show ℚ from x) <;> exact one_mul _
+  | succ n ih =>
+    cases i with
+    | zero =>
+      apply DFunLike.ext
+      intro x
+      change eval (n+1+1) (insert ℚ ℚ (n+1) 0 x) = eval (n+1) x
+      rw [insert_zero_apply]
+      change (1 : ℚ) * eval (n+1) x = _
+      exact one_mul _
+    | succ i =>
+      apply AlgHom.toLinearMap_injective
+      apply TensorProduct.ext'
+      intro b y
+      change eval (n+1+1) (insert ℚ ℚ (n+1) (i+1) (b ⊗ₜ[ℚ] y)) =
+        eval (n+1) (b ⊗ₜ[ℚ] y)
+      rw [insert_succ_tmul]
+      change b * eval (n+1) (insert ℚ ℚ n i y) = b * eval n y
+      exact congrArg (b * ·) (DFunLike.congr_fun (ih i) y)
+
+
+private def C : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ) (fun _ => 0) (fun _ => by simp)
+
+private def D : Diagram ℚ ℚ where
+  obj _ := C
+  face _ _ := 𝟙 _
+  face_comm _ _ _ _ := rfl
+  action p := (Algebra.ofId ℚ (End C)).comp (eval (p+1))
+  respects p i r := by
+    rw [Category.comp_id, Category.id_comp]
+    exact congrArg (algebraMap ℚ (End C))
+      (DFunLike.congr_fun (eval_insert (p+1) i.val) r).symm
+
+private abbrev K := bicomplex D
+private abbrev T := total D
+private abbrev up := ComplexShape.up ℕ
+
+example :
+    (totalCounit D).f 1 ((1 : power ℚ ℚ 1) ⊗ₜ[ℚ]
+      (K.ιTotal up 0 1 1 rfl (-3 : ℚ))) = (-3 : ℚ) := by
+  rw [totalCounit_unit]
+  change project K 0 1 1 rfl (K.ιTotal up 0 1 1 rfl (-3 : ℚ)) = _
+  exact GLCAmitsurAugmentation.apply_comp_id (ι_project K 0 1 1 rfl) _
+
+example :
+    (totalCounit D).f 1 ((1 : power ℚ ℚ 1) ⊗ₜ[ℚ]
+      (K.ιTotal up 1 0 1 rfl (5 : ℚ))) = (0 : ℚ) := by
+  rw [totalCounit_unit]
+  change project K 0 1 1 rfl (K.ιTotal up 1 0 1 rfl (5 : ℚ)) = _
+  exact GLCAmitsurAugmentation.apply_comp_zero (ι_project_other K 1 0 0 1 1 rfl rfl (by decide)) _
+
+private def evalEquiv : (n : ℕ) → power ℚ ℚ n ≃ₐ[ℚ] ℚ
+  | 0 => AlgEquiv.refl
+  | n+1 => (Algebra.TensorProduct.congr (AlgEquiv.refl : ℚ ≃ₐ[ℚ] ℚ)
+      (evalEquiv n)).trans (Algebra.TensorProduct.rid ℚ ℚ ℚ)
+
+private theorem evalEquiv_read (n : ℕ) (x : power ℚ ℚ n) :
+    evalEquiv n x = eval n x := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    induction x using TensorProduct.induction_on with
+    | zero => simp
+    | add x y hx hy => simp only [map_add, hx, hy]
+    | tmul b y =>
+      change evalEquiv n y * b = b * eval n y
+      rw [ih, mul_comm]
+
+private def cofaceEquiv (p : ℕ) :
+    power ℚ ℚ (p+1) ≃ₐ[ℚ] power ℚ ℚ (p+2) :=
+  (evalEquiv (p+1)).trans (evalEquiv (p+2)).symm
+
+private theorem cofaceRing_eq (p : ℕ) (i : Fin (p+2)) :
+    cofaceRing ℚ ℚ p i = (cofaceEquiv p).toRingEquiv.toRingHom := by
+  apply RingHom.ext
+  intro x
+  apply (evalEquiv (p+2)).injective
+  change evalEquiv (p+2) (insert ℚ ℚ (p+1) i.val x) =
+    evalEquiv (p+2) ((evalEquiv (p+2)).symm (evalEquiv (p+1) x))
+  rw [AlgEquiv.apply_symm_apply, evalEquiv_read, evalEquiv_read]
+  exact DFunLike.congr_fun (eval_insert (p+1) i.val) x
+
+private theorem cartesian (p : ℕ) (i : Fin (p+2)) : QuasiIso (stageAdjoint D p i) := by
+  haveI component (q : ℕ) : IsIso ((stageFace D p i).f q) := by
+    apply (ConcreteCategory.isIso_iff_bijective _).mpr
+    change Function.Bijective (id : ℚ → ℚ)
+    exact Function.bijective_id
+  haveI : (ModuleCat.restrictScalars (cofaceRing ℚ ℚ p i)).IsEquivalence := by
+    rw [cofaceRing_eq p i]
+    infer_instance
+  haveI adjointComponent (q : ℕ) : IsIso ((stageAdjoint D p i).f q) := by
+    let e := ModuleCat.extendRestrictScalarsAdj (cofaceRing ℚ ℚ p i)
+    change IsIso ((e.homEquiv _ _).symm ((stageFace D p i).f q))
+    rw [Adjunction.homEquiv_counit]
+    infer_instance
+  letI := HomologicalComplex.Hom.isIso_of_components (stageAdjoint D p i)
+  infer_instance
+
+example : QuasiIso (totalCounit D) :=
+  totalCounit_quasiIso D (fun p => cartesian p 0) (cartesian 0 1)
+
+end
+end AmitsurEffectiveTotalSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -36952,6 +37138,66 @@ expected = {
     "GLCAmitsurOppositeVertex.vertexFixed_eq",
     "GLCAmitsurOppositeVertex.vertexCompare_bijective",
     "GLCAmitsurOppositeVertex.cartesianExact",
+    "GLCAmitsurCofaceCancellation.cancelPairs",
+    "GLCAmitsurCohomologyRows.Complex",
+    "GLCAmitsurCohomologyRows.hFunctor",
+    "GLCAmitsurCohomologyRows.cohomology_smul",
+    "GLCAmitsurCohomologyRows.Diagram",
+    "GLCAmitsurCohomologyRows.cohomologyAction",
+    "GLCAmitsurCohomologyRows.cohomologyRow",
+    "GLCAmitsurCohomologyRows.differential",
+    "GLCAmitsurCohomologyRows.differential_square",
+    "GLCAmitsurCohomologyRows.bicomplex",
+    "GLCAmitsurCohomologyRows.differential_cohomology",
+    "GLCAmitsurCohomologyRows.verticalRow_d",
+    "GLCAmitsurCohomologyRows.positiveExact_of_cohomology",
+    "GLCAmitsurCohomologyRows.edge_of_cohomology",
+    "GLCAmitsurStageComplex.actionAt",
+    "GLCAmitsurStageComplex.stageModuleAt",
+    "GLCAmitsurStageComplex.stageTowerAt",
+    "GLCAmitsurStageComplex.stageObjAt",
+    "GLCAmitsurStageComplex.stageDiff",
+    "GLCAmitsurStageComplex.stageDiff_apply",
+    "GLCAmitsurStageComplex.stageComplex",
+    "GLCAmitsurStageComplex.stageComplex_d",
+    "GLCAmitsurStageComplex.forgetStage",
+    "GLCAmitsurStageComplex.forgetStageComplex",
+    "GLCAmitsurStageComplex.restrictAt",
+    "GLCAmitsurStageComplex.restrictComplex",
+    "GLCAmitsurStageComplex.cofaceRing",
+    "GLCAmitsurStageComplex.restrictCoface",
+    "GLCAmitsurStageComplex.extendCoface",
+    "GLCAmitsurStageComplex.stageFaceAt",
+    "GLCAmitsurStageComplex.stageFace",
+    "GLCAmitsurStageComplex.stageAdjoint",
+    "GLCAmitsurStageCohomology.cycleClass_smul",
+    "GLCAmitsurStageCohomology.stageH",
+    "GLCAmitsurStageCohomology.stageH_read",
+    "GLCAmitsurStageCohomology.stageH_action",
+    "GLCAmitsurStageCohomology.stageHLinear",
+    "GLCAmitsurStageCohomology.stageAdjoint_unit",
+    "GLCAmitsurStageCohomology.rowArrow",
+    "GLCAmitsurStageCohomology.rowAdjoint",
+    "GLCAmitsurStageCohomology.cohomologyAdjoint_square",
+    "GLCAmitsurStageCohomology.rowAdjoint_isIso",
+    "GLCAmitsurStageCohomology.edge_of_cartesian_chain",
+    "GLCAmitsurEffectiveTotal.total",
+    "GLCAmitsurEffectiveTotal.firstMap",
+    "GLCAmitsurEffectiveTotal.firstMap_read",
+    "GLCAmitsurEffectiveTotal.kernelFixed",
+    "GLCAmitsurEffectiveTotal.kernelFixed_read",
+    "GLCAmitsurEffectiveTotal.edgeFixed",
+    "GLCAmitsurEffectiveTotal.edgeFixed_read",
+    "GLCAmitsurEffectiveTotal.edgeFixed_isIso",
+    "GLCAmitsurEffectiveTotal.totalEdge",
+    "GLCAmitsurEffectiveTotal.totalCounit",
+    "GLCAmitsurEffectiveTotal.totalCounit_unit",
+    "GLCAmitsurEffectiveTotal.fixedObj",
+    "GLCAmitsurEffectiveTotal.vertexInclusion",
+    "GLCAmitsurEffectiveTotal.vertexAdjoint",
+    "GLCAmitsurEffectiveTotal.vertexAdjoint_isIso",
+    "GLCAmitsurEffectiveTotal.totalCounit_square",
+    "GLCAmitsurEffectiveTotal.totalCounit_quasiIso",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
