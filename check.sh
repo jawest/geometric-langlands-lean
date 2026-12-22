@@ -271,6 +271,8 @@ import GLCFirstQuadrantCoordinates
 import GLCFirstQuadrantElimination
 import GLCFlatCofaceHomology
 import GLCAmitsurCofaceAlgebra
+import GLCAmitsurCofaceFlat
+import GLCAmitsurSignedFaces
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21344,6 +21346,26 @@ set_option warningAsError true
 #print axioms GLCAmitsurCofaceAlgebra.insert_succ_tmul
 #print axioms GLCAmitsurCofaceAlgebra.insert_comm
 #print axioms GLCAmitsurCofaceAlgebra.face_comm
+#print axioms GLCAmitsurCofaceFlat.swapFront
+#print axioms GLCAmitsurCofaceFlat.swapFront_tmul
+#print axioms GLCAmitsurCofaceFlat.moveFront
+#print axioms GLCAmitsurCofaceFlat.moveFront_zero
+#print axioms GLCAmitsurCofaceFlat.moveFront_succ
+#print axioms GLCAmitsurCofaceFlat.moveFront_insert
+#print axioms GLCAmitsurCofaceFlat.baseChange
+#print axioms GLCAmitsurCofaceFlat.baseChange_unit
+#print axioms GLCAmitsurCofaceFlat.baseChangeLinear
+#print axioms GLCAmitsurCofaceFlat.face_flat
+#print axioms GLCAmitsurSignedFaces.moduleInsert
+#print axioms GLCAmitsurSignedFaces.moduleInsert_zero
+#print axioms GLCAmitsurSignedFaces.moduleInsert_succ
+#print axioms GLCAmitsurSignedFaces.alternating
+#print axioms GLCAmitsurSignedFaces.alternating_eq_δ
+#print axioms GLCAmitsurSignedFaces.coefficientTensor
+#print axioms GLCAmitsurSignedFaces.coefficientTensor_succ
+#print axioms GLCAmitsurSignedFaces.coefficientTensor_insert
+#print axioms GLCAmitsurSignedFaces.algebraAlternating
+#print axioms GLCAmitsurSignedFaces.coefficientTensor_alternating
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34945,6 +34967,121 @@ example : eval2 (face ℚ B 1 1 input) = -2 := by
 end
 
 end AmitsurCofaceAlgebraSmoke
+
+namespace AmitsurCofaceFlatSmoke
+
+open GLCAmitsurCofaceAlgebra GLCAmitsurCofaceFlat
+open scoped TensorProduct
+
+noncomputable section
+
+private abbrev B := ℚ × ℚ
+
+private def eval1 : power ℚ B 1 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ)
+    (fun _ _ => Commute.all _ _)
+
+private def eval2 : power ℚ B 2 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1
+    (fun _ _ => Commute.all _ _)
+
+private def input : power ℚ B 1 := ((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ)
+
+example : eval2 (baseChangeLinear ℚ B 1 0 (input ⊗ₜ[ℚ] (1 : B))) = 5 := by
+  change eval2 (baseChange ℚ B 1 0 (input ⊗ₜ[ℚ] (1 : B))) = 5
+  rw [baseChange_unit]
+  rw [insert_zero_apply]
+  change Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1 _
+    ((1 : B) ⊗ₜ[ℚ] input) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]
+  change Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ) _
+    (((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ)) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, mul_one]
+  rfl
+
+example : eval2 (baseChangeLinear ℚ B 1 1 (input ⊗ₜ[ℚ] (1 : B))) = -2 := by
+  change eval2 (baseChange ℚ B 1 1 (input ⊗ₜ[ℚ] (1 : B))) = _
+  rw [baseChange_unit]
+  change eval2 (insert ℚ B (0+1) (0+1) (((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [insert_succ_tmul, insert_zero_apply]
+  change Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1 _
+    (((-2, 5) : B) ⊗ₜ[ℚ] ((1 : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [Algebra.TensorProduct.lift_tmul]
+  change (-2 : ℚ) * (Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ) _
+    ((1 : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, map_one, one_mul, mul_one]
+
+example :
+    letI : Algebra (power ℚ B 1) (power ℚ B 2) := (face ℚ B 1 1).toAlgebra
+    Module.Flat (power ℚ B 1) (power ℚ B 2) :=
+  face_flat ℚ B 1 1
+
+end
+
+end AmitsurCofaceFlatSmoke
+
+namespace AmitsurSignedFacesSmoke
+
+open GLCAmitsurCofaceAlgebra GLCAmitsurSignedFaces
+open scoped TensorProduct
+
+noncomputable section
+
+private abbrev B := ℚ × ℚ
+
+private def eval1 : power ℚ B 1 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ)
+    (fun _ _ => Commute.all _ _)
+
+private def eval2 : power ℚ B 2 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1
+    (fun _ _ => Commute.all _ _)
+
+private def input : power ℚ B 1 := ((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ)
+
+private theorem read0 : eval2 (face ℚ B 1 0 input) = 5 := by
+  change eval2 (insert ℚ B 1 0 input) = 5
+  rw [insert_zero_apply]
+  change Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1 _
+    ((1 : B) ⊗ₜ[ℚ] input) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]
+  change Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ) _
+    (((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ)) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, mul_one]
+  rfl
+
+private theorem read1 : eval2 (face ℚ B 1 1 input) = -2 := by
+  change eval2 (insert ℚ B (0+1) (0+1) (((-2, 5) : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [insert_succ_tmul, insert_zero_apply]
+  change Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1 _
+    (((-2, 5) : B) ⊗ₜ[ℚ] ((1 : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [Algebra.TensorProduct.lift_tmul]
+  change (-2 : ℚ) * (Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ) _
+    ((1 : B) ⊗ₜ[ℚ] (1 : ℚ))) = _
+  rw [Algebra.TensorProduct.lift_tmul, map_one, map_one, one_mul, mul_one]
+
+private abbrev M := ModuleCat.of ℚ ℚ
+
+private def evalSigned : power ℚ B 2 ⊗[ℚ] M →ₗ[ℚ] ℚ :=
+  (TensorProduct.rid ℚ ℚ).toLinearMap.comp (eval2.toLinearMap.rTensor M)
+
+private theorem evalSigned_pure (x : power ℚ B 2) :
+    evalSigned (x ⊗ₜ[ℚ] (1 : M)) = eval2 x := by
+  simp [evalSigned, LinearMap.rTensor_tmul, TensorProduct.rid_tmul]
+
+example : evalSigned (algebraAlternating ℚ B M 1 (input ⊗ₜ[ℚ] (1 : M))) = 7 := by
+  rw [algebraAlternating, Fin.sum_univ_two]
+  simp only [LinearMap.add_apply, LinearMap.smul_apply, Fin.val_zero, Fin.val_one,
+    pow_zero, pow_one, one_smul, neg_one_smul, LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply,
+    map_add, map_neg, evalSigned_pure, read0, read1]
+  have h₀ := evalSigned_pure (face ℚ B 1 0 input)
+  have h₁ := evalSigned_pure (face ℚ B 1 1 input)
+  rw [h₀, h₁, read0, read1]
+  norm_num
+
+end
+
+end AmitsurSignedFacesSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -36328,6 +36465,26 @@ expected = {
     "GLCAmitsurCofaceAlgebra.insert_succ_tmul",
     "GLCAmitsurCofaceAlgebra.insert_comm",
     "GLCAmitsurCofaceAlgebra.face_comm",
+    "GLCAmitsurCofaceFlat.swapFront",
+    "GLCAmitsurCofaceFlat.swapFront_tmul",
+    "GLCAmitsurCofaceFlat.moveFront",
+    "GLCAmitsurCofaceFlat.moveFront_zero",
+    "GLCAmitsurCofaceFlat.moveFront_succ",
+    "GLCAmitsurCofaceFlat.moveFront_insert",
+    "GLCAmitsurCofaceFlat.baseChange",
+    "GLCAmitsurCofaceFlat.baseChange_unit",
+    "GLCAmitsurCofaceFlat.baseChangeLinear",
+    "GLCAmitsurCofaceFlat.face_flat",
+    "GLCAmitsurSignedFaces.moduleInsert",
+    "GLCAmitsurSignedFaces.moduleInsert_zero",
+    "GLCAmitsurSignedFaces.moduleInsert_succ",
+    "GLCAmitsurSignedFaces.alternating",
+    "GLCAmitsurSignedFaces.alternating_eq_δ",
+    "GLCAmitsurSignedFaces.coefficientTensor",
+    "GLCAmitsurSignedFaces.coefficientTensor_succ",
+    "GLCAmitsurSignedFaces.coefficientTensor_insert",
+    "GLCAmitsurSignedFaces.algebraAlternating",
+    "GLCAmitsurSignedFaces.coefficientTensor_alternating",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

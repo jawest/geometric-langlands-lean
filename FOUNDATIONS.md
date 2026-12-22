@@ -6158,3 +6158,19 @@ without flatness or a splitting. The rational product-algebra regression
 reads the two insertions on the same pure tensor and obtains distinct values
 (5 and −2). Flatness of these individual maps and the comparison of their
 alternating sum with the module Amitsur differential are separate steps.
+
+### Flat Amitsur cofaces and the signed differential
+
+`GLCAmitsurCofaceFlat` transports the leftmost inserted factor to the
+specified position by an actual algebra equivalence. Its source-stage linear
+equivalence with the base-change tensor uses precisely the scalar action via
+the coface. Consequently every coface is flat if the covering algebra is
+flat over the base.
+
+`GLCAmitsurSignedFaces` compares each coface tensored with an arbitrary
+coefficient module against the corresponding recursive module map. The
+alternating sum under that comparison is the existing augmented Amitsur
+differential. The rational product-algebra example distinguishes 5 and −2
+under the two cofaces and checks their signed difference 7. This does not
+yet identify the cohomology rows of a general cartesian diagram or establish
+coherent descent.
