@@ -6174,3 +6174,20 @@ differential. The rational product-algebra example distinguishes 5 and −2
 under the two cofaces and checks their signed difference 7. This does not
 yet identify the cohomology rows of a general cartesian diagram or establish
 coherent descent.
+
+### Positive overlap coordinates and propagation of fixed classes
+
+`GLCAmitsurNonemptyPowers` removes the trailing base factor from positive
+Amitsur stages, starting with B and the ordinary double and triple tensor
+products. The comparison commutes with every insertion. It identifies the
+two overlap maps with Mathlib's inclusions and reads the three triple
+coordinates on pure tensors.
+
+`GLCAmitsurFixedPropagation` propagates the degree-zero equalizer maps
+along every coface of a strict row. In the semilinear model it constructs
+the actual stage-tensor comparison, proves termwise compatibility with
+all cofaces and the signed differential, and shows that the higher
+comparisons are iterated front base changes. Positive-column exactness
+follows if the vertex comparison and the front relative maps are bijective.
+Verifying these hypotheses for the cohomology of an arbitrary cartesian
+diagram, and coherent or unbounded descent, are separate.

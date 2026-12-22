@@ -273,6 +273,8 @@ import GLCFlatCofaceHomology
 import GLCAmitsurCofaceAlgebra
 import GLCAmitsurCofaceFlat
 import GLCAmitsurSignedFaces
+import GLCAmitsurNonemptyPowers
+import GLCAmitsurFixedPropagation
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21366,6 +21368,38 @@ set_option warningAsError true
 #print axioms GLCAmitsurSignedFaces.coefficientTensor_insert
 #print axioms GLCAmitsurSignedFaces.algebraAlternating
 #print axioms GLCAmitsurSignedFaces.coefficientTensor_alternating
+#print axioms GLCAmitsurNonemptyPowers.stage
+#print axioms GLCAmitsurNonemptyPowers.trim
+#print axioms GLCAmitsurNonemptyPowers.trim_zero
+#print axioms GLCAmitsurNonemptyPowers.trim_succ
+#print axioms GLCAmitsurNonemptyPowers.insertPos
+#print axioms GLCAmitsurNonemptyPowers.insertPos_zero
+#print axioms GLCAmitsurNonemptyPowers.insertPos_one_stage_zero
+#print axioms GLCAmitsurNonemptyPowers.insertPos_succ
+#print axioms GLCAmitsurNonemptyPowers.trim_insert
+#print axioms GLCAmitsurNonemptyPowers.overlap_faces
+#print axioms GLCAmitsurNonemptyPowers.triple_faces
+#print axioms GLCAmitsurNonemptyPowers.insertPos_comm
+#print axioms GLCAmitsurFixedPropagation.Faces
+#print axioms GLCAmitsurFixedPropagation.Faces.fixed
+#print axioms GLCAmitsurFixedPropagation.Faces.fixed_eq
+#print axioms GLCAmitsurFixedPropagation.Faces.fromFixed
+#print axioms GLCAmitsurFixedPropagation.Faces.face_fromFixed
+#print axioms GLCAmitsurFixedPropagation.Faces.face_fromFixed_apply
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compare
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compare_tmul
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compare_face
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.differential
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compare_differential
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compareRow
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compareRow_differential
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.exact_differential
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.frontStep
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.frontStep_tmul
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compare_succ
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compare_bijective
+#print axioms GLCAmitsurFixedPropagation.SemilinearFaces.exact_of_vertex_and_front
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35082,6 +35116,171 @@ example : evalSigned (algebraAlternating ℚ B M 1 (input ⊗ₜ[ℚ] (1 : M))) 
 end
 
 end AmitsurSignedFacesSmoke
+
+namespace AmitsurNonemptyPowersSmoke
+
+open GLCAmitsurCofaceAlgebra GLCAmitsurNonemptyPowers
+open scoped TensorProduct
+noncomputable section
+
+private abbrev B := ℚ × ℚ
+
+private def read2 : stage ℚ B 1 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.fst ℚ ℚ ℚ)
+    (fun _ _ => Commute.all _ _)
+
+private def read3 : stage ℚ B 2 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) read2
+    (fun _ _ => Commute.all _ _)
+
+private theorem readPure (a b c : B) :
+    read3 (a ⊗ₜ[ℚ] (b ⊗ₜ[ℚ] c)) = a.1 * b.2 * c.1 := by
+  change Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) read2 _
+    (a ⊗ₜ[ℚ] (b ⊗ₜ[ℚ] c)) = _
+  rw [Algebra.TensorProduct.lift_tmul]
+  change a.1 * Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.fst ℚ ℚ ℚ) _
+    (b ⊗ₜ[ℚ] c) = _
+  rw [Algebra.TensorProduct.lift_tmul]
+  exact (mul_assoc _ _ _).symm
+
+private def x : power ℚ B 2 := ((2,3) : B) ⊗ₜ[ℚ] (((5,7) : B) ⊗ₜ[ℚ] (1 : ℚ))
+
+private theorem readCoface (i : ℕ) :
+    read3 (trim ℚ B 2 (insert ℚ B 2 i x)) =
+      read3 (insertPos ℚ B 1 i (((2,3) : B) ⊗ₜ[ℚ] ((5,7) : B))) := by
+  have h := DFunLike.congr_fun (trim_insert ℚ B 1 i) x
+  change trim ℚ B 2 (insert ℚ B 2 i x) = insertPos ℚ B 1 i (trim ℚ B 1 x) at h
+  rw [h]
+  change read3 (insertPos ℚ B 1 i
+    (trim ℚ B 1 (((2,3) : B) ⊗ₜ[ℚ] (((5,7) : B) ⊗ₜ[ℚ] (1 : ℚ))))) = _
+  rw [trim_succ, trim_zero, one_smul]
+
+example : read3 (trim ℚ B 2 (insert ℚ B 2 0 x)) = 15 := by
+  rw [readCoface, (triple_faces ℚ B (2,3) (5,7)).1, readPure]
+  norm_num
+
+example : read3 (trim ℚ B 2 (insert ℚ B 2 1 x)) = 10 := by
+  rw [readCoface, (triple_faces ℚ B (2,3) (5,7)).2.1, readPure]
+  norm_num
+
+example : read3 (trim ℚ B 2 (insert ℚ B 2 2 x)) = 14 := by
+  rw [readCoface, (triple_faces ℚ B (2,3) (5,7)).2.2, readPure]
+  norm_num
+
+end
+end AmitsurNonemptyPowersSmoke
+
+namespace AmitsurFixedPropagationSmoke
+
+open GLCAmitsurFixedPropagation GLCAmitsurCofaceAlgebra
+open scoped TensorProduct
+noncomputable section
+
+private abbrev V := ℚ × ℚ
+
+private def swap : V →ₗ[ℚ] V where
+  toFun x := (x.2,x.1)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+private def sumBoth : V →ₗ[ℚ] V where
+  toFun x := (x.1+x.2,x.1+x.2)
+  map_add' x y := by
+    change (x.1+y.1+(x.2+y.2),x.1+y.1+(x.2+y.2)) =
+      (x.1+x.2+(y.1+y.2),x.1+x.2+(y.1+y.2))
+    rw [add_add_add_comm]
+  map_smul' a x := by
+    change (a*x.1+a*x.2,a*x.1+a*x.2) = (a*(x.1+x.2),a*(x.1+x.2))
+    rw [mul_add]
+
+private def f : (n : ℕ) → Fin (n+2) → V →ₗ[ℚ] V
+  | 0, i => if i = 0 then LinearMap.id else swap
+  | _+1, _ => sumBoth
+
+private def D : Faces ℚ where
+  obj _ := ModuleCat.of ℚ V
+  face := f
+  face_comm n i j _ := by
+    cases n with
+    | succ n => rfl
+    | zero =>
+      apply LinearMap.ext
+      intro x
+      fin_cases i <;> fin_cases j <;>
+        simp [f, swap, sumBoth, add_comm, LinearMap.comp_apply]
+
+private def z : D.fixed := ⟨(3,3), by
+  change ((3-3,3-3) : V) = (0,0)
+  norm_num⟩
+
+example : ((3,5) : V) ∉ D.fixed := by
+  intro h
+  have hh := D.fixed_eq ⟨(3,5),h⟩
+  change ((3,5) : V) = (5,3) at hh
+  have h' := congrArg Prod.fst hh
+  norm_num at h'
+
+example : D.fromFixed 2 z = ((6,6) : V) := by
+  change ((3+3,3+3) : V) = _
+  norm_num
+
+example : D.face 2 3 (D.fromFixed 2 z) = ((12,12) : V) := by
+  rw [D.face_fromFixed_apply]
+  change ((3+3+(3+3),3+3+(3+3)) : V) = _
+  norm_num
+
+private abbrev B := ℚ × ℚ
+
+private def eval : (n : ℕ) → power ℚ B n →ₐ[ℚ] ℚ
+  | 0 => AlgHom.id ℚ ℚ
+  | k+1 => Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) (eval k)
+      (fun _ _ => Commute.all _ _)
+
+private theorem eval_insert (n i : ℕ) :
+    (eval (n+1)).comp (insert ℚ B n i) = eval n := by
+  induction n generalizing i with
+  | zero =>
+    cases i <;> apply DFunLike.ext <;> intro y <;>
+      change (1 : ℚ) * (show ℚ from y) = (show ℚ from y) <;> exact one_mul _
+  | succ n ih =>
+    cases i with
+    | zero =>
+      apply DFunLike.ext
+      intro y
+      change eval (n+1+1) (insert ℚ B (n+1) 0 y) = eval (n+1) y
+      rw [insert_zero_apply]
+      change (1 : ℚ) * eval (n+1) y = _
+      exact one_mul _
+    | succ i =>
+      apply AlgHom.toLinearMap_injective
+      apply TensorProduct.ext'
+      intro b y
+      change eval (n+1+1) (insert ℚ B (n+1) (i+1) (b ⊗ₜ[ℚ] y)) =
+        eval (n+1) (b ⊗ₜ[ℚ] y)
+      rw [insert_succ_tmul]
+      change b.1 * eval (n+1) (insert ℚ B n i y) = b.1 * eval n y
+      exact congrArg (b.1 * ·) (DFunLike.congr_fun (ih i) y)
+
+private def S : SemilinearFaces ℚ B where
+  toFaces := D
+  action n := (Algebra.ofId ℚ (Module.End ℚ (D.obj n))).comp (eval (n+1))
+  respects n i p y := by
+    change D.face n i (eval (n+1) p • y) =
+      eval (n+2) (GLCAmitsurCofaceAlgebra.face ℚ B (n+1) i p) • D.face n i y
+    rw [map_smul]
+    exact congrArg (· • D.face n i y) (DFunLike.congr_fun (eval_insert (n+1) i.val) p).symm
+
+example : S.frontStep 1 (((-2,5) : B) ⊗ₜ[ℚ] D.fromFixed 1 z) = ((-12,-12) : V) := by
+  rw [S.frontStep_tmul]
+  change (eval 3 (((-2,5) : B) ⊗ₜ[ℚ] (1 : power ℚ B 2))) • ((3+3,3+3) : V) = _
+  have h : eval 3 (((-2,5) : B) ⊗ₜ[ℚ] (1 : power ℚ B 2)) = -2 := by
+    change (-2 : ℚ) * eval 2 1 = _
+    rw [map_one, mul_one]
+  rw [h]
+  norm_num [Prod.smul_mk]
+
+end
+end AmitsurFixedPropagationSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -36485,6 +36684,38 @@ expected = {
     "GLCAmitsurSignedFaces.coefficientTensor_insert",
     "GLCAmitsurSignedFaces.algebraAlternating",
     "GLCAmitsurSignedFaces.coefficientTensor_alternating",
+    "GLCAmitsurNonemptyPowers.stage",
+    "GLCAmitsurNonemptyPowers.trim",
+    "GLCAmitsurNonemptyPowers.trim_zero",
+    "GLCAmitsurNonemptyPowers.trim_succ",
+    "GLCAmitsurNonemptyPowers.insertPos",
+    "GLCAmitsurNonemptyPowers.insertPos_zero",
+    "GLCAmitsurNonemptyPowers.insertPos_one_stage_zero",
+    "GLCAmitsurNonemptyPowers.insertPos_succ",
+    "GLCAmitsurNonemptyPowers.trim_insert",
+    "GLCAmitsurNonemptyPowers.overlap_faces",
+    "GLCAmitsurNonemptyPowers.triple_faces",
+    "GLCAmitsurNonemptyPowers.insertPos_comm",
+    "GLCAmitsurFixedPropagation.Faces",
+    "GLCAmitsurFixedPropagation.Faces.fixed",
+    "GLCAmitsurFixedPropagation.Faces.fixed_eq",
+    "GLCAmitsurFixedPropagation.Faces.fromFixed",
+    "GLCAmitsurFixedPropagation.Faces.face_fromFixed",
+    "GLCAmitsurFixedPropagation.Faces.face_fromFixed_apply",
+    "GLCAmitsurFixedPropagation.SemilinearFaces",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.compare",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.compare_tmul",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.compare_face",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.differential",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.compare_differential",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.compareRow",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.compareRow_differential",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.exact_differential",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.frontStep",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.frontStep_tmul",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.compare_succ",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.compare_bijective",
+    "GLCAmitsurFixedPropagation.SemilinearFaces.exact_of_vertex_and_front",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
