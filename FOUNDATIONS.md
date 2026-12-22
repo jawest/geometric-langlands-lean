@@ -6206,3 +6206,14 @@ coassociativity and surjectivity of the opposite overlap map. Multiplication
 after the opposite overlap factors through a surjective idempotent, hence
 that endomorphism is the identity. Constructing those overlap maps and
 proving the cartesian vertex comparison are separate steps.
+
+### Strict cartesian Amitsur rows
+
+`GLCAmitsurNormalizedCoassoc` identifies the middle and last overlap routes
+in leading-factor coordinates and proves coassociativity of the normalized
+opposite vertex map. `GLCAmitsurOppositeVertex` compares the actual opposite
+adjunction with this map, constructs the ordinary descent datum, and
+identifies its invariants with the degree-zero equalizer. Flat recovery
+shows the vertex comparison is bijective. Under faithful flatness, front
+cartesian adjoints and the opposite vertex adjoint imply positive-column
+exactness of a strict row. This is not yet coherent or unbounded descent.

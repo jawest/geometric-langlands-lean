@@ -278,6 +278,8 @@ import GLCAmitsurFixedPropagation
 import GLCAmitsurFrontTensor
 import GLCAmitsurFrontCartesian
 import GLCAmitsurCounitFromOverlap
+import GLCAmitsurNormalizedCoassoc
+import GLCAmitsurOppositeVertex
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21427,6 +21429,32 @@ set_option warningAsError true
 #print axioms GLCAmitsurCounitFromOverlap.opposite_counit
 #print axioms GLCAmitsurCounitFromOverlap.counit_of_opposite_surjective
 #print axioms GLCAmitsurCounitFromOverlap.datumOfOverlap
+#print axioms GLCAmitsurNormalizedCoassoc.rho
+#print axioms GLCAmitsurNormalizedCoassoc.rho_eq
+#print axioms GLCAmitsurNormalizedCoassoc.normalize_rho
+#print axioms GLCAmitsurNormalizedCoassoc.coassoc
+#print axioms GLCAmitsurNormalizedCoassoc.front_unit
+#print axioms GLCAmitsurNormalizedCoassoc.front_succ_face
+#print axioms GLCAmitsurNormalizedCoassoc.actual_coassoc
+#print axioms GLCAmitsurNormalizedCoassoc.vertexRing
+#print axioms GLCAmitsurNormalizedCoassoc.vertexModule
+#print axioms GLCAmitsurNormalizedCoassoc.vertexTower
+#print axioms GLCAmitsurNormalizedCoassoc.front_left_action
+#print axioms GLCAmitsurNormalizedCoassoc.front_right_action
+#print axioms GLCAmitsurNormalizedCoassoc.actualRho
+#print axioms GLCAmitsurOppositeVertex.oppositeRing
+#print axioms GLCAmitsurOppositeVertex.oppositeArrow
+#print axioms GLCAmitsurOppositeVertex.oppositeAdjoint
+#print axioms GLCAmitsurOppositeVertex.oppositeAdjoint_tmul
+#print axioms GLCAmitsurOppositeVertex.oppositeEquiv
+#print axioms GLCAmitsurOppositeVertex.oppositeEquiv_symm_tmul
+#print axioms GLCAmitsurOppositeVertex.theta
+#print axioms GLCAmitsurOppositeVertex.theta_read
+#print axioms GLCAmitsurOppositeVertex.theta_surjective
+#print axioms GLCAmitsurOppositeVertex.vertexDatum
+#print axioms GLCAmitsurOppositeVertex.vertexFixed_eq
+#print axioms GLCAmitsurOppositeVertex.vertexCompare_bijective
+#print axioms GLCAmitsurOppositeVertex.cartesianExact
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35358,6 +35386,87 @@ example (theta : ℚ ⊗[ℚ] ℚ →ₗ[ℚ] ℚ ⊗[ℚ] ℚ)
 
 end
 end AmitsurCounitFromOverlapSmoke
+
+namespace AmitsurOppositeVertexSmoke
+open CategoryTheory TensorProduct
+open scoped TensorProduct ChangeOfRings
+open GLCAmitsurCofaceAlgebra GLCAmitsurFixedPropagation GLCAmitsurFrontCartesian
+  GLCAmitsurNormalizedCoassoc GLCAmitsurOppositeVertex
+noncomputable section
+
+private def eval : (n : ℕ) → power ℚ ℚ n →ₐ[ℚ] ℚ
+  | 0 => AlgHom.id ℚ ℚ
+  | n+1 => Algebra.TensorProduct.lift (AlgHom.id ℚ ℚ) (eval n) (fun _ _ => Commute.all _ _)
+
+private theorem eval_insert (n i : ℕ) :
+    (eval (n+1)).comp (insert ℚ ℚ n i) = eval n := by
+  induction n generalizing i with
+  | zero =>
+    cases i <;> apply DFunLike.ext <;> intro x <;>
+      change (1 : ℚ) * (show ℚ from x) = (show ℚ from x) <;> exact one_mul _
+  | succ n ih =>
+    cases i with
+    | zero =>
+      apply DFunLike.ext
+      intro x
+      change eval (n+1+1) (insert ℚ ℚ (n+1) 0 x) = eval (n+1) x
+      rw [insert_zero_apply]
+      change (1 : ℚ) * eval (n+1) x = _
+      exact one_mul _
+    | succ i =>
+      apply AlgHom.toLinearMap_injective
+      apply TensorProduct.ext'
+      intro b y
+      change eval (n+1+1) (insert ℚ ℚ (n+1) (i+1) (b ⊗ₜ[ℚ] y)) =
+        eval (n+1) (b ⊗ₜ[ℚ] y)
+      rw [insert_succ_tmul]
+      change b * eval (n+1) (insert ℚ ℚ n i y) = b * eval n y
+      exact congrArg (b * ·) (DFunLike.congr_fun (ih i) y)
+
+private def S : SemilinearFaces ℚ ℚ where
+  obj _ := ModuleCat.of ℚ ℚ
+  face _ _ := LinearMap.id
+  face_comm _ _ _ _ := rfl
+  action n := (Algebra.ofId ℚ (Module.End ℚ ℚ)).comp (eval (n+1))
+  respects n i p y := by
+    change eval (n+1) p * y = eval (n+2) (insert ℚ ℚ (n+1) i.val p) * y
+    exact congrArg (· * y) (DFunLike.congr_fun (eval_insert (n+1) i.val) p).symm
+
+private theorem front_read (n : ℕ) (b x : ℚ) :
+    S.frontStep n (b ⊗ₜ[ℚ] x) = b * x := by
+  rw [S.frontStep_tmul]
+  change (b * eval (n+1) 1) * x = _
+  rw [map_one, mul_one]
+
+private theorem front_bijective (n : ℕ) : Function.Bijective (S.frontStep n) := by
+  have h : S.frontStep n = (TensorProduct.lid ℚ ℚ).toLinearMap := by
+    apply TensorProduct.ext'
+    intro b x
+    exact front_read n b x
+  rw [h]
+  exact (TensorProduct.lid ℚ ℚ).bijective
+
+example : actualRho S (front_bijective 0) (-3 : ℚ) = (1 : ℚ) ⊗ₜ[ℚ] (-3 : ℚ) := by
+  let e := LinearEquiv.ofBijective (S.frontStep 0) (front_bijective 0)
+  apply e.injective
+  change e (rho S.toFaces e (-3 : ℚ)) = S.frontStep 0 ((1 : ℚ) ⊗ₜ[ℚ] (-3 : ℚ))
+  rw [normalize_rho, front_unit]
+  rfl
+
+example : theta S (front_bijective 0) ((-2 : ℚ) ⊗ₜ[ℚ] (3 : ℚ)) =
+    (1 : ℚ) ⊗ₜ[ℚ] (-6 : ℚ) := by
+  let e := LinearEquiv.ofBijective (S.frontStep 0) (front_bijective 0)
+  apply e.injective
+  change S.frontStep 0 (theta S (front_bijective 0) ((-2 : ℚ) ⊗ₜ[ℚ] (3 : ℚ))) =
+    S.frontStep 0 ((1 : ℚ) ⊗ₜ[ℚ] (-6 : ℚ))
+  rw [theta_read, front_right_action, front_read]
+  change S.action 1 ((1 : ℚ) ⊗ₜ[ℚ] vertexRing ℚ ℚ (-2)) (e (rho S.toFaces e (3 : ℚ))) = _
+  rw [normalize_rho]
+  change ((1 : ℚ) * ((-2 : ℚ)*1)) * 3 = 1 * (-6)
+  norm_num
+
+end
+end AmitsurOppositeVertexSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -36817,6 +36926,32 @@ expected = {
     "GLCAmitsurCounitFromOverlap.opposite_counit",
     "GLCAmitsurCounitFromOverlap.counit_of_opposite_surjective",
     "GLCAmitsurCounitFromOverlap.datumOfOverlap",
+    "GLCAmitsurNormalizedCoassoc.rho",
+    "GLCAmitsurNormalizedCoassoc.rho_eq",
+    "GLCAmitsurNormalizedCoassoc.normalize_rho",
+    "GLCAmitsurNormalizedCoassoc.coassoc",
+    "GLCAmitsurNormalizedCoassoc.front_unit",
+    "GLCAmitsurNormalizedCoassoc.front_succ_face",
+    "GLCAmitsurNormalizedCoassoc.actual_coassoc",
+    "GLCAmitsurNormalizedCoassoc.vertexRing",
+    "GLCAmitsurNormalizedCoassoc.vertexModule",
+    "GLCAmitsurNormalizedCoassoc.vertexTower",
+    "GLCAmitsurNormalizedCoassoc.front_left_action",
+    "GLCAmitsurNormalizedCoassoc.front_right_action",
+    "GLCAmitsurNormalizedCoassoc.actualRho",
+    "GLCAmitsurOppositeVertex.oppositeRing",
+    "GLCAmitsurOppositeVertex.oppositeArrow",
+    "GLCAmitsurOppositeVertex.oppositeAdjoint",
+    "GLCAmitsurOppositeVertex.oppositeAdjoint_tmul",
+    "GLCAmitsurOppositeVertex.oppositeEquiv",
+    "GLCAmitsurOppositeVertex.oppositeEquiv_symm_tmul",
+    "GLCAmitsurOppositeVertex.theta",
+    "GLCAmitsurOppositeVertex.theta_read",
+    "GLCAmitsurOppositeVertex.theta_surjective",
+    "GLCAmitsurOppositeVertex.vertexDatum",
+    "GLCAmitsurOppositeVertex.vertexFixed_eq",
+    "GLCAmitsurOppositeVertex.vertexCompare_bijective",
+    "GLCAmitsurOppositeVertex.cartesianExact",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
