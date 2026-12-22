@@ -6341,3 +6341,19 @@ exact in all positive alternating degrees. Injective diagrams are
 retracts of their effacements and therefore have the same positive
 vanishing. The comparison with Mathlib's right derived functors and
 the bounded-below total are still separate.
+
+
+### Ordinary right-derived cosimplicial limits
+
+For cosimplicial modules over a commutative ring, the actual Mathlib
+right-derived limit functor in every nonnegative degree is naturally
+isomorphic to homology of the actual alternating coface complex.
+The proof applies alternating cofaces to an injective resolution.
+Signed vertical elimination gives both quasi-isomorphisms into the same
+total, using pointwise exactness on one side and injective coface
+acyclicity on the other. The interchange is Mathlib's signed total flip.
+Naturality uses maps of injective resolutions, not a functorial choice of
+strict maps. Regressions retain a nonzero signed class in degree zero
+and check positive degrees on cofree families. This computes ordinary
+derived functors on cosimplicial modules, not a homotopy-coherent
+descent equivalence or an unbounded totalization theorem.

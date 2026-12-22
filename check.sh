@@ -309,6 +309,14 @@ import GLCSimplexCofreeContraction
 import GLCSimplexCofreeAdjunction
 import GLCSimplexCofreeEffacement
 import GLCSimplexInjectiveAcyclic
+import GLCSimplexEnoughInjectives
+import GLCFirstQuadrantTotalFlip
+import GLCFirstQuadrantVerticalElimination
+import GLCFirstQuadrantBottom
+import GLCCosimplicialResolutionBicomplex
+import GLCCosimplicialResolutionCofaceComparison
+import GLCCosimplicialResolutionLimitComparison
+import GLCCosimplicialRightDerivedLimit
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21726,6 +21734,61 @@ set_option warningAsError true
 #print axioms GLCSimplexCofreeCochains.family_exact_succ
 #print axioms GLCSimplexCofreeCochains.exists_effacement
 #print axioms GLCSimplexCofreeCochains.injective_exact_succ
+#print axioms GLCSimplexCofreeCochains.familyLift
+#print axioms GLCSimplexCofreeCochains.familyLift_projection
+#print axioms GLCSimplexCofreeCochains.family_ext
+#print axioms GLCSimplexCofreeCochains.cofree_injective
+#print axioms GLCSimplexCofreeCochains.family_injective
+#print axioms GLCSimplexCofreeCochains.enoughInjectives
+#print axioms GLCFirstQuadrantTotalFlip.upNatSymmetry
+#print axioms GLCFirstQuadrantTotalFlip.upNatSymmetrySymmetry
+#print axioms GLCFirstQuadrantTotalFlip.flipIso
+#print axioms GLCFirstQuadrantTotalFlip.flip_read
+#print axioms GLCFirstQuadrantVerticalElimination.leading_closed
+#print axioms GLCFirstQuadrantVerticalElimination.erase_leading
+#print axioms GLCFirstQuadrantVerticalElimination.erase_through
+#print axioms GLCFirstQuadrantVerticalElimination.bottom_representation
+#print axioms GLCFirstQuadrantBottom.Bottom
+#print axioms GLCFirstQuadrantBottom.bottomMap
+#print axioms GLCFirstQuadrantBottom.bottomMap_apply
+#print axioms GLCFirstQuadrantBottom.lift_of_closed
+#print axioms GLCFirstQuadrantBottom.iota_injective
+#print axioms GLCFirstQuadrantBottom.bottomMap_below
+#print axioms GLCFirstQuadrantBottom.bottomMap_inj
+#print axioms GLCFirstQuadrantBottom.lift_bottom
+#print axioms GLCFirstQuadrantBottom.bottomMap_homology_surjective
+#print axioms GLCFirstQuadrantBottom.bottomMap_homology_injective
+#print axioms GLCFirstQuadrantBottom.bottomMap_quasiIso
+#print axioms GLCCosimplicialResolutionBicomplex.alternating
+#print axioms GLCCosimplicialResolutionBicomplex.alternatingAdditive
+#print axioms GLCCosimplicialResolutionBicomplex.resolutionBicomplex
+#print axioms GLCCosimplicialResolutionBicomplex.valueAt
+#print axioms GLCCosimplicialResolutionBicomplex.flip_obj_eq
+#print axioms GLCCosimplicialResolutionBicomplex.exactAt_resolution_succ
+#print axioms GLCCosimplicialResolutionBicomplex.cofaceAugmentation
+#print axioms GLCCosimplicialResolutionBicomplex.cofaceAugmentation_next_zero
+#print axioms GLCCosimplicialResolutionBicomplex.cofaceAugmentationKernel
+#print axioms GLCCosimplicialResolutionCofaceComparison.cofaceBottom
+#print axioms GLCCosimplicialResolutionCofaceComparison.coface_to_flipped_total
+#print axioms GLCCosimplicialResolutionLimitComparison.cosimplicialLim
+#print axioms GLCCosimplicialResolutionLimitComparison.limitAdditive
+#print axioms GLCCosimplicialResolutionLimitComparison.resolutionLimit
+#print axioms GLCCosimplicialResolutionLimitComparison.limπ_closed
+#print axioms GLCCosimplicialResolutionLimitComparison.limπ_kernel
+#print axioms GLCCosimplicialResolutionLimitComparison.limitBottom
+#print axioms GLCCosimplicialResolutionLimitComparison.limit_to_total
+#print axioms GLCCosimplicialRightDerivedLimit.homologyIso
+#print axioms GLCCosimplicialRightDerivedLimit.cofaceIntoTotal
+#print axioms GLCCosimplicialRightDerivedLimit.cofaceIntoTotal_quasiIso
+#print axioms GLCCosimplicialRightDerivedLimit.cofaceIntoTotal_f
+#print axioms GLCCosimplicialRightDerivedLimit.bicomplexMap
+#print axioms GLCCosimplicialRightDerivedLimit.limitToTotal_natural
+#print axioms GLCCosimplicialRightDerivedLimit.cofaceToTotal_natural
+#print axioms GLCCosimplicialRightDerivedLimit.rightDerivedLimitIso
+#print axioms GLCCosimplicialRightDerivedLimit.H
+#print axioms GLCCosimplicialRightDerivedLimit.comparison_post
+#print axioms GLCCosimplicialRightDerivedLimit.comparison_natural
+#print axioms GLCCosimplicialRightDerivedLimit.rightDerivedLimitNatIso
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36246,6 +36309,48 @@ example : eval2 ((show power ℚ B 2 →ₐ[ℚ] power ℚ B 2 from (cosimplicia
 
 end
 end AmitsurCodegeneracySmoke
+namespace RightDerivedLimitSmoke
+open CategoryTheory CategoryTheory.Limits Simplicial
+open GLCCosimplicialResolutionBicomplex GLCCosimplicialResolutionLimitComparison
+open GLCCosimplicialRightDerivedLimit GLCCosimplicialLimit
+
+noncomputable section
+local instance : EnoughInjectives (SimplexCategory ⥤ ModuleCat.{0} ℚ) :=
+  GLCSimplexCofreeCochains.enoughInjectives (A := ℚ)
+
+private abbrev Q : ModuleCat.{0} ℚ := ModuleCat.of ℚ ℚ
+private abbrev X : SimplexCategory ⥤ ModuleCat.{0} ℚ := (Functor.const _).obj Q
+
+private def ordinaryToDerived :
+    limit X ≅ ((cosimplicialLim (R := ℚ)).rightDerived 0).obj X :=
+  limitIsoHomologyZero (C := ModuleCat.{0} ℚ) X ≪≫ (rightDerivedLimitNatIso (R := ℚ) 0).symm.app X
+
+private def c : Cone X where
+  pt := Q
+  π := { app := fun _ => 𝟙 Q }
+
+private def point : ((cosimplicialLim (R := ℚ)).rightDerived 0).obj X :=
+  ordinaryToDerived.hom (limit.lift X c (-3 : ℚ))
+
+/-- A nonzero degree-zero derived-limit class retains a signed coordinate. -/
+example : limit.π X ⦋0⦌ (ordinaryToDerived.inv point) = (-3 : ℚ) := by
+  unfold point
+  rw [← ModuleCat.comp_apply (f := ordinaryToDerived.hom) (g := ordinaryToDerived.inv),
+    Iso.hom_inv_id, ModuleCat.id_apply, ← ModuleCat.comp_apply, limit.lift_π]
+  rfl
+
+/-- Positive actual right-derived limits vanish on the cofree family. -/
+example (n : ℕ) : IsZero
+    (((cosimplicialLim (R := ℚ)).rightDerived (n+1)).obj
+      (GLCSimplexCofreeCochains.family (fun _ => Q))) := by
+  let Y := GLCSimplexCofreeCochains.family (fun _ => Q)
+  have hz := (HomologicalComplex.exactAt_iff_isZero_homology _ _).mp
+    (GLCSimplexCofreeCochains.family_exact_succ (fun _ => Q) n)
+  exact hz.of_iso ((rightDerivedLimitNatIso (R := ℚ) (n+1)).app Y)
+
+end
+end RightDerivedLimitSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -37973,6 +38078,61 @@ expected = {
     "GLCSimplexCofreeCochains.family_exact_succ",
     "GLCSimplexCofreeCochains.exists_effacement",
     "GLCSimplexCofreeCochains.injective_exact_succ",
+    "GLCSimplexCofreeCochains.familyLift",
+    "GLCSimplexCofreeCochains.familyLift_projection",
+    "GLCSimplexCofreeCochains.family_ext",
+    "GLCSimplexCofreeCochains.cofree_injective",
+    "GLCSimplexCofreeCochains.family_injective",
+    "GLCSimplexCofreeCochains.enoughInjectives",
+    "GLCFirstQuadrantTotalFlip.upNatSymmetry",
+    "GLCFirstQuadrantTotalFlip.upNatSymmetrySymmetry",
+    "GLCFirstQuadrantTotalFlip.flipIso",
+    "GLCFirstQuadrantTotalFlip.flip_read",
+    "GLCFirstQuadrantVerticalElimination.leading_closed",
+    "GLCFirstQuadrantVerticalElimination.erase_leading",
+    "GLCFirstQuadrantVerticalElimination.erase_through",
+    "GLCFirstQuadrantVerticalElimination.bottom_representation",
+    "GLCFirstQuadrantBottom.Bottom",
+    "GLCFirstQuadrantBottom.bottomMap",
+    "GLCFirstQuadrantBottom.bottomMap_apply",
+    "GLCFirstQuadrantBottom.lift_of_closed",
+    "GLCFirstQuadrantBottom.iota_injective",
+    "GLCFirstQuadrantBottom.bottomMap_below",
+    "GLCFirstQuadrantBottom.bottomMap_inj",
+    "GLCFirstQuadrantBottom.lift_bottom",
+    "GLCFirstQuadrantBottom.bottomMap_homology_surjective",
+    "GLCFirstQuadrantBottom.bottomMap_homology_injective",
+    "GLCFirstQuadrantBottom.bottomMap_quasiIso",
+    "GLCCosimplicialResolutionBicomplex.alternating",
+    "GLCCosimplicialResolutionBicomplex.alternatingAdditive",
+    "GLCCosimplicialResolutionBicomplex.resolutionBicomplex",
+    "GLCCosimplicialResolutionBicomplex.valueAt",
+    "GLCCosimplicialResolutionBicomplex.flip_obj_eq",
+    "GLCCosimplicialResolutionBicomplex.exactAt_resolution_succ",
+    "GLCCosimplicialResolutionBicomplex.cofaceAugmentation",
+    "GLCCosimplicialResolutionBicomplex.cofaceAugmentation_next_zero",
+    "GLCCosimplicialResolutionBicomplex.cofaceAugmentationKernel",
+    "GLCCosimplicialResolutionCofaceComparison.cofaceBottom",
+    "GLCCosimplicialResolutionCofaceComparison.coface_to_flipped_total",
+    "GLCCosimplicialResolutionLimitComparison.cosimplicialLim",
+    "GLCCosimplicialResolutionLimitComparison.limitAdditive",
+    "GLCCosimplicialResolutionLimitComparison.resolutionLimit",
+    "GLCCosimplicialResolutionLimitComparison.limπ_closed",
+    "GLCCosimplicialResolutionLimitComparison.limπ_kernel",
+    "GLCCosimplicialResolutionLimitComparison.limitBottom",
+    "GLCCosimplicialResolutionLimitComparison.limit_to_total",
+    "GLCCosimplicialRightDerivedLimit.homologyIso",
+    "GLCCosimplicialRightDerivedLimit.cofaceIntoTotal",
+    "GLCCosimplicialRightDerivedLimit.cofaceIntoTotal_quasiIso",
+    "GLCCosimplicialRightDerivedLimit.cofaceIntoTotal_f",
+    "GLCCosimplicialRightDerivedLimit.bicomplexMap",
+    "GLCCosimplicialRightDerivedLimit.limitToTotal_natural",
+    "GLCCosimplicialRightDerivedLimit.cofaceToTotal_natural",
+    "GLCCosimplicialRightDerivedLimit.rightDerivedLimitIso",
+    "GLCCosimplicialRightDerivedLimit.H",
+    "GLCCosimplicialRightDerivedLimit.comparison_post",
+    "GLCCosimplicialRightDerivedLimit.comparison_natural",
+    "GLCCosimplicialRightDerivedLimit.rightDerivedLimitNatIso",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
