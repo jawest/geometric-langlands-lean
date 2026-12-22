@@ -6265,3 +6265,14 @@ whose generators agree with the previously constructed cofaces and
 codegeneracies. The split-cover regressions distinguish the two merge
 positions and test a nontrivial composite. This is a strict algebra
 diagram, not a statement about coherent derived descent.
+
+### Strict total coordinate cones and the first overlap homotopy
+
+The actual signed total edge's composite with the first horizontal
+differential is chain-nullhomotopic, with its witness given by the
+column-one coordinate; the column-two computation records the next
+signed relation. Chain maps into the finite-diagonal total correspond
+bijectively to families of coordinate maps satisfying the signed
+recurrence. This is an ordinary chain-level universal property, not a
+homotopy-limit universal property. The regressions check signed,
+nonzero coordinates rather than just a zero diagram.

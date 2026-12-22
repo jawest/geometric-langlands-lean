@@ -292,6 +292,8 @@ import GLCAmitsurCanonicalCartesian
 import GLCAmitsurCanonicalFunctor
 import GLCAmitsurCodegeneracy
 import GLCAmitsurPowerMaps
+import GLCAmitsurTotalOverlapHomotopy
+import GLCAmitsurTotalCone
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21604,6 +21606,23 @@ set_option warningAsError true
 #print axioms GLCAmitsurPowerMaps.cosimplicial
 #print axioms GLCAmitsurPowerMaps.cosimplicial_face
 #print axioms GLCAmitsurPowerMaps.cosimplicial_degeneracy
+#print axioms GLCAmitsurTotalOverlapHomotopy.overlapHom
+#print axioms GLCAmitsurTotalOverlapHomotopy.overlapHom_read
+#print axioms GLCAmitsurTotalOverlapHomotopy.edgeNullhomotopy
+#print axioms GLCAmitsurTotalOverlapHomotopy.homotopy_on_overlap
+#print axioms GLCAmitsurTotalOverlapHomotopy.homotopy_on_vertex
+#print axioms GLCAmitsurTotalOverlapHomotopy.columnTwo_relation
+#print axioms GLCAmitsurTotalCone.project_ext
+#print axioms GLCAmitsurTotalCone.differential_to_vertex
+#print axioms GLCAmitsurTotalCone.CoordinateCone
+#print axioms GLCAmitsurTotalCone.read
+#print axioms GLCAmitsurTotalCone.assembleAt
+#print axioms GLCAmitsurTotalCone.assembleAt_read
+#print axioms GLCAmitsurTotalCone.assemble
+#print axioms GLCAmitsurTotalCone.assemble_read
+#print axioms GLCAmitsurTotalCone.cone_ext
+#print axioms GLCAmitsurTotalCone.read_assemble
+#print axioms GLCAmitsurTotalCone.coneEquiv
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35817,6 +35836,30 @@ example :
 end
 end AmitsurCanonicalFunctorSmoke
 
+namespace AmitsurEffectiveTotalSmoke
+open CategoryTheory TensorProduct
+open GLCAmitsurTotalOverlapHomotopy GLCAmitsurTotalCone GLCFirstQuadrantCoordinates
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+
+example : (edgeNullhomotopy K).hom 1 0 (K.ιTotal up 1 0 1 rfl (-3 : ℚ)) = (-3 : ℚ) :=
+  GLCAmitsurAugmentation.apply_comp_id (homotopy_on_overlap K 0) _
+
+example : (edgeNullhomotopy K).hom 1 0 (K.ιTotal up 0 1 1 rfl (5 : ℚ)) = (0 : ℚ) :=
+  GLCAmitsurAugmentation.apply_comp_zero (homotopy_on_vertex K 0) _
+
+example : project K 1 0 1 rfl
+    ((assemble K T (read K T (-(𝟙 T)))).f 1 (K.ιTotal up 1 0 1 rfl (-3 : ℚ))) = (3 : ℚ) := by
+  rw [assemble_read]
+  change (project K 1 0 1 rfl).hom (-(K.ιTotal up 1 0 1 rfl (-3 : ℚ))) = _
+  rw [map_neg]
+  change -((project K 1 0 1 rfl) (K.ιTotal up 1 0 1 rfl (-3 : ℚ))) = _
+  rw [GLCAmitsurAugmentation.apply_comp_id (ι_project K 1 0 1 rfl) (-3 : ℚ)]
+  norm_num
+
+end
+end AmitsurEffectiveTotalSmoke
+
 namespace AmitsurCodegeneracySmoke
 open GLCAmitsurCofaceAlgebra GLCAmitsurCodegeneracy
 open scoped TensorProduct
@@ -37493,6 +37536,23 @@ expected = {
     "GLCAmitsurPowerMaps.cosimplicial",
     "GLCAmitsurPowerMaps.cosimplicial_face",
     "GLCAmitsurPowerMaps.cosimplicial_degeneracy",
+    "GLCAmitsurTotalOverlapHomotopy.overlapHom",
+    "GLCAmitsurTotalOverlapHomotopy.overlapHom_read",
+    "GLCAmitsurTotalOverlapHomotopy.edgeNullhomotopy",
+    "GLCAmitsurTotalOverlapHomotopy.homotopy_on_overlap",
+    "GLCAmitsurTotalOverlapHomotopy.homotopy_on_vertex",
+    "GLCAmitsurTotalOverlapHomotopy.columnTwo_relation",
+    "GLCAmitsurTotalCone.project_ext",
+    "GLCAmitsurTotalCone.differential_to_vertex",
+    "GLCAmitsurTotalCone.CoordinateCone",
+    "GLCAmitsurTotalCone.read",
+    "GLCAmitsurTotalCone.assembleAt",
+    "GLCAmitsurTotalCone.assembleAt_read",
+    "GLCAmitsurTotalCone.assemble",
+    "GLCAmitsurTotalCone.assemble_read",
+    "GLCAmitsurTotalCone.cone_ext",
+    "GLCAmitsurTotalCone.read_assemble",
+    "GLCAmitsurTotalCone.coneEquiv",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
