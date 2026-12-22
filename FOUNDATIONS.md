@@ -6331,3 +6331,13 @@ degree. The regression checks a nonzero signed coface difference.
 This is an acyclicity input for derived limits, not yet a derived-limit
 comparison: the effacement step and the comparison with derived functors
 are separate.
+
+### Effacement and injective alternating-coface acyclicity
+
+Every cosimplicial module embeds in the pointwise product of cofree
+diagrams on its evaluations. The identity simplex makes this a
+monomorphism, and explicit coordinatewise primitives make the product
+exact in all positive alternating degrees. Injective diagrams are
+retracts of their effacements and therefore have the same positive
+vanishing. The comparison with Mathlib's right derived functors and
+the bounded-below total are still separate.

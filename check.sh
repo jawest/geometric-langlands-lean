@@ -307,6 +307,8 @@ import GLCCosimplicialLimitHomology
 import GLCSimplexCofreeCochains
 import GLCSimplexCofreeContraction
 import GLCSimplexCofreeAdjunction
+import GLCSimplexCofreeEffacement
+import GLCSimplexInjectiveAcyclic
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21715,6 +21717,15 @@ set_option warningAsError true
 #print axioms GLCSimplexCofreeCochains.homEquiv
 #print axioms GLCSimplexCofreeCochains.cofreeFunctor
 #print axioms GLCSimplexCofreeCochains.cofreeAdjunction
+#print axioms GLCSimplexCofreeCochains.family
+#print axioms GLCSimplexCofreeCochains.projection
+#print axioms GLCSimplexCofreeCochains.efface
+#print axioms GLCSimplexCofreeCochains.efface_mono
+#print axioms GLCSimplexCofreeCochains.familyAlternating
+#print axioms GLCSimplexCofreeCochains.family_d_read
+#print axioms GLCSimplexCofreeCochains.family_exact_succ
+#print axioms GLCSimplexCofreeCochains.exists_effacement
+#print axioms GLCSimplexCofreeCochains.injective_exact_succ
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36140,6 +36151,23 @@ example : K.ExactAt 1 := exact_succ ⦋1⦌ M 0
 end
 end SimplexCofreeSmoke
 
+namespace SimplexEffacementSmoke
+open CategoryTheory Simplicial GLCSimplexCofreeCochains
+noncomputable section
+private abbrev X : CosimplicialObject (ModuleCat ℚ) :=
+  (Functor.const SimplexCategory).obj (ModuleCat.of ℚ ℚ)
+
+/-- The embedding does not erase the nonzero identity-simplex component. -/
+example :
+    (((efface X).app ⦋2⦌ (-5 : ℚ) : ∀ Δ, (⦋2⦌ ⟶ Δ) → X.obj Δ) ⦋2⦌ (𝟙 ⦋2⦌) : ℚ) = (-5 : ℚ) := rfl
+
+/-- This is a monomorphism of actual cosimplicial diagrams. -/
+example : Mono (efface X) ∧ (familyAlternating (fun Δ => X.obj Δ)).ExactAt 1 :=
+  ⟨efface_mono X, family_exact_succ (fun Δ => X.obj Δ) 0⟩
+
+end
+end SimplexEffacementSmoke
+
 namespace AmitsurEffectiveTotalSmoke
 open CategoryTheory TensorProduct
 open GLCAmitsurTotalOverlapHomotopy GLCAmitsurTotalCone GLCFirstQuadrantCoordinates
@@ -37936,6 +37964,15 @@ expected = {
     "GLCSimplexCofreeCochains.homEquiv",
     "GLCSimplexCofreeCochains.cofreeFunctor",
     "GLCSimplexCofreeCochains.cofreeAdjunction",
+    "GLCSimplexCofreeCochains.family",
+    "GLCSimplexCofreeCochains.projection",
+    "GLCSimplexCofreeCochains.efface",
+    "GLCSimplexCofreeCochains.efface_mono",
+    "GLCSimplexCofreeCochains.familyAlternating",
+    "GLCSimplexCofreeCochains.family_d_read",
+    "GLCSimplexCofreeCochains.family_exact_succ",
+    "GLCSimplexCofreeCochains.exists_effacement",
+    "GLCSimplexCofreeCochains.injective_exact_succ",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
