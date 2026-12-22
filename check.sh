@@ -317,6 +317,12 @@ import GLCCosimplicialResolutionBicomplex
 import GLCCosimplicialResolutionCofaceComparison
 import GLCCosimplicialResolutionLimitComparison
 import GLCCosimplicialRightDerivedLimit
+import GLCFirstQuadrantColumnAcyclic
+import GLCNonnegativeMappingCone
+import GLCFirstQuadrantMappingCone
+import GLCFirstQuadrantTotalQuasiIso
+import GLCFirstQuadrantTotalFlipNaturality
+import GLCCosimplicialPointwiseTotal
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21789,6 +21795,80 @@ set_option warningAsError true
 #print axioms GLCCosimplicialRightDerivedLimit.comparison_post
 #print axioms GLCCosimplicialRightDerivedLimit.comparison_natural
 #print axioms GLCCosimplicialRightDerivedLimit.rightDerivedLimitNatIso
+#print axioms GLCFirstQuadrantColumnAcyclic.closed_bottom_eq_zero
+#print axioms GLCFirstQuadrantColumnAcyclic.total_exact_of_columns
+#print axioms GLCNonnegativeMappingCone.tailObj
+#print axioms GLCNonnegativeMappingCone.tailD
+#print axioms GLCNonnegativeMappingCone.object
+#print axioms GLCNonnegativeMappingCone.differential
+#print axioms GLCNonnegativeMappingCone.differential_apply
+#print axioms GLCNonnegativeMappingCone.differential_square
+#print axioms GLCNonnegativeMappingCone.cone
+#print axioms GLCNonnegativeMappingCone.cone_read
+#print axioms GLCNonnegativeMappingCone.cclosed
+#print axioms GLCNonnegativeMappingCone.cycle_image_zero
+#print axioms GLCNonnegativeMappingCone.lift_cycle_class
+#print axioms GLCNonnegativeMappingCone.zero_closed_of_quasiIso
+#print axioms GLCNonnegativeMappingCone.primitive_of_quasiIso
+#print axioms GLCNonnegativeMappingCone.cone_exact_of_quasiIso
+#print axioms GLCNonnegativeMappingCone.tail_boundary_iff
+#print axioms GLCNonnegativeMappingCone.cone_primitive
+#print axioms GLCNonnegativeMappingCone.homology_surj_of_cone_exact
+#print axioms GLCNonnegativeMappingCone.homology_inj_of_cone_exact
+#print axioms GLCNonnegativeMappingCone.quasiIso_iff_cone_exact
+#print axioms GLCNonnegativeMappingCone.tailMap
+#print axioms GLCNonnegativeMappingCone.tailMap_comm
+#print axioms GLCNonnegativeMappingCone.coneMapF
+#print axioms GLCNonnegativeMappingCone.coneMapF_apply
+#print axioms GLCNonnegativeMappingCone.coneMap
+#print axioms GLCNonnegativeMappingCone.coneMap_zero
+#print axioms GLCNonnegativeMappingCone.coneMap_comp
+#print axioms GLCFirstQuadrantMappingCone.outerD
+#print axioms GLCFirstQuadrantMappingCone.outerD_square
+#print axioms GLCFirstQuadrantMappingCone.bicone
+#print axioms GLCFirstQuadrantMappingCone.bicone_outer
+#print axioms GLCFirstQuadrantMappingCone.bicone_columns_exact
+#print axioms GLCFirstQuadrantMappingCone.read
+#print axioms GLCFirstQuadrantMappingCone.sourceComponent
+#print axioms GLCFirstQuadrantMappingCone.targetComponent
+#print axioms GLCFirstQuadrantMappingCone.comparisonComponent
+#print axioms GLCFirstQuadrantMappingCone.CT
+#print axioms GLCFirstQuadrantMappingCone.TC
+#print axioms GLCFirstQuadrantMappingCone.comparisonF
+#print axioms GLCFirstQuadrantMappingCone.comparison_read
+#print axioms GLCFirstQuadrantMappingCone.sourceComponent_apply
+#print axioms GLCFirstQuadrantMappingCone.targetComponent_zero
+#print axioms GLCFirstQuadrantMappingCone.targetComponent_succ
+#print axioms GLCFirstQuadrantMappingCone.targetComponent_succ_at
+#print axioms GLCFirstQuadrantMappingCone.comparison_apply
+#print axioms GLCFirstQuadrantMappingCone.outer_apply
+#print axioms GLCFirstQuadrantMappingCone.inner_apply
+#print axioms GLCFirstQuadrantMappingCone.comparison_comm
+#print axioms GLCFirstQuadrantMappingCone.comparison
+#print axioms GLCFirstQuadrantMappingCone.sourceIntoComponent
+#print axioms GLCFirstQuadrantMappingCone.targetIntoComponent
+#print axioms GLCFirstQuadrantMappingCone.sourceInto
+#print axioms GLCFirstQuadrantMappingCone.targetInto
+#print axioms GLCFirstQuadrantMappingCone.sourceInto_read
+#print axioms GLCFirstQuadrantMappingCone.targetInto_read
+#print axioms GLCFirstQuadrantMappingCone.targetIntoTail
+#print axioms GLCFirstQuadrantMappingCone.inverseF
+#print axioms GLCFirstQuadrantMappingCone.inverse_apply
+#print axioms GLCFirstQuadrantMappingCone.comparison_inverse
+#print axioms GLCFirstQuadrantMappingCone.sourceInto_comp
+#print axioms GLCFirstQuadrantMappingCone.targetInto_comp
+#print axioms GLCFirstQuadrantMappingCone.inverse_comparison
+#print axioms GLCFirstQuadrantMappingCone.comparisonIso
+#print axioms GLCFirstQuadrantTotalQuasiIso.total_quasiIso
+#print axioms GLCFirstQuadrantTotalFlipNaturality.flipped
+#print axioms GLCFirstQuadrantTotalFlipNaturality.flip_naturality
+#print axioms GLCFirstQuadrantTotalFlipNaturality.total_quasiIso_of_rows
+#print axioms GLCCosimplicialPointwiseTotal.evaluate
+#print axioms GLCCosimplicialPointwiseTotal.cofaceBicomplex
+#print axioms GLCCosimplicialPointwiseTotal.cofaceTotal
+#print axioms GLCCosimplicialPointwiseTotal.totalMap
+#print axioms GLCCosimplicialPointwiseTotal.rowAt_eq
+#print axioms GLCCosimplicialPointwiseTotal.totalMap_quasiIso
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36351,6 +36431,58 @@ example (n : ℕ) : IsZero
 end
 end RightDerivedLimitSmoke
 
+namespace NonnegativeMappingConeSmoke
+open CategoryTheory GLCNonnegativeMappingCone
+noncomputable section
+private abbrev Q : ModuleCat.{0} ℚ := ModuleCat.of ℚ ℚ
+private abbrev S := (CochainComplex.single₀ (ModuleCat.{0} ℚ)).obj Q
+private abbrev f : S ⟶ S := -𝟙 S
+
+/-- The off-diagonal connecting map really sends 3 to -3, not +3 or zero. -/
+example (a : tailObj S 0) : ((cone f).d 0 1 ((3 : ℚ), a)).2 = (-3 : ℚ) := by
+  rw [cone_read]
+  change (differential f 0 ((3 : ℚ),a)).2 = _
+  refine (congrArg Prod.snd (differential_apply f 0 ((3 : ℚ),a))).trans ?_
+  simp [f,tailD]
+
+/-- Exactness of the shifted cone detects quasi-isomorphisms, even in degree zero. -/
+example (g : S ⟶ S) : QuasiIso g ↔ ∀ n, (cone g).ExactAt n :=
+  quasiIso_iff_cone_exact g
+
+end
+end NonnegativeMappingConeSmoke
+
+namespace FirstQuadrantMappingConeSmoke
+open CategoryTheory
+open GLCNonnegativeMappingCone GLCFirstQuadrantMappingCone GLCFirstQuadrantTotalQuasiIso
+open GLCFirstQuadrantCoordinates GLCFirstQuadrantElimination
+noncomputable section
+local notation "up" => ComplexShape.up ℕ
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private abbrev Q : ModuleCat.{0} ℚ := ModuleCat.of ℚ ℚ
+private abbrev E : CochainComplex (ModuleCat.{0} ℚ) ℕ :=
+  CochainComplex.of (fun _ => Q) (fun _ => 0) (by simp)
+private abbrev K : HomologicalComplex₂ (ModuleCat.{0} ℚ) up up :=
+  CochainComplex.of (fun _ => E) (fun _ => 0) (by simp)
+private abbrev f : K ⟶ K := 𝟙 K
+
+/-- The nonzero target coordinate in odd horizontal degree is negated. -/
+example :
+    project K 1 0 1 (by decide)
+      (comparisonF f 2 ((bicone f).ιTotal up 1 1 2 (by decide) (0, (3 : ℚ)))).2 = (-3 : ℚ) := by
+  rw [comparison_apply]
+  change project K 1 0 1 _ (targetComponent f 1 1 2 _ (0,(3 : ℚ))) = _
+  rw [targetComponent_succ_at f 1 0 1,map_units_smul,project_insertion]
+  simp
+
+/-- The comparison map really is invertible on ordinary signed totals. -/
+example : comparisonF f 2 ≫ inverseF f 2 = 𝟙 _ :=
+  comparison_inverse f 2
+
+end
+
+end FirstQuadrantMappingConeSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -38133,6 +38265,80 @@ expected = {
     "GLCCosimplicialRightDerivedLimit.comparison_post",
     "GLCCosimplicialRightDerivedLimit.comparison_natural",
     "GLCCosimplicialRightDerivedLimit.rightDerivedLimitNatIso",
+    "GLCFirstQuadrantColumnAcyclic.closed_bottom_eq_zero",
+    "GLCFirstQuadrantColumnAcyclic.total_exact_of_columns",
+    "GLCNonnegativeMappingCone.tailObj",
+    "GLCNonnegativeMappingCone.tailD",
+    "GLCNonnegativeMappingCone.object",
+    "GLCNonnegativeMappingCone.differential",
+    "GLCNonnegativeMappingCone.differential_apply",
+    "GLCNonnegativeMappingCone.differential_square",
+    "GLCNonnegativeMappingCone.cone",
+    "GLCNonnegativeMappingCone.cone_read",
+    "GLCNonnegativeMappingCone.cclosed",
+    "GLCNonnegativeMappingCone.cycle_image_zero",
+    "GLCNonnegativeMappingCone.lift_cycle_class",
+    "GLCNonnegativeMappingCone.zero_closed_of_quasiIso",
+    "GLCNonnegativeMappingCone.primitive_of_quasiIso",
+    "GLCNonnegativeMappingCone.cone_exact_of_quasiIso",
+    "GLCNonnegativeMappingCone.tail_boundary_iff",
+    "GLCNonnegativeMappingCone.cone_primitive",
+    "GLCNonnegativeMappingCone.homology_surj_of_cone_exact",
+    "GLCNonnegativeMappingCone.homology_inj_of_cone_exact",
+    "GLCNonnegativeMappingCone.quasiIso_iff_cone_exact",
+    "GLCNonnegativeMappingCone.tailMap",
+    "GLCNonnegativeMappingCone.tailMap_comm",
+    "GLCNonnegativeMappingCone.coneMapF",
+    "GLCNonnegativeMappingCone.coneMapF_apply",
+    "GLCNonnegativeMappingCone.coneMap",
+    "GLCNonnegativeMappingCone.coneMap_zero",
+    "GLCNonnegativeMappingCone.coneMap_comp",
+    "GLCFirstQuadrantMappingCone.outerD",
+    "GLCFirstQuadrantMappingCone.outerD_square",
+    "GLCFirstQuadrantMappingCone.bicone",
+    "GLCFirstQuadrantMappingCone.bicone_outer",
+    "GLCFirstQuadrantMappingCone.bicone_columns_exact",
+    "GLCFirstQuadrantMappingCone.read",
+    "GLCFirstQuadrantMappingCone.sourceComponent",
+    "GLCFirstQuadrantMappingCone.targetComponent",
+    "GLCFirstQuadrantMappingCone.comparisonComponent",
+    "GLCFirstQuadrantMappingCone.CT",
+    "GLCFirstQuadrantMappingCone.TC",
+    "GLCFirstQuadrantMappingCone.comparisonF",
+    "GLCFirstQuadrantMappingCone.comparison_read",
+    "GLCFirstQuadrantMappingCone.sourceComponent_apply",
+    "GLCFirstQuadrantMappingCone.targetComponent_zero",
+    "GLCFirstQuadrantMappingCone.targetComponent_succ",
+    "GLCFirstQuadrantMappingCone.targetComponent_succ_at",
+    "GLCFirstQuadrantMappingCone.comparison_apply",
+    "GLCFirstQuadrantMappingCone.outer_apply",
+    "GLCFirstQuadrantMappingCone.inner_apply",
+    "GLCFirstQuadrantMappingCone.comparison_comm",
+    "GLCFirstQuadrantMappingCone.comparison",
+    "GLCFirstQuadrantMappingCone.sourceIntoComponent",
+    "GLCFirstQuadrantMappingCone.targetIntoComponent",
+    "GLCFirstQuadrantMappingCone.sourceInto",
+    "GLCFirstQuadrantMappingCone.targetInto",
+    "GLCFirstQuadrantMappingCone.sourceInto_read",
+    "GLCFirstQuadrantMappingCone.targetInto_read",
+    "GLCFirstQuadrantMappingCone.targetIntoTail",
+    "GLCFirstQuadrantMappingCone.inverseF",
+    "GLCFirstQuadrantMappingCone.inverse_apply",
+    "GLCFirstQuadrantMappingCone.comparison_inverse",
+    "GLCFirstQuadrantMappingCone.sourceInto_comp",
+    "GLCFirstQuadrantMappingCone.targetInto_comp",
+    "GLCFirstQuadrantMappingCone.inverse_comparison",
+    "GLCFirstQuadrantMappingCone.comparisonIso",
+    "GLCFirstQuadrantTotalQuasiIso.total_quasiIso",
+    "GLCFirstQuadrantTotalFlipNaturality.flipped",
+    "GLCFirstQuadrantTotalFlipNaturality.flip_naturality",
+    "GLCFirstQuadrantTotalFlipNaturality.total_quasiIso_of_rows",
+    "GLCCosimplicialPointwiseTotal.evaluate",
+    "GLCCosimplicialPointwiseTotal.cofaceBicomplex",
+    "GLCCosimplicialPointwiseTotal.cofaceTotal",
+    "GLCCosimplicialPointwiseTotal.totalMap",
+    "GLCCosimplicialPointwiseTotal.rowAt_eq",
+    "GLCCosimplicialPointwiseTotal.totalMap_quasiIso",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

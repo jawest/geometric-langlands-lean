@@ -6357,3 +6357,18 @@ strict maps. Regressions retain a nonzero signed class in degree zero
 and check positive degrees on cofree families. This computes ordinary
 derived functors on cosimplicial modules, not a homotopy-coherent
 descent equivalence or an unbounded totalization theorem.
+
+
+### Signed first-quadrant totals preserve pointwise quasi-isomorphisms
+
+The nonnegative shifted mapping cone is exact precisely when the
+original map is a quasi-isomorphism. The actual signed total of column
+cones is isomorphic to the corresponding cone of the actual total map:
+the target component is multiplied by (-1)^p in horizontal degree p.
+Columnwise acyclicity implies total acyclicity, including degree zero,
+and the signed flip gives the same detection on rows. Consequently
+pointwise quasi-isomorphisms of strict nonnegative cosimplicial complexes
+induce quasi-isomorphisms of their actual alternating totals. The
+regressions detect both a negative off-diagonal entry and the nonzero
+odd-column interchange sign. No unbounded total or coherent descent
+equivalence is asserted.
