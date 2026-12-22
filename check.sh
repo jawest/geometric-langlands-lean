@@ -304,6 +304,9 @@ import GLCAmitsurDualNormalization
 import GLCAmitsurNormalizedTotal
 import GLCCosimplicialLimit
 import GLCCosimplicialLimitHomology
+import GLCSimplexCofreeCochains
+import GLCSimplexCofreeContraction
+import GLCSimplexCofreeAdjunction
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21697,6 +21700,21 @@ set_option warningAsError true
 #print axioms GLCCosimplicialLimit.alternatingKernelIsLimit
 #print axioms GLCCosimplicialLimit.homologyZeroIsoEqualizer
 #print axioms GLCCosimplicialLimit.limitIsoHomologyZero
+#print axioms GLCSimplexCofreeCochains.prependZero
+#print axioms GLCSimplexCofreeCochains.prepend_face_zero
+#print axioms GLCSimplexCofreeCochains.prepend_face_succ
+#print axioms GLCSimplexCofreeCochains.cofree
+#print axioms GLCSimplexCofreeCochains.lower
+#print axioms GLCSimplexCofreeCochains.alternating
+#print axioms GLCSimplexCofreeCochains.d_apply
+#print axioms GLCSimplexCofreeCochains.lowerAlt
+#print axioms GLCSimplexCofreeCochains.contraction_succ
+#print axioms GLCSimplexCofreeCochains.exact_succ
+#print axioms GLCSimplexCofreeCochains.read
+#print axioms GLCSimplexCofreeCochains.extend
+#print axioms GLCSimplexCofreeCochains.homEquiv
+#print axioms GLCSimplexCofreeCochains.cofreeFunctor
+#print axioms GLCSimplexCofreeCochains.cofreeAdjunction
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36101,6 +36119,27 @@ example : eval2 (show power ℚ B 2 from K.d 0 1 x) = 1 := by
 end
 end CosimplicialLimitSmoke
 
+namespace SimplexCofreeSmoke
+open CategoryTheory Simplicial
+open GLCSimplexCofreeCochains
+noncomputable section
+private abbrev M := ModuleCat.of ℚ ℚ
+private abbrev K := alternating ⦋1⦌ M
+private def g (a : ⦋1⦌ ⟶ ⦋1⦌) : M := 2 + 3 * (a.toOrderHom 1).val
+
+/-- The shared term in the contraction has the nonzero signed difference 5−2. -/
+example : (((lowerAlt ⦋1⦌ M 0 ≫ K.d 0 1) g : (⦋1⦌ ⟶ ⦋1⦌) → M) (𝟙 ⦋1⦌)) = 3 := by
+  change (K.d 0 (0+1) (lower ⦋1⦌ M 0 g) : (⦋1⦌ ⟶ ⦋1⦌) → M) (𝟙 ⦋1⦌) = _
+  rw [d_apply, Fin.sum_univ_two]
+  change (1 : ℤ) • (2 + 3 * (1 : ℚ)) + (-1 : ℤ) • (2 + 3 * (0 : ℚ)) = 3
+  norm_num
+
+/-- The result is stated for actual cochains and actual positive-degree exactness. -/
+example : K.ExactAt 1 := exact_succ ⦋1⦌ M 0
+
+end
+end SimplexCofreeSmoke
+
 namespace AmitsurEffectiveTotalSmoke
 open CategoryTheory TensorProduct
 open GLCAmitsurTotalOverlapHomotopy GLCAmitsurTotalCone GLCFirstQuadrantCoordinates
@@ -37882,6 +37921,21 @@ expected = {
     "GLCCosimplicialLimit.alternatingKernelIsLimit",
     "GLCCosimplicialLimit.homologyZeroIsoEqualizer",
     "GLCCosimplicialLimit.limitIsoHomologyZero",
+    "GLCSimplexCofreeCochains.prependZero",
+    "GLCSimplexCofreeCochains.prepend_face_zero",
+    "GLCSimplexCofreeCochains.prepend_face_succ",
+    "GLCSimplexCofreeCochains.cofree",
+    "GLCSimplexCofreeCochains.lower",
+    "GLCSimplexCofreeCochains.alternating",
+    "GLCSimplexCofreeCochains.d_apply",
+    "GLCSimplexCofreeCochains.lowerAlt",
+    "GLCSimplexCofreeCochains.contraction_succ",
+    "GLCSimplexCofreeCochains.exact_succ",
+    "GLCSimplexCofreeCochains.read",
+    "GLCSimplexCofreeCochains.extend",
+    "GLCSimplexCofreeCochains.homEquiv",
+    "GLCSimplexCofreeCochains.cofreeFunctor",
+    "GLCSimplexCofreeCochains.cofreeAdjunction",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

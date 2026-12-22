@@ -6320,3 +6320,14 @@ homology of Mathlib's alternating coface complex. A nontrivial split
 cover regression distinguishes the two cofaces by a signed nonzero
 coordinate difference. This identifies the ordinary limit, not its
 higher right derived functors.
+
+### Cofree coefficients and positive-degree acyclicity
+
+Functions on maps to a fixed simplex give the actual right adjoint to
+evaluation at that simplex in cosimplicial modules. Prepending vertex zero
+gives an explicit degree-lowering operator for the actual alternating
+coface complex. Its signed identities imply exactness in every positive
+degree. The regression checks a nonzero signed coface difference.
+This is an acyclicity input for derived limits, not yet a derived-limit
+comparison: the effacement step and the comparison with derived functors
+are separate.
