@@ -302,6 +302,8 @@ import GLCAmitsurStrictLocalization
 import GLCFirstQuadrantTotalHomotopy
 import GLCAmitsurDualNormalization
 import GLCAmitsurNormalizedTotal
+import GLCCosimplicialLimit
+import GLCCosimplicialLimitHomology
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21678,6 +21680,23 @@ set_option warningAsError true
 #print axioms GLCAmitsurNormalizedTotal.normalizationEquiv
 #print axioms GLCAmitsurNormalizedTotal.normalizedUnit
 #print axioms GLCAmitsurNormalizedTotal.normalizedUnit_quasiIso
+#print axioms GLCCosimplicialLimit.vertex
+#print axioms GLCCosimplicialLimit.d₀
+#print axioms GLCCosimplicialLimit.d₁
+#print axioms GLCCosimplicialLimit.δ₀_vertex
+#print axioms GLCCosimplicialLimit.δ₁_vertex
+#print axioms GLCCosimplicialLimit.all_vertices
+#print axioms GLCCosimplicialLimit.coneOf
+#print axioms GLCCosimplicialLimit.coneOf_app_zero
+#print axioms GLCCosimplicialLimit.equalizerCone
+#print axioms GLCCosimplicialLimit.equalizerIsLimit
+#print axioms GLCCosimplicialLimit.hasLimit_of_hasEqualizer
+#print axioms GLCCosimplicialLimit.limitIsoEqualizer
+#print axioms GLCCosimplicialLimit.alternating_zero
+#print axioms GLCCosimplicialLimit.alternatingKernel
+#print axioms GLCCosimplicialLimit.alternatingKernelIsLimit
+#print axioms GLCCosimplicialLimit.homologyZeroIsoEqualizer
+#print axioms GLCCosimplicialLimit.limitIsoHomologyZero
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36042,6 +36061,46 @@ example : QuasiIso (normalizedUnit (B := B) X) := normalizedUnit_quasiIso X
 end
 end AmitsurNormalizedTotalSmoke
 
+namespace CosimplicialLimitSmoke
+open CategoryTheory CategoryTheory.Limits Simplicial
+open GLCAmitsurPowerMaps GLCAmitsurCofaceAlgebra GLCCosimplicialLimit
+open scoped TensorProduct
+noncomputable section
+private abbrev B := ℚ × ℚ
+private def forgetStage : Stage ℚ ⥤ ModuleCat ℚ where
+  obj S := ModuleCat.of ℚ S
+  map f := ModuleCat.ofHom f.toLinearMap
+  map_id _ := rfl
+  map_comp _ _ := rfl
+private abbrev X : CosimplicialObject (ModuleCat ℚ) := cosimplicial ℚ B ⋙ forgetStage
+private abbrev K := (AlgebraicTopology.alternatingCofaceMapComplex (ModuleCat ℚ)).obj X
+private def eval1 : power ℚ B 1 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ) (fun _ _ => Commute.all _ _)
+private def eval2 : power ℚ B 2 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1 (fun _ _ => Commute.all _ _)
+private def x : power ℚ B 1 := ((2,3) : B) ⊗ₜ[ℚ] (1 : ℚ)
+
+example : limit X ≅ K.homology 0 := limitIsoHomologyZero X
+
+/-- The ordinary limit is not simply the entire vertex: the two cofaces have
+different mixed coordinates on a nonconstant pair. The sign is 3−2, not 2−3. -/
+example : eval2 (show power ℚ B 2 from K.d 0 1 x) = 1 := by
+  have he := congrArg (fun f : X.obj ⦋0⦌ ⟶ X.obj ⦋1⦌ => eval2 (f x)) (alternating_zero X)
+  refine he.trans ?_
+  change eval2 ((d₀ X - d₁ X).hom x) = 1
+  rw [ModuleCat.hom_sub, LinearMap.sub_apply, map_sub]
+  change eval2 ((forgetStage.map ((cosimplicial ℚ B).map (SimplexCategory.δ (n := 0) 0))).hom x) -
+    eval2 ((forgetStage.map ((cosimplicial ℚ B).map (SimplexCategory.δ (n := 0) 1))).hom x) = 1
+  rw [cosimplicial_face, cosimplicial_face]
+  change eval2 (insert ℚ B 1 0 x) - eval2 (insert ℚ B (0+1) (0+1) x) = 1
+  unfold x
+  rw [insert_zero_apply, insert_succ_tmul, insert_zero_apply]
+  change (1 : ℚ) * (3 * 1) - 2 * (1 * 1) = 1
+  norm_num
+
+end
+end CosimplicialLimitSmoke
+
 namespace AmitsurEffectiveTotalSmoke
 open CategoryTheory TensorProduct
 open GLCAmitsurTotalOverlapHomotopy GLCAmitsurTotalCone GLCFirstQuadrantCoordinates
@@ -37806,6 +37865,23 @@ expected = {
     "GLCAmitsurNormalizedTotal.normalizationEquiv",
     "GLCAmitsurNormalizedTotal.normalizedUnit",
     "GLCAmitsurNormalizedTotal.normalizedUnit_quasiIso",
+    "GLCCosimplicialLimit.vertex",
+    "GLCCosimplicialLimit.d₀",
+    "GLCCosimplicialLimit.d₁",
+    "GLCCosimplicialLimit.δ₀_vertex",
+    "GLCCosimplicialLimit.δ₁_vertex",
+    "GLCCosimplicialLimit.all_vertices",
+    "GLCCosimplicialLimit.coneOf",
+    "GLCCosimplicialLimit.coneOf_app_zero",
+    "GLCCosimplicialLimit.equalizerCone",
+    "GLCCosimplicialLimit.equalizerIsLimit",
+    "GLCCosimplicialLimit.hasLimit_of_hasEqualizer",
+    "GLCCosimplicialLimit.limitIsoEqualizer",
+    "GLCCosimplicialLimit.alternating_zero",
+    "GLCCosimplicialLimit.alternatingKernel",
+    "GLCCosimplicialLimit.alternatingKernelIsLimit",
+    "GLCCosimplicialLimit.homologyZeroIsoEqualizer",
+    "GLCCosimplicialLimit.limitIsoHomologyZero",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

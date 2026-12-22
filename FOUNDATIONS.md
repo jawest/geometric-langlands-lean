@@ -6309,3 +6309,14 @@ The normalized Amitsur total is homotopy equivalent to the alternating
 one and its augmentation is a quasi-isomorphism under faithful flatness.
 This comparison is on ordinary signed complexes; it does not identify
 the total with a derived or homotopy-coherent limit.
+
+### Ordinary cosimplicial limits and zeroth cohomology
+
+In any ordinary category the equalizer of the first two cofaces gives
+the full cosimplicial limit: every simplex-map compatibility follows
+from equality of all vertices via the edges starting at vertex zero.
+In a preadditive category with homology this is the actual degree-zero
+homology of Mathlib's alternating coface complex. A nontrivial split
+cover regression distinguishes the two cofaces by a signed nonzero
+coordinate difference. This identifies the ordinary limit, not its
+higher right derived functors.
