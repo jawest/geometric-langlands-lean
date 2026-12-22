@@ -268,6 +268,7 @@ import GLCAmitsurAllDegrees
 import GLCAmitsurTotal
 import GLCAmitsurAugmentation
 import GLCFirstQuadrantCoordinates
+import GLCFirstQuadrantElimination
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21287,6 +21288,29 @@ set_option warningAsError true
 #print axioms GLCFirstQuadrantCoordinates.edgeToKernel_read
 #print axioms GLCFirstQuadrantCoordinates.verticalHomologyRow
 #print axioms GLCFirstQuadrantCoordinates.verticalHomologyRow_d
+#print axioms GLCFirstQuadrantElimination.BelowZero
+#print axioms GLCFirstQuadrantElimination.element_ext
+#print axioms GLCFirstQuadrantElimination.leading_vertical
+#print axioms GLCFirstQuadrantElimination.leading_horizontal_closed
+#print axioms GLCFirstQuadrantElimination.cycleClass_sub
+#print axioms GLCFirstQuadrantElimination.choose_pieces
+#print axioms GLCFirstQuadrantElimination.project_insertion
+#print axioms GLCFirstQuadrantElimination.project_other_insertion
+#print axioms GLCFirstQuadrantElimination.d_insertion
+#print axioms GLCFirstQuadrantElimination.unit_powers_square
+#print axioms GLCFirstQuadrantElimination.map_units_smul
+#print axioms GLCFirstQuadrantElimination.below_sub
+#print axioms GLCFirstQuadrantElimination.cancel_leading
+#print axioms GLCFirstQuadrantElimination.PositiveExact
+#print axioms GLCFirstQuadrantElimination.below_mono
+#print axioms GLCFirstQuadrantElimination.below_zero
+#print axioms GLCFirstQuadrantElimination.below_add
+#print axioms GLCFirstQuadrantElimination.below_all
+#print axioms GLCFirstQuadrantElimination.exhaust
+#print axioms GLCFirstQuadrantElimination.edge_injective
+#print axioms GLCFirstQuadrantElimination.lift_edge_first
+#print axioms GLCFirstQuadrantElimination.lift_edge_cycle
+#print axioms GLCFirstQuadrantElimination.edgeToKernel_isIso
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34653,6 +34677,101 @@ example : (∑ i : Fin 3, coordinate (K) 2 i ≫ summandIn (K) 2 i) =
     𝟙 ((T).X 2) := sum_coordinates (K) 2
 end
 end FirstQuadrantCoordinatesSmoke
+
+namespace FirstQuadrantEliminationSmoke
+
+open CategoryTheory GLCAmitsurAugmentation GLCFirstQuadrantCoordinates
+open GLCFirstQuadrantElimination
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+local notation "up" => ComplexShape.up ℕ
+
+def altD (C : CochainComplex (ModuleCat ℚ) ℕ) (p : ℕ) : C ⟶ C :=
+  if p%2=1 then 𝟙 C else 0
+
+def alt (C : CochainComplex (ModuleCat ℚ) ℕ) : HomologicalComplex₂ (ModuleCat ℚ) up up :=
+  CochainComplex.of (fun _ => C) (altD C) (by
+    intro p
+    have h : (p+1)%2=1 ↔ ¬p%2=1 := by omega
+    by_cases hp : p%2=1
+    · simp [altD, hp, h]
+    · simp [altD, hp, h])
+
+theorem alt_d (C : CochainComplex (ModuleCat ℚ) ℕ) (p : ℕ) :
+    (alt C).d p (p+1) = altD C p :=
+  CochainComplex.of_d _ _ _ _
+
+theorem alt_exact (C : CochainComplex (ModuleCat ℚ) ℕ) : PositiveExact (alt C) := by
+  intro p q
+  rw [HomologicalComplex.exactAt_iff' _ p (p+1) (p+1+1)
+    (ComplexShape.prev_eq' _ rfl) (ComplexShape.next_eq' _ rfl)]
+  rw [ShortComplex.ShortExact.moduleCat_exact_iff_function_exact]
+  change Function.Exact ((verticalHomologyRow (alt C) q).d p (p+1))
+    ((verticalHomologyRow (alt C) q).d (p+1) (p+1+1))
+  rw [verticalHomologyRow_d, verticalHomologyRow_d, alt_d, alt_d]
+  have h : (p+1)%2=1 ↔ ¬p%2=1 := by omega
+  by_cases hh : p%2=1
+  · simp only [altD, hh, if_true, h, not_true_eq_false, if_false,
+      HomologicalComplex.homologyMap_id, HomologicalComplex.homologyMap_zero]
+    change Function.Exact (HomologicalComplex.homologyMap (𝟙 C) q)
+      (0 : C.homology q ⟶ C.homology q)
+    rw [HomologicalComplex.homologyMap_id]
+    intro x
+    exact ⟨fun _ => ⟨x, rfl⟩, fun _ => rfl⟩
+  · simp only [altD, hh, if_false, h, not_false_eq_true, if_true,
+      HomologicalComplex.homologyMap_id, HomologicalComplex.homologyMap_zero]
+    change Function.Exact (0 : C.homology q ⟶ C.homology q)
+      (HomologicalComplex.homologyMap (𝟙 C) q)
+    rw [HomologicalComplex.homologyMap_id]
+    intro x
+    exact ⟨fun hx => ⟨0, hx.symm⟩, fun ⟨_, hy⟩ => hy.symm⟩
+
+/-- Positive-column cancellation applies with nontrivial horizontal maps
+and arbitrary vertical differential. -/
+example (C : CochainComplex (ModuleCat ℚ) ℕ) (n : ℕ) :
+    IsIso (edgeToKernel (alt C) n) :=
+  edgeToKernel_isIso (alt C) (alt_exact C) n
+
+def flatC : CochainComplex (ModuleCat ℚ) ℕ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ) (fun _ => 0) (by simp)
+
+local notation "K" => alt flatC
+
+/-- A nonzero class in column two is killed by a primitive supported away
+from the edge. This exercises cancellation, not only an acyclic input. -/
+example :
+    ∃ b : ((K).total up).X 1, BelowZero (K) 1 1 b ∧ b ≠ 0 ∧
+      ((K).total up).d 1 2 b = (K).ιTotal up 2 0 2 rfl (1 : ℚ) := by
+  let z := (K).ιTotal up 2 0 2 rfl (1 : ℚ)
+  have hz : ((K).total up).d 2 3 z = 0 := by
+    unfold z
+    rw [d_insertion, alt_d]
+    have hh : altD flatC 2 = 0 := by simp [altD]
+    have hv : flatC.d 0 1 = 0 := CochainComplex.of_d _ _ _ 0
+    rw [hh]
+    change (K).ιTotal up 3 0 3 _ (0 : ℚ) +
+      ((-1 : ℤˣ)^2) • (K).ιTotal up 2 1 3 _ (flatC.d 0 1 (1 : ℚ)) = 0
+    rw [hv]
+    change (K).ιTotal up 3 0 3 _ (0 : ℚ) +
+      ((-1 : ℤˣ)^2) • (K).ιTotal up 2 1 3 _ (0 : ℚ) = 0
+    rw [map_zero, map_zero, smul_zero, add_zero]
+  have hfirst : BelowZero (K) 2 2 z := by
+    intro i j e hi
+    exact project_other_insertion (K) 2 0 i j 2 rfl e (by omega) _
+  obtain ⟨b,hb,hdb⟩ := exhaust (K) (alt_exact flatC) 1 1 z hz hfirst
+  refine ⟨b,hb,?_,hdb⟩
+  intro h
+  rw [h, map_zero] at hdb
+  have hx := congrArg (project (K) 2 0 2 rfl) hdb
+  rw [map_zero] at hx
+  change (0 : ℚ) = project (K) 2 0 2 rfl ((K).ιTotal up 2 0 2 rfl (1 : ℚ)) at hx
+  rw [project_insertion] at hx
+  exact zero_ne_one hx
+
+end
+end FirstQuadrantEliminationSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -35982,6 +36101,29 @@ expected = {
     "GLCFirstQuadrantCoordinates.edgeToKernel_read",
     "GLCFirstQuadrantCoordinates.verticalHomologyRow",
     "GLCFirstQuadrantCoordinates.verticalHomologyRow_d",
+    "GLCFirstQuadrantElimination.BelowZero",
+    "GLCFirstQuadrantElimination.element_ext",
+    "GLCFirstQuadrantElimination.leading_vertical",
+    "GLCFirstQuadrantElimination.leading_horizontal_closed",
+    "GLCFirstQuadrantElimination.cycleClass_sub",
+    "GLCFirstQuadrantElimination.choose_pieces",
+    "GLCFirstQuadrantElimination.project_insertion",
+    "GLCFirstQuadrantElimination.project_other_insertion",
+    "GLCFirstQuadrantElimination.d_insertion",
+    "GLCFirstQuadrantElimination.unit_powers_square",
+    "GLCFirstQuadrantElimination.map_units_smul",
+    "GLCFirstQuadrantElimination.below_sub",
+    "GLCFirstQuadrantElimination.cancel_leading",
+    "GLCFirstQuadrantElimination.PositiveExact",
+    "GLCFirstQuadrantElimination.below_mono",
+    "GLCFirstQuadrantElimination.below_zero",
+    "GLCFirstQuadrantElimination.below_add",
+    "GLCFirstQuadrantElimination.below_all",
+    "GLCFirstQuadrantElimination.exhaust",
+    "GLCFirstQuadrantElimination.edge_injective",
+    "GLCFirstQuadrantElimination.lift_edge_first",
+    "GLCFirstQuadrantElimination.lift_edge_cycle",
+    "GLCFirstQuadrantElimination.edgeToKernel_isIso",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

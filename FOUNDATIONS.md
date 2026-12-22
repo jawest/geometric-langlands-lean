@@ -6119,3 +6119,17 @@ kernel of the first horizontal map on vertical cohomology. A rational
 test combines two nonzero incoming terms and detects their relative
 sign. This is the edge map and kernel factorization, not yet the
 isomorphism deduced from exactness in positive columns.
+
+### Exact positive columns give the edge isomorphism
+
+`GLCFirstQuadrantElimination.lean` proves that when each vertical
+cohomology row is exact in positive columns, the actual column-zero
+edge map is an isomorphism onto the kernel of the first horizontal
+cohomology map. Leading-column elimination chooses a vertically
+closed horizontal preimage and a signed vertical primitive; the
+support control is used to lift the edge class without changing its
+column-zero representative. Both the bottom row and the final
+finite-diagonal endpoint are included. The result is a first-quadrant
+edge theorem. Applying it to genuinely cartesian-up-to-quasi-isomorphism
+semilinear diagrams, comparison with a derived limit, and coherent
+descent are separate.
