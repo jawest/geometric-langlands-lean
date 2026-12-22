@@ -285,6 +285,11 @@ import GLCAmitsurCohomologyRows
 import GLCAmitsurStageComplex
 import GLCAmitsurStageCohomology
 import GLCAmitsurEffectiveTotal
+import GLCAmitsurTotalNaturality
+import GLCAmitsurCanonicalDiagram
+import GLCAmitsurCanonicalUnit
+import GLCAmitsurCanonicalCartesian
+import GLCAmitsurCanonicalFunctor
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21520,6 +21525,54 @@ set_option warningAsError true
 #print axioms GLCAmitsurEffectiveTotal.vertexAdjoint_isIso
 #print axioms GLCAmitsurEffectiveTotal.totalCounit_square
 #print axioms GLCAmitsurEffectiveTotal.totalCounit_quasiIso
+#print axioms GLCAmitsurTotalNaturality.Map
+#print axioms GLCAmitsurTotalNaturality.differential_comm
+#print axioms GLCAmitsurTotalNaturality.bicomplexMap
+#print axioms GLCAmitsurTotalNaturality.totalMap
+#print axioms GLCAmitsurTotalNaturality.totalMap_edge
+#print axioms GLCAmitsurTotalNaturality.stageMapAt
+#print axioms GLCAmitsurTotalNaturality.stageMap
+#print axioms GLCAmitsurTotalNaturality.totalCounit_natural
+#print axioms GLCAmitsurTotalNaturality.map_ext
+#print axioms GLCAmitsurTotalNaturality.diagramCategory
+#print axioms GLCAmitsurTotalNaturality.bicomplexFunctor
+#print axioms GLCAmitsurTotalNaturality.totalFunctor
+#print axioms GLCAmitsurTotalNaturality.vertexFunctor
+#print axioms GLCAmitsurTotalNaturality.counitNat
+#print axioms GLCAmitsurTotalNaturality.counitNat_quasiIso
+#print axioms GLCAmitsurTotalNaturality.Cartesian
+#print axioms GLCAmitsurTotalNaturality.localizedCounit
+#print axioms GLCAmitsurCanonicalDiagram.tensorFunctor
+#print axioms GLCAmitsurCanonicalDiagram.tensorFunctor_additive
+#print axioms GLCAmitsurCanonicalDiagram.tensorNat
+#print axioms GLCAmitsurCanonicalDiagram.scalarObj
+#print axioms GLCAmitsurCanonicalDiagram.obj
+#print axioms GLCAmitsurCanonicalDiagram.tensoredMap
+#print axioms GLCAmitsurCanonicalDiagram.tensoredMap_comp
+#print axioms GLCAmitsurCanonicalDiagram.action
+#print axioms GLCAmitsurCanonicalDiagram.coface
+#print axioms GLCAmitsurCanonicalDiagram.coface_comm
+#print axioms GLCAmitsurCanonicalDiagram.action_coface
+#print axioms GLCAmitsurCanonicalDiagram.diagram
+#print axioms GLCAmitsurCanonicalUnit.coefficientTensor_natural
+#print axioms GLCAmitsurCanonicalUnit.columnIso
+#print axioms GLCAmitsurCanonicalUnit.diagram_horizontal
+#print axioms GLCAmitsurCanonicalUnit.bicomplexIso
+#print axioms GLCAmitsurCanonicalUnit.unit
+#print axioms GLCAmitsurCanonicalUnit.unit_quasiIso
+#print axioms GLCAmitsurCanonicalCartesian.tensorStageIso
+#print axioms GLCAmitsurCanonicalCartesian.adjointIso
+#print axioms GLCAmitsurCanonicalCartesian.adjoint_eq_iso
+#print axioms GLCAmitsurCanonicalCartesian.adjoint_isIso
+#print axioms GLCAmitsurCanonicalCartesian.cartesian
+#print axioms GLCAmitsurCanonicalFunctor.canonicalMap
+#print axioms GLCAmitsurCanonicalFunctor.canonical
+#print axioms GLCAmitsurCanonicalFunctor.unit_read
+#print axioms GLCAmitsurCanonicalFunctor.unit_natural
+#print axioms GLCAmitsurCanonicalFunctor.unitNat
+#print axioms GLCAmitsurCanonicalFunctor.unitNat_quasiIso
+#print axioms GLCAmitsurCanonicalFunctor.totalMap_canonical_quasiIso_iff
+#print axioms GLCAmitsurCanonicalFunctor.localizedUnit
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35653,6 +35706,85 @@ example : QuasiIso (totalCounit D) :=
 
 end
 end AmitsurEffectiveTotalSmoke
+
+namespace AmitsurEffectiveTotalSmoke
+open CategoryTheory TensorProduct
+open scoped TensorProduct ChangeOfRings
+open GLCAmitsurTotalNaturality GLCAmitsurCofaceAlgebra GLCAmitsurEffectiveTotal GLCFirstQuadrantCoordinates
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+
+private def minus : Map D D where
+  comp p := -(𝟙 (D.obj p))
+  face_comm p i := by simp
+  action_comm p a := by simp
+
+private abbrev F := (ModuleCat.extendScalars (algebraMap ℚ (power ℚ ℚ 1))).mapHomologicalComplex
+  (ComplexShape.up ℕ)
+
+private def v : ((F.obj (total D)).X 1) :=
+  (1 : power ℚ ℚ 1) ⊗ₜ[ℚ,algebraMap ℚ (power ℚ ℚ 1)] (K.ιTotal up 0 1 1 rfl (-3 : ℚ))
+
+example : (totalCounit D).f 1 ((F.map (totalMap minus)).f 1 v) = (3 : ℚ) := by
+  have h := DFunLike.congr_fun (congrArg (fun g => (g.f 1).hom)
+    (totalCounit_natural minus)) v
+  change (totalCounit D).f 1 ((F.map (totalMap minus)).f 1 v) =
+    (GLCAmitsurTotalNaturality.stageMap minus 0).f 1 ((totalCounit D).f 1 v) at h
+  rw [h]
+  have hv : (totalCounit D).f 1 v = (-3 : ℚ) := by
+    change (totalCounit D).f 1 ((1 : power ℚ ℚ 1) ⊗ₜ[ℚ]
+      (K.ιTotal up 0 1 1 rfl (-3 : ℚ))) = _
+    rw [totalCounit_unit]
+    change project K 0 1 1 rfl (K.ιTotal up 0 1 1 rfl (-3 : ℚ)) = _
+    exact GLCAmitsurAugmentation.apply_comp_id (ι_project K 0 1 1 rfl) _
+  rw [hv]
+  change -(-3 : ℚ) = _
+  norm_num
+
+end
+end AmitsurEffectiveTotalSmoke
+
+namespace AmitsurCanonicalFunctorSmoke
+open CategoryTheory TensorProduct
+open scoped TensorProduct
+open GLCAmitsurCofaceAlgebra GLCAmitsurCohomologyRows GLCAmitsurCanonicalDiagram
+  GLCAmitsurCanonicalUnit GLCAmitsurCanonicalCartesian GLCAmitsurCanonicalFunctor
+  GLCAmitsurEffectiveTotal GLCAmitsurStageComplex GLCAmitsurAugmentation
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private abbrev B := ℚ × ℚ
+private abbrev up := ComplexShape.up ℕ
+private def X : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ) (fun _ => 0) (fun _ => by simp)
+private abbrev D := diagram (B := B) X
+private abbrev K := bicomplex D
+
+/-- A nontrivial split cover has a canonical quasi-isomorphic unit. -/
+example : QuasiIso (unit (B := B) X) := unit_quasiIso X
+
+/-- Its actual opposite overlap adjoint is an isomorphism. -/
+example : IsIso (stageAdjoint D 0 1) := adjoint_isIso X 0 1
+
+/-- Under the split cover the actual reconstructed counit is a quasi-isomorphism. -/
+example : QuasiIso (totalCounit D) := by
+  apply totalCounit_quasiIso
+  · intro p
+    letI := adjoint_isIso (B := B) X p 0
+    infer_instance
+  · letI := adjoint_isIso (B := B) X 0 1
+    infer_instance
+
+/-- The actual unit in degree one and the counit preserve the signed generator. -/
+example :
+    (totalCounit D).f 1 ((1 : power ℚ B 1) ⊗ₜ[ℚ] ((unit (B := B) X).f 1 (-3 : ℚ))) =
+      ((1 : power ℚ B 1) ⊗ₜ[ℚ] (-3 : ℚ) : (power ℚ B 1) ⊗[ℚ] ℚ) := by
+  rw [totalCounit_unit, unit_read]
+  change GLCFirstQuadrantCoordinates.project K 0 1 1 rfl
+    (K.ιTotal up 0 1 1 rfl ((1 : power ℚ B 1) ⊗ₜ[ℚ] (-3 : ℚ))) = _
+  exact apply_comp_id (GLCFirstQuadrantCoordinates.ι_project K 0 1 1 rfl) _
+
+end
+end AmitsurCanonicalFunctorSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -37198,6 +37330,54 @@ expected = {
     "GLCAmitsurEffectiveTotal.vertexAdjoint_isIso",
     "GLCAmitsurEffectiveTotal.totalCounit_square",
     "GLCAmitsurEffectiveTotal.totalCounit_quasiIso",
+    "GLCAmitsurTotalNaturality.Map",
+    "GLCAmitsurTotalNaturality.differential_comm",
+    "GLCAmitsurTotalNaturality.bicomplexMap",
+    "GLCAmitsurTotalNaturality.totalMap",
+    "GLCAmitsurTotalNaturality.totalMap_edge",
+    "GLCAmitsurTotalNaturality.stageMapAt",
+    "GLCAmitsurTotalNaturality.stageMap",
+    "GLCAmitsurTotalNaturality.totalCounit_natural",
+    "GLCAmitsurTotalNaturality.map_ext",
+    "GLCAmitsurTotalNaturality.diagramCategory",
+    "GLCAmitsurTotalNaturality.bicomplexFunctor",
+    "GLCAmitsurTotalNaturality.totalFunctor",
+    "GLCAmitsurTotalNaturality.vertexFunctor",
+    "GLCAmitsurTotalNaturality.counitNat",
+    "GLCAmitsurTotalNaturality.counitNat_quasiIso",
+    "GLCAmitsurTotalNaturality.Cartesian",
+    "GLCAmitsurTotalNaturality.localizedCounit",
+    "GLCAmitsurCanonicalDiagram.tensorFunctor",
+    "GLCAmitsurCanonicalDiagram.tensorFunctor_additive",
+    "GLCAmitsurCanonicalDiagram.tensorNat",
+    "GLCAmitsurCanonicalDiagram.scalarObj",
+    "GLCAmitsurCanonicalDiagram.obj",
+    "GLCAmitsurCanonicalDiagram.tensoredMap",
+    "GLCAmitsurCanonicalDiagram.tensoredMap_comp",
+    "GLCAmitsurCanonicalDiagram.action",
+    "GLCAmitsurCanonicalDiagram.coface",
+    "GLCAmitsurCanonicalDiagram.coface_comm",
+    "GLCAmitsurCanonicalDiagram.action_coface",
+    "GLCAmitsurCanonicalDiagram.diagram",
+    "GLCAmitsurCanonicalUnit.coefficientTensor_natural",
+    "GLCAmitsurCanonicalUnit.columnIso",
+    "GLCAmitsurCanonicalUnit.diagram_horizontal",
+    "GLCAmitsurCanonicalUnit.bicomplexIso",
+    "GLCAmitsurCanonicalUnit.unit",
+    "GLCAmitsurCanonicalUnit.unit_quasiIso",
+    "GLCAmitsurCanonicalCartesian.tensorStageIso",
+    "GLCAmitsurCanonicalCartesian.adjointIso",
+    "GLCAmitsurCanonicalCartesian.adjoint_eq_iso",
+    "GLCAmitsurCanonicalCartesian.adjoint_isIso",
+    "GLCAmitsurCanonicalCartesian.cartesian",
+    "GLCAmitsurCanonicalFunctor.canonicalMap",
+    "GLCAmitsurCanonicalFunctor.canonical",
+    "GLCAmitsurCanonicalFunctor.unit_read",
+    "GLCAmitsurCanonicalFunctor.unit_natural",
+    "GLCAmitsurCanonicalFunctor.unitNat",
+    "GLCAmitsurCanonicalFunctor.unitNat_quasiIso",
+    "GLCAmitsurCanonicalFunctor.totalMap_canonical_quasiIso_iff",
+    "GLCAmitsurCanonicalFunctor.localizedUnit",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

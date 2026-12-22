@@ -6237,3 +6237,19 @@ hypotheses, this total counit is a quasi-isomorphism. The identity-cover
 regression checks this conclusion with nonzero chain groups and tests
 signed edge and non-edge summands. This is neither a coherent or
 unbounded descent theorem nor a derived-limit identification.
+
+### Functorial strict descent and the canonical unit
+
+`GLCAmitsurTotalNaturality` makes the actual counit a natural transformation
+on strict diagram morphisms. For strict cartesian diagrams it is a natural
+isomorphism after any functor inverting the appropriate quasi-isomorphisms.
+
+`GLCAmitsurCanonicalDiagram` constructs the canonical strict diagram of a
+base complex. `GLCAmitsurCanonicalCartesian` identifies its genuine stage
+change-of-rings adjoints with relative tensor cancellation. The bicomplex
+comparison in `GLCAmitsurCanonicalUnit` identifies the unit with the checked
+Amitsur augmentation. `GLCAmitsurCanonicalFunctor` proves naturality and
+gives the localized unit. Regressions exercise the unit and counit on a
+nontrivial split product cover, including a signed degree-one generator.
+These are strict nonnegative constructions, not a coherent descent
+equivalence or a derived-limit comparison.
