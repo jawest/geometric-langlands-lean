@@ -269,6 +269,7 @@ import GLCAmitsurTotal
 import GLCAmitsurAugmentation
 import GLCFirstQuadrantCoordinates
 import GLCFirstQuadrantElimination
+import GLCFlatCofaceHomology
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21311,6 +21312,28 @@ set_option warningAsError true
 #print axioms GLCFirstQuadrantElimination.lift_edge_first
 #print axioms GLCFirstQuadrantElimination.lift_edge_cycle
 #print axioms GLCFirstQuadrantElimination.edgeToKernel_isIso
+#print axioms GLCFlatCofaceHomology.extended
+#print axioms GLCFlatCofaceHomology.homologyCompare
+#print axioms GLCFlatCofaceHomology.cyclesCompare
+#print axioms GLCFlatCofaceHomology.cycles_compare_i
+#print axioms GLCFlatCofaceHomology.cycles_compare_π
+#print axioms GLCFlatCofaceHomology.cycle_after_extension
+#print axioms GLCFlatCofaceHomology.cycleRep_compare
+#print axioms GLCFlatCofaceHomology.cycleClass_compare
+#print axioms GLCFlatCofaceHomology.adjointHomology
+#print axioms GLCFlatCofaceHomology.adjointHomology_isIso
+#print axioms GLCFlatCofaceHomology.adjointHomology_unit_read
+#print axioms GLCFlatCofaceHomology.chainAdjoint
+#print axioms GLCFlatCofaceHomology.chainAdjoint_read
+#print axioms GLCFlatCofaceHomology.restrict_homology
+#print axioms GLCFlatCofaceHomology.restricted
+#print axioms GLCFlatCofaceHomology.restrictHomologyCompare
+#print axioms GLCFlatCofaceHomology.restrict_cycles_π
+#print axioms GLCFlatCofaceHomology.restrict_cycleClass
+#print axioms GLCFlatCofaceHomology.homology_chainAdjoint
+#print axioms GLCFlatCofaceHomology.cohomologyCoface
+#print axioms GLCFlatCofaceHomology.cohomologyCoface_eq
+#print axioms GLCFlatCofaceHomology.cohomologyCoface_isIso
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -34772,6 +34795,102 @@ example :
 
 end
 end FirstQuadrantEliminationSmoke
+
+namespace FlatCofaceSmoke
+
+open CategoryTheory CategoryTheory.Limits GLCAmitsurAugmentation GLCFlatCofaceHomology
+open scoped TensorProduct ChangeOfRings ZeroObject
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+local notation "Q" => ModuleCat.of ℚ ℚ
+local notation "K" => CochainComplex (ModuleCat ℚ) ℕ
+local notation "up" => ComplexShape.up ℕ
+
+def diskX (n : ℕ) : ModuleCat ℚ := if n≤1 then Q else 0
+
+def diskD (n : ℕ) : diskX n ⟶ diskX (n+1) :=
+  if h : n=0 then eqToHom (by subst n; rfl) else 0
+
+def disk : K := CochainComplex.of diskX diskD (by
+  intro n
+  have h : n+1≠0 := Nat.succ_ne_zero _
+  simp [diskD, h])
+
+theorem diskD0 : disk.d 0 1 = 𝟙 Q :=
+  (CochainComplex.of_d _ _ _ 0).trans (by simp [diskD,diskX])
+
+theorem diskD1 : disk.d 1 2 = 0 :=
+  (CochainComplex.of_d _ _ _ 1).trans (by simp [diskD,diskX])
+
+theorem diskExact : disk.Acyclic := by
+  intro n
+  cases n with
+  | zero =>
+    rw [HomologicalComplex.exactAt_iff' _ 0 0 1 prev_zero (next_eq 0),
+      ShortComplex.ShortExact.moduleCat_exact_iff_function_exact]
+    change Function.Exact (disk.d 0 0) (disk.d 0 1)
+    rw [diskD0, disk.shape 0 0 (by decide)]
+    intro x
+    exact ⟨fun h => ⟨0,h.symm⟩, fun ⟨_,h⟩ => h.symm⟩
+  | succ n =>
+    cases n with
+    | zero =>
+      rw [HomologicalComplex.exactAt_iff' _ 0 1 2 (prev_succ 0) (next_eq 1),
+        ShortComplex.ShortExact.moduleCat_exact_iff_function_exact]
+      change Function.Exact (disk.d 0 1) (disk.d 1 2)
+      rw [diskD0, diskD1]
+      intro x
+      exact ⟨fun _ => ⟨x,rfl⟩, fun _ => rfl⟩
+    | succ n =>
+      rw [HomologicalComplex.exactAt_iff]
+      apply ShortComplex.exact_of_isZero_X₂
+      change IsZero (diskX (n+1+1))
+      have h : ¬n+1+1≤1 := by omega
+      simpa [diskX,h] using (isZero_zero (ModuleCat ℚ))
+
+def diskMap : extended ℚ ℚ (0 : K) ⟶ disk := 0
+
+theorem diskMap_quasiIso : QuasiIso diskMap := by
+  have h : (extended ℚ ℚ (0 : K)).Acyclic := by
+    apply HomologicalComplex.acyclic_of_isZero
+    exact ((GLCFaithfullyFlatComplex.standardExtension ℚ ℚ).mapHomologicalComplex up).map_isZero
+      (isZero_zero K)
+  rw [quasiIso_iff]
+  intro n
+  exact (quasiIsoAt_iff_exactAt diskMap n (h n)).mpr (diskExact n)
+
+theorem diskMap_not_iso : ¬IsIso diskMap := by
+  intro h
+  haveI := h
+  have hi : IsIso ((HomologicalComplex.eval (ModuleCat ℚ) up 0).map diskMap) :=
+    Functor.map_isIso _ _
+  obtain ⟨x,hx⟩ := (ModuleCat.epi_iff_surjective
+    ((HomologicalComplex.eval (ModuleCat ℚ) up 0).map diskMap)).mp inferInstance (1 : ℚ)
+  change (0 : ℚ) = 1 at hx
+  exact zero_ne_one hx
+
+/-- The theorem covers a genuine quasi-isomorphism which is not an
+isomorphism of complexes, including the acyclic nonzero target. -/
+example (q : ℕ) : IsIso (cohomologyCoface ℚ ℚ (0 : K) diskMap q) ∧ ¬IsIso diskMap := by
+  letI := diskMap_quasiIso
+  exact ⟨cohomologyCoface_isIso ℚ ℚ _ diskMap q, diskMap_not_iso⟩
+
+def flatC : K := CochainComplex.of (fun _ => Q) (fun _ => 0) (by simp)
+
+theorem flatC_d0 : flatC.d 0 1 = 0 := CochainComplex.of_d _ _ _ 0
+
+/-- Read the unit of the actual adjunction on a nontrivial signed input. -/
+example :
+    ∃ h, (ModuleCat.extendRestrictScalarsAdj (algebraMap ℚ ℚ)).homEquiv _ _
+      (adjointHomology ℚ ℚ flatC (-(𝟙 (extended ℚ ℚ flatC))) 0)
+      (cycleClass flatC 0 (1 : ℚ) (by rw [flatC_d0]; rfl)) =
+      cycleClass (extended ℚ ℚ flatC) 0 (-((1 : ℚ) ⊗ₜ[ℚ,algebraMap ℚ ℚ] (1 : ℚ))) h := by
+  exact adjointHomology_unit_read ℚ ℚ flatC (-(𝟙 (extended ℚ ℚ flatC))) 0 (1 : ℚ)
+    (by rw [flatC_d0]; rfl)
+
+end
+end FlatCofaceSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -36124,6 +36243,28 @@ expected = {
     "GLCFirstQuadrantElimination.lift_edge_first",
     "GLCFirstQuadrantElimination.lift_edge_cycle",
     "GLCFirstQuadrantElimination.edgeToKernel_isIso",
+    "GLCFlatCofaceHomology.extended",
+    "GLCFlatCofaceHomology.homologyCompare",
+    "GLCFlatCofaceHomology.cyclesCompare",
+    "GLCFlatCofaceHomology.cycles_compare_i",
+    "GLCFlatCofaceHomology.cycles_compare_π",
+    "GLCFlatCofaceHomology.cycle_after_extension",
+    "GLCFlatCofaceHomology.cycleRep_compare",
+    "GLCFlatCofaceHomology.cycleClass_compare",
+    "GLCFlatCofaceHomology.adjointHomology",
+    "GLCFlatCofaceHomology.adjointHomology_isIso",
+    "GLCFlatCofaceHomology.adjointHomology_unit_read",
+    "GLCFlatCofaceHomology.chainAdjoint",
+    "GLCFlatCofaceHomology.chainAdjoint_read",
+    "GLCFlatCofaceHomology.restrict_homology",
+    "GLCFlatCofaceHomology.restricted",
+    "GLCFlatCofaceHomology.restrictHomologyCompare",
+    "GLCFlatCofaceHomology.restrict_cycles_π",
+    "GLCFlatCofaceHomology.restrict_cycleClass",
+    "GLCFlatCofaceHomology.homology_chainAdjoint",
+    "GLCFlatCofaceHomology.cohomologyCoface",
+    "GLCFlatCofaceHomology.cohomologyCoface_eq",
+    "GLCFlatCofaceHomology.cohomologyCoface_isIso",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

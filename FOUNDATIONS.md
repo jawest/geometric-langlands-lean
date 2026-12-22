@@ -6133,3 +6133,17 @@ finite-diagonal endpoint are included. The result is a first-quadrant
 edge theorem. Applying it to genuinely cartesian-up-to-quasi-isomorphism
 semilinear diagrams, comparison with a derived limit, and coherent
 descent are separate.
+
+### Flat cofaces and the scalar-extension adjunction on cohomology
+
+`GLCFlatCofaceHomology.lean` checks the actual Mathlib extension
+and restriction isomorphisms for cohomology, including the unit
+on individual cycle representatives. Applying cohomology to the
+actual semilinear chain map and taking its adjoint agrees with the
+extension comparison followed by the cohomology map of the given
+adjoint coface. Consequently the adjoint coface on cohomology is an
+isomorphism when the chain adjoint is a quasi-isomorphism, even when
+it is not a chain isomorphism. An explicit two-term identity disk
+over the rationals tests that distinction. This comparison does not
+yet build the full coface diagram, prove flatness of all its maps,
+or apply ordinary effectivity and identify the vertical rows.
