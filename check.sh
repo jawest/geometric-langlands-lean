@@ -290,6 +290,8 @@ import GLCAmitsurCanonicalDiagram
 import GLCAmitsurCanonicalUnit
 import GLCAmitsurCanonicalCartesian
 import GLCAmitsurCanonicalFunctor
+import GLCAmitsurCodegeneracy
+import GLCAmitsurPowerMaps
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21573,6 +21575,35 @@ set_option warningAsError true
 #print axioms GLCAmitsurCanonicalFunctor.unitNat_quasiIso
 #print axioms GLCAmitsurCanonicalFunctor.totalMap_canonical_quasiIso_iff
 #print axioms GLCAmitsurCanonicalFunctor.localizedUnit
+#print axioms GLCAmitsurCodegeneracy.mergeFront
+#print axioms GLCAmitsurCodegeneracy.mergeFront_tmul
+#print axioms GLCAmitsurCodegeneracy.merge
+#print axioms GLCAmitsurCodegeneracy.degeneracy
+#print axioms GLCAmitsurCodegeneracy.merge_zero
+#print axioms GLCAmitsurCodegeneracy.merge_succ_tmul
+#print axioms GLCAmitsurCodegeneracy.merge_insert_self
+#print axioms GLCAmitsurCodegeneracy.merge_insert_next
+#print axioms GLCAmitsurCodegeneracy.degeneracy_face_pair
+#print axioms GLCAmitsurCodegeneracy.merge_insert_before
+#print axioms GLCAmitsurCodegeneracy.merge_insert_after
+#print axioms GLCAmitsurCodegeneracy.merge_merge
+#print axioms GLCAmitsurPowerMaps.slot
+#print axioms GLCAmitsurPowerMaps.slot_zero
+#print axioms GLCAmitsurPowerMaps.slot_succ
+#print axioms GLCAmitsurPowerMaps.slot_ext
+#print axioms GLCAmitsurPowerMaps.mapSlots
+#print axioms GLCAmitsurPowerMaps.mapSlots_tmul
+#print axioms GLCAmitsurPowerMaps.mapSlots_slot
+#print axioms GLCAmitsurPowerMaps.mapSlots_id
+#print axioms GLCAmitsurPowerMaps.mapSlots_comp
+#print axioms GLCAmitsurPowerMaps.face_slot
+#print axioms GLCAmitsurPowerMaps.merge_slot
+#print axioms GLCAmitsurPowerMaps.mapSlots_face
+#print axioms GLCAmitsurPowerMaps.mapSlots_merge
+#print axioms GLCAmitsurPowerMaps.stageCategory
+#print axioms GLCAmitsurPowerMaps.cosimplicial
+#print axioms GLCAmitsurPowerMaps.cosimplicial_face
+#print axioms GLCAmitsurPowerMaps.cosimplicial_degeneracy
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35785,6 +35816,61 @@ example :
 
 end
 end AmitsurCanonicalFunctorSmoke
+
+namespace AmitsurCodegeneracySmoke
+open GLCAmitsurCofaceAlgebra GLCAmitsurCodegeneracy
+open scoped TensorProduct
+noncomputable section
+
+private abbrev B := ℚ × ℚ
+private def eval1 : power ℚ B 1 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.snd ℚ ℚ ℚ) (AlgHom.id ℚ ℚ)
+    (fun _ _ => Commute.all _ _)
+
+private def eval2 : power ℚ B 2 →ₐ[ℚ] ℚ :=
+  Algebra.TensorProduct.lift (AlgHom.fst ℚ ℚ ℚ) eval1
+    (fun _ _ => Commute.all _ _)
+
+private theorem read2 (a b : B) (r : ℚ) :
+    eval2 (a ⊗ₜ[ℚ] (b ⊗ₜ[ℚ] r)) = a.1 * (b.2 * r) := rfl
+
+private def x : power ℚ B 3 :=
+  ((2,3) : B) ⊗ₜ[ℚ] (((5,7) : B) ⊗ₜ[ℚ] (((11,13) : B) ⊗ₜ[ℚ] (1 : ℚ)))
+
+example : eval2 (degeneracy ℚ B 1 0 x) = 130 := by
+  change eval2 (merge ℚ B 1 0
+    (((2,3) : B) ⊗ₜ[ℚ] (((5,7) : B) ⊗ₜ[ℚ] (((11,13) : B) ⊗ₜ[ℚ] (1 : ℚ))))) = _
+  rw [merge_zero, mergeFront_tmul, read2]
+  norm_num
+
+example : eval2 (degeneracy ℚ B 1 1 x) = 182 := by
+  change eval2 (merge ℚ B (0+1) (0+1)
+    (((2,3) : B) ⊗ₜ[ℚ] (((5,7) : B) ⊗ₜ[ℚ] (((11,13) : B) ⊗ₜ[ℚ] (1 : ℚ))))) = _
+  rw [merge_succ_tmul, merge_zero, mergeFront_tmul, read2]
+  norm_num
+
+end
+end AmitsurCodegeneracySmoke
+
+
+namespace AmitsurCodegeneracySmoke
+open CategoryTheory GLCAmitsurPowerMaps GLCAmitsurCofaceAlgebra GLCAmitsurCodegeneracy
+open scoped TensorProduct
+noncomputable section
+
+/-- Omit the first slot and then merge the two last slots: this is
+neither the identity nor either generator alone. -/
+example : eval2 ((show power ℚ B 2 →ₐ[ℚ] power ℚ B 2 from (cosimplicial ℚ B).map
+    ((SimplexCategory.δ (n := 1) 0) ≫ (SimplexCategory.σ (n := 1) 1)))
+      (show power ℚ B 2 from ((2,3) : B) ⊗ₜ[ℚ] (((5,7) : B) ⊗ₜ[ℚ] (1 : ℚ)))) = 21 := by
+  rw [CategoryTheory.Functor.map_comp, cosimplicial_face, cosimplicial_degeneracy]
+  change eval2 (merge ℚ B 1 1 (insert ℚ B 2 0
+    (((2,3) : B) ⊗ₜ[ℚ] (((5,7) : B) ⊗ₜ[ℚ] (1 : ℚ))))) = _
+  rw [insert_zero_apply, merge_succ_tmul, merge_zero, mergeFront_tmul, read2]
+  norm_num
+
+end
+end AmitsurCodegeneracySmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -37378,6 +37464,35 @@ expected = {
     "GLCAmitsurCanonicalFunctor.unitNat_quasiIso",
     "GLCAmitsurCanonicalFunctor.totalMap_canonical_quasiIso_iff",
     "GLCAmitsurCanonicalFunctor.localizedUnit",
+    "GLCAmitsurCodegeneracy.mergeFront",
+    "GLCAmitsurCodegeneracy.mergeFront_tmul",
+    "GLCAmitsurCodegeneracy.merge",
+    "GLCAmitsurCodegeneracy.degeneracy",
+    "GLCAmitsurCodegeneracy.merge_zero",
+    "GLCAmitsurCodegeneracy.merge_succ_tmul",
+    "GLCAmitsurCodegeneracy.merge_insert_self",
+    "GLCAmitsurCodegeneracy.merge_insert_next",
+    "GLCAmitsurCodegeneracy.degeneracy_face_pair",
+    "GLCAmitsurCodegeneracy.merge_insert_before",
+    "GLCAmitsurCodegeneracy.merge_insert_after",
+    "GLCAmitsurCodegeneracy.merge_merge",
+    "GLCAmitsurPowerMaps.slot",
+    "GLCAmitsurPowerMaps.slot_zero",
+    "GLCAmitsurPowerMaps.slot_succ",
+    "GLCAmitsurPowerMaps.slot_ext",
+    "GLCAmitsurPowerMaps.mapSlots",
+    "GLCAmitsurPowerMaps.mapSlots_tmul",
+    "GLCAmitsurPowerMaps.mapSlots_slot",
+    "GLCAmitsurPowerMaps.mapSlots_id",
+    "GLCAmitsurPowerMaps.mapSlots_comp",
+    "GLCAmitsurPowerMaps.face_slot",
+    "GLCAmitsurPowerMaps.merge_slot",
+    "GLCAmitsurPowerMaps.mapSlots_face",
+    "GLCAmitsurPowerMaps.mapSlots_merge",
+    "GLCAmitsurPowerMaps.stageCategory",
+    "GLCAmitsurPowerMaps.cosimplicial",
+    "GLCAmitsurPowerMaps.cosimplicial_face",
+    "GLCAmitsurPowerMaps.cosimplicial_degeneracy",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

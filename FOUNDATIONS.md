@@ -6253,3 +6253,15 @@ gives the localized unit. Regressions exercise the unit and counit on a
 nontrivial split product cover, including a signed degree-one generator.
 These are strict nonnegative constructions, not a coherent descent
 equivalence or a derived-limit comparison.
+
+### The ordinary cosimplicial Amitsur algebra
+
+The positive tensor stages admit actual multiplication codegeneracies,
+including their mixed identities with the unit-insertion cofaces.
+The finite-slot universal property constructs algebra maps for arbitrary
+functions of slots and proves identity and composition. This gives an
+actual functor from Mathlib's simplex category to the stage algebras,
+whose generators agree with the previously constructed cofaces and
+codegeneracies. The split-cover regressions distinguish the two merge
+positions and test a nontrivial composite. This is a strict algebra
+diagram, not a statement about coherent derived descent.
