@@ -275,6 +275,9 @@ import GLCAmitsurCofaceFlat
 import GLCAmitsurSignedFaces
 import GLCAmitsurNonemptyPowers
 import GLCAmitsurFixedPropagation
+import GLCAmitsurFrontTensor
+import GLCAmitsurFrontCartesian
+import GLCAmitsurCounitFromOverlap
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21400,6 +21403,30 @@ set_option warningAsError true
 #print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compare_succ
 #print axioms GLCAmitsurFixedPropagation.SemilinearFaces.compare_bijective
 #print axioms GLCAmitsurFixedPropagation.SemilinearFaces.exact_of_vertex_and_front
+#print axioms GLCAmitsurFrontTensor.cancel
+#print axioms GLCAmitsurFrontTensor.cancel_tmul
+#print axioms GLCAmitsurFrontTensor.cancel_symm_tmul
+#print axioms GLCAmitsurFrontTensor.frontTensor
+#print axioms GLCAmitsurFrontTensor.frontTensor_symm_tmul
+#print axioms GLCAmitsurFrontTensor.frontTensor_tmul
+#print axioms GLCAmitsurFrontCartesian.stageModule
+#print axioms GLCAmitsurFrontCartesian.stageModule_tower
+#print axioms GLCAmitsurFrontCartesian.frontEquiv
+#print axioms GLCAmitsurFrontCartesian.frontEquiv_symm_tmul
+#print axioms GLCAmitsurFrontCartesian.frontStep_eq
+#print axioms GLCAmitsurFrontCartesian.stageObj
+#print axioms GLCAmitsurFrontCartesian.frontRing
+#print axioms GLCAmitsurFrontCartesian.frontArrow
+#print axioms GLCAmitsurFrontCartesian.frontAdjoint
+#print axioms GLCAmitsurFrontCartesian.frontAdjoint_tmul
+#print axioms GLCAmitsurFrontCartesian.frontStep_bijective
+#print axioms GLCAmitsurFrontCartesian.exact_of_vertex_and_frontAdjoint
+#print axioms GLCAmitsurCounitFromOverlap.counit_lTensor_rho
+#print axioms GLCAmitsurCounitFromOverlap.counit_lTensor_unit
+#print axioms GLCAmitsurCounitFromOverlap.counit_idempotent
+#print axioms GLCAmitsurCounitFromOverlap.opposite_counit
+#print axioms GLCAmitsurCounitFromOverlap.counit_of_opposite_surjective
+#print axioms GLCAmitsurCounitFromOverlap.datumOfOverlap
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -35281,6 +35308,56 @@ example : S.frontStep 1 (((-2,5) : B) ⊗ₜ[ℚ] D.fromFixed 1 z) = ((-12,-12) 
 
 end
 end AmitsurFixedPropagationSmoke
+
+namespace AmitsurFixedPropagationSmoke
+
+open GLCAmitsurFrontCartesian
+open scoped TensorProduct ChangeOfRings
+
+noncomputable section
+
+example :
+    letI := stageModule S 1
+    frontAdjoint S 1
+      (((show GLCAmitsurCofaceAlgebra.power ℚ B 3 from ((-2,5) : B) ⊗ₜ[ℚ] 1)
+        ⊗ₜ[GLCAmitsurCofaceAlgebra.power ℚ B 2, frontRing (A := ℚ) (B := B) 1]
+        (D.fromFixed 1 z))) = ((-12,-12) : V) := by
+  letI := stageModule S 1
+  rw [frontAdjoint_tmul]
+  change (eval 3 (((-2,5) : B) ⊗ₜ[ℚ] (1 : GLCAmitsurCofaceAlgebra.power ℚ B 2))) •
+    ((3+3,3+3) : V) = _
+  have h : eval 3 (((-2,5) : B) ⊗ₜ[ℚ] (1 : GLCAmitsurCofaceAlgebra.power ℚ B 2)) = -2 := by
+    change (-2 : ℚ) * eval 2 1 = _
+    rw [map_one, mul_one]
+  rw [h]
+  norm_num [Prod.smul_mk]
+
+end
+end AmitsurFixedPropagationSmoke
+
+namespace AmitsurCounitFromOverlapSmoke
+open GLCAmitsurCounitFromOverlap
+open scoped TensorProduct
+
+noncomputable section
+
+/-- Without overlap surjectivity, the zero coaction is coassociative
+but has no counit even for the identity cover of a field. -/
+example (theta : ℚ ⊗[ℚ] ℚ →ₗ[ℚ] ℚ ⊗[ℚ] ℚ)
+    (h : ∀ b p : ℚ, theta (b ⊗ₜ[ℚ] p) = 0) : ¬ Function.Surjective theta := by
+  intro ht
+  have hr (x : ℚ) : TensorProduct.AlgebraTensorModule.lTensor ℚ ℚ
+      ((0 : ℚ →ₗ[ℚ] ℚ ⊗[ℚ] ℚ).restrictScalars ℚ) ((0 : ℚ →ₗ[ℚ] ℚ ⊗[ℚ] ℚ) x) =
+    TensorProduct.AlgebraTensorModule.lTensor ℚ ℚ (GLCAmitsurModule.unit ℚ ℚ ℚ)
+      ((0 : ℚ →ₗ[ℚ] ℚ ⊗[ℚ] ℚ) x) := by simp
+  have impossible := counit_of_opposite_surjective ℚ ℚ ℚ
+    (0 : ℚ →ₗ[ℚ] ℚ ⊗[ℚ] ℚ) theta (by
+      intro b p
+      rw [h, LinearMap.zero_apply, map_zero]) ht hr 1
+  simp at impossible
+
+end
+end AmitsurCounitFromOverlapSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -36716,6 +36793,30 @@ expected = {
     "GLCAmitsurFixedPropagation.SemilinearFaces.compare_succ",
     "GLCAmitsurFixedPropagation.SemilinearFaces.compare_bijective",
     "GLCAmitsurFixedPropagation.SemilinearFaces.exact_of_vertex_and_front",
+    "GLCAmitsurFrontTensor.cancel",
+    "GLCAmitsurFrontTensor.cancel_tmul",
+    "GLCAmitsurFrontTensor.cancel_symm_tmul",
+    "GLCAmitsurFrontTensor.frontTensor",
+    "GLCAmitsurFrontTensor.frontTensor_symm_tmul",
+    "GLCAmitsurFrontTensor.frontTensor_tmul",
+    "GLCAmitsurFrontCartesian.stageModule",
+    "GLCAmitsurFrontCartesian.stageModule_tower",
+    "GLCAmitsurFrontCartesian.frontEquiv",
+    "GLCAmitsurFrontCartesian.frontEquiv_symm_tmul",
+    "GLCAmitsurFrontCartesian.frontStep_eq",
+    "GLCAmitsurFrontCartesian.stageObj",
+    "GLCAmitsurFrontCartesian.frontRing",
+    "GLCAmitsurFrontCartesian.frontArrow",
+    "GLCAmitsurFrontCartesian.frontAdjoint",
+    "GLCAmitsurFrontCartesian.frontAdjoint_tmul",
+    "GLCAmitsurFrontCartesian.frontStep_bijective",
+    "GLCAmitsurFrontCartesian.exact_of_vertex_and_frontAdjoint",
+    "GLCAmitsurCounitFromOverlap.counit_lTensor_rho",
+    "GLCAmitsurCounitFromOverlap.counit_lTensor_unit",
+    "GLCAmitsurCounitFromOverlap.counit_idempotent",
+    "GLCAmitsurCounitFromOverlap.opposite_counit",
+    "GLCAmitsurCounitFromOverlap.counit_of_opposite_surjective",
+    "GLCAmitsurCounitFromOverlap.datumOfOverlap",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

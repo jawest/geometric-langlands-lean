@@ -6191,3 +6191,18 @@ comparisons are iterated front base changes. Positive-column exactness
 follows if the vertex comparison and the front relative maps are bijective.
 Verifying these hypotheses for the cohomology of an arbitrary cartesian
 diagram, and coherent or unbounded descent, are separate.
+
+### Cartesian front maps and the ordinary counit
+
+`GLCAmitsurFrontTensor` cancels relative scalar extension along the leading
+coface to tensoring with the new factor over the original base.
+`GLCAmitsurFrontCartesian` identifies the fixed-class front comparison with
+Mathlib's actual extension/restriction adjoint in these coordinates.
+Thus cartesian front cofaces give the required front bijections, and
+positive-column exactness follows once the vertex comparison is bijective.
+
+`GLCAmitsurCounitFromOverlap` derives the ordinary counit from
+coassociativity and surjectivity of the opposite overlap map. Multiplication
+after the opposite overlap factors through a surjective idempotent, hence
+that endomorphism is the identity. Constructing those overlap maps and
+proving the cartesian vertex comparison are separate steps.
