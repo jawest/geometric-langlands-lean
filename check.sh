@@ -326,6 +326,8 @@ import GLCCosimplicialPointwiseTotal
 import GLCCosimplicialAcyclicComplexTotal
 import GLCCosimplicialTotalLocalization
 import GLCCosimplicialAcyclicReplacement
+import GLCSimplexFunctorialReplacement
+import GLCCosimplicialFunctorialDerivedLimit
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21890,6 +21892,61 @@ set_option warningAsError true
 #print axioms GLCCosimplicialAcyclicReplacement.replacementIso
 #print axioms GLCCosimplicialAcyclicReplacement.replacement_post
 #print axioms GLCCosimplicialAcyclicReplacement.replacement_refinement
+#print axioms GLCFirstQuadrantMapTotalEval.coeff
+#print axioms GLCFirstQuadrantMapTotalEval.evalDouble
+#print axioms GLCFirstQuadrantMapTotalEval.evalAtTotalIndex
+#print axioms GLCFirstQuadrantMapTotalEval.compareTerm_ι
+#print axioms GLCFirstQuadrantMapTotalEval.from_ι
+#print axioms GLCFirstQuadrantMapTotalEval.totalEvalIso
+#print axioms GLCSimplexFunctorialEffacement.Coeff
+#print axioms GLCSimplexFunctorialEffacement.T
+#print axioms GLCSimplexFunctorialEffacement.η
+#print axioms GLCSimplexFunctorialEffacement.eta_mono
+#print axioms GLCSimplexFunctorialEffacement.Q
+#print axioms GLCSimplexFunctorialEffacement.π
+#print axioms GLCSimplexFunctorialEffacement.eta_pi
+#print axioms GLCSimplexFunctorialEffacement.iter
+#print axioms GLCSimplexFunctorialEffacement.term
+#print axioms GLCSimplexFunctorialEffacement.step
+#print axioms GLCSimplexFunctorialEffacement.step_sq
+#print axioms GLCSimplexFunctorialEffacement.resolution
+#print axioms GLCSimplexFunctorialEffacement.step_natural
+#print axioms GLCSimplexFunctorialEffacement.resolutionFunctor
+#print axioms GLCSimplexFunctorialEffacement.resolution_exact_succ
+#print axioms GLCSimplexFunctorialEffacement.eta_d_zero
+#print axioms GLCSimplexFunctorialEffacement.augment
+#print axioms GLCSimplexFunctorialEffacement.augment_f_zero
+#print axioms GLCSimplexFunctorialEffacement.augmentNat
+#print axioms GLCSimplexFunctorialEffacement.term_positive_exact
+#print axioms GLCSimplexFunctorialEffacement.augmentIsKernel
+#print axioms GLCSimplexFunctorialEffacement.augmentQuasiIso
+#print axioms GLCSimplexFunctorialEffacement.tAdditive
+#print axioms GLCSimplexFunctorialEffacement.q_map_read
+#print axioms GLCSimplexFunctorialEffacement.qAdditive
+#print axioms GLCSimplexFunctorialEffacement.iterAdditive
+#print axioms GLCSimplexFunctorialEffacement.resolutionAdditive
+#print axioms GLCSimplexFunctorialEffacement.doubleFunctor
+#print axioms GLCSimplexFunctorialEffacement.totalReplacement
+#print axioms GLCSimplexFunctorialEffacement.double_bidegree
+#print axioms GLCSimplexFunctorialEffacement.double_vertical
+#print axioms GLCSimplexFunctorialEffacement.double_horizontal
+#print axioms GLCSimplexFunctorialEffacement.double_total_d_read
+#print axioms GLCSimplexFunctorialEffacement.totalIndexFinite
+#print axioms GLCSimplexFunctorialEffacement.totalReplacement_rightDerived_isZero
+#print axioms GLCSimplexFunctorialEffacement.totalAugment
+#print axioms GLCSimplexFunctorialEffacement.totalAugment_f
+#print axioms GLCSimplexFunctorialEffacement.totalAugmentNat
+#print axioms GLCSimplexFunctorialEffacement.evaluatedBottom
+#print axioms GLCSimplexFunctorialEffacement.evaluated_columns_exact
+#print axioms GLCSimplexFunctorialEffacement.evaluatedAugment_eq
+#print axioms GLCSimplexFunctorialEffacement.evaluatedAugment_quasiIso
+#print axioms GLCSimplexFunctorialEffacement.totalAugment_coface_quasiIso
+#print axioms GLCCosimplicialFunctorialDerivedLimit.cofreeDegreewiseLimit
+#print axioms GLCCosimplicialFunctorialDerivedLimit.cofreeSignedTotal
+#print axioms GLCCosimplicialFunctorialDerivedLimit.cofreeAugmentIso
+#print axioms GLCCosimplicialFunctorialDerivedLimit.cofreeBottomIso
+#print axioms GLCCosimplicialFunctorialDerivedLimit.cofreeLimitNatIso
+#print axioms GLCCosimplicialFunctorialDerivedLimit.localizedCofreeLimitNatIso
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36552,6 +36609,49 @@ end
 
 end CosimplicialAcyclicReplacementSmoke
 
+namespace CosimplicialFunctorialDerivedLimitSmoke
+open CategoryTheory CategoryTheory.Limits Simplicial
+open GLCCosimplicialTotalLocalization GLCCosimplicialPointwiseTotal
+open GLCSimplexFunctorialEffacement GLCCosimplicialFunctorialDerivedLimit
+open GLCFirstQuadrantBottom GLCFirstQuadrantMapTotalEval
+open GLCFirstQuadrantCoordinates GLCFirstQuadrantElimination
+noncomputable section
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 4000
+local notation "up" => ComplexShape.up ℕ
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+
+private abbrev cQ : SimplexCategory ⥤ ModuleCat.{0} ℚ :=
+  (Functor.const SimplexCategory).obj (ModuleCat.of ℚ ℚ)
+private abbrev X : Inputs ℚ :=
+  (CochainComplex.single₀ (SimplexCategory ⥤ ModuleCat.{0} ℚ)).obj cQ
+private abbrev D := (evalDouble ℚ 0).obj ((doubleFunctor ℚ).obj X)
+private abbrev e := totalEvalIso ℚ 0 ((doubleFunctor ℚ).obj X)
+private def source : (((evaluate (R := ℚ) 0).obj X).X 0) := (-3 : ℚ)
+private def readZero (z : (D.total up).X 0) : ℚ :=
+  (project D 0 0 0 rfl z) ⦋0⦌ (𝟙 _)
+
+/-- A nonzero signed coordinate survives the actual cofree augmentation. -/
+example : readZero (e.inv.f 0 (((evaluate (R := ℚ) 0).map
+    (totalAugment ℚ X)).f 0 source)) = (-3 : ℚ) := by
+  rw [evaluatedAugment_eq]
+  have he := HomologicalComplex.congr_hom e.hom_inv_id 0
+  change e.hom.f 0 ≫ e.inv.f 0 = 𝟙 _ at he
+  change readZero (e.inv.f 0 (e.hom.f 0 ((bottomMap (evaluatedBottom ℚ X 0)).f 0 source))) = _
+  rw [← ModuleCat.comp_apply, he, ModuleCat.id_apply]
+  unfold readZero
+  rw [bottomMap_apply, project_insertion]
+  rfl
+
+/-- The localized comparison applies without a caller-supplied replacement. -/
+example :
+    (targetQis ℚ).Q.obj (cofaceTotal X) ≅
+      (targetQis ℚ).Q.obj ((cofreeDegreewiseLimit ℚ).obj X) :=
+  (cofreeLimitNatIso ℚ).app X
+
+end
+end CosimplicialFunctorialDerivedLimitSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -38426,6 +38526,61 @@ expected = {
     "GLCCosimplicialAcyclicReplacement.replacementIso",
     "GLCCosimplicialAcyclicReplacement.replacement_post",
     "GLCCosimplicialAcyclicReplacement.replacement_refinement",
+    "GLCFirstQuadrantMapTotalEval.coeff",
+    "GLCFirstQuadrantMapTotalEval.evalDouble",
+    "GLCFirstQuadrantMapTotalEval.evalAtTotalIndex",
+    "GLCFirstQuadrantMapTotalEval.compareTerm_ι",
+    "GLCFirstQuadrantMapTotalEval.from_ι",
+    "GLCFirstQuadrantMapTotalEval.totalEvalIso",
+    "GLCSimplexFunctorialEffacement.Coeff",
+    "GLCSimplexFunctorialEffacement.T",
+    "GLCSimplexFunctorialEffacement.η",
+    "GLCSimplexFunctorialEffacement.eta_mono",
+    "GLCSimplexFunctorialEffacement.Q",
+    "GLCSimplexFunctorialEffacement.π",
+    "GLCSimplexFunctorialEffacement.eta_pi",
+    "GLCSimplexFunctorialEffacement.iter",
+    "GLCSimplexFunctorialEffacement.term",
+    "GLCSimplexFunctorialEffacement.step",
+    "GLCSimplexFunctorialEffacement.step_sq",
+    "GLCSimplexFunctorialEffacement.resolution",
+    "GLCSimplexFunctorialEffacement.step_natural",
+    "GLCSimplexFunctorialEffacement.resolutionFunctor",
+    "GLCSimplexFunctorialEffacement.resolution_exact_succ",
+    "GLCSimplexFunctorialEffacement.eta_d_zero",
+    "GLCSimplexFunctorialEffacement.augment",
+    "GLCSimplexFunctorialEffacement.augment_f_zero",
+    "GLCSimplexFunctorialEffacement.augmentNat",
+    "GLCSimplexFunctorialEffacement.term_positive_exact",
+    "GLCSimplexFunctorialEffacement.augmentIsKernel",
+    "GLCSimplexFunctorialEffacement.augmentQuasiIso",
+    "GLCSimplexFunctorialEffacement.tAdditive",
+    "GLCSimplexFunctorialEffacement.q_map_read",
+    "GLCSimplexFunctorialEffacement.qAdditive",
+    "GLCSimplexFunctorialEffacement.iterAdditive",
+    "GLCSimplexFunctorialEffacement.resolutionAdditive",
+    "GLCSimplexFunctorialEffacement.doubleFunctor",
+    "GLCSimplexFunctorialEffacement.totalReplacement",
+    "GLCSimplexFunctorialEffacement.double_bidegree",
+    "GLCSimplexFunctorialEffacement.double_vertical",
+    "GLCSimplexFunctorialEffacement.double_horizontal",
+    "GLCSimplexFunctorialEffacement.double_total_d_read",
+    "GLCSimplexFunctorialEffacement.totalIndexFinite",
+    "GLCSimplexFunctorialEffacement.totalReplacement_rightDerived_isZero",
+    "GLCSimplexFunctorialEffacement.totalAugment",
+    "GLCSimplexFunctorialEffacement.totalAugment_f",
+    "GLCSimplexFunctorialEffacement.totalAugmentNat",
+    "GLCSimplexFunctorialEffacement.evaluatedBottom",
+    "GLCSimplexFunctorialEffacement.evaluated_columns_exact",
+    "GLCSimplexFunctorialEffacement.evaluatedAugment_eq",
+    "GLCSimplexFunctorialEffacement.evaluatedAugment_quasiIso",
+    "GLCSimplexFunctorialEffacement.totalAugment_coface_quasiIso",
+    "GLCCosimplicialFunctorialDerivedLimit.cofreeDegreewiseLimit",
+    "GLCCosimplicialFunctorialDerivedLimit.cofreeSignedTotal",
+    "GLCCosimplicialFunctorialDerivedLimit.cofreeAugmentIso",
+    "GLCCosimplicialFunctorialDerivedLimit.cofreeBottomIso",
+    "GLCCosimplicialFunctorialDerivedLimit.cofreeLimitNatIso",
+    "GLCCosimplicialFunctorialDerivedLimit.localizedCofreeLimitNatIso",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

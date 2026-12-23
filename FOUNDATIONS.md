@@ -6384,3 +6384,20 @@ total are canonically compared in the target localization. This
 comparison respects refinements of supplied replacements. No
 existence of such replacements, equivalence with a higher categorical
 limit, or unbounded totalization is claimed here.
+
+### Functorial cofree replacement for strict nonnegative cosimplicial complexes
+
+`GLCSimplexFunctorialReplacement` builds an additive resolution by iterating
+the cokernel of the natural monomorphism into a cofree family. Resolving each
+term and using the signed finite-diagonal total gives a functorial replacement
+whose terms are acyclic for positive right-derived ordinary limits. Its
+augmentation is a quasi-isomorphism at every simplex: evaluation commutes
+with the signed total and identifies the map with the bottom-kernel
+comparison. The registered rational example checks that the actual map
+retains a nonzero coordinate with value −3.
+
+`GLCCosimplicialFunctorialDerivedLimit` identifies, naturally in the input,
+the localized signed coface total with the degreewise ordinary limit of this
+explicit replacement. It applies to strict nonnegative cosimplicial
+complexes; it is not a statement about unbounded totalizations or
+homotopy-coherent descent.
