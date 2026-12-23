@@ -6450,3 +6450,15 @@ it is an isomorphism at the vertex. `GLCEvaluationCancellation` and
 `GLCFaceEvaluationSupport` handle signs and the only possible
 negative-to-zero crossing. The face evaluation itself is still graded
 in this tranche, not asserted to be a chain map.
+
+### The signed tensor evaluation is a natural chain map
+
+The differential formulas on actual tensor summands identify both
+horizontal and vertical contributions, including the negative-to-zero
+crossing. Given the stated column and differential compatibility
+conditions, `GLCFaceEvaluationChain` and `GLCFaceEvaluationNaturality`
+construct a natural chain map on the injective simplex category.
+`GLCFaceCanonicalFits` verifies these conditions for the canonical
+Amitsur input. The regression reads −1 on an actual rational edge.
+This is a chain map before the stagewise scalar comparison and
+localization; it is not a descent equivalence.

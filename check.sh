@@ -346,6 +346,17 @@ import GLCFaceTensorAugment
 import GLCFaceEvaluationVertexOnly
 import GLCEvaluationCancellation
 import GLCFaceEvaluationSupport
+import GLCFaceEvaluationRead
+import GLCFaceTensorDifferential
+import GLCFaceTensorEvaluationRead
+import GLCFaceEvaluationRoute
+import GLCFaceEvaluationLocalChain
+import GLCFaceGeneratorCalculus
+import GLCFaceEvaluationCochain
+import GLCFaceEvaluationChainAssembly
+import GLCFaceCanonicalFits
+import GLCFaceEvaluationChain
+import GLCFaceEvaluationNaturality
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22105,6 +22116,56 @@ set_option warningAsError true
 #print axioms GLCFaceEvaluationSupport.base_negative
 #print axioms GLCFaceEvaluationSupport.simplices_positive
 #print axioms GLCFaceEvaluationSupport.integer_crossing
+#print axioms GLCFaceTensorDifferential.baseAt
+#print axioms GLCFaceTensorDifferential.faceAt
+#print axioms GLCFaceTensorDifferential.incl
+#print axioms GLCFaceTensorDifferential.base_d
+#print axioms GLCFaceTensorDifferential.face_d
+#print axioms GLCFaceTensorDifferential.face_d_zero
+#print axioms GLCFaceTensorDifferential.differential_inclusion_explicit
+#print axioms GLCFaceTensorDifferential.differential_inclusion
+#print axioms GLCFaceTensorDifferential.base_d_transport
+#print axioms GLCFaceTensorDifferential.face_d_transport
+#print axioms GLCFaceTensorDifferential.differential_on_nat
+#print axioms GLCFaceTensorDifferential.differential_at_vertex
+#print axioms GLCFaceTensorEvaluationRead.evaluate_incl
+#print axioms GLCFaceTensorEvaluationRead.evaluate_incl_negative
+#print axioms GLCFaceEvaluationRoute.Fits
+#print axioms GLCFaceEvaluationRoute.horizontal_then_face
+#print axioms GLCFaceEvaluationRoute.vertical_then_face
+#print axioms GLCFaceEvaluationRoute.horizontal_at
+#print axioms GLCFaceEvaluationRoute.horizontal_apply
+#print axioms GLCFaceEvaluationRoute.interior_project_value
+#print axioms GLCFaceEvaluationRoute.bottom_project_value
+#print axioms GLCFaceEvaluationRoute.vertex_project_value
+#print axioms GLCFaceEvaluationLocalChain.interior_on_one
+#print axioms GLCFaceEvaluationLocalChain.bottom_on_one
+#print axioms GLCFaceEvaluationLocalChain.vertex_on_one
+#print axioms GLCFaceGeneratorCalculus.ext_on_generator
+#print axioms GLCFaceGeneratorCalculus.apply_boundary
+#print axioms GLCFaceEvaluationCochain.interior_move
+#print axioms GLCFaceEvaluationCochain.bottom_move
+#print axioms GLCFaceEvaluationCochain.vertex_move
+#print axioms GLCFaceEvaluationChainAssembly.tensor_zero_left
+#print axioms GLCFaceEvaluationChainAssembly.tensor_zero_right
+#print axioms GLCFaceEvaluationChainAssembly.assemble
+#print axioms GLCFaceCanonicalFits.restricted
+#print axioms GLCFaceCanonicalFits.canonicalFits
+#print axioms GLCFaceEvaluationChain.commute_vertex
+#print axioms GLCFaceEvaluationChain.commute_interior
+#print axioms GLCFaceEvaluationChain.commute_bottom
+#print axioms GLCFaceEvaluationChain.supported_commute
+#print axioms GLCFaceEvaluationChain.evaluate
+#print axioms GLCFaceEvaluationNaturality.coord_natural
+#print axioms GLCFaceEvaluationNaturality.face_map_transport
+#print axioms GLCFaceEvaluationNaturality.middle_incl_map
+#print axioms GLCFaceEvaluationNaturality.base_map_transport
+#print axioms GLCFaceEvaluationNaturality.degree_natural_supported
+#print axioms GLCFaceEvaluationNaturality.evaluate_natural
+#print axioms GLCFaceEvaluationNaturality.evaluationNatTrans
+#print axioms GLCFaceEvaluationRead.allSummands_onNat
+#print axioms GLCFaceEvaluationRead.evaluateDegree_onNat
+#print axioms GLCFaceEvaluationRead.evaluateDegree_negative
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36935,6 +36996,59 @@ example : sign 2 3 • (7 : ℚ) + (-1 : ℤ)^1 • (sign 1 2 • (7 : ℚ)) = 0
 end
 end AmitsurFaceTensorSmoke
 
+namespace GLCFaceEvaluationChainSmoke
+set_option warningAsError true
+
+open CategoryTheory MonoidalCategory
+open scoped TensorProduct GLCFaceEvaluationTensor
+open GLCSimplexFaces GLCFaceEvaluationTensor GLCFaceTensorDifferential
+open GLCFaceCanonicalFits GLCFaceEvaluationRoute GLCFaceEvaluationChain
+open GLCFaceTensorEvaluationRead GLCFaceCoordinateEvaluation
+open GLCAmitsurCohomologyRows GLCAmitsurCanonicalDiagram GLCAmitsurCofaceAlgebra
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private abbrev up := ComplexShape.up ℕ
+private def C : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ)
+    (fun n => if n=0 then 𝟙 _ else 0) (fun n => by simp)
+private abbrev K := bicomplex (diagram (B := ℚ) C)
+private abbrev F := restricted (B := ℚ) C
+private abbrev S := canonicalFits (B := ℚ) C
+private abbrev edge := level 1
+private abbrev targ := (F.obj edge).X 0
+
+private def x : targ := (1 : power ℚ ℚ 2) ⊗ₜ[ℚ] (1 : ℚ)
+private def coeff (n : ℕ) : power ℚ ℚ n →ₐ[ℚ] ℚ :=
+  match n with
+  | 0 => AlgHom.id ℚ ℚ
+  | n+1 => Algebra.TensorProduct.lift (AlgHom.id ℚ ℚ) (coeff n)
+      (fun _ _ => Commute.all _ _)
+private def read : targ →ₗ[ℚ] ℚ :=
+  (Algebra.TensorProduct.lift (coeff 2) (AlgHom.id ℚ ℚ)
+    (fun _ _ => Commute.all _ _)).toLinearMap
+
+/-- Exercise the actual chain map, nonzero column-one edge, and returned minus sign. -/
+example : read
+    (((incl (K.total up) edge 1 1 0 (by decide) ≫ (evaluate F K S edge).f 0) ≫
+      (baseAt (F.obj edge) 0).hom)
+      ((K.ιTotal up 1 0 1 rfl ((S.identify 1).inv.f 0 x)) ⊗ₜ[ℚ]
+        Finsupp.single (𝟙 edge) (1 : ℚ))) = -1 := by
+  change read (((incl (K.total up) edge 1 1 (↑(0 : ℕ)) (by decide) ≫
+    evaluateDegree F K S.identify edge (↑(0 : ℕ))) ≫
+      (baseAt (F.obj edge) 0).hom) _) = _
+  rw [evaluate_incl F K S.identify edge 1 1 0 (by decide), Category.assoc,
+    Iso.inv_hom_id, Category.comp_id]
+  refine (congrArg read (edge_identity_sign F K S.identify x)).trans ?_
+  rw [map_neg]
+  congr 1
+  change (Algebra.TensorProduct.lift (coeff 2) (AlgHom.id ℚ ℚ)
+    (fun _ _ => Commute.all _ _)) ((1 : power ℚ ℚ 2) ⊗ₜ[ℚ] (1 : ℚ)) = 1
+  simp only [Algebra.TensorProduct.lift_tmul, map_one, mul_one]
+
+end
+
+end GLCFaceEvaluationChainSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39002,6 +39116,56 @@ expected = {
     "GLCFaceEvaluationSupport.base_negative",
     "GLCFaceEvaluationSupport.simplices_positive",
     "GLCFaceEvaluationSupport.integer_crossing",
+    "GLCFaceTensorDifferential.baseAt",
+    "GLCFaceTensorDifferential.faceAt",
+    "GLCFaceTensorDifferential.incl",
+    "GLCFaceTensorDifferential.base_d",
+    "GLCFaceTensorDifferential.face_d",
+    "GLCFaceTensorDifferential.face_d_zero",
+    "GLCFaceTensorDifferential.differential_inclusion_explicit",
+    "GLCFaceTensorDifferential.differential_inclusion",
+    "GLCFaceTensorDifferential.base_d_transport",
+    "GLCFaceTensorDifferential.face_d_transport",
+    "GLCFaceTensorDifferential.differential_on_nat",
+    "GLCFaceTensorDifferential.differential_at_vertex",
+    "GLCFaceTensorEvaluationRead.evaluate_incl",
+    "GLCFaceTensorEvaluationRead.evaluate_incl_negative",
+    "GLCFaceEvaluationRoute.Fits",
+    "GLCFaceEvaluationRoute.horizontal_then_face",
+    "GLCFaceEvaluationRoute.vertical_then_face",
+    "GLCFaceEvaluationRoute.horizontal_at",
+    "GLCFaceEvaluationRoute.horizontal_apply",
+    "GLCFaceEvaluationRoute.interior_project_value",
+    "GLCFaceEvaluationRoute.bottom_project_value",
+    "GLCFaceEvaluationRoute.vertex_project_value",
+    "GLCFaceEvaluationLocalChain.interior_on_one",
+    "GLCFaceEvaluationLocalChain.bottom_on_one",
+    "GLCFaceEvaluationLocalChain.vertex_on_one",
+    "GLCFaceGeneratorCalculus.ext_on_generator",
+    "GLCFaceGeneratorCalculus.apply_boundary",
+    "GLCFaceEvaluationCochain.interior_move",
+    "GLCFaceEvaluationCochain.bottom_move",
+    "GLCFaceEvaluationCochain.vertex_move",
+    "GLCFaceEvaluationChainAssembly.tensor_zero_left",
+    "GLCFaceEvaluationChainAssembly.tensor_zero_right",
+    "GLCFaceEvaluationChainAssembly.assemble",
+    "GLCFaceCanonicalFits.restricted",
+    "GLCFaceCanonicalFits.canonicalFits",
+    "GLCFaceEvaluationChain.commute_vertex",
+    "GLCFaceEvaluationChain.commute_interior",
+    "GLCFaceEvaluationChain.commute_bottom",
+    "GLCFaceEvaluationChain.supported_commute",
+    "GLCFaceEvaluationChain.evaluate",
+    "GLCFaceEvaluationNaturality.coord_natural",
+    "GLCFaceEvaluationNaturality.face_map_transport",
+    "GLCFaceEvaluationNaturality.middle_incl_map",
+    "GLCFaceEvaluationNaturality.base_map_transport",
+    "GLCFaceEvaluationNaturality.degree_natural_supported",
+    "GLCFaceEvaluationNaturality.evaluate_natural",
+    "GLCFaceEvaluationNaturality.evaluationNatTrans",
+    "GLCFaceEvaluationRead.allSummands_onNat",
+    "GLCFaceEvaluationRead.evaluateDegree_onNat",
+    "GLCFaceEvaluationRead.evaluateDegree_negative",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
