@@ -334,6 +334,12 @@ import GLCFaceWordNormal
 import GLCFaceWordComplement
 import GLCFaceWordPresentation
 import GLCAmitsurFacesPresentation
+import GLCFaceRepresentable
+import GLCFacesAlternating
+import GLCFaceResolution
+import GLCFaceVertex
+import GLCSplitFaceWitness
+import GLCEvaluationSign
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22012,6 +22018,45 @@ set_option warningAsError true
 #print axioms GLCAmitsurFacesPresentation.faces
 #print axioms GLCAmitsurFacesPresentation.faces_generator
 #print axioms GLCSimplexFaces.instCategoryFaces
+#print axioms GLCFaceRepresentable.free
+#print axioms GLCFaceRepresentable.pre
+#print axioms GLCFaceRepresentable.post
+#print axioms GLCFaceRepresentable.pre_single
+#print axioms GLCFaceRepresentable.post_single
+#print axioms GLCFaceRepresentable.post_pre
+#print axioms GLCFaceRepresentable.target
+#print axioms GLCFaceRepresentable.source
+#print axioms GLCFacesAlternating.faceMap
+#print axioms GLCFacesAlternating.faceMap_comm
+#print axioms GLCFacesAlternating.objD
+#print axioms GLCFacesAlternating.d_squared
+#print axioms GLCFacesAlternating.complex
+#print axioms GLCFacesAlternating.complexMap
+#print axioms GLCFacesAlternating.alternating
+#print axioms GLCFaceResolution.chains
+#print axioms GLCFaceResolution.differential_single
+#print axioms GLCFaceResolution.sumVertices
+#print axioms GLCFaceResolution.sumVertices_single
+#print axioms GLCFaceResolution.boundary_sum
+#print axioms GLCFaceResolution.augment
+#print axioms GLCFaceResolution.augment_degreeZero
+#print axioms GLCFaceResolution.augmentation
+#print axioms GLCFaceVertex.vertex_identity
+#print axioms GLCFaceVertex.no_positive_vertex
+#print axioms GLCFaceVertex.zeroTermIso
+#print axioms GLCFaceVertex.positive_isZero
+#print axioms GLCFaceVertex.augment_isIso
+#print axioms GLCSplitFaceWitness.mixed_first
+#print axioms GLCSplitFaceWitness.mixed_second
+#print axioms GLCSplitFaceWitness.first_faces_ne
+#print axioms GLCSplitFaceWitness.signedOverlap
+#print axioms GLCEvaluationSign.sign
+#print axioms GLCEvaluationSign.degree_step
+#print axioms GLCEvaluationSign.vertical
+#print axioms GLCEvaluationSign.horizontal
+#print axioms GLCEvaluationSign.edge_sign
+#print axioms GLCEvaluationSign.triangle_sign
+#print axioms GLCEvaluationSign.identity_disk_vertical
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36794,6 +36839,37 @@ example {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] (D : Diagram A B)
 end
 end AmitsurInjectiveFacesSmoke
 
+namespace InjectiveFaceResolutionSmoke
+open CategoryTheory
+open GLCSimplexFaces GLCFaceResolution
+noncomputable section
+
+private theorem distinctFaces : face 0 1 ≠ face 0 0 := by
+  intro h
+  have e := congrArg (fun f : level 0 ⟶ level 1 => f.1.toOrderHom 0) h
+  exact (by decide : (0 : Fin 2) ≠ 1) e
+
+/-- On the actual edge of the 1-simplex, the second vertex has coefficient
+minus three, not plus three. -/
+example :
+    let v : (level 0 ⟶ level 1) →₀ ℚ :=
+      ((chains ℚ).obj (level 1)).d 1 0 (Finsupp.single (𝟙 (level 1)) (3 : ℚ))
+    v (face 0 1) = -3 := by
+  dsimp only
+  have h := differential_single ℚ (level 1) 0 (𝟙 (level 1)) 3
+  change (show (level 0 ⟶ level 1) →₀ ℚ from
+    ((chains ℚ).obj (level 1)).d 1 0 (Finsupp.single (𝟙 (level 1)) (3 : ℚ))) _ = _
+  exact (congrArg (fun z : (level 0 ⟶ level 1) →₀ ℚ => z (face 0 1)) h).trans
+    (by simp [Fin.sum_univ_two, distinctFaces, Ne.symm distinctFaces])
+
+/-- The augmented vertex map takes a nonzero basis coefficient unchanged. -/
+example : (augment ℚ (level 1)).f 0 (Finsupp.single (face 0 1) (5 : ℚ)) = (show ℚ from 5) := by
+  rw [augment_degreeZero]
+  exact sumVertices_single ℚ (level 1) (face 0 1) 5
+
+end
+end InjectiveFaceResolutionSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -38780,6 +38856,45 @@ expected = {
     "GLCAmitsurFacesPresentation.faces",
     "GLCAmitsurFacesPresentation.faces_generator",
     "GLCSimplexFaces.instCategoryFaces",
+    "GLCFaceRepresentable.free",
+    "GLCFaceRepresentable.pre",
+    "GLCFaceRepresentable.post",
+    "GLCFaceRepresentable.pre_single",
+    "GLCFaceRepresentable.post_single",
+    "GLCFaceRepresentable.post_pre",
+    "GLCFaceRepresentable.target",
+    "GLCFaceRepresentable.source",
+    "GLCFacesAlternating.faceMap",
+    "GLCFacesAlternating.faceMap_comm",
+    "GLCFacesAlternating.objD",
+    "GLCFacesAlternating.d_squared",
+    "GLCFacesAlternating.complex",
+    "GLCFacesAlternating.complexMap",
+    "GLCFacesAlternating.alternating",
+    "GLCFaceResolution.chains",
+    "GLCFaceResolution.differential_single",
+    "GLCFaceResolution.sumVertices",
+    "GLCFaceResolution.sumVertices_single",
+    "GLCFaceResolution.boundary_sum",
+    "GLCFaceResolution.augment",
+    "GLCFaceResolution.augment_degreeZero",
+    "GLCFaceResolution.augmentation",
+    "GLCFaceVertex.vertex_identity",
+    "GLCFaceVertex.no_positive_vertex",
+    "GLCFaceVertex.zeroTermIso",
+    "GLCFaceVertex.positive_isZero",
+    "GLCFaceVertex.augment_isIso",
+    "GLCSplitFaceWitness.mixed_first",
+    "GLCSplitFaceWitness.mixed_second",
+    "GLCSplitFaceWitness.first_faces_ne",
+    "GLCSplitFaceWitness.signedOverlap",
+    "GLCEvaluationSign.sign",
+    "GLCEvaluationSign.degree_step",
+    "GLCEvaluationSign.vertical",
+    "GLCEvaluationSign.horizontal",
+    "GLCEvaluationSign.edge_sign",
+    "GLCEvaluationSign.triangle_sign",
+    "GLCEvaluationSign.identity_disk_vertical",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

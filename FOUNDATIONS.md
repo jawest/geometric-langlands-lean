@@ -6426,3 +6426,15 @@ omits slots (0, 1, 3) and selects vertex 2 in [3].
 Amitsur diagram and checks its equality with each original generating
 coface. No extra flatness or whole-injection presentation is required.
 This does not add degeneracies or assert homotopy-coherent descent.
+
+### Signed linearized resolution of injective simplices
+
+`GLCFaceRepresentable` linearizes the representable injection diagrams.
+`GLCFacesAlternating` and `GLCFaceResolution` construct their signed
+boundary and natural augmentation; `GLCFaceVertex` proves the
+augmentation is a chain isomorphism at the vertex. The checked edge has
+the coefficient −3 at its second endpoint, and the augmented coefficient
+5 is preserved. `GLCSplitFaceWitness` distinguishes the two restrictions
+of the split cover; `GLCEvaluationSign` records the signs for the upcoming
+tensor evaluation. The whole-diagram recovery and descent comparison are
+separate.
