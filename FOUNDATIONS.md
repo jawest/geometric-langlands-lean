@@ -6552,3 +6552,16 @@ does not take a reference connection as an input. `GLCCurveHorizontalGlue`
 glues compatible horizontal maps and detects horizontality on the cover.
 No descent of the underlying module is asserted here, and integrability
 and derived local systems are separate steps.
+
+### Ordinary descent for finite-projective affine connections
+
+`GLCCurveDescent.equivalence` identifies finite-projective modules with
+ordinary connections and horizontal maps over the base algebra with
+compatible chartwise objects and arrows on a finite spanning principal
+cover. The pairwise transitions on tensor overlaps assemble into
+effective module data, and the connection and horizontal arrows glue on
+the resulting finite-projective module. The inverse is restriction, with
+unit and counit checked. The rational test changes frames on D(X) and
+D(1−X) and checks a nonidentity sign map through the actual unit. This
+does not yet restrict the equivalence to integrable connections or treat
+derived families.

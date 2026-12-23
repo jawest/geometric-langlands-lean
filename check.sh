@@ -400,6 +400,14 @@ import GLCCurveModuleGlue
 import GLCCurveConnectionGlue
 import GLCCurveProjectiveConnection
 import GLCCurveHorizontalGlue
+import GLCCurveDescentEquivalence
+import GLCCurveDescentFunctor
+import GLCCurveDescentRestriction
+import GLCCurveOverlapHorizontal
+import GLCCurvePairwise
+import GLCCurvePairwiseConnection
+import GLCCurvePrincipalAdapter
+import GLCCurveOrdinaryDescentTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22451,6 +22459,154 @@ set_option warningAsError true
 #print axioms GLCCurveConnectionGlue.descend_linear
 #print axioms GLCCurveConnectionGlue.horizontal_cover_iff
 #print axioms GLCCurveConnectionGlue.effective_horizontal
+#print axioms GLCCurveDescent.liftInverse
+#print axioms GLCCurveDescent.comparison
+#print axioms GLCCurveDescent.equivalence
+#print axioms GLCCurveDescent.counit_inverse
+#print axioms GLCCurveDescent.unit_inverse
+#print axioms GLCCurveDescent.inverse_map
+#print axioms GLCCurveDescent.Global
+#print axioms GLCCurveDescent.Charts
+#print axioms GLCCurveDescent.identity_horizontal
+#print axioms GLCCurveDescent.compose_horizontal
+#print axioms GLCCurveDescent.Arrow
+#print axioms GLCCurveDescent.arrow_ext
+#print axioms GLCCurveDescent.globalCategory
+#print axioms GLCCurveDescent.Family
+#print axioms GLCCurveDescent.family_ext
+#print axioms GLCCurveDescent.identity
+#print axioms GLCCurveDescent.compose
+#print axioms GLCCurveDescent.chartCategory
+#print axioms GLCCurveDescent.Fixed
+#print axioms GLCCurveDescent.finite_projective
+#print axioms GLCCurveDescent.realize
+#print axioms GLCCurveDescent.patch
+#print axioms GLCCurveDescent.realize_restrict
+#print axioms GLCCurveDescent.project
+#print axioms GLCCurveDescent.onTuples
+#print axioms GLCCurveDescent.onTuples_agrees
+#print axioms GLCCurveDescent.criterion
+#print axioms GLCCurveDescent.descend
+#print axioms GLCCurveDescent.transition
+#print axioms GLCCurveDescent.restrictLin
+#print axioms GLCCurveDescent.restrict_agrees
+#print axioms GLCCurveDescent.restrict_apply
+#print axioms GLCCurveDescent.restrict_square
+#print axioms GLCCurveDescent.restrictArrow
+#print axioms GLCCurveDescent.restrict_onTuples
+#print axioms GLCCurveDescent.fullyFaithful
+#print axioms GLCCurveDescent.linearDefect
+#print axioms GLCCurveDescent.inverse_horizontal
+#print axioms GLCCurveDescent.test_twice
+#print axioms GLCCurveDescent.localTerms
+#print axioms GLCCurveDescent.localOp
+#print axioms GLCCurveDescent.localOp_tmul
+#print axioms GLCCurveDescent.localRule
+#print axioms GLCCurveDescent.localOp_one
+#print axioms GLCCurveDescent.Loc
+#print axioms GLCCurveDescent.swap
+#print axioms GLCCurveDescent.swap_horizontal
+#print axioms GLCCurveDescent.restrictObj
+#print axioms GLCCurveDescent.tuple
+#print axioms GLCCurveDescent.projection
+#print axioms GLCCurveDescent.projection_local
+#print axioms GLCCurveDescent.projection_tuple
+#print axioms GLCCurveDescent.tuple_bijective
+#print axioms GLCCurveDescent.tuple_horizontal
+#print axioms GLCCurveDescent.tupleIso
+#print axioms GLCCurvePairwise.baseForms
+#print axioms GLCCurvePairwise.baseForms_map
+#print axioms GLCCurvePairwise.inBase
+#print axioms GLCCurvePairwise.inBase_rule
+#print axioms GLCCurvePairwise.ringD
+#print axioms GLCCurvePairwise.ringD_rule
+#print axioms GLCCurvePairwise.ringD_one
+#print axioms GLCCurvePairwise.productRule
+#print axioms GLCCurvePairwise.tensorConnection
+#print axioms GLCCurvePairwise.tensorConnection_tmul
+#print axioms GLCCurvePairwise.tensorConnection_rule
+#print axioms GLCCurvePairwise.etaleChart
+#print axioms GLCCurvePairwise.overlap_local
+#print axioms GLCCurvePairwise.twice
+#print axioms GLCCurvePairwise.twice_rule
+#print axioms GLCCurvePairwise.HorizontalTransitions
+#print axioms GLCCurvePairwise.enter
+#print axioms GLCCurvePairwise.enter_local
+#print axioms GLCCurvePairwise.twice_one
+#print axioms GLCCurvePairwise.readChart
+#print axioms GLCCurvePairwise.double
+#print axioms GLCCurvePairwise.double_local
+#print axioms GLCCurvePairwise.double_forms
+#print axioms GLCCurvePairwise.double_transition
+#print axioms GLCCurvePairwise.double_value
+#print axioms GLCCurvePairwise.matches_of_horizontal
+#print axioms GLCCurvePairwise.effective_horizontal
+#print axioms GLCCurvePairwise.Pack
+#print axioms GLCCurvePairwise.split
+#print axioms GLCCurvePairwise.split_tmul
+#print axioms GLCCurvePairwise.grid
+#print axioms GLCCurvePairwise.grid_tmul
+#print axioms GLCCurvePairwise.pair
+#print axioms GLCCurvePairwise.pair_ext
+#print axioms GLCCurvePairwise.cube
+#print axioms GLCCurvePairwise.cube_tmul
+#print axioms GLCCurvePairwise.triple
+#print axioms GLCCurvePairwise.triple_swap
+#print axioms GLCCurvePairwise.side
+#print axioms GLCCurvePairwise.Transitions
+#print axioms GLCCurvePairwise.pair_smul
+#print axioms GLCCurvePairwise.pair_side
+#print axioms GLCCurvePairwise.diagonal_read
+#print axioms GLCCurvePairwise.assemble
+#print axioms GLCCurvePairwise.pair_assemble
+#print axioms GLCCurvePairwise.triple_inner
+#print axioms GLCCurvePairwise.overlap
+#print axioms GLCCurvePairwise.datum
+#print axioms GLCCurvePairwise.rho_pair
+#print axioms GLCCurvePairwise.transition_pair
+#print axioms GLCCurvePairwise.invariant_iff
+#print axioms GLCCurvePairwise.pack_projective
+#print axioms GLCCurvePairwise.component
+#print axioms GLCCurvePairwise.component_tmul
+#print axioms GLCCurvePairwise.chart
+#print axioms GLCCurvePairwise.chart_tmul
+#print axioms GLCCurvePairwise.connection
+#print axioms GLCCurvePrincipalAdapter.Sections
+#print axioms GLCCurvePrincipalAdapter.product_flat
+#print axioms GLCCurvePrincipalAdapter.product_faithful
+#print axioms GLCCurvePrincipalAdapter.frame
+#print axioms GLCCurvePrincipalAdapter.frame_tmul
+#print axioms GLCCurvePrincipalAdapter.LocalOp
+#print axioms GLCCurvePrincipalAdapter.Compatible
+#print axioms GLCCurvePrincipalAdapter.Glues
+#print axioms GLCCurvePrincipalAdapter.effective
+#print axioms GLCCurvePrincipalAdapter.effective_arrow
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.turn
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.turn_tmul
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.twisted
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.orientation
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.opens
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.opensFinite
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.cover
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.charts
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.unitOn
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.sectionV
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.signed
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.glued
+#print axioms GLCCurveOrdinaryDescentTest.PairwiseSmoke.recovered
+#print axioms GLCCurveOrdinaryDescentTest.TwistTest.gauge
+#print axioms GLCCurveOrdinaryDescentTest.TwistTest.gauge_rule
+#print axioms GLCCurveOrdinaryDescentTest.TwistTest.converted
+#print axioms GLCCurveOrdinaryDescentTest.TwistTest.horizontal
+#print axioms GLCCurveOrdinaryDescentTest.TwistTest.first
+#print axioms GLCCurveOrdinaryDescentTest.TwistTest.nonzero
+#print axioms GLCCurveOrdinaryDescentTest.TwistTest.descended
+#print axioms GLCCurveOrdinaryDescentTest.Roundtrip.bundle
+#print axioms GLCCurveOrdinaryDescentTest.Roundtrip.tensor_neg
+#print axioms GLCCurveOrdinaryDescentTest.Roundtrip.sign
+#print axioms GLCCurveOrdinaryDescentTest.Roundtrip.sign_roundtrip
+#print axioms GLCCurveOrdinaryDescentTest.Roundtrip.sign_moves_generator
+#print axioms GLCCurveOrdinaryDescentTest.Roundtrip.roundtrip
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37559,6 +37715,18 @@ example :
 end
 end GLCConnectionGlueSmoke
 
+namespace GLCCurveOrdinaryDescentSmoke
+open CategoryTheory GLCCurveDescent
+open GLCCurveOrdinaryDescentTest.PairwiseSmoke
+open GLCCurveOrdinaryDescentTest.Roundtrip
+set_option warningAsError true
+example : onTuples sign glued ≠ (glued : Fixed bundle) := sign_moves_generator
+example :
+    let e := equivalence ℚ charts cover
+    e.unitIso.hom.app bundle ≫ e.inverse.map (e.functor.map sign) ≫
+      e.unitIso.inv.app bundle = sign := roundtrip
+end GLCCurveOrdinaryDescentSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39918,6 +40086,154 @@ expected = {
     "GLCCurveConnectionGlue.descend_linear",
     "GLCCurveConnectionGlue.horizontal_cover_iff",
     "GLCCurveConnectionGlue.effective_horizontal",
+    "GLCCurveDescent.liftInverse",
+    "GLCCurveDescent.comparison",
+    "GLCCurveDescent.equivalence",
+    "GLCCurveDescent.counit_inverse",
+    "GLCCurveDescent.unit_inverse",
+    "GLCCurveDescent.inverse_map",
+    "GLCCurveDescent.Global",
+    "GLCCurveDescent.Charts",
+    "GLCCurveDescent.identity_horizontal",
+    "GLCCurveDescent.compose_horizontal",
+    "GLCCurveDescent.Arrow",
+    "GLCCurveDescent.arrow_ext",
+    "GLCCurveDescent.globalCategory",
+    "GLCCurveDescent.Family",
+    "GLCCurveDescent.family_ext",
+    "GLCCurveDescent.identity",
+    "GLCCurveDescent.compose",
+    "GLCCurveDescent.chartCategory",
+    "GLCCurveDescent.Fixed",
+    "GLCCurveDescent.finite_projective",
+    "GLCCurveDescent.realize",
+    "GLCCurveDescent.patch",
+    "GLCCurveDescent.realize_restrict",
+    "GLCCurveDescent.project",
+    "GLCCurveDescent.onTuples",
+    "GLCCurveDescent.onTuples_agrees",
+    "GLCCurveDescent.criterion",
+    "GLCCurveDescent.descend",
+    "GLCCurveDescent.transition",
+    "GLCCurveDescent.restrictLin",
+    "GLCCurveDescent.restrict_agrees",
+    "GLCCurveDescent.restrict_apply",
+    "GLCCurveDescent.restrict_square",
+    "GLCCurveDescent.restrictArrow",
+    "GLCCurveDescent.restrict_onTuples",
+    "GLCCurveDescent.fullyFaithful",
+    "GLCCurveDescent.linearDefect",
+    "GLCCurveDescent.inverse_horizontal",
+    "GLCCurveDescent.test_twice",
+    "GLCCurveDescent.localTerms",
+    "GLCCurveDescent.localOp",
+    "GLCCurveDescent.localOp_tmul",
+    "GLCCurveDescent.localRule",
+    "GLCCurveDescent.localOp_one",
+    "GLCCurveDescent.Loc",
+    "GLCCurveDescent.swap",
+    "GLCCurveDescent.swap_horizontal",
+    "GLCCurveDescent.restrictObj",
+    "GLCCurveDescent.tuple",
+    "GLCCurveDescent.projection",
+    "GLCCurveDescent.projection_local",
+    "GLCCurveDescent.projection_tuple",
+    "GLCCurveDescent.tuple_bijective",
+    "GLCCurveDescent.tuple_horizontal",
+    "GLCCurveDescent.tupleIso",
+    "GLCCurvePairwise.baseForms",
+    "GLCCurvePairwise.baseForms_map",
+    "GLCCurvePairwise.inBase",
+    "GLCCurvePairwise.inBase_rule",
+    "GLCCurvePairwise.ringD",
+    "GLCCurvePairwise.ringD_rule",
+    "GLCCurvePairwise.ringD_one",
+    "GLCCurvePairwise.productRule",
+    "GLCCurvePairwise.tensorConnection",
+    "GLCCurvePairwise.tensorConnection_tmul",
+    "GLCCurvePairwise.tensorConnection_rule",
+    "GLCCurvePairwise.etaleChart",
+    "GLCCurvePairwise.overlap_local",
+    "GLCCurvePairwise.twice",
+    "GLCCurvePairwise.twice_rule",
+    "GLCCurvePairwise.HorizontalTransitions",
+    "GLCCurvePairwise.enter",
+    "GLCCurvePairwise.enter_local",
+    "GLCCurvePairwise.twice_one",
+    "GLCCurvePairwise.readChart",
+    "GLCCurvePairwise.double",
+    "GLCCurvePairwise.double_local",
+    "GLCCurvePairwise.double_forms",
+    "GLCCurvePairwise.double_transition",
+    "GLCCurvePairwise.double_value",
+    "GLCCurvePairwise.matches_of_horizontal",
+    "GLCCurvePairwise.effective_horizontal",
+    "GLCCurvePairwise.Pack",
+    "GLCCurvePairwise.split",
+    "GLCCurvePairwise.split_tmul",
+    "GLCCurvePairwise.grid",
+    "GLCCurvePairwise.grid_tmul",
+    "GLCCurvePairwise.pair",
+    "GLCCurvePairwise.pair_ext",
+    "GLCCurvePairwise.cube",
+    "GLCCurvePairwise.cube_tmul",
+    "GLCCurvePairwise.triple",
+    "GLCCurvePairwise.triple_swap",
+    "GLCCurvePairwise.side",
+    "GLCCurvePairwise.Transitions",
+    "GLCCurvePairwise.pair_smul",
+    "GLCCurvePairwise.pair_side",
+    "GLCCurvePairwise.diagonal_read",
+    "GLCCurvePairwise.assemble",
+    "GLCCurvePairwise.pair_assemble",
+    "GLCCurvePairwise.triple_inner",
+    "GLCCurvePairwise.overlap",
+    "GLCCurvePairwise.datum",
+    "GLCCurvePairwise.rho_pair",
+    "GLCCurvePairwise.transition_pair",
+    "GLCCurvePairwise.invariant_iff",
+    "GLCCurvePairwise.pack_projective",
+    "GLCCurvePairwise.component",
+    "GLCCurvePairwise.component_tmul",
+    "GLCCurvePairwise.chart",
+    "GLCCurvePairwise.chart_tmul",
+    "GLCCurvePairwise.connection",
+    "GLCCurvePrincipalAdapter.Sections",
+    "GLCCurvePrincipalAdapter.product_flat",
+    "GLCCurvePrincipalAdapter.product_faithful",
+    "GLCCurvePrincipalAdapter.frame",
+    "GLCCurvePrincipalAdapter.frame_tmul",
+    "GLCCurvePrincipalAdapter.LocalOp",
+    "GLCCurvePrincipalAdapter.Compatible",
+    "GLCCurvePrincipalAdapter.Glues",
+    "GLCCurvePrincipalAdapter.effective",
+    "GLCCurvePrincipalAdapter.effective_arrow",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.turn",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.turn_tmul",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.twisted",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.orientation",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.opens",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.opensFinite",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.cover",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.charts",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.unitOn",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.sectionV",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.signed",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.glued",
+    "GLCCurveOrdinaryDescentTest.PairwiseSmoke.recovered",
+    "GLCCurveOrdinaryDescentTest.TwistTest.gauge",
+    "GLCCurveOrdinaryDescentTest.TwistTest.gauge_rule",
+    "GLCCurveOrdinaryDescentTest.TwistTest.converted",
+    "GLCCurveOrdinaryDescentTest.TwistTest.horizontal",
+    "GLCCurveOrdinaryDescentTest.TwistTest.first",
+    "GLCCurveOrdinaryDescentTest.TwistTest.nonzero",
+    "GLCCurveOrdinaryDescentTest.TwistTest.descended",
+    "GLCCurveOrdinaryDescentTest.Roundtrip.bundle",
+    "GLCCurveOrdinaryDescentTest.Roundtrip.tensor_neg",
+    "GLCCurveOrdinaryDescentTest.Roundtrip.sign",
+    "GLCCurveOrdinaryDescentTest.Roundtrip.sign_roundtrip",
+    "GLCCurveOrdinaryDescentTest.Roundtrip.sign_moves_generator",
+    "GLCCurveOrdinaryDescentTest.Roundtrip.roundtrip",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
