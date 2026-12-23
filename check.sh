@@ -357,6 +357,16 @@ import GLCFaceEvaluationChainAssembly
 import GLCFaceCanonicalFits
 import GLCFaceEvaluationChain
 import GLCFaceEvaluationNaturality
+import GLCFacePrepend
+import GLCFacePrependMap
+import GLCFaceDegenerateQuotient
+import GLCFaceFullRepresentable
+import GLCFaceDegenerateBoundary
+import GLCFaceNormalizedQuotient
+import GLCFaceFullContraction
+import GLCFaceNormalizedContraction
+import GLCFaceAugmentCoordinate
+import GLCFaceVertexCompare
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22166,6 +22176,65 @@ set_option warningAsError true
 #print axioms GLCFaceEvaluationRead.allSummands_onNat
 #print axioms GLCFaceEvaluationRead.evaluateDegree_onNat
 #print axioms GLCFaceEvaluationRead.evaluateDegree_negative
+#print axioms GLCFacePrependMap.prepend_monotone
+#print axioms GLCFacePrependMap.shift
+#print axioms GLCFacePrependMap.shift_zero
+#print axioms GLCFacePrependMap.shift_succ
+#print axioms GLCFacePrependMap.shift_nondegenerate_iff
+#print axioms GLCFacePrependMap.shift_face_zero
+#print axioms GLCFacePrependMap.shift_face_succ
+#print axioms GLCFaceFullRepresentable.full
+#print axioms GLCFaceFullRepresentable.fullChains
+#print axioms GLCFaceFullRepresentable.full_face_single
+#print axioms GLCFaceFullRepresentable.full_d_single
+#print axioms GLCFaceFullRepresentable.project_monic_single
+#print axioms GLCFaceFullRepresentable.project_nonmonic_single
+#print axioms GLCFaceDegenerateBoundary.face_of_degenerate_other
+#print axioms GLCFaceDegenerateBoundary.projected_degenerate_boundary
+#print axioms GLCFaceNormalizedQuotient.quotientChain
+#print axioms GLCFaceNormalizedQuotient.quotient_surjective
+#print axioms GLCFaceFullContraction.zeroVertex
+#print axioms GLCFaceFullContraction.shift_face_last
+#print axioms GLCFaceFullContraction.shiftLinear
+#print axioms GLCFaceFullContraction.shift_single
+#print axioms GLCFaceFullContraction.boundary_shift_positive
+#print axioms GLCFaceFullContraction.boundary_shift_zero
+#print axioms GLCFaceNormalizedContraction.normShift
+#print axioms GLCFaceNormalizedContraction.fullShift
+#print axioms GLCFaceNormalizedContraction.quotient_shift
+#print axioms GLCFaceNormalizedContraction.full_positive
+#print axioms GLCFaceNormalizedContraction.norm_positive
+#print axioms GLCFaceNormalizedContraction.vertex
+#print axioms GLCFaceNormalizedContraction.sectionMap
+#print axioms GLCFaceNormalizedContraction.section_zero
+#print axioms GLCFaceNormalizedContraction.section_succ
+#print axioms GLCFaceNormalizedContraction.section_augment
+#print axioms GLCFaceNormalizedContraction.norm_bottom
+#print axioms GLCFaceNormalizedContraction.contraction
+#print axioms GLCFaceNormalizedContraction.homotopyEquiv
+#print axioms GLCFaceAugmentCoordinate.unitAtZero
+#print axioms GLCFaceAugmentCoordinate.unitor_read
+#print axioms GLCFaceAugmentCoordinate.rightLeg_zero
+#print axioms GLCFaceAugmentCoordinate.tensorWith_read
+#print axioms GLCFaceAugmentCoordinate.middleAugment_zero_read
+#print axioms GLCFaceVertexCompare.vertexEdge
+#print axioms GLCFaceVertexCompare.extend_base_f
+#print axioms GLCFaceVertexCompare.vertex_coordinate
+#print axioms GLCFaceVertexCompare.evaluation_vertex
+#print axioms GLCFacePrepend.prepend
+#print axioms GLCFacePrepend.append_injective_only
+#print axioms GLCFacePrepend.prepend_injective_iff
+#print axioms GLCFacePrepend.prepend_preserves_degenerate
+#print axioms GLCFaceDegenerateQuotient.monoSet
+#print axioms GLCFaceDegenerateQuotient.degenerate
+#print axioms GLCFaceDegenerateQuotient.project
+#print axioms GLCFaceDegenerateQuotient.inject
+#print axioms GLCFaceDegenerateQuotient.project_split
+#print axioms GLCFaceDegenerateQuotient.ker_project
+#print axioms GLCFaceDegenerateQuotient.quotientEquiv
+#print axioms GLCFaceDegenerateQuotient.degenerate_iff
+#print axioms GLCFaceDegenerateQuotient.degeneracyMap
+#print axioms GLCFaceDegenerateQuotient.degenerate_eq_ranges
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37049,6 +37118,46 @@ end
 
 end GLCFaceEvaluationChainSmoke
 
+namespace GLCFaceNormalizedContractionSmoke
+open CategoryTheory
+open GLCSimplexFaces GLCFaceDegenerateQuotient GLCFaceFullRepresentable
+open GLCFacePrependMap GLCFaceFullContraction GLCFaceNormalizedContraction
+
+set_option warningAsError true
+noncomputable section
+
+private theorem shift_last_vertex :
+    shift (face 0 0).1 = 𝟙 (SimplexCategory.mk 1) := by
+  apply SimplexCategory.Hom.ext
+  ext j : 2
+  fin_cases j <;> rfl
+
+/-- Cone the second vertex to the first. The actual normalized edge
+has the chosen nonzero coefficient, not its opposite. -/
+example :
+    normShift ℚ (level 1) 0 (Finsupp.single (face 0 0) (-3 : ℚ)) =
+      Finsupp.single (𝟙 (level 1)) (-3 : ℚ) := by
+  change project ℚ (level 1) (level 1)
+    (shiftLinear ℚ (level 1) 0
+      (Finsupp.mapDomain Subtype.val (Finsupp.single (face 0 0) (-3 : ℚ)))) = _
+  rw [Finsupp.mapDomain_single, shift_single, shift_last_vertex]
+  exact project_monic_single ℚ (level 1) (level 1) (𝟙 (level 1)) (-3)
+
+/-- Coning the chosen vertex itself produces a degenerate edge, so its
+normalized component is genuinely zero. -/
+example :
+    normShift ℚ (level 1) 0 (Finsupp.single (face 0 1) (5 : ℚ)) = 0 := by
+  change project ℚ (level 1) (level 1)
+    (shiftLinear ℚ (level 1) 0
+      (Finsupp.mapDomain Subtype.val (Finsupp.single (face 0 1) (5 : ℚ)))) = _
+  rw [Finsupp.mapDomain_single, shift_single]
+  apply project_nonmonic_single ℚ (level 1) (level 1)
+  intro h
+  exact ((shift_nondegenerate_iff (face 0 1).1).mp h).2 rfl
+
+end
+end GLCFaceNormalizedContractionSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39166,6 +39275,65 @@ expected = {
     "GLCFaceEvaluationRead.allSummands_onNat",
     "GLCFaceEvaluationRead.evaluateDegree_onNat",
     "GLCFaceEvaluationRead.evaluateDegree_negative",
+    "GLCFacePrependMap.prepend_monotone",
+    "GLCFacePrependMap.shift",
+    "GLCFacePrependMap.shift_zero",
+    "GLCFacePrependMap.shift_succ",
+    "GLCFacePrependMap.shift_nondegenerate_iff",
+    "GLCFacePrependMap.shift_face_zero",
+    "GLCFacePrependMap.shift_face_succ",
+    "GLCFaceFullRepresentable.full",
+    "GLCFaceFullRepresentable.fullChains",
+    "GLCFaceFullRepresentable.full_face_single",
+    "GLCFaceFullRepresentable.full_d_single",
+    "GLCFaceFullRepresentable.project_monic_single",
+    "GLCFaceFullRepresentable.project_nonmonic_single",
+    "GLCFaceDegenerateBoundary.face_of_degenerate_other",
+    "GLCFaceDegenerateBoundary.projected_degenerate_boundary",
+    "GLCFaceNormalizedQuotient.quotientChain",
+    "GLCFaceNormalizedQuotient.quotient_surjective",
+    "GLCFaceFullContraction.zeroVertex",
+    "GLCFaceFullContraction.shift_face_last",
+    "GLCFaceFullContraction.shiftLinear",
+    "GLCFaceFullContraction.shift_single",
+    "GLCFaceFullContraction.boundary_shift_positive",
+    "GLCFaceFullContraction.boundary_shift_zero",
+    "GLCFaceNormalizedContraction.normShift",
+    "GLCFaceNormalizedContraction.fullShift",
+    "GLCFaceNormalizedContraction.quotient_shift",
+    "GLCFaceNormalizedContraction.full_positive",
+    "GLCFaceNormalizedContraction.norm_positive",
+    "GLCFaceNormalizedContraction.vertex",
+    "GLCFaceNormalizedContraction.sectionMap",
+    "GLCFaceNormalizedContraction.section_zero",
+    "GLCFaceNormalizedContraction.section_succ",
+    "GLCFaceNormalizedContraction.section_augment",
+    "GLCFaceNormalizedContraction.norm_bottom",
+    "GLCFaceNormalizedContraction.contraction",
+    "GLCFaceNormalizedContraction.homotopyEquiv",
+    "GLCFaceAugmentCoordinate.unitAtZero",
+    "GLCFaceAugmentCoordinate.unitor_read",
+    "GLCFaceAugmentCoordinate.rightLeg_zero",
+    "GLCFaceAugmentCoordinate.tensorWith_read",
+    "GLCFaceAugmentCoordinate.middleAugment_zero_read",
+    "GLCFaceVertexCompare.vertexEdge",
+    "GLCFaceVertexCompare.extend_base_f",
+    "GLCFaceVertexCompare.vertex_coordinate",
+    "GLCFaceVertexCompare.evaluation_vertex",
+    "GLCFacePrepend.prepend",
+    "GLCFacePrepend.append_injective_only",
+    "GLCFacePrepend.prepend_injective_iff",
+    "GLCFacePrepend.prepend_preserves_degenerate",
+    "GLCFaceDegenerateQuotient.monoSet",
+    "GLCFaceDegenerateQuotient.degenerate",
+    "GLCFaceDegenerateQuotient.project",
+    "GLCFaceDegenerateQuotient.inject",
+    "GLCFaceDegenerateQuotient.project_split",
+    "GLCFaceDegenerateQuotient.ker_project",
+    "GLCFaceDegenerateQuotient.quotientEquiv",
+    "GLCFaceDegenerateQuotient.degenerate_iff",
+    "GLCFaceDegenerateQuotient.degeneracyMap",
+    "GLCFaceDegenerateQuotient.degenerate_eq_ranges",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

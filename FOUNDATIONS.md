@@ -6462,3 +6462,15 @@ construct a natural chain map on the injective simplex category.
 Amitsur input. The regression reads −1 on an actual rational edge.
 This is a chain map before the stagewise scalar comparison and
 localization; it is not a descent equivalence.
+
+### The vertex comparison and pointwise simplex contraction
+
+At [0], `GLCFaceVertexCompare` identifies the actual signed evaluation
+with tensor augmentation followed by the signed total edge. For every
+target ordinal, the normalized quotient of full representable simplex
+chains by the degenerate generators is the injective face chain complex.
+Prepending vertex zero gives a pointwise contraction that descends to
+the quotient and proves its natural augmentation a pointwise homotopy
+equivalence. The contraction itself is not claimed natural in the
+target. The rational examples test a signed edge and a nonzero
+degenerate simplex whose normalized image vanishes.
