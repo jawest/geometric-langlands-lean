@@ -6411,3 +6411,18 @@ comparison of signed coface complexes through exact change of homology
 and the ordinary derived-limit comparison. Neither faithful flatness
 nor preservation of arbitrary products is required. The signed rational
 example uses the actual degree-zero comparison for ℤ → ℚ.
+
+### Strict Amitsur data on the injective simplex category
+
+`GLCSimplexFaces` is the subcategory of simplex maps consisting of
+injections. `GLCFaceWordNormal`, `GLCFaceWordComplement` and
+`GLCFaceWordPresentation` prove that elementary coface words are
+equivalent exactly when they induce the same injection, at the level of
+the normalized omitted slots, so any system satisfying the coface
+relations extends to an actual functor. The non-normal word (1, 0, 1)
+omits slots (0, 1, 3) and selects vertex 2 in [3].
+
+`GLCAmitsurFacesPresentation` applies this construction to every strict
+Amitsur diagram and checks its equality with each original generating
+coface. No extra flatness or whole-injection presentation is required.
+This does not add degeneracies or assert homotopy-coherent descent.

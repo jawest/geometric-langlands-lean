@@ -329,6 +329,11 @@ import GLCCosimplicialAcyclicReplacement
 import GLCSimplexFunctorialReplacement
 import GLCCosimplicialFunctorialDerivedLimit
 import GLCCosimplicialDerivedLimitChange
+import GLCSimplexFaces
+import GLCFaceWordNormal
+import GLCFaceWordComplement
+import GLCFaceWordPresentation
+import GLCAmitsurFacesPresentation
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -21957,6 +21962,56 @@ set_option warningAsError true
 #print axioms GLCCofaceAdditiveChange.cofaceHomologyChange
 #print axioms GLCCosimplicialDerivedLimitChange.derivedLimitChange
 #print axioms GLCCosimplicialDerivedLimitChange.flatDerivedLimitChange
+#print axioms GLCSimplexFaces.Faces
+#print axioms GLCSimplexFaces.level
+#print axioms GLCSimplexFaces.face
+#print axioms GLCSimplexFaces.inclusion
+#print axioms GLCSimplexFaces.of_faces
+#print axioms GLCSimplexFaces.of_faces_wide
+#print axioms GLCSimplexFaces.natTransOfFaces
+#print axioms GLCFaceWordNormal.Word
+#print axioms GLCFaceWordNormal.slots
+#print axioms GLCFaceWordNormal.slots_injective
+#print axioms GLCFaceWordNormal.append
+#print axioms GLCFaceWordNormal.insert
+#print axioms GLCFaceWordNormal.slots_insert
+#print axioms GLCFaceWordNormal.normalize
+#print axioms GLCFaceWordNormal.admissible_normalize
+#print axioms GLCFaceWordNormal.System
+#print axioms GLCFaceWordNormal.eval
+#print axioms GLCFaceWordNormal.eval_append
+#print axioms GLCFaceWordNormal.eval_insert
+#print axioms GLCFaceWordNormal.eval_normalize
+#print axioms GLCFaceWordNormal.testWord
+#print axioms GLCFaceWordNormal.test_normal_slots
+#print axioms GLCFaceWordComplement.simplex
+#print axioms GLCFaceWordComplement.injection
+#print axioms GLCFaceWordComplement.injection_cons
+#print axioms GLCFaceWordComplement.injection_injective
+#print axioms GLCFaceWordComplement.fixes_below
+#print axioms GLCFaceWordComplement.missing_iff
+#print axioms GLCFaceWordComplement.slot_bound
+#print axioms GLCFaceWordComplement.sorted_unique
+#print axioms GLCFaceWordComplement.eval_wellDefined
+#print axioms GLCFaceWordPresentation.exists_word
+#print axioms GLCFaceWordPresentation.chosenWord
+#print axioms GLCFaceWordPresentation.chosenWord_read
+#print axioms GLCFaceWordPresentation.chosenMap
+#print axioms GLCFaceWordPresentation.chosenMap_eval
+#print axioms GLCFaceWordPresentation.chosenMap_id
+#print axioms GLCFaceWordPresentation.chosenMap_comp
+#print axioms GLCFaceWordPresentation.chosenMap_face
+#print axioms GLCFaceWordPresentation.mk_len
+#print axioms GLCFaceWordPresentation.reindex
+#print axioms GLCFaceWordPresentation.reindex_id
+#print axioms GLCFaceWordPresentation.reindex_comp
+#print axioms GLCFaceWordPresentation.reindex_face
+#print axioms GLCFaceWordPresentation.presentation
+#print axioms GLCFaceWordPresentation.presentation_face
+#print axioms GLCAmitsurFacesPresentation.system
+#print axioms GLCAmitsurFacesPresentation.faces
+#print axioms GLCAmitsurFacesPresentation.faces_generator
+#print axioms GLCSimplexFaces.instCategoryFaces
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36719,6 +36774,26 @@ example : (TensorProduct.rid ℤ ℚ)
 end
 end CosimplicialDerivedLimitRationalSmoke
 
+namespace AmitsurInjectiveFacesSmoke
+open CategoryTheory
+open GLCSimplexFaces GLCFaceWordNormal GLCFaceWordComplement
+open GLCAmitsurCohomologyRows GLCAmitsurFacesPresentation
+universe u
+noncomputable section
+
+/-- The non-normal word (1,0,1) genuinely selects vertex 2 in [3]. -/
+example : injection testWord 0 = (2 : Fin 4) := by decide
+
+/-- The actual strict presentation evaluates a composite of three faces, not
+just a single generating coface. -/
+example {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] (D : Diagram A B) :
+    (faces D).map ((GLCSimplexFaces.face 0 1 ≫ GLCSimplexFaces.face 1 0) ≫ GLCSimplexFaces.face 2 1) =
+      (D.face 0 1 ≫ D.face 1 0) ≫ D.face 2 1 := by
+  simp only [Functor.map_comp, faces_generator]
+
+end
+end AmitsurInjectiveFacesSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -38655,6 +38730,56 @@ expected = {
     "GLCCofaceAdditiveChange.cofaceHomologyChange",
     "GLCCosimplicialDerivedLimitChange.derivedLimitChange",
     "GLCCosimplicialDerivedLimitChange.flatDerivedLimitChange",
+    "GLCSimplexFaces.Faces",
+    "GLCSimplexFaces.level",
+    "GLCSimplexFaces.face",
+    "GLCSimplexFaces.inclusion",
+    "GLCSimplexFaces.of_faces",
+    "GLCSimplexFaces.of_faces_wide",
+    "GLCSimplexFaces.natTransOfFaces",
+    "GLCFaceWordNormal.Word",
+    "GLCFaceWordNormal.slots",
+    "GLCFaceWordNormal.slots_injective",
+    "GLCFaceWordNormal.append",
+    "GLCFaceWordNormal.insert",
+    "GLCFaceWordNormal.slots_insert",
+    "GLCFaceWordNormal.normalize",
+    "GLCFaceWordNormal.admissible_normalize",
+    "GLCFaceWordNormal.System",
+    "GLCFaceWordNormal.eval",
+    "GLCFaceWordNormal.eval_append",
+    "GLCFaceWordNormal.eval_insert",
+    "GLCFaceWordNormal.eval_normalize",
+    "GLCFaceWordNormal.testWord",
+    "GLCFaceWordNormal.test_normal_slots",
+    "GLCFaceWordComplement.simplex",
+    "GLCFaceWordComplement.injection",
+    "GLCFaceWordComplement.injection_cons",
+    "GLCFaceWordComplement.injection_injective",
+    "GLCFaceWordComplement.fixes_below",
+    "GLCFaceWordComplement.missing_iff",
+    "GLCFaceWordComplement.slot_bound",
+    "GLCFaceWordComplement.sorted_unique",
+    "GLCFaceWordComplement.eval_wellDefined",
+    "GLCFaceWordPresentation.exists_word",
+    "GLCFaceWordPresentation.chosenWord",
+    "GLCFaceWordPresentation.chosenWord_read",
+    "GLCFaceWordPresentation.chosenMap",
+    "GLCFaceWordPresentation.chosenMap_eval",
+    "GLCFaceWordPresentation.chosenMap_id",
+    "GLCFaceWordPresentation.chosenMap_comp",
+    "GLCFaceWordPresentation.chosenMap_face",
+    "GLCFaceWordPresentation.mk_len",
+    "GLCFaceWordPresentation.reindex",
+    "GLCFaceWordPresentation.reindex_id",
+    "GLCFaceWordPresentation.reindex_comp",
+    "GLCFaceWordPresentation.reindex_face",
+    "GLCFaceWordPresentation.presentation",
+    "GLCFaceWordPresentation.presentation_face",
+    "GLCAmitsurFacesPresentation.system",
+    "GLCAmitsurFacesPresentation.faces",
+    "GLCAmitsurFacesPresentation.faces_generator",
+    "GLCSimplexFaces.instCategoryFaces",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
