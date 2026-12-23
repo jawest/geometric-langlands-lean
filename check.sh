@@ -382,6 +382,16 @@ import GLCFaceRecoverDiagram
 import GLCFaceConcreteRecovery
 import GLCFaceRecoveredObject
 import GLCFirstQuadrantProjectionNaturality
+import GLCFaceInputNaturality
+import GLCFaceInputChainNaturality
+import GLCFaceBoundedInput
+import GLCFaceInputInterchange
+import GLCFaceBoundedComparison
+import GLCFaceStageInput
+import GLCFaceRecoveryNaturality
+import GLCFaceLocalizedInput
+import GLCFacePresentedMap
+import GLCFacePresentedLocalization
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22328,6 +22338,34 @@ set_option warningAsError true
 #print axioms GLCFaceRecoveredObject.recoveredObjectIso
 #print axioms GLCFaceRecoveredObject.recoveredFacesIso
 #print axioms GLCFirstQuadrantProjectionNaturality.project_natural
+#print axioms GLCFaceInputNaturality.coord_input
+#print axioms GLCFaceInputChainNaturality.inputMap
+#print axioms GLCFaceInputChainNaturality.incl_inputMap
+#print axioms GLCFaceInputChainNaturality.target_transport
+#print axioms GLCFaceInputChainNaturality.degree_input_supported
+#print axioms GLCFaceInputChainNaturality.evaluate_input
+#print axioms GLCFaceBoundedInput.bounded_input_app
+#print axioms GLCFaceInputInterchange.tensor_interchange
+#print axioms GLCFaceInputInterchange.middle_input_face
+#print axioms GLCFaceInputInterchange.middleInputNat
+#print axioms GLCFaceInputInterchange.middle_input_augment
+#print axioms GLCFaceBoundedComparison.boundedInputNat
+#print axioms GLCFaceBoundedComparison.bounded_augment_input
+#print axioms GLCFaceStageInput.lifted_square
+#print axioms GLCFaceStageInput.augmented_square
+#print axioms GLCFaceRecoveryNaturality.identify_inv_comm
+#print axioms GLCFaceRecoveryNaturality.cone_input
+#print axioms GLCFaceRecoveryNaturality.middleComparison
+#print axioms GLCFaceRecoveryNaturality.toOriginal_natural
+#print axioms GLCFaceRecoveryNaturality.toCanonical_natural
+#print axioms GLCFaceLocalizedInput.recovered_natural
+#print axioms GLCFacePresentedMap.eq_level
+#print axioms GLCFacePresentedMap.app
+#print axioms GLCFacePresentedMap.app_level
+#print axioms GLCFacePresentedMap.presentedMap
+#print axioms GLCFacePresentedMap.presentedMap_compat
+#print axioms GLCFacePresentedLocalization.presented_recovered_natural
+#print axioms GLCFacePresentedLocalization.choice_independent
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37329,6 +37367,46 @@ example :
 end
 end GLCFaceConcreteRecoverySmoke
 
+namespace GLCFaceLocalizedInputSmoke
+open CategoryTheory
+open GLCSimplexFaces GLCFaceConcreteRecovery GLCFaceRecoveredObject GLCFaceLocalizedInput
+open GLCFacePresentedMap GLCAmitsurCanonicalDiagram GLCAmitsurCanonicalCartesian
+open GLCAmitsurCohomologyRows GLCAmitsurTotalNaturality
+open GLCAmitsurStrictLocalization GLCAmitsurEffectiveTotal GLCAmitsurCanonicalFunctor
+set_option warningAsError true
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private abbrev B := ℚ × ℚ
+private def C : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ)
+    (fun n => if n = 0 then 𝟙 _ else 0) (fun n => by simp)
+private abbrev D := diagram (B := B) C
+private abbrev strictD := cartesian (B := B) C
+
+private def data : FacesModel D where
+  X := inclusion ⋙ GLCAmitsurCanonicalCosimplicial.canonical (B := B) C
+  identify _ := Iso.refl _
+  face_comm p i := by
+    change coface (B := B) C p i ≫ 𝟙 _ = 𝟙 _ ≫
+      (GLCAmitsurCanonicalCosimplicial.canonical (B := B) C).map (SimplexCategory.δ i)
+    simp only [Category.comp_id, Category.id_comp, GLCAmitsurCanonicalCosimplicial.canonical_face]
+
+private def negative : C ⟶ C := -(𝟙 C)
+private def f : strictD ⟶ strictD := (strictCanonical ℚ B).map negative
+
+example : negative.f 2 (1 : ℚ) = (-1 : ℚ) := by
+  change -(1 : ℚ) = -1
+  rfl
+
+example :
+    (strictWeak ℚ B).Q.map f ≫ (recoveredFacesIso strictD data).hom =
+      (recoveredFacesIso strictD data).hom ≫
+        (strictWeak ℚ B).Q.map ((strictCanonical ℚ B).map (totalMap (show D ⟶ D from f))) :=
+  GLCFacePresentedLocalization.presented_recovered_natural f data data
+
+end
+end GLCFaceLocalizedInputSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39583,6 +39661,34 @@ expected = {
     "GLCFaceRecoveredObject.recoveredObjectIso",
     "GLCFaceRecoveredObject.recoveredFacesIso",
     "GLCFirstQuadrantProjectionNaturality.project_natural",
+    "GLCFaceInputNaturality.coord_input",
+    "GLCFaceInputChainNaturality.inputMap",
+    "GLCFaceInputChainNaturality.incl_inputMap",
+    "GLCFaceInputChainNaturality.target_transport",
+    "GLCFaceInputChainNaturality.degree_input_supported",
+    "GLCFaceInputChainNaturality.evaluate_input",
+    "GLCFaceBoundedInput.bounded_input_app",
+    "GLCFaceInputInterchange.tensor_interchange",
+    "GLCFaceInputInterchange.middle_input_face",
+    "GLCFaceInputInterchange.middleInputNat",
+    "GLCFaceInputInterchange.middle_input_augment",
+    "GLCFaceBoundedComparison.boundedInputNat",
+    "GLCFaceBoundedComparison.bounded_augment_input",
+    "GLCFaceStageInput.lifted_square",
+    "GLCFaceStageInput.augmented_square",
+    "GLCFaceRecoveryNaturality.identify_inv_comm",
+    "GLCFaceRecoveryNaturality.cone_input",
+    "GLCFaceRecoveryNaturality.middleComparison",
+    "GLCFaceRecoveryNaturality.toOriginal_natural",
+    "GLCFaceRecoveryNaturality.toCanonical_natural",
+    "GLCFaceLocalizedInput.recovered_natural",
+    "GLCFacePresentedMap.eq_level",
+    "GLCFacePresentedMap.app",
+    "GLCFacePresentedMap.app_level",
+    "GLCFacePresentedMap.presentedMap",
+    "GLCFacePresentedMap.presentedMap_compat",
+    "GLCFacePresentedLocalization.presented_recovered_natural",
+    "GLCFacePresentedLocalization.choice_independent",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

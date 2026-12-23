@@ -6498,3 +6498,16 @@ localization gives an actual object isomorphism. The split rational
 regression reads the comparison at stage 3 on a nontrivial identity
 disk. Naturality in the input and the resulting categorical equivalence
 are separate, as is homotopy-coherent descent.
+
+### Naturality of strict ordinary localized recovery
+
+The signed tensor evaluation and augmentation are natural in compatible
+input maps. The two stage-linear comparisons remain natural after good
+truncation and descend to the actual ordinary localization. For strict
+maps between presented Cartesian inputs, generation by elementary faces
+supplies the compatible map of all-injection presentations. The reverse
+recovery does not depend on the chosen presentation, by naturality for
+the identity. The rational regression uses a nonzero sign on an identity
+disk and checks the actual localized naturality square. The passage to
+an equivalence for all strict inputs is separate from this tranche,
+and no coherent descent statement is made.
