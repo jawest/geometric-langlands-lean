@@ -6474,3 +6474,15 @@ the quotient and proves its natural augmentation a pointwise homotopy
 equivalence. The contraction itself is not claimed natural in the
 target. The rational examples test a signed edge and a nonzero
 degenerate simplex whose normalized image vanishes.
+
+### Pointwise tensor homotopy equivalence and good truncation
+
+The prepend-vertex contraction extends to integer grading, and tensoring
+with the fixed total preserves its pointwise homotopy equivalence. The
+comparison uses the signed flip of the actual Mathlib bicomplex total.
+Good truncation then gives a natural pointwise quasi-isomorphic
+replacement in nonnegative degrees, and transports the natural signed
+evaluation across the same truncation. The rational cutoff test uses a
+nonzero identity differential from degree −1 to degree zero, so the
+good and brutal truncations do not agree there. Stagewise scalar
+comparisons and localized strict recovery come next.

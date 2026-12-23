@@ -367,6 +367,12 @@ import GLCFaceFullContraction
 import GLCFaceNormalizedContraction
 import GLCFaceAugmentCoordinate
 import GLCFaceVertexCompare
+import GLCFaceExtendHomotopy
+import GLCTotalFlipNaturality
+import GLCSecondTensorHomotopy
+import GLCFaceTensorContractible
+import GLCGoodTruncationExtend
+import GLCFaceBoundedMiddle
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22235,6 +22241,38 @@ set_option warningAsError true
 #print axioms GLCFaceDegenerateQuotient.degenerate_iff
 #print axioms GLCFaceDegenerateQuotient.degeneracyMap
 #print axioms GLCFaceDegenerateQuotient.degenerate_eq_ranges
+#print axioms GLCFaceExtendHomotopy.le_neg
+#print axioms GLCFaceExtendHomotopy.mul_nat
+#print axioms GLCFaceExtendHomotopy.component
+#print axioms GLCFaceExtendHomotopy.component_neg
+#print axioms GLCFaceExtendHomotopy.unsupported
+#print axioms GLCFaceExtendHomotopy.component_zero
+#print axioms GLCFaceExtendHomotopy.extendHomotopy
+#print axioms GLCFaceExtendHomotopy.extendEquiv
+#print axioms GLCTotalFlipNaturality.natural
+#print axioms GLCSecondTensorHomotopy.ZC
+#print axioms GLCSecondTensorHomotopy.tensorRight
+#print axioms GLCSecondTensorHomotopy.tensorFlip
+#print axioms GLCSecondTensorHomotopy.flipIso
+#print axioms GLCSecondTensorHomotopy.flip_natural
+#print axioms GLCSecondTensorHomotopy.flip_map
+#print axioms GLCSecondTensorHomotopy.mapHomotopy
+#print axioms GLCSecondTensorHomotopy.mapHomotopyEquiv
+#print axioms GLCFaceTensorContractible.middleEquiv
+#print axioms GLCFaceTensorContractible.middleEquiv_hom
+#print axioms GLCFaceTensorContractible.middleAugment_quasiIso
+#print axioms GLCFaceTensorContractible.middleAugment_map_quasiIso
+#print axioms GLCGoodTruncationExtend.restrictExtend
+#print axioms GLCGoodTruncationExtend.restrictExtendNat
+#print axioms GLCGoodTruncationExtend.goodTruncExtendNat
+#print axioms GLCGoodTruncationExtend.goodTrunc_preserves_quasiIso
+#print axioms GLCFaceBoundedMiddle.truncate
+#print axioms GLCFaceBoundedMiddle.boundedFamily
+#print axioms GLCFaceBoundedMiddle.boundedAugment
+#print axioms GLCFaceBoundedMiddle.augmentation
+#print axioms GLCFaceBoundedMiddle.boundedAugment_quasiIso
+#print axioms GLCFaceBoundedMiddle.boundedEvaluation
+#print axioms GLCFaceBoundedMiddle.boundedEvaluation_factors
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37158,6 +37196,46 @@ example :
 end
 end GLCFaceNormalizedContractionSmoke
 
+namespace GLCGoodTruncationBoundarySmoke
+open CategoryTheory CategoryTheory.Limits HomologicalComplex
+set_option warningAsError true
+noncomputable section
+
+private abbrev Q := ModuleCat.of ℚ ℚ
+private abbrev ge := ComplexShape.embeddingUpIntGE 0
+
+private def differential (n : ℤ) : Q ⟶ Q := if n = -1 then 𝟙 Q else 0
+
+/-- The only nonzero differential is a real identity from degree -1 to 0.
+The other terms are left nonzero to make the cutoff check independent. -/
+private def cutoff : CochainComplex (ModuleCat ℚ) ℤ :=
+  CochainComplex.of (fun _ => Q) differential (fun n => by
+    by_cases hn : n=(-1 : ℤ)
+    · subst n
+      simp [differential]
+    · simp [differential, hn])
+
+/-- Good truncation at zero takes the cokernel of the incoming identity.
+A brutal truncation would have the nonzero rational field at zero instead. -/
+example : IsZero ((cutoff.truncGE' ge).X 0) := by
+  have hd : cutoff.d (-1) 0 = 𝟙 Q := by
+    change cutoff.d (-1) ((-1 : ℤ)+1) = 𝟙 Q
+    unfold cutoff
+    rw [CochainComplex.of_d]
+    simp [differential]
+  have hh := cutoff.d_pOpcycles (-1) 0
+  rw [hd] at hh
+  change (𝟙 (cutoff.X 0)) ≫ cutoff.pOpcycles 0 = 0 at hh
+  rw [Category.id_comp] at hh
+  letI : Epi (0 : cutoff.X 0 ⟶ cutoff.opcycles 0) :=
+    hh ▸ (inferInstance : Epi (cutoff.pOpcycles 0))
+  exact (IsZero.of_epi_zero (cutoff.X 0) (cutoff.opcycles 0)).of_iso
+    (cutoff.truncGE'XIsoOpcycles ge (i := 0) (i' := 0) rfl
+      ((ComplexShape.boundaryGE_embeddingUpIntGE_iff 0 0).mpr rfl))
+
+end
+end GLCGoodTruncationBoundarySmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39334,6 +39412,38 @@ expected = {
     "GLCFaceDegenerateQuotient.degenerate_iff",
     "GLCFaceDegenerateQuotient.degeneracyMap",
     "GLCFaceDegenerateQuotient.degenerate_eq_ranges",
+    "GLCFaceExtendHomotopy.le_neg",
+    "GLCFaceExtendHomotopy.mul_nat",
+    "GLCFaceExtendHomotopy.component",
+    "GLCFaceExtendHomotopy.component_neg",
+    "GLCFaceExtendHomotopy.unsupported",
+    "GLCFaceExtendHomotopy.component_zero",
+    "GLCFaceExtendHomotopy.extendHomotopy",
+    "GLCFaceExtendHomotopy.extendEquiv",
+    "GLCTotalFlipNaturality.natural",
+    "GLCSecondTensorHomotopy.ZC",
+    "GLCSecondTensorHomotopy.tensorRight",
+    "GLCSecondTensorHomotopy.tensorFlip",
+    "GLCSecondTensorHomotopy.flipIso",
+    "GLCSecondTensorHomotopy.flip_natural",
+    "GLCSecondTensorHomotopy.flip_map",
+    "GLCSecondTensorHomotopy.mapHomotopy",
+    "GLCSecondTensorHomotopy.mapHomotopyEquiv",
+    "GLCFaceTensorContractible.middleEquiv",
+    "GLCFaceTensorContractible.middleEquiv_hom",
+    "GLCFaceTensorContractible.middleAugment_quasiIso",
+    "GLCFaceTensorContractible.middleAugment_map_quasiIso",
+    "GLCGoodTruncationExtend.restrictExtend",
+    "GLCGoodTruncationExtend.restrictExtendNat",
+    "GLCGoodTruncationExtend.goodTruncExtendNat",
+    "GLCGoodTruncationExtend.goodTrunc_preserves_quasiIso",
+    "GLCFaceBoundedMiddle.truncate",
+    "GLCFaceBoundedMiddle.boundedFamily",
+    "GLCFaceBoundedMiddle.boundedAugment",
+    "GLCFaceBoundedMiddle.augmentation",
+    "GLCFaceBoundedMiddle.boundedAugment_quasiIso",
+    "GLCFaceBoundedMiddle.boundedEvaluation",
+    "GLCFaceBoundedMiddle.boundedEvaluation_factors",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
