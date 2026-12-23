@@ -6528,3 +6528,15 @@ equivalences. The split rational regressions test the actual functors,
 reverse counit, and both strict comparison legs at stage 3. This is
 relative-category data and an ordinary equivalence, not an
 ∞-categorical strictification theorem or homotopy-coherent descent.
+
+### Étale affine-chart coordinate changes for line connections
+
+For a commutative base ring and an affine chart formally étale over its
+polynomial line, `GLCCurveEtale` constructs the differential coordinate
+frame and reads the derivative in that frame. On the principal open
+where the Jacobian of a second coordinate is invertible, it proves
+compatibility of the free-line connection d+ω with the new frame and
+restriction. The rational quadratic example gives coefficients 7 in dX
+and 7/3 in du at X=1, and detects the critical point at −1/2. This
+concerns ordinary affine charts, not an atlas, global curve descent, or
+derived local systems.

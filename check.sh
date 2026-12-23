@@ -394,6 +394,8 @@ import GLCFacePresentedMap
 import GLCFacePresentedLocalization
 import GLCAmitsurPresentedEquivalence
 import GLCAmitsurRelativeMiddle
+import GLCCurveEtale
+import GLCCurveEtaleTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22380,6 +22382,27 @@ set_option warningAsError true
 #print axioms GLCAmitsurRelativeMiddle.toOriginal_weak
 #print axioms GLCAmitsurRelativeMiddle.toCanonical_weak
 #print axioms GLCAmitsurRelativeMiddle.middleFunctor_weak
+#print axioms GLCCurveEtale.transition
+#print axioms GLCCurveEtale.frame_iff
+#print axioms GLCCurveEtale.connection
+#print axioms GLCCurveEtale.connection_apply
+#print axioms GLCCurveEtale.leibniz
+#print axioms GLCCurveEtale.pull_connection
+#print axioms GLCCurveEtale.extend
+#print axioms GLCCurveEtale.extend_map
+#print axioms GLCCurveEtale.connection_change
+#print axioms GLCCurveEtale.away_change
+#print axioms GLCCurveEtale.chart_derivative
+#print axioms CurveEtaleSmoke.u
+#print axioms CurveEtaleSmoke.g
+#print axioms CurveEtaleSmoke.jacobian
+#print axioms CurveEtaleSmoke.good
+#print axioms CurveEtaleSmoke.atOne
+#print axioms CurveEtaleSmoke.read
+#print axioms CurveEtaleSmoke.chart_read
+#print axioms CurveEtaleSmoke.critical
+#print axioms CurveEtaleSmoke.dx_value
+#print axioms CurveEtaleSmoke.du_value
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37463,6 +37486,9 @@ example : strictWeak ℚ B ((middleFunctor ℚ B).map (𝟙 D)) := by
 end
 end GLCAmitsurRelativeMiddleSmoke
 
+/-- A genuine affine-chart Jacobian changes a nonzero connection coefficient. -/
+example := CurveEtaleSmoke.du_value
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39757,6 +39783,27 @@ expected = {
     "GLCAmitsurRelativeMiddle.toOriginal_weak",
     "GLCAmitsurRelativeMiddle.toCanonical_weak",
     "GLCAmitsurRelativeMiddle.middleFunctor_weak",
+    "GLCCurveEtale.transition",
+    "GLCCurveEtale.frame_iff",
+    "GLCCurveEtale.connection",
+    "GLCCurveEtale.connection_apply",
+    "GLCCurveEtale.leibniz",
+    "GLCCurveEtale.pull_connection",
+    "GLCCurveEtale.extend",
+    "GLCCurveEtale.extend_map",
+    "GLCCurveEtale.connection_change",
+    "GLCCurveEtale.away_change",
+    "GLCCurveEtale.chart_derivative",
+    "CurveEtaleSmoke.u",
+    "CurveEtaleSmoke.g",
+    "CurveEtaleSmoke.jacobian",
+    "CurveEtaleSmoke.good",
+    "CurveEtaleSmoke.atOne",
+    "CurveEtaleSmoke.read",
+    "CurveEtaleSmoke.chart_read",
+    "CurveEtaleSmoke.critical",
+    "CurveEtaleSmoke.dx_value",
+    "CurveEtaleSmoke.du_value",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
