@@ -6438,3 +6438,15 @@ the coefficient −3 at its second endpoint, and the augmented coefficient
 of the split cover; `GLCEvaluationSign` records the signs for the upcoming
 tensor evaluation. The whole-diagram recovery and descent comparison are
 separate.
+
+### Graded face evaluation and natural tensor augmentation
+
+The nonnegative total and nonpositive simplex chains are extended to
+integer grading and tensored using the actual Mathlib operation.
+`GLCFaceCoordinateEvaluation` assembles signed graded evaluation on all
+integer summands; the identity edge reads minus its original input.
+`GLCFaceTensorAugment` constructs the natural augmentation and proves
+it is an isomorphism at the vertex. `GLCEvaluationCancellation` and
+`GLCFaceEvaluationSupport` handle signs and the only possible
+negative-to-zero crossing. The face evaluation itself is still graded
+in this tranche, not asserted to be a chain map.

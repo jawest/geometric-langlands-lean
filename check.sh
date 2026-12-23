@@ -340,6 +340,12 @@ import GLCFaceResolution
 import GLCFaceVertex
 import GLCSplitFaceWitness
 import GLCEvaluationSign
+import GLCFaceEvaluationTensor
+import GLCFaceCoordinateEvaluation
+import GLCFaceTensorAugment
+import GLCFaceEvaluationVertexOnly
+import GLCEvaluationCancellation
+import GLCFaceEvaluationSupport
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22057,6 +22063,48 @@ set_option warningAsError true
 #print axioms GLCEvaluationSign.edge_sign
 #print axioms GLCEvaluationSign.triangle_sign
 #print axioms GLCEvaluationSign.identity_disk_vertical
+#print axioms GLCFaceEvaluationTensor.curriedAdditive
+#print axioms GLCFaceEvaluationTensor.upGE
+#print axioms GLCFaceEvaluationTensor.upLE
+#print axioms GLCFaceEvaluationTensor.ZC
+#print axioms GLCFaceEvaluationTensor.base
+#print axioms GLCFaceEvaluationTensor.simplices
+#print axioms GLCFaceEvaluationTensor.simplexFamily
+#print axioms GLCFaceEvaluationTensor.middleFamily
+#print axioms GLCFaceEvaluationTensor.middle
+#print axioms GLCFaceEvaluationTensor.middleMap
+#print axioms GLCFaceCoordinateEvaluation.linearAction
+#print axioms GLCFaceCoordinateEvaluation.linearAction_single
+#print axioms GLCFaceCoordinateEvaluation.tensorAction
+#print axioms GLCFaceCoordinateEvaluation.tensorAction_single
+#print axioms GLCFaceCoordinateEvaluation.evaluateCoordinate
+#print axioms GLCFaceCoordinateEvaluation.evaluateCoordinate_single
+#print axioms GLCFaceCoordinateEvaluation.evaluateCoordinate_post
+#print axioms GLCFaceCoordinateEvaluation.integerSummand
+#print axioms GLCFaceCoordinateEvaluation.allSummands
+#print axioms GLCFaceCoordinateEvaluation.evaluateDegree
+#print axioms GLCFaceCoordinateEvaluation.evaluateDegree_read
+#print axioms GLCFaceCoordinateEvaluation.allSummands_negative
+#print axioms GLCFaceCoordinateEvaluation.edge_identity_sign
+#print axioms GLCFaceTensorAugment.negUnit
+#print axioms GLCFaceTensorAugment.posUnit
+#print axioms GLCFaceTensorAugment.extendedUnit_zero
+#print axioms GLCFaceTensorAugment.termIso
+#print axioms GLCFaceTensorAugment.extendedUnitIso
+#print axioms GLCFaceTensorAugment.tensorWith
+#print axioms GLCFaceTensorAugment.rightLeg
+#print axioms GLCFaceTensorAugment.middleAugment
+#print axioms GLCFaceTensorAugment.rightLeg_natural
+#print axioms GLCFaceTensorAugment.middleAugmentation
+#print axioms GLCFaceTensorAugment.rightLeg_vertex_isIso
+#print axioms GLCFaceTensorAugment.middleAugment_vertex_isIso
+#print axioms GLCFaceEvaluationVertexOnly.positive_vanish
+#print axioms GLCFaceEvaluationVertexOnly.vertex_read
+#print axioms GLCEvaluationCancellation.interior
+#print axioms GLCEvaluationCancellation.bottom
+#print axioms GLCFaceEvaluationSupport.base_negative
+#print axioms GLCFaceEvaluationSupport.simplices_positive
+#print axioms GLCFaceEvaluationSupport.integer_crossing
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36870,6 +36918,23 @@ example : (augment ℚ (level 1)).f 0 (Finsupp.single (face 0 1) (5 : ℚ)) = (s
 end
 end InjectiveFaceResolutionSmoke
 
+namespace AmitsurFaceTensorSmoke
+open CategoryTheory GLCSimplexFaces GLCEvaluationSign
+open scoped GLCFaceEvaluationTensor
+noncomputable section
+private abbrev T := (CochainComplex.single₀ (ModuleCat.{0} ℚ)).obj (ModuleCat.of ℚ ℚ)
+
+/-- The augmentation at the actual vertex is invertible on the rational complex. -/
+example : IsIso (GLCFaceTensorAugment.middleAugment ℚ T (level 0)) :=
+  GLCFaceTensorAugment.middleAugment_vertex_isIso ℚ T
+
+/-- A nonzero horizontal term cancels at the negative-to-zero crossing. -/
+example : sign 2 3 • (7 : ℚ) + (-1 : ℤ)^1 • (sign 1 2 • (7 : ℚ)) = 0 :=
+  GLCEvaluationCancellation.bottom 1 2 (7 : ℚ)
+
+end
+end AmitsurFaceTensorSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -38895,6 +38960,48 @@ expected = {
     "GLCEvaluationSign.edge_sign",
     "GLCEvaluationSign.triangle_sign",
     "GLCEvaluationSign.identity_disk_vertical",
+    "GLCFaceEvaluationTensor.curriedAdditive",
+    "GLCFaceEvaluationTensor.upGE",
+    "GLCFaceEvaluationTensor.upLE",
+    "GLCFaceEvaluationTensor.ZC",
+    "GLCFaceEvaluationTensor.base",
+    "GLCFaceEvaluationTensor.simplices",
+    "GLCFaceEvaluationTensor.simplexFamily",
+    "GLCFaceEvaluationTensor.middleFamily",
+    "GLCFaceEvaluationTensor.middle",
+    "GLCFaceEvaluationTensor.middleMap",
+    "GLCFaceCoordinateEvaluation.linearAction",
+    "GLCFaceCoordinateEvaluation.linearAction_single",
+    "GLCFaceCoordinateEvaluation.tensorAction",
+    "GLCFaceCoordinateEvaluation.tensorAction_single",
+    "GLCFaceCoordinateEvaluation.evaluateCoordinate",
+    "GLCFaceCoordinateEvaluation.evaluateCoordinate_single",
+    "GLCFaceCoordinateEvaluation.evaluateCoordinate_post",
+    "GLCFaceCoordinateEvaluation.integerSummand",
+    "GLCFaceCoordinateEvaluation.allSummands",
+    "GLCFaceCoordinateEvaluation.evaluateDegree",
+    "GLCFaceCoordinateEvaluation.evaluateDegree_read",
+    "GLCFaceCoordinateEvaluation.allSummands_negative",
+    "GLCFaceCoordinateEvaluation.edge_identity_sign",
+    "GLCFaceTensorAugment.negUnit",
+    "GLCFaceTensorAugment.posUnit",
+    "GLCFaceTensorAugment.extendedUnit_zero",
+    "GLCFaceTensorAugment.termIso",
+    "GLCFaceTensorAugment.extendedUnitIso",
+    "GLCFaceTensorAugment.tensorWith",
+    "GLCFaceTensorAugment.rightLeg",
+    "GLCFaceTensorAugment.middleAugment",
+    "GLCFaceTensorAugment.rightLeg_natural",
+    "GLCFaceTensorAugment.middleAugmentation",
+    "GLCFaceTensorAugment.rightLeg_vertex_isIso",
+    "GLCFaceTensorAugment.middleAugment_vertex_isIso",
+    "GLCFaceEvaluationVertexOnly.positive_vanish",
+    "GLCFaceEvaluationVertexOnly.vertex_read",
+    "GLCEvaluationCancellation.interior",
+    "GLCEvaluationCancellation.bottom",
+    "GLCFaceEvaluationSupport.base_negative",
+    "GLCFaceEvaluationSupport.simplices_positive",
+    "GLCFaceEvaluationSupport.integer_crossing",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
