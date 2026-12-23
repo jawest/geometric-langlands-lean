@@ -6511,3 +6511,20 @@ the identity. The rational regression uses a nonzero sign on an identity
 disk and checks the actual localized naturality square. The passage to
 an equivalence for all strict inputs is separate from this tranche,
 and no coherent descent statement is made.
+
+### Ordinary equivalence for strict nonnegative Amitsur descent
+
+Every elementary strict diagram has a canonical all-injections
+presentation. The natural reverse recovery isomorphism descends
+through the ordinary localization independently of that presentation.
+Combined with the canonical unit, this gives an actual ordinary
+categorical equivalence between the base localization and the
+ordinary localization of strict nonnegative Cartesian Amitsur data
+for the faithfully flat cover.
+
+Before localization, the relative middle functor preserves weak maps
+and both strict natural comparison legs are objectwise weak
+equivalences. The split rational regressions test the actual functors,
+reverse counit, and both strict comparison legs at stage 3. This is
+relative-category data and an ordinary equivalence, not an
+∞-categorical strictification theorem or homotopy-coherent descent.

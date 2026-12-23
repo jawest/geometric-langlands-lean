@@ -392,6 +392,8 @@ import GLCFaceRecoveryNaturality
 import GLCFaceLocalizedInput
 import GLCFacePresentedMap
 import GLCFacePresentedLocalization
+import GLCAmitsurPresentedEquivalence
+import GLCAmitsurRelativeMiddle
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22366,6 +22368,18 @@ set_option warningAsError true
 #print axioms GLCFacePresentedMap.presentedMap_compat
 #print axioms GLCFacePresentedLocalization.presented_recovered_natural
 #print axioms GLCFacePresentedLocalization.choice_independent
+#print axioms GLCAmitsurPresentedEquivalence.facesModel
+#print axioms GLCAmitsurPresentedEquivalence.localizedOpposite
+#print axioms GLCAmitsurPresentedEquivalence.ordinaryEquivalence
+#print axioms GLCAmitsurRelativeMiddle.inputAt
+#print axioms GLCAmitsurRelativeMiddle.inputAt_map
+#print axioms GLCAmitsurRelativeMiddle.boundedInputNat_app_map
+#print axioms GLCAmitsurRelativeMiddle.middleFunctor
+#print axioms GLCAmitsurRelativeMiddle.toOriginal
+#print axioms GLCAmitsurRelativeMiddle.toCanonical
+#print axioms GLCAmitsurRelativeMiddle.toOriginal_weak
+#print axioms GLCAmitsurRelativeMiddle.toCanonical_weak
+#print axioms GLCAmitsurRelativeMiddle.middleFunctor_weak
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37406,6 +37420,48 @@ example :
 
 end
 end GLCFaceLocalizedInputSmoke
+open CategoryTheory
+namespace GLCAmitsurPresentedEquivalenceSmoke
+open GLCAmitsurPresentedEquivalence GLCAmitsurStrictLocalization
+set_option warningAsError true
+noncomputable section
+private abbrev B := ℚ × ℚ
+
+example : (ordinaryEquivalence ℚ B).functor = localizedCanonical ℚ B := rfl
+example : (ordinaryEquivalence ℚ B).inverse = localizedTotal ℚ B := rfl
+example :
+    localizedTotal ℚ B ⋙ localizedCanonical ℚ B ≅ 𝟭 ((strictWeak ℚ B).Localization) :=
+  (ordinaryEquivalence ℚ B).counitIso
+end
+end GLCAmitsurPresentedEquivalenceSmoke
+
+
+open CategoryTheory
+namespace GLCAmitsurRelativeMiddleSmoke
+open GLCAmitsurCohomologyRows GLCAmitsurTotalNaturality GLCAmitsurStrictLocalization
+open GLCAmitsurRelativeMiddle GLCAmitsurCanonicalCartesian
+set_option warningAsError true
+noncomputable section
+private abbrev B := ℚ × ℚ
+private def C : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ)
+    (fun n => if n = 0 then 𝟙 _ else 0) (fun n => by simp)
+private abbrev D : Strict ℚ B := cartesian (B := B) C
+
+example : QuasiIso (stageMap ((toOriginal ℚ B).app D) 3) :=
+  (recoveryAt ℚ B D).original_quasiIso 3
+
+example : QuasiIso (stageMap ((toCanonical ℚ B).app D) 3) :=
+  (recoveryAt ℚ B D).canonical_quasiIso 3
+
+example : strictWeak ℚ B ((middleFunctor ℚ B).map (𝟙 D)) := by
+  apply middleFunctor_weak
+  change QuasiIso (stageMap (𝟙 D.obj) 0)
+  change QuasiIso ((vertexFunctor (A := ℚ) (B := B)).map (𝟙 D.obj))
+  rw [CategoryTheory.Functor.map_id]
+  infer_instance
+end
+end GLCAmitsurRelativeMiddleSmoke
 
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
@@ -39689,6 +39745,18 @@ expected = {
     "GLCFacePresentedMap.presentedMap_compat",
     "GLCFacePresentedLocalization.presented_recovered_natural",
     "GLCFacePresentedLocalization.choice_independent",
+    "GLCAmitsurPresentedEquivalence.facesModel",
+    "GLCAmitsurPresentedEquivalence.localizedOpposite",
+    "GLCAmitsurPresentedEquivalence.ordinaryEquivalence",
+    "GLCAmitsurRelativeMiddle.inputAt",
+    "GLCAmitsurRelativeMiddle.inputAt_map",
+    "GLCAmitsurRelativeMiddle.boundedInputNat_app_map",
+    "GLCAmitsurRelativeMiddle.middleFunctor",
+    "GLCAmitsurRelativeMiddle.toOriginal",
+    "GLCAmitsurRelativeMiddle.toCanonical",
+    "GLCAmitsurRelativeMiddle.toOriginal_weak",
+    "GLCAmitsurRelativeMiddle.toCanonical_weak",
+    "GLCAmitsurRelativeMiddle.middleFunctor_weak",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
