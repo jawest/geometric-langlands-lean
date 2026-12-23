@@ -6486,3 +6486,15 @@ evaluation across the same truncation. The rational cutoff test uses a
 nonzero identity differential from degree −1 to degree zero, so the
 good and brutal truncations do not agree there. Stagewise scalar
 comparisons and localized strict recovery come next.
+
+### Objectwise reverse recovery for strict Amitsur diagrams
+
+For a strict nonnegative Cartesian Amitsur diagram with a compatible
+all-injections presentation, the good-truncated signed middle admits a
+stage-linear zigzag to the input and to its total followed by canonical
+extension. The comparisons are quasi-isomorphisms at every stage: vertex
+recovery and Cartesian propagation verify the two legs. The ordinary
+localization gives an actual object isomorphism. The split rational
+regression reads the comparison at stage 3 on a nontrivial identity
+disk. Naturality in the input and the resulting categorical equivalence
+are separate, as is homotopy-coherent descent.

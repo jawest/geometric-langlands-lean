@@ -373,6 +373,15 @@ import GLCSecondTensorHomotopy
 import GLCFaceTensorContractible
 import GLCGoodTruncationExtend
 import GLCFaceBoundedMiddle
+import GLCAmitsurStagePropagation
+import GLCFaceStageExtension
+import GLCFaceStageCartesian
+import GLCFaceStageLift
+import GLCFaceStageLiftVertex
+import GLCFaceRecoverDiagram
+import GLCFaceConcreteRecovery
+import GLCFaceRecoveredObject
+import GLCFirstQuadrantProjectionNaturality
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22273,6 +22282,52 @@ set_option warningAsError true
 #print axioms GLCFaceBoundedMiddle.boundedAugment_quasiIso
 #print axioms GLCFaceBoundedMiddle.boundedEvaluation
 #print axioms GLCFaceBoundedMiddle.boundedEvaluation_factors
+#print axioms GLCAmitsurStagePropagation.stageAdjoint_natural
+#print axioms GLCAmitsurStagePropagation.stageMap_step
+#print axioms GLCAmitsurStagePropagation.stageMap_all
+#print axioms GLCFaceStageExtension.coeffMap
+#print axioms GLCFaceStageExtension.coeffMap_comp
+#print axioms GLCFaceStageExtension.twistFace
+#print axioms GLCFaceStageExtension.pair_read
+#print axioms GLCFaceStageExtension.twist_face_comm
+#print axioms GLCFaceStageExtension.twist
+#print axioms GLCFaceStageExtension.twistMap
+#print axioms GLCFaceStageCartesian.canonical_stageMap_quasiIso
+#print axioms GLCFaceStageCartesian.twist_adjoint
+#print axioms GLCFaceStageCartesian.twist_adjoint_quasiIso
+#print axioms GLCFaceStageCartesian.twist_cartesian
+#print axioms GLCFaceStageCartesian.constant_augmentation_maps
+#print axioms GLCFaceStageCartesian.coeffMap_id
+#print axioms GLCFaceStageCartesian.twistFace_const
+#print axioms GLCFaceStageCartesian.augmentedTwist
+#print axioms GLCFaceStageCartesian.augmentedTwist_stage
+#print axioms GLCFaceStageCartesian.augmentedTwist_quasiIso
+#print axioms GLCFaceStageLift.CoefficientCone
+#print axioms GLCFaceStageLift.bilinear
+#print axioms GLCFaceStageLift.liftAt
+#print axioms GLCFaceStageLift.liftAt_tmul
+#print axioms GLCFaceStageLift.liftAtStage
+#print axioms GLCFaceStageLift.lift_face
+#print axioms GLCFaceStageLift.lift_action
+#print axioms GLCFaceStageLift.lift
+#print axioms GLCFaceStageLiftVertex.extended
+#print axioms GLCFaceStageLiftVertex.customStageCompare
+#print axioms GLCFaceStageLiftVertex.stageCompare
+#print axioms GLCFaceStageLiftVertex.stageCompare_inv_tmul
+#print axioms GLCFaceStageLiftVertex.vertex_factor
+#print axioms GLCFaceStageLiftVertex.lift_vertex_quasiIso
+#print axioms GLCFaceRecoverDiagram.Recovery
+#print axioms GLCFaceRecoverDiagram.recovery
+#print axioms GLCFaceConcreteRecovery.FacesModel
+#print axioms GLCFaceConcreteRecovery.fits
+#print axioms GLCFaceConcreteRecovery.face_comm_inv
+#print axioms GLCFaceConcreteRecovery.evaluation
+#print axioms GLCFaceConcreteRecovery.coefficientCone
+#print axioms GLCFaceConcreteRecovery.coefficient_vertex
+#print axioms GLCFaceConcreteRecovery.concreteRecovery
+#print axioms GLCFaceRecoveredObject.recoveredObjectIso
+#print axioms GLCFaceRecoveredObject.recoveredFacesIso
+#print axioms GLCFirstQuadrantProjectionNaturality.project_natural
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37236,6 +37291,44 @@ example : IsZero ((cutoff.truncGE' ge).X 0) := by
 end
 end GLCGoodTruncationBoundarySmoke
 
+namespace GLCFaceConcreteRecoverySmoke
+open CategoryTheory
+open GLCSimplexFaces GLCFaceConcreteRecovery GLCFaceRecoveredObject GLCFaceRecoverDiagram
+open GLCAmitsurCanonicalDiagram GLCAmitsurCanonicalCartesian
+open GLCAmitsurCohomologyRows GLCAmitsurTotalNaturality
+open GLCAmitsurStrictLocalization GLCAmitsurEffectiveTotal
+set_option warningAsError true
+noncomputable section
+attribute [local instance] GLCAmitsurTotal.upNatSigns
+private abbrev B := ℚ × ℚ
+private def C : Complex ℚ :=
+  CochainComplex.of (fun _ => ModuleCat.of ℚ ℚ)
+    (fun n => if n = 0 then 𝟙 _ else 0) (fun n => by simp)
+private abbrev D := diagram (B := B) C
+private abbrev strictD := cartesian (B := B) C
+
+private def data : FacesModel D where
+  X := inclusion ⋙ GLCAmitsurCanonicalCosimplicial.canonical (B := B) C
+  identify _ := Iso.refl _
+  face_comm p i := by
+    change coface (B := B) C p i ≫ 𝟙 _ = 𝟙 _ ≫
+      (GLCAmitsurCanonicalCosimplicial.canonical (B := B) C).map (SimplexCategory.δ i)
+    simp only [Category.comp_id, Category.id_comp, GLCAmitsurCanonicalCosimplicial.canonical_face]
+
+private abbrev R := concreteRecovery data strictD.property
+
+/-- A genuine nontrivial split cover and an actual vertical identity disk.
+The comparison is checked beyond the vertex, not just at level zero. -/
+example : QuasiIso (stageMap R.toOriginal 3) := R.original_quasiIso 3
+
+example :
+    (strictWeak ℚ B).Q.obj strictD ≅
+      (strictWeak ℚ B).Q.obj ((strictCanonical ℚ B).obj (total D)) :=
+  recoveredFacesIso strictD data
+
+end
+end GLCFaceConcreteRecoverySmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39444,6 +39537,52 @@ expected = {
     "GLCFaceBoundedMiddle.boundedAugment_quasiIso",
     "GLCFaceBoundedMiddle.boundedEvaluation",
     "GLCFaceBoundedMiddle.boundedEvaluation_factors",
+    "GLCAmitsurStagePropagation.stageAdjoint_natural",
+    "GLCAmitsurStagePropagation.stageMap_step",
+    "GLCAmitsurStagePropagation.stageMap_all",
+    "GLCFaceStageExtension.coeffMap",
+    "GLCFaceStageExtension.coeffMap_comp",
+    "GLCFaceStageExtension.twistFace",
+    "GLCFaceStageExtension.pair_read",
+    "GLCFaceStageExtension.twist_face_comm",
+    "GLCFaceStageExtension.twist",
+    "GLCFaceStageExtension.twistMap",
+    "GLCFaceStageCartesian.canonical_stageMap_quasiIso",
+    "GLCFaceStageCartesian.twist_adjoint",
+    "GLCFaceStageCartesian.twist_adjoint_quasiIso",
+    "GLCFaceStageCartesian.twist_cartesian",
+    "GLCFaceStageCartesian.constant_augmentation_maps",
+    "GLCFaceStageCartesian.coeffMap_id",
+    "GLCFaceStageCartesian.twistFace_const",
+    "GLCFaceStageCartesian.augmentedTwist",
+    "GLCFaceStageCartesian.augmentedTwist_stage",
+    "GLCFaceStageCartesian.augmentedTwist_quasiIso",
+    "GLCFaceStageLift.CoefficientCone",
+    "GLCFaceStageLift.bilinear",
+    "GLCFaceStageLift.liftAt",
+    "GLCFaceStageLift.liftAt_tmul",
+    "GLCFaceStageLift.liftAtStage",
+    "GLCFaceStageLift.lift_face",
+    "GLCFaceStageLift.lift_action",
+    "GLCFaceStageLift.lift",
+    "GLCFaceStageLiftVertex.extended",
+    "GLCFaceStageLiftVertex.customStageCompare",
+    "GLCFaceStageLiftVertex.stageCompare",
+    "GLCFaceStageLiftVertex.stageCompare_inv_tmul",
+    "GLCFaceStageLiftVertex.vertex_factor",
+    "GLCFaceStageLiftVertex.lift_vertex_quasiIso",
+    "GLCFaceRecoverDiagram.Recovery",
+    "GLCFaceRecoverDiagram.recovery",
+    "GLCFaceConcreteRecovery.FacesModel",
+    "GLCFaceConcreteRecovery.fits",
+    "GLCFaceConcreteRecovery.face_comm_inv",
+    "GLCFaceConcreteRecovery.evaluation",
+    "GLCFaceConcreteRecovery.coefficientCone",
+    "GLCFaceConcreteRecovery.coefficient_vertex",
+    "GLCFaceConcreteRecovery.concreteRecovery",
+    "GLCFaceRecoveredObject.recoveredObjectIso",
+    "GLCFaceRecoveredObject.recoveredFacesIso",
+    "GLCFirstQuadrantProjectionNaturality.project_natural",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
