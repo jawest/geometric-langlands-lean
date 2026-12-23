@@ -6540,3 +6540,15 @@ restriction. The rational quadratic example gives coefficients 7 in dX
 and 7/3 in du at X=1, and detects the critical point at −1/2. This
 concerns ordinary affine charts, not an atlas, global curve descent, or
 derived local systems.
+
+### Affine gluing of ordinary connections and horizontal maps
+
+On a finite spanning principal cover of a commutative algebra, the
+`GLCCurveModuleGlue` and `GLCCurveConnectionGlue` modules glue compatible
+sections and ordinary connections on a prescribed module. For a supplied
+finite-projective module, `GLCCurveProjectiveConnection` constructs the
+reference connection from a finite free retract, so effective gluing
+does not take a reference connection as an input. `GLCCurveHorizontalGlue`
+glues compatible horizontal maps and detects horizontality on the cover.
+No descent of the underlying module is asserted here, and integrability
+and derived local systems are separate steps.

@@ -396,6 +396,10 @@ import GLCAmitsurPresentedEquivalence
 import GLCAmitsurRelativeMiddle
 import GLCCurveEtale
 import GLCCurveEtaleTest
+import GLCCurveModuleGlue
+import GLCCurveConnectionGlue
+import GLCCurveProjectiveConnection
+import GLCCurveHorizontalGlue
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22403,6 +22407,50 @@ set_option warningAsError true
 #print axioms CurveEtaleSmoke.critical
 #print axioms CurveEtaleSmoke.dx_value
 #print axioms CurveEtaleSmoke.du_value
+#print axioms GLCCurveModuleGlue.Matches
+#print axioms GLCCurveModuleGlue.matches_image
+#print axioms GLCCurveModuleGlue.matches_sub
+#print axioms GLCCurveModuleGlue.clear
+#print axioms GLCCurveModuleGlue.glue
+#print axioms GLCCurveModuleGlue.glue_hom
+#print axioms GLCCurveConnectionGlue.Leibniz
+#print axioms GLCCurveConnectionGlue.forms
+#print axioms GLCCurveConnectionGlue.onGenerators
+#print axioms GLCCurveConnectionGlue.onGenerators_rule
+#print axioms GLCCurveConnectionGlue.pure
+#print axioms GLCCurveConnectionGlue.reframe
+#print axioms GLCCurveConnectionGlue.reframe_rule
+#print axioms GLCCurveConnectionGlue.difference
+#print axioms GLCCurveConnectionGlue.glue_connection
+#print axioms GLCCurveConnectionGlue.effective_connection
+#print axioms GLCCurveConnectionGlue.project
+#print axioms GLCCurveConnectionGlue.project_leibniz
+#print axioms GLCCurveConnectionGlue.coordinate
+#print axioms GLCCurveConnectionGlue.coordinate_apply
+#print axioms GLCCurveConnectionGlue.coordinate_leibniz
+#print axioms GLCCurveConnectionGlue.project_coordinate_apply
+#print axioms GLCCurveConnectionGlue.exists_connection
+#print axioms GLCCurveConnectionGlue.effective_projective
+#print axioms GLCCurveConnectionGlue.defect
+#print axioms GLCCurveConnectionGlue.defect_apply
+#print axioms GLCCurveConnectionGlue.Horizontal
+#print axioms GLCCurveConnectionGlue.horizontal_iff_zero
+#print axioms GLCCurveConnectionGlue.defect_smul
+#print axioms GLCCurveConnectionGlue.readForm
+#print axioms GLCCurveConnectionGlue.Restricts
+#print axioms GLCCurveConnectionGlue.restricts_of_pure
+#print axioms GLCCurveConnectionGlue.Agrees
+#print axioms GLCCurveConnectionGlue.generators
+#print axioms GLCCurveConnectionGlue.agrees_iff
+#print axioms GLCCurveConnectionGlue.read_map
+#print axioms GLCCurveConnectionGlue.forms_map
+#print axioms GLCCurveConnectionGlue.read_defect
+#print axioms GLCCurveConnectionGlue.horizontal_of_generators
+#print axioms GLCCurveConnectionGlue.MatchingMaps
+#print axioms GLCCurveConnectionGlue.matching_of_agrees
+#print axioms GLCCurveConnectionGlue.descend_linear
+#print axioms GLCCurveConnectionGlue.horizontal_cover_iff
+#print axioms GLCCurveConnectionGlue.effective_horizontal
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37489,6 +37537,28 @@ end GLCAmitsurRelativeMiddleSmoke
 /-- A genuine affine-chart Jacobian changes a nonzero connection coefficient. -/
 example := CurveEtaleSmoke.du_value
 
+open TensorProduct KaehlerDifferential GLCCurveConnectionGlue Polynomial
+namespace GLCConnectionGlueSmoke
+noncomputable section
+set_option warningAsError true
+local notation "A" => Polynomial ℚ
+
+private def C : A →+ (Ω[A⁄ℚ] ⊗[A] A) :=
+  (TensorProduct.mk A _ _ |>.flip (1 : A)).toAddMonoidHom.comp (D ℚ A).toAddMonoidHom
+
+example : ∃ c, Leibniz ℚ A (Fin 2 → A) c :=
+  exists_connection ℚ A (Fin 2 → A)
+
+example :
+    polynomialEquiv ℚ (TensorProduct.rid A (Ω[A⁄ℚ])
+      (defect C C (LinearMap.mul A A X) 1)) = 1 := by
+  have h : C (1 : A) = 0 := by simp [C]
+  rw [defect_apply, h, map_zero, sub_zero]
+  simp [C]
+
+end
+end GLCConnectionGlueSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39804,6 +39874,50 @@ expected = {
     "CurveEtaleSmoke.critical",
     "CurveEtaleSmoke.dx_value",
     "CurveEtaleSmoke.du_value",
+    "GLCCurveModuleGlue.Matches",
+    "GLCCurveModuleGlue.matches_image",
+    "GLCCurveModuleGlue.matches_sub",
+    "GLCCurveModuleGlue.clear",
+    "GLCCurveModuleGlue.glue",
+    "GLCCurveModuleGlue.glue_hom",
+    "GLCCurveConnectionGlue.Leibniz",
+    "GLCCurveConnectionGlue.forms",
+    "GLCCurveConnectionGlue.onGenerators",
+    "GLCCurveConnectionGlue.onGenerators_rule",
+    "GLCCurveConnectionGlue.pure",
+    "GLCCurveConnectionGlue.reframe",
+    "GLCCurveConnectionGlue.reframe_rule",
+    "GLCCurveConnectionGlue.difference",
+    "GLCCurveConnectionGlue.glue_connection",
+    "GLCCurveConnectionGlue.effective_connection",
+    "GLCCurveConnectionGlue.project",
+    "GLCCurveConnectionGlue.project_leibniz",
+    "GLCCurveConnectionGlue.coordinate",
+    "GLCCurveConnectionGlue.coordinate_apply",
+    "GLCCurveConnectionGlue.coordinate_leibniz",
+    "GLCCurveConnectionGlue.project_coordinate_apply",
+    "GLCCurveConnectionGlue.exists_connection",
+    "GLCCurveConnectionGlue.effective_projective",
+    "GLCCurveConnectionGlue.defect",
+    "GLCCurveConnectionGlue.defect_apply",
+    "GLCCurveConnectionGlue.Horizontal",
+    "GLCCurveConnectionGlue.horizontal_iff_zero",
+    "GLCCurveConnectionGlue.defect_smul",
+    "GLCCurveConnectionGlue.readForm",
+    "GLCCurveConnectionGlue.Restricts",
+    "GLCCurveConnectionGlue.restricts_of_pure",
+    "GLCCurveConnectionGlue.Agrees",
+    "GLCCurveConnectionGlue.generators",
+    "GLCCurveConnectionGlue.agrees_iff",
+    "GLCCurveConnectionGlue.read_map",
+    "GLCCurveConnectionGlue.forms_map",
+    "GLCCurveConnectionGlue.read_defect",
+    "GLCCurveConnectionGlue.horizontal_of_generators",
+    "GLCCurveConnectionGlue.MatchingMaps",
+    "GLCCurveConnectionGlue.matching_of_agrees",
+    "GLCCurveConnectionGlue.descend_linear",
+    "GLCCurveConnectionGlue.horizontal_cover_iff",
+    "GLCCurveConnectionGlue.effective_horizontal",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
