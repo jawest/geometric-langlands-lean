@@ -328,6 +328,9 @@ import GLCCosimplicialTotalLocalization
 import GLCCosimplicialAcyclicReplacement
 import GLCSimplexFunctorialReplacement
 import GLCCosimplicialFunctorialDerivedLimit
+import GLCCosimplicialDerivedLimitChange
+import Mathlib.RingTheory.Flat.Localization
+import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
 import GLCSpectralLaurentSign
 import GLCSpectralShiftAlias
@@ -21947,6 +21950,13 @@ set_option warningAsError true
 #print axioms GLCCosimplicialFunctorialDerivedLimit.cofreeBottomIso
 #print axioms GLCCosimplicialFunctorialDerivedLimit.cofreeLimitNatIso
 #print axioms GLCCosimplicialFunctorialDerivedLimit.localizedCofreeLimitNatIso
+#print axioms GLCCofaceAdditiveChange.read_d
+#print axioms GLCCofaceAdditiveChange.component
+#print axioms GLCCofaceAdditiveChange.cofaceMapIso
+#print axioms GLCCofaceAdditiveChange.homologyChange
+#print axioms GLCCofaceAdditiveChange.cofaceHomologyChange
+#print axioms GLCCosimplicialDerivedLimitChange.derivedLimitChange
+#print axioms GLCCosimplicialDerivedLimitChange.flatDerivedLimitChange
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -36652,6 +36662,63 @@ example :
 end
 end CosimplicialFunctorialDerivedLimitSmoke
 
+namespace CosimplicialDerivedLimitRationalSmoke
+open CategoryTheory CategoryTheory.Limits Simplicial
+open GLCCosimplicialResolutionLimitComparison GLCCosimplicialRightDerivedLimit
+open GLCCosimplicialLimit GLCCosimplicialDerivedLimitChange
+
+open scoped TensorProduct ChangeOfRings
+
+noncomputable section
+local instance : EnoughInjectives (SimplexCategory ⥤ ModuleCat.{0} ℤ) :=
+  GLCSimplexCofreeCochains.enoughInjectives (A := ℤ)
+local instance : EnoughInjectives (SimplexCategory ⥤ ModuleCat.{0} ℚ) :=
+  GLCSimplexCofreeCochains.enoughInjectives (A := ℚ)
+local instance : Module.Flat ℤ ℚ :=
+  IsLocalization.flat ℚ (nonZeroDivisors ℤ)
+local notation "E" => GLCFaithfullyFlatComplex.standardExtension ℤ ℚ
+
+private abbrev Z : ModuleCat.{0} ℤ := ModuleCat.of ℤ ℤ
+private abbrev X : SimplexCategory ⥤ ModuleCat.{0} ℤ := (Functor.const _).obj Z
+private def c : Cone X where
+  pt := Z
+  π := {app := fun _ => 𝟙 Z}
+private def i : limit X ≅ ((cosimplicialLim (R := ℤ)).rightDerived 0).obj X :=
+  limitIsoHomologyZero (C := ModuleCat.{0} ℤ) X ≪≫ (rightDerivedLimitNatIso (R := ℤ) 0).symm.app X
+private def v : ((cosimplicialLim (R := ℤ)).rightDerived 0).obj X :=
+  i.hom (limit.lift X c (-3 : ℤ))
+private def readV : ((cosimplicialLim (R := ℤ)).rightDerived 0).obj X ⟶ Z :=
+  i.inv ≫ limit.π X ⦋0⦌
+private def rationalComparison := (flatDerivedLimitChange ℤ ℚ 0).app X
+private abbrev V := ((cosimplicialLim (R := ℤ)).rightDerived 0).obj X
+local instance : Module ℤ V := V.isModule
+local instance : Module ℤ Z := Z.isModule
+
+private def oneV : (E).obj V :=
+  (1 : ℚ) ⊗ₜ[ℤ,algebraMap ℤ ℚ] (v : V)
+
+/-- A signed nonzero class in actual Rlim⁰ survives rational extension. -/
+example : (TensorProduct.rid ℤ ℚ)
+    ((GLCFaithfullyFlatComplex.compareAt ℤ ℚ Z).symm
+      ((E).map readV (rationalComparison.inv (rationalComparison.hom oneV)))) = (-3 : ℚ) := by
+  have hv : readV v = (-3 : ℤ) := by
+    unfold readV v
+    rw [ModuleCat.comp_apply, ← ModuleCat.comp_apply (f := i.hom) (g := i.inv),
+      Iso.hom_inv_id, ModuleCat.id_apply, ← ModuleCat.comp_apply, limit.lift_π]
+    rfl
+  rw [← ModuleCat.comp_apply (f := rationalComparison.hom) (g := rationalComparison.inv), Iso.hom_inv_id,
+    ModuleCat.id_apply]
+  unfold oneV
+  rw [ModuleCat.ExtendScalars.map_tmul, hv]
+  have ht := GLCFaithfullyFlatComplex.compare_tmul ℤ ℚ Z (1 : ℚ) (-3 : Z)
+  change (TensorProduct.rid ℤ ℚ) ((GLCFaithfullyFlatComplex.compareAt ℤ ℚ Z).symm
+    ((1 : ℚ) ⊗ₜ[ℤ,algebraMap ℤ ℚ] (-3 : Z))) = _
+  rw [← ht, LinearEquiv.symm_apply_apply, TensorProduct.rid_tmul]
+  norm_num
+
+end
+end CosimplicialDerivedLimitRationalSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -38581,6 +38648,13 @@ expected = {
     "GLCCosimplicialFunctorialDerivedLimit.cofreeBottomIso",
     "GLCCosimplicialFunctorialDerivedLimit.cofreeLimitNatIso",
     "GLCCosimplicialFunctorialDerivedLimit.localizedCofreeLimitNatIso",
+    "GLCCofaceAdditiveChange.read_d",
+    "GLCCofaceAdditiveChange.component",
+    "GLCCofaceAdditiveChange.cofaceMapIso",
+    "GLCCofaceAdditiveChange.homologyChange",
+    "GLCCofaceAdditiveChange.cofaceHomologyChange",
+    "GLCCosimplicialDerivedLimitChange.derivedLimitChange",
+    "GLCCosimplicialDerivedLimitChange.flatDerivedLimitChange",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

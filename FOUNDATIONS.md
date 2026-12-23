@@ -6401,3 +6401,13 @@ the localized signed coface total with the degreewise ordinary limit of this
 explicit replacement. It applies to strict nonnegative cosimplicial
 complexes; it is not a statement about unbounded totalizations or
 homotopy-coherent descent.
+
+### Flat coefficient change for ordinary derived cosimplicial limits
+
+`GLCCosimplicialDerivedLimitChange` identifies the right-derived limit
+in every degree after flat scalar extension with scalar extension after
+the right-derived limit. The proof transports the identity-on-degrees
+comparison of signed coface complexes through exact change of homology
+and the ordinary derived-limit comparison. Neither faithful flatness
+nor preservation of arbitrary products is required. The signed rational
+example uses the actual degree-zero comparison for ℤ → ℚ.
