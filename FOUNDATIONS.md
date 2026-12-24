@@ -6767,3 +6767,9 @@ jet module for its second action. The projection is the tensor of
 the diagonal augmentation. [Splittings](GLCFirstJetsSplittings.lean)
 recovers ordinary Leibniz connections from actual linear splittings.
 This is first-order affine algebra, not a stratification or crystal.
+
+[Actual first-jet naturality](GLCFirstJetsNaturality.lean) compares
+the tensor map id ⊗ f with the jet-model map and characterizes horizontal
+maps by commuting with the actual splittings. For the trivial connection
+on a rational polynomial ring, multiplication by X fails this square:
+the differential of X contributes coefficient 1.

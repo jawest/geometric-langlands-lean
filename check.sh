@@ -425,6 +425,7 @@ import GLCFirstJetsActions
 import GLCFirstJetsDiagonalTest
 import GLCFirstJetsSplittings
 import GLCFirstJetsTest
+import GLCFirstJetsNaturalityTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22826,6 +22827,10 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.Diagonal.principalMap
+#print axioms GLCJet.Diagonal.comparison_natural
+#print axioms GLCJet.Diagonal.actual_horizontal_iff
+#print axioms GLCJet.Diagonal.NaturalityTest.multiplication_breaks_actual_square
 #print axioms GLCJet.Diagonal.coordinates
 #print axioms GLCJet.Diagonal.tensorCoordinates
 #print axioms GLCJet.Diagonal.tensorCoordinates_tmul
@@ -38687,6 +38692,20 @@ example : projection ℚ P P (jetComparison ℚ P P u) = augmentationTensor ℚ 
 
 end GLCFirstJetsSmoke
 
+namespace GLCFirstJetsNaturalitySmoke
+open GLCJet GLCJet.Diagonal
+
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "c" => GLCJet.Diagonal.NaturalityTest.plain
+local notation "f" => GLCJet.Diagonal.NaturalityTest.timesX
+
+example :
+    (principalMap ℚ P f).comp (connectionEquivActualSplittings ℚ P P c).val ≠
+      (connectionEquivActualSplittings ℚ P P c).val.comp f :=
+  GLCJet.Diagonal.NaturalityTest.multiplication_breaks_actual_square
+
+end GLCFirstJetsNaturalitySmoke
+
 
 
 
@@ -41562,6 +41581,10 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.Diagonal.principalMap",
+    "GLCJet.Diagonal.comparison_natural",
+    "GLCJet.Diagonal.actual_horizontal_iff",
+    "GLCJet.Diagonal.NaturalityTest.multiplication_breaks_actual_square",
     "GLCJet.Diagonal.coordinates",
     "GLCJet.Diagonal.tensorCoordinates",
     "GLCJet.Diagonal.tensorCoordinates_tmul",
