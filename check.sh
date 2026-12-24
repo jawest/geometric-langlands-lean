@@ -418,6 +418,7 @@ import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
 import GLCAmitsurNaturalityCellTest
 import GLCAmitsurNaturalityTripleTest
+import GLCAmitsurBarCyclesTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22769,6 +22770,62 @@ set_option warningAsError true
 #print axioms GLCAmitsurNaturalityTriple.Test.blankFill
 #print axioms GLCAmitsurNaturalityTriple.Test.oneFace
 #print axioms GLCAmitsurNaturalityTriple.Test.actual_transport
+#print axioms GLCAmitsurBarTwo.pre
+#print axioms GLCAmitsurBarTwo.post
+#print axioms GLCAmitsurBarTwo.vertical
+#print axioms GLCAmitsurBarTwo.vert_pre
+#print axioms GLCAmitsurBarTwo.vert_post
+#print axioms GLCAmitsurBarTwo.vert_sq
+#print axioms GLCAmitsurBarTwo.Supported
+#print axioms GLCAmitsurBarTwo.vert_support
+#print axioms GLCAmitsurBarTwo.Objects
+#print axioms GLCAmitsurBarTwo.Arrows
+#print axioms GLCAmitsurBarTwo.Pairs
+#print axioms GLCAmitsurBarTwo.Raw
+#print axioms GLCAmitsurBarTwo.hZero
+#print axioms GLCAmitsurBarTwo.hOne
+#print axioms GLCAmitsurBarTwo.horizontal_sq
+#print axioms GLCAmitsurBarTwo.total
+#print axioms GLCAmitsurBarTwo.total_sq
+#print axioms GLCAmitsurBarTwo.part
+#print axioms GLCAmitsurBarTwo.total_mem
+#print axioms GLCAmitsurBarTwo.delta
+#print axioms GLCAmitsurBarTwo.delta_sq
+#print axioms GLCAmitsurBarTwo.bar
+#print axioms GLCAmitsurBarTwo.bar_d
+#print axioms GLCAmitsurBarCycles.Family
+#print axioms GLCAmitsurBarCycles.Cycles
+#print axioms GLCAmitsurBarCycles.diagonal
+#print axioms GLCAmitsurBarCycles.diagonal_apply
+#print axioms GLCAmitsurBarCycles.coordinates
+#print axioms GLCAmitsurBarCycles.pack
+#print axioms GLCAmitsurBarCycles.cycle_iff
+#print axioms GLCAmitsurBarCycles.encode
+#print axioms GLCAmitsurBarCycles.apps
+#print axioms GLCAmitsurBarCycles.paths
+#print axioms GLCAmitsurBarCycles.witnesses
+#print axioms GLCAmitsurBarCycles.decode
+#print axioms GLCAmitsurBarCycles.encode_decode
+#print axioms GLCAmitsurBarCycles.ext
+#print axioms GLCAmitsurBarCycles.decode_encode
+#print axioms GLCAmitsurBarCycles.cycleEquiv
+#print axioms GLCAmitsurBarClass.middle
+#print axioms GLCAmitsurBarClass.homologyIso
+#print axioms GLCAmitsurBarClass.classOf
+#print axioms GLCAmitsurBarClass.class_eq
+#print axioms GLCAmitsurBarClass.hTwo
+#print axioms GLCAmitsurBarClass.hTwo_hOne
+#print axioms GLCAmitsurBarClass.hTwo_delta
+#print axioms GLCAmitsurBarClass.move
+#print axioms GLCAmitsurBarClass.fill_iff
+#print axioms GLCAmitsurBarClass.class_surjective
+#print axioms GLCAmitsurBarCyclesTest.family
+#print axioms GLCAmitsurBarCyclesTest.Separate
+#print axioms GLCAmitsurBarCyclesTest.distinguish
+#print axioms GLCAmitsurBarCyclesTest.arrow_nonzero
+#print axioms GLCAmitsurBarCyclesTest.pair_nonzero
+#print axioms GLCAmitsurBarCyclesTest.same_lower
+#print axioms GLCAmitsurBarCyclesTest.distinct_classes
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37945,6 +38002,20 @@ example : (adjustTetrahedron blank (δ (n := 0) 0) (δ (n := 1) 0) (δ (n := 2) 
 
 end GLCAmitsurNaturalityTripleSmoke
 
+namespace GLCAmitsurBarSmoke
+open CategoryTheory GLCAmitsurBarCycles GLCAmitsurBarCyclesTest
+open GLCAmitsurNaturalityTriple.Test
+
+example {A : Type} [CommRing A] {D E : SimplexCategory ⥤ GLCAmitsurCohomologyRows.Complex A}
+    (z : Cycles D E) : encode (decode z) = z := encode_decode z
+
+example : Separate (family unitFaces) (family flipped) := distinct_classes
+
+example : ((family unitFaces).binary.face (SimplexCategory.δ (n := 0) 0)
+    (SimplexCategory.δ (n := 1) 0)).hom 2 0 ≠ 0 := pair_nonzero
+
+end GLCAmitsurBarSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40604,6 +40675,62 @@ expected = {
     "GLCAmitsurNaturalityTriple.Test.blankFill",
     "GLCAmitsurNaturalityTriple.Test.oneFace",
     "GLCAmitsurNaturalityTriple.Test.actual_transport",
+    "GLCAmitsurBarTwo.pre",
+    "GLCAmitsurBarTwo.post",
+    "GLCAmitsurBarTwo.vertical",
+    "GLCAmitsurBarTwo.vert_pre",
+    "GLCAmitsurBarTwo.vert_post",
+    "GLCAmitsurBarTwo.vert_sq",
+    "GLCAmitsurBarTwo.Supported",
+    "GLCAmitsurBarTwo.vert_support",
+    "GLCAmitsurBarTwo.Objects",
+    "GLCAmitsurBarTwo.Arrows",
+    "GLCAmitsurBarTwo.Pairs",
+    "GLCAmitsurBarTwo.Raw",
+    "GLCAmitsurBarTwo.hZero",
+    "GLCAmitsurBarTwo.hOne",
+    "GLCAmitsurBarTwo.horizontal_sq",
+    "GLCAmitsurBarTwo.total",
+    "GLCAmitsurBarTwo.total_sq",
+    "GLCAmitsurBarTwo.part",
+    "GLCAmitsurBarTwo.total_mem",
+    "GLCAmitsurBarTwo.delta",
+    "GLCAmitsurBarTwo.delta_sq",
+    "GLCAmitsurBarTwo.bar",
+    "GLCAmitsurBarTwo.bar_d",
+    "GLCAmitsurBarCycles.Family",
+    "GLCAmitsurBarCycles.Cycles",
+    "GLCAmitsurBarCycles.diagonal",
+    "GLCAmitsurBarCycles.diagonal_apply",
+    "GLCAmitsurBarCycles.coordinates",
+    "GLCAmitsurBarCycles.pack",
+    "GLCAmitsurBarCycles.cycle_iff",
+    "GLCAmitsurBarCycles.encode",
+    "GLCAmitsurBarCycles.apps",
+    "GLCAmitsurBarCycles.paths",
+    "GLCAmitsurBarCycles.witnesses",
+    "GLCAmitsurBarCycles.decode",
+    "GLCAmitsurBarCycles.encode_decode",
+    "GLCAmitsurBarCycles.ext",
+    "GLCAmitsurBarCycles.decode_encode",
+    "GLCAmitsurBarCycles.cycleEquiv",
+    "GLCAmitsurBarClass.middle",
+    "GLCAmitsurBarClass.homologyIso",
+    "GLCAmitsurBarClass.classOf",
+    "GLCAmitsurBarClass.class_eq",
+    "GLCAmitsurBarClass.hTwo",
+    "GLCAmitsurBarClass.hTwo_hOne",
+    "GLCAmitsurBarClass.hTwo_delta",
+    "GLCAmitsurBarClass.move",
+    "GLCAmitsurBarClass.fill_iff",
+    "GLCAmitsurBarClass.class_surjective",
+    "GLCAmitsurBarCyclesTest.family",
+    "GLCAmitsurBarCyclesTest.Separate",
+    "GLCAmitsurBarCyclesTest.distinguish",
+    "GLCAmitsurBarCyclesTest.arrow_nonzero",
+    "GLCAmitsurBarCyclesTest.pair_nonzero",
+    "GLCAmitsurBarCyclesTest.same_lower",
+    "GLCAmitsurBarCyclesTest.distinct_classes",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

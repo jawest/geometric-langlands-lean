@@ -6608,3 +6608,14 @@ rational tests give both a filling with nonzero faces and an obstruction
 after changing signs on the binary witnesses starting at the vertex; the
 disk test reads both entries of the odd differential. This only controls
 chosen data through triples, not arbitrary higher coherences or localization.
+
+The first three normalized bar columns (objects, arrows and composable
+pairs) now form a signed mapping complex in all total degrees, with the
+pair coordinate given the opposite sign from the usual totalization.
+Degree-zero cycles are equivalent to object maps, naturality paths and
+binary witnesses. In its degree-zero homology, equal classes differ by a
+degree-minus-one boundary; such a change preserves whether the chosen data
+admit a ternary filler at a given triple. The rational test separates two
+classes with identical lower data and different nonzero pair data.
+This is homology of a truncated bar complex, not a descent theorem or a
+calculation of localized mapping spaces.
