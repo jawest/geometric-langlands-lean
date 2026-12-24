@@ -6672,3 +6672,13 @@ vertex-evaluated base map on generators. The binary and ternary
 differential equations likewise identify the next signed rows and give
 the vertical differential of the arrow correction. The pair correction
 and the resulting image criterion for nonzero differentials are separate.
+
+In canonical diagrams of a faithfully flat algebra with an algebra
+retraction, the pair correction completes the signed prism for arbitrary
+base differentials. A class in degree-zero homology of the scalar-compatible
+three-column bar complex comes from a base chain map modulo homotopy
+exactly when it admits a normalized ternary extension. This is equivalent
+to being fixed by the vertex section projector. A split rational disk
+test exercises two nonzero coordinates of the odd vertical differential.
+The result does not identify localized mapping spaces, remove the
+splitting hypothesis, or prove unrestricted higher descent.

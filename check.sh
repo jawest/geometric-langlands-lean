@@ -425,6 +425,7 @@ import GLCAmitsurBarObstructionTest
 import GLCAmitsurBarPrismLift
 import GLCAmitsurBarPrismTest
 import GLCAmitsurBarVerticalCells
+import GLCAmitsurBarVerticalTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -23027,6 +23028,27 @@ set_option warningAsError true
 #print axioms GLCAmitsurBarVertical.on_binary
 #print axioms GLCAmitsurBarVertical.on_ternary
 #print axioms GLCAmitsurBarVertical.d_arrow
+#print axioms GLCAmitsurBarVertical.triplesAt
+#print axioms GLCAmitsurBarVertical.pairPart
+#print axioms GLCAmitsurBarVertical.pair_support
+#print axioms GLCAmitsurBarVertical.pair_left
+#print axioms GLCAmitsurBarVertical.pair_right
+#print axioms GLCAmitsurBarVertical.totalCorrection
+#print axioms GLCAmitsurBarVertical.d_pair
+#print axioms GLCAmitsurBarVertical.read_arrow
+#print axioms GLCAmitsurBarVertical.read_pair
+#print axioms GLCAmitsurBarVertical.corrected
+#print axioms GLCAmitsurBarVertical.image_iff
+#print axioms GLCAmitsurBarVertical.projector
+#print axioms GLCAmitsurBarVerticalTest.J
+#print axioms GLCAmitsurBarVerticalTest.W
+#print axioms GLCAmitsurBarVerticalTest.word
+#print axioms GLCAmitsurBarVerticalTest.moving
+#print axioms GLCAmitsurBarVerticalTest.allowed
+#print axioms GLCAmitsurBarVerticalTest.disk_d
+#print axioms GLCAmitsurBarVerticalTest.signed_read
+#print axioms GLCAmitsurBarVerticalTest.signed_nonzero
+#print axioms GLCAmitsurBarVerticalTest.disk_image
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -38324,6 +38346,22 @@ example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
 
 end GLCAmitsurBarVerticalCellsSmoke
 
+namespace GLCAmitsurBarVerticalSmoke
+open CategoryTheory GLCAmitsurBarRetract GLCAmitsurBarObstruction
+  GLCAmitsurBarVertical GLCAmitsurBarVerticalTest GLCAmitsurCohomologyRows
+  GLCAmitsurBarScalar GLCAmitsurBarTwo
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B] [Module.FaithfullyFlat A B]
+    (X Y : Complex A) (e : B →ₐ[A] A) (z : (target B X Y).homology 0) :
+    Extends (tensorActions B X) (tensorActions B Y) z ↔ z ∈ LinearMap.range (sectionQ B X Y) :=
+  GLCAmitsurBarVertical.image_iff e z
+
+example : moving ∈ thirds W W word := allowed
+
+example : vertical true moving 2 0 ≠ 0 ∧ vertical true moving 3 1 ≠ 0 := signed_nonzero
+
+end GLCAmitsurBarVerticalSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -41234,6 +41272,27 @@ expected = {
     "GLCAmitsurBarVertical.on_binary",
     "GLCAmitsurBarVertical.on_ternary",
     "GLCAmitsurBarVertical.d_arrow",
+    "GLCAmitsurBarVertical.triplesAt",
+    "GLCAmitsurBarVertical.pairPart",
+    "GLCAmitsurBarVertical.pair_support",
+    "GLCAmitsurBarVertical.pair_left",
+    "GLCAmitsurBarVertical.pair_right",
+    "GLCAmitsurBarVertical.totalCorrection",
+    "GLCAmitsurBarVertical.d_pair",
+    "GLCAmitsurBarVertical.read_arrow",
+    "GLCAmitsurBarVertical.read_pair",
+    "GLCAmitsurBarVertical.corrected",
+    "GLCAmitsurBarVertical.image_iff",
+    "GLCAmitsurBarVertical.projector",
+    "GLCAmitsurBarVerticalTest.J",
+    "GLCAmitsurBarVerticalTest.W",
+    "GLCAmitsurBarVerticalTest.word",
+    "GLCAmitsurBarVerticalTest.moving",
+    "GLCAmitsurBarVerticalTest.allowed",
+    "GLCAmitsurBarVerticalTest.disk_d",
+    "GLCAmitsurBarVerticalTest.signed_read",
+    "GLCAmitsurBarVerticalTest.signed_nonzero",
+    "GLCAmitsurBarVerticalTest.disk_image",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
