@@ -6690,3 +6690,10 @@ and its inverse are horizontal. Over ℚ[X,Y] the tensor of the lines with
 forms dX and dY has both coefficients equal to one on the generator,
 and the chartwise comparison applies on D(X) and D(1−X). This is a
 chartwise tensor comparison, not monoidal descent or derived LocSys.
+
+Tensor products of horizontal maps are horizontal, as is the base
+associator. The chartwise tensor comparison is natural for these maps
+and compatible with reassociation. The rational regression tensors
+multiplication by minus one with multiplication by two, and checks both
+a nonzero base value and the signed chart square. These are chartwise
+coherence squares, not a bundled monoidal descent equivalence.

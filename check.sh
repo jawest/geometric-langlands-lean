@@ -414,6 +414,7 @@ import GLCCurveIntegrable
 import GLCCurveIntrinsicCurvature
 import GLCCurveIntegrableTest
 import GLCCurveFlatTensorTest
+import GLCCurveTensorArrowTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22710,6 +22711,19 @@ set_option warningAsError true
 #print axioms GLCCurveFlatTensorTest.mixed
 #print axioms GLCCurveFlatTensorTest.both
 #print axioms GLCCurveFlatTensorTest.charts
+#print axioms GLCCurveFlatTensor.tensor_horizontal
+#print axioms GLCCurveFlatTensor.assoc_horizontal
+#print axioms GLCCurveFlatTensor.tensorArrow
+#print axioms GLCCurveFlatTensor.reassociate
+#print axioms GLCCurveFlatTensor.chartMap
+#print axioms GLCCurveFlatTensor.chartMap_eq
+#print axioms GLCCurveFlatTensor.naturality
+#print axioms GLCCurveFlatTensor.associativity
+#print axioms GLCCurveTensorArrowTest.L
+#print axioms GLCCurveTensorArrowTest.flipSign
+#print axioms GLCCurveTensorArrowTest.twice
+#print axioms GLCCurveTensorArrowTest.nonzero
+#print axioms GLCCurveTensorArrowTest.square
 #print axioms GLCAmitsurCanonicalTracks.Component
 #print axioms GLCAmitsurCanonicalTracks.extend
 #print axioms GLCAmitsurCanonicalTracks.componentEquiv
@@ -38229,6 +38243,26 @@ example (i : opens) :
         (GLCCurveFlatTensor.compare (rings i) L.obj J.obj).toLinearMap := charts i
 end GLCCurveFlatTensorSmoke
 
+namespace GLCCurveTensorArrowSmoke
+open TensorProduct KaehlerDifferential CategoryTheory GLCCurveDescent
+open GLCCurveFlatTensor GLCCurveTensorArrowTest
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : P)
+
+example :
+    let a : GLCCurveDescent.Arrow (tensor L L).obj (tensor L L).obj :=
+      tensorArrow (flipSign L) (twice L)
+    TensorProduct.rid P P (a.lin ((1 : P) ⊗ₜ[P] (1 : P))) ≠ 0 := nonzero
+
+example (i : GLCCurveIntegrableTest.opens) (b : GLCCurveIntegrableTest.rings i) :
+    let h := chartMap GLCCurveIntegrableTest.rings GLCCurveIntegrableTest.cover i
+      (tensorArrow (flipSign L) (twice L))
+    GLCCurveFlatTensor.compare (GLCCurveIntegrableTest.rings i) L.obj L.obj
+      (h (b ⊗ₜ[P] (x ⊗ₜ[P] (1 : P)))) =
+      (b ⊗ₜ[P] (-x)) ⊗ₜ[GLCCurveIntegrableTest.rings i] ((1 : GLCCurveIntegrableTest.rings i) ⊗ₜ[P] (1 + 1 : P)) := square i b
+
+end GLCCurveTensorArrowSmoke
+
 namespace GLCAmitsurCanonicalTracksSmoke
 open CategoryTheory GLCAmitsurCanonicalTracks GLCAmitsurCanonicalTracks.Test
 
@@ -40996,6 +41030,19 @@ expected = {
     "GLCCurveFlatTensorTest.mixed",
     "GLCCurveFlatTensorTest.both",
     "GLCCurveFlatTensorTest.charts",
+    "GLCCurveFlatTensor.tensor_horizontal",
+    "GLCCurveFlatTensor.assoc_horizontal",
+    "GLCCurveFlatTensor.tensorArrow",
+    "GLCCurveFlatTensor.reassociate",
+    "GLCCurveFlatTensor.chartMap",
+    "GLCCurveFlatTensor.chartMap_eq",
+    "GLCCurveFlatTensor.naturality",
+    "GLCCurveFlatTensor.associativity",
+    "GLCCurveTensorArrowTest.L",
+    "GLCCurveTensorArrowTest.flipSign",
+    "GLCCurveTensorArrowTest.twice",
+    "GLCCurveTensorArrowTest.nonzero",
+    "GLCCurveTensorArrowTest.square",
     "GLCAmitsurCanonicalTracks.Component",
     "GLCAmitsurCanonicalTracks.extend",
     "GLCAmitsurCanonicalTracks.componentEquiv",
