@@ -6705,3 +6705,12 @@ rational tests read a nonzero −X under contraction and distinguish the
 positions of the scalar and signed factor under exchange on each chart.
 This does not yet bundle monoidal descent or identify overlap transition
 maps for the explicit pointwise chart tensor.
+
+[Bundled monoidal restriction](GLCCurveTensorMonoidal.lean) equips
+finite-projective flat affine connections and horizontal maps with a
+monoidal category structure via the faithful underlying module functor.
+For a finite spanning principal cover, restriction to each chosen chart
+is strong monoidal, with the previous horizontal comparison maps.
+The [signed tests](GLCCurveTensorMonoidalTest.lean) check tensor and unit
+coefficients and the inverse tensor comparison. No bundled braiding, tensor
+on arbitrary overlap families, or monoidal descent equivalence is claimed.

@@ -416,6 +416,7 @@ import GLCCurveIntegrableTest
 import GLCCurveFlatTensorTest
 import GLCCurveTensorArrowTest
 import GLCCurveTensorUnitTest
+import GLCCurveTensorMonoidalTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22744,6 +22745,27 @@ set_option warningAsError true
 #print axioms GLCCurveTensorUnitTest.signed
 #print axioms GLCCurveTensorUnitTest.exchange
 #print axioms GLCCurveTensorUnitTest.contract
+#print axioms GLCCurveFlatTensor.linear
+#print axioms GLCCurveFlatTensor.ext_linear
+#print axioms GLCCurveFlatTensor.liftIso
+#print axioms GLCCurveFlatTensor.underlying
+#print axioms GLCCurveFlatTensor.underlyingFaithful
+#print axioms GLCCurveFlatTensor.operations
+#print axioms GLCCurveFlatTensor.underlyingData
+#print axioms GLCCurveFlatTensor.flatMonoidal
+#print axioms GLCCurveFlatTensor.underlyingMonoidal
+#print axioms GLCCurveFlatTensor.atChart
+#print axioms GLCCurveFlatTensor.component
+#print axioms GLCCurveFlatTensor.unitIso
+#print axioms GLCCurveFlatTensor.tensorIsoAt
+#print axioms GLCCurveFlatTensor.chart_id
+#print axioms GLCCurveFlatTensor.left_at
+#print axioms GLCCurveFlatTensor.right_at
+#print axioms GLCCurveFlatTensor.componentOplax
+#print axioms GLCCurveFlatTensor.componentMonoidal
+#print axioms GLCCurveTensorMonoidalTest.signed_tensor
+#print axioms GLCCurveTensorMonoidalTest.signed_unit
+#print axioms GLCCurveTensorMonoidalTest.tensor_inverse
 #print axioms GLCAmitsurCanonicalTracks.Component
 #print axioms GLCAmitsurCanonicalTracks.extend
 #print axioms GLCAmitsurCanonicalTracks.componentEquiv
@@ -38308,6 +38330,40 @@ example (i : GLCCurveIntegrableTest.opens) :
 
 end GLCCurveTensorUnitSmoke
 
+namespace GLCCurveTensorMonoidalSmoke
+open CategoryTheory CategoryTheory.MonoidalCategory GLCCurveFlatTensor
+open TensorProduct KaehlerDifferential
+noncomputable section
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : P)
+
+local notation "L" => GLCCurveTensorUnitTest.L
+local notation "U" => trivialLine ℚ P
+
+variable (i : GLCCurveIntegrableTest.opens)
+local notation "B" => GLCCurveIntegrableTest.rings i
+local notation "F" => component ℚ GLCCurveIntegrableTest.rings GLCCurveIntegrableTest.cover i
+
+example : (F).Monoidal := inferInstance
+example : (underlying ℚ P).Faithful := inferInstance
+-- Only individual projections are packaged here. No tensor on arbitrary families.
+example : True := by
+  fail_if_success letI := inferInstanceAs (MonoidalCategory (GLCCurveFlat.chartFlat ℚ GLCCurveIntegrableTest.rings).FullSubcategory)
+  trivial
+
+example :
+    linear (Functor.OplaxMonoidal.δ F L U) ((2 : B) ⊗ₜ[P] (x ⊗ₜ[P] (-1 : P))) =
+      ((2 : B) ⊗ₜ[P] x) ⊗ₜ[B] ((1 : B) ⊗ₜ[P] (-1 : P)) := GLCCurveTensorMonoidalTest.signed_tensor i
+
+example :
+    linear (Functor.OplaxMonoidal.η F) ((2 : B) ⊗ₜ[P] (-1 : P)) = -(2 : B) := GLCCurveTensorMonoidalTest.signed_unit i
+
+example :
+    Functor.OplaxMonoidal.δ F L U ≫ Functor.LaxMonoidal.μ F L U =
+      𝟙 ((F).obj (L ⊗ U)) := GLCCurveTensorMonoidalTest.tensor_inverse i
+end
+end GLCCurveTensorMonoidalSmoke
+
 namespace GLCAmitsurCanonicalTracksSmoke
 open CategoryTheory GLCAmitsurCanonicalTracks GLCAmitsurCanonicalTracks.Test
 
@@ -41107,6 +41163,27 @@ expected = {
     "GLCCurveTensorUnitTest.signed",
     "GLCCurveTensorUnitTest.exchange",
     "GLCCurveTensorUnitTest.contract",
+    "GLCCurveFlatTensor.linear",
+    "GLCCurveFlatTensor.ext_linear",
+    "GLCCurveFlatTensor.liftIso",
+    "GLCCurveFlatTensor.underlying",
+    "GLCCurveFlatTensor.underlyingFaithful",
+    "GLCCurveFlatTensor.operations",
+    "GLCCurveFlatTensor.underlyingData",
+    "GLCCurveFlatTensor.flatMonoidal",
+    "GLCCurveFlatTensor.underlyingMonoidal",
+    "GLCCurveFlatTensor.atChart",
+    "GLCCurveFlatTensor.component",
+    "GLCCurveFlatTensor.unitIso",
+    "GLCCurveFlatTensor.tensorIsoAt",
+    "GLCCurveFlatTensor.chart_id",
+    "GLCCurveFlatTensor.left_at",
+    "GLCCurveFlatTensor.right_at",
+    "GLCCurveFlatTensor.componentOplax",
+    "GLCCurveFlatTensor.componentMonoidal",
+    "GLCCurveTensorMonoidalTest.signed_tensor",
+    "GLCCurveTensorMonoidalTest.signed_unit",
+    "GLCCurveTensorMonoidalTest.tensor_inverse",
     "GLCAmitsurCanonicalTracks.Component",
     "GLCAmitsurCanonicalTracks.extend",
     "GLCAmitsurCanonicalTracks.componentEquiv",
