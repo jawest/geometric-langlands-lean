@@ -430,6 +430,9 @@ import GLCSecondJetsLongEdgeTest
 import GLCJetLocalAugment
 import GLCJetLocalReciprocalTest
 import GLCTripleJetsLocalMixedTest
+import GLCJetExponentialAdditive
+import GLCJetExponentialRational
+import GLCJetExponentialPolynomial
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22831,6 +22834,16 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.ExponentialControl.transport_cocycle
+#print axioms GLCJet.ExponentialControl.transport_inverse
+#print axioms GLCJet.ExponentialControl.transport_param
+#print axioms GLCJet.ExponentialControl.transport_add
+#print axioms GLCJet.ExponentialControl.transport_neg
+#print axioms GLCJet.ExponentialControl.evaluated_transport
+#print axioms GLCJet.ExponentialControl.evaluated_inverse
+#print axioms GLCJet.ExponentialControl.quadratic_term_detected
+#print axioms GLCJet.ExponentialControl.plus_bijective
+#print axioms GLCJet.ExponentialControl.ordinary_derivative_not_injective
 #print axioms GLCJet.SecondDiagonal.gen_eq_total
 #print axioms GLCJet.SecondDiagonal.unit_point1
 #print axioms GLCJet.SecondDiagonal.unit_point2
@@ -38823,6 +38836,26 @@ example : chartMixed ≠ 0 :=
 
 end GLCTripleJetsLocalizationSmoke
 
+namespace GLCJetExponentialSmoke
+open GLCJet.ExponentialControl GLCJet.SecondDiagonal
+open GLCJet.SecondDiagonal.Test GLCSecondOrderControl
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 180000
+local notation "a" => ((MvPolynomial.X 0 : P) + (MvPolynomial.X 1 : P))
+
+example : longEval (transport P a) = 1+s+t+s*t := evaluated_transport
+
+example : longEval (IsNilpotent.exp (-qDifference ℚ P a)) = 1-s-t+s*t :=
+  evaluated_inverse
+
+example : longEval (transport P a) ≠ 1+s+t := quadratic_term_detected
+
+example : Function.Bijective plus ∧
+    ¬ Function.Injective (Polynomial.derivative : Polynomial ℚ → Polynomial ℚ) :=
+  ⟨plus_bijective, ordinary_derivative_not_injective⟩
+
+end GLCJetExponentialSmoke
+
 
 
 
@@ -41698,6 +41731,16 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.ExponentialControl.transport_cocycle",
+    "GLCJet.ExponentialControl.transport_inverse",
+    "GLCJet.ExponentialControl.transport_param",
+    "GLCJet.ExponentialControl.transport_add",
+    "GLCJet.ExponentialControl.transport_neg",
+    "GLCJet.ExponentialControl.evaluated_transport",
+    "GLCJet.ExponentialControl.evaluated_inverse",
+    "GLCJet.ExponentialControl.quadratic_term_detected",
+    "GLCJet.ExponentialControl.plus_bijective",
+    "GLCJet.ExponentialControl.ordinary_derivative_not_injective",
     "GLCJet.SecondDiagonal.gen_eq_total",
     "GLCJet.SecondDiagonal.unit_point1",
     "GLCJet.SecondDiagonal.unit_point2",

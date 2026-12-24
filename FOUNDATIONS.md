@@ -6800,3 +6800,13 @@ three-point quotient with that on A[s⁻¹], preserving all three
 endpoint maps. The comparison is [natural in the directed face maps](GLCTripleJetsLocalFaces.lean) from the two-point quotient. The mixed
 order-two rational class is still nonzero on the open D(1+X).
 This is not a curvature equivalence or a derived crystal.
+
+[Ordinary exponential transport on the second diagonal](GLCJetExponential.lean)
+uses the positive signed difference and the finite nilpotent exponential.
+It is a unit, respects addition of inputs, and obeys the triangular
+cocycle on the actual three-point quotient. The [rational control](GLCJetExponentialRational.lean)
+checks the opposite linear signs for transport and its inverse, with
+the same nonzero mixed term. Separately, the [affine polynomial operator](GLCJetExponentialPolynomial.lean)
+f ↦ f′ + f is bijective, whereas the ordinary derivative kills constants.
+These are ordinary controls, not a derived exponential crystal, an
+all-orders construction, or an identification of a vacuum pushforward.
