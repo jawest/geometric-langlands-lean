@@ -6714,3 +6714,12 @@ is strong monoidal, with the previous horizontal comparison maps.
 The [signed tests](GLCCurveTensorMonoidalTest.lean) check tensor and unit
 coefficients and the inverse tensor comparison. No bundled braiding, tensor
 on arbitrary overlap families, or monoidal descent equivalence is claimed.
+
+[Ordered tensor transition](GLCCurveTensorOverlap.lean) constructs the
+tensor product of two transition maps on the actual double localization.
+It is natural for descent morphisms. The [horizontal and diagonal laws](GLCCurveTensorHorizontal.lean) use both Leibniz summands; the
+[conjugation comparison](GLCCurveTensorCarry.lean) proves horizontality
+after identifying the two tensor presentations. Signed tests on D(X)
+and D(1−X) keep the ordered coefficients 2 and −3 visible.
+This does not prove a triple-cocycle equation or compare with restricting
+the global tensor; no monoidal descent structure is claimed.

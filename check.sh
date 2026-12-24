@@ -417,6 +417,7 @@ import GLCCurveFlatTensorTest
 import GLCCurveTensorArrowTest
 import GLCCurveTensorUnitTest
 import GLCCurveTensorMonoidalTest
+import GLCCurveTensorOverlapTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22766,6 +22767,31 @@ set_option warningAsError true
 #print axioms GLCCurveTensorMonoidalTest.signed_tensor
 #print axioms GLCCurveTensorMonoidalTest.signed_unit
 #print axioms GLCCurveTensorMonoidalTest.tensor_inverse
+#print axioms GLCCurveDescent.pairTensor
+#print axioms GLCCurveDescent.pairTensor_tmul
+#print axioms GLCCurveDescent.pairTensor_map
+#print axioms GLCCurveDescent.tensorTransition
+#print axioms GLCCurveDescent.tensorTransition_pair
+#print axioms GLCCurveDescent.tensorTransition_square
+#print axioms GLCCurveDescent.carry
+#print axioms GLCCurveDescent.carry_rule
+#print axioms GLCCurveDescent.carry_forward
+#print axioms GLCCurveDescent.carry_back
+#print axioms GLCCurveDescent.product_horizontal
+#print axioms GLCCurveDescent.overlapProduct
+#print axioms GLCCurveDescent.transition_horizontal
+#print axioms GLCCurveDescent.chart_diagonal
+#print axioms GLCCurveDescent.transition_diagonal
+#print axioms GLCCurveDescent.conjugate_horizontal
+#print axioms GLCCurveDescent.overlapOperator
+#print axioms GLCCurveDescent.tensorTransition_horizontal
+#print axioms GLCCurveTensorOverlapTest.i
+#print axioms GLCCurveTensorOverlapTest.j
+#print axioms GLCCurveTensorOverlapTest.signed
+#print axioms GLCCurveTensorOverlapTest.ordered
+#print axioms GLCCurveTensorOverlapTest.diagonal_signed
+#print axioms GLCCurveTensorOverlapTest.mixed
+#print axioms GLCCurveTensorOverlapTest.conjugated_signed
 #print axioms GLCAmitsurCanonicalTracks.Component
 #print axioms GLCAmitsurCanonicalTracks.extend
 #print axioms GLCAmitsurCanonicalTracks.componentEquiv
@@ -38364,6 +38390,49 @@ example :
 end
 end GLCCurveTensorMonoidalSmoke
 
+namespace GLCCurveTensorOverlapSmoke
+open TensorProduct GLCCurveDescent
+noncomputable section
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 140000
+
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : P)
+local notation "rings" => GLCCurveIntegrableTest.rings
+open GLCCurveTensorOverlapTest (i j)
+
+example :
+    pairTensor rings i j (rings j) (rings j)
+      (((2 : rings i) ⊗ₜ[P] (1 : rings j)) ⊗ₜ[P] ((-3 : rings i) ⊗ₜ[P] (1 : rings j))) =
+      (-6 : rings i) ⊗ₜ[P] ((1 : rings j) ⊗ₜ[rings j] (1 : rings j)) := GLCCurveTensorOverlapTest.signed
+
+example (X Y : Charts ℚ rings) (m : X.M j) (n : Y.M j) :
+    tensorTransition rings i j X Y ((-6 : rings i) ⊗ₜ[P] (m ⊗ₜ[rings j] n)) =
+      pairTensor rings j i _ _ (X.T.map i j ((2 : rings i) ⊗ₜ[P] m) ⊗ₜ[P]
+        Y.T.map i j ((-3 : rings i) ⊗ₜ[P] n)) := GLCCurveTensorOverlapTest.ordered X Y m n
+
+example (X Y : Charts ℚ rings) (m : X.M i) (n : Y.M i) :
+    tensorTransition rings i i X Y (pairTensor rings i i _ _
+      (((2 : rings i) ⊗ₜ[P] m) ⊗ₜ[P] ((-3 : rings i) ⊗ₜ[P] n))) =
+      (-6 : rings i) ⊗ₜ[P] (m ⊗ₜ[rings i] n) := GLCCurveTensorOverlapTest.diagonal_signed X Y m n
+
+example (X Y : Charts ℚ rings) (m : X.M j) (n : Y.M j) :
+    let z := ((2 : rings i) ⊗ₜ[P] m) ⊗ₜ[P] ((-3 : rings i) ⊗ₜ[P] n)
+    let e := TensorProduct.congr (X.T.map i j) (Y.T.map i j)
+    overlapProduct rings j i X Y (e z) =
+      e.toLinearMap.lTensor (Ω[P⁄ℚ]) (overlapProduct rings i j X Y z) := GLCCurveTensorOverlapTest.mixed X Y m n
+
+example (X Y : Charts ℚ rings) (m : X.M j) (n : Y.M j) :
+    overlapOperator rings j i X Y (pairTensor rings j i _ _
+      (X.T.map i j ((2 : rings i) ⊗ₜ[P] m) ⊗ₜ[P] Y.T.map i j ((-3 : rings i) ⊗ₜ[P] n))) =
+    (tensorTransition rings i j X Y).toLinearMap.lTensor (Ω[P⁄ℚ])
+      (overlapOperator rings i j X Y ((-6 : rings i) ⊗ₜ[P] (m ⊗ₜ[rings j] n))) := GLCCurveTensorOverlapTest.conjugated_signed X Y m n
+
+end
+end GLCCurveTensorOverlapSmoke
+
 namespace GLCAmitsurCanonicalTracksSmoke
 open CategoryTheory GLCAmitsurCanonicalTracks GLCAmitsurCanonicalTracks.Test
 
@@ -41184,6 +41253,31 @@ expected = {
     "GLCCurveTensorMonoidalTest.signed_tensor",
     "GLCCurveTensorMonoidalTest.signed_unit",
     "GLCCurveTensorMonoidalTest.tensor_inverse",
+    "GLCCurveDescent.pairTensor",
+    "GLCCurveDescent.pairTensor_tmul",
+    "GLCCurveDescent.pairTensor_map",
+    "GLCCurveDescent.tensorTransition",
+    "GLCCurveDescent.tensorTransition_pair",
+    "GLCCurveDescent.tensorTransition_square",
+    "GLCCurveDescent.carry",
+    "GLCCurveDescent.carry_rule",
+    "GLCCurveDescent.carry_forward",
+    "GLCCurveDescent.carry_back",
+    "GLCCurveDescent.product_horizontal",
+    "GLCCurveDescent.overlapProduct",
+    "GLCCurveDescent.transition_horizontal",
+    "GLCCurveDescent.chart_diagonal",
+    "GLCCurveDescent.transition_diagonal",
+    "GLCCurveDescent.conjugate_horizontal",
+    "GLCCurveDescent.overlapOperator",
+    "GLCCurveDescent.tensorTransition_horizontal",
+    "GLCCurveTensorOverlapTest.i",
+    "GLCCurveTensorOverlapTest.j",
+    "GLCCurveTensorOverlapTest.signed",
+    "GLCCurveTensorOverlapTest.ordered",
+    "GLCCurveTensorOverlapTest.diagonal_signed",
+    "GLCCurveTensorOverlapTest.mixed",
+    "GLCCurveTensorOverlapTest.conjugated_signed",
     "GLCAmitsurCanonicalTracks.Component",
     "GLCAmitsurCanonicalTracks.extend",
     "GLCAmitsurCanonicalTracks.componentEquiv",
