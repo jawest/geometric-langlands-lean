@@ -6664,3 +6664,11 @@ a normalized ternary extension, or equivalently is fixed by the vertex
 section projector. The rational control identifies the surviving class
 with the base identity and retains the opposite sign obstruction. No
 claim is made here for nonzero base differentials or full coherent descent.
+
+With arbitrary base differentials, the split prism identities retain the
+next horizontal boundary instead of setting it to zero. The object
+correction's vertical differential measures the difference from the
+vertex-evaluated base map on generators. The binary and ternary
+differential equations likewise identify the next signed rows and give
+the vertical differential of the arrow correction. The pair correction
+and the resulting image criterion for nonzero differentials are separate.

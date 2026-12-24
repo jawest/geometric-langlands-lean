@@ -424,6 +424,7 @@ import GLCAmitsurBarSectionTest
 import GLCAmitsurBarObstructionTest
 import GLCAmitsurBarPrismLift
 import GLCAmitsurBarPrismTest
+import GLCAmitsurBarVerticalCells
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -23008,6 +23009,24 @@ set_option warningAsError true
 #print axioms GLCAmitsurBarPrismTest.identity_of_extension
 #print axioms GLCAmitsurBarPrismTest.unit_identity
 #print axioms GLCAmitsurBarPrismTest.signed_control
+#print axioms GLCAmitsurBarVertical.Three
+#print axioms GLCAmitsurBarVertical.nextOne
+#print axioms GLCAmitsurBarVertical.nextTwo
+#print axioms GLCAmitsurBarVertical.kThree
+#print axioms GLCAmitsurBarVertical.prism_one
+#print axioms GLCAmitsurBarVertical.prism_two
+#print axioms GLCAmitsurBarVertical.unitAt
+#print axioms GLCAmitsurBarVertical.dropAt
+#print axioms GLCAmitsurBarVertical.drop_head
+#print axioms GLCAmitsurBarVertical.lower_head
+#print axioms GLCAmitsurBarVertical.gen_base
+#print axioms GLCAmitsurBarVertical.evaluate
+#print axioms GLCAmitsurBarVertical.d_object
+#print axioms GLCAmitsurBarVertical.binary_d
+#print axioms GLCAmitsurBarVertical.ternary_d
+#print axioms GLCAmitsurBarVertical.on_binary
+#print axioms GLCAmitsurBarVertical.on_ternary
+#print axioms GLCAmitsurBarVertical.d_arrow
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -38286,6 +38305,25 @@ example : IdentityClass (family unitFaces) (admissible unitFaces) := signed_cont
 
 end GLCAmitsurBarPrismSmoke
 
+namespace GLCAmitsurBarVerticalCellsSmoke
+open CategoryTheory GLCAmitsurCohomologyRows GLCAmitsurBarTwo
+  GLCAmitsurBarCycles GLCAmitsurBarRetract GLCAmitsurBarPrism GLCAmitsurBarVertical
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {Y : Complex A} {M : ModuleCat A} {n : ℕ} (e : B →ₐ[A] A)
+    (x : Two B M Y n) {i j k : SimplexCategory} (a : i ⟶ j) (b : j ⟶ k) :
+    kThree e (nextTwo x) a b + (kTwo e x b - kTwo e x (a ≫ b) +
+      kTwo e x a ≫ op B Y n b) = x i j k a b := prism_two e x a b
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {X Y : Complex A} (e : B →ₐ[A] A)
+    (x : Family (diagramOf B X) (diagramOf B Y)) (i : SimplexCategory) (m : ℕ) :
+    gen B X i m ≫ vertical true (objPart x e i) m m =
+      gen B X i m ≫ (diagonal (x.app i) -
+        diagonal ((fromBase B (evaluate x e)).app i)) m m := d_object e x i m
+
+end GLCAmitsurBarVerticalCellsSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -41178,6 +41216,24 @@ expected = {
     "GLCAmitsurBarPrismTest.identity_of_extension",
     "GLCAmitsurBarPrismTest.unit_identity",
     "GLCAmitsurBarPrismTest.signed_control",
+    "GLCAmitsurBarVertical.Three",
+    "GLCAmitsurBarVertical.nextOne",
+    "GLCAmitsurBarVertical.nextTwo",
+    "GLCAmitsurBarVertical.kThree",
+    "GLCAmitsurBarVertical.prism_one",
+    "GLCAmitsurBarVertical.prism_two",
+    "GLCAmitsurBarVertical.unitAt",
+    "GLCAmitsurBarVertical.dropAt",
+    "GLCAmitsurBarVertical.drop_head",
+    "GLCAmitsurBarVertical.lower_head",
+    "GLCAmitsurBarVertical.gen_base",
+    "GLCAmitsurBarVertical.evaluate",
+    "GLCAmitsurBarVertical.d_object",
+    "GLCAmitsurBarVertical.binary_d",
+    "GLCAmitsurBarVertical.ternary_d",
+    "GLCAmitsurBarVertical.on_binary",
+    "GLCAmitsurBarVertical.on_ternary",
+    "GLCAmitsurBarVertical.d_arrow",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
