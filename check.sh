@@ -415,6 +415,8 @@ import GLCCurveIntrinsicCurvature
 import GLCCurveIntegrableTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
+import GLCAmitsurNaturalityCell
+import GLCAmitsurNaturalityCellTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22692,6 +22694,36 @@ set_option warningAsError true
 #print axioms GLCAmitsurCanonicalTracks.Test.distinguish
 #print axioms GLCAmitsurCanonicalTracks.Test.signed
 #print axioms GLCAmitsurCanonicalTracks.Test.nonzero
+#print axioms GLCAmitsurNaturalityCell.Cell
+#print axioms GLCAmitsurNaturalityCell.cell_iff
+#print axioms GLCAmitsurNaturalityCell.stationary
+#print axioms GLCAmitsurNaturalityCell.reverse
+#print axioms GLCAmitsurNaturalityCell.joinCells
+#print axioms GLCAmitsurNaturalityCell.Squares
+#print axioms GLCAmitsurNaturalityCell.paste
+#print axioms GLCAmitsurNaturalityCell.paste_hom
+#print axioms GLCAmitsurNaturalityCell.Triangle
+#print axioms GLCAmitsurNaturalityCell.pasteChange
+#print axioms GLCAmitsurNaturalityCell.reface
+#print axioms GLCAmitsurNaturalityCell.triangle_iff
+#print axioms GLCAmitsurNaturalityCell.Test.Cover
+#print axioms GLCAmitsurNaturalityCell.Test.D
+#print axioms GLCAmitsurNaturalityCell.Test.stage_zero
+#print axioms GLCAmitsurNaturalityCell.Test.operator_nonzero
+#print axioms GLCAmitsurNaturalityCell.Test.Weight
+#print axioms GLCAmitsurNaturalityCell.Test.weighted
+#print axioms GLCAmitsurNaturalityCell.Test.short_read
+#print axioms GLCAmitsurNaturalityCell.Test.weighted_action
+#print axioms GLCAmitsurNaturalityCell.Test.pasted_read
+#print axioms GLCAmitsurNaturalityCell.Test.triangle_test
+#print axioms GLCAmitsurNaturalityCell.Test.OnSteps
+#print axioms GLCAmitsurNaturalityCell.Test.forced
+#print axioms GLCAmitsurNaturalityCell.Test.signs
+#print axioms GLCAmitsurNaturalityCell.Test.clash
+#print axioms GLCAmitsurNaturalityCell.Test.cannot_complete
+#print axioms GLCAmitsurNaturalityCell.Test.lengths
+#print axioms GLCAmitsurNaturalityCell.Test.lengths_fill
+#print axioms GLCAmitsurNaturalityCell.Test.lengths_nonzero
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37840,6 +37872,19 @@ example : (trackEquiv (B := ℚ × ℚ)).symm (trackEquiv (loop 1)) = loop 1 :=
 
 end GLCAmitsurCanonicalTracksSmoke
 
+namespace GLCAmitsurNaturalityCellSmoke
+open CategoryTheory Simplicial GLCAmitsurNaturalityCell GLCAmitsurNaturalityCell.Test
+open SimplexCategory (δ)
+
+example : Nonempty (Triangle (weighted lengths) (δ (n := 0) 0) (δ 2)) :=
+  lengths_fill _ _
+
+example : ¬ ∃ s : Squares D D (fun i => 𝟙 (D.obj i)), OnSteps signs s ∧
+    ∀ {i j k : SimplexCategory} (a : i ⟶ j) (b : j ⟶ k), Nonempty (Triangle s a b) :=
+  cannot_complete
+
+end GLCAmitsurNaturalityCellSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40425,6 +40470,36 @@ expected = {
     "GLCAmitsurCanonicalTracks.Test.distinguish",
     "GLCAmitsurCanonicalTracks.Test.signed",
     "GLCAmitsurCanonicalTracks.Test.nonzero",
+    "GLCAmitsurNaturalityCell.Cell",
+    "GLCAmitsurNaturalityCell.cell_iff",
+    "GLCAmitsurNaturalityCell.stationary",
+    "GLCAmitsurNaturalityCell.reverse",
+    "GLCAmitsurNaturalityCell.joinCells",
+    "GLCAmitsurNaturalityCell.Squares",
+    "GLCAmitsurNaturalityCell.paste",
+    "GLCAmitsurNaturalityCell.paste_hom",
+    "GLCAmitsurNaturalityCell.Triangle",
+    "GLCAmitsurNaturalityCell.pasteChange",
+    "GLCAmitsurNaturalityCell.reface",
+    "GLCAmitsurNaturalityCell.triangle_iff",
+    "GLCAmitsurNaturalityCell.Test.Cover",
+    "GLCAmitsurNaturalityCell.Test.D",
+    "GLCAmitsurNaturalityCell.Test.stage_zero",
+    "GLCAmitsurNaturalityCell.Test.operator_nonzero",
+    "GLCAmitsurNaturalityCell.Test.Weight",
+    "GLCAmitsurNaturalityCell.Test.weighted",
+    "GLCAmitsurNaturalityCell.Test.short_read",
+    "GLCAmitsurNaturalityCell.Test.weighted_action",
+    "GLCAmitsurNaturalityCell.Test.pasted_read",
+    "GLCAmitsurNaturalityCell.Test.triangle_test",
+    "GLCAmitsurNaturalityCell.Test.OnSteps",
+    "GLCAmitsurNaturalityCell.Test.forced",
+    "GLCAmitsurNaturalityCell.Test.signs",
+    "GLCAmitsurNaturalityCell.Test.clash",
+    "GLCAmitsurNaturalityCell.Test.cannot_complete",
+    "GLCAmitsurNaturalityCell.Test.lengths",
+    "GLCAmitsurNaturalityCell.Test.lengths_fill",
+    "GLCAmitsurNaturalityCell.Test.lengths_nonzero",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

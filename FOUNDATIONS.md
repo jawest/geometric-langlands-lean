@@ -6588,3 +6588,13 @@ degree −2 boundaries. The split rational cover distinguishes +1, −1
 and zero tracks with identical endpoints. Naturality is strict here;
 no identification with a localized mapping space or homotopy-coherent
 descent is asserted.
+
+### Binary coherence for chosen Amitsur squares
+
+`GLCAmitsurNaturalityCell` records chosen chain homotopies for the
+naturality squares and the degree −2 filler for a composable pair.
+The rational additive-length choice admits binary fillers. Opposite
+nonzero tracks assigned to the two paths around a simplicial relation
+give an obstruction: no family extending those choices has every
+binary filler. This compares explicit low-degree data, not localized
+mapping spaces or homotopy-coherent descent.
