@@ -6697,3 +6697,11 @@ and compatible with reassociation. The rational regression tensors
 multiplication by minus one with multiplication by two, and checks both
 a nonzero base value and the signed chart square. These are chartwise
 coherence squares, not a bundled monoidal descent equivalence.
+
+The trivial line with its ordinary differential is a flat tensor unit.
+The two unit maps and the symmetry are horizontal, and the chart tensor
+comparison respects both unit squares and the symmetry square. The
+rational tests read a nonzero −X under contraction and distinguish the
+positions of the scalar and signed factor under exchange on each chart.
+This does not yet bundle monoidal descent or identify overlap transition
+maps for the explicit pointwise chart tensor.

@@ -415,6 +415,7 @@ import GLCCurveIntrinsicCurvature
 import GLCCurveIntegrableTest
 import GLCCurveFlatTensorTest
 import GLCCurveTensorArrowTest
+import GLCCurveTensorUnitTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22724,6 +22725,25 @@ set_option warningAsError true
 #print axioms GLCCurveTensorArrowTest.twice
 #print axioms GLCCurveTensorArrowTest.nonzero
 #print axioms GLCCurveTensorArrowTest.square
+#print axioms GLCCurveFlatTensor.trivialOp
+#print axioms GLCCurveFlatTensor.trivial_rule
+#print axioms GLCCurveFlatTensor.trivial_one
+#print axioms GLCCurveFlatTensor.trivial_flat
+#print axioms GLCCurveFlatTensor.trivialLine
+#print axioms GLCCurveFlatTensor.swap_horizontal
+#print axioms GLCCurveFlatTensor.lid_horizontal
+#print axioms GLCCurveFlatTensor.rid_horizontal
+#print axioms GLCCurveFlatTensor.leftArrow
+#print axioms GLCCurveFlatTensor.rightArrow
+#print axioms GLCCurveFlatTensor.swapArrow
+#print axioms GLCCurveFlatTensor.unit_horizontal
+#print axioms GLCCurveFlatTensor.left_square
+#print axioms GLCCurveFlatTensor.right_square
+#print axioms GLCCurveFlatTensor.symmetry
+#print axioms GLCCurveTensorUnitTest.L
+#print axioms GLCCurveTensorUnitTest.signed
+#print axioms GLCCurveTensorUnitTest.exchange
+#print axioms GLCCurveTensorUnitTest.contract
 #print axioms GLCAmitsurCanonicalTracks.Component
 #print axioms GLCAmitsurCanonicalTracks.extend
 #print axioms GLCAmitsurCanonicalTracks.componentEquiv
@@ -38263,6 +38283,31 @@ example (i : GLCCurveIntegrableTest.opens) (b : GLCCurveIntegrableTest.rings i) 
 
 end GLCCurveTensorArrowSmoke
 
+namespace GLCCurveTensorUnitSmoke
+open TensorProduct KaehlerDifferential GLCCurveDescent GLCCurveFlatTensor
+open GLCCurveTensorUnitTest
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : P)
+local notation "U" => trivialLine ℚ P
+
+example :
+    let t : GLCCurveDescent.Arrow (tensor L U).obj L.obj := rightArrow L
+    t.lin (x ⊗ₜ[P] (-1 : P)) = -x ∧ (-x : P) ≠ 0 := signed
+
+example (i : GLCCurveIntegrableTest.opens) :
+    let h := chartMap GLCCurveIntegrableTest.rings GLCCurveIntegrableTest.cover i (swapArrow L U)
+    GLCCurveFlatTensor.compare (GLCCurveIntegrableTest.rings i) (trivialLine ℚ P).obj L.obj
+      (h ((2 : GLCCurveIntegrableTest.rings i) ⊗ₜ[P] (x ⊗ₜ[P] (-1 : P)))) =
+      ((1 : GLCCurveIntegrableTest.rings i) ⊗ₜ[P] (-1 : P)) ⊗ₜ[GLCCurveIntegrableTest.rings i]
+        ((2 : GLCCurveIntegrableTest.rings i) ⊗ₜ[P] x) := exchange i
+
+example (i : GLCCurveIntegrableTest.opens) :
+    chartMap GLCCurveIntegrableTest.rings GLCCurveIntegrableTest.cover i (rightArrow L)
+      ((2 : GLCCurveIntegrableTest.rings i) ⊗ₜ[P] (x ⊗ₜ[P] (-1 : P))) =
+      (2 : GLCCurveIntegrableTest.rings i) ⊗ₜ[P] (-x) := contract i
+
+end GLCCurveTensorUnitSmoke
+
 namespace GLCAmitsurCanonicalTracksSmoke
 open CategoryTheory GLCAmitsurCanonicalTracks GLCAmitsurCanonicalTracks.Test
 
@@ -41043,6 +41088,25 @@ expected = {
     "GLCCurveTensorArrowTest.twice",
     "GLCCurveTensorArrowTest.nonzero",
     "GLCCurveTensorArrowTest.square",
+    "GLCCurveFlatTensor.trivialOp",
+    "GLCCurveFlatTensor.trivial_rule",
+    "GLCCurveFlatTensor.trivial_one",
+    "GLCCurveFlatTensor.trivial_flat",
+    "GLCCurveFlatTensor.trivialLine",
+    "GLCCurveFlatTensor.swap_horizontal",
+    "GLCCurveFlatTensor.lid_horizontal",
+    "GLCCurveFlatTensor.rid_horizontal",
+    "GLCCurveFlatTensor.leftArrow",
+    "GLCCurveFlatTensor.rightArrow",
+    "GLCCurveFlatTensor.swapArrow",
+    "GLCCurveFlatTensor.unit_horizontal",
+    "GLCCurveFlatTensor.left_square",
+    "GLCCurveFlatTensor.right_square",
+    "GLCCurveFlatTensor.symmetry",
+    "GLCCurveTensorUnitTest.L",
+    "GLCCurveTensorUnitTest.signed",
+    "GLCCurveTensorUnitTest.exchange",
+    "GLCCurveTensorUnitTest.contract",
     "GLCAmitsurCanonicalTracks.Component",
     "GLCAmitsurCanonicalTracks.extend",
     "GLCAmitsurCanonicalTracks.componentEquiv",
