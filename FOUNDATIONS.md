@@ -6782,3 +6782,13 @@ the two short-edge differences. In the rational polynomial test, the
 actual three-point quotient evaluates the mixed product to st ≠ 0
 and the long-edge square to 2st ≠ 0. This identifies a genuine
 second-order term, not a curvature equivalence or stratification.
+
+[Finite affine jet localization](GLCJetLocalEquiv.lean) identifies
+the actual diagonal quotient after inverting the left image of s with
+the actual diagonal quotient of A[s⁻¹] at every finite order. The right
+image of s is automatically a unit. Both localized endpoints and the
+[augmentation](GLCJetLocalAugment.lean) are preserved. The order-two
+[Laurent chart test](GLCJetLocalReciprocalTest.lean) reads the right
+reciprocal coordinate and verifies the nonzero quadratic term in the
+transport, which is missed by keeping only the linear term. This is
+not an infinite-order, stack-level, or derived comparison.

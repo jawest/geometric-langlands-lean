@@ -427,6 +427,8 @@ import GLCFirstJetsSplittings
 import GLCFirstJetsTest
 import GLCFirstJetsNaturalityTest
 import GLCSecondJetsLongEdgeTest
+import GLCJetLocalAugment
+import GLCJetLocalReciprocalTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22828,6 +22830,37 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.LocalChart.map_diagonal
+#print axioms GLCJet.LocalChart.toBaseJets_left
+#print axioms GLCJet.LocalChart.toBaseJets_right
+#print axioms GLCJet.LocalChart.forward_source
+#print axioms GLCJet.LocalChart.nilIdeal_power
+#print axioms GLCJet.LocalChart.same_mod_nilIdeal
+#print axioms GLCJet.LocalChart.liftPair_ideal
+#print axioms GLCJet.LocalChart.backward_left
+#print axioms GLCJet.LocalChart.backward_right
+#print axioms GLCJet.LocalChart.backward_forward
+#print axioms GLCJet.LocalChart.forward_backward
+#print axioms GLCJet.LocalChart.localizationAlgEquiv
+#print axioms GLCJet.LocalChart.localizationEquiv_liftLeft
+#print axioms GLCJet.LocalChart.localizationEquiv_liftRight
+#print axioms GLCJet.LocalChart.localization_aug
+#print axioms GLCJet.LocalChart.pairEval_kills
+#print axioms GLCJet.LocalChart.evaluate_left
+#print axioms GLCJet.LocalChart.evaluate_right
+#print axioms GLCJet.LocalChart.Reading.eps_cube
+#print axioms GLCJet.LocalChart.Reading.agree_mod_eps
+#print axioms GLCJet.LocalChart.Reading.readChart_left_X
+#print axioms GLCJet.LocalChart.Reading.readChart_right_X
+#print axioms GLCJet.LocalChart.Reading.readChart_right_Y
+#print axioms GLCJet.LocalChart.Reading.actual_transport_ratio
+#print axioms GLCJet.LocalChart.Reading.actual_transport_not_linear
+#print axioms GLCJet.LocalUnits.difference_nilpotent
+#print axioms GLCJet.LocalUnits.isUnit_other_endpoint
+#print axioms GLCJet.LocalUnits.two_endpoint_units
+#print axioms GLCJet.ReciprocalTest.same_transport
+#print axioms GLCJet.ReciprocalTest.reciprocal_is_actual_inverse
+#print axioms GLCJet.ReciprocalTest.reciprocal_not_first_order_only
 #print axioms GLCJet.SecondDiagonal.threeMap_tmul
 #print axioms GLCJet.SecondDiagonal.compatible01
 #print axioms GLCJet.SecondDiagonal.compatible02
@@ -38737,6 +38770,25 @@ example : tripleQuotient ℚ P (longShift ^ 2) ≠ 0 :=
 
 end GLCSecondJetsSmoke
 
+namespace GLCJetLocalizationSmoke
+open Polynomial GLCJet.LocalChart GLCJet.LocalChart.Reading
+open GLCJet.ReciprocalTest (reciprocal firstOrderOnly)
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 120000
+local notation "P" => Polynomial ℚ
+
+example :
+    GLCJet.ReciprocalTest.q (C (1/2)) *
+      readChart (right ℚ (Base P (X : P)) 2 (onBase ℚ P (X : P) (X : P))) = reciprocal :=
+  actual_transport_ratio
+
+example :
+    GLCJet.ReciprocalTest.q (C (1/2)) *
+      readChart (right ℚ (Base P (X : P)) 2 (onBase ℚ P (X : P) (X : P))) ≠ firstOrderOnly :=
+  actual_transport_not_linear
+
+end GLCJetLocalizationSmoke
+
 
 
 
@@ -41612,6 +41664,37 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.LocalChart.map_diagonal",
+    "GLCJet.LocalChart.toBaseJets_left",
+    "GLCJet.LocalChart.toBaseJets_right",
+    "GLCJet.LocalChart.forward_source",
+    "GLCJet.LocalChart.nilIdeal_power",
+    "GLCJet.LocalChart.same_mod_nilIdeal",
+    "GLCJet.LocalChart.liftPair_ideal",
+    "GLCJet.LocalChart.backward_left",
+    "GLCJet.LocalChart.backward_right",
+    "GLCJet.LocalChart.backward_forward",
+    "GLCJet.LocalChart.forward_backward",
+    "GLCJet.LocalChart.localizationAlgEquiv",
+    "GLCJet.LocalChart.localizationEquiv_liftLeft",
+    "GLCJet.LocalChart.localizationEquiv_liftRight",
+    "GLCJet.LocalChart.localization_aug",
+    "GLCJet.LocalChart.pairEval_kills",
+    "GLCJet.LocalChart.evaluate_left",
+    "GLCJet.LocalChart.evaluate_right",
+    "GLCJet.LocalChart.Reading.eps_cube",
+    "GLCJet.LocalChart.Reading.agree_mod_eps",
+    "GLCJet.LocalChart.Reading.readChart_left_X",
+    "GLCJet.LocalChart.Reading.readChart_right_X",
+    "GLCJet.LocalChart.Reading.readChart_right_Y",
+    "GLCJet.LocalChart.Reading.actual_transport_ratio",
+    "GLCJet.LocalChart.Reading.actual_transport_not_linear",
+    "GLCJet.LocalUnits.difference_nilpotent",
+    "GLCJet.LocalUnits.isUnit_other_endpoint",
+    "GLCJet.LocalUnits.two_endpoint_units",
+    "GLCJet.ReciprocalTest.same_transport",
+    "GLCJet.ReciprocalTest.reciprocal_is_actual_inverse",
+    "GLCJet.ReciprocalTest.reciprocal_not_first_order_only",
     "GLCJet.SecondDiagonal.threeMap_tmul",
     "GLCJet.SecondDiagonal.compatible01",
     "GLCJet.SecondDiagonal.compatible02",
