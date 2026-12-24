@@ -6647,3 +6647,11 @@ class. In the split rational test, the unit-face family survives while a
 signed difference gives a nonzero obstruction. This only addresses the
 first extension past the three-column model, not all higher coherences or
 localization.
+
+For canonical Amitsur diagrams of a split algebra, the prism construction
+contracts closed horizontal rows in degrees one and two. Extending the
+row formulas from tensor generators gives a normalized semilinear
+degree-minus-one cochain; the signed horizontal parts recover the chosen
+arrow and pair coordinates on generators when the corresponding rows
+are closed. This does not yet identify the image of base classes:
+the compatibility with the vertical differential is separate.

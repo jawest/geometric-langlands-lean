@@ -422,6 +422,7 @@ import GLCAmitsurBarCyclesTest
 import GLCAmitsurBarScalarTest
 import GLCAmitsurBarSectionTest
 import GLCAmitsurBarObstructionTest
+import GLCAmitsurBarPrismLift
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22943,6 +22944,53 @@ set_option warningAsError true
 #print axioms GLCAmitsurBarObstructionTest.signed_blocked
 #print axioms GLCAmitsurBarObstructionTest.comparison
 #print axioms GLCAmitsurBarObstructionTest.unit_survives
+#print axioms GLCAmitsurBarPrism.T
+#print axioms GLCAmitsurBarPrism.shift
+#print axioms GLCAmitsurBarPrism.tail
+#print axioms GLCAmitsurBarPrism.head
+#print axioms GLCAmitsurBarPrism.shift_comp
+#print axioms GLCAmitsurBarPrism.shift_id
+#print axioms GLCAmitsurBarPrism.head_shift
+#print axioms GLCAmitsurBarPrism.tail_shift
+#print axioms GLCAmitsurBarPrism.Pow
+#print axioms GLCAmitsurBarPrism.drop
+#print axioms GLCAmitsurBarPrism.drop_zero
+#print axioms GLCAmitsurBarPrism.drop_succ
+#print axioms GLCAmitsurBarPrism.drop_tail
+#print axioms GLCAmitsurBarPrism.drop_shift
+#print axioms GLCAmitsurBarPrism.F
+#print axioms GLCAmitsurBarPrism.op
+#print axioms GLCAmitsurBarPrism.lower
+#print axioms GLCAmitsurBarPrism.lower_op
+#print axioms GLCAmitsurBarPrism.lower_tail
+#print axioms GLCAmitsurBarPrism.One
+#print axioms GLCAmitsurBarPrism.Two
+#print axioms GLCAmitsurBarPrism.ClosedOne
+#print axioms GLCAmitsurBarPrism.ClosedTwo
+#print axioms GLCAmitsurBarPrism.kOne
+#print axioms GLCAmitsurBarPrism.contract_one
+#print axioms GLCAmitsurBarPrism.kTwo
+#print axioms GLCAmitsurBarPrism.kTwo_unit
+#print axioms GLCAmitsurBarPrism.contract_two
+#print axioms GLCAmitsurBarPrism.stage
+#print axioms GLCAmitsurBarPrism.gen
+#print axioms GLCAmitsurBarPrism.gen_op
+#print axioms GLCAmitsurBarPrism.actAt
+#print axioms GLCAmitsurBarPrism.prolong
+#print axioms GLCAmitsurBarPrism.prolong_gen
+#print axioms GLCAmitsurBarPrism.prolong_zero
+#print axioms GLCAmitsurBarPrism.prolong_along
+#print axioms GLCAmitsurBarPrism.along_ext
+#print axioms GLCAmitsurBarPrism.arrowsAt
+#print axioms GLCAmitsurBarPrism.pairsAt
+#print axioms GLCAmitsurBarPrism.objPart
+#print axioms GLCAmitsurBarPrism.arrowPart
+#print axioms GLCAmitsurBarPrism.obj_support
+#print axioms GLCAmitsurBarPrism.arrow_support
+#print axioms GLCAmitsurBarPrism.arrow_unit
+#print axioms GLCAmitsurBarPrism.correction
+#print axioms GLCAmitsurBarPrism.one_read
+#print axioms GLCAmitsurBarPrism.two_read
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -38184,6 +38232,26 @@ example : Survives R R (family unitFaces) (admissible unitFaces) := unit_survive
 
 end GLCAmitsurBarObstructionSmoke
 
+namespace GLCAmitsurBarPrismLiftSmoke
+open CategoryTheory GLCAmitsurCohomologyRows GLCAmitsurBarTwo
+  GLCAmitsurBarCycles GLCAmitsurBarRetract GLCAmitsurBarPrism
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {X Y : Complex A} (e : B →ₐ[A] A)
+    (x : Family (diagramOf B X) (diagramOf B Y)) (m n : ℕ)
+    (h : ClosedOne (arrowsAt x m n)) {i j : SimplexCategory} (a : i ⟶ j) :
+    gen B X i m ≫ hZero (diagramOf B X) (diagramOf B Y) (objPart x e) i j a m n =
+      gen B X i m ≫ (x.squares.path a).hom m n := one_read e x m n h a
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {X Y : Complex A} (e : B →ₐ[A] A)
+    (x : Family (diagramOf B X) (diagramOf B Y)) (m n : ℕ)
+    (h : ClosedTwo (pairsAt x m n)) {i j k : SimplexCategory} (a : i ⟶ j) (b : j ⟶ k) :
+    gen B X i m ≫ (-hOne (diagramOf B X) (diagramOf B Y) (arrowPart x e) i j k a b m n) =
+      gen B X i m ≫ (x.binary.face a b).hom m n := two_read e x m n h a b
+
+end GLCAmitsurBarPrismLiftSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -41013,6 +41081,53 @@ expected = {
     "GLCAmitsurBarObstructionTest.signed_blocked",
     "GLCAmitsurBarObstructionTest.comparison",
     "GLCAmitsurBarObstructionTest.unit_survives",
+    "GLCAmitsurBarPrism.T",
+    "GLCAmitsurBarPrism.shift",
+    "GLCAmitsurBarPrism.tail",
+    "GLCAmitsurBarPrism.head",
+    "GLCAmitsurBarPrism.shift_comp",
+    "GLCAmitsurBarPrism.shift_id",
+    "GLCAmitsurBarPrism.head_shift",
+    "GLCAmitsurBarPrism.tail_shift",
+    "GLCAmitsurBarPrism.Pow",
+    "GLCAmitsurBarPrism.drop",
+    "GLCAmitsurBarPrism.drop_zero",
+    "GLCAmitsurBarPrism.drop_succ",
+    "GLCAmitsurBarPrism.drop_tail",
+    "GLCAmitsurBarPrism.drop_shift",
+    "GLCAmitsurBarPrism.F",
+    "GLCAmitsurBarPrism.op",
+    "GLCAmitsurBarPrism.lower",
+    "GLCAmitsurBarPrism.lower_op",
+    "GLCAmitsurBarPrism.lower_tail",
+    "GLCAmitsurBarPrism.One",
+    "GLCAmitsurBarPrism.Two",
+    "GLCAmitsurBarPrism.ClosedOne",
+    "GLCAmitsurBarPrism.ClosedTwo",
+    "GLCAmitsurBarPrism.kOne",
+    "GLCAmitsurBarPrism.contract_one",
+    "GLCAmitsurBarPrism.kTwo",
+    "GLCAmitsurBarPrism.kTwo_unit",
+    "GLCAmitsurBarPrism.contract_two",
+    "GLCAmitsurBarPrism.stage",
+    "GLCAmitsurBarPrism.gen",
+    "GLCAmitsurBarPrism.gen_op",
+    "GLCAmitsurBarPrism.actAt",
+    "GLCAmitsurBarPrism.prolong",
+    "GLCAmitsurBarPrism.prolong_gen",
+    "GLCAmitsurBarPrism.prolong_zero",
+    "GLCAmitsurBarPrism.prolong_along",
+    "GLCAmitsurBarPrism.along_ext",
+    "GLCAmitsurBarPrism.arrowsAt",
+    "GLCAmitsurBarPrism.pairsAt",
+    "GLCAmitsurBarPrism.objPart",
+    "GLCAmitsurBarPrism.arrowPart",
+    "GLCAmitsurBarPrism.obj_support",
+    "GLCAmitsurBarPrism.arrow_support",
+    "GLCAmitsurBarPrism.arrow_unit",
+    "GLCAmitsurBarPrism.correction",
+    "GLCAmitsurBarPrism.one_read",
+    "GLCAmitsurBarPrism.two_read",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
