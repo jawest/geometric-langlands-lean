@@ -429,6 +429,7 @@ import GLCFirstJetsNaturalityTest
 import GLCSecondJetsLongEdgeTest
 import GLCJetLocalAugment
 import GLCJetLocalReciprocalTest
+import GLCTripleJetsLocalMixedTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22830,6 +22831,25 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.SecondDiagonal.gen_eq_total
+#print axioms GLCJet.SecondDiagonal.unit_point1
+#print axioms GLCJet.SecondDiagonal.unit_point2
+#print axioms GLCJet.TripleChart.toThree_ideal
+#print axioms GLCJet.TripleChart.toJets_inverts
+#print axioms GLCJet.TripleChart.nilIdeal_power
+#print axioms GLCJet.TripleChart.diff1_lift
+#print axioms GLCJet.TripleChart.diff2_lift
+#print axioms GLCJet.TripleChart.liftThree_ideal
+#print axioms GLCJet.TripleChart.backward_forward
+#print axioms GLCJet.TripleChart.forward_backward
+#print axioms GLCJet.TripleChart.localizationEquiv_0
+#print axioms GLCJet.TripleChart.localizationEquiv_1
+#print axioms GLCJet.TripleChart.localizationEquiv_2
+#print axioms GLCJet.TripleChart.edgeJet_inverts
+#print axioms GLCJet.TripleChart.localization_face
+#print axioms GLCJet.TripleChart.Test.denominator_reads_one
+#print axioms GLCJet.TripleChart.Test.read_chartMixed
+#print axioms GLCJet.TripleChart.Test.chartMixed_nonzero
 #print axioms GLCJet.LocalChart.map_diagonal
 #print axioms GLCJet.LocalChart.toBaseJets_left
 #print axioms GLCJet.LocalChart.toBaseJets_right
@@ -38789,6 +38809,20 @@ example :
 
 end GLCJetLocalizationSmoke
 
+namespace GLCTripleJetsLocalizationSmoke
+open GLCJet.TripleChart GLCJet.TripleChart.Test
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 150000
+set_option synthInstance.maxSize 512
+
+example : readChart chartMixed = GLCSecondOrderControl.s * GLCSecondOrderControl.t :=
+  read_chartMixed
+
+example : chartMixed ≠ 0 :=
+  chartMixed_nonzero
+
+end GLCTripleJetsLocalizationSmoke
+
 
 
 
@@ -41664,6 +41698,25 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.SecondDiagonal.gen_eq_total",
+    "GLCJet.SecondDiagonal.unit_point1",
+    "GLCJet.SecondDiagonal.unit_point2",
+    "GLCJet.TripleChart.toThree_ideal",
+    "GLCJet.TripleChart.toJets_inverts",
+    "GLCJet.TripleChart.nilIdeal_power",
+    "GLCJet.TripleChart.diff1_lift",
+    "GLCJet.TripleChart.diff2_lift",
+    "GLCJet.TripleChart.liftThree_ideal",
+    "GLCJet.TripleChart.backward_forward",
+    "GLCJet.TripleChart.forward_backward",
+    "GLCJet.TripleChart.localizationEquiv_0",
+    "GLCJet.TripleChart.localizationEquiv_1",
+    "GLCJet.TripleChart.localizationEquiv_2",
+    "GLCJet.TripleChart.edgeJet_inverts",
+    "GLCJet.TripleChart.localization_face",
+    "GLCJet.TripleChart.Test.denominator_reads_one",
+    "GLCJet.TripleChart.Test.read_chartMixed",
+    "GLCJet.TripleChart.Test.chartMixed_nonzero",
     "GLCJet.LocalChart.map_diagonal",
     "GLCJet.LocalChart.toBaseJets_left",
     "GLCJet.LocalChart.toBaseJets_right",
