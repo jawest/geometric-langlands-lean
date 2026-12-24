@@ -420,6 +420,7 @@ import GLCAmitsurNaturalityCellTest
 import GLCAmitsurNaturalityTripleTest
 import GLCAmitsurBarCyclesTest
 import GLCAmitsurBarScalarTest
+import GLCAmitsurBarSectionTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22869,6 +22870,46 @@ set_option warningAsError true
 #print axioms GLCAmitsurBarScalarTest.slot_separate
 #print axioms GLCAmitsurBarScalarTest.wrong_pair
 #print axioms GLCAmitsurBarScalarTest.distinct
+#print axioms GLCAmitsurBarRetract.diagramOf
+#print axioms GLCAmitsurBarRetract.stationaryFamily
+#print axioms GLCAmitsurBarRetract.fromBase
+#print axioms GLCAmitsurBarRetract.fromBase_mem
+#print axioms GLCAmitsurBarRetract.target
+#print axioms GLCAmitsurBarRetract.send
+#print axioms GLCAmitsurBarRetract.trackEntry
+#print axioms GLCAmitsurBarRetract.track_vertical
+#print axioms GLCAmitsurBarRetract.track_delta
+#print axioms GLCAmitsurBarRetract.send_eq
+#print axioms GLCAmitsurBarRetract.enter
+#print axioms GLCAmitsurBarRetract.ev
+#print axioms GLCAmitsurBarRetract.leave
+#print axioms GLCAmitsurBarRetract.read_map
+#print axioms GLCAmitsurBarRetract.Z
+#print axioms GLCAmitsurBarRetract.vertex
+#print axioms GLCAmitsurBarRetract.atBoundary
+#print axioms GLCAmitsurBarRetract.nulls
+#print axioms GLCAmitsurBarRetract.Base
+#print axioms GLCAmitsurBarRetract.base_eq
+#print axioms GLCAmitsurBarRetract.onVertex
+#print axioms GLCAmitsurBarRetract.kills
+#print axioms GLCAmitsurBarRetract.read
+#print axioms GLCAmitsurBarRetract.read_class
+#print axioms GLCAmitsurBarRetract.sectionCycle
+#print axioms GLCAmitsurBarRetract.sectionHom
+#print axioms GLCAmitsurBarRetract.kills_null
+#print axioms GLCAmitsurBarRetract.sectionQ
+#print axioms GLCAmitsurBarRetract.section_mk
+#print axioms GLCAmitsurBarRetract.read_send
+#print axioms GLCAmitsurBarRetract.retraction
+#print axioms GLCAmitsurBarRetract.faithful
+#print axioms GLCAmitsurBarRetract.strict_iff
+#print axioms GLCAmitsurBarSectionTest.off_section
+#print axioms GLCAmitsurBarSectionTest.Misses
+#print axioms GLCAmitsurBarSectionTest.signed_kernel
+#print axioms GLCAmitsurBarSectionTest.id_not_null
+#print axioms GLCAmitsurBarSectionTest.Detect
+#print axioms GLCAmitsurBarSectionTest.detects
+#print axioms GLCAmitsurBarSectionTest.id_detected
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -38077,6 +38118,22 @@ example : coordinates wrongFamily ∉ compatible R R := wrong_pair
 
 end GLCAmitsurBarScalarSmoke
 
+namespace GLCAmitsurBarRetractSmoke
+open CategoryTheory GLCAmitsurBarRetract GLCAmitsurBarSectionTest
+  GLCAmitsurNaturalityTriple.Test GLCAmitsurBarCyclesTest GLCAmitsurBarScalarTest
+  GLCAmitsurCohomologyRows GLCAmitsurCanonicalTracks.Test GLCAmitsurNaturalityCell.Test
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B] [Module.FaithfullyFlat A B]
+    (X Y : Complex A) (e : B →ₐ[A] A) :
+    Function.LeftInverse (read X Y e) (sectionQ B X Y) := retraction e
+
+example : Detect Cover (𝟙 lines) 0 := id_detected
+
+example : Misses (AlgHom.fst ℚ ℚ ℚ) (family unitFaces) (family flipped)
+    (admissible unitFaces) (admissible flipped) := signed_kernel
+
+end GLCAmitsurBarRetractSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40834,6 +40891,46 @@ expected = {
     "GLCAmitsurBarScalarTest.slot_separate",
     "GLCAmitsurBarScalarTest.wrong_pair",
     "GLCAmitsurBarScalarTest.distinct",
+    "GLCAmitsurBarRetract.diagramOf",
+    "GLCAmitsurBarRetract.stationaryFamily",
+    "GLCAmitsurBarRetract.fromBase",
+    "GLCAmitsurBarRetract.fromBase_mem",
+    "GLCAmitsurBarRetract.target",
+    "GLCAmitsurBarRetract.send",
+    "GLCAmitsurBarRetract.trackEntry",
+    "GLCAmitsurBarRetract.track_vertical",
+    "GLCAmitsurBarRetract.track_delta",
+    "GLCAmitsurBarRetract.send_eq",
+    "GLCAmitsurBarRetract.enter",
+    "GLCAmitsurBarRetract.ev",
+    "GLCAmitsurBarRetract.leave",
+    "GLCAmitsurBarRetract.read_map",
+    "GLCAmitsurBarRetract.Z",
+    "GLCAmitsurBarRetract.vertex",
+    "GLCAmitsurBarRetract.atBoundary",
+    "GLCAmitsurBarRetract.nulls",
+    "GLCAmitsurBarRetract.Base",
+    "GLCAmitsurBarRetract.base_eq",
+    "GLCAmitsurBarRetract.onVertex",
+    "GLCAmitsurBarRetract.kills",
+    "GLCAmitsurBarRetract.read",
+    "GLCAmitsurBarRetract.read_class",
+    "GLCAmitsurBarRetract.sectionCycle",
+    "GLCAmitsurBarRetract.sectionHom",
+    "GLCAmitsurBarRetract.kills_null",
+    "GLCAmitsurBarRetract.sectionQ",
+    "GLCAmitsurBarRetract.section_mk",
+    "GLCAmitsurBarRetract.read_send",
+    "GLCAmitsurBarRetract.retraction",
+    "GLCAmitsurBarRetract.faithful",
+    "GLCAmitsurBarRetract.strict_iff",
+    "GLCAmitsurBarSectionTest.off_section",
+    "GLCAmitsurBarSectionTest.Misses",
+    "GLCAmitsurBarSectionTest.signed_kernel",
+    "GLCAmitsurBarSectionTest.id_not_null",
+    "GLCAmitsurBarSectionTest.Detect",
+    "GLCAmitsurBarSectionTest.detects",
+    "GLCAmitsurBarSectionTest.id_detected",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

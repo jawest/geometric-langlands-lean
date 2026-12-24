@@ -6628,3 +6628,12 @@ faithfully flat cover ℚ → ℚ × ℚ, the two rational classes remain distin
 A pair coordinate that sends a nonzero class to the wrong tensor slot
 fails scalar compatibility. These checks neither identify the subcomplex
 with localized mapping spaces nor prove homotopy-coherent descent.
+
+For a faithfully flat algebra with a chosen algebra retraction, canonical
+base chain maps modulo chain homotopy inject into degree-zero homology of
+the scalar-compatible three-column bar complex. Reading the vertex with
+the retraction is a left inverse to this section. Over ℚ → ℚ × ℚ the
+identity on the test complex is detected, but two distinct signed bar
+classes have the same vertex reading, and their nonzero difference is
+outside the image of the section. This is a comparison for canonical
+diagrams in the truncated bar model, not a localized mapping-space result.
