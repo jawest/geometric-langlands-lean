@@ -408,6 +408,11 @@ import GLCCurvePairwise
 import GLCCurvePairwiseConnection
 import GLCCurvePrincipalAdapter
 import GLCCurveOrdinaryDescentTest
+import GLCCurveExterior
+import GLCCurveExteriorMap
+import GLCCurveIntegrable
+import GLCCurveIntrinsicCurvature
+import GLCCurveIntegrableTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22607,6 +22612,63 @@ set_option warningAsError true
 #print axioms GLCCurveOrdinaryDescentTest.Roundtrip.sign_roundtrip
 #print axioms GLCCurveOrdinaryDescentTest.Roundtrip.sign_moves_generator
 #print axioms GLCCurveOrdinaryDescentTest.Roundtrip.roundtrip
+#print axioms GLCCurveExterior.wedge_coe
+#print axioms GLCCurveExterior.wedge
+#print axioms GLCCurveExterior.wedge_swap
+#print axioms GLCCurveExterior.raw
+#print axioms GLCCurveExterior.raw_single
+#print axioms GLCCurveExterior.raw_smul
+#print axioms GLCCurveExterior.raw_rel
+#print axioms GLCCurveExterior.dOne
+#print axioms GLCCurveExterior.dOne_total
+#print axioms GLCCurveExterior.dOne_D
+#print axioms GLCCurveExterior.dOne_smul
+#print axioms GLCCurveExterior.mapTwo
+#print axioms GLCCurveExterior.mapTwo_wedge
+#print axioms GLCCurveExterior.map_dOne
+#print axioms GLCCurveExterior.pair
+#print axioms GLCCurveExterior.pair_map
+#print axioms GLCCurveExterior.pair_self
+#print axioms GLCCurveExterior.readBack
+#print axioms GLCCurveExterior.readBack_wedge
+#print axioms GLCCurveExterior.readBack_map
+#print axioms GLCCurveExterior.tensor_zero_of_mapTwo
+#print axioms GLCCurveExterior.mapTwo_zero_iff
+#print axioms GLCCurveExterior.detect
+#print axioms GLCCurveFlat.twoForms
+#print axioms GLCCurveFlat.left_restrict
+#print axioms GLCCurveFlat.restrict_curvature
+#print axioms GLCCurveFlat.flat_local
+#print axioms GLCCurveFlat.detect_tensor
+#print axioms GLCCurveFlat.flat_cover
+#print axioms GLCCurveFlat.chartFlat
+#print axioms GLCCurveFlat.globalFlat
+#print axioms GLCCurveFlat.flat_iso
+#print axioms GLCCurveFlat.descend_iff
+#print axioms GLCCurveFlat.restrictEquivalence
+#print axioms GLCCurveFlat.integrable
+#print axioms GLCCurveFlat.left
+#print axioms GLCCurveFlat.left_tmul
+#print axioms GLCCurveFlat.left_smul
+#print axioms GLCCurveFlat.terms
+#print axioms GLCCurveFlat.nextD
+#print axioms GLCCurveFlat.extend_tmul
+#print axioms GLCCurveFlat.extend_smul
+#print axioms GLCCurveFlat.curvature
+#print axioms GLCCurveFlat.Flat
+#print axioms GLCCurveFlat.natural
+#print axioms GLCCurveFlat.flat_of_surjective
+#print axioms GLCCurveIntegrableTest.op
+#print axioms GLCCurveIntegrableTest.rule
+#print axioms GLCCurveIntegrableTest.line
+#print axioms GLCCurveIntegrableTest.at_one
+#print axioms GLCCurveIntegrableTest.exact_flat
+#print axioms GLCCurveIntegrableTest.nonflat
+#print axioms GLCCurveIntegrableTest.opens
+#print axioms GLCCurveIntegrableTest.finite
+#print axioms GLCCurveIntegrableTest.cover
+#print axioms GLCCurveIntegrableTest.rings
+#print axioms GLCCurveIntegrableTest.distinguished
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37727,6 +37789,23 @@ example :
       e.unitIso.inv.app bundle = sign := roundtrip
 end GLCCurveOrdinaryDescentSmoke
 
+namespace GLCCurveIntegrableSmoke
+noncomputable section
+open CategoryTheory GLCCurveFlat GLCCurveDescent KaehlerDifferential
+open GLCCurveIntegrableTest
+set_option warningAsError true
+local notation "B" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : B)
+local notation "y" => (MvPolynomial.X 1 : B)
+example : (chartFlat ℚ rings).FullSubcategory ≌ (globalFlat ℚ B).FullSubcategory :=
+  integrable ℚ rings cover
+example :
+    chartFlat ℚ rings (restrictObj rings (line (D ℚ B x))) ∧
+    ¬ chartFlat ℚ rings (restrictObj rings (line (x • D ℚ B y))) :=
+  distinguished
+end
+end GLCCurveIntegrableSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40234,6 +40313,63 @@ expected = {
     "GLCCurveOrdinaryDescentTest.Roundtrip.sign_roundtrip",
     "GLCCurveOrdinaryDescentTest.Roundtrip.sign_moves_generator",
     "GLCCurveOrdinaryDescentTest.Roundtrip.roundtrip",
+    "GLCCurveExterior.wedge_coe",
+    "GLCCurveExterior.wedge",
+    "GLCCurveExterior.wedge_swap",
+    "GLCCurveExterior.raw",
+    "GLCCurveExterior.raw_single",
+    "GLCCurveExterior.raw_smul",
+    "GLCCurveExterior.raw_rel",
+    "GLCCurveExterior.dOne",
+    "GLCCurveExterior.dOne_total",
+    "GLCCurveExterior.dOne_D",
+    "GLCCurveExterior.dOne_smul",
+    "GLCCurveExterior.mapTwo",
+    "GLCCurveExterior.mapTwo_wedge",
+    "GLCCurveExterior.map_dOne",
+    "GLCCurveExterior.pair",
+    "GLCCurveExterior.pair_map",
+    "GLCCurveExterior.pair_self",
+    "GLCCurveExterior.readBack",
+    "GLCCurveExterior.readBack_wedge",
+    "GLCCurveExterior.readBack_map",
+    "GLCCurveExterior.tensor_zero_of_mapTwo",
+    "GLCCurveExterior.mapTwo_zero_iff",
+    "GLCCurveExterior.detect",
+    "GLCCurveFlat.twoForms",
+    "GLCCurveFlat.left_restrict",
+    "GLCCurveFlat.restrict_curvature",
+    "GLCCurveFlat.flat_local",
+    "GLCCurveFlat.detect_tensor",
+    "GLCCurveFlat.flat_cover",
+    "GLCCurveFlat.chartFlat",
+    "GLCCurveFlat.globalFlat",
+    "GLCCurveFlat.flat_iso",
+    "GLCCurveFlat.descend_iff",
+    "GLCCurveFlat.restrictEquivalence",
+    "GLCCurveFlat.integrable",
+    "GLCCurveFlat.left",
+    "GLCCurveFlat.left_tmul",
+    "GLCCurveFlat.left_smul",
+    "GLCCurveFlat.terms",
+    "GLCCurveFlat.nextD",
+    "GLCCurveFlat.extend_tmul",
+    "GLCCurveFlat.extend_smul",
+    "GLCCurveFlat.curvature",
+    "GLCCurveFlat.Flat",
+    "GLCCurveFlat.natural",
+    "GLCCurveFlat.flat_of_surjective",
+    "GLCCurveIntegrableTest.op",
+    "GLCCurveIntegrableTest.rule",
+    "GLCCurveIntegrableTest.line",
+    "GLCCurveIntegrableTest.at_one",
+    "GLCCurveIntegrableTest.exact_flat",
+    "GLCCurveIntegrableTest.nonflat",
+    "GLCCurveIntegrableTest.opens",
+    "GLCCurveIntegrableTest.finite",
+    "GLCCurveIntegrableTest.cover",
+    "GLCCurveIntegrableTest.rings",
+    "GLCCurveIntegrableTest.distinguished",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

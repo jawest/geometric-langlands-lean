@@ -6565,3 +6565,15 @@ unit and counit checked. The rational test changes frames on D(X) and
 D(1−X) and checks a nonidentity sign map through the actual unit. This
 does not yet restrict the equivalence to integrable connections or treat
 derived families.
+
+### Integrable affine connection descent
+
+`GLCCurveFlat.integrable` identifies global flat finite-projective
+connections and horizontal maps with compatible flat objects and arrows
+on a finite spanning principal cover. Intrinsic curvature is linear,
+is natural for horizontal maps, and commutes with restriction. Its
+vanishing is detected on the cover, so the ordinary descent equivalence
+restricts to the full subcategories of flat objects. On the rational
+polynomial plane the test distinguishes d+dX from d+X dY on the cover
+D(X), D(1−X). This is ordinary affine descent, not a construction of
+derived local systems or a result about general curve families.
