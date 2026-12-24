@@ -6619,3 +6619,12 @@ admit a ternary filler at a given triple. The rational test separates two
 classes with identical lower data and different nonzero pair data.
 This is homology of a truncated bar complex, not a descent theorem or a
 calculation of localized mapping spaces.
+
+For diagrams supplied with Amitsur coefficient actions, the three-column
+bar complex has a scalar-compatible subcomplex. The differential preserves
+compatibility along all simplex operators, and inclusion takes each
+compatible degree-zero class to its underlying bar class. Over the split
+faithfully flat cover ℚ → ℚ × ℚ, the two rational classes remain distinct.
+A pair coordinate that sends a nonzero class to the wrong tensor slot
+fails scalar compatibility. These checks neither identify the subcomplex
+with localized mapping spaces nor prove homotopy-coherent descent.

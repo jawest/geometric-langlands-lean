@@ -419,6 +419,7 @@ import GLCAmitsurNaturalityCell
 import GLCAmitsurNaturalityCellTest
 import GLCAmitsurNaturalityTripleTest
 import GLCAmitsurBarCyclesTest
+import GLCAmitsurBarScalarTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22826,6 +22827,48 @@ set_option warningAsError true
 #print axioms GLCAmitsurBarCyclesTest.pair_nonzero
 #print axioms GLCAmitsurBarCyclesTest.same_lower
 #print axioms GLCAmitsurBarCyclesTest.distinct_classes
+#print axioms GLCAmitsurBarScalar.changeOf
+#print axioms GLCAmitsurBarScalar.change_id
+#print axioms GLCAmitsurBarScalar.change_comp
+#print axioms GLCAmitsurBarScalar.Actions
+#print axioms GLCAmitsurBarScalar.tensorActions
+#print axioms GLCAmitsurBarScalar.along
+#print axioms GLCAmitsurBarScalar.along_iff
+#print axioms GLCAmitsurBarScalar.along_vertical
+#print axioms GLCAmitsurBarScalar.along_pre
+#print axioms GLCAmitsurBarScalar.along_post
+#print axioms GLCAmitsurBarScalar.compatible
+#print axioms GLCAmitsurBarScalar.preserved
+#print axioms GLCAmitsurBarScalar.layer
+#print axioms GLCAmitsurBarScalar.differential
+#print axioms GLCAmitsurBarScalar.scalarBar
+#print axioms GLCAmitsurBarScalar.scalarBar_d
+#print axioms GLCAmitsurBarScalar.inclusion
+#print axioms GLCAmitsurBarScalar.segment
+#print axioms GLCAmitsurBarScalar.cyIso
+#print axioms GLCAmitsurBarScalar.hIso
+#print axioms GLCAmitsurBarScalar.cyIso_i
+#print axioms GLCAmitsurBarScalar.cyIso_π
+#print axioms GLCAmitsurBarScalar.natural
+#print axioms GLCAmitsurBarScalar.segment_eq
+#print axioms GLCAmitsurBarScalar.scalarPack
+#print axioms GLCAmitsurBarScalar.scalarCycle
+#print axioms GLCAmitsurBarScalar.forgetCycle
+#print axioms GLCAmitsurBarScalar.familyEquiv
+#print axioms GLCAmitsurBarScalar.scalarClass
+#print axioms GLCAmitsurBarScalar.forget_class
+#print axioms GLCAmitsurBarScalar.scalar_eq
+#print axioms GLCAmitsurBarScalar.Distinct
+#print axioms GLCAmitsurBarScalar.distinct_of_forget
+#print axioms GLCAmitsurBarScalarTest.cover_flat
+#print axioms GLCAmitsurBarScalarTest.cover_split
+#print axioms GLCAmitsurBarScalarTest.R
+#print axioms GLCAmitsurBarScalarTest.admissible
+#print axioms GLCAmitsurBarScalarTest.wrongChoices
+#print axioms GLCAmitsurBarScalarTest.wrongFamily
+#print axioms GLCAmitsurBarScalarTest.slot_separate
+#print axioms GLCAmitsurBarScalarTest.wrong_pair
+#print axioms GLCAmitsurBarScalarTest.distinct
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -38016,6 +38059,24 @@ example : ((family unitFaces).binary.face (SimplexCategory.δ (n := 0) 0)
 
 end GLCAmitsurBarSmoke
 
+namespace GLCAmitsurBarScalarSmoke
+open CategoryTheory GLCAmitsurBarCycles GLCAmitsurBarCyclesTest
+  GLCAmitsurNaturalityTriple.Test GLCAmitsurBarScalar GLCAmitsurBarScalarTest
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {D E : SimplexCategory ⥤ GLCAmitsurCohomologyRows.Complex A}
+    (U : Actions B D) (V : Actions B E) (x : Family D E)
+    (hx : coordinates x ∈ compatible U V) :
+    HomologicalComplex.homologyMap (inclusion U V) 0 (scalarClass U V x hx) =
+      GLCAmitsurBarClass.classOf x := forget_class U V x hx
+
+example : Distinct R R (family unitFaces) (admissible unitFaces)
+    (family flipped) (admissible flipped) := GLCAmitsurBarScalarTest.distinct
+
+example : coordinates wrongFamily ∉ compatible R R := wrong_pair
+
+end GLCAmitsurBarScalarSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40731,6 +40792,48 @@ expected = {
     "GLCAmitsurBarCyclesTest.pair_nonzero",
     "GLCAmitsurBarCyclesTest.same_lower",
     "GLCAmitsurBarCyclesTest.distinct_classes",
+    "GLCAmitsurBarScalar.changeOf",
+    "GLCAmitsurBarScalar.change_id",
+    "GLCAmitsurBarScalar.change_comp",
+    "GLCAmitsurBarScalar.Actions",
+    "GLCAmitsurBarScalar.tensorActions",
+    "GLCAmitsurBarScalar.along",
+    "GLCAmitsurBarScalar.along_iff",
+    "GLCAmitsurBarScalar.along_vertical",
+    "GLCAmitsurBarScalar.along_pre",
+    "GLCAmitsurBarScalar.along_post",
+    "GLCAmitsurBarScalar.compatible",
+    "GLCAmitsurBarScalar.preserved",
+    "GLCAmitsurBarScalar.layer",
+    "GLCAmitsurBarScalar.differential",
+    "GLCAmitsurBarScalar.scalarBar",
+    "GLCAmitsurBarScalar.scalarBar_d",
+    "GLCAmitsurBarScalar.inclusion",
+    "GLCAmitsurBarScalar.segment",
+    "GLCAmitsurBarScalar.cyIso",
+    "GLCAmitsurBarScalar.hIso",
+    "GLCAmitsurBarScalar.cyIso_i",
+    "GLCAmitsurBarScalar.cyIso_π",
+    "GLCAmitsurBarScalar.natural",
+    "GLCAmitsurBarScalar.segment_eq",
+    "GLCAmitsurBarScalar.scalarPack",
+    "GLCAmitsurBarScalar.scalarCycle",
+    "GLCAmitsurBarScalar.forgetCycle",
+    "GLCAmitsurBarScalar.familyEquiv",
+    "GLCAmitsurBarScalar.scalarClass",
+    "GLCAmitsurBarScalar.forget_class",
+    "GLCAmitsurBarScalar.scalar_eq",
+    "GLCAmitsurBarScalar.Distinct",
+    "GLCAmitsurBarScalar.distinct_of_forget",
+    "GLCAmitsurBarScalarTest.cover_flat",
+    "GLCAmitsurBarScalarTest.cover_split",
+    "GLCAmitsurBarScalarTest.R",
+    "GLCAmitsurBarScalarTest.admissible",
+    "GLCAmitsurBarScalarTest.wrongChoices",
+    "GLCAmitsurBarScalarTest.wrongFamily",
+    "GLCAmitsurBarScalarTest.slot_separate",
+    "GLCAmitsurBarScalarTest.wrong_pair",
+    "GLCAmitsurBarScalarTest.distinct",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
