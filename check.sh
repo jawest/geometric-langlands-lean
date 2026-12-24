@@ -413,6 +413,7 @@ import GLCCurveExteriorMap
 import GLCCurveIntegrable
 import GLCCurveIntrinsicCurvature
 import GLCCurveIntegrableTest
+import GLCCurveFlatTensorTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22682,6 +22683,33 @@ set_option warningAsError true
 #print axioms GLCCurveIntegrableTest.cover
 #print axioms GLCCurveIntegrableTest.rings
 #print axioms GLCCurveIntegrableTest.distinguished
+#print axioms GLCCurveFlatTensor.fst
+#print axioms GLCCurveFlatTensor.snd
+#print axioms GLCCurveFlatTensor.fst_tmul
+#print axioms GLCCurveFlatTensor.snd_tmul
+#print axioms GLCCurveFlatTensor.terms
+#print axioms GLCCurveFlatTensor.op
+#print axioms GLCCurveFlatTensor.op_tmul
+#print axioms GLCCurveFlatTensor.rule
+#print axioms GLCCurveFlatTensor.mixed
+#print axioms GLCCurveFlatTensor.mixed_tmul
+#print axioms GLCCurveFlatTensor.firstD
+#print axioms GLCCurveFlatTensor.secondD
+#print axioms GLCCurveFlatTensor.curvature_tmul
+#print axioms GLCCurveFlatTensor.flat
+#print axioms GLCCurveFlatTensor.product
+#print axioms GLCCurveFlatTensor.Objects
+#print axioms GLCCurveFlatTensor.tensor
+#print axioms GLCCurveFlatTensor.compare
+#print axioms GLCCurveFlatTensor.compare_tmul
+#print axioms GLCCurveFlatTensor.horizontal
+#print axioms GLCCurveFlatTensor.on_cover
+#print axioms GLCCurveFlatTensorTest.L
+#print axioms GLCCurveFlatTensorTest.J
+#print axioms GLCCurveFlatTensorTest.value
+#print axioms GLCCurveFlatTensorTest.mixed
+#print axioms GLCCurveFlatTensorTest.both
+#print axioms GLCCurveFlatTensorTest.charts
 #print axioms GLCAmitsurCanonicalTracks.Component
 #print axioms GLCAmitsurCanonicalTracks.extend
 #print axioms GLCAmitsurCanonicalTracks.componentEquiv
@@ -38186,6 +38214,21 @@ example :
 end
 end GLCCurveIntegrableSmoke
 
+namespace GLCCurveFlatTensorSmoke
+open GLCCurveFlatTensorTest GLCCurveIntegrableTest GLCCurveFlat GLCCurveDescent
+open GLCCurveExterior GLCCurveConnectionGlue KaehlerDifferential
+example : (mvPolynomialBasis ℚ (Fin 2)).repr value 0 = 1 ∧
+    (mvPolynomialBasis ℚ (Fin 2)).repr value 1 = 1 := both
+example (i : opens) :
+    let F := (integrable ℚ rings cover).inverse
+    let a := (F.obj L).obj
+    let b := (F.obj J).obj
+    let t := (F.obj (GLCCurveFlatTensor.tensor L J)).obj
+    Flat (t.op i) (t.rule i) ∧
+      Horizontal (t.op i) (GLCCurveFlatTensor.op (a.rule i) (b.rule i))
+        (GLCCurveFlatTensor.compare (rings i) L.obj J.obj).toLinearMap := charts i
+end GLCCurveFlatTensorSmoke
+
 namespace GLCAmitsurCanonicalTracksSmoke
 open CategoryTheory GLCAmitsurCanonicalTracks GLCAmitsurCanonicalTracks.Test
 
@@ -40926,6 +40969,33 @@ expected = {
     "GLCCurveIntegrableTest.cover",
     "GLCCurveIntegrableTest.rings",
     "GLCCurveIntegrableTest.distinguished",
+    "GLCCurveFlatTensor.fst",
+    "GLCCurveFlatTensor.snd",
+    "GLCCurveFlatTensor.fst_tmul",
+    "GLCCurveFlatTensor.snd_tmul",
+    "GLCCurveFlatTensor.terms",
+    "GLCCurveFlatTensor.op",
+    "GLCCurveFlatTensor.op_tmul",
+    "GLCCurveFlatTensor.rule",
+    "GLCCurveFlatTensor.mixed",
+    "GLCCurveFlatTensor.mixed_tmul",
+    "GLCCurveFlatTensor.firstD",
+    "GLCCurveFlatTensor.secondD",
+    "GLCCurveFlatTensor.curvature_tmul",
+    "GLCCurveFlatTensor.flat",
+    "GLCCurveFlatTensor.product",
+    "GLCCurveFlatTensor.Objects",
+    "GLCCurveFlatTensor.tensor",
+    "GLCCurveFlatTensor.compare",
+    "GLCCurveFlatTensor.compare_tmul",
+    "GLCCurveFlatTensor.horizontal",
+    "GLCCurveFlatTensor.on_cover",
+    "GLCCurveFlatTensorTest.L",
+    "GLCCurveFlatTensorTest.J",
+    "GLCCurveFlatTensorTest.value",
+    "GLCCurveFlatTensorTest.mixed",
+    "GLCCurveFlatTensorTest.both",
+    "GLCCurveFlatTensorTest.charts",
     "GLCAmitsurCanonicalTracks.Component",
     "GLCAmitsurCanonicalTracks.extend",
     "GLCAmitsurCanonicalTracks.componentEquiv",

@@ -6682,3 +6682,11 @@ to being fixed by the vertex section projector. A split rational disk
 test exercises two nonzero coordinates of the odd vertical differential.
 The result does not identify localized mapping spaces, remove the
 splitting hypothesis, or prove unrestricted higher descent.
+
+Tensor products of flat finite-projective affine connections are flat:
+the curvature of the tensor connection is the sum of the two induced
+curvatures. Over each principal chart the tensor/base-change isomorphism
+and its inverse are horizontal. Over ℚ[X,Y] the tensor of the lines with
+forms dX and dY has both coefficients equal to one on the generator,
+and the chartwise comparison applies on D(X) and D(1−X). This is a
+chartwise tensor comparison, not monoidal descent or derived LocSys.
