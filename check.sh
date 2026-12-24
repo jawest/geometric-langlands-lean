@@ -419,6 +419,7 @@ import GLCCurveTensorUnitTest
 import GLCCurveTensorMonoidalTest
 import GLCCurveTensorOverlapTest
 import GLCCurveTensorDescentDatumTest
+import GLCCurveTensorPointwiseTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22803,6 +22804,23 @@ set_option warningAsError true
 #print axioms GLCCurveDescent.tensorTransitions
 #print axioms GLCCurveTensorDescentDatumTest.signed_triple
 #print axioms GLCCurveTensorDescentDatumTest.signed_other_route
+#print axioms GLCCurveDescent.baseForms_natural_linear
+#print axioms GLCCurveDescent.inBase_horizontal_equiv
+#print axioms GLCCurveDescent.twice_horizontal_of_chart
+#print axioms GLCCurveDescent.horizontal_chart_of_restricts
+#print axioms GLCCurveDescent.invariantTensorCompare_horizontal
+#print axioms GLCCurveDescent.tensorTransition_twice_horizontal
+#print axioms GLCCurveDescent.pointwise
+#print axioms GLCCurveDescent.pointwiseComparison
+#print axioms GLCCurveDescent.familyIso
+#print axioms GLCCurveDescent.pointwiseIso
+#print axioms GLCCurveDescent.pointwiseArrow
+#print axioms GLCCurveFlatTensor.flatPointwise
+#print axioms GLCCurveFlatTensor.flatPointwiseArrow
+#print axioms GLCCurveFlatTensor.flatPointwiseIso
+#print axioms GLCCurveTensorPointwiseTest.signed_pointwise
+#print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
+#print axioms GLCCurveFlatTensor.FlatCharts
 #print axioms GLCAmitsurCanonicalTracks.Component
 #print axioms GLCAmitsurCanonicalTracks.extend
 #print axioms GLCAmitsurCanonicalTracks.componentEquiv
@@ -38487,6 +38505,42 @@ example :
 end
 end GLCCurveTensorDescentDatumSmoke
 
+namespace GLCCurveTensorPointwiseSmoke
+noncomputable section
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 150000
+set_option maxRecDepth 7500
+
+open TensorProduct GLCCurveDescent KaehlerDifferential CategoryTheory
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : P)
+local notation "rings" => GLCCurveIntegrableTest.rings
+local notation "hs" => GLCCurveIntegrableTest.cover
+local notation "i" => GLCCurveTensorOverlapTest.i
+local notation "j" => GLCCurveTensorOverlapTest.j
+local notation "L" => GLCCurveIntegrableTest.line (D ℚ P x)
+local notation "N" => GLCCurveIntegrableTest.line (0 : Ω[P⁄ℚ])
+local notation "X" => restrictObj rings L
+local notation "Y" => restrictObj rings N
+local notation "m" => tuple rings L (-1 : P)
+local notation "n" => tuple rings N (1 : P)
+
+/-- Read both signed factors of the comparison on an actual exact and trivial line. -/
+example :
+    (pointwiseComparison rings hs X Y).lin i
+      ((2 : rings i) ⊗ₜ[P] (m ⊗ₜ[P] n)) =
+      ((2 : rings i) ⊗ₜ[P] (-1 : P)) ⊗ₜ[rings i] ((1 : rings i) ⊗ₜ[P] (1 : P)) := GLCCurveTensorPointwiseTest.signed_pointwise
+
+example :
+    ((pointwiseIso rings hs X Y).inv.lin j) (((pointwiseIso rings hs X Y).hom.lin j)
+      ((2 : rings j) ⊗ₜ[P] (m ⊗ₜ[P] n))) = (2 : rings j) ⊗ₜ[P] (m ⊗ₜ[P] n) := GLCCurveTensorPointwiseTest.inverse_on_generator
+
+end
+end GLCCurveTensorPointwiseSmoke
+
+
 
 
 namespace GLCAmitsurCanonicalTracksSmoke
@@ -41344,6 +41398,23 @@ expected = {
     "GLCCurveDescent.tensorTransitions",
     "GLCCurveTensorDescentDatumTest.signed_triple",
     "GLCCurveTensorDescentDatumTest.signed_other_route",
+    "GLCCurveDescent.baseForms_natural_linear",
+    "GLCCurveDescent.inBase_horizontal_equiv",
+    "GLCCurveDescent.twice_horizontal_of_chart",
+    "GLCCurveDescent.horizontal_chart_of_restricts",
+    "GLCCurveDescent.invariantTensorCompare_horizontal",
+    "GLCCurveDescent.tensorTransition_twice_horizontal",
+    "GLCCurveDescent.pointwise",
+    "GLCCurveDescent.pointwiseComparison",
+    "GLCCurveDescent.familyIso",
+    "GLCCurveDescent.pointwiseIso",
+    "GLCCurveDescent.pointwiseArrow",
+    "GLCCurveFlatTensor.flatPointwise",
+    "GLCCurveFlatTensor.flatPointwiseArrow",
+    "GLCCurveFlatTensor.flatPointwiseIso",
+    "GLCCurveTensorPointwiseTest.signed_pointwise",
+    "GLCCurveTensorPointwiseTest.inverse_on_generator",
+    "GLCCurveFlatTensor.FlatCharts",
     "GLCAmitsurCanonicalTracks.Component",
     "GLCAmitsurCanonicalTracks.extend",
     "GLCAmitsurCanonicalTracks.componentEquiv",

@@ -6731,3 +6731,14 @@ triple cocycle hold for the explicit transition. Tests read the three
 coefficients 2, −3 and 5 on both triple routes. This is underlying ordinary
 module descent, not the horizontal connection comparison or a monoidal
 descent equivalence.
+
+[Pointwise tensor of flat connections](GLCCurveTensorPointwise.lean) equips
+the explicit module tensor on the charts with its connection and horizontal
+arrows. Base change of the comparison is horizontal on actual double
+overlaps. The tensor of the realized global flat connections restricts to an
+isomorphic flat chart family, with the original transition maps, not just
+objectwise isomorphisms of charts. Signed tests use an exact and a trivial
+rational line and read the inverse on a tensor generator. This packages
+the comparison on objects and the explicit tensor of arrows; naturality
+of the comparison as a bifunctor and bundled monoidal coherence remain
+separate.
