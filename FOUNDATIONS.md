@@ -6742,3 +6742,15 @@ rational line and read the inverse on a tensor generator. This packages
 the comparison on objects and the explicit tensor of arrows; naturality
 of the comparison as a bifunctor and bundled monoidal coherence remain
 separate.
+
+[Symmetric monoidal flat affine descent](GLCCurveSymmetricDescent.lean)
+uses the natural comparison between restricting the global tensor and
+forming the pointwise tensor on the cover. The chart tensor objects,
+horizontal maps, and swap are the explicit overlap constructions.
+A fully faithful descent functor induces the associator, unitors,
+pentagon and hexagons from the global symmetric monoidal category.
+The equivalence and inverse are braided monoidal. The signed chart
+regression checks the actual flip on the exact and trivial lines.
+This concerns **ordinary** finite-projective flat connections over an
+affine base with a finite spanning principal cover. No statement of
+derived affine descent, stack descent, or derived local systems is implied.

@@ -420,6 +420,7 @@ import GLCCurveTensorMonoidalTest
 import GLCCurveTensorOverlapTest
 import GLCCurveTensorDescentDatumTest
 import GLCCurveTensorPointwiseTest
+import GLCCurveSymmetricDescentTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22821,6 +22822,53 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCInducePointwise.operations
+#print axioms GLCInducePointwise.data
+#print axioms GLCInducePointwise.monoidal
+#print axioms GLCInducePointwise.strongMonoidal
+#print axioms GLCBraidedInverse.inverseBraided
+#print axioms GLCCurveFlatTensor.swapIso
+#print axioms GLCCurveFlatTensor.underlying_swap
+#print axioms GLCCurveFlatTensor.flatBraided
+#print axioms GLCCurveFlatTensor.underlyingBraided
+#print axioms GLCCurveFlatTensor.flatSymmetric
+#print axioms GLCCurveFlatTensor.compare_arrow
+#print axioms GLCCurveFlatTensor.flatPointwiseIso_naturality
+#print axioms GLCCurveFlatTensor.flatPointwiseBifunctor
+#print axioms GLCCurveFlatTensor.transportedBifunctor
+#print axioms GLCCurveFlatTensor.pointwiseBifunctorIso
+#print axioms GLCCurveDescent.pairTensor_comm
+#print axioms GLCCurveDescent.tensorTransition_comm
+#print axioms GLCCurveDescent.pointwiseSwap
+#print axioms GLCCurveDescent.invariantTensorCompare_comm
+#print axioms GLCCurveFlatTensor.flatPointwiseSwap
+#print axioms GLCCurveFlatTensor.flatPointwiseSwap_comparison
+#print axioms GLCCurveFlatTensor.globalTensorCompare
+#print axioms GLCCurveFlatTensor.explicitPointwiseMonoidal
+#print axioms GLCCurveFlatTensor.explicitDescentMonoidal
+#print axioms GLCCurveFlatTensor.explicitRestrictionMonoidal
+#print axioms GLCCurveFlatTensor.explicitEquivalenceMonoidal
+#print axioms GLCCurveFlatTensor.explicit_tensor_obj
+#print axioms GLCCurveFlatTensor.explicit_tensor_map
+#print axioms GLCCurveFlatTensor.explicit_tensor_unit
+#print axioms GLCCurveFlatTensor.PointwiseMonoidalFlatCharts
+#print axioms GLCCurveFlatTensor.pointwiseChartsCategory
+#print axioms GLCCurveFlatTensor.pointwiseEquivalence
+#print axioms GLCCurveFlatTensor.explicit_mu
+#print axioms GLCCurveFlatTensor.explicit_swap
+#print axioms GLCCurveFlatTensor.explicitPointwiseBraided
+#print axioms GLCCurveFlatTensor.explicitDescentBraided
+#print axioms GLCCurveFlatTensor.explicitPointwiseSymmetric
+#print axioms GLCCurveFlatTensor.explicit_braiding
+#print axioms GLCCurveFlatTensor.explicitRestrictionBraided
+#print axioms GLCSymmetricPointwiseTest.L
+#print axioms GLCSymmetricPointwiseTest.N
+#print axioms GLCSymmetricPointwiseTest.descent_monoidal
+#print axioms GLCSymmetricPointwiseTest.inverse_braided
+#print axioms GLCSymmetricPointwiseTest.swap_signed
+#print axioms GLCInducePointwise.tensorAt
+#print axioms GLCInducePointwise.tensorAt_map
+#print axioms GLCCurveFlatTensor.globalBifunctor
 #print axioms GLCAmitsurCanonicalTracks.Component
 #print axioms GLCAmitsurCanonicalTracks.extend
 #print axioms GLCAmitsurCanonicalTracks.componentEquiv
@@ -38540,6 +38588,39 @@ example :
 end
 end GLCCurveTensorPointwiseSmoke
 
+namespace GLCCurveSymmetricDescentSmoke
+open CategoryTheory MonoidalCategory TensorProduct GLCCurveDescent GLCCurveFlat GLCCurveFlatTensor
+
+noncomputable section
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 1900000
+set_option synthInstance.maxHeartbeats 160000
+set_option maxRecDepth 7500
+
+local notation "R" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : R)
+local notation "rings" => GLCCurveIntegrableTest.rings
+local notation "hs" => GLCCurveIntegrableTest.cover
+local notation "i" => GLCCurveTensorOverlapTest.i
+local notation "B" => rings i
+local notation "E" => pointwiseEquivalence (k := ℚ) rings hs
+local notation "L" => GLCSymmetricPointwiseTest.L
+local notation "N" => GLCSymmetricPointwiseTest.N
+
+example : (E).IsMonoidal := inferInstance
+
+example : (E).inverse.Braided := inferInstance
+
+example :
+    Family.lin ((β_ L N).hom) i
+      (((2 : B) ⊗ₜ[R] x) ⊗ₜ[B] ((1 : B) ⊗ₜ[R] (-1 : R))) =
+      ((1 : B) ⊗ₜ[R] (-1 : R)) ⊗ₜ[B] ((2 : B) ⊗ₜ[R] x) :=
+  GLCSymmetricPointwiseTest.swap_signed
+
+end
+end GLCCurveSymmetricDescentSmoke
+
 
 
 
@@ -41415,6 +41496,53 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCInducePointwise.operations",
+    "GLCInducePointwise.data",
+    "GLCInducePointwise.monoidal",
+    "GLCInducePointwise.strongMonoidal",
+    "GLCBraidedInverse.inverseBraided",
+    "GLCCurveFlatTensor.swapIso",
+    "GLCCurveFlatTensor.underlying_swap",
+    "GLCCurveFlatTensor.flatBraided",
+    "GLCCurveFlatTensor.underlyingBraided",
+    "GLCCurveFlatTensor.flatSymmetric",
+    "GLCCurveFlatTensor.compare_arrow",
+    "GLCCurveFlatTensor.flatPointwiseIso_naturality",
+    "GLCCurveFlatTensor.flatPointwiseBifunctor",
+    "GLCCurveFlatTensor.transportedBifunctor",
+    "GLCCurveFlatTensor.pointwiseBifunctorIso",
+    "GLCCurveDescent.pairTensor_comm",
+    "GLCCurveDescent.tensorTransition_comm",
+    "GLCCurveDescent.pointwiseSwap",
+    "GLCCurveDescent.invariantTensorCompare_comm",
+    "GLCCurveFlatTensor.flatPointwiseSwap",
+    "GLCCurveFlatTensor.flatPointwiseSwap_comparison",
+    "GLCCurveFlatTensor.globalTensorCompare",
+    "GLCCurveFlatTensor.explicitPointwiseMonoidal",
+    "GLCCurveFlatTensor.explicitDescentMonoidal",
+    "GLCCurveFlatTensor.explicitRestrictionMonoidal",
+    "GLCCurveFlatTensor.explicitEquivalenceMonoidal",
+    "GLCCurveFlatTensor.explicit_tensor_obj",
+    "GLCCurveFlatTensor.explicit_tensor_map",
+    "GLCCurveFlatTensor.explicit_tensor_unit",
+    "GLCCurveFlatTensor.PointwiseMonoidalFlatCharts",
+    "GLCCurveFlatTensor.pointwiseChartsCategory",
+    "GLCCurveFlatTensor.pointwiseEquivalence",
+    "GLCCurveFlatTensor.explicit_mu",
+    "GLCCurveFlatTensor.explicit_swap",
+    "GLCCurveFlatTensor.explicitPointwiseBraided",
+    "GLCCurveFlatTensor.explicitDescentBraided",
+    "GLCCurveFlatTensor.explicitPointwiseSymmetric",
+    "GLCCurveFlatTensor.explicit_braiding",
+    "GLCCurveFlatTensor.explicitRestrictionBraided",
+    "GLCSymmetricPointwiseTest.L",
+    "GLCSymmetricPointwiseTest.N",
+    "GLCSymmetricPointwiseTest.descent_monoidal",
+    "GLCSymmetricPointwiseTest.inverse_braided",
+    "GLCSymmetricPointwiseTest.swap_signed",
+    "GLCInducePointwise.tensorAt",
+    "GLCInducePointwise.tensorAt_map",
+    "GLCCurveFlatTensor.globalBifunctor",
     "GLCAmitsurCanonicalTracks.Component",
     "GLCAmitsurCanonicalTracks.extend",
     "GLCAmitsurCanonicalTracks.componentEquiv",
