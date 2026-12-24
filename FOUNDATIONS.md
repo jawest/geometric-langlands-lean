@@ -6655,3 +6655,12 @@ degree-minus-one cochain; the signed horizontal parts recover the chosen
 arrow and pair coordinates on generators when the corresponding rows
 are closed. This does not yet identify the image of base classes:
 the compatibility with the vertical differential is separate.
+
+For canonical diagrams of a faithfully flat algebra with an algebra
+retraction, when both base complexes have zero differential, the prism
+correction identifies the image of base maps in the scalar-compatible
+three-column bar homology: a class lies in that image exactly when it has
+a normalized ternary extension, or equivalently is fixed by the vertex
+section projector. The rational control identifies the surviving class
+with the base identity and retains the opposite sign obstruction. No
+claim is made here for nonzero base differentials or full coherent descent.

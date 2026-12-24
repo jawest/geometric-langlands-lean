@@ -423,6 +423,7 @@ import GLCAmitsurBarScalarTest
 import GLCAmitsurBarSectionTest
 import GLCAmitsurBarObstructionTest
 import GLCAmitsurBarPrismLift
+import GLCAmitsurBarPrismTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22991,6 +22992,22 @@ set_option warningAsError true
 #print axioms GLCAmitsurBarPrism.correction
 #print axioms GLCAmitsurBarPrism.one_read
 #print axioms GLCAmitsurBarPrism.two_read
+#print axioms GLCAmitsurBarPrism.stage_d
+#print axioms GLCAmitsurBarPrism.square
+#print axioms GLCAmitsurBarPrism.close_one
+#print axioms GLCAmitsurBarPrism.close_two
+#print axioms GLCAmitsurBarPrism.vert_zero
+#print axioms GLCAmitsurBarPrism.piece
+#print axioms GLCAmitsurBarPrism.recovered
+#print axioms GLCAmitsurBarPrism.recovered_app
+#print axioms GLCAmitsurBarPrism.corrected
+#print axioms GLCAmitsurBarPrism.base_extends
+#print axioms GLCAmitsurBarPrism.image_iff
+#print axioms GLCAmitsurBarPrism.projector
+#print axioms GLCAmitsurBarPrismTest.IdentityClass
+#print axioms GLCAmitsurBarPrismTest.identity_of_extension
+#print axioms GLCAmitsurBarPrismTest.unit_identity
+#print axioms GLCAmitsurBarPrismTest.signed_control
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -38252,6 +38269,23 @@ example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
 
 end GLCAmitsurBarPrismLiftSmoke
 
+namespace GLCAmitsurBarPrismSmoke
+open CategoryTheory GLCAmitsurBarRetract GLCAmitsurBarObstruction
+  GLCAmitsurBarPrism GLCAmitsurBarPrismTest GLCAmitsurCohomologyRows
+  GLCAmitsurNaturalityTriple.Test GLCAmitsurBarCyclesTest GLCAmitsurBarScalarTest
+  GLCAmitsurBarScalar
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B] [Module.FaithfullyFlat A B]
+    (X Y : Complex A) (e : B →ₐ[A] A)
+    (hx : ∀ m n, X.d m n = 0) (hy : ∀ m n, Y.d m n = 0)
+    (z : (target B X Y).homology 0) :
+    Extends (tensorActions B X) (tensorActions B Y) z ↔ z ∈ LinearMap.range (sectionQ B X Y) :=
+  image_iff e hx hy z
+
+example : IdentityClass (family unitFaces) (admissible unitFaces) := signed_control.1
+
+end GLCAmitsurBarPrismSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -41128,6 +41162,22 @@ expected = {
     "GLCAmitsurBarPrism.correction",
     "GLCAmitsurBarPrism.one_read",
     "GLCAmitsurBarPrism.two_read",
+    "GLCAmitsurBarPrism.stage_d",
+    "GLCAmitsurBarPrism.square",
+    "GLCAmitsurBarPrism.close_one",
+    "GLCAmitsurBarPrism.close_two",
+    "GLCAmitsurBarPrism.vert_zero",
+    "GLCAmitsurBarPrism.piece",
+    "GLCAmitsurBarPrism.recovered",
+    "GLCAmitsurBarPrism.recovered_app",
+    "GLCAmitsurBarPrism.corrected",
+    "GLCAmitsurBarPrism.base_extends",
+    "GLCAmitsurBarPrism.image_iff",
+    "GLCAmitsurBarPrism.projector",
+    "GLCAmitsurBarPrismTest.IdentityClass",
+    "GLCAmitsurBarPrismTest.identity_of_extension",
+    "GLCAmitsurBarPrismTest.unit_identity",
+    "GLCAmitsurBarPrismTest.signed_control",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",
