@@ -417,6 +417,7 @@ import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
 import GLCAmitsurNaturalityCellTest
+import GLCAmitsurNaturalityTripleTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22724,6 +22725,50 @@ set_option warningAsError true
 #print axioms GLCAmitsurNaturalityCell.Test.lengths
 #print axioms GLCAmitsurNaturalityCell.Test.lengths_fill
 #print axioms GLCAmitsurNaturalityCell.Test.lengths_nonzero
+#print axioms GLCAmitsurNaturalityTriple.Entries
+#print axioms GLCAmitsurNaturalityTriple.dThree
+#print axioms GLCAmitsurNaturalityTriple.Primitive
+#print axioms GLCAmitsurNaturalityTriple.dThree_closed
+#print axioms GLCAmitsurNaturalityTriple.Binary
+#print axioms GLCAmitsurNaturalityTriple.defect
+#print axioms GLCAmitsurNaturalityTriple.closed
+#print axioms GLCAmitsurNaturalityTriple.loopCell
+#print axioms GLCAmitsurNaturalityTriple.Tetrahedron
+#print axioms GLCAmitsurNaturalityTriple.rebase
+#print axioms GLCAmitsurNaturalityTriple.rebase_defect
+#print axioms GLCAmitsurNaturalityTriple.Change
+#print axioms GLCAmitsurNaturalityTriple.changeDefect
+#print axioms GLCAmitsurNaturalityTriple.transport
+#print axioms GLCAmitsurNaturalityTriple.reverseChange
+#print axioms GLCAmitsurNaturalityTriple.transport_iff
+#print axioms GLCAmitsurNaturalityTriple.Adjustment
+#print axioms GLCAmitsurNaturalityTriple.adjust
+#print axioms GLCAmitsurNaturalityTriple.adjustedChange
+#print axioms GLCAmitsurNaturalityTriple.adjustTetrahedron
+#print axioms GLCAmitsurNaturalityTriple.Test.Coefficient
+#print axioms GLCAmitsurNaturalityTriple.Test.choices
+#print axioms GLCAmitsurNaturalityTriple.Test.face_read
+#print axioms GLCAmitsurNaturalityTriple.Test.alternating
+#print axioms GLCAmitsurNaturalityTriple.Test.defect_read
+#print axioms GLCAmitsurNaturalityTriple.Test.test
+#print axioms GLCAmitsurNaturalityTriple.Test.coboundary
+#print axioms GLCAmitsurNaturalityTriple.Test.coboundary_fills
+#print axioms GLCAmitsurNaturalityTriple.Test.unitFaces
+#print axioms GLCAmitsurNaturalityTriple.Test.flipped
+#print axioms GLCAmitsurNaturalityTriple.Test.short_value
+#print axioms GLCAmitsurNaturalityTriple.Test.nonzero_face
+#print axioms GLCAmitsurNaturalityTriple.Test.fills
+#print axioms GLCAmitsurNaturalityTriple.Test.obstructed
+#print axioms GLCAmitsurNaturalityTriple.Test.no_change
+#print axioms GLCAmitsurNaturalityTriple.Test.disks
+#print axioms GLCAmitsurNaturalityTriple.Test.bump
+#print axioms GLCAmitsurNaturalityTriple.Test.odd_sign
+#print axioms GLCAmitsurNaturalityTriple.Test.constant
+#print axioms GLCAmitsurNaturalityTriple.Test.trivialPaths
+#print axioms GLCAmitsurNaturalityTriple.Test.blank
+#print axioms GLCAmitsurNaturalityTriple.Test.blankFill
+#print axioms GLCAmitsurNaturalityTriple.Test.oneFace
+#print axioms GLCAmitsurNaturalityTriple.Test.actual_transport
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37885,6 +37930,21 @@ example : ¬ ∃ s : Squares D D (fun i => 𝟙 (D.obj i)), OnSteps signs s ∧
 
 end GLCAmitsurNaturalityCellSmoke
 
+namespace GLCAmitsurNaturalityTripleSmoke
+open CategoryTheory Simplicial GLCAmitsurNaturalityTriple GLCAmitsurNaturalityTriple.Test
+open SimplexCategory (δ)
+
+example : Nonempty (Tetrahedron (choices unitFaces)
+    (δ (n := 0) 0) (δ (n := 1) 0) (δ (n := 2) 0)) := fills
+
+example : ¬ Nonempty (Tetrahedron (choices flipped)
+    (δ (n := 0) 0) (δ (n := 1) 0) (δ (n := 2) 0)) := obstructed
+
+example : (adjustTetrahedron blank (δ (n := 0) 0) (δ (n := 1) 0) (δ (n := 2) 0)
+    oneFace blankFill).hom 3 0 = 𝟙 (ModuleCat.of ℚ ℚ) := actual_transport.2.2
+
+end GLCAmitsurNaturalityTripleSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40500,6 +40560,50 @@ expected = {
     "GLCAmitsurNaturalityCell.Test.lengths",
     "GLCAmitsurNaturalityCell.Test.lengths_fill",
     "GLCAmitsurNaturalityCell.Test.lengths_nonzero",
+    "GLCAmitsurNaturalityTriple.Entries",
+    "GLCAmitsurNaturalityTriple.dThree",
+    "GLCAmitsurNaturalityTriple.Primitive",
+    "GLCAmitsurNaturalityTriple.dThree_closed",
+    "GLCAmitsurNaturalityTriple.Binary",
+    "GLCAmitsurNaturalityTriple.defect",
+    "GLCAmitsurNaturalityTriple.closed",
+    "GLCAmitsurNaturalityTriple.loopCell",
+    "GLCAmitsurNaturalityTriple.Tetrahedron",
+    "GLCAmitsurNaturalityTriple.rebase",
+    "GLCAmitsurNaturalityTriple.rebase_defect",
+    "GLCAmitsurNaturalityTriple.Change",
+    "GLCAmitsurNaturalityTriple.changeDefect",
+    "GLCAmitsurNaturalityTriple.transport",
+    "GLCAmitsurNaturalityTriple.reverseChange",
+    "GLCAmitsurNaturalityTriple.transport_iff",
+    "GLCAmitsurNaturalityTriple.Adjustment",
+    "GLCAmitsurNaturalityTriple.adjust",
+    "GLCAmitsurNaturalityTriple.adjustedChange",
+    "GLCAmitsurNaturalityTriple.adjustTetrahedron",
+    "GLCAmitsurNaturalityTriple.Test.Coefficient",
+    "GLCAmitsurNaturalityTriple.Test.choices",
+    "GLCAmitsurNaturalityTriple.Test.face_read",
+    "GLCAmitsurNaturalityTriple.Test.alternating",
+    "GLCAmitsurNaturalityTriple.Test.defect_read",
+    "GLCAmitsurNaturalityTriple.Test.test",
+    "GLCAmitsurNaturalityTriple.Test.coboundary",
+    "GLCAmitsurNaturalityTriple.Test.coboundary_fills",
+    "GLCAmitsurNaturalityTriple.Test.unitFaces",
+    "GLCAmitsurNaturalityTriple.Test.flipped",
+    "GLCAmitsurNaturalityTriple.Test.short_value",
+    "GLCAmitsurNaturalityTriple.Test.nonzero_face",
+    "GLCAmitsurNaturalityTriple.Test.fills",
+    "GLCAmitsurNaturalityTriple.Test.obstructed",
+    "GLCAmitsurNaturalityTriple.Test.no_change",
+    "GLCAmitsurNaturalityTriple.Test.disks",
+    "GLCAmitsurNaturalityTriple.Test.bump",
+    "GLCAmitsurNaturalityTriple.Test.odd_sign",
+    "GLCAmitsurNaturalityTriple.Test.constant",
+    "GLCAmitsurNaturalityTriple.Test.trivialPaths",
+    "GLCAmitsurNaturalityTriple.Test.blank",
+    "GLCAmitsurNaturalityTriple.Test.blankFill",
+    "GLCAmitsurNaturalityTriple.Test.oneFace",
+    "GLCAmitsurNaturalityTriple.Test.actual_transport",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

@@ -6598,3 +6598,13 @@ nonzero tracks assigned to the two paths around a simplicial relation
 give an obstruction: no family extending those choices has every
 binary filler. This compares explicit low-degree data, not localized
 mapping spaces or homotopy-coherent descent.
+
+The ternary Amitsur check compares the two binary reductions of a composable
+triple. Their signed degree −2 difference is closed, and a ternary filler
+is a chosen degree −3 primitive of that difference. A common change on
+shared arrows leaves the defect unchanged; perturbing the binary fillers by
+boundaries transports the ternary witness by an explicit correction. The
+rational tests give both a filling with nonzero faces and an obstruction
+after changing signs on the binary witnesses starting at the vertex; the
+disk test reads both entries of the odd differential. This only controls
+chosen data through triples, not arbitrary higher coherences or localization.
