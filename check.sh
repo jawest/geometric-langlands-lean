@@ -421,6 +421,7 @@ import GLCAmitsurNaturalityTripleTest
 import GLCAmitsurBarCyclesTest
 import GLCAmitsurBarScalarTest
 import GLCAmitsurBarSectionTest
+import GLCAmitsurBarObstructionTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22910,6 +22911,38 @@ set_option warningAsError true
 #print axioms GLCAmitsurBarSectionTest.Detect
 #print axioms GLCAmitsurBarSectionTest.detects
 #print axioms GLCAmitsurBarSectionTest.id_detected
+#print axioms GLCAmitsurBarObstruction.Row
+#print axioms GLCAmitsurBarObstruction.row
+#print axioms GLCAmitsurBarObstruction.thirds
+#print axioms GLCAmitsurBarObstruction.boundaries
+#print axioms GLCAmitsurBarObstruction.Ob
+#print axioms GLCAmitsurBarObstruction.hTwo_along
+#print axioms GLCAmitsurBarObstruction.hTwo_thirds
+#print axioms GLCAmitsurBarObstruction.faceRow
+#print axioms GLCAmitsurBarObstruction.kills_boundaries
+#print axioms GLCAmitsurBarObstruction.obstruction
+#print axioms GLCAmitsurBarObstruction.on_class
+#print axioms GLCAmitsurBarObstruction.zero_iff
+#print axioms GLCAmitsurBarObstruction.unit₀
+#print axioms GLCAmitsurBarObstruction.unit₁
+#print axioms GLCAmitsurBarObstruction.unit₂
+#print axioms GLCAmitsurBarObstruction.Ternary
+#print axioms GLCAmitsurBarObstruction.zeroCell
+#print axioms GLCAmitsurBarObstruction.Pass
+#print axioms GLCAmitsurBarObstruction.simultaneous
+#print axioms GLCAmitsurBarObstruction.representative
+#print axioms GLCAmitsurBarObstruction.Extends
+#print axioms GLCAmitsurBarObstruction.extends_iff
+#print axioms GLCAmitsurBarObstructionTest.detect_difference
+#print axioms GLCAmitsurBarObstructionTest.Blocked
+#print axioms GLCAmitsurBarObstructionTest.blocked_of_detect
+#print axioms GLCAmitsurBarObstructionTest.Survives
+#print axioms GLCAmitsurBarObstructionTest.survives_zero
+#print axioms GLCAmitsurBarObstructionTest.signed_value
+#print axioms GLCAmitsurBarObstructionTest.signed_nonzero
+#print axioms GLCAmitsurBarObstructionTest.signed_blocked
+#print axioms GLCAmitsurBarObstructionTest.comparison
+#print axioms GLCAmitsurBarObstructionTest.unit_survives
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -38134,6 +38167,23 @@ example : Misses (AlgHom.fst ℚ ℚ ℚ) (family unitFaces) (family flipped)
 
 end GLCAmitsurBarRetractSmoke
 
+namespace GLCAmitsurBarObstructionSmoke
+open CategoryTheory GLCAmitsurBarScalar GLCAmitsurBarObstruction GLCAmitsurBarObstructionTest
+  GLCAmitsurNaturalityTriple.Test GLCAmitsurBarCyclesTest GLCAmitsurBarScalarTest
+  GLCAmitsurCohomologyRows
+open SimplexCategory (δ)
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {P Q : SimplexCategory ⥤ Complex A} (U : Actions B P) (V : Actions B Q)
+    (z : (scalarBar U V).homology 0) : Extends U V z ↔ Pass U V z := extends_iff U V z
+
+example : Blocked R R (family unitFaces) (family flipped) (admissible unitFaces)
+    (admissible flipped) (δ (n := 0) 0) (δ (n := 1) 0) (δ (n := 2) 0) := signed_blocked
+
+example : Survives R R (family unitFaces) (admissible unitFaces) := unit_survives
+
+end GLCAmitsurBarObstructionSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40931,6 +40981,38 @@ expected = {
     "GLCAmitsurBarSectionTest.Detect",
     "GLCAmitsurBarSectionTest.detects",
     "GLCAmitsurBarSectionTest.id_detected",
+    "GLCAmitsurBarObstruction.Row",
+    "GLCAmitsurBarObstruction.row",
+    "GLCAmitsurBarObstruction.thirds",
+    "GLCAmitsurBarObstruction.boundaries",
+    "GLCAmitsurBarObstruction.Ob",
+    "GLCAmitsurBarObstruction.hTwo_along",
+    "GLCAmitsurBarObstruction.hTwo_thirds",
+    "GLCAmitsurBarObstruction.faceRow",
+    "GLCAmitsurBarObstruction.kills_boundaries",
+    "GLCAmitsurBarObstruction.obstruction",
+    "GLCAmitsurBarObstruction.on_class",
+    "GLCAmitsurBarObstruction.zero_iff",
+    "GLCAmitsurBarObstruction.unit₀",
+    "GLCAmitsurBarObstruction.unit₁",
+    "GLCAmitsurBarObstruction.unit₂",
+    "GLCAmitsurBarObstruction.Ternary",
+    "GLCAmitsurBarObstruction.zeroCell",
+    "GLCAmitsurBarObstruction.Pass",
+    "GLCAmitsurBarObstruction.simultaneous",
+    "GLCAmitsurBarObstruction.representative",
+    "GLCAmitsurBarObstruction.Extends",
+    "GLCAmitsurBarObstruction.extends_iff",
+    "GLCAmitsurBarObstructionTest.detect_difference",
+    "GLCAmitsurBarObstructionTest.Blocked",
+    "GLCAmitsurBarObstructionTest.blocked_of_detect",
+    "GLCAmitsurBarObstructionTest.Survives",
+    "GLCAmitsurBarObstructionTest.survives_zero",
+    "GLCAmitsurBarObstructionTest.signed_value",
+    "GLCAmitsurBarObstructionTest.signed_nonzero",
+    "GLCAmitsurBarObstructionTest.signed_blocked",
+    "GLCAmitsurBarObstructionTest.comparison",
+    "GLCAmitsurBarObstructionTest.unit_survives",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

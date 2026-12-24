@@ -6637,3 +6637,13 @@ identity on the test complex is detected, but two distinct signed bar
 classes have the same vertex reading, and their nonzero difference is
 outside the image of the section. This is a comparison for canonical
 diagrams in the truncated bar model, not a localized mapping-space result.
+
+The ternary obstruction factors through degree-zero homology of the
+scalar-compatible three-column bar complex. It is computed on each
+composable triple modulo the row boundaries of semilinear degree −3
+entries along the composite. Simultaneous vanishing is equivalent to
+existence of normalized ternary fillers for a representative of the
+class. In the split rational test, the unit-face family survives while a
+signed difference gives a nonzero obstruction. This only addresses the
+first extension past the three-column model, not all higher coherences or
+localization.
