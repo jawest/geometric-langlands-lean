@@ -6773,3 +6773,12 @@ the tensor map id ⊗ f with the jet-model map and characterizes horizontal
 maps by commuting with the actual splittings. For the trivial connection
 on a rational polynomial ring, multiplication by X fails this square:
 the differential of X contributes coefficient 1.
+
+[Order-two affine diagonals](GLCSecondJetsDiagonal.lean) use the
+cube of the two-point multiplication kernel and the cube of the total
+three-point multiplication kernel. The three directed face maps descend
+to these quotients, and the signed long-edge difference is the sum of
+the two short-edge differences. In the rational polynomial test, the
+actual three-point quotient evaluates the mixed product to st ≠ 0
+and the long-edge square to 2st ≠ 0. This identifies a genuine
+second-order term, not a curvature equivalence or stratification.

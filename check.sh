@@ -426,6 +426,7 @@ import GLCFirstJetsDiagonalTest
 import GLCFirstJetsSplittings
 import GLCFirstJetsTest
 import GLCFirstJetsNaturalityTest
+import GLCSecondJetsLongEdgeTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22827,6 +22828,25 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.SecondDiagonal.threeMap_tmul
+#print axioms GLCJet.SecondDiagonal.compatible01
+#print axioms GLCJet.SecondDiagonal.compatible02
+#print axioms GLCJet.SecondDiagonal.compatible12
+#print axioms GLCJet.SecondDiagonal.mapped_cube_le
+#print axioms GLCJet.SecondDiagonal.quotientFace_mk
+#print axioms GLCJet.SecondDiagonal.face01_difference
+#print axioms GLCJet.SecondDiagonal.face02_difference
+#print axioms GLCJet.SecondDiagonal.face12_difference
+#print axioms GLCJet.SecondDiagonal.long_difference
+#print axioms GLCJet.SecondDiagonal.secondToFirst_difference
+#print axioms GLCJet.SecondDiagonal.eval_cube
+#print axioms GLCJet.SecondDiagonal.quotientEvaluation_repr
+#print axioms GLCJet.SecondDiagonal.Test.evalThree_comm
+#print axioms GLCJet.SecondDiagonal.Test.evalQuotient_repr
+#print axioms GLCJet.SecondDiagonal.Test.nil_cube
+#print axioms GLCJet.SecondDiagonal.Test.actual_mixed_nonzero
+#print axioms GLCJet.SecondDiagonal.Test.eval_long_edge_square
+#print axioms GLCJet.SecondDiagonal.Test.long_edge_does_not_factor_to_first_order
 #print axioms GLCJet.Diagonal.principalMap
 #print axioms GLCJet.Diagonal.comparison_natural
 #print axioms GLCJet.Diagonal.actual_horizontal_iff
@@ -38706,6 +38726,17 @@ example :
 
 end GLCFirstJetsNaturalitySmoke
 
+namespace GLCSecondJetsSmoke
+open GLCJet.SecondDiagonal GLCJet.SecondDiagonal.Test
+
+example : tripleQuotient ℚ P (dx * dy) ≠ 0 :=
+  actual_mixed_nonzero
+
+example : tripleQuotient ℚ P (longShift ^ 2) ≠ 0 :=
+  long_edge_does_not_factor_to_first_order
+
+end GLCSecondJetsSmoke
+
 
 
 
@@ -41581,6 +41612,25 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.SecondDiagonal.threeMap_tmul",
+    "GLCJet.SecondDiagonal.compatible01",
+    "GLCJet.SecondDiagonal.compatible02",
+    "GLCJet.SecondDiagonal.compatible12",
+    "GLCJet.SecondDiagonal.mapped_cube_le",
+    "GLCJet.SecondDiagonal.quotientFace_mk",
+    "GLCJet.SecondDiagonal.face01_difference",
+    "GLCJet.SecondDiagonal.face02_difference",
+    "GLCJet.SecondDiagonal.face12_difference",
+    "GLCJet.SecondDiagonal.long_difference",
+    "GLCJet.SecondDiagonal.secondToFirst_difference",
+    "GLCJet.SecondDiagonal.eval_cube",
+    "GLCJet.SecondDiagonal.quotientEvaluation_repr",
+    "GLCJet.SecondDiagonal.Test.evalThree_comm",
+    "GLCJet.SecondDiagonal.Test.evalQuotient_repr",
+    "GLCJet.SecondDiagonal.Test.nil_cube",
+    "GLCJet.SecondDiagonal.Test.actual_mixed_nonzero",
+    "GLCJet.SecondDiagonal.Test.eval_long_edge_square",
+    "GLCJet.SecondDiagonal.Test.long_edge_does_not_factor_to_first_order",
     "GLCJet.Diagonal.principalMap",
     "GLCJet.Diagonal.comparison_natural",
     "GLCJet.Diagonal.actual_horizontal_iff",
