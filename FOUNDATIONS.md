@@ -6760,3 +6760,10 @@ identifies the actual quotient (A ⊗ₖ A)/I² with the split square-zero
 extension A ⋉ Ω[A/k]. The two algebra maps give (a,0) and (a,Da).
 The second action has the off-diagonal differential term, witnessed
 by the coefficient 1 of dX over a rational polynomial ring.
+
+[Actual affine first jets](GLCFirstJetsComparison.lean) identify the
+tensor of the diagonal quotient along its first algebra map with the
+jet module for its second action. The projection is the tensor of
+the diagonal augmentation. [Splittings](GLCFirstJetsSplittings.lean)
+recovers ordinary Leibniz connections from actual linear splittings.
+This is first-order affine algebra, not a stratification or crystal.

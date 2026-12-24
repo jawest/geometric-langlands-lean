@@ -423,6 +423,8 @@ import GLCCurveTensorPointwiseTest
 import GLCCurveSymmetricDescentTest
 import GLCFirstJetsActions
 import GLCFirstJetsDiagonalTest
+import GLCFirstJetsSplittings
+import GLCFirstJetsTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22824,6 +22826,20 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.Diagonal.coordinates
+#print axioms GLCJet.Diagonal.tensorCoordinates
+#print axioms GLCJet.Diagonal.tensorCoordinates_tmul
+#print axioms GLCJet.Diagonal.coordinate_twist
+#print axioms GLCJet.connectionEquivSplittings
+#print axioms GLCJet.kernel_projection
+#print axioms GLCJet.projection_surjective
+#print axioms GLCJet.inclusion_injective
+#print axioms GLCJet.mapJet
+#print axioms GLCJet.splitting_square_iff
+#print axioms GLCJet.Diagonal.jetComparison
+#print axioms GLCJet.Diagonal.comparison_augmentation
+#print axioms GLCJet.Diagonal.connectionEquivActualSplittings
+#print axioms GLCJet.Diagonal.Regression.difference_visible
 #print axioms GLCJet.Diagonal.augmentation_left
 #print axioms GLCJet.Diagonal.augmentation_right
 #print axioms GLCJet.Diagonal.right_sub_left
@@ -38653,6 +38669,24 @@ example : GLCJet.Diagonal.right ℚ P x ≠ GLCJet.Diagonal.left ℚ P x :=
 
 end GLCFirstJetsDiagonalSmoke
 
+namespace GLCFirstJetsSmoke
+open TensorProduct KaehlerDifferential GLCJet GLCJet.Diagonal
+
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : P)
+local notation "u" => GLCJet.Diagonal.Regression.unitJet
+
+example :
+    value ℚ P P (jetComparison ℚ P P (x • u)) = x ∧
+      (mvPolynomialBasis ℚ (Fin 2)).repr
+        (TensorProduct.rid P (Ω[P⁄ℚ]) (form ℚ P P (jetComparison ℚ P P (x • u)))) 0 = 1 :=
+  GLCJet.Diagonal.Regression.difference_visible
+
+example : projection ℚ P P (jetComparison ℚ P P u) = augmentationTensor ℚ P P u :=
+  comparison_augmentation ℚ P P u
+
+end GLCFirstJetsSmoke
+
 
 
 
@@ -41528,6 +41562,20 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.Diagonal.coordinates",
+    "GLCJet.Diagonal.tensorCoordinates",
+    "GLCJet.Diagonal.tensorCoordinates_tmul",
+    "GLCJet.Diagonal.coordinate_twist",
+    "GLCJet.connectionEquivSplittings",
+    "GLCJet.kernel_projection",
+    "GLCJet.projection_surjective",
+    "GLCJet.inclusion_injective",
+    "GLCJet.mapJet",
+    "GLCJet.splitting_square_iff",
+    "GLCJet.Diagonal.jetComparison",
+    "GLCJet.Diagonal.comparison_augmentation",
+    "GLCJet.Diagonal.connectionEquivActualSplittings",
+    "GLCJet.Diagonal.Regression.difference_visible",
     "GLCJet.Diagonal.augmentation_left",
     "GLCJet.Diagonal.augmentation_right",
     "GLCJet.Diagonal.right_sub_left",
