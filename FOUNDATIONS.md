@@ -6754,3 +6754,9 @@ regression checks the actual flip on the exact and trivial lines.
 This concerns **ordinary** finite-projective flat connections over an
 affine base with a finite spanning principal cover. No statement of
 derived affine descent, stack descent, or derived local systems is implied.
+
+[First infinitesimal neighborhood of the diagonal](GLCFirstJetsSplit.lean)
+identifies the actual quotient (A ⊗ₖ A)/I² with the split square-zero
+extension A ⋉ Ω[A/k]. The two algebra maps give (a,0) and (a,Da).
+The second action has the off-diagonal differential term, witnessed
+by the coefficient 1 of dX over a rational polynomial ring.

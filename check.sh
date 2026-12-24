@@ -421,6 +421,8 @@ import GLCCurveTensorOverlapTest
 import GLCCurveTensorDescentDatumTest
 import GLCCurveTensorPointwiseTest
 import GLCCurveSymmetricDescentTest
+import GLCFirstJetsActions
+import GLCFirstJetsDiagonalTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22822,6 +22824,18 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.Diagonal.augmentation_left
+#print axioms GLCJet.Diagonal.augmentation_right
+#print axioms GLCJet.Diagonal.right_sub_left
+#print axioms GLCJet.Diagonal.kernel_augmentation
+#print axioms GLCJet.Diagonal.augmentation_square_zero
+#print axioms GLCJet.Diagonal.splitEquiv
+#print axioms GLCJet.Diagonal.splitEquiv_left
+#print axioms GLCJet.Diagonal.splitEquiv_right
+#print axioms GLCJet.Diagonal.source_action
+#print axioms GLCJet.Diagonal.target_action
+#print axioms GLCJet.Diagonal.Test.coordinate
+#print axioms GLCJet.Diagonal.Test.chart_maps_distinct
 #print axioms GLCInducePointwise.operations
 #print axioms GLCInducePointwise.data
 #print axioms GLCInducePointwise.monoidal
@@ -38621,6 +38635,24 @@ example :
 end
 end GLCCurveSymmetricDescentSmoke
 
+namespace GLCFirstJetsDiagonalSmoke
+open KaehlerDifferential
+open scoped GLCJet.Diagonal
+
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : P)
+
+example :
+    (mvPolynomialBasis ℚ (Fin 2)).repr
+      ((GLCJet.Diagonal.splitEquiv ℚ P).symm
+        (GLCJet.Diagonal.right ℚ P x - GLCJet.Diagonal.left ℚ P x)).snd 0 = 1 :=
+  GLCJet.Diagonal.Test.coordinate
+
+example : GLCJet.Diagonal.right ℚ P x ≠ GLCJet.Diagonal.left ℚ P x :=
+  GLCJet.Diagonal.Test.chart_maps_distinct
+
+end GLCFirstJetsDiagonalSmoke
+
 
 
 
@@ -41496,6 +41528,18 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.Diagonal.augmentation_left",
+    "GLCJet.Diagonal.augmentation_right",
+    "GLCJet.Diagonal.right_sub_left",
+    "GLCJet.Diagonal.kernel_augmentation",
+    "GLCJet.Diagonal.augmentation_square_zero",
+    "GLCJet.Diagonal.splitEquiv",
+    "GLCJet.Diagonal.splitEquiv_left",
+    "GLCJet.Diagonal.splitEquiv_right",
+    "GLCJet.Diagonal.source_action",
+    "GLCJet.Diagonal.target_action",
+    "GLCJet.Diagonal.Test.coordinate",
+    "GLCJet.Diagonal.Test.chart_maps_distinct",
     "GLCInducePointwise.operations",
     "GLCInducePointwise.data",
     "GLCInducePointwise.monoidal",
