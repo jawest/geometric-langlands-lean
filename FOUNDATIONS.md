@@ -6723,3 +6723,11 @@ after identifying the two tensor presentations. Signed tests on D(X)
 and D(1−X) keep the ordered coefficients 2 and −3 visible.
 This does not prove a triple-cocycle equation or compare with restricting
 the global tensor; no monoidal descent structure is claimed.
+
+[Pointwise module tensor descent data](GLCCurveTensorDescentDatum.lean)
+identifies the actual ordered double-overlap transition with restriction
+of the tensor of invariant sections. The two scalar laws, diagonal and
+triple cocycle hold for the explicit transition. Tests read the three
+coefficients 2, −3 and 5 on both triple routes. This is underlying ordinary
+module descent, not the horizontal connection comparison or a monoidal
+descent equivalence.

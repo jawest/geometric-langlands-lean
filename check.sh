@@ -418,6 +418,7 @@ import GLCCurveTensorArrowTest
 import GLCCurveTensorUnitTest
 import GLCCurveTensorMonoidalTest
 import GLCCurveTensorOverlapTest
+import GLCCurveTensorDescentDatumTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22792,6 +22793,16 @@ set_option warningAsError true
 #print axioms GLCCurveTensorOverlapTest.diagonal_signed
 #print axioms GLCCurveTensorOverlapTest.mixed
 #print axioms GLCCurveTensorOverlapTest.conjugated_signed
+#print axioms GLCCurveDescent.tensorTransition_invariant
+#print axioms GLCCurveDescent.invariantTensorCompare
+#print axioms GLCCurveDescent.invariantTensorCompare_tmul
+#print axioms GLCCurveDescent.invariantTensor_square
+#print axioms GLCCurveDescent.tensorTransition_left
+#print axioms GLCCurveDescent.tensorTransition_right
+#print axioms GLCCurveDescent.tensorTransition_triple
+#print axioms GLCCurveDescent.tensorTransitions
+#print axioms GLCCurveTensorDescentDatumTest.signed_triple
+#print axioms GLCCurveTensorDescentDatumTest.signed_other_route
 #print axioms GLCAmitsurCanonicalTracks.Component
 #print axioms GLCAmitsurCanonicalTracks.extend
 #print axioms GLCAmitsurCanonicalTracks.componentEquiv
@@ -38433,6 +38444,51 @@ example (X Y : Charts ℚ rings) (m : X.M j) (n : Y.M j) :
 end
 end GLCCurveTensorOverlapSmoke
 
+namespace GLCCurveTensorDescentDatumSmoke
+noncomputable section
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxHeartbeats 150000
+
+open TensorProduct GLCCurveDescent
+local notation "P" => MvPolynomial (Fin 2) ℚ
+local notation "x" => (MvPolynomial.X 0 : P)
+local notation "rings" => GLCCurveIntegrableTest.rings
+
+local notation "i" => GLCCurveTensorOverlapTest.i
+local notation "j" => GLCCurveTensorOverlapTest.j
+
+variable (X Y : Charts ℚ rings) (l : GLCCurveIntegrableTest.opens)
+  (m : Fixed X) (n : Fixed Y)
+
+local notation "V" => (fun a : GLCCurveIntegrableTest.opens => X.M a ⊗[rings a] Y.M a)
+local notation "T" => (fun a b : GLCCurveIntegrableTest.opens => tensorTransition rings a b X Y)
+
+/-- Checks the ordered scalar positions, not only equality of the two routes. -/
+example :
+    let z := (2 : rings i) ⊗ₜ[P] ((-3 : rings j) ⊗ₜ[P]
+      (((5 : rings l) • m.val l) ⊗ₜ[rings l] n.val l))
+    (T i j).toLinearMap.lTensor (rings l)
+      (TensorProduct.leftComm P (rings i) (rings l) (V j)
+        ((T j l).toLinearMap.lTensor (rings i) z)) =
+      (5 : rings l) ⊗ₜ[P] ((-3 : rings j) ⊗ₜ[P]
+        (((2 : rings i) • m.val i) ⊗ₜ[rings i] n.val i)) := GLCCurveTensorDescentDatumTest.signed_triple X Y l m n
+
+example :
+    let z := (2 : rings i) ⊗ₜ[P] ((-3 : rings j) ⊗ₜ[P]
+      (((5 : rings l) • m.val l) ⊗ₜ[rings l] n.val l))
+    TensorProduct.leftComm P (rings j) (rings l) (V i)
+      ((T i l).toLinearMap.lTensor (rings j)
+        (TensorProduct.leftComm P (rings i) (rings j) (V l) z)) =
+      (5 : rings l) ⊗ₜ[P] ((-3 : rings j) ⊗ₜ[P]
+        (((2 : rings i) • m.val i) ⊗ₜ[rings i] n.val i)) := GLCCurveTensorDescentDatumTest.signed_other_route X Y l m n
+
+end
+end GLCCurveTensorDescentDatumSmoke
+
+
+
 namespace GLCAmitsurCanonicalTracksSmoke
 open CategoryTheory GLCAmitsurCanonicalTracks GLCAmitsurCanonicalTracks.Test
 
@@ -41278,6 +41334,16 @@ expected = {
     "GLCCurveTensorOverlapTest.diagonal_signed",
     "GLCCurveTensorOverlapTest.mixed",
     "GLCCurveTensorOverlapTest.conjugated_signed",
+    "GLCCurveDescent.tensorTransition_invariant",
+    "GLCCurveDescent.invariantTensorCompare",
+    "GLCCurveDescent.invariantTensorCompare_tmul",
+    "GLCCurveDescent.invariantTensor_square",
+    "GLCCurveDescent.tensorTransition_left",
+    "GLCCurveDescent.tensorTransition_right",
+    "GLCCurveDescent.tensorTransition_triple",
+    "GLCCurveDescent.tensorTransitions",
+    "GLCCurveTensorDescentDatumTest.signed_triple",
+    "GLCCurveTensorDescentDatumTest.signed_other_route",
     "GLCAmitsurCanonicalTracks.Component",
     "GLCAmitsurCanonicalTracks.extend",
     "GLCAmitsurCanonicalTracks.componentEquiv",
