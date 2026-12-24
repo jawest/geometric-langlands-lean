@@ -413,6 +413,8 @@ import GLCCurveExteriorMap
 import GLCCurveIntegrable
 import GLCCurveIntrinsicCurvature
 import GLCCurveIntegrableTest
+import GLCAmitsurCanonicalTracks
+import GLCAmitsurCanonicalTracksTest
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.FractionRing
 import GLCSpectralLaurentProfile
@@ -22669,6 +22671,27 @@ set_option warningAsError true
 #print axioms GLCCurveIntegrableTest.cover
 #print axioms GLCCurveIntegrableTest.rings
 #print axioms GLCCurveIntegrableTest.distinguished
+#print axioms GLCAmitsurCanonicalTracks.Component
+#print axioms GLCAmitsurCanonicalTracks.extend
+#print axioms GLCAmitsurCanonicalTracks.componentEquiv
+#print axioms GLCAmitsurCanonicalTracks.read_component
+#print axioms GLCAmitsurCanonicalTracks.Track
+#print axioms GLCAmitsurCanonicalTracks.lift
+#print axioms GLCAmitsurCanonicalTracks.descend
+#print axioms GLCAmitsurCanonicalTracks.trackEquiv
+#print axioms GLCAmitsurCanonicalTracks.trackEquiv_hom
+#print axioms GLCAmitsurCanonicalTracks.trackEquiv_trans
+#print axioms GLCAmitsurCanonicalTracks.all_operators
+#print axioms GLCAmitsurCanonicalTracks.track_naturality
+#print axioms GLCAmitsurCanonicalTracks.Boundary
+#print axioms GLCAmitsurCanonicalTracks.TrackBoundary
+#print axioms GLCAmitsurCanonicalTracks.boundary_iff
+#print axioms GLCAmitsurCanonicalTracks.Test.lines
+#print axioms GLCAmitsurCanonicalTracks.Test.d_zero
+#print axioms GLCAmitsurCanonicalTracks.Test.loop
+#print axioms GLCAmitsurCanonicalTracks.Test.distinguish
+#print axioms GLCAmitsurCanonicalTracks.Test.signed
+#print axioms GLCAmitsurCanonicalTracks.Test.nonzero
 #print axioms GLCSpectral.SplitConormal.surj
 #print axioms GLCSpectral.SplitConormal.injective
 #print axioms GLCSpectral.SplitConormal.surjective
@@ -37806,6 +37829,17 @@ example :
 end
 end GLCCurveIntegrableSmoke
 
+namespace GLCAmitsurCanonicalTracksSmoke
+open CategoryTheory GLCAmitsurCanonicalTracks GLCAmitsurCanonicalTracks.Test
+
+example : ¬ TrackBoundary (B := ℚ × ℚ) (trackEquiv (loop 1)) (trackEquiv (loop (-1))) :=
+  signed
+
+example : (trackEquiv (B := ℚ × ℚ)).symm (trackEquiv (loop 1)) = loop 1 :=
+  Equiv.symm_apply_apply _ _
+
+end GLCAmitsurCanonicalTracksSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40370,6 +40404,27 @@ expected = {
     "GLCCurveIntegrableTest.cover",
     "GLCCurveIntegrableTest.rings",
     "GLCCurveIntegrableTest.distinguished",
+    "GLCAmitsurCanonicalTracks.Component",
+    "GLCAmitsurCanonicalTracks.extend",
+    "GLCAmitsurCanonicalTracks.componentEquiv",
+    "GLCAmitsurCanonicalTracks.read_component",
+    "GLCAmitsurCanonicalTracks.Track",
+    "GLCAmitsurCanonicalTracks.lift",
+    "GLCAmitsurCanonicalTracks.descend",
+    "GLCAmitsurCanonicalTracks.trackEquiv",
+    "GLCAmitsurCanonicalTracks.trackEquiv_hom",
+    "GLCAmitsurCanonicalTracks.trackEquiv_trans",
+    "GLCAmitsurCanonicalTracks.all_operators",
+    "GLCAmitsurCanonicalTracks.track_naturality",
+    "GLCAmitsurCanonicalTracks.Boundary",
+    "GLCAmitsurCanonicalTracks.TrackBoundary",
+    "GLCAmitsurCanonicalTracks.boundary_iff",
+    "GLCAmitsurCanonicalTracks.Test.lines",
+    "GLCAmitsurCanonicalTracks.Test.d_zero",
+    "GLCAmitsurCanonicalTracks.Test.loop",
+    "GLCAmitsurCanonicalTracks.Test.distinguish",
+    "GLCAmitsurCanonicalTracks.Test.signed",
+    "GLCAmitsurCanonicalTracks.Test.nonzero",
     "GLC1.ProjectiveLine.Equalizer.product_equalizer",
     "GLC1.ProjectiveLine.Equalizer.lift_on_open",
     "GLC1.ProjectiveLine.Charts.first_bijective",

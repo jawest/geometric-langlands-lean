@@ -6577,3 +6577,14 @@ restricts to the full subcategories of flat objects. On the rational
 polynomial plane the test distinguishes d+dX from d+X dY on the cover
 D(X), D(1−X). This is ordinary affine descent, not a construction of
 derived local systems or a result about general curve families.
+
+### Strict homotopy tracks for canonical Amitsur diagrams
+
+For a faithfully flat cover, actual chain homotopies between fixed
+base maps are equivalent to strictly compatible families of homotopies
+on the canonical Amitsur diagram. The comparison respects every
+simplex operator and vertical composition, and preserves and reflects
+degree −2 boundaries. The split rational cover distinguishes +1, −1
+and zero tracks with identical endpoints. Naturality is strict here;
+no identification with a localized mapping space or homotopy-coherent
+descent is asserted.
