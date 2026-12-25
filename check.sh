@@ -472,6 +472,9 @@ import GLCJetTaylorActualEndpoint
 import GLCJetTaylorEndpointTest
 import GLCJetTransportEndpointLaw
 import GLCJetTransportEndpointLawTest
+import GLCJetMatrixNilpotent
+import GLCJetTransportMatrix
+import GLCJetTransportMatrixTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22986,6 +22989,19 @@ set_option warningAsError true
 #print axioms GLCJet.OrdinaryTransport.transport_target_semilinear
 #print axioms GLCJet.OrdinaryTransport.Test.signed_target_product
 #print axioms GLCJet.OrdinaryTransport.Test.rank_two_zero_order
+#print axioms GLCJet.OrdinaryTransport.jet_matrix_pow_entries
+#print axioms GLCJet.OrdinaryTransport.jet_matrix_one_add_isUnit
+#print axioms GLCJet.OrdinaryTransport.jetTransportMatrix
+#print axioms GLCJet.OrdinaryTransport.jetTransportPolynomialMatrix
+#print axioms GLCJet.OrdinaryTransport.jetTransportPolynomialMatrix_sub_identity_mem
+#print axioms GLCJet.OrdinaryTransport.jetTransportMatrix_isUnit
+#print axioms GLCJet.OrdinaryTransport.jetTransportEquiv
+#print axioms GLCJet.OrdinaryTransport.jetTransportEquiv_apply
+#print axioms GLCJet.OrdinaryTransport.transport_sum
+#print axioms GLCJet.OrdinaryTransport.jetTransportEquiv_read
+#print axioms GLCJet.OrdinaryTransport.jetTransportMatrix_restrict
+#print axioms GLCJet.OrdinaryTransport.Test.curved_transport_isUnit
+#print axioms GLCJet.OrdinaryTransport.Test.curved_off_diagonal_first
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39377,6 +39393,31 @@ example (a : B) :
 
 end GLCJetModuleEndpointSmoke
 
+namespace GLCJetTransportUnitSmoke
+open GLCJet.OrdinaryTransport
+local notation "x" => (MvPolynomial.X 0 : B)
+local notation "Utest" => GLCJet.FramedCurvature.Test.upper x
+local notation "conn" => GLCJet.FramedCurvature.Framed.connection
+local notation "law" => GLCJet.FramedCurvature.Framed.rule
+
+example (n : ℕ) :
+    (¬ GLCCurveFlat.Flat (conn 0 Utest) (law 0 Utest)) ∧ IsUnit (jetTransportMatrix 0 Utest n) :=
+  GLCJet.OrdinaryTransport.Test.curved_transport_isUnit n
+
+example :
+    GLCJet.PolyCoordinates.truncatedCoordinateEquiv ℚ (Fin 2) 1
+      (jetTransportMatrix 0 Utest 1 0 1) =
+    GLCJet.PolyCoordinates.Taylor.c x * GLCJet.PolyCoordinates.Taylor.z 1 :=
+  GLCJet.OrdinaryTransport.Test.curved_off_diagonal_first
+
+example (v : GLCJet.FramedCurvature.Framed.Vec (Fin 2)) :
+    jetTransportEquiv 0 Utest 2 (fun j =>
+      Ideal.Quotient.mk _ (GLCJet.PolyCoordinates.upper ℚ (Fin 2) (v j))) 1 =
+      transport 0 Utest 2 v 1 :=
+  jetTransportEquiv_read 0 Utest 2 v 1
+
+end GLCJetTransportUnitSmoke
+
 
 
 
@@ -42365,6 +42406,19 @@ expected = {
     "GLCJet.OrdinaryTransport.transport_target_semilinear",
     "GLCJet.OrdinaryTransport.Test.signed_target_product",
     "GLCJet.OrdinaryTransport.Test.rank_two_zero_order",
+    "GLCJet.OrdinaryTransport.jet_matrix_pow_entries",
+    "GLCJet.OrdinaryTransport.jet_matrix_one_add_isUnit",
+    "GLCJet.OrdinaryTransport.jetTransportMatrix",
+    "GLCJet.OrdinaryTransport.jetTransportPolynomialMatrix",
+    "GLCJet.OrdinaryTransport.jetTransportPolynomialMatrix_sub_identity_mem",
+    "GLCJet.OrdinaryTransport.jetTransportMatrix_isUnit",
+    "GLCJet.OrdinaryTransport.jetTransportEquiv",
+    "GLCJet.OrdinaryTransport.jetTransportEquiv_apply",
+    "GLCJet.OrdinaryTransport.transport_sum",
+    "GLCJet.OrdinaryTransport.jetTransportEquiv_read",
+    "GLCJet.OrdinaryTransport.jetTransportMatrix_restrict",
+    "GLCJet.OrdinaryTransport.Test.curved_transport_isUnit",
+    "GLCJet.OrdinaryTransport.Test.curved_off_diagonal_first",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",

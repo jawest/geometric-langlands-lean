@@ -6944,4 +6944,17 @@ gives target semilinearity at every finite order, without flatness.
 At order zero the two scalar endpoints agree. The
 [signed rank-two tests](GLCJetTransportEndpointLawTest.lean) read the
 negative mixed term at order two and the specialization at order zero.
-An inverse and the flat three-point cocycle are not proved here.
+The inverse is supplied by the framed matrix construction below.
+
+
+[Finite-order framed transport is invertible](GLCJetTransportMatrix.lean).
+The columns of its matrix are the transported standard basis vectors.
+After subtracting the identity, the entries lie in the polynomial
+difference ideal; the [matrix ideal-power bound](GLCJetMatrixNilpotent.lean)
+makes this correction nilpotent in every finite jet quotient. The
+resulting linear equivalence reads the actual Taylor series on vectors
+with coefficients at the target endpoint, and the forward matrices
+restrict through the jet tower. This does not require flatness: the
+[curved rank-two control](GLCJetTransportMatrixTest.lean) has a nonzero
+curvature entry and an explicit off-diagonal first-order transport
+entry. The flat three-point cocycle is a separate assertion.
