@@ -526,6 +526,7 @@ import GLCJetNonlinearEndpointFixture
 import GLCJetNonlinearFrameFixture
 import GLCJetHomogeneousIdealTop
 import GLCJetHomogeneousActualEndpoint
+import GLCMixedPairPolynomialCoordinates
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40054,6 +40055,40 @@ example := GLCJet.NonlinearEndpointFixture.reversed_frame_inverse
 
 example := @GLCJet.SecondDiagonal.middle_coefficients_agree_on_top
 
+#print axioms GLCJet.MixedPairCoordinates.P
+#print axioms GLCJet.MixedPairCoordinates.Differ
+#print axioms GLCJet.MixedPairCoordinates.Pair
+#print axioms GLCJet.MixedPairCoordinates.lawLeft
+#print axioms GLCJet.MixedPairCoordinates.lawRight
+#print axioms GLCJet.MixedPairCoordinates.diagonalCoordinate
+#print axioms GLCJet.MixedPairCoordinates.lower
+#print axioms GLCJet.MixedPairCoordinates.upper
+#print axioms GLCJet.MixedPairCoordinates.difference
+#print axioms GLCJet.MixedPairCoordinates.inverseCoordinate
+#print axioms GLCJet.MixedPairCoordinates.diagonalCoordinate_lower
+#print axioms GLCJet.MixedPairCoordinates.diagonalCoordinate_upper
+#print axioms GLCJet.MixedPairCoordinates.diagonalCoordinate_diff
+#print axioms GLCJet.MixedPairCoordinates.inverseCoordinate_C
+#print axioms GLCJet.MixedPairCoordinates.inverseCoordinate_right
+#print axioms GLCJet.MixedPairCoordinates.inverse_diagonal
+#print axioms GLCJet.MixedPairCoordinates.diagonal_inverse
+#print axioms GLCJet.MixedPairCoordinates.coordinateEquiv
+#print axioms GLCJet.MixedPairCoordinates.evaluationZero
+#print axioms GLCJet.MixedPairCoordinates.variablesIdeal
+#print axioms GLCJet.MixedPairCoordinates.ker_evaluationZero
+#print axioms GLCJet.MixedPairCoordinates.evaluation_mixedFold
+#print axioms GLCJet.MixedPairCoordinates.coordinate_ideal
+#print axioms GLCJet.MixedPairCoordinates.mixedTruncatedCoordinateEquiv
+#print axioms GLCJet.MixedPairCoordinates.mixedTruncatedCoordinate_repr
+#print axioms GLCJet.MixedPairCoordinates.mixedTruncatedCoordinate_signed
+#print axioms GLCJet.MixedPairCoordinates.etalePairCoordinateEquiv
+#print axioms GLCJet.MixedPairCoordinates.etalePairCoordinate_signed
+#print axioms GLCJet.MixedPairCoordinates.etalePairCoordinate_restrict
+#print axioms GLCJet.MixedPairCoordinates.etalePairCoordinate_reverse_read
+
+example := @GLCJet.MixedPairCoordinates.etalePairCoordinate_reverse_read
+example := @GLCJet.MixedPairCoordinates.etalePairCoordinate_restrict
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40068,6 +40103,36 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.MixedPairCoordinates.P",
+    "GLCJet.MixedPairCoordinates.Differ",
+    "GLCJet.MixedPairCoordinates.Pair",
+    "GLCJet.MixedPairCoordinates.lawLeft",
+    "GLCJet.MixedPairCoordinates.lawRight",
+    "GLCJet.MixedPairCoordinates.diagonalCoordinate",
+    "GLCJet.MixedPairCoordinates.lower",
+    "GLCJet.MixedPairCoordinates.upper",
+    "GLCJet.MixedPairCoordinates.difference",
+    "GLCJet.MixedPairCoordinates.inverseCoordinate",
+    "GLCJet.MixedPairCoordinates.diagonalCoordinate_lower",
+    "GLCJet.MixedPairCoordinates.diagonalCoordinate_upper",
+    "GLCJet.MixedPairCoordinates.diagonalCoordinate_diff",
+    "GLCJet.MixedPairCoordinates.inverseCoordinate_C",
+    "GLCJet.MixedPairCoordinates.inverseCoordinate_right",
+    "GLCJet.MixedPairCoordinates.inverse_diagonal",
+    "GLCJet.MixedPairCoordinates.diagonal_inverse",
+    "GLCJet.MixedPairCoordinates.coordinateEquiv",
+    "GLCJet.MixedPairCoordinates.evaluationZero",
+    "GLCJet.MixedPairCoordinates.variablesIdeal",
+    "GLCJet.MixedPairCoordinates.ker_evaluationZero",
+    "GLCJet.MixedPairCoordinates.evaluation_mixedFold",
+    "GLCJet.MixedPairCoordinates.coordinate_ideal",
+    "GLCJet.MixedPairCoordinates.mixedTruncatedCoordinateEquiv",
+    "GLCJet.MixedPairCoordinates.mixedTruncatedCoordinate_repr",
+    "GLCJet.MixedPairCoordinates.mixedTruncatedCoordinate_signed",
+    "GLCJet.MixedPairCoordinates.etalePairCoordinateEquiv",
+    "GLCJet.MixedPairCoordinates.etalePairCoordinate_signed",
+    "GLCJet.MixedPairCoordinates.etalePairCoordinate_restrict",
+    "GLCJet.MixedPairCoordinates.etalePairCoordinate_reverse_read",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",

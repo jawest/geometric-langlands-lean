@@ -7064,3 +7064,12 @@ coefficients are read at the middle or initial endpoint. The proof uses
 changing coefficients modulo an ideal changes the degree-n evaluation
 only in its (n+1)-st power. This does not equate the full endpoint maps
 or yet prove uniqueness on formally étale charts.
+
+[Polynomial coordinates on formally étale two-point jets](GLCMixedPairPolynomialCoordinates.lean).
+On the mixed tensor of the chart ring with the polynomial base, signed
+differences give polynomial coordinates over the chart ring. Zero
+difference is diagonal restriction, so the isomorphism respects ideal powers.
+The formally étale comparison gives the actual two-point jet rings in these
+coordinates, naturally under finite truncation. The reversed difference
+reads −1 in the corresponding first-order coordinate. The triple ring and
+comparison of all three face maps are separate.
