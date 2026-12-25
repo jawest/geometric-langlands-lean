@@ -6880,3 +6880,16 @@ common actual long edge, the comparison forces the curvature matrix
 to vanish. The positive flat, derivative-only failure, and ordered
 commutator failure are checked separately. This is not construction
 of a stratification from flatness or a global result.
+
+[First Taylor coordinates](GLCJetFirstTaylorEndpoint.lean) read the
+actual first-jet endpoint through the polynomial partial derivatives.
+On three-point coordinates the [middle-endpoint Taylor remainder](GLCJetMiddleTaylor.lean)
+lies in the square of the difference ideal. In the
+[actual order-two quotient](GLCJetActualQuadraticProduct.lean) this
+ideal is cube-zero: the ordered product of the linear terms must be
+retained, as the [noncommuting test](GLCJetActualQuadraticTest.lean)
+shows. The [polarization identity](GLCJetQuadraticPolarization.lean)
+uses equality of the two signed derivative/commutator coefficients,
+and the [finite matrix inverse](GLCJetQuadraticUnits.lean) has the
+negative linear and positive quadratic signs. These are ingredients
+for order-two transport, not yet a full construction from flatness.

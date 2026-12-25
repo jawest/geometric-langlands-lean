@@ -441,6 +441,14 @@ import GLCFramedCurvatureTest
 import GLCTriplePolynomialFaceMaps
 import GLCTripleRectangleSamples
 import GLCTripleIntrinsicRectangle
+import GLCJetFirstTaylor
+import GLCJetFirstTaylorEndpoint
+import GLCJetMiddleTaylor
+import GLCJetQuadraticMatrixProduct
+import GLCJetActualQuadraticProduct
+import GLCJetActualQuadraticTest
+import GLCJetQuadraticPolarization
+import GLCJetQuadraticUnits
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22842,6 +22850,25 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.PolyCoordinates.Taylor.z_mul_z
+#print axioms GLCJet.PolyCoordinates.Taylor.first_order
+#print axioms GLCJet.PolyCoordinates.Taylor.target_coordinate
+#print axioms GLCJet.PolyCoordinates.Taylor.first_taylor_polynomial
+#print axioms GLCJet.TripleCoordinates.MiddleTaylor.pair_remainder_mem
+#print axioms GLCJet.TripleCoordinates.MiddleTaylor.middle_remainder_mem
+#print axioms GLCJet.PolyCoordinates.Quadratic.order_mul
+#print axioms GLCJet.PolyCoordinates.Quadratic.product_to_order_two
+#print axioms GLCJet.TripleCoordinates.Quadratic.positive_cube
+#print axioms GLCJet.TripleCoordinates.Quadratic.positive_step01
+#print axioms GLCJet.TripleCoordinates.Quadratic.positive_step12
+#print axioms GLCJet.TripleCoordinates.Quadratic.actual_product
+#print axioms GLCJet.TripleCoordinates.Quadratic.mixed_matrix_nonzero
+#print axioms GLCJet.TripleCoordinates.Quadratic.product_retains_mixed
+#print axioms GLCJet.PolyCoordinates.Quadratic.quadratic_split
+#print axioms GLCJet.PolyCoordinates.Quadratic.ordered_linear_product
+#print axioms GLCJet.PolyCoordinates.Quadratic.compare_correction
+#print axioms GLCJet.PolyCoordinates.Quadratic.order_one_cube
+#print axioms GLCJet.PolyCoordinates.Quadratic.onePlusUnit_read
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39121,6 +39148,39 @@ example : (forward ℚ (Fin 2) 0 1).mapMatrix
 
 end GLCTripleIntrinsicRectangleSmoke
 
+namespace GLCJetQuadraticTransportSmoke
+open MvPolynomial GLCJet.PolyCoordinates.Taylor
+open scoped GLCJet.TripleCoordinates
+set_option maxHeartbeats 1800000
+set_option synthInstance.maxHeartbeats 170000
+local notation "x" => (MvPolynomial.X 0 : A)
+local notation "y" => (MvPolynomial.X 1 : A)
+
+example : evaluate (x^2 + MvPolynomial.C 3*x*y) =
+    c (x^2 + MvPolynomial.C 3*x*y) + c (MvPolynomial.C 2*x + MvPolynomial.C 3*y)*z 0 + c (MvPolynomial.C 3*x)*z 1 :=
+  first_taylor_polynomial
+
+example (p : A) :
+    evaluate p = lin p := first_order p
+
+end GLCJetQuadraticTransportSmoke
+
+namespace GLCJetQuadraticNoncommutingSmoke
+open GLCJet.TripleCoordinates.Quadratic
+open GLCJet.PolyCoordinates.Quadratic
+open scoped GLCJet.TripleCoordinates
+set_option maxHeartbeats 1800000
+
+example : (1+L)*(1+M) ≠ 1+L+M := product_retains_mixed
+
+example {R : Type} [CommRing R] (I : Ideal R) (hI : I^3 ≤ ⊥)
+    (M₀ : Matrix (Fin 2) (Fin 2) R) (hM : Order I 1 M₀) :
+    (onePlusUnit I hI M₀ hM).val = 1+M₀ ∧
+      ((onePlusUnit I hI M₀ hM)⁻¹).val = 1-M₀+M₀*M₀ :=
+  onePlusUnit_read I hI M₀ hM
+
+end GLCJetQuadraticNoncommutingSmoke
+
 
 
 
@@ -41996,6 +42056,25 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.PolyCoordinates.Taylor.z_mul_z",
+    "GLCJet.PolyCoordinates.Taylor.first_order",
+    "GLCJet.PolyCoordinates.Taylor.target_coordinate",
+    "GLCJet.PolyCoordinates.Taylor.first_taylor_polynomial",
+    "GLCJet.TripleCoordinates.MiddleTaylor.pair_remainder_mem",
+    "GLCJet.TripleCoordinates.MiddleTaylor.middle_remainder_mem",
+    "GLCJet.PolyCoordinates.Quadratic.order_mul",
+    "GLCJet.PolyCoordinates.Quadratic.product_to_order_two",
+    "GLCJet.TripleCoordinates.Quadratic.positive_cube",
+    "GLCJet.TripleCoordinates.Quadratic.positive_step01",
+    "GLCJet.TripleCoordinates.Quadratic.positive_step12",
+    "GLCJet.TripleCoordinates.Quadratic.actual_product",
+    "GLCJet.TripleCoordinates.Quadratic.mixed_matrix_nonzero",
+    "GLCJet.TripleCoordinates.Quadratic.product_retains_mixed",
+    "GLCJet.PolyCoordinates.Quadratic.quadratic_split",
+    "GLCJet.PolyCoordinates.Quadratic.ordered_linear_product",
+    "GLCJet.PolyCoordinates.Quadratic.compare_correction",
+    "GLCJet.PolyCoordinates.Quadratic.order_one_cube",
+    "GLCJet.PolyCoordinates.Quadratic.onePlusUnit_read",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",
