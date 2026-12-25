@@ -6957,4 +6957,20 @@ with coefficients at the target endpoint, and the forward matrices
 restrict through the jet tower. This does not require flatness: the
 [curved rank-two control](GLCJetTransportMatrixTest.lean) has a nonzero
 curvature entry and an explicit off-diagonal first-order transport
-entry. The flat three-point cocycle is a separate assertion.
+entry. The flat three-point cocycle is proved separately below.
+
+
+[Flat transport satisfies the finite three-point cocycle](GLCJetTransportFlatCocycle.lean)
+in the actual total-order quotient of the framed rational polynomial plane.
+The [signed face maps](GLCJetTransportTripleEdges.lean) make the long step
+the sum of the two short steps. For the second short step, the
+[coefficients are evaluated at the actual middle endpoint](GLCJetTransportMiddleTaylorAll.lean).
+The [short-edge matrix product](GLCJetTransportCocycleConvolution.lean)
+therefore reads composition of the covariant coefficients. Flatness gives
+[the binomial composition rule](GLCJetTransportComposeCoefficients.lean), which
+matches the [finite long-step expansion](GLCJetTaylorStepAddition.lean).
+The common difference ideal kills out-of-range terms. The
+[rank-two flat example](GLCJetTransportFlatCocycleTest.lean) uses two
+nonconstant coefficients. The [wrong-middle-endpoint control](GLCJetTransportMiddleControl.lean)
+detects the lost mixed monomial at order two. These are ordinary framed
+polynomial statements, not descent on arbitrary charts or derived crystals.

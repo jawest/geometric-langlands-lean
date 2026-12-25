@@ -475,6 +475,15 @@ import GLCJetTransportEndpointLawTest
 import GLCJetMatrixNilpotent
 import GLCJetTransportMatrix
 import GLCJetTransportMatrixTest
+import GLCJetTransportComposeCoefficients
+import GLCJetTransportTripleEdges
+import GLCJetTransportMiddleTaylorAll
+import GLCJetTransportMiddleControl
+import GLCJetTaylorStepAddition
+import GLCJetTransportCocycleRead
+import GLCJetTransportCocycleConvolution
+import GLCJetTransportFlatCocycle
+import GLCJetTransportFlatCocycleTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -23002,6 +23011,41 @@ set_option warningAsError true
 #print axioms GLCJet.OrdinaryTransport.jetTransportMatrix_restrict
 #print axioms GLCJet.OrdinaryTransport.Test.curved_transport_isUnit
 #print axioms GLCJet.OrdinaryTransport.Test.curved_off_diagonal_first
+#print axioms GLCJet.OrdinaryTransport.transport_divided_extension_right
+#print axioms GLCJet.OrdinaryTransport.transport_mixed_extension_right
+#print axioms GLCJet.OrdinaryTransport.transport_coefficient_compose_flat
+#print axioms GLCJet.OrdinaryTransport.TripleCoordJet
+#print axioms GLCJet.OrdinaryTransport.tripleEdgeCoord
+#print axioms GLCJet.OrdinaryTransport.tripleEdgeCoord_repr
+#print axioms GLCJet.OrdinaryTransport.tripleSource
+#print axioms GLCJet.OrdinaryTransport.tripleMiddle
+#print axioms GLCJet.OrdinaryTransport.tripleStep
+#print axioms GLCJet.OrdinaryTransport.triple_edge_01_source
+#print axioms GLCJet.OrdinaryTransport.triple_edge_12_source
+#print axioms GLCJet.OrdinaryTransport.triple_edge_02_source
+#print axioms GLCJet.OrdinaryTransport.triple_edge_01_step
+#print axioms GLCJet.OrdinaryTransport.triple_edge_12_step
+#print axioms GLCJet.OrdinaryTransport.triple_edge_02_step
+#print axioms GLCJet.OrdinaryTransport.rectangular_ringHom
+#print axioms GLCJet.OrdinaryTransport.triple_edge_01_target
+#print axioms GLCJet.OrdinaryTransport.triple_middle_scalar_taylor
+#print axioms GLCJet.OrdinaryTransport.triple_transport_12_rect
+#print axioms GLCJet.OrdinaryTransport.triple_middle_generator
+#print axioms GLCJet.OrdinaryTransport.Test.triple_wrong_middle_defect
+#print axioms GLCJet.OrdinaryTransport.Test.triple_wrong_middle_detected
+#print axioms GLCJet.OrdinaryTransport.finiteSeries_step_addition
+#print axioms GLCJet.OrdinaryTransport.rectangular_step_addition
+#print axioms GLCJet.OrdinaryTransport.coordinateTransportRead
+#print axioms GLCJet.OrdinaryTransport.coordinateTransportMatrix
+#print axioms GLCJet.OrdinaryTransport.coordinate_transport_01_read
+#print axioms GLCJet.OrdinaryTransport.coordinate_transport_12_read
+#print axioms GLCJet.OrdinaryTransport.coordinate_transport_02_read
+#print axioms GLCJet.OrdinaryTransport.coordinate_transport_01_linear_read
+#print axioms GLCJet.OrdinaryTransport.triple_steps_kill
+#print axioms GLCJet.OrdinaryTransport.coordinate_transport_short_product
+#print axioms GLCJet.OrdinaryTransport.coordinate_transport_flat_cocycle
+#print axioms GLCJet.OrdinaryTransport.jet_transport_flat_cocycle
+#print axioms GLCJet.OrdinaryTransport.Test.polynomial_flat_transport_second_cocycle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39418,6 +39462,32 @@ example (v : GLCJet.FramedCurvature.Framed.Vec (Fin 2)) :
 
 end GLCJetTransportUnitSmoke
 
+namespace GLCJetFlatTripleCocycleSmoke
+open GLCJet.OrdinaryTransport
+open scoped GLCJet.TripleCoordinates
+local notation "x" => (MvPolynomial.X 0 : B)
+local notation "y" => (MvPolynomial.X 1 : B)
+local notation "Utest" => GLCJet.FramedCurvature.Test.upper x
+local notation "Vtest" => GLCJet.FramedCurvature.Test.upper y
+
+example :
+    ((GLCJet.TripleChart.edgeJet ℚ B 2 0 1).toRingHom.mapMatrix (jetTransportMatrix Utest Vtest 2)) *
+      ((GLCJet.TripleChart.edgeJet ℚ B 2 1 2).toRingHom.mapMatrix (jetTransportMatrix Utest Vtest 2)) =
+    (GLCJet.TripleChart.edgeJet ℚ B 2 0 2).toRingHom.mapMatrix (jetTransportMatrix Utest Vtest 2) :=
+  GLCJet.OrdinaryTransport.Test.polynomial_flat_transport_second_cocycle
+
+example :
+    tripleEdgeCoord 2 1 2 (sourceCoord 2 x * increment 2 1) ≠
+      tripleSource 2 x * tripleStep 2 (Sum.inr 1) :=
+  GLCJet.OrdinaryTransport.Test.triple_wrong_middle_detected
+
+example (a : B) :
+    rectangular 3 (tripleStep 2 (Sum.inl 0)) (tripleStep 2 (Sum.inl 1))
+      (fun i j => tripleSource 2 (scalarCoefficient (i,j) a)) = tripleMiddle 2 a :=
+  triple_middle_scalar_taylor 2 (by decide) a
+
+end GLCJetFlatTripleCocycleSmoke
+
 
 
 
@@ -42419,6 +42489,41 @@ expected = {
     "GLCJet.OrdinaryTransport.jetTransportMatrix_restrict",
     "GLCJet.OrdinaryTransport.Test.curved_transport_isUnit",
     "GLCJet.OrdinaryTransport.Test.curved_off_diagonal_first",
+    "GLCJet.OrdinaryTransport.transport_divided_extension_right",
+    "GLCJet.OrdinaryTransport.transport_mixed_extension_right",
+    "GLCJet.OrdinaryTransport.transport_coefficient_compose_flat",
+    "GLCJet.OrdinaryTransport.TripleCoordJet",
+    "GLCJet.OrdinaryTransport.tripleEdgeCoord",
+    "GLCJet.OrdinaryTransport.tripleEdgeCoord_repr",
+    "GLCJet.OrdinaryTransport.tripleSource",
+    "GLCJet.OrdinaryTransport.tripleMiddle",
+    "GLCJet.OrdinaryTransport.tripleStep",
+    "GLCJet.OrdinaryTransport.triple_edge_01_source",
+    "GLCJet.OrdinaryTransport.triple_edge_12_source",
+    "GLCJet.OrdinaryTransport.triple_edge_02_source",
+    "GLCJet.OrdinaryTransport.triple_edge_01_step",
+    "GLCJet.OrdinaryTransport.triple_edge_12_step",
+    "GLCJet.OrdinaryTransport.triple_edge_02_step",
+    "GLCJet.OrdinaryTransport.rectangular_ringHom",
+    "GLCJet.OrdinaryTransport.triple_edge_01_target",
+    "GLCJet.OrdinaryTransport.triple_middle_scalar_taylor",
+    "GLCJet.OrdinaryTransport.triple_transport_12_rect",
+    "GLCJet.OrdinaryTransport.triple_middle_generator",
+    "GLCJet.OrdinaryTransport.Test.triple_wrong_middle_defect",
+    "GLCJet.OrdinaryTransport.Test.triple_wrong_middle_detected",
+    "GLCJet.OrdinaryTransport.finiteSeries_step_addition",
+    "GLCJet.OrdinaryTransport.rectangular_step_addition",
+    "GLCJet.OrdinaryTransport.coordinateTransportRead",
+    "GLCJet.OrdinaryTransport.coordinateTransportMatrix",
+    "GLCJet.OrdinaryTransport.coordinate_transport_01_read",
+    "GLCJet.OrdinaryTransport.coordinate_transport_12_read",
+    "GLCJet.OrdinaryTransport.coordinate_transport_02_read",
+    "GLCJet.OrdinaryTransport.coordinate_transport_01_linear_read",
+    "GLCJet.OrdinaryTransport.triple_steps_kill",
+    "GLCJet.OrdinaryTransport.coordinate_transport_short_product",
+    "GLCJet.OrdinaryTransport.coordinate_transport_flat_cocycle",
+    "GLCJet.OrdinaryTransport.jet_transport_flat_cocycle",
+    "GLCJet.OrdinaryTransport.Test.polynomial_flat_transport_second_cocycle",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",
