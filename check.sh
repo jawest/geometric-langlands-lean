@@ -529,6 +529,10 @@ import GLCJetHomogeneousActualEndpoint
 import GLCMixedPairPolynomialCoordinates
 import GLCMixedTriplePolynomialCoordinates
 import GLCEtalePolynomialFaces
+import GLCEtaleLeadingFaces
+import GLCEtaleMatrixLeading
+import GLCEtaleMatrixUniqueness
+import GLCEtaleMatrixUniquenessTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40156,6 +40160,53 @@ example :=
     intro B _ _ I _
     exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun f => ⟨Algebra.ofId _ B, Subsingleton.elim _ f⟩⟩
   GLCJet.EtalePolynomialFaces.middle_coefficient_signed_control ℚ PUnit (MvPolynomial PUnit ℚ) PUnit.unit
+#print axioms GLCJet.EtalePolynomialFaces.Step
+#print axioms GLCJet.EtalePolynomialFaces.evaluateShort
+#print axioms GLCJet.EtalePolynomialFaces.evaluateShort_C
+#print axioms GLCJet.EtalePolynomialFaces.evaluateShort_X
+#print axioms GLCJet.EtalePolynomialFaces.actualShort_eval
+#print axioms GLCJet.EtalePolynomialFaces.frozenShort_eval
+#print axioms GLCJet.EtalePolynomialFaces.actualShort_equals_frozen_on_top
+#print axioms GLCJet.EtalePolynomialFaces.actualFirst_eval
+#print axioms GLCJet.EtalePolynomialFaces.actualLong_eval
+#print axioms GLCJet.EtalePolynomialFaces.etale_leading_additive_zero
+#print axioms GLCJet.EtalePolynomialFaces.quadratic_leading_control
+#print axioms GLCJet.EtalePolynomialFaces.triplePolyJet
+#print axioms GLCJet.EtalePolynomialFaces.triplePositive
+#print axioms GLCJet.EtalePolynomialFaces.triplePositive_top
+#print axioms GLCJet.EtalePolynomialFaces.facePolynomial
+#print axioms GLCJet.EtalePolynomialFaces.facePolynomial_preserves_pow
+#print axioms GLCJet.EtalePolynomialFaces.face01_preserves_pow
+#print axioms GLCJet.EtalePolynomialFaces.face12_preserves_pow
+#print axioms GLCJet.EtalePolynomialFaces.etaleMatrixCocycle
+#print axioms GLCJet.EtalePolynomialFaces.etale_matrix_cocycle_next
+#print axioms GLCJet.EtalePolynomialFaces.coordinateTripleRestrict
+#print axioms GLCJet.EtalePolynomialFaces.actualTripleRestrict
+#print axioms GLCJet.EtalePolynomialFaces.triple_coordinate_restrict
+#print axioms GLCJet.EtalePolynomialFaces.actualEdge_restrict
+#print axioms GLCJet.EtalePolynomialFaces.facePolynomial_restrict
+#print axioms GLCJet.EtalePolynomialFaces.etaleMatrixCocycle_restrict
+#print axioms GLCJet.EtalePolynomialFaces.etale_matrix_cocycle_unique
+#print axioms GLCJet.EtalePolynomialFaces.actualPair
+#print axioms GLCJet.EtalePolynomialFaces.actualPairRestrict
+#print axioms GLCJet.EtalePolynomialFaces.actualCocycle
+#print axioms GLCJet.EtalePolynomialFaces.fromPolynomial
+#print axioms GLCJet.EtalePolynomialFaces.polynomial_surjective
+#print axioms GLCJet.EtalePolynomialFaces.fromPolynomial_restrict
+#print axioms GLCJet.EtalePolynomialFaces.coordinateCocycle_of_actual
+#print axioms GLCJet.EtalePolynomialFaces.actual_etale_cocycle_first_jet_unique
+#print axioms GLCJet.EtalePolynomialFaces.Test.R
+#print axioms GLCJet.EtalePolynomialFaces.Test.shearJet
+#print axioms GLCJet.EtalePolynomialFaces.Test.shearJet_at_zero
+#print axioms GLCJet.EtalePolynomialFaces.Test.actual_shear_first_jet_characterizes
+example :=
+  letI : Algebra.FormallyEtale (MvPolynomial PUnit ℚ) (MvPolynomial PUnit ℚ) := by
+    constructor
+    intro B _ _ I _
+    exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun f => ⟨Algebra.ofId _ B, Subsingleton.elim _ f⟩⟩
+  GLCJet.EtalePolynomialFaces.quadratic_leading_control ℚ PUnit (MvPolynomial PUnit ℚ) PUnit.unit
+example := @GLCJet.EtalePolynomialFaces.Test.actual_shear_first_jet_characterizes
+example := @GLCJet.EtalePolynomialFaces.actual_etale_cocycle_first_jet_unique
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40250,6 +40301,45 @@ expected = {
     "GLCJet.EtalePolynomialFaces.middle_coefficient_augmentation",
     "GLCJet.EtalePolynomialFaces.base_generator_on_12",
     "GLCJet.EtalePolynomialFaces.middle_coefficient_signed_control",
+    "GLCJet.EtalePolynomialFaces.Step",
+    "GLCJet.EtalePolynomialFaces.evaluateShort",
+    "GLCJet.EtalePolynomialFaces.evaluateShort_C",
+    "GLCJet.EtalePolynomialFaces.evaluateShort_X",
+    "GLCJet.EtalePolynomialFaces.actualShort_eval",
+    "GLCJet.EtalePolynomialFaces.frozenShort_eval",
+    "GLCJet.EtalePolynomialFaces.actualShort_equals_frozen_on_top",
+    "GLCJet.EtalePolynomialFaces.actualFirst_eval",
+    "GLCJet.EtalePolynomialFaces.actualLong_eval",
+    "GLCJet.EtalePolynomialFaces.etale_leading_additive_zero",
+    "GLCJet.EtalePolynomialFaces.quadratic_leading_control",
+    "GLCJet.EtalePolynomialFaces.triplePolyJet",
+    "GLCJet.EtalePolynomialFaces.triplePositive",
+    "GLCJet.EtalePolynomialFaces.triplePositive_top",
+    "GLCJet.EtalePolynomialFaces.facePolynomial",
+    "GLCJet.EtalePolynomialFaces.facePolynomial_preserves_pow",
+    "GLCJet.EtalePolynomialFaces.face01_preserves_pow",
+    "GLCJet.EtalePolynomialFaces.face12_preserves_pow",
+    "GLCJet.EtalePolynomialFaces.etaleMatrixCocycle",
+    "GLCJet.EtalePolynomialFaces.etale_matrix_cocycle_next",
+    "GLCJet.EtalePolynomialFaces.coordinateTripleRestrict",
+    "GLCJet.EtalePolynomialFaces.actualTripleRestrict",
+    "GLCJet.EtalePolynomialFaces.triple_coordinate_restrict",
+    "GLCJet.EtalePolynomialFaces.actualEdge_restrict",
+    "GLCJet.EtalePolynomialFaces.facePolynomial_restrict",
+    "GLCJet.EtalePolynomialFaces.etaleMatrixCocycle_restrict",
+    "GLCJet.EtalePolynomialFaces.etale_matrix_cocycle_unique",
+    "GLCJet.EtalePolynomialFaces.actualPair",
+    "GLCJet.EtalePolynomialFaces.actualPairRestrict",
+    "GLCJet.EtalePolynomialFaces.actualCocycle",
+    "GLCJet.EtalePolynomialFaces.fromPolynomial",
+    "GLCJet.EtalePolynomialFaces.polynomial_surjective",
+    "GLCJet.EtalePolynomialFaces.fromPolynomial_restrict",
+    "GLCJet.EtalePolynomialFaces.coordinateCocycle_of_actual",
+    "GLCJet.EtalePolynomialFaces.actual_etale_cocycle_first_jet_unique",
+    "GLCJet.EtalePolynomialFaces.Test.R",
+    "GLCJet.EtalePolynomialFaces.Test.shearJet",
+    "GLCJet.EtalePolynomialFaces.Test.shearJet_at_zero",
+    "GLCJet.EtalePolynomialFaces.Test.actual_shear_first_jet_characterizes",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",

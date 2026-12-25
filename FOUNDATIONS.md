@@ -7099,3 +7099,18 @@ but not on all higher jets: on a rational polynomial chart the
 middle generator reads +1 in the first-step direction, versus zero
 if the coefficient is frozen. This does not yet prove formally étale
 cocycle uniqueness or derived interoperability.
+
+### First-jet uniqueness for formally étale matrix cocycles
+
+The `GLCEtaleLeadingFaces` and `GLCEtaleMatrixUniqueness` modules show
+that two already existing normalized matrix cocycles on the actual
+finite tensor-jet quotients of a formally étale polynomial chart over a
+rational coefficient algebra agree if their first jets agree. The actual
+middle endpoint is frozen only in the top homogeneous component: the
+change in coefficients contributes one extra power of the diagonal ideal.
+The ordered matrix product cancels to an additive leading defect, which
+vanishes in degree at least two. Truncation compatibility then gives the
+finite-order induction. A rational quadratic detects the mixed term, and
+a nonzero shear has the resulting first-jet characterization. This is
+an ordinary, framed and conditional uniqueness theorem, not an existence
+theorem, an upstream replay or a derived comparison.
