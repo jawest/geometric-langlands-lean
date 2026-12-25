@@ -7015,3 +7015,13 @@ linear maps on the quotient and jointly detect equality. The
 product of two successive differences on the actual triple tensor
 diagonal through its coordinate isomorphism and reads coefficient −1.
 The coefficient recurrence for arbitrary stratifications is separate.
+
+[Extending derivations across formally étale charts](GLCEtaleDerivationExtension.lean).
+A base derivation with values in the chart ring has a unique extension, via
+the base-change equivalence for Kähler differentials. The extension
+[preserves commutation](GLCEtaleDerivationsCommute.lean), in particular for
+[the two coordinate partials](GLCEtalePartialDerivations.lean).
+A [scalar square-root control](GLCEtaleSquareCoverSign.lean) tests ordered
+second-order exponential transport: the correct midpoint cancels the mixed
+term; freezing the wrong midpoint leaves coefficient 1/4. This control uses
+ordinary dual numbers, not arbitrary chart transport or derived descent.

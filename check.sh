@@ -506,6 +506,10 @@ import GLCEtaleJetBaseChangeEquiv
 import GLCEtaleJetBaseChangeTest
 import GLCJetLowCoefficient
 import GLCJetLowCoefficientTest
+import GLCEtaleDerivationExtension
+import GLCEtaleDerivationsCommute
+import GLCEtalePartialDerivations
+import GLCEtaleSquareCoverSign
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -39880,6 +39884,38 @@ example := GLCJet.EtaleTensor.Test.identityTriple_keeps_mixed
 
 example := GLCJet.CoefficientJet.Test.actual_mixed_read_signed
 
+#print axioms GLCJet.EtaleTensor.extendEtaleDerivation
+#print axioms GLCJet.EtaleTensor.extendEtaleDerivation_apply
+#print axioms GLCJet.EtaleTensor.etaleDerivation_ext
+#print axioms GLCJet.EtaleTensor.extendEtaleDerivation_unique
+#print axioms GLCJet.EtaleTensor.derivationDifference
+#print axioms GLCJet.EtaleTensor.derivationDifference_apply
+#print axioms GLCJet.EtaleTensor.extendBaseDerivation
+#print axioms GLCJet.EtaleTensor.extendBaseDerivation_apply
+#print axioms GLCJet.EtaleTensor.extendBaseDerivations_commute
+#print axioms GLCJet.EtaleTensor.Plane
+#print axioms GLCJet.EtaleTensor.chartPartial
+#print axioms GLCJet.EtaleTensor.chartPartial_base
+#print axioms GLCJet.EtaleTensor.chartPartials_commute
+#print axioms GLCJet.EtaleTensor.Test.Rect
+#print axioms GLCJet.EtaleTensor.Test.firstStep
+#print axioms GLCJet.EtaleTensor.Test.secondStep
+#print axioms GLCJet.EtaleTensor.Test.liftedRoot
+#print axioms GLCJet.EtaleTensor.Test.firstRoot
+#print axioms GLCJet.EtaleTensor.Test.mixedRead
+#print axioms GLCJet.EtaleTensor.Test.liftedRoot_square
+#print axioms GLCJet.EtaleTensor.Test.deltaRoot
+#print axioms GLCJet.EtaleTensor.Test.expLong
+#print axioms GLCJet.EtaleTensor.Test.expectedLong
+#print axioms GLCJet.EtaleTensor.Test.correctSecondShort
+#print axioms GLCJet.EtaleTensor.Test.wrongSecondShort
+#print axioms GLCJet.EtaleTensor.Test.expLong_cancels
+#print axioms GLCJet.EtaleTensor.Test.correct_midpoint_exp_product
+#print axioms GLCJet.EtaleTensor.Test.wrong_midpoint_exp_mixed
+
+example := GLCJet.EtaleTensor.Test.correct_midpoint_exp_product
+example := GLCJet.EtaleTensor.Test.wrong_midpoint_exp_mixed
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39894,6 +39930,34 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.EtaleTensor.extendEtaleDerivation",
+    "GLCJet.EtaleTensor.extendEtaleDerivation_apply",
+    "GLCJet.EtaleTensor.etaleDerivation_ext",
+    "GLCJet.EtaleTensor.extendEtaleDerivation_unique",
+    "GLCJet.EtaleTensor.derivationDifference",
+    "GLCJet.EtaleTensor.derivationDifference_apply",
+    "GLCJet.EtaleTensor.extendBaseDerivation",
+    "GLCJet.EtaleTensor.extendBaseDerivation_apply",
+    "GLCJet.EtaleTensor.extendBaseDerivations_commute",
+    "GLCJet.EtaleTensor.Plane",
+    "GLCJet.EtaleTensor.chartPartial",
+    "GLCJet.EtaleTensor.chartPartial_base",
+    "GLCJet.EtaleTensor.chartPartials_commute",
+    "GLCJet.EtaleTensor.Test.Rect",
+    "GLCJet.EtaleTensor.Test.firstStep",
+    "GLCJet.EtaleTensor.Test.secondStep",
+    "GLCJet.EtaleTensor.Test.liftedRoot",
+    "GLCJet.EtaleTensor.Test.firstRoot",
+    "GLCJet.EtaleTensor.Test.mixedRead",
+    "GLCJet.EtaleTensor.Test.liftedRoot_square",
+    "GLCJet.EtaleTensor.Test.deltaRoot",
+    "GLCJet.EtaleTensor.Test.expLong",
+    "GLCJet.EtaleTensor.Test.expectedLong",
+    "GLCJet.EtaleTensor.Test.correctSecondShort",
+    "GLCJet.EtaleTensor.Test.wrongSecondShort",
+    "GLCJet.EtaleTensor.Test.expLong_cancels",
+    "GLCJet.EtaleTensor.Test.correct_midpoint_exp_product",
+    "GLCJet.EtaleTensor.Test.wrong_midpoint_exp_mixed",
     "GLCJet.CoefficientJet.depthIdeal",
     "GLCJet.CoefficientJet.depthIdeal_mul",
     "GLCJet.CoefficientJet.varsIdeal",
