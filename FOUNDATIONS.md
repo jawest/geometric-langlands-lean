@@ -6916,3 +6916,13 @@ rule back to module coefficients; the [rank-two control](GLCJetCovariantDividedT
 reads `-1` after dividing the raw second iterate by `2!`.
 These are coefficient identities, not yet a transport cocycle on
 actual polynomial jets.
+
+[Finite-order polynomial transport](GLCJetTransportConstruction.lean)
+places the divided covariant series in the actual two-endpoint jet
+quotient on the rational polynomial plane. Its homogeneous layers lie
+in the indicated powers of the difference ideal, so the series
+[restricts through the whole jet tower](GLCJetTransportRestriction.lean).
+The [first-order map](GLCJetTransportFirstOrder.lean) uses the target
+endpoint scalar action; the [signed rank-two test](GLCJetTransportActualTest.lean)
+checks it after restricting from order two. Higher-order endpoint
+semilinearity, invertibility, and the three-point cocycle are separate.

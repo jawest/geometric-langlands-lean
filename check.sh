@@ -460,6 +460,10 @@ import GLCJetDividedLeibniz
 import GLCJetBivariateDivided
 import GLCJetCovariantDivided
 import GLCJetCovariantDividedTest
+import GLCJetTransportConstruction
+import GLCJetTransportRestriction
+import GLCJetTransportFirstOrder
+import GLCJetTransportActualTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22921,6 +22925,28 @@ set_option warningAsError true
 #print axioms GLCJet.DividedPower.covariant
 #print axioms GLCJet.DividedPower.covariant_smul
 #print axioms GLCJet.DividedPower.Test.normalized_reads_negative_one
+#print axioms GLCJet.OrdinaryTransport.B
+#print axioms GLCJet.OrdinaryTransport.Differences
+#print axioms GLCJet.OrdinaryTransport.DI
+#print axioms GLCJet.OrdinaryTransport.Jet
+#print axioms GLCJet.OrdinaryTransport.CoordJet
+#print axioms GLCJet.OrdinaryTransport.coefficient
+#print axioms GLCJet.OrdinaryTransport.term
+#print axioms GLCJet.OrdinaryTransport.layer
+#print axioms GLCJet.OrdinaryTransport.series
+#print axioms GLCJet.OrdinaryTransport.transport
+#print axioms GLCJet.OrdinaryTransport.transport_coordinate
+#print axioms GLCJet.OrdinaryTransport.term_mem_pow
+#print axioms GLCJet.OrdinaryTransport.layer_mem_pow
+#print axioms GLCJet.OrdinaryTransport.series_zero
+#print axioms GLCJet.OrdinaryTransport.series_succ
+#print axioms GLCJet.OrdinaryTransport.transport_zero
+#print axioms GLCJet.OrdinaryTransport.series_mod
+#print axioms GLCJet.OrdinaryTransport.transport_restrict
+#print axioms GLCJet.OrdinaryTransport.transport_first_coordinate
+#print axioms GLCJet.OrdinaryTransport.first_semilinear
+#print axioms GLCJet.OrdinaryTransport.Test.signed_actual_first
+#print axioms GLCJet.OrdinaryTransport.Test.signed_restrict_from_second
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39259,6 +39285,20 @@ example :
 
 end GLCJetDividedPowerSmoke
 
+namespace GLCJetActualTransportSmoke
+local notation "u" => (GLCJet.FramedCurvature.Framed.standard (0 : Fin 2))
+local notation "x" => (MvPolynomial.X 0 : GLCJet.OrdinaryTransport.B)
+local notation "L" => GLCJet.FramedCurvature.IterationTest.U
+
+example :
+    GLCJet.PolyCoordinates.truncatedCoordinateEquiv ℚ (Fin 2) 1
+      (GLCJet.PolyCoordinates.jetRestrict ℚ (Fin 2) (show 1 ≤ 2 by decide)
+        (GLCJet.OrdinaryTransport.transport L 0 2 (x • u) 1)) =
+    GLCJet.PolyCoordinates.Taylor.c (-x) * GLCJet.PolyCoordinates.Taylor.z 0 :=
+  GLCJet.OrdinaryTransport.Test.signed_restrict_from_second
+
+end GLCJetActualTransportSmoke
+
 
 
 
@@ -42194,6 +42234,28 @@ expected = {
     "GLCJet.DividedPower.covariant",
     "GLCJet.DividedPower.covariant_smul",
     "GLCJet.DividedPower.Test.normalized_reads_negative_one",
+    "GLCJet.OrdinaryTransport.B",
+    "GLCJet.OrdinaryTransport.Differences",
+    "GLCJet.OrdinaryTransport.DI",
+    "GLCJet.OrdinaryTransport.Jet",
+    "GLCJet.OrdinaryTransport.CoordJet",
+    "GLCJet.OrdinaryTransport.coefficient",
+    "GLCJet.OrdinaryTransport.term",
+    "GLCJet.OrdinaryTransport.layer",
+    "GLCJet.OrdinaryTransport.series",
+    "GLCJet.OrdinaryTransport.transport",
+    "GLCJet.OrdinaryTransport.transport_coordinate",
+    "GLCJet.OrdinaryTransport.term_mem_pow",
+    "GLCJet.OrdinaryTransport.layer_mem_pow",
+    "GLCJet.OrdinaryTransport.series_zero",
+    "GLCJet.OrdinaryTransport.series_succ",
+    "GLCJet.OrdinaryTransport.transport_zero",
+    "GLCJet.OrdinaryTransport.series_mod",
+    "GLCJet.OrdinaryTransport.transport_restrict",
+    "GLCJet.OrdinaryTransport.transport_first_coordinate",
+    "GLCJet.OrdinaryTransport.first_semilinear",
+    "GLCJet.OrdinaryTransport.Test.signed_actual_first",
+    "GLCJet.OrdinaryTransport.Test.signed_restrict_from_second",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",
