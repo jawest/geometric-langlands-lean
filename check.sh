@@ -464,6 +464,12 @@ import GLCJetTransportConstruction
 import GLCJetTransportRestriction
 import GLCJetTransportFirstOrder
 import GLCJetTransportActualTest
+import GLCJetTransportCoefficientProduct
+import GLCJetFiniteConvolution
+import GLCJetFiniteTaylorHom
+import GLCJetTaylorGenerator
+import GLCJetTaylorActualEndpoint
+import GLCJetTaylorEndpointTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22947,6 +22953,31 @@ set_option warningAsError true
 #print axioms GLCJet.OrdinaryTransport.first_semilinear
 #print axioms GLCJet.OrdinaryTransport.Test.signed_actual_first
 #print axioms GLCJet.OrdinaryTransport.Test.signed_restrict_from_second
+#print axioms GLCJet.OrdinaryTransport.scalarCoefficient
+#print axioms GLCJet.OrdinaryTransport.scalarCoefficient_mul
+#print axioms GLCJet.OrdinaryTransport.covariant_sum
+#print axioms GLCJet.OrdinaryTransport.coefficient_smul
+#print axioms GLCJet.OrdinaryTransport.finiteSeries
+#print axioms GLCJet.OrdinaryTransport.finiteSeries_mul
+#print axioms GLCJet.OrdinaryTransport.rectangular
+#print axioms GLCJet.OrdinaryTransport.rectangular_mul
+#print axioms GLCJet.OrdinaryTransport.divided_zero
+#print axioms GLCJet.OrdinaryTransport.divided_add
+#print axioms GLCJet.OrdinaryTransport.divided_one_succ
+#print axioms GLCJet.OrdinaryTransport.finiteSeries_delta
+#print axioms GLCJet.OrdinaryTransport.finiteTaylor
+#print axioms GLCJet.OrdinaryTransport.divided_generator
+#print axioms GLCJet.OrdinaryTransport.finiteSeries_delta_at
+#print axioms GLCJet.OrdinaryTransport.finiteSeries_add
+#print axioms GLCJet.OrdinaryTransport.finiteTaylor_X0
+#print axioms GLCJet.OrdinaryTransport.finiteTaylor_X1
+#print axioms GLCJet.OrdinaryTransport.sourceCoord
+#print axioms GLCJet.OrdinaryTransport.targetCoord
+#print axioms GLCJet.OrdinaryTransport.increment
+#print axioms GLCJet.OrdinaryTransport.increment_nilpotent
+#print axioms GLCJet.OrdinaryTransport.target_X
+#print axioms GLCJet.OrdinaryTransport.scalar_taylor_is_target
+#print axioms GLCJet.OrdinaryTransport.Test.product_endpoint_order_two
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39299,6 +39330,22 @@ example :
 
 end GLCJetActualTransportSmoke
 
+namespace GLCJetTaylorActualEndpointSmoke
+local notation "x" => (MvPolynomial.X 0 : GLCJet.OrdinaryTransport.B)
+local notation "y" => (MvPolynomial.X 1 : GLCJet.OrdinaryTransport.B)
+local notation "delta" => GLCJet.OrdinaryTransport.increment 2
+local notation "src" => GLCJet.OrdinaryTransport.sourceCoord 2
+
+example :
+    GLCJet.OrdinaryTransport.finiteTaylor 3 (by decide) (delta 0) (delta 1)
+      (GLCJet.OrdinaryTransport.increment_nilpotent 2 0)
+      (GLCJet.OrdinaryTransport.increment_nilpotent 2 1) src
+      (MvPolynomial.pderiv 0) (MvPolynomial.pderiv 1) (x*y) =
+    src x * src y + delta 0 * src y + src x * delta 1 + delta 0 * delta 1 :=
+  GLCJet.OrdinaryTransport.Test.product_endpoint_order_two
+
+end GLCJetTaylorActualEndpointSmoke
+
 
 
 
@@ -42256,6 +42303,31 @@ expected = {
     "GLCJet.OrdinaryTransport.first_semilinear",
     "GLCJet.OrdinaryTransport.Test.signed_actual_first",
     "GLCJet.OrdinaryTransport.Test.signed_restrict_from_second",
+    "GLCJet.OrdinaryTransport.scalarCoefficient",
+    "GLCJet.OrdinaryTransport.scalarCoefficient_mul",
+    "GLCJet.OrdinaryTransport.covariant_sum",
+    "GLCJet.OrdinaryTransport.coefficient_smul",
+    "GLCJet.OrdinaryTransport.finiteSeries",
+    "GLCJet.OrdinaryTransport.finiteSeries_mul",
+    "GLCJet.OrdinaryTransport.rectangular",
+    "GLCJet.OrdinaryTransport.rectangular_mul",
+    "GLCJet.OrdinaryTransport.divided_zero",
+    "GLCJet.OrdinaryTransport.divided_add",
+    "GLCJet.OrdinaryTransport.divided_one_succ",
+    "GLCJet.OrdinaryTransport.finiteSeries_delta",
+    "GLCJet.OrdinaryTransport.finiteTaylor",
+    "GLCJet.OrdinaryTransport.divided_generator",
+    "GLCJet.OrdinaryTransport.finiteSeries_delta_at",
+    "GLCJet.OrdinaryTransport.finiteSeries_add",
+    "GLCJet.OrdinaryTransport.finiteTaylor_X0",
+    "GLCJet.OrdinaryTransport.finiteTaylor_X1",
+    "GLCJet.OrdinaryTransport.sourceCoord",
+    "GLCJet.OrdinaryTransport.targetCoord",
+    "GLCJet.OrdinaryTransport.increment",
+    "GLCJet.OrdinaryTransport.increment_nilpotent",
+    "GLCJet.OrdinaryTransport.target_X",
+    "GLCJet.OrdinaryTransport.scalar_taylor_is_target",
+    "GLCJet.OrdinaryTransport.Test.product_endpoint_order_two",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",

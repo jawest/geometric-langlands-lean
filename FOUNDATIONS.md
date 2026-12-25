@@ -6926,3 +6926,13 @@ The [first-order map](GLCJetTransportFirstOrder.lean) uses the target
 endpoint scalar action; the [signed rank-two test](GLCJetTransportActualTest.lean)
 checks it after restricting from order two. Higher-order endpoint
 semilinearity, invertibility, and the three-point cocycle are separate.
+
+[Ordered covariant coefficient convolution](GLCJetTransportCoefficientProduct.lean)
+uses no flatness assumption. [Finite nilpotent convolution](GLCJetFiniteConvolution.lean)
+gives a [ring map for ordered Taylor evaluation](GLCJetFiniteTaylorHom.lean)
+without requiring the two derivations to commute. Checking the two
+[polynomial generators](GLCJetTaylorGenerator.lean) identifies this
+[scalar map with the actual target endpoint](GLCJetTaylorActualEndpoint.lean)
+at every positive order. The [order-two product test](GLCJetTaylorEndpointTest.lean)
+retains the mixed increment. Module-level semilinearity on actual jets
+at all orders, invertibility and the three-point cocycle remain separate.
