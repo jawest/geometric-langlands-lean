@@ -484,6 +484,11 @@ import GLCJetTransportCocycleRead
 import GLCJetTransportCocycleConvolution
 import GLCJetTransportFlatCocycle
 import GLCJetTransportFlatCocycleTest
+import GLCEtaleFiniteAugmentation
+import GLCFormallyEtaleQuotientPowers
+import GLCFormallyEtalePowerTower
+import GLCFormallyEtaleSplitSheetTest
+import GLCEtaleRamificationControl
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -23046,6 +23051,46 @@ set_option warningAsError true
 #print axioms GLCJet.OrdinaryTransport.coordinate_transport_flat_cocycle
 #print axioms GLCJet.OrdinaryTransport.jet_transport_flat_cocycle
 #print axioms GLCJet.OrdinaryTransport.Test.polynomial_flat_transport_second_cocycle
+#print axioms GLCJet.EtaleAugmentation.quotientReduction
+#print axioms GLCJet.EtaleAugmentation.quotientReduction_mk
+#print axioms GLCJet.EtaleAugmentation.quotientReduction_surj
+#print axioms GLCJet.EtaleAugmentation.quotientReduction_ker
+#print axioms GLCJet.EtaleAugmentation.quotientReduction_ker_pow
+#print axioms GLCJet.EtaleAugmentation.unique_of_surjective_nilpotent
+#print axioms GLCJet.EtaleAugmentation.baseIdeal
+#print axioms GLCJet.EtaleAugmentation.zeroForward
+#print axioms GLCJet.EtaleAugmentation.zeroForward_mk
+#print axioms GLCJet.EtaleAugmentation.zeroEquiv
+#print axioms GLCJet.EtaleAugmentation.zeroBackward
+#print axioms GLCJet.EtaleAugmentation.zeroForward_zeroBackward
+#print axioms GLCJet.EtaleAugmentation.finiteForward
+#print axioms GLCJet.EtaleAugmentation.finiteForward_mk
+#print axioms GLCJet.EtaleAugmentation.finiteForward_reduce
+#print axioms GLCJet.EtaleAugmentation.finiteBackwardLift
+#print axioms GLCJet.EtaleAugmentation.finiteBackward_reduce
+#print axioms GLCJet.EtaleAugmentation.finiteBackward_kills_power
+#print axioms GLCJet.EtaleAugmentation.finiteBackward
+#print axioms GLCJet.EtaleAugmentation.finite_backward_forward
+#print axioms GLCJet.EtaleAugmentation.finite_forward_backward
+#print axioms GLCJet.EtaleAugmentation.formallyEtaleFiniteAugmentationEquiv
+#print axioms GLCJet.EtaleAugmentation.quotientPowerTransition
+#print axioms GLCJet.EtaleAugmentation.finiteForward_power_natural
+#print axioms GLCJet.EtaleAugmentation.finiteBackward_power_natural
+#print axioms GLCJet.EtaleAugmentation.Test.A
+#print axioms GLCJet.EtaleAugmentation.Test.S
+#print axioms GLCJet.EtaleAugmentation.Test.firstSheet
+#print axioms GLCJet.EtaleAugmentation.Test.residue
+#print axioms GLCJet.EtaleAugmentation.Test.D
+#print axioms GLCJet.EtaleAugmentation.Test.J
+#print axioms GLCJet.EtaleAugmentation.Test.eps
+#print axioms GLCJet.EtaleAugmentation.Test.J_power_eval
+#print axioms GLCJet.EtaleAugmentation.Test.D_square
+#print axioms GLCJet.EtaleAugmentation.Test.split_aug_surj
+#print axioms GLCJet.EtaleAugmentation.Test.split_etale_keeps_nilpotent
+#print axioms GLCJet.EtaleAugmentation.Test.secondSheet
+#print axioms GLCJet.EtaleAugmentation.Test.split_etale_other_sheet_removed
+#print axioms GLCJet.EtaleAugmentation.Test.DualQ
+#print axioms GLCJet.EtaleAugmentation.Test.ramified_square_no_lift
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39488,6 +39533,23 @@ example (a : B) :
 
 end GLCJetFlatTripleCocycleSmoke
 
+namespace GLCFiniteEtaleAugmentationSmoke
+local notation "Jtest" => GLCJet.EtaleAugmentation.Test.J
+
+example : Ideal.Quotient.mk (Jtest^2)
+    (fun _ : Fin 2 => GLCJet.EtaleAugmentation.Test.eps) ≠ 0 :=
+  GLCJet.EtaleAugmentation.Test.split_etale_keeps_nilpotent
+
+example (n : ℕ) : Ideal.Quotient.mk (Jtest^(n+1))
+    GLCJet.EtaleAugmentation.Test.secondSheet = 0 :=
+  GLCJet.EtaleAugmentation.Test.split_etale_other_sheet_removed n
+
+example : ¬ ∃ u : GLCJet.EtaleAugmentation.Test.DualQ, u.fst = 0 ∧
+    u^2 = (⟨0,1⟩ : GLCJet.EtaleAugmentation.Test.DualQ) :=
+  GLCJet.EtaleAugmentation.Test.ramified_square_no_lift
+
+end GLCFiniteEtaleAugmentationSmoke
+
 
 
 
@@ -42524,6 +42586,46 @@ expected = {
     "GLCJet.OrdinaryTransport.coordinate_transport_flat_cocycle",
     "GLCJet.OrdinaryTransport.jet_transport_flat_cocycle",
     "GLCJet.OrdinaryTransport.Test.polynomial_flat_transport_second_cocycle",
+    "GLCJet.EtaleAugmentation.quotientReduction",
+    "GLCJet.EtaleAugmentation.quotientReduction_mk",
+    "GLCJet.EtaleAugmentation.quotientReduction_surj",
+    "GLCJet.EtaleAugmentation.quotientReduction_ker",
+    "GLCJet.EtaleAugmentation.quotientReduction_ker_pow",
+    "GLCJet.EtaleAugmentation.unique_of_surjective_nilpotent",
+    "GLCJet.EtaleAugmentation.baseIdeal",
+    "GLCJet.EtaleAugmentation.zeroForward",
+    "GLCJet.EtaleAugmentation.zeroForward_mk",
+    "GLCJet.EtaleAugmentation.zeroEquiv",
+    "GLCJet.EtaleAugmentation.zeroBackward",
+    "GLCJet.EtaleAugmentation.zeroForward_zeroBackward",
+    "GLCJet.EtaleAugmentation.finiteForward",
+    "GLCJet.EtaleAugmentation.finiteForward_mk",
+    "GLCJet.EtaleAugmentation.finiteForward_reduce",
+    "GLCJet.EtaleAugmentation.finiteBackwardLift",
+    "GLCJet.EtaleAugmentation.finiteBackward_reduce",
+    "GLCJet.EtaleAugmentation.finiteBackward_kills_power",
+    "GLCJet.EtaleAugmentation.finiteBackward",
+    "GLCJet.EtaleAugmentation.finite_backward_forward",
+    "GLCJet.EtaleAugmentation.finite_forward_backward",
+    "GLCJet.EtaleAugmentation.formallyEtaleFiniteAugmentationEquiv",
+    "GLCJet.EtaleAugmentation.quotientPowerTransition",
+    "GLCJet.EtaleAugmentation.finiteForward_power_natural",
+    "GLCJet.EtaleAugmentation.finiteBackward_power_natural",
+    "GLCJet.EtaleAugmentation.Test.A",
+    "GLCJet.EtaleAugmentation.Test.S",
+    "GLCJet.EtaleAugmentation.Test.firstSheet",
+    "GLCJet.EtaleAugmentation.Test.residue",
+    "GLCJet.EtaleAugmentation.Test.D",
+    "GLCJet.EtaleAugmentation.Test.J",
+    "GLCJet.EtaleAugmentation.Test.eps",
+    "GLCJet.EtaleAugmentation.Test.J_power_eval",
+    "GLCJet.EtaleAugmentation.Test.D_square",
+    "GLCJet.EtaleAugmentation.Test.split_aug_surj",
+    "GLCJet.EtaleAugmentation.Test.split_etale_keeps_nilpotent",
+    "GLCJet.EtaleAugmentation.Test.secondSheet",
+    "GLCJet.EtaleAugmentation.Test.split_etale_other_sheet_removed",
+    "GLCJet.EtaleAugmentation.Test.DualQ",
+    "GLCJet.EtaleAugmentation.Test.ramified_square_no_lift",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",

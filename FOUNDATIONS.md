@@ -6974,3 +6974,16 @@ The common difference ideal kills out-of-range terms. The
 nonconstant coefficients. The [wrong-middle-endpoint control](GLCJetTransportMiddleControl.lean)
 detects the lost mixed monomial at order two. These are ordinary framed
 polynomial statements, not descent on arbitrary charts or derived crystals.
+
+
+[Finite quotients of a formally étale augmentation](GLCFormallyEtaleQuotientPowers.lean).
+For a formally étale algebra R → S and an ideal J of S such that the
+map R → S/J is surjective, the canonical map identifies the quotients
+by every positive power of J and of its inverse image in R. The inverse
+comes from [unique nilpotent lifting](GLCEtaleFiniteAugmentation.lean) and
+respects the same [transition maps](GLCFormallyEtalePowerTower.lean) as
+the forward map. The [split-sheet test](GLCFormallyEtaleSplitSheetTest.lean)
+keeps a nonzero dual-number direction on the selected component and
+kills the other component's idempotent. A [ramified square](GLCEtaleRamificationControl.lean)
+supplies a negative lifting test. This is an abstract algebra lemma,
+not yet the identification of a chart's actual tensor diagonal.
