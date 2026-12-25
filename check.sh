@@ -527,6 +527,7 @@ import GLCJetNonlinearFrameFixture
 import GLCJetHomogeneousIdealTop
 import GLCJetHomogeneousActualEndpoint
 import GLCMixedPairPolynomialCoordinates
+import GLCMixedTriplePolynomialCoordinates
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40089,6 +40090,47 @@ example := @GLCJet.SecondDiagonal.middle_coefficients_agree_on_top
 example := @GLCJet.MixedPairCoordinates.etalePairCoordinate_reverse_read
 example := @GLCJet.MixedPairCoordinates.etalePairCoordinate_restrict
 
+#print axioms GLCJet.MixedTripleCoordinates.A
+#print axioms GLCJet.MixedTripleCoordinates.T
+#print axioms GLCJet.MixedTripleCoordinates.D
+#print axioms GLCJet.MixedTripleCoordinates.right1
+#print axioms GLCJet.MixedTripleCoordinates.right2
+#print axioms GLCJet.MixedTripleCoordinates.coordinates
+#print axioms GLCJet.MixedTripleCoordinates.p0
+#print axioms GLCJet.MixedTripleCoordinates.p1
+#print axioms GLCJet.MixedTripleCoordinates.p2
+#print axioms GLCJet.MixedTripleCoordinates.points_multiply
+#print axioms GLCJet.MixedTripleCoordinates.step01
+#print axioms GLCJet.MixedTripleCoordinates.step12
+#print axioms GLCJet.MixedTripleCoordinates.fromCoordinates
+#print axioms GLCJet.MixedTripleCoordinates.eval_point0
+#print axioms GLCJet.MixedTripleCoordinates.eval_point1
+#print axioms GLCJet.MixedTripleCoordinates.eval_point2
+#print axioms GLCJet.MixedTripleCoordinates.coord_step01
+#print axioms GLCJet.MixedTripleCoordinates.coord_step12
+#print axioms GLCJet.MixedTripleCoordinates.inverse_C
+#print axioms GLCJet.MixedTripleCoordinates.inverse_right1
+#print axioms GLCJet.MixedTripleCoordinates.inverse_right2
+#print axioms GLCJet.MixedTripleCoordinates.inverse_coordinates
+#print axioms GLCJet.MixedTripleCoordinates.coordinates_inverse
+#print axioms GLCJet.MixedTripleCoordinates.tripleEquiv
+#print axioms GLCJet.MixedTripleCoordinates.evaluation_mixedFold
+#print axioms GLCJet.MixedTripleCoordinates.variablesIdeal
+#print axioms GLCJet.MixedTripleCoordinates.coordinate_ideal
+#print axioms GLCJet.MixedTripleCoordinates.mixedTruncatedCoordinateEquiv
+#print axioms GLCJet.MixedTripleCoordinates.mixedTruncatedCoordinate_repr
+#print axioms GLCJet.MixedTripleCoordinates.etaleTripleCoordinateEquiv
+#print axioms GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_replace
+#print axioms GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step01
+#print axioms GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step12
+#print axioms GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step_contrast
+example := @GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_replace
+example :=
+  letI : Algebra.FormallyEtale (MvPolynomial PUnit ℚ) (MvPolynomial PUnit ℚ) := by
+    constructor
+    intro B _ _ I _
+    exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun f => ⟨Algebra.ofId _ B, Subsingleton.elim _ f⟩⟩
+  GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step_contrast ℚ PUnit (MvPolynomial PUnit ℚ) PUnit.unit
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40133,6 +40175,40 @@ expected = {
     "GLCJet.MixedPairCoordinates.etalePairCoordinate_signed",
     "GLCJet.MixedPairCoordinates.etalePairCoordinate_restrict",
     "GLCJet.MixedPairCoordinates.etalePairCoordinate_reverse_read",
+    "GLCJet.MixedTripleCoordinates.A",
+    "GLCJet.MixedTripleCoordinates.T",
+    "GLCJet.MixedTripleCoordinates.D",
+    "GLCJet.MixedTripleCoordinates.right1",
+    "GLCJet.MixedTripleCoordinates.right2",
+    "GLCJet.MixedTripleCoordinates.coordinates",
+    "GLCJet.MixedTripleCoordinates.p0",
+    "GLCJet.MixedTripleCoordinates.p1",
+    "GLCJet.MixedTripleCoordinates.p2",
+    "GLCJet.MixedTripleCoordinates.points_multiply",
+    "GLCJet.MixedTripleCoordinates.step01",
+    "GLCJet.MixedTripleCoordinates.step12",
+    "GLCJet.MixedTripleCoordinates.fromCoordinates",
+    "GLCJet.MixedTripleCoordinates.eval_point0",
+    "GLCJet.MixedTripleCoordinates.eval_point1",
+    "GLCJet.MixedTripleCoordinates.eval_point2",
+    "GLCJet.MixedTripleCoordinates.coord_step01",
+    "GLCJet.MixedTripleCoordinates.coord_step12",
+    "GLCJet.MixedTripleCoordinates.inverse_C",
+    "GLCJet.MixedTripleCoordinates.inverse_right1",
+    "GLCJet.MixedTripleCoordinates.inverse_right2",
+    "GLCJet.MixedTripleCoordinates.inverse_coordinates",
+    "GLCJet.MixedTripleCoordinates.coordinates_inverse",
+    "GLCJet.MixedTripleCoordinates.tripleEquiv",
+    "GLCJet.MixedTripleCoordinates.evaluation_mixedFold",
+    "GLCJet.MixedTripleCoordinates.variablesIdeal",
+    "GLCJet.MixedTripleCoordinates.coordinate_ideal",
+    "GLCJet.MixedTripleCoordinates.mixedTruncatedCoordinateEquiv",
+    "GLCJet.MixedTripleCoordinates.mixedTruncatedCoordinate_repr",
+    "GLCJet.MixedTripleCoordinates.etaleTripleCoordinateEquiv",
+    "GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_replace",
+    "GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step01",
+    "GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step12",
+    "GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step_contrast",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",

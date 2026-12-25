@@ -7073,3 +7073,16 @@ The formally étale comparison gives the actual two-point jet rings in these
 coordinates, naturally under finite truncation. The reversed difference
 reads −1 in the corresponding first-order coordinate. The triple ring and
 comparison of all three face maps are separate.
+
+### Three-point polynomial coordinates on a formally étale chart
+
+`GLCMixedTriplePolynomialCoordinates.lean` identifies the mixed three-point
+ring with a polynomial ring over the initial endpoint, using successive
+differences. The mixed fold is zero-difference evaluation, so the
+identification descends through every power of the augmentation ideal.
+The canonical formally étale comparison then gives coordinates on the
+actual finite three-point jet ring. The directed 01 and 12 differences
+land in separate variable families, and subtracting the latter from the
+former reads as +1 and −1 in the two corresponding first-order directions.
+This result does not yet identify the full face maps (notably the middle
+scalar action on face 12) or prove étale cocycle uniqueness.
