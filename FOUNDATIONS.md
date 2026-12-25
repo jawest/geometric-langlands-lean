@@ -6810,3 +6810,12 @@ the same nonzero mixed term. Separately, the [affine polynomial operator](GLCJet
 f ↦ f′ + f is bijective, whereas the ordinary derivative kills constants.
 These are ordinary controls, not a derived exponential crystal, an
 all-orders construction, or an identification of a vacuum pushforward.
+
+[A two-term DG exponential-frame control](GLCDGExponentialFrame.lean)
+uses the cochain complex for du=x² over ℚ[x]. The residue class of x
+is nonzero square-zero while x itself is not nilpotent. The
+[substitution cochain map](GLCDGExponentialEdge.lean) sends x to x+x²,
+and its transported degree-zero frame differs by x², a boundary but
+not zero. Multiplication by 1+x is a [cochain homotopy equivalence](GLCDGExponentialHomotopy.lean), while not a polynomial unit.
+This is a local comparison model; it is not a construction of the
+upstream DG prestack section or identification of a vacuum pushforward.

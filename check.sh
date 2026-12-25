@@ -433,6 +433,7 @@ import GLCTripleJetsLocalMixedTest
 import GLCJetExponentialAdditive
 import GLCJetExponentialRational
 import GLCJetExponentialPolynomial
+import GLCDGExponentialHomotopy
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22834,6 +22835,24 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.DGExponential.boundary_range
+#print axioms GLCJet.DGExponential.boundary_injective
+#print axioms GLCJet.DGExponential.edge_semilinear
+#print axioms GLCJet.DGExponential.frame_ratio_in_homology
+#print axioms GLCJet.DGExponential.variable_class_nonzero
+#print axioms GLCJet.DGExponential.variable_not_nilpotent
+#print axioms GLCJet.DGExponential.exp_class
+#print axioms GLCJet.DGExponential.inverse_defect
+#print axioms GLCJet.DGExponential.inverse_defect_other
+#print axioms GLCJet.DGExponential.plus_no_strict_unit
+#print axioms GLCJet.DGExponential.edge_commutes
+#print axioms GLCJet.DGExponential.edge_same_class_on_x
+#print axioms GLCJet.DGExponential.edge_frames_differ_by_boundary
+#print axioms GLCJet.DGExponential.edge_frames_not_strict
+#print axioms GLCJet.DGExponential.edge
+#print axioms GLCJet.DGExponential.edge_minus_component
+#print axioms GLCJet.DGExponential.edge_zero_component
+#print axioms GLCJet.DGExponential.frameHomotopyEquiv
 #print axioms GLCJet.ExponentialControl.transport_cocycle
 #print axioms GLCJet.ExponentialControl.transport_inverse
 #print axioms GLCJet.ExponentialControl.transport_param
@@ -38856,6 +38875,26 @@ example : Function.Bijective plus ∧
 
 end GLCJetExponentialSmoke
 
+namespace GLCDGExponentialSmoke
+open Polynomial GLCJet.DGExponential
+open CategoryTheory
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 180000
+local notation "x" => (X : P)
+
+example : (cls x)^2 = 0 ∧ cls x ≠ 0 ∧ ¬ IsNilpotent x :=
+  ⟨variable_square_class, variable_class_nonzero, variable_not_nilpotent⟩
+
+example : edge0 (1+x) - (1+x) = bd 1 ∧ edge0 (1+x) ≠ 1+x :=
+  ⟨edge_frames_differ_by_boundary, edge_frames_not_strict⟩
+
+example : (∃ e : HomotopyEquiv Cplx Cplx, e.hom = U (1+x)) ∧ ¬ IsUnit (1+x) :=
+  ⟨⟨frameHomotopyEquiv,rfl⟩, plus_no_strict_unit⟩
+
+example : cls (1+x) = IsNilpotent.exp (cls x) := frame_ratio_in_homology
+
+end GLCDGExponentialSmoke
+
 
 
 
@@ -41731,6 +41770,24 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.DGExponential.boundary_range",
+    "GLCJet.DGExponential.boundary_injective",
+    "GLCJet.DGExponential.edge_semilinear",
+    "GLCJet.DGExponential.frame_ratio_in_homology",
+    "GLCJet.DGExponential.variable_class_nonzero",
+    "GLCJet.DGExponential.variable_not_nilpotent",
+    "GLCJet.DGExponential.exp_class",
+    "GLCJet.DGExponential.inverse_defect",
+    "GLCJet.DGExponential.inverse_defect_other",
+    "GLCJet.DGExponential.plus_no_strict_unit",
+    "GLCJet.DGExponential.edge_commutes",
+    "GLCJet.DGExponential.edge_same_class_on_x",
+    "GLCJet.DGExponential.edge_frames_differ_by_boundary",
+    "GLCJet.DGExponential.edge_frames_not_strict",
+    "GLCJet.DGExponential.edge",
+    "GLCJet.DGExponential.edge_minus_component",
+    "GLCJet.DGExponential.edge_zero_component",
+    "GLCJet.DGExponential.frameHomotopyEquiv",
     "GLCJet.ExponentialControl.transport_cocycle",
     "GLCJet.ExponentialControl.transport_inverse",
     "GLCJet.ExponentialControl.transport_param",
