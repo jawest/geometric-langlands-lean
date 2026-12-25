@@ -510,6 +510,13 @@ import GLCEtaleDerivationExtension
 import GLCEtaleDerivationsCommute
 import GLCEtalePartialDerivations
 import GLCEtaleSquareCoverSign
+import GLCJetHomogeneousAdditivity
+import GLCJetHomogeneousAdditivityTest
+import GLCJetLeadingMiddleFace
+import GLCJetLeadingMiddleFaceTest
+import GLCJetCocycleLeadingDifference
+import GLCJetFiniteScalarCocycleUnique
+import GLCJetFiniteScalarCocycleTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -39916,6 +39923,61 @@ example := GLCJet.CoefficientJet.Test.actual_mixed_read_signed
 example := GLCJet.EtaleTensor.Test.correct_midpoint_exp_product
 example := GLCJet.EtaleTensor.Test.wrong_midpoint_exp_mixed
 
+#print axioms GLCJet.CoefficientJet.scaleVariables
+#print axioms GLCJet.CoefficientJet.scaleVariables_monomial
+#print axioms GLCJet.CoefficientJet.scaleVariables_homogeneous
+#print axioms GLCJet.CoefficientJet.homogeneous_eq_zero_of_scaled
+#print axioms GLCJet.CoefficientJet.equalSteps
+#print axioms GLCJet.CoefficientJet.shortStepLeft
+#print axioms GLCJet.CoefficientJet.shortStepRight
+#print axioms GLCJet.CoefficientJet.longStep
+#print axioms GLCJet.CoefficientJet.equalSteps_long
+#print axioms GLCJet.CoefficientJet.equalSteps_left
+#print axioms GLCJet.CoefficientJet.equalSteps_right
+#print axioms GLCJet.CoefficientJet.two_pow_sub_two_unit
+#print axioms GLCJet.CoefficientJet.homogeneous_eq_zero_of_additive
+#print axioms GLCJet.CoefficientJet.homogeneous_eq_zero_of_additive_mod
+#print axioms GLCJet.CoefficientJet.AdditivityTest.β
+#print axioms GLCJet.CoefficientJet.AdditivityTest.β_degree
+#print axioms GLCJet.CoefficientJet.AdditivityTest.negativeMixed
+#print axioms GLCJet.CoefficientJet.AdditivityTest.negativeMixed_homogeneous
+#print axioms GLCJet.CoefficientJet.AdditivityTest.negativeMixed_scaled_control
+#print axioms GLCJet.CoefficientJet.AdditivityTest.negativeMixed_not_additive_mod
+#print axioms GLCJet.CoefficientJet.AdditivityTest.linear_additive_mod
+#print axioms GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top
+#print axioms GLCJet.CoefficientJet.middle_constantCoeff
+#print axioms GLCJet.CoefficientJet.middle_coeff_perturbation
+#print axioms GLCJet.CoefficientJet.face12_eval₂
+#print axioms GLCJet.CoefficientJet.face12_frozen_coeff_top
+#print axioms GLCJet.CoefficientJet.face01_equals_short
+#print axioms GLCJet.CoefficientJet.face02_equals_long
+#print axioms GLCJet.CoefficientJet.leading_face_additive_zero
+#print axioms GLCJet.CoefficientJet.LeadingFaceTest.midIndex
+#print axioms GLCJet.CoefficientJet.LeadingFaceTest.midIndex_degree
+#print axioms GLCJet.CoefficientJet.LeadingFaceTest.signed_midpoint_perturbation
+#print axioms GLCJet.CoefficientJet.LeadingFaceTest.freeze_midpoint_fails_in_order_one
+#print axioms GLCJet.CoefficientJet.face_preserves_pow
+#print axioms GLCJet.CoefficientJet.face01_preserves_pow
+#print axioms GLCJet.CoefficientJet.face12_preserves_pow
+#print axioms GLCJet.CoefficientJet.face02_preserves_pow
+#print axioms GLCJet.CoefficientJet.homogeneous_mod_high
+#print axioms GLCJet.CoefficientJet.finiteCocycle
+#print axioms GLCJet.CoefficientJet.normalized_cocycle_next_unique
+#print axioms GLCJet.CoefficientJet.finiteCocycle_restrict
+#print axioms GLCJet.CoefficientJet.finite_scalar_cocycle_unique
+#print axioms GLCJet.CoefficientJet.FiniteScalarTest.linear
+#print axioms GLCJet.CoefficientJet.FiniteScalarTest.mixed
+#print axioms GLCJet.CoefficientJet.FiniteScalarTest.mixed_degree
+#print axioms GLCJet.CoefficientJet.FiniteScalarTest.signed_linear_defect
+#print axioms GLCJet.CoefficientJet.FiniteScalarTest.linear_not_cocycle_order_two
+#print axioms GLCJet.CoefficientJet.FiniteScalarTest.half
+#print axioms GLCJet.CoefficientJet.FiniteScalarTest.quadratic
+#print axioms GLCJet.CoefficientJet.FiniteScalarTest.quadratic_cocycle_order_two
+
+example := GLCJet.CoefficientJet.LeadingFaceTest.freeze_midpoint_fails_in_order_one
+example := GLCJet.CoefficientJet.FiniteScalarTest.signed_linear_defect
+example := GLCJet.CoefficientJet.FiniteScalarTest.quadratic_cocycle_order_two
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39930,6 +39992,56 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.CoefficientJet.scaleVariables",
+    "GLCJet.CoefficientJet.scaleVariables_monomial",
+    "GLCJet.CoefficientJet.scaleVariables_homogeneous",
+    "GLCJet.CoefficientJet.homogeneous_eq_zero_of_scaled",
+    "GLCJet.CoefficientJet.equalSteps",
+    "GLCJet.CoefficientJet.shortStepLeft",
+    "GLCJet.CoefficientJet.shortStepRight",
+    "GLCJet.CoefficientJet.longStep",
+    "GLCJet.CoefficientJet.equalSteps_long",
+    "GLCJet.CoefficientJet.equalSteps_left",
+    "GLCJet.CoefficientJet.equalSteps_right",
+    "GLCJet.CoefficientJet.two_pow_sub_two_unit",
+    "GLCJet.CoefficientJet.homogeneous_eq_zero_of_additive",
+    "GLCJet.CoefficientJet.homogeneous_eq_zero_of_additive_mod",
+    "GLCJet.CoefficientJet.AdditivityTest.β",
+    "GLCJet.CoefficientJet.AdditivityTest.β_degree",
+    "GLCJet.CoefficientJet.AdditivityTest.negativeMixed",
+    "GLCJet.CoefficientJet.AdditivityTest.negativeMixed_homogeneous",
+    "GLCJet.CoefficientJet.AdditivityTest.negativeMixed_scaled_control",
+    "GLCJet.CoefficientJet.AdditivityTest.negativeMixed_not_additive_mod",
+    "GLCJet.CoefficientJet.AdditivityTest.linear_additive_mod",
+    "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top",
+    "GLCJet.CoefficientJet.middle_constantCoeff",
+    "GLCJet.CoefficientJet.middle_coeff_perturbation",
+    "GLCJet.CoefficientJet.face12_eval₂",
+    "GLCJet.CoefficientJet.face12_frozen_coeff_top",
+    "GLCJet.CoefficientJet.face01_equals_short",
+    "GLCJet.CoefficientJet.face02_equals_long",
+    "GLCJet.CoefficientJet.leading_face_additive_zero",
+    "GLCJet.CoefficientJet.LeadingFaceTest.midIndex",
+    "GLCJet.CoefficientJet.LeadingFaceTest.midIndex_degree",
+    "GLCJet.CoefficientJet.LeadingFaceTest.signed_midpoint_perturbation",
+    "GLCJet.CoefficientJet.LeadingFaceTest.freeze_midpoint_fails_in_order_one",
+    "GLCJet.CoefficientJet.face_preserves_pow",
+    "GLCJet.CoefficientJet.face01_preserves_pow",
+    "GLCJet.CoefficientJet.face12_preserves_pow",
+    "GLCJet.CoefficientJet.face02_preserves_pow",
+    "GLCJet.CoefficientJet.homogeneous_mod_high",
+    "GLCJet.CoefficientJet.finiteCocycle",
+    "GLCJet.CoefficientJet.normalized_cocycle_next_unique",
+    "GLCJet.CoefficientJet.finiteCocycle_restrict",
+    "GLCJet.CoefficientJet.finite_scalar_cocycle_unique",
+    "GLCJet.CoefficientJet.FiniteScalarTest.linear",
+    "GLCJet.CoefficientJet.FiniteScalarTest.mixed",
+    "GLCJet.CoefficientJet.FiniteScalarTest.mixed_degree",
+    "GLCJet.CoefficientJet.FiniteScalarTest.signed_linear_defect",
+    "GLCJet.CoefficientJet.FiniteScalarTest.linear_not_cocycle_order_two",
+    "GLCJet.CoefficientJet.FiniteScalarTest.half",
+    "GLCJet.CoefficientJet.FiniteScalarTest.quadratic",
+    "GLCJet.CoefficientJet.FiniteScalarTest.quadratic_cocycle_order_two",
     "GLCJet.EtaleTensor.extendEtaleDerivation",
     "GLCJet.EtaleTensor.extendEtaleDerivation_apply",
     "GLCJet.EtaleTensor.etaleDerivation_ext",

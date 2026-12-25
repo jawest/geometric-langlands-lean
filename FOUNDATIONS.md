@@ -7025,3 +7025,14 @@ A [scalar square-root control](GLCEtaleSquareCoverSign.lean) tests ordered
 second-order exponential transport: the correct midpoint cancels the mixed
 term; freezing the wrong midpoint leaves coefficient 1/4. This control uses
 ordinary dual numbers, not arbitrary chart transport or derived descent.
+
+[First-jet uniqueness for finite scalar cocycles](GLCJetFiniteScalarCocycleUnique.lean).
+On polynomial charts over a rational algebra, normalized scalar cocycles
+with the same first jet agree at every finite order where both are defined.
+The leading difference at each higher degree is additive and hence vanishes.
+The [actual middle face](GLCJetLeadingMiddleFace.lean) may freeze coefficients
+only in top degree modulo the next power. Over the rationals, the
+[quadratic test](GLCJetFiniteScalarCocycleTest.lean) distinguishes a valid
+truncation of the exponential from its linear part, whose order-two defect
+has mixed coefficient −1. This is an ordinary polynomial-chart result,
+not a matrix, general chart, or derived comparison.
