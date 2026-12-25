@@ -438,6 +438,7 @@ import GLCJetGaugeOrderedTest
 import GLCPolynomialJetSigns
 import GLCPolynomialJetMixedTest
 import GLCFramedCurvatureTest
+import GLCTriplePolynomialFaceMaps
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22839,6 +22840,24 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.TripleCoordinates.tripleEquiv
+#print axioms GLCJet.TripleCoordinates.coord_step01
+#print axioms GLCJet.TripleCoordinates.coord_step12
+#print axioms GLCJet.TripleCoordinates.collapse_coordinates
+#print axioms GLCJet.TripleCoordinates.coordinate_ideal
+#print axioms GLCJet.TripleCoordinates.jetEquiv
+#print axioms GLCJet.TripleCoordinates.jet01
+#print axioms GLCJet.TripleCoordinates.jet12
+#print axioms GLCJet.TripleCoordinates.read01
+#print axioms GLCJet.TripleCoordinates.read12
+#print axioms GLCJet.TripleCoordinates.read02
+#print axioms GLCJet.TripleCoordinates.mixed_coordinates_nonzero
+#print axioms GLCJet.TripleCoordinates.face01_constant
+#print axioms GLCJet.TripleCoordinates.face12_constant
+#print axioms GLCJet.TripleCoordinates.face02_constant
+#print axioms GLCJet.TripleCoordinates.face01_X
+#print axioms GLCJet.TripleCoordinates.face12_X
+#print axioms GLCJet.TripleCoordinates.face02_X
 #print axioms GLCJet.FramedCurvature.Framed.curvature_matrix
 #print axioms GLCJet.FramedCurvature.Framed.flat_iff_curvature_matrix
 #print axioms GLCJet.FramedCurvature.Framed.volume_reads_one
@@ -38991,6 +39010,30 @@ example : GLCCurveFlat.Flat (connection (upper x) (upper y)) (rule (upper x) (up
 
 end GLCFramedCurvatureSmoke
 
+namespace GLCTriplePolynomialCoordinateSmoke
+open GLCJet.TripleCoordinates MvPolynomial
+open scoped GLCJet.TripleCoordinates
+set_option maxHeartbeats 2100000
+set_option synthInstance.maxHeartbeats 190000
+local notation "Z" => (MvPolynomial.X 0 : A ℚ (Fin 2))
+
+example (n : ℕ) : readJet ℚ (Fin 2) n 0 1 Z =
+    Ideal.Quotient.mk _ (X (Sum.inl 0)) := read01 ℚ (Fin 2) n 0
+
+example (n : ℕ) : readJet ℚ (Fin 2) n 1 2 Z =
+    Ideal.Quotient.mk _ (X (Sum.inr 0)) := read12 ℚ (Fin 2) n 0
+
+example (n : ℕ) : readJet ℚ (Fin 2) n 0 2 Z =
+    Ideal.Quotient.mk _ (X (Sum.inl 0) + X (Sum.inr 0)) := read02 ℚ (Fin 2) n 0
+
+example (a : A ℚ (Fin 2)) : coordinateFace ℚ (Fin 2) 1 2 (C a) = right1 ℚ (Fin 2) a :=
+  face12_constant ℚ (Fin 2) a
+
+example : Ideal.Quotient.mk (variableIdeal ℚ (Fin 2)^3)
+    (((X (Sum.inl 0)) : D ℚ (Fin 2)) * X (Sum.inr 1)) ≠ 0 := mixed_coordinates_nonzero
+
+end GLCTriplePolynomialCoordinateSmoke
+
 
 
 
@@ -41866,6 +41909,24 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.TripleCoordinates.tripleEquiv",
+    "GLCJet.TripleCoordinates.coord_step01",
+    "GLCJet.TripleCoordinates.coord_step12",
+    "GLCJet.TripleCoordinates.collapse_coordinates",
+    "GLCJet.TripleCoordinates.coordinate_ideal",
+    "GLCJet.TripleCoordinates.jetEquiv",
+    "GLCJet.TripleCoordinates.jet01",
+    "GLCJet.TripleCoordinates.jet12",
+    "GLCJet.TripleCoordinates.read01",
+    "GLCJet.TripleCoordinates.read12",
+    "GLCJet.TripleCoordinates.read02",
+    "GLCJet.TripleCoordinates.mixed_coordinates_nonzero",
+    "GLCJet.TripleCoordinates.face01_constant",
+    "GLCJet.TripleCoordinates.face12_constant",
+    "GLCJet.TripleCoordinates.face02_constant",
+    "GLCJet.TripleCoordinates.face01_X",
+    "GLCJet.TripleCoordinates.face12_X",
+    "GLCJet.TripleCoordinates.face02_X",
     "GLCJet.FramedCurvature.Framed.curvature_matrix",
     "GLCJet.FramedCurvature.Framed.flat_iff_curvature_matrix",
     "GLCJet.FramedCurvature.Framed.volume_reads_one",

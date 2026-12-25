@@ -6848,3 +6848,15 @@ connection is flat exactly when this matrix is zero. The
 term, both signed diagonal entries of the commutator, and a nonconstant
 flat pair. This is an intrinsic ordinary calculation; it does not
 identify arbitrary jet stratifications or prove descent.
+
+[Three-point polynomial coordinates](GLCTriplePolynomialCoordinates.lean)
+write the actual iterated tensor product in two sets of signed successive
+differences over the first endpoint. The
+[finite-order comparison](GLCTriplePolynomialJetCoordinates.lean) identifies
+the total diagonal powers with powers of the difference-variable ideal.
+The directed faces send differences to the first or second family, or
+their sum for the long edge. The [middle coefficient map](GLCTriplePolynomialFaceMaps.lean)
+uses the middle endpoint, not the original one; the
+[rational mixed term](GLCTriplePolynomialJetFaces.lean) is nonzero.
+This is an explicit polynomial jet model; it is not a curvature calculation
+or an equivalence of categories of stratifications.
