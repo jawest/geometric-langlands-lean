@@ -435,6 +435,8 @@ import GLCJetExponentialRational
 import GLCJetExponentialPolynomial
 import GLCDGExponentialHomotopy
 import GLCJetGaugeOrderedTest
+import GLCPolynomialJetSigns
+import GLCPolynomialJetMixedTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22836,6 +22838,19 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.PolyCoordinates.coordinateEquiv
+#print axioms GLCJet.PolyCoordinates.ker_evaluationZero
+#print axioms GLCJet.PolyCoordinates.coordinate_ideal
+#print axioms GLCJet.PolyCoordinates.truncatedCoordinateEquiv
+#print axioms GLCJet.PolyCoordinates.truncatedCoordinate_signed
+#print axioms GLCJet.PolyCoordinates.truncatedCoordinate_right_X
+#print axioms GLCJet.PolyCoordinates.signed_right_square
+#print axioms GLCJet.PolyCoordinates.restrict_coordinate
+#print axioms GLCJet.PolyCoordinates.truncatedCoordinate_left
+#print axioms GLCJet.PolyCoordinates.order_zero_augmentation
+#print axioms GLCJet.PolyCoordinates.actual_second_order_nonzero
+#print axioms GLCJet.PolyCoordinates.translate_sum
+#print axioms GLCJet.PolyCoordinates.quadratic_class_nonzero
 #print axioms GLCJet.GaugeTransport.along_formula
 #print axioms GLCJet.GaugeTransport.cocycle
 #print axioms GLCJet.GaugeTransport.gauge_invertibles
@@ -38926,6 +38941,27 @@ example : along ℚ P 2 1 2 G * along ℚ P 2 0 1 G ≠ along ℚ P 2 0 2 G :=
 
 end GLCJetGaugeOrderedSmoke
 
+namespace GLCPolynomialJetSmoke
+open GLCJet.PolyCoordinates
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 190000
+
+example (i : Fin 2) :
+    coordinateEquiv ℚ (Fin 2) ((upper ℚ (Fin 2) (MvPolynomial.X i)) ^ 2) =
+      MvPolynomial.C (MvPolynomial.X i ^ 2) +
+      2 * MvPolynomial.C (MvPolynomial.X i) * MvPolynomial.X i +
+      MvPolynomial.X i ^ 2 := signed_right_square i
+
+example : Ideal.Quotient.mk (J ℚ (Fin 2)^3)
+    (((MvPolynomial.X 0 : Differ ℚ (Fin 2)) + MvPolynomial.X 1)^2) ≠ 0 := quadratic_class_nonzero
+
+example {m n : ℕ} (h : m ≤ n) :
+    (variableRestrict ℚ (Fin 2) h).comp (truncatedCoordinateEquiv ℚ (Fin 2) n).toRingHom =
+      (truncatedCoordinateEquiv ℚ (Fin 2) m).toRingHom.comp (jetRestrict ℚ (Fin 2) h) :=
+  restrict_coordinate ℚ (Fin 2) h
+
+end GLCPolynomialJetSmoke
+
 
 
 
@@ -41801,6 +41837,19 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.PolyCoordinates.coordinateEquiv",
+    "GLCJet.PolyCoordinates.ker_evaluationZero",
+    "GLCJet.PolyCoordinates.coordinate_ideal",
+    "GLCJet.PolyCoordinates.truncatedCoordinateEquiv",
+    "GLCJet.PolyCoordinates.truncatedCoordinate_signed",
+    "GLCJet.PolyCoordinates.truncatedCoordinate_right_X",
+    "GLCJet.PolyCoordinates.signed_right_square",
+    "GLCJet.PolyCoordinates.restrict_coordinate",
+    "GLCJet.PolyCoordinates.truncatedCoordinate_left",
+    "GLCJet.PolyCoordinates.order_zero_augmentation",
+    "GLCJet.PolyCoordinates.actual_second_order_nonzero",
+    "GLCJet.PolyCoordinates.translate_sum",
+    "GLCJet.PolyCoordinates.quadratic_class_nonzero",
     "GLCJet.GaugeTransport.along_formula",
     "GLCJet.GaugeTransport.cocycle",
     "GLCJet.GaugeTransport.gauge_invertibles",

@@ -6828,3 +6828,14 @@ uses two shears in the actual sampled triple. The long-edge upper-left
 entry reads 1+st, while reversing the short steps reads 1, with st
 nonzero. This checks the order of composition; it does not assert that
 every flat connection is a pure gauge.
+
+[Polynomial coordinates for the actual affine diagonal](GLCPolynomialJetCoordinates.lean)
+identify the two-endpoint tensor product with polynomials in signed
+differences over the left endpoint. The right endpoint sends each
+variable to its left value plus its difference, and the multiplication
+kernel corresponds to the ideal of difference variables. The actual
+finite quotients are compatible with restriction in order
+([comparison](GLCPolynomialJetTruncation.lean)). The
+[rational mixed sample](GLCPolynomialJetMixedTest.lean) reads the nonzero
+quadratic long-edge class in the explicit order-two quotient.
+This is the polynomial affine model, not descent on arbitrary smooth schemes.
