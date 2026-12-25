@@ -440,6 +440,7 @@ import GLCPolynomialJetMixedTest
 import GLCFramedCurvatureTest
 import GLCTriplePolynomialFaceMaps
 import GLCTripleRectangleSamples
+import GLCTripleIntrinsicRectangle
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22841,6 +22842,20 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
+#print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
+#print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
+#print axioms GLCJet.TripleCoordinates.Rectangle.reverse_target
+#print axioms GLCJet.TripleCoordinates.Rectangle.eval_forward
+#print axioms GLCJet.TripleCoordinates.Rectangle.eval_reverse
+#print axioms GLCJet.TripleCoordinates.Rectangle.actual_rectangle_defect
+#print axioms GLCJet.TripleCoordinates.Rectangle.actual_rectangle_matches_iff
+#print axioms GLCJet.TripleCoordinates.Rectangle.long_read_agree
+#print axioms GLCJet.TripleCoordinates.Rectangle.common_long_edge_flat_matrix
+#print axioms GLCJet.TripleCoordinates.Rectangle.actual_rectangle_flat_iff
+#print axioms GLCJet.TripleCoordinates.Rectangle.actual_flat_control
+#print axioms GLCJet.TripleCoordinates.Rectangle.actual_derivative_control
+#print axioms GLCJet.TripleCoordinates.Rectangle.actual_commutator_control
 #print axioms GLCJet.TripleCoordinates.evalActual
 #print axioms GLCJet.TripleCoordinates.evalActual_point0
 #print axioms GLCJet.TripleCoordinates.evalActual_point1X
@@ -39073,6 +39088,39 @@ example (i j l : Fin 2) :
 
 end GLCTripleRectangleSmoke
 
+namespace GLCTripleIntrinsicRectangleSmoke
+open GLCJet.TripleCoordinates.Rectangle GLCJet.FramedCurvature.Framed
+open GLCJet.FramedCurvature.Test
+open scoped GLCJet.TripleCoordinates
+set_option maxHeartbeats 2200000
+set_option synthInstance.maxHeartbeats 190000
+set_option synthInstance.maxSize 512
+local notation "x" => (MvPolynomial.X 0 : P)
+local notation "y" => (MvPolynomial.X 1 : P)
+
+example (U V : Mat (Fin 2)) :
+    (forward ℚ (Fin 2) 0 1).mapMatrix (pathForward ℚ (Fin 2) 0 1 U V) =
+      (reverse ℚ (Fin 2) 0 1).mapMatrix (pathReverse ℚ (Fin 2) 0 1 U V) ↔
+      GLCCurveFlat.Flat (connection U V) (rule U V) :=
+  actual_rectangle_flat_iff U V
+
+example : (forward ℚ (Fin 2) 0 1).mapMatrix
+    (pathForward ℚ (Fin 2) 0 1 (upper x) (upper y)) =
+  (reverse ℚ (Fin 2) 0 1).mapMatrix
+    (pathReverse ℚ (Fin 2) 0 1 (upper x) (upper y)) := actual_flat_control
+
+example : (forward ℚ (Fin 2) 0 1).mapMatrix
+    (pathForward ℚ (Fin 2) 0 1 0 (upper x)) ≠
+  (reverse ℚ (Fin 2) 0 1).mapMatrix
+    (pathReverse ℚ (Fin 2) 0 1 0 (upper x)) := actual_derivative_control
+
+example : (forward ℚ (Fin 2) 0 1).mapMatrix
+    (pathForward ℚ (Fin 2) 0 1 (upper 1) (lower 1)) ≠
+  (reverse ℚ (Fin 2) 0 1).mapMatrix
+    (pathReverse ℚ (Fin 2) 0 1 (upper 1) (lower 1)) := actual_commutator_control
+
+end GLCTripleIntrinsicRectangleSmoke
+
 
 
 
@@ -41948,6 +41996,20 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.TripleCoordinates.Rectangle.forward_middle",
+    "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
+    "GLCJet.TripleCoordinates.Rectangle.forward_target",
+    "GLCJet.TripleCoordinates.Rectangle.reverse_target",
+    "GLCJet.TripleCoordinates.Rectangle.eval_forward",
+    "GLCJet.TripleCoordinates.Rectangle.eval_reverse",
+    "GLCJet.TripleCoordinates.Rectangle.actual_rectangle_defect",
+    "GLCJet.TripleCoordinates.Rectangle.actual_rectangle_matches_iff",
+    "GLCJet.TripleCoordinates.Rectangle.long_read_agree",
+    "GLCJet.TripleCoordinates.Rectangle.common_long_edge_flat_matrix",
+    "GLCJet.TripleCoordinates.Rectangle.actual_rectangle_flat_iff",
+    "GLCJet.TripleCoordinates.Rectangle.actual_flat_control",
+    "GLCJet.TripleCoordinates.Rectangle.actual_derivative_control",
+    "GLCJet.TripleCoordinates.Rectangle.actual_commutator_control",
     "GLCJet.TripleCoordinates.evalActual",
     "GLCJet.TripleCoordinates.evalActual_point0",
     "GLCJet.TripleCoordinates.evalActual_point1X",

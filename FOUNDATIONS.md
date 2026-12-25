@@ -6869,3 +6869,14 @@ use that constructor on the actual quotient. The routes start at the
 same source, see the signed short increments in opposite orders, and
 agree on every coordinate of the long endpoint. This does not yet
 compare their ordered matrix products or identify curvature.
+
+[Curvature in the sampled actual rectangle](GLCTripleIntrinsicRectangle.lean)
+compares the two directed path matrices on the actual order-two triple
+quotient after evaluating the two square-zero routes. Their mixed
+coefficient is the signed derivative/commutator matrix, and equality
+of these two sampled matrices is equivalent to intrinsic ordinary
+flatness on the rational polynomial plane. If the paths came from a
+common actual long edge, the comparison forces the curvature matrix
+to vanish. The positive flat, derivative-only failure, and ordered
+commutator failure are checked separately. This is not construction
+of a stratification from flatness or a global result.
