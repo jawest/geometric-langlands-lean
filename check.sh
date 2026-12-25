@@ -437,6 +437,7 @@ import GLCDGExponentialHomotopy
 import GLCJetGaugeOrderedTest
 import GLCPolynomialJetSigns
 import GLCPolynomialJetMixedTest
+import GLCFramedCurvatureTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22838,6 +22839,14 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.FramedCurvature.Framed.curvature_matrix
+#print axioms GLCJet.FramedCurvature.Framed.flat_iff_curvature_matrix
+#print axioms GLCJet.FramedCurvature.Framed.volume_reads_one
+#print axioms GLCJet.FramedCurvature.Test.derivative_read
+#print axioms GLCJet.FramedCurvature.Test.commutator_read
+#print axioms GLCJet.FramedCurvature.Test.derivative_not_flat
+#print axioms GLCJet.FramedCurvature.Test.commutator_not_flat
+#print axioms GLCJet.FramedCurvature.Test.polynomial_flat
 #print axioms GLCJet.PolyCoordinates.coordinateEquiv
 #print axioms GLCJet.PolyCoordinates.ker_evaluationZero
 #print axioms GLCJet.PolyCoordinates.coordinate_ideal
@@ -38962,6 +38971,26 @@ example {m n : ℕ} (h : m ≤ n) :
 
 end GLCPolynomialJetSmoke
 
+namespace GLCFramedCurvatureSmoke
+open GLCJet.FramedCurvature GLCJet.FramedCurvature.Framed GLCJet.FramedCurvature.Test
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 160000
+local notation "x" => (MvPolynomial.X 0 : P)
+local notation "y" => (MvPolynomial.X 1 : P)
+
+example : mixedCurvature ℚ (Fin 2) 0 1 0 (upper x) 0 1 = 1 := derivative_read
+
+example : mixedCurvature ℚ (Fin 2) 0 1 (upper 1) (lower 1) 0 0 = 1 ∧
+    mixedCurvature ℚ (Fin 2) 0 1 (upper 1) (lower 1) 1 1 = -1 := commutator_read
+
+example : ¬ GLCCurveFlat.Flat (connection 0 (upper x)) (rule 0 (upper x)) :=
+  derivative_not_flat
+
+example : GLCCurveFlat.Flat (connection (upper x) (upper y)) (rule (upper x) (upper y)) :=
+  polynomial_flat
+
+end GLCFramedCurvatureSmoke
+
 
 
 
@@ -41837,6 +41866,14 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.FramedCurvature.Framed.curvature_matrix",
+    "GLCJet.FramedCurvature.Framed.flat_iff_curvature_matrix",
+    "GLCJet.FramedCurvature.Framed.volume_reads_one",
+    "GLCJet.FramedCurvature.Test.derivative_read",
+    "GLCJet.FramedCurvature.Test.commutator_read",
+    "GLCJet.FramedCurvature.Test.derivative_not_flat",
+    "GLCJet.FramedCurvature.Test.commutator_not_flat",
+    "GLCJet.FramedCurvature.Test.polynomial_flat",
     "GLCJet.PolyCoordinates.coordinateEquiv",
     "GLCJet.PolyCoordinates.ker_evaluationZero",
     "GLCJet.PolyCoordinates.coordinate_ideal",

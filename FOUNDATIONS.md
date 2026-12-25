@@ -6839,3 +6839,12 @@ finite quotients are compatible with restriction in order
 [rational mixed sample](GLCPolynomialJetMixedTest.lean) reads the nonzero
 quadratic long-edge class in the explicit order-two quotient.
 This is the polynomial affine model, not descent on arbitrary smooth schemes.
+
+[Framed polynomial-plane curvature](GLCFramedIntrinsicCurvatureMatrix.lean)
+identifies actual Kähler curvature for d+U dX+V dY over ℚ[X,Y] on a
+finite free module with ∂X(V)−∂Y(U)+UV−VU in the dX∧dY frame. The
+connection is flat exactly when this matrix is zero. The
+[rank-two tests](GLCFramedCurvatureTest.lean) isolate the derivative
+term, both signed diagonal entries of the commutator, and a nonconstant
+flat pair. This is an intrinsic ordinary calculation; it does not
+identify arbitrary jet stratifications or prove descent.
