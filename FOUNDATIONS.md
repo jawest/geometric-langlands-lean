@@ -7046,3 +7046,12 @@ multiplication and uses the true three face maps. In the
 the cocycle, while noncommuting short faces give a signed mixed-term
 obstruction. This is uniqueness for existing ordinary cocycles, not
 existence on general charts or a derived comparison.
+
+[Nonlinear coordinate test for exponential transport](GLCJetNonlinearFrameFixture.lean).
+The [actual triple endpoint map](GLCJetNonlinearEndpointFixture.lean)
+samples the order-two tensor quotient at a rational square-zero rectangle.
+Under u = x + x² the three endpoint values are 2, 2+s, 2+s+t.
+The ordinary exponential frame has mixed coefficient 1; freezing the
+wrong midpoint gives 7/9 and linearizing the change gives 11/9.
+Reversing transport gives the inverse. This is a concrete local
+comparison test, not a chart-independence theorem or upstream replay.

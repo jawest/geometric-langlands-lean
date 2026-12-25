@@ -522,6 +522,8 @@ import GLCJetMatrixCocycleUniqueness
 import GLCJetMatrixCocycleTest
 import GLCJetActualMatrixCocycle
 import GLCJetActualMatrixCocycleTest
+import GLCJetNonlinearEndpointFixture
+import GLCJetNonlinearFrameFixture
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40017,6 +40019,33 @@ example := GLCJet.CoefficientJet.MatrixCocycleTest.noncommuting_order_read
 example := GLCJet.CoefficientJet.ActualMatrixCocycleTest.actual_shear_cocycle
 example := GLCJet.CoefficientJet.ActualMatrixCocycleTest.actual_noncommuting_fails
 
+#print axioms GLCJet.NonlinearEndpointFixture.c
+#print axioms GLCJet.NonlinearEndpointFixture.δ₀₁
+#print axioms GLCJet.NonlinearEndpointFixture.δ₁₂
+#print axioms GLCJet.NonlinearEndpointFixture.steps
+#print axioms GLCJet.NonlinearEndpointFixture.step_nil
+#print axioms GLCJet.NonlinearEndpointFixture.start
+#print axioms GLCJet.NonlinearEndpointFixture.sample
+#print axioms GLCJet.NonlinearEndpointFixture.read_x0
+#print axioms GLCJet.NonlinearEndpointFixture.read_x1
+#print axioms GLCJet.NonlinearEndpointFixture.read_x2
+#print axioms GLCJet.NonlinearEndpointFixture.read_u012
+#print axioms GLCJet.NonlinearEndpointFixture.xsource
+#print axioms GLCJet.NonlinearEndpointFixture.xmiddle
+#print axioms GLCJet.NonlinearEndpointFixture.xtarget
+#print axioms GLCJet.NonlinearEndpointFixture.longTaylor
+#print axioms GLCJet.NonlinearEndpointFixture.shortTaylor
+#print axioms GLCJet.NonlinearEndpointFixture.mixed
+#print axioms GLCJet.NonlinearEndpointFixture.long_frame_matches_u
+#print axioms GLCJet.NonlinearEndpointFixture.linearizing_loses_mixed
+#print axioms GLCJet.NonlinearEndpointFixture.correct_middle_mixed
+#print axioms GLCJet.NonlinearEndpointFixture.frozen_middle_loses_mixed
+#print axioms GLCJet.NonlinearEndpointFixture.reversed_frame_inverse
+
+example := GLCJet.NonlinearEndpointFixture.long_frame_matches_u
+example := GLCJet.NonlinearEndpointFixture.frozen_middle_loses_mixed
+example := GLCJet.NonlinearEndpointFixture.reversed_frame_inverse
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40031,6 +40060,28 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.NonlinearEndpointFixture.c",
+    "GLCJet.NonlinearEndpointFixture.δ₀₁",
+    "GLCJet.NonlinearEndpointFixture.δ₁₂",
+    "GLCJet.NonlinearEndpointFixture.steps",
+    "GLCJet.NonlinearEndpointFixture.step_nil",
+    "GLCJet.NonlinearEndpointFixture.start",
+    "GLCJet.NonlinearEndpointFixture.sample",
+    "GLCJet.NonlinearEndpointFixture.read_x0",
+    "GLCJet.NonlinearEndpointFixture.read_x1",
+    "GLCJet.NonlinearEndpointFixture.read_x2",
+    "GLCJet.NonlinearEndpointFixture.read_u012",
+    "GLCJet.NonlinearEndpointFixture.xsource",
+    "GLCJet.NonlinearEndpointFixture.xmiddle",
+    "GLCJet.NonlinearEndpointFixture.xtarget",
+    "GLCJet.NonlinearEndpointFixture.longTaylor",
+    "GLCJet.NonlinearEndpointFixture.shortTaylor",
+    "GLCJet.NonlinearEndpointFixture.mixed",
+    "GLCJet.NonlinearEndpointFixture.long_frame_matches_u",
+    "GLCJet.NonlinearEndpointFixture.linearizing_loses_mixed",
+    "GLCJet.NonlinearEndpointFixture.correct_middle_mixed",
+    "GLCJet.NonlinearEndpointFixture.frozen_middle_loses_mixed",
+    "GLCJet.NonlinearEndpointFixture.reversed_frame_inverse",
     "GLCJet.CoefficientJet.matrix_mul_entries_in_pow",
     "GLCJet.CoefficientJet.matrix_cocycle_leading_cancellation",
     "GLCJet.CoefficientJet.faceMatrix",
