@@ -455,6 +455,11 @@ import GLCJetCommutingExtension
 import GLCJetIteratedLeibniz
 import GLCJetCovariantLeibniz
 import GLCJetCovariantIterationTest
+import GLCJetFactorialWeights
+import GLCJetDividedLeibniz
+import GLCJetBivariateDivided
+import GLCJetCovariantDivided
+import GLCJetCovariantDividedTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22899,6 +22904,23 @@ set_option warningAsError true
 #print axioms GLCJet.FramedCurvature.IterationTest.first_on_target
 #print axioms GLCJet.FramedCurvature.IterationTest.second_reads_negative_two
 #print axioms GLCJet.FramedCurvature.IterationTest.second_on_input_nonzero
+#print axioms GLCJet.DividedPower.weight
+#print axioms GLCJet.DividedPower.factorial_ne_zero
+#print axioms GLCJet.DividedPower.weight_choose
+#print axioms GLCJet.DividedPower.weight_zero
+#print axioms GLCJet.DividedPower.weight_compose
+#print axioms GLCJet.DividedPower.iterate
+#print axioms GLCJet.DividedPower.iterate_zero
+#print axioms GLCJet.DividedPower.iterate_mul
+#print axioms GLCJet.DividedPower.iterate_compose
+#print axioms GLCJet.DividedPower.iterate_map_smul
+#print axioms GLCJet.DividedPower.divided_commute
+#print axioms GLCJet.DividedPower.mixed
+#print axioms GLCJet.DividedPower.mixed_mul
+#print axioms GLCJet.DividedPower.mixed_compose
+#print axioms GLCJet.DividedPower.covariant
+#print axioms GLCJet.DividedPower.covariant_smul
+#print axioms GLCJet.DividedPower.Test.normalized_reads_negative_one
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39227,6 +39249,16 @@ example : (step^[2]) (x • u) ≠ 0 :=
 
 end GLCJetCovariantIterationSmoke
 
+namespace GLCJetDividedPowerSmoke
+
+example :
+    (GLCJet.DividedPower.covariant 0 GLCJet.FramedCurvature.IterationTest.U 2
+      ((MvPolynomial.X 0 : GLCJet.FramedCurvature.Framed.P) •
+        GLCJet.FramedCurvature.Framed.standard (0 : Fin 2))) 1 = -1 :=
+  GLCJet.DividedPower.Test.normalized_reads_negative_one
+
+end GLCJetDividedPowerSmoke
+
 
 
 
@@ -42145,6 +42177,23 @@ expected = {
     "GLCJet.FramedCurvature.IterationTest.first_on_target",
     "GLCJet.FramedCurvature.IterationTest.second_reads_negative_two",
     "GLCJet.FramedCurvature.IterationTest.second_on_input_nonzero",
+    "GLCJet.DividedPower.weight",
+    "GLCJet.DividedPower.factorial_ne_zero",
+    "GLCJet.DividedPower.weight_choose",
+    "GLCJet.DividedPower.weight_zero",
+    "GLCJet.DividedPower.weight_compose",
+    "GLCJet.DividedPower.iterate",
+    "GLCJet.DividedPower.iterate_zero",
+    "GLCJet.DividedPower.iterate_mul",
+    "GLCJet.DividedPower.iterate_compose",
+    "GLCJet.DividedPower.iterate_map_smul",
+    "GLCJet.DividedPower.divided_commute",
+    "GLCJet.DividedPower.mixed",
+    "GLCJet.DividedPower.mixed_mul",
+    "GLCJet.DividedPower.mixed_compose",
+    "GLCJet.DividedPower.covariant",
+    "GLCJet.DividedPower.covariant_smul",
+    "GLCJet.DividedPower.Test.normalized_reads_negative_one",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",

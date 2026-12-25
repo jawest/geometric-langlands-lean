@@ -6905,3 +6905,14 @@ A [rank-two signed test](GLCJetCovariantIterationTest.lean) reads
 `-2` from a nonzero middle binomial term; both endpoint terms vanish.
 This does not yet construct divided-power jet transport or prove its
 cocycle condition.
+
+[Rational factorial weights](GLCJetFactorialWeights.lean) absorb the
+binomial factors in the [divided Leibniz rule](GLCJetDividedLeibniz.lean).
+The [two-direction construction](GLCJetBivariateDivided.lean) has a
+product convolution, and commuting derivations give the corresponding
+two-direction composition rule with both binomial factors retained.
+The [covariant version](GLCJetCovariantDivided.lean) projects the algebra
+rule back to module coefficients; the [rank-two control](GLCJetCovariantDividedTest.lean)
+reads `-1` after dividing the raw second iterate by `2!`.
+These are coefficient identities, not yet a transport cocycle on
+actual polynomial jets.
