@@ -500,6 +500,10 @@ import GLCEtaleLeftJets
 import GLCEtaleLeftJetFaces
 import GLCEtaleTripleMixedIdeal
 import GLCEtaleMiddleFaceTest
+import GLCTensorQuotientBaseChange
+import GLCEtaleTensorQuotientChart
+import GLCEtaleJetBaseChangeEquiv
+import GLCEtaleJetBaseChangeTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -1119,6 +1123,32 @@ import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCJet.TensorQuotient.extended
+#print axioms GLCJet.TensorQuotient.forwardPre
+#print axioms GLCJet.TensorQuotient.forwardPre_kills
+#print axioms GLCJet.TensorQuotient.forward
+#print axioms GLCJet.TensorQuotient.forward_mk_tmul
+#print axioms GLCJet.TensorQuotient.factorRight
+#print axioms GLCJet.TensorQuotient.backward
+#print axioms GLCJet.TensorQuotient.backward_tmul_mk
+#print axioms GLCJet.TensorQuotient.tensor_backward_forward
+#print axioms GLCJet.TensorQuotient.tensor_forward_backward
+#print axioms GLCJet.TensorQuotient.tensorQuotientEquiv
+#print axioms GLCJet.EtaleTensor.changeLeftTensor
+#print axioms GLCJet.EtaleTensor.cancel_transport_right
+#print axioms GLCJet.EtaleTensor.cancel_transport_ideal
+#print axioms GLCJet.EtaleTensor.cancelTensorQuotient
+#print axioms GLCJet.EtaleTensor.cancelTensorQuotient_tmul_mk
+#print axioms GLCJet.EtaleTensor.pairMixed_from_baseChange
+#print axioms GLCJet.EtaleTensor.tripleMixed_from_baseChange
+#print axioms GLCJet.EtaleTensor.pairMixed_from_baseChange_mk
+#print axioms GLCJet.EtaleTensor.tripleMixed_from_baseChange_mk
+#print axioms GLCJet.EtaleTensor.pairJet_baseChange
+#print axioms GLCJet.EtaleTensor.tripleJet_baseChange
+#print axioms GLCJet.EtaleTensor.pairJet_baseChange_tmul_mk
+#print axioms GLCJet.EtaleTensor.tripleJet_baseChange_tmul_mk
+#print axioms GLCJet.EtaleTensor.Test.identityTriple_reads
+#print axioms GLCJet.EtaleTensor.Test.identityTriple_keeps_mixed
 #print axioms GLCJet.EtaleTensor.replaceFirst
 #print axioms GLCJet.EtaleTensor.replaceFirst_tmul
 #print axioms GLCJet.EtaleTensor.replaceFirstBaseChange
@@ -39828,6 +39858,9 @@ example (n : ℕ) :
 
 end EtaleMixedFaceSmoke
 
+
+example := GLCJet.EtaleTensor.Test.identityTriple_keeps_mixed
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39842,6 +39875,32 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.TensorQuotient.extended",
+    "GLCJet.TensorQuotient.forwardPre",
+    "GLCJet.TensorQuotient.forwardPre_kills",
+    "GLCJet.TensorQuotient.forward",
+    "GLCJet.TensorQuotient.forward_mk_tmul",
+    "GLCJet.TensorQuotient.factorRight",
+    "GLCJet.TensorQuotient.backward",
+    "GLCJet.TensorQuotient.backward_tmul_mk",
+    "GLCJet.TensorQuotient.tensor_backward_forward",
+    "GLCJet.TensorQuotient.tensor_forward_backward",
+    "GLCJet.TensorQuotient.tensorQuotientEquiv",
+    "GLCJet.EtaleTensor.changeLeftTensor",
+    "GLCJet.EtaleTensor.cancel_transport_right",
+    "GLCJet.EtaleTensor.cancel_transport_ideal",
+    "GLCJet.EtaleTensor.cancelTensorQuotient",
+    "GLCJet.EtaleTensor.cancelTensorQuotient_tmul_mk",
+    "GLCJet.EtaleTensor.pairMixed_from_baseChange",
+    "GLCJet.EtaleTensor.tripleMixed_from_baseChange",
+    "GLCJet.EtaleTensor.pairMixed_from_baseChange_mk",
+    "GLCJet.EtaleTensor.tripleMixed_from_baseChange_mk",
+    "GLCJet.EtaleTensor.pairJet_baseChange",
+    "GLCJet.EtaleTensor.tripleJet_baseChange",
+    "GLCJet.EtaleTensor.pairJet_baseChange_tmul_mk",
+    "GLCJet.EtaleTensor.tripleJet_baseChange_tmul_mk",
+    "GLCJet.EtaleTensor.Test.identityTriple_reads",
+    "GLCJet.EtaleTensor.Test.identityTriple_keeps_mixed",
     "GLCJet.EtaleTensor.replaceFirst",
     "GLCJet.EtaleTensor.replaceFirst_tmul",
     "GLCJet.EtaleTensor.replaceFirstBaseChange",

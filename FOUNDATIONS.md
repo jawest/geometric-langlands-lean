@@ -6998,3 +6998,11 @@ lifted middle endpoint for the face from point 1 to point 2. A
 [nonzero order-two test](GLCEtaleMiddleFaceTest.lean) distinguishes that
 endpoint from the initial one. These are ordinary finite-jet comparisons,
 not derived descent.
+
+[Base change for finite jets on formally étale charts](GLCEtaleJetBaseChangeEquiv.lean).
+The left-endpoint scalar extension of the actual two- and three-point jet
+rings agrees with the corresponding jet rings of the formally étale
+chart. Pure tensors give explicit reads in every endpoint. The
+[quadratic test](GLCEtaleJetBaseChangeTest.lean) keeps the nonzero mixed
+term on the identity chart. This is not yet chart-independent connection
+transport or derived descent.
