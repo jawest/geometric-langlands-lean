@@ -517,6 +517,11 @@ import GLCJetLeadingMiddleFaceTest
 import GLCJetCocycleLeadingDifference
 import GLCJetFiniteScalarCocycleUnique
 import GLCJetFiniteScalarCocycleTest
+import GLCJetMatrixLeadingCancellation
+import GLCJetMatrixCocycleUniqueness
+import GLCJetMatrixCocycleTest
+import GLCJetActualMatrixCocycle
+import GLCJetActualMatrixCocycleTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -39978,6 +39983,40 @@ example := GLCJet.CoefficientJet.LeadingFaceTest.freeze_midpoint_fails_in_order_
 example := GLCJet.CoefficientJet.FiniteScalarTest.signed_linear_defect
 example := GLCJet.CoefficientJet.FiniteScalarTest.quadratic_cocycle_order_two
 
+#print axioms GLCJet.CoefficientJet.matrix_mul_entries_in_pow
+#print axioms GLCJet.CoefficientJet.matrix_cocycle_leading_cancellation
+#print axioms GLCJet.CoefficientJet.faceMatrix
+#print axioms GLCJet.CoefficientJet.faceMatrix_one
+#print axioms GLCJet.CoefficientJet.faceMatrix_sub
+#print axioms GLCJet.CoefficientJet.matrixFiniteCocycle
+#print axioms GLCJet.CoefficientJet.matrixFiniteCocycle_restrict
+#print axioms GLCJet.CoefficientJet.matrix_cocycle_next_unique
+#print axioms GLCJet.CoefficientJet.finite_matrix_cocycle_unique
+#print axioms GLCJet.CoefficientJet.MatrixCocycleTest.shear
+#print axioms GLCJet.CoefficientJet.MatrixCocycleTest.twoDirections
+#print axioms GLCJet.CoefficientJet.MatrixCocycleTest.shear_is_cocycle
+#print axioms GLCJet.CoefficientJet.MatrixCocycleTest.signedIndex
+#print axioms GLCJet.CoefficientJet.MatrixCocycleTest.signedIndex_degree
+#print axioms GLCJet.CoefficientJet.MatrixCocycleTest.mixedRead
+#print axioms GLCJet.CoefficientJet.MatrixCocycleTest.mixedRead_signed
+#print axioms GLCJet.CoefficientJet.MatrixCocycleTest.noncommuting_order_read
+#print axioms GLCJet.CoefficientJet.ActualPairJet
+#print axioms GLCJet.CoefficientJet.representInPair
+#print axioms GLCJet.CoefficientJet.representInPair_coordinate
+#print axioms GLCJet.CoefficientJet.representInPair_surjective
+#print axioms GLCJet.CoefficientJet.representInPair_edge
+#print axioms GLCJet.CoefficientJet.actualMatrixCocycle
+#print axioms GLCJet.CoefficientJet.coordinate_cocycle_iff_actual
+#print axioms GLCJet.CoefficientJet.coordinate_cocycle_of_actual
+#print axioms GLCJet.CoefficientJet.representInPair_restrict
+#print axioms GLCJet.CoefficientJet.actual_matrix_cocycle_first_jet_unique
+#print axioms GLCJet.CoefficientJet.ActualMatrixCocycleTest.actual_shear_cocycle
+#print axioms GLCJet.CoefficientJet.ActualMatrixCocycleTest.actual_noncommuting_fails
+
+example := GLCJet.CoefficientJet.MatrixCocycleTest.noncommuting_order_read
+example := GLCJet.CoefficientJet.ActualMatrixCocycleTest.actual_shear_cocycle
+example := GLCJet.CoefficientJet.ActualMatrixCocycleTest.actual_noncommuting_fails
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39992,6 +40031,35 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.CoefficientJet.matrix_mul_entries_in_pow",
+    "GLCJet.CoefficientJet.matrix_cocycle_leading_cancellation",
+    "GLCJet.CoefficientJet.faceMatrix",
+    "GLCJet.CoefficientJet.faceMatrix_one",
+    "GLCJet.CoefficientJet.faceMatrix_sub",
+    "GLCJet.CoefficientJet.matrixFiniteCocycle",
+    "GLCJet.CoefficientJet.matrixFiniteCocycle_restrict",
+    "GLCJet.CoefficientJet.matrix_cocycle_next_unique",
+    "GLCJet.CoefficientJet.finite_matrix_cocycle_unique",
+    "GLCJet.CoefficientJet.MatrixCocycleTest.shear",
+    "GLCJet.CoefficientJet.MatrixCocycleTest.twoDirections",
+    "GLCJet.CoefficientJet.MatrixCocycleTest.shear_is_cocycle",
+    "GLCJet.CoefficientJet.MatrixCocycleTest.signedIndex",
+    "GLCJet.CoefficientJet.MatrixCocycleTest.signedIndex_degree",
+    "GLCJet.CoefficientJet.MatrixCocycleTest.mixedRead",
+    "GLCJet.CoefficientJet.MatrixCocycleTest.mixedRead_signed",
+    "GLCJet.CoefficientJet.MatrixCocycleTest.noncommuting_order_read",
+    "GLCJet.CoefficientJet.ActualPairJet",
+    "GLCJet.CoefficientJet.representInPair",
+    "GLCJet.CoefficientJet.representInPair_coordinate",
+    "GLCJet.CoefficientJet.representInPair_surjective",
+    "GLCJet.CoefficientJet.representInPair_edge",
+    "GLCJet.CoefficientJet.actualMatrixCocycle",
+    "GLCJet.CoefficientJet.coordinate_cocycle_iff_actual",
+    "GLCJet.CoefficientJet.coordinate_cocycle_of_actual",
+    "GLCJet.CoefficientJet.representInPair_restrict",
+    "GLCJet.CoefficientJet.actual_matrix_cocycle_first_jet_unique",
+    "GLCJet.CoefficientJet.ActualMatrixCocycleTest.actual_shear_cocycle",
+    "GLCJet.CoefficientJet.ActualMatrixCocycleTest.actual_noncommuting_fails",
     "GLCJet.CoefficientJet.scaleVariables",
     "GLCJet.CoefficientJet.scaleVariables_monomial",
     "GLCJet.CoefficientJet.scaleVariables_homogeneous",

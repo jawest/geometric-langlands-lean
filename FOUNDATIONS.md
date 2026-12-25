@@ -7036,3 +7036,13 @@ only in top degree modulo the next power. Over the rationals, the
 truncation of the exponential from its linear part, whose order-two defect
 has mixed coefficient −1. This is an ordinary polynomial-chart result,
 not a matrix, general chart, or derived comparison.
+
+[First-jet uniqueness for finite matrix cocycles](GLCJetActualMatrixCocycle.lean).
+On polynomial charts over a rational algebra, two finite-rank normalized
+matrix cocycles on the actual tensor-quotient jets agree if they agree
+under first-order truncation. The proof keeps the order of matrix
+multiplication and uses the true three face maps. In the
+[rank-two checks](GLCJetActualMatrixCocycleTest.lean), a shear satisfies
+the cocycle, while noncommuting short faces give a signed mixed-term
+obstruction. This is uniqueness for existing ordinary cocycles, not
+existence on general charts or a derived comparison.
