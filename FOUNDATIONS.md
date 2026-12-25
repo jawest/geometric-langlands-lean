@@ -6860,3 +6860,12 @@ uses the middle endpoint, not the original one; the
 [rational mixed term](GLCTriplePolynomialJetFaces.lean) is nonzero.
 This is an explicit polynomial jet model; it is not a curvature calculation
 or an equivalence of categories of stratifications.
+
+[Evaluation on the actual polynomial triple jets](GLCTriplePolynomialEvaluation.lean)
+accepts arbitrary difference-coordinate values in a nilpotent ideal,
+provided its indicated power vanishes. The
+[two routes in the square-zero rectangle](GLCTripleRectangleSamples.lean)
+use that constructor on the actual quotient. The routes start at the
+same source, see the signed short increments in opposite orders, and
+agree on every coordinate of the long endpoint. This does not yet
+compare their ordered matrix products or identify curvature.

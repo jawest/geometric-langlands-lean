@@ -439,6 +439,7 @@ import GLCPolynomialJetSigns
 import GLCPolynomialJetMixedTest
 import GLCFramedCurvatureTest
 import GLCTriplePolynomialFaceMaps
+import GLCTripleRectangleSamples
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22840,6 +22841,18 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.TripleCoordinates.evalActual
+#print axioms GLCJet.TripleCoordinates.evalActual_point0
+#print axioms GLCJet.TripleCoordinates.evalActual_point1X
+#print axioms GLCJet.TripleCoordinates.evalActual_point2X
+#print axioms GLCJet.TripleCoordinates.evalActual_step01
+#print axioms GLCJet.TripleCoordinates.evalActual_step12
+#print axioms GLCJet.TripleCoordinates.Rectangle.forward01
+#print axioms GLCJet.TripleCoordinates.Rectangle.forward12
+#print axioms GLCJet.TripleCoordinates.Rectangle.reverse01
+#print axioms GLCJet.TripleCoordinates.Rectangle.reverse12
+#print axioms GLCJet.TripleCoordinates.Rectangle.forward_source
+#print axioms GLCJet.TripleCoordinates.Rectangle.forward_reverse_same_end_X
 #print axioms GLCJet.TripleCoordinates.tripleEquiv
 #print axioms GLCJet.TripleCoordinates.coord_step01
 #print axioms GLCJet.TripleCoordinates.coord_step12
@@ -39034,6 +39047,32 @@ example : Ideal.Quotient.mk (variableIdeal ℚ (Fin 2)^3)
 
 end GLCTriplePolynomialCoordinateSmoke
 
+namespace GLCTripleRectangleSmoke
+open GLCJet.TaylorSquare GLCJet.TripleCoordinates GLCJet.TripleCoordinates.Rectangle
+open scoped GLCJet.TripleCoordinates
+set_option maxHeartbeats 2250000
+set_option synthInstance.maxHeartbeats 185000
+set_option synthInstance.maxSize 512
+
+example (i j : Fin 2) :
+    forward ℚ (Fin 2) i j (Ideal.Quotient.mk _ (step01 ℚ (Fin 2) i)) =
+      Xstep (A₀ ℚ (Fin 2)) := forward01 ℚ (Fin 2) i j
+
+example (i j : Fin 2) :
+    reverse ℚ (Fin 2) i j (Ideal.Quotient.mk _ (step12 ℚ (Fin 2) i)) =
+      Xstep (A₀ ℚ (Fin 2)) := reverse12 ℚ (Fin 2) i j
+
+example (i j : Fin 2) :
+    forward ℚ (Fin 2) i j (Ideal.Quotient.mk _ (step12 ℚ (Fin 2) j)) =
+      Ystep (A₀ ℚ (Fin 2)) := forward12 ℚ (Fin 2) i j
+
+example (i j l : Fin 2) :
+    forward ℚ (Fin 2) i j (Ideal.Quotient.mk _ (p2 ℚ (Fin 2) (MvPolynomial.X l))) =
+      reverse ℚ (Fin 2) i j (Ideal.Quotient.mk _ (p2 ℚ (Fin 2) (MvPolynomial.X l))) :=
+  forward_reverse_same_end_X ℚ (Fin 2) i j l
+
+end GLCTripleRectangleSmoke
+
 
 
 
@@ -41909,6 +41948,18 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.TripleCoordinates.evalActual",
+    "GLCJet.TripleCoordinates.evalActual_point0",
+    "GLCJet.TripleCoordinates.evalActual_point1X",
+    "GLCJet.TripleCoordinates.evalActual_point2X",
+    "GLCJet.TripleCoordinates.evalActual_step01",
+    "GLCJet.TripleCoordinates.evalActual_step12",
+    "GLCJet.TripleCoordinates.Rectangle.forward01",
+    "GLCJet.TripleCoordinates.Rectangle.forward12",
+    "GLCJet.TripleCoordinates.Rectangle.reverse01",
+    "GLCJet.TripleCoordinates.Rectangle.reverse12",
+    "GLCJet.TripleCoordinates.Rectangle.forward_source",
+    "GLCJet.TripleCoordinates.Rectangle.forward_reverse_same_end_X",
     "GLCJet.TripleCoordinates.tripleEquiv",
     "GLCJet.TripleCoordinates.coord_step01",
     "GLCJet.TripleCoordinates.coord_step12",
