@@ -449,6 +449,12 @@ import GLCJetActualQuadraticProduct
 import GLCJetActualQuadraticTest
 import GLCJetQuadraticPolarization
 import GLCJetQuadraticUnits
+import GLCJetCovariantCommutation
+import GLCJetSquareZeroCovariant
+import GLCJetCommutingExtension
+import GLCJetIteratedLeibniz
+import GLCJetCovariantLeibniz
+import GLCJetCovariantIterationTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22869,6 +22875,30 @@ set_option warningAsError true
 #print axioms GLCJet.PolyCoordinates.Quadratic.compare_correction
 #print axioms GLCJet.PolyCoordinates.Quadratic.order_one_cube
 #print axioms GLCJet.PolyCoordinates.Quadratic.onePlusUnit_read
+#print axioms GLCJet.FramedCurvature.Framed.directions_commutator
+#print axioms GLCJet.FramedCurvature.Framed.flat_iff_directions_commute
+#print axioms GLCJet.FramedCurvature.Framed.flat_iterates_commute
+#print axioms GLCJet.FramedCurvature.Extension
+#print axioms GLCJet.FramedCurvature.extensionDeriv
+#print axioms GLCJet.FramedCurvature.extension_fst
+#print axioms GLCJet.FramedCurvature.extension_snd
+#print axioms GLCJet.FramedCurvature.extension_iterate_snd
+#print axioms GLCJet.FramedCurvature.partials_commute
+#print axioms GLCJet.FramedCurvature.extension_commute
+#print axioms GLCJet.FramedCurvature.extension_iteration_commutes
+#print axioms GLCJet.FramedCurvature.deriv_iterate_mul
+#print axioms GLCJet.FramedCurvature.left
+#print axioms GLCJet.FramedCurvature.right
+#print axioms GLCJet.FramedCurvature.extension_left
+#print axioms GLCJet.FramedCurvature.extension_right
+#print axioms GLCJet.FramedCurvature.extension_iterate_left
+#print axioms GLCJet.FramedCurvature.extension_iterate_right
+#print axioms GLCJet.FramedCurvature.covariant_iterate_smul
+#print axioms GLCJet.FramedCurvature.IterationTest.U
+#print axioms GLCJet.FramedCurvature.IterationTest.first_on_source
+#print axioms GLCJet.FramedCurvature.IterationTest.first_on_target
+#print axioms GLCJet.FramedCurvature.IterationTest.second_reads_negative_two
+#print axioms GLCJet.FramedCurvature.IterationTest.second_on_input_nonzero
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39181,6 +39211,22 @@ example {R : Type} [CommRing R] (I : Ideal R) (hI : I^3 ≤ ⊥)
 
 end GLCJetQuadraticNoncommutingSmoke
 
+namespace GLCJetCovariantIterationSmoke
+open Function
+local notation "u" => (GLCJet.FramedCurvature.Framed.standard (0 : Fin 2))
+local notation "x" => (MvPolynomial.X 0 : GLCJet.FramedCurvature.Framed.P)
+local notation "step" => (GLCJet.FramedCurvature.Framed.direction 0
+  GLCJet.FramedCurvature.IterationTest.U :
+  GLCJet.FramedCurvature.Framed.Vec (Fin 2) → GLCJet.FramedCurvature.Framed.Vec (Fin 2))
+
+example : ((step^[2]) (x • u)) 1 = -2 :=
+  GLCJet.FramedCurvature.IterationTest.second_reads_negative_two
+
+example : (step^[2]) (x • u) ≠ 0 :=
+  GLCJet.FramedCurvature.IterationTest.second_on_input_nonzero
+
+end GLCJetCovariantIterationSmoke
+
 
 
 
@@ -42075,6 +42121,30 @@ expected = {
     "GLCJet.PolyCoordinates.Quadratic.compare_correction",
     "GLCJet.PolyCoordinates.Quadratic.order_one_cube",
     "GLCJet.PolyCoordinates.Quadratic.onePlusUnit_read",
+    "GLCJet.FramedCurvature.Framed.directions_commutator",
+    "GLCJet.FramedCurvature.Framed.flat_iff_directions_commute",
+    "GLCJet.FramedCurvature.Framed.flat_iterates_commute",
+    "GLCJet.FramedCurvature.Extension",
+    "GLCJet.FramedCurvature.extensionDeriv",
+    "GLCJet.FramedCurvature.extension_fst",
+    "GLCJet.FramedCurvature.extension_snd",
+    "GLCJet.FramedCurvature.extension_iterate_snd",
+    "GLCJet.FramedCurvature.partials_commute",
+    "GLCJet.FramedCurvature.extension_commute",
+    "GLCJet.FramedCurvature.extension_iteration_commutes",
+    "GLCJet.FramedCurvature.deriv_iterate_mul",
+    "GLCJet.FramedCurvature.left",
+    "GLCJet.FramedCurvature.right",
+    "GLCJet.FramedCurvature.extension_left",
+    "GLCJet.FramedCurvature.extension_right",
+    "GLCJet.FramedCurvature.extension_iterate_left",
+    "GLCJet.FramedCurvature.extension_iterate_right",
+    "GLCJet.FramedCurvature.covariant_iterate_smul",
+    "GLCJet.FramedCurvature.IterationTest.U",
+    "GLCJet.FramedCurvature.IterationTest.first_on_source",
+    "GLCJet.FramedCurvature.IterationTest.first_on_target",
+    "GLCJet.FramedCurvature.IterationTest.second_reads_negative_two",
+    "GLCJet.FramedCurvature.IterationTest.second_on_input_nonzero",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",

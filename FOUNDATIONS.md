@@ -6893,3 +6893,15 @@ uses equality of the two signed derivative/commutator coefficients,
 and the [finite matrix inverse](GLCJetQuadraticUnits.lean) has the
 negative linear and positive quadratic signs. These are ingredients
 for order-two transport, not yet a full construction from flatness.
+
+[Covariant commutation](GLCJetCovariantCommutation.lean) identifies the
+ordered direction commutator with the intrinsic curvature matrix.
+The [square-zero extension](GLCJetSquareZeroCovariant.lean) packages
+each covariant direction as an honest algebra derivation, and
+flatness makes those [lifted derivations and their iterates commute](GLCJetCommutingExtension.lean).
+The [binomial Leibniz formula](GLCJetIteratedLeibniz.lean) then
+[projects to the module coefficient formula](GLCJetCovariantLeibniz.lean).
+A [rank-two signed test](GLCJetCovariantIterationTest.lean) reads
+`-2` from a nonzero middle binomial term; both endpoint terms vanish.
+This does not yet construct divided-power jet transport or prove its
+cocycle condition.
