@@ -434,6 +434,7 @@ import GLCJetExponentialAdditive
 import GLCJetExponentialRational
 import GLCJetExponentialPolynomial
 import GLCDGExponentialHomotopy
+import GLCJetGaugeOrderedTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22835,6 +22836,20 @@ set_option warningAsError true
 #print axioms GLCCurveTensorPointwiseTest.signed_pointwise
 #print axioms GLCCurveTensorPointwiseTest.inverse_on_generator
 #print axioms GLCCurveFlatTensor.FlatCharts
+#print axioms GLCJet.GaugeTransport.along_formula
+#print axioms GLCJet.GaugeTransport.cocycle
+#print axioms GLCJet.GaugeTransport.gauge_invertibles
+#print axioms GLCJet.GaugeTransport.Shear.map_upper
+#print axioms GLCJet.GaugeTransport.Shear.map_lower
+#print axioms GLCJet.GaugeTransport.Shear.forward00
+#print axioms GLCJet.GaugeTransport.Shear.reversed00
+#print axioms GLCJet.GaugeTransport.Shear.read_point_scalar
+#print axioms GLCJet.GaugeTransport.evaluate_along
+#print axioms GLCJet.GaugeTransport.Shear.read01
+#print axioms GLCJet.GaugeTransport.Shear.read12
+#print axioms GLCJet.GaugeTransport.Shear.read02_mixed
+#print axioms GLCJet.GaugeTransport.Shear.reversed_short_edges_00
+#print axioms GLCJet.GaugeTransport.Shear.ordered_cocycle_detected
 #print axioms GLCJet.DGExponential.boundary_range
 #print axioms GLCJet.DGExponential.boundary_injective
 #print axioms GLCJet.DGExponential.edge_semilinear
@@ -38895,6 +38910,22 @@ example : cls (1+x) = IsNilpotent.exp (cls x) := frame_ratio_in_homology
 
 end GLCDGExponentialSmoke
 
+namespace GLCJetGaugeOrderedSmoke
+open GLCJet.GaugeTransport GLCJet.GaugeTransport.Shear
+open GLCJet.SecondDiagonal.Test GLCSecondOrderControl
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+
+example : (readG (along ℚ P 2 0 2 G)) 0 0 = 1+s*t := read02_mixed
+
+example : (readG (along ℚ P 2 1 2 G * along ℚ P 2 0 1 G)) 0 0 = 1 :=
+  reversed_short_edges_00
+
+example : along ℚ P 2 1 2 G * along ℚ P 2 0 1 G ≠ along ℚ P 2 0 2 G :=
+  ordered_cocycle_detected
+
+end GLCJetGaugeOrderedSmoke
+
 
 
 
@@ -41770,6 +41801,20 @@ expected = {
     "GLCCurveTensorPointwiseTest.signed_pointwise",
     "GLCCurveTensorPointwiseTest.inverse_on_generator",
     "GLCCurveFlatTensor.FlatCharts",
+    "GLCJet.GaugeTransport.along_formula",
+    "GLCJet.GaugeTransport.cocycle",
+    "GLCJet.GaugeTransport.gauge_invertibles",
+    "GLCJet.GaugeTransport.Shear.map_upper",
+    "GLCJet.GaugeTransport.Shear.map_lower",
+    "GLCJet.GaugeTransport.Shear.forward00",
+    "GLCJet.GaugeTransport.Shear.reversed00",
+    "GLCJet.GaugeTransport.Shear.read_point_scalar",
+    "GLCJet.GaugeTransport.evaluate_along",
+    "GLCJet.GaugeTransport.Shear.read01",
+    "GLCJet.GaugeTransport.Shear.read12",
+    "GLCJet.GaugeTransport.Shear.read02_mixed",
+    "GLCJet.GaugeTransport.Shear.reversed_short_edges_00",
+    "GLCJet.GaugeTransport.Shear.ordered_cocycle_detected",
     "GLCJet.DGExponential.boundary_range",
     "GLCJet.DGExponential.boundary_injective",
     "GLCJet.DGExponential.edge_semilinear",

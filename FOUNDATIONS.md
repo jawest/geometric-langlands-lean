@@ -6819,3 +6819,12 @@ and its transported degree-zero frame differs by x², a boundary but
 not zero. Multiplication by 1+x is a [cochain homotopy equivalence](GLCDGExponentialHomotopy.lean), while not a polynomial unit.
 This is a local comparison model; it is not a construction of the
 upstream DG prestack section or identification of a vacuum pushforward.
+
+[Pure-gauge transport](GLCJetGaugeTransport.lean) is G(source)⁻¹G(target)
+on the actual finite diagonal. It obeys the ordered cocycle on the
+actual total-order three-point quotient and commutes with principal
+localization. The [rank-two rational test](GLCJetGaugeOrderedTest.lean)
+uses two shears in the actual sampled triple. The long-edge upper-left
+entry reads 1+st, while reversing the short steps reads 1, with st
+nonzero. This checks the order of composition; it does not assert that
+every flat connection is a pure gauge.
