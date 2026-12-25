@@ -7086,3 +7086,16 @@ land in separate variable families, and subtracting the latter from the
 former reads as +1 and −1 in the two corresponding first-order directions.
 This result does not yet identify the full face maps (notably the middle
 scalar action on face 12) or prove étale cocycle uniqueness.
+
+### Actual face formulas in formally étale jet coordinates
+
+`GLCEtalePolynomialFaces.lean` conjugates the genuine pair-to-triple face
+maps by the previously checked formally étale coordinate comparisons.
+The pair difference maps to the first step on 01, the sum on 02, and
+the second step on 12. Constant coefficients point to the initial
+endpoint on 01 and 02, and to the actual middle endpoint on 12.
+The latter agrees with the initial coefficient after augmentation,
+but not on all higher jets: on a rational polynomial chart the
+middle generator reads +1 in the first-step direction, versus zero
+if the coefficient is frozen. This does not yet prove formally étale
+cocycle uniqueness or derived interoperability.

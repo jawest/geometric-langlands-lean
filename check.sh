@@ -528,6 +528,7 @@ import GLCJetHomogeneousIdealTop
 import GLCJetHomogeneousActualEndpoint
 import GLCMixedPairPolynomialCoordinates
 import GLCMixedTriplePolynomialCoordinates
+import GLCEtalePolynomialFaces
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40131,6 +40132,30 @@ example :=
     intro B _ _ I _
     exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun f => ⟨Algebra.ofId _ B, Subsingleton.elim _ f⟩⟩
   GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step_contrast ℚ PUnit (MvPolynomial PUnit ℚ) PUnit.unit
+#print axioms GLCJet.EtalePolynomialFaces.P
+#print axioms GLCJet.EtalePolynomialFaces.edgeCoordinate
+#print axioms GLCJet.EtalePolynomialFaces.differ_on_edge
+#print axioms GLCJet.EtalePolynomialFaces.zero_endpoint_pair_coordinate
+#print axioms GLCJet.EtalePolynomialFaces.constant_on_edge
+#print axioms GLCJet.EtalePolynomialFaces.step_on_01
+#print axioms GLCJet.EtalePolynomialFaces.step_on_12
+#print axioms GLCJet.EtalePolynomialFaces.step_on_02
+#print axioms GLCJet.EtalePolynomialFaces.zero_endpoint_triple_coordinate
+#print axioms GLCJet.EtalePolynomialFaces.constant_on_01
+#print axioms GLCJet.EtalePolynomialFaces.constant_on_02
+#print axioms GLCJet.EtalePolynomialFaces.coordinateAugmentation
+#print axioms GLCJet.EtalePolynomialFaces.coordinateAugmentation_actual
+#print axioms GLCJet.EtalePolynomialFaces.middle_coefficient_augmentation
+#print axioms GLCJet.EtalePolynomialFaces.base_generator_on_12
+#print axioms GLCJet.EtalePolynomialFaces.middle_coefficient_signed_control
+example := @GLCJet.EtalePolynomialFaces.step_on_02
+example := @GLCJet.EtalePolynomialFaces.middle_coefficient_augmentation
+example :=
+  letI : Algebra.FormallyEtale (MvPolynomial PUnit ℚ) (MvPolynomial PUnit ℚ) := by
+    constructor
+    intro B _ _ I _
+    exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun f => ⟨Algebra.ofId _ B, Subsingleton.elim _ f⟩⟩
+  GLCJet.EtalePolynomialFaces.middle_coefficient_signed_control ℚ PUnit (MvPolynomial PUnit ℚ) PUnit.unit
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40209,6 +40234,22 @@ expected = {
     "GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step01",
     "GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step12",
     "GLCJet.MixedTripleCoordinates.etaleTripleCoordinate_step_contrast",
+    "GLCJet.EtalePolynomialFaces.P",
+    "GLCJet.EtalePolynomialFaces.edgeCoordinate",
+    "GLCJet.EtalePolynomialFaces.differ_on_edge",
+    "GLCJet.EtalePolynomialFaces.zero_endpoint_pair_coordinate",
+    "GLCJet.EtalePolynomialFaces.constant_on_edge",
+    "GLCJet.EtalePolynomialFaces.step_on_01",
+    "GLCJet.EtalePolynomialFaces.step_on_12",
+    "GLCJet.EtalePolynomialFaces.step_on_02",
+    "GLCJet.EtalePolynomialFaces.zero_endpoint_triple_coordinate",
+    "GLCJet.EtalePolynomialFaces.constant_on_01",
+    "GLCJet.EtalePolynomialFaces.constant_on_02",
+    "GLCJet.EtalePolynomialFaces.coordinateAugmentation",
+    "GLCJet.EtalePolynomialFaces.coordinateAugmentation_actual",
+    "GLCJet.EtalePolynomialFaces.middle_coefficient_augmentation",
+    "GLCJet.EtalePolynomialFaces.base_generator_on_12",
+    "GLCJet.EtalePolynomialFaces.middle_coefficient_signed_control",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",
