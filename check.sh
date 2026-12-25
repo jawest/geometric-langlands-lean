@@ -470,6 +470,8 @@ import GLCJetFiniteTaylorHom
 import GLCJetTaylorGenerator
 import GLCJetTaylorActualEndpoint
 import GLCJetTaylorEndpointTest
+import GLCJetTransportEndpointLaw
+import GLCJetTransportEndpointLawTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -22978,6 +22980,12 @@ set_option warningAsError true
 #print axioms GLCJet.OrdinaryTransport.target_X
 #print axioms GLCJet.OrdinaryTransport.scalar_taylor_is_target
 #print axioms GLCJet.OrdinaryTransport.Test.product_endpoint_order_two
+#print axioms GLCJet.OrdinaryTransport.transport_coordinate_rectangular
+#print axioms GLCJet.OrdinaryTransport.transport_target_semilinear_pos
+#print axioms GLCJet.OrdinaryTransport.zero_target_is_source
+#print axioms GLCJet.OrdinaryTransport.transport_target_semilinear
+#print axioms GLCJet.OrdinaryTransport.Test.signed_target_product
+#print axioms GLCJet.OrdinaryTransport.Test.rank_two_zero_order
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.reverse_middle
 #print axioms GLCJet.TripleCoordinates.Rectangle.forward_target
@@ -39346,6 +39354,29 @@ example :
 
 end GLCJetTaylorActualEndpointSmoke
 
+namespace GLCJetModuleEndpointSmoke
+open GLCJet.OrdinaryTransport
+local notation "x" => (MvPolynomial.X 0 : B)
+local notation "y" => (MvPolynomial.X 1 : B)
+local notation "e" => GLCJet.FramedCurvature.Framed.standard (0 : Fin 2)
+local notation "L" => GLCJet.FramedCurvature.IterationTest.U
+local notation "src" => sourceCoord 2
+local notation "step" => increment 2
+local notation "read" => GLCJet.PolyCoordinates.truncatedCoordinateEquiv ℚ (Fin 2) 2
+
+example :
+    read (transport L 0 2 ((-(x*y)) • e) 0) =
+      -(src x * src y + step 0 * src y + src x * step 1 + step 0 * step 1) *
+        read (transport L 0 2 e 0) :=
+  GLCJet.OrdinaryTransport.Test.signed_target_product
+
+example (a : B) :
+    transport L 0 0 (a • e) 0 =
+      Ideal.Quotient.mk _ (GLCJet.PolyCoordinates.lower ℚ (Fin 2) a) :=
+  GLCJet.OrdinaryTransport.Test.rank_two_zero_order a
+
+end GLCJetModuleEndpointSmoke
+
 
 
 
@@ -42328,6 +42359,12 @@ expected = {
     "GLCJet.OrdinaryTransport.target_X",
     "GLCJet.OrdinaryTransport.scalar_taylor_is_target",
     "GLCJet.OrdinaryTransport.Test.product_endpoint_order_two",
+    "GLCJet.OrdinaryTransport.transport_coordinate_rectangular",
+    "GLCJet.OrdinaryTransport.transport_target_semilinear_pos",
+    "GLCJet.OrdinaryTransport.zero_target_is_source",
+    "GLCJet.OrdinaryTransport.transport_target_semilinear",
+    "GLCJet.OrdinaryTransport.Test.signed_target_product",
+    "GLCJet.OrdinaryTransport.Test.rank_two_zero_order",
     "GLCJet.TripleCoordinates.Rectangle.forward_middle",
     "GLCJet.TripleCoordinates.Rectangle.reverse_middle",
     "GLCJet.TripleCoordinates.Rectangle.forward_target",
