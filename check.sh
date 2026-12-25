@@ -489,6 +489,17 @@ import GLCFormallyEtaleQuotientPowers
 import GLCFormallyEtalePowerTower
 import GLCFormallyEtaleSplitSheetTest
 import GLCEtaleRamificationControl
+import GLCEtaleTensorChange
+import GLCEtaleRingMapComp
+import GLCEtaleTensorSecond
+import GLCEtaleTwoPointJets
+import GLCEtaleTripleFactors
+import GLCEtalePairMixedIdeal
+import GLCEtaleLeftPairJets
+import GLCEtaleLeftJets
+import GLCEtaleLeftJetFaces
+import GLCEtaleTripleMixedIdeal
+import GLCEtaleMiddleFaceTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -1108,6 +1119,74 @@ import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.MvPolynomial.Basic
 open CategoryTheory
 set_option warningAsError true
+#print axioms GLCJet.EtaleTensor.replaceFirst
+#print axioms GLCJet.EtaleTensor.replaceFirst_tmul
+#print axioms GLCJet.EtaleTensor.replaceFirstBaseChange
+#print axioms GLCJet.EtaleTensor.replaceFirst_formallyEtale
+#print axioms GLCJet.EtaleTensor.formallyEtale_ringEquiv
+#print axioms GLCJet.EtaleTensor.formallyEtale_comp_ringHom
+#print axioms GLCJet.EtaleTensor.replaceSecond
+#print axioms GLCJet.EtaleTensor.replaceSecond_tmul
+#print axioms GLCJet.EtaleTensor.swapRightLeft
+#print axioms GLCJet.EtaleTensor.replaceSecondBaseChange
+#print axioms GLCJet.EtaleTensor.replaceSecond_formallyEtale
+#print axioms GLCJet.EtaleTensor.pairMixedIdeal
+#print axioms GLCJet.EtaleTensor.pair_right_augmentation_surj
+#print axioms GLCJet.EtaleTensor.replaceFirstJetEquiv
+#print axioms GLCJet.EtaleTensor.replaceFirstJetEquiv_mk
+#print axioms GLCJet.EtaleTensor.replaceFirstJetEquiv_endpoints
+#print axioms GLCJet.EtaleTensor.replaceLast
+#print axioms GLCJet.EtaleTensor.replaceLast_tmul
+#print axioms GLCJet.EtaleTensor.replaceLast_formallyEtale
+#print axioms GLCJet.EtaleTensor.replaceMiddle
+#print axioms GLCJet.EtaleTensor.replaceMiddle_tmul
+#print axioms GLCJet.EtaleTensor.replaceMiddle_formallyEtale
+#print axioms GLCJet.EtaleTensor.pairOriginalToMixed
+#print axioms GLCJet.EtaleTensor.mixedFold
+#print axioms GLCJet.EtaleTensor.mixedFold_tmul
+#print axioms GLCJet.EtaleTensor.mixedFold_replaceSecond
+#print axioms GLCJet.EtaleTensor.mixedExtendedIdeal
+#print axioms GLCJet.EtaleTensor.mixed_quotient_endpoints
+#print axioms GLCJet.EtaleTensor.mixed_quotient_factors
+#print axioms GLCJet.EtaleTensor.mixedFold_original
+#print axioms GLCJet.EtaleTensor.mixedExtendedIdeal_eq_kernel
+#print axioms GLCJet.EtaleTensor.pairLeftMixedIdeal
+#print axioms GLCJet.EtaleTensor.pair_left_augmentation_surj
+#print axioms GLCJet.EtaleTensor.leftPairJetEquiv
+#print axioms GLCJet.EtaleTensor.leftPairJetEquiv_mk
+#print axioms GLCJet.EtaleTensor.pairLeftMixedIdeal_eq_extended
+#print axioms GLCJet.EtaleTensor.leftPairJetEquiv_endpoints
+#print axioms GLCJet.EtaleTensor.replaceAwayFromLeft
+#print axioms GLCJet.EtaleTensor.replaceAwayFromLeft_tmul
+#print axioms GLCJet.EtaleTensor.tripleLeftMixedIdeal
+#print axioms GLCJet.EtaleTensor.triple_left_augmentation_surj
+#print axioms GLCJet.EtaleTensor.leftTripleJetEquiv
+#print axioms GLCJet.EtaleTensor.leftTripleJetEquiv_mk
+#print axioms GLCJet.EtaleTensor.mixedFace01
+#print axioms GLCJet.EtaleTensor.mixedFace02
+#print axioms GLCJet.EtaleTensor.mixedFace01_compatible
+#print axioms GLCJet.EtaleTensor.mixedFace02_compatible
+#print axioms GLCJet.EtaleTensor.mixedFace_ideal
+#print axioms GLCJet.EtaleTensor.mixedFaceJet
+#print axioms GLCJet.EtaleTensor.mixedFaceJet_compatible
+#print axioms GLCJet.EtaleTensor.leftPairJetRingEquiv
+#print axioms GLCJet.EtaleTensor.leftTripleJetRingEquiv
+#print axioms GLCJet.EtaleTensor.mixedFace12Jet
+#print axioms GLCJet.EtaleTensor.mixedLeftEndpoint
+#print axioms GLCJet.EtaleTensor.mixedLiftedMiddle
+#print axioms GLCJet.EtaleTensor.mixedFace12_left_is_middle
+#print axioms GLCJet.EtaleTensor.tripleOriginalToMixed
+#print axioms GLCJet.EtaleTensor.tripleMixedFold
+#print axioms GLCJet.EtaleTensor.tripleExtendedIdeal
+#print axioms GLCJet.EtaleTensor.mixedPoint0
+#print axioms GLCJet.EtaleTensor.mixedPoint1
+#print axioms GLCJet.EtaleTensor.mixedPoint2
+#print axioms GLCJet.EtaleTensor.triple_extended_endpoints
+#print axioms GLCJet.EtaleTensor.triple_mixedFold_tmul
+#print axioms GLCJet.EtaleTensor.triple_mixed_quotient_factors
+#print axioms GLCJet.EtaleTensor.tripleMixedFold_original
+#print axioms GLCJet.EtaleTensor.tripleLeftMixedIdeal_eq_extended
+#print axioms GLCJet.EtaleTensor.Test.mixedFace12_not_initial
 #print axioms GLCAffineStalkTensor.tensorAtPrime
 #print axioms GLCAffineStalkTensor.tensorAtPrime_tmul
 #print axioms GLCAffineStalkTensor.StalkSource
@@ -39729,6 +39808,26 @@ example : vertical true moving 2 0 ≠ 0 ∧ vertical true moving 3 1 ≠ 0 := s
 
 end GLCAmitsurBarVerticalSmoke
 
+
+section EtaleMixedFaceSmoke
+open scoped TensorProduct GLCJet.TripleCoordinates
+open GLCJet.SecondDiagonal GLCJet.EtaleTensor
+local notation "P" => GLCJet.SecondDiagonal.Test.P
+local notation "x" => (MvPolynomial.X 0 : P)
+local instance : Algebra.FormallyEtale P P :=
+  formallyEtale_ringEquiv (RingEquiv.refl P)
+
+example : mixedFace12Jet ℚ P P 2 (mixedLeftEndpoint ℚ P P 2 x) ≠
+    Ideal.Quotient.mk _ (x ⊗ₜ[ℚ] ((1:P) ⊗ₜ[ℚ] (1:P))) :=
+  GLCJet.EtaleTensor.Test.mixedFace12_not_initial
+
+example (n : ℕ) :
+    mixedFace12Jet ℚ P P n (mixedLeftEndpoint ℚ P P n x) =
+      mixedLiftedMiddle ℚ P P n x :=
+  mixedFace12_left_is_middle ℚ P P n x
+
+end EtaleMixedFaceSmoke
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39743,6 +39842,74 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.EtaleTensor.replaceFirst",
+    "GLCJet.EtaleTensor.replaceFirst_tmul",
+    "GLCJet.EtaleTensor.replaceFirstBaseChange",
+    "GLCJet.EtaleTensor.replaceFirst_formallyEtale",
+    "GLCJet.EtaleTensor.formallyEtale_ringEquiv",
+    "GLCJet.EtaleTensor.formallyEtale_comp_ringHom",
+    "GLCJet.EtaleTensor.replaceSecond",
+    "GLCJet.EtaleTensor.replaceSecond_tmul",
+    "GLCJet.EtaleTensor.swapRightLeft",
+    "GLCJet.EtaleTensor.replaceSecondBaseChange",
+    "GLCJet.EtaleTensor.replaceSecond_formallyEtale",
+    "GLCJet.EtaleTensor.pairMixedIdeal",
+    "GLCJet.EtaleTensor.pair_right_augmentation_surj",
+    "GLCJet.EtaleTensor.replaceFirstJetEquiv",
+    "GLCJet.EtaleTensor.replaceFirstJetEquiv_mk",
+    "GLCJet.EtaleTensor.replaceFirstJetEquiv_endpoints",
+    "GLCJet.EtaleTensor.replaceLast",
+    "GLCJet.EtaleTensor.replaceLast_tmul",
+    "GLCJet.EtaleTensor.replaceLast_formallyEtale",
+    "GLCJet.EtaleTensor.replaceMiddle",
+    "GLCJet.EtaleTensor.replaceMiddle_tmul",
+    "GLCJet.EtaleTensor.replaceMiddle_formallyEtale",
+    "GLCJet.EtaleTensor.pairOriginalToMixed",
+    "GLCJet.EtaleTensor.mixedFold",
+    "GLCJet.EtaleTensor.mixedFold_tmul",
+    "GLCJet.EtaleTensor.mixedFold_replaceSecond",
+    "GLCJet.EtaleTensor.mixedExtendedIdeal",
+    "GLCJet.EtaleTensor.mixed_quotient_endpoints",
+    "GLCJet.EtaleTensor.mixed_quotient_factors",
+    "GLCJet.EtaleTensor.mixedFold_original",
+    "GLCJet.EtaleTensor.mixedExtendedIdeal_eq_kernel",
+    "GLCJet.EtaleTensor.pairLeftMixedIdeal",
+    "GLCJet.EtaleTensor.pair_left_augmentation_surj",
+    "GLCJet.EtaleTensor.leftPairJetEquiv",
+    "GLCJet.EtaleTensor.leftPairJetEquiv_mk",
+    "GLCJet.EtaleTensor.pairLeftMixedIdeal_eq_extended",
+    "GLCJet.EtaleTensor.leftPairJetEquiv_endpoints",
+    "GLCJet.EtaleTensor.replaceAwayFromLeft",
+    "GLCJet.EtaleTensor.replaceAwayFromLeft_tmul",
+    "GLCJet.EtaleTensor.tripleLeftMixedIdeal",
+    "GLCJet.EtaleTensor.triple_left_augmentation_surj",
+    "GLCJet.EtaleTensor.leftTripleJetEquiv",
+    "GLCJet.EtaleTensor.leftTripleJetEquiv_mk",
+    "GLCJet.EtaleTensor.mixedFace01",
+    "GLCJet.EtaleTensor.mixedFace02",
+    "GLCJet.EtaleTensor.mixedFace01_compatible",
+    "GLCJet.EtaleTensor.mixedFace02_compatible",
+    "GLCJet.EtaleTensor.mixedFace_ideal",
+    "GLCJet.EtaleTensor.mixedFaceJet",
+    "GLCJet.EtaleTensor.mixedFaceJet_compatible",
+    "GLCJet.EtaleTensor.leftPairJetRingEquiv",
+    "GLCJet.EtaleTensor.leftTripleJetRingEquiv",
+    "GLCJet.EtaleTensor.mixedFace12Jet",
+    "GLCJet.EtaleTensor.mixedLeftEndpoint",
+    "GLCJet.EtaleTensor.mixedLiftedMiddle",
+    "GLCJet.EtaleTensor.mixedFace12_left_is_middle",
+    "GLCJet.EtaleTensor.tripleOriginalToMixed",
+    "GLCJet.EtaleTensor.tripleMixedFold",
+    "GLCJet.EtaleTensor.tripleExtendedIdeal",
+    "GLCJet.EtaleTensor.mixedPoint0",
+    "GLCJet.EtaleTensor.mixedPoint1",
+    "GLCJet.EtaleTensor.mixedPoint2",
+    "GLCJet.EtaleTensor.triple_extended_endpoints",
+    "GLCJet.EtaleTensor.triple_mixedFold_tmul",
+    "GLCJet.EtaleTensor.triple_mixed_quotient_factors",
+    "GLCJet.EtaleTensor.tripleMixedFold_original",
+    "GLCJet.EtaleTensor.tripleLeftMixedIdeal_eq_extended",
+    "GLCJet.EtaleTensor.Test.mixedFace12_not_initial",
     "GLCSpectral.LaurentUnit.Conormal.preserves_ideal",
     "GLCSpectral.LaurentUnit.Conormal.conormalMap",
     "GLCSpectral.LaurentUnit.Conormal.maps_equation",

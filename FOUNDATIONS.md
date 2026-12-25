@@ -6987,3 +6987,14 @@ keeps a nonzero dual-number direction on the selected component and
 kills the other component's idempotent. A [ramified square](GLCEtaleRamificationControl.lean)
 supplies a negative lifting test. This is an abstract algebra lemma,
 not yet the identification of a chart's actual tensor diagonal.
+
+[Mixed tensor diagonals on formally étale charts](GLCEtaleLeftJets.lean).
+Lean identifies actual finite two- and three-point diagonal quotients
+when the first chart is fixed and the other tensor factors are replaced
+along a formally étale map. The [pair](GLCEtalePairMixedIdeal.lean) and
+[triple](GLCEtaleTripleMixedIdeal.lean) ideals are extended from the smaller
+chart. The [face comparisons](GLCEtaleLeftJetFaces.lean) use the actual
+lifted middle endpoint for the face from point 1 to point 2. A
+[nonzero order-two test](GLCEtaleMiddleFaceTest.lean) distinguishes that
+endpoint from the initial one. These are ordinary finite-jet comparisons,
+not derived descent.
