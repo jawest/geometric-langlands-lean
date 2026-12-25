@@ -504,6 +504,8 @@ import GLCTensorQuotientBaseChange
 import GLCEtaleTensorQuotientChart
 import GLCEtaleJetBaseChangeEquiv
 import GLCEtaleJetBaseChangeTest
+import GLCJetLowCoefficient
+import GLCJetLowCoefficientTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -39861,6 +39863,23 @@ end EtaleMixedFaceSmoke
 
 example := GLCJet.EtaleTensor.Test.identityTriple_keeps_mixed
 
+#print axioms GLCJet.CoefficientJet.depthIdeal
+#print axioms GLCJet.CoefficientJet.depthIdeal_mul
+#print axioms GLCJet.CoefficientJet.varsIdeal
+#print axioms GLCJet.CoefficientJet.varsIdeal_depth
+#print axioms GLCJet.CoefficientJet.monomial_mem_vars_power
+#print axioms GLCJet.CoefficientJet.varsIdeal_power_eq_depth
+#print axioms GLCJet.CoefficientJet.lowCoeff
+#print axioms GLCJet.CoefficientJet.lowCoeff_mk
+#print axioms GLCJet.CoefficientJet.lowCoeff_ext
+#print axioms GLCJet.CoefficientJet.Test.mixedIndex
+#print axioms GLCJet.CoefficientJet.Test.mixedIndex_degree
+#print axioms GLCJet.CoefficientJet.Test.mixedRead
+#print axioms GLCJet.CoefficientJet.Test.mixed_read_signed
+#print axioms GLCJet.CoefficientJet.Test.actual_mixed_read_signed
+
+example := GLCJet.CoefficientJet.Test.actual_mixed_read_signed
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -39875,6 +39894,20 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.CoefficientJet.depthIdeal",
+    "GLCJet.CoefficientJet.depthIdeal_mul",
+    "GLCJet.CoefficientJet.varsIdeal",
+    "GLCJet.CoefficientJet.varsIdeal_depth",
+    "GLCJet.CoefficientJet.monomial_mem_vars_power",
+    "GLCJet.CoefficientJet.varsIdeal_power_eq_depth",
+    "GLCJet.CoefficientJet.lowCoeff",
+    "GLCJet.CoefficientJet.lowCoeff_mk",
+    "GLCJet.CoefficientJet.lowCoeff_ext",
+    "GLCJet.CoefficientJet.Test.mixedIndex",
+    "GLCJet.CoefficientJet.Test.mixedIndex_degree",
+    "GLCJet.CoefficientJet.Test.mixedRead",
+    "GLCJet.CoefficientJet.Test.mixed_read_signed",
+    "GLCJet.CoefficientJet.Test.actual_mixed_read_signed",
     "GLCJet.TensorQuotient.extended",
     "GLCJet.TensorQuotient.forwardPre",
     "GLCJet.TensorQuotient.forwardPre_kills",

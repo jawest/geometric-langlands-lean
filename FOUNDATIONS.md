@@ -7006,3 +7006,12 @@ chart. Pure tensors give explicit reads in every endpoint. The
 [quadratic test](GLCEtaleJetBaseChangeTest.lean) keeps the nonzero mixed
 term on the identity chart. This is not yet chart-independent connection
 transport or derived descent.
+
+[Coefficient detection in finite polynomial jet rings](GLCJetLowCoefficient.lean).
+The power of the variable ideal equals the polynomials whose coefficients
+below the corresponding total degree vanish. These coefficients define
+linear maps on the quotient and jointly detect equality. The
+[signed regression](GLCJetLowCoefficientTest.lean) sends the negative
+product of two successive differences on the actual triple tensor
+diagonal through its coordinate isomorphism and reads coefficient −1.
+The coefficient recurrence for arbitrary stratifications is separate.
