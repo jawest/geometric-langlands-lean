@@ -524,6 +524,8 @@ import GLCJetActualMatrixCocycle
 import GLCJetActualMatrixCocycleTest
 import GLCJetNonlinearEndpointFixture
 import GLCJetNonlinearFrameFixture
+import GLCJetHomogeneousIdealTop
+import GLCJetHomogeneousActualEndpoint
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40046,6 +40048,12 @@ example := GLCJet.NonlinearEndpointFixture.long_frame_matches_u
 example := GLCJet.NonlinearEndpointFixture.frozen_middle_loses_mixed
 example := GLCJet.NonlinearEndpointFixture.reversed_frame_inverse
 
+#print axioms GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal
+#print axioms GLCJet.SecondDiagonal.point2_sub_point1_mem_total
+#print axioms GLCJet.SecondDiagonal.middle_coefficients_agree_on_top
+
+example := @GLCJet.SecondDiagonal.middle_coefficients_agree_on_top
+
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40060,6 +40068,9 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
+    "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
+    "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",
     "GLCJet.NonlinearEndpointFixture.c",
     "GLCJet.NonlinearEndpointFixture.δ₀₁",
     "GLCJet.NonlinearEndpointFixture.δ₁₂",

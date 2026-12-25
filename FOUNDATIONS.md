@@ -7055,3 +7055,12 @@ The ordinary exponential frame has mixed coefficient 1; freezing the
 wrong midpoint gives 7/9 and linearizing the change gives 11/9.
 Reversing transport gives the inverse. This is a concrete local
 comparison test, not a chart-independence theorem or upstream replay.
+
+[Homogeneous endpoint comparison on actual triple jets](GLCJetHomogeneousActualEndpoint.lean).
+For any commutative base algebra, a homogeneous expression of degree n in
+the successive differences has the same image at order n whether its
+coefficients are read at the middle or initial endpoint. The proof uses
+[ideal-valued evaluation congruence](GLCJetHomogeneousIdealTop.lean):
+changing coefficients modulo an ideal changes the degree-n evaluation
+only in its (n+1)-st power. This does not equate the full endpoint maps
+or yet prove uniqueness on formally étale charts.
