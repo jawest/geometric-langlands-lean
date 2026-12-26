@@ -750,6 +750,42 @@ import GLCHigherColimit
 import GLCHigherGroup
 import GLCHigherProbe
 import GLCHigherSigned
+import GLCAmitsurCupEntry
+import GLCAmitsurCupWord
+import GLCAmitsurCupFace
+import GLCAmitsurCupLaw
+import GLCAmitsurCupCompare
+import GLCAmitsurCupDG
+import GLCAmitsurProdChain
+import GLCAmitsurProdMap
+import GLCAmitsurProdLaw
+import GLCAmitsurProdKernel
+import GLCAmitsurProdTest
+import GLCAmitsurCupTest
+import GLCAmitsurDualOne
+import GLCAmitsurDualCover
+import GLCAmitsurWordAssoc
+import GLCAmitsurWordUnit
+import GLCAmitsurWordDG
+import GLCAmitsurIntrinsicModel
+import GLCAmitsurIntrinsicComp
+import GLCAmitsurIntrinsicLaw
+import GLCAmitsurIntrinsicAssoc
+import GLCAmitsurIntrinsicWord
+import GLCAmitsurEnrichedBundle
+import GLCAmitsurEnrichedMap
+import GLCAmitsurEnrichedStrict
+import GLCAmitsurEnrichedFunctor
+import GLCAmitsurDualEnriched
+import GLCAmitsurDualTest
+import GLCAmitsurIntrinsicTest
+import GLCAmitsurEnrichedTest
+import GLCAmitsurUnitTile
+import GLCAmitsurUnitPair
+import GLCAmitsurUnitPulse
+import GLCAmitsurUnitMotion
+import GLCAmitsurUnitTest
+import GLCAmitsurWordDGTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -42872,6 +42908,552 @@ example := @GLCFoundations.FilteredField.HigherRight.via_replacement
 example := @GLCFoundations.FilteredField.HigherRight.Sample.after
 example := @GLCFoundations.FilteredField.HigherRight.Sample.signed
 end
+#print axioms GLCAmitsurProd.pair_split
+#print axioms GLCAmitsurProd.put
+#print axioms GLCAmitsurProd.get
+#print axioms GLCAmitsurProd.put_get
+#print axioms GLCAmitsurProd.product
+#print axioms GLCAmitsurProd.product_get
+#print axioms GLCAmitsurProd.product_put
+#print axioms GLCAmitsurProd.input
+#print axioms GLCAmitsurProd.output
+#print axioms GLCAmitsurProd.product_strict
+#print axioms GLCAmitsurProd.point_split
+#print axioms GLCAmitsurProd.dgComp
+#print axioms GLCAmitsurProd.mate
+#print axioms GLCAmitsurProd.dgComp_normal
+#print axioms GLCAmitsurProd.compose
+#print axioms GLCAmitsurProd.compose_project
+#print axioms GLCAmitsurProd.compose_embed
+#print axioms GLCAmitsurProd.compose_normal
+#print axioms GLCAmitsurProd.inject
+#print axioms GLCAmitsurProd.extract
+#print axioms GLCAmitsurProd.extract_inject
+#print axioms GLCAmitsurProd.mul
+#print axioms GLCAmitsurProd.formula
+#print axioms GLCAmitsurProd.assoc
+#print axioms GLCAmitsurProd.unit
+#print axioms GLCAmitsurProd.leftAction
+#print axioms GLCAmitsurProd.rightAction
+#print axioms GLCAmitsurProd.residual
+#print axioms GLCAmitsurProd.left
+#print axioms GLCAmitsurProd.right
+#print axioms GLCAmitsurProd.units
+#print axioms GLCAmitsurProd.omitZero
+#print axioms GLCAmitsurProd.hidden
+#print axioms GLCAmitsurProd.lost
+#print axioms GLCAmitsurProd.survives
+#print axioms GLCAmitsurProd.detect_one
+#print axioms GLCAmitsurProd.moves
+#print axioms GLCAmitsurProdTest.V
+#print axioms GLCAmitsurProdTest.adjacent
+#print axioms GLCAmitsurProdTest.E
+#print axioms GLCAmitsurProdTest.F
+#print axioms GLCAmitsurProdTest.G
+#print axioms GLCAmitsurProdTest.e₀
+#print axioms GLCAmitsurProdTest.e₁
+#print axioms GLCAmitsurProdTest.s
+#print axioms GLCAmitsurProdTest.t
+#print axioms GLCAmitsurProdTest.disk
+#print axioms GLCAmitsurProdTest.middle
+#print axioms GLCAmitsurProdTest.last
+#print axioms GLCAmitsurProdTest.f
+#print axioms GLCAmitsurProdTest.g
+#print axioms GLCAmitsurProdTest.hg
+#print axioms GLCAmitsurProdTest.hf
+#print axioms GLCAmitsurProdTest.ε
+#print axioms GLCAmitsurProdTest.signedValue
+#print axioms GLCAmitsurProdTest.minus_one
+#print axioms GLCAmitsurProdTest.not_plus
+#print axioms GLCAmitsurProdTest.visible
+#print axioms GLCAmitsurProdTest.strict_units_fail
+#print axioms GLCAmitsurProdTest.no_section
+#print axioms GLCAmitsurUnit.I
+#print axioms GLCAmitsurUnit.J
+#print axioms GLCAmitsurUnit.side
+#print axioms GLCAmitsurUnit.cut
+#print axioms GLCAmitsurUnit.pt
+#print axioms GLCAmitsurUnit.cuts
+#print axioms GLCAmitsurUnit.atI
+#print axioms GLCAmitsurUnit.gap
+#print axioms GLCAmitsurUnit.triangle
+#print axioms GLCAmitsurUnit.eval
+#print axioms GLCAmitsurUnit.boundary
+#print axioms GLCAmitsurUnit.PathOn
+#print axioms GLCAmitsurUnit.pair
+#print axioms GLCAmitsurUnit.binary
+#print axioms GLCAmitsurUnit.still
+#print axioms GLCAmitsurUnit.Law
+#print axioms GLCAmitsurUnit.prescribed
+#print axioms GLCAmitsurUnit.endpoints
+#print axioms GLCAmitsurUnit.times
+#print axioms GLCAmitsurUnit.tile
+#print axioms GLCAmitsurUnit.faces
+#print axioms GLCAmitsurUnit.stationary
+#print axioms GLCAmitsurUnit.edge_projection
+#print axioms GLCAmitsurUnit.kick
+#print axioms GLCAmitsurUnit.pulseMap
+#print axioms GLCAmitsurUnit.pulse
+#print axioms GLCAmitsurUnit.zero_on
+#print axioms GLCAmitsurUnit.pulse_read
+#print axioms GLCAmitsurUnit.one
+#print axioms GLCAmitsurUnit.label
+#print axioms GLCAmitsurUnit.move
+#print axioms GLCAmitsurUnit.onImage
+#print axioms GLCAmitsurUnit.move_end
+#print axioms GLCAmitsurUnit.move_fixed
+#print axioms GLCAmitsurUnit.move_one
+#print axioms GLCAmitsurUnit.perturb
+#print axioms GLCAmitsurUnit.perturb_value
+#print axioms GLCAmitsurUnit.perturb_law
+#print axioms GLCAmitsurUnit.perturb_extract
+#print axioms GLCAmitsurUnitTest.detects
+#print axioms GLCAmitsurUnitTest.visible_sign
+#print axioms GLCAmitsurUnitTest.moves_edge
+#print axioms GLCAmitsurUnitTest.K
+#print axioms GLCAmitsurUnitTest.L
+#print axioms GLCAmitsurUnitTest.payload
+#print axioms GLCAmitsurUnitTest.s₁
+#print axioms GLCAmitsurUnitTest.z
+#print axioms GLCAmitsurUnitTest.read_z
+#print axioms GLCAmitsurUnitTest.d
+#print axioms GLCAmitsurUnitTest.earlier
+#print axioms GLCAmitsurUnitTest.action
+#print axioms GLCAmitsurUnitTest.signed_triangle
+#print axioms GLCAmitsurCup.sg
+#print axioms GLCAmitsurCup.dot
+#print axioms GLCAmitsurCup.dot_add
+#print axioms GLCAmitsurCup.add_dot
+#print axioms GLCAmitsurCup.dot_sub
+#print axioms GLCAmitsurCup.sub_dot
+#print axioms GLCAmitsurCup.dot_neg
+#print axioms GLCAmitsurCup.neg_dot
+#print axioms GLCAmitsurCup.dot_pre
+#print axioms GLCAmitsurCup.dot_post
+#print axioms GLCAmitsurCup.pre_dot
+#print axioms GLCAmitsurCup.dot_support
+#print axioms GLCAmitsurCup.dot_slot
+#print axioms GLCAmitsurCup.dot_vertical
+#print axioms GLCAmitsurCup.cuts
+#print axioms GLCAmitsurCup.cuts_sub
+#print axioms GLCAmitsurCup.cuts_neg
+#print axioms GLCAmitsurCup.cuts_zero
+#print axioms GLCAmitsurCup.cuts_normal
+#print axioms GLCAmitsurCup.cuts_fits
+#print axioms GLCAmitsurCup.slot
+#print axioms GLCAmitsurCup.slot_prefix
+#print axioms GLCAmitsurCup.cuts_slot
+#print axioms GLCAmitsurCup.cup
+#print axioms GLCAmitsurCup.init_slot
+#print axioms GLCAmitsurCup.cup_ok
+#print axioms GLCAmitsurCup.start
+#print axioms GLCAmitsurCup.hd
+#print axioms GLCAmitsurCup.vd
+#print axioms GLCAmitsurCup.slot_rest
+#print axioms GLCAmitsurCup.hd_legal
+#print axioms GLCAmitsurCup.vd_legal
+#print axioms GLCAmitsurCup.pull
+#print axioms GLCAmitsurCup.rest_pull
+#print axioms GLCAmitsurCup.raw_D
+#print axioms GLCAmitsurCup.headDot
+#print axioms GLCAmitsurCup.rest_dot
+#print axioms GLCAmitsurCup.rest_sum
+#print axioms GLCAmitsurCup.prefix_cuts
+#print axioms GLCAmitsurCup.merge_cuts
+#print axioms GLCAmitsurCup.rest_sign
+#print axioms GLCAmitsurCup.rest_cuts
+#print axioms GLCAmitsurCup.cuts_pull
+#print axioms GLCAmitsurCup.hd_cup
+#print axioms GLCAmitsurCup.axis_dot
+#print axioms GLCAmitsurCup.vd_cuts
+#print axioms GLCAmitsurCup.cuts_add
+#print axioms GLCAmitsurCup.add_cuts
+#print axioms GLCAmitsurCup.smul_cuts
+#print axioms GLCAmitsurCup.cuts_smul
+#print axioms GLCAmitsurCup.parity
+#print axioms GLCAmitsurCup.leibniz
+#print axioms GLCAmitsurCup.convolution
+#print axioms GLCAmitsurCup.convolution_d
+#print axioms GLCAmitsurCup.liftV
+#print axioms GLCAmitsurCup.liftV_nil
+#print axioms GLCAmitsurCup.liftV_cons
+#print axioms GLCAmitsurCup.strict
+#print axioms GLCAmitsurCup.transferred
+#print axioms GLCAmitsurCup.via_projection
+#print axioms GLCAmitsurCup.res_ok
+#print axioms GLCAmitsurCup.res_product
+#print axioms GLCAmitsurCup.res_d
+#print axioms GLCAmitsurCup.correction
+#print axioms GLCAmitsurCup.correction_ok
+#print axioms GLCAmitsurCup.cup_add_left
+#print axioms GLCAmitsurCup.cup_add_right
+#print axioms GLCAmitsurCup.D_add
+#print axioms GLCAmitsurCup.D_neg
+#print axioms GLCAmitsurCup.prev_odd
+#print axioms GLCAmitsurCup.compare
+#print axioms GLCAmitsurCup.matrix_comp
+#print axioms GLCAmitsurCup.back_read
+#print axioms GLCAmitsurCup.transferred_dg
+#print axioms GLCAmitsurCupTest.a
+#print axioms GLCAmitsurCupTest.b
+#print axioms GLCAmitsurCupTest.edge
+#print axioms GLCAmitsurCupTest.read_cup
+#print axioms GLCAmitsurCupTest.odd_pair
+#print axioms GLCAmitsurCupTest.rising
+#print axioms GLCAmitsurCupTest.crossed
+#print axioms GLCAmitsurCupTest.readOne
+#print axioms GLCAmitsurCupTest.readOne_unit
+#print axioms GLCAmitsurCupTest.loses
+#print axioms GLCAmitsurCupTest.C
+#print axioms GLCAmitsurCupTest.first
+#print axioms GLCAmitsurCupTest.second
+#print axioms GLCAmitsurCupTest.nativePair
+#print axioms GLCAmitsurCupTest.mixed
+#print axioms GLCAmitsurCupTest.scalar
+#print axioms GLCAmitsurCupTest.positive
+#print axioms GLCAmitsurCupTest.visible
+#print axioms GLCAmitsurCupTest.sign
+#print axioms GLCAmitsurCupTest.mismatch
+#print axioms GLCAmitsurCupTest.actual_slot
+#print axioms GLCAmitsurWordDG.dot_assoc
+#print axioms GLCAmitsurWordDG.slot_triple
+#print axioms GLCAmitsurWordDG.cuts_head
+#print axioms GLCAmitsurWordDG.ordered
+#print axioms GLCAmitsurWordDG.assoc
+#print axioms GLCAmitsurWordDG.convolution_assoc
+#print axioms GLCAmitsurWordDG.diagonal_support
+#print axioms GLCAmitsurWordDG.diagonal_slot
+#print axioms GLCAmitsurWordDG.identity
+#print axioms GLCAmitsurWordDG.empty
+#print axioms GLCAmitsurWordDG.positive
+#print axioms GLCAmitsurWordDG.closed
+#print axioms GLCAmitsurWordDG.dot_id
+#print axioms GLCAmitsurWordDG.id_dot
+#print axioms GLCAmitsurWordDG.cuts_id
+#print axioms GLCAmitsurWordDG.left_id
+#print axioms GLCAmitsurWordDG.right_id
+#print axioms GLCAmitsurWordDG.regrade
+#print axioms GLCAmitsurWordDG.delta
+#print axioms GLCAmitsurWordDG.delta_eq
+#print axioms GLCAmitsurWordDG.delta_sq
+#print axioms GLCAmitsurWordDG.DG
+#print axioms GLCAmitsurWordDG.canonical
+#print axioms GLCAmitsurWordDGTest.arrow
+#print axioms GLCAmitsurWordDGTest.arrow_ok
+#print axioms GLCAmitsurWordDGTest.component
+#print axioms GLCAmitsurWordDGTest.α
+#print axioms GLCAmitsurWordDGTest.β
+#print axioms GLCAmitsurWordDGTest.γ
+#print axioms GLCAmitsurWordDGTest.path
+#print axioms GLCAmitsurWordDGTest.innerFirst
+#print axioms GLCAmitsurWordDGTest.outerFirst
+#print axioms GLCAmitsurWordDGTest.match_orders
+#print axioms GLCAmitsurWordDGTest.dot_diagonal
+#print axioms GLCAmitsurWordDGTest.inner_word
+#print axioms GLCAmitsurWordDGTest.swap
+#print axioms GLCAmitsurWordDGTest.transport
+#print axioms GLCAmitsurWordDGTest.outer_word
+#print axioms GLCAmitsurWordDGTest.on_generators
+#print axioms GLCAmitsurWordDGTest.line
+#print axioms GLCAmitsurWordDGTest.sample
+#print axioms GLCAmitsurWordDGTest.read_signed
+#print axioms GLCAmitsurWordDGTest.gaussian
+#print axioms GLCAmitsurWordDGTest.wrong_sign
+#print axioms GLCAmitsurIntrinsic.graded
+#print axioms GLCAmitsurIntrinsic.graded_val
+#print axioms GLCAmitsurIntrinsic.sign
+#print axioms GLCAmitsurIntrinsic.graded_d
+#print axioms GLCAmitsurIntrinsic.model
+#print axioms GLCAmitsurIntrinsic.gamma_comp_normalized
+#print axioms GLCAmitsurIntrinsic.space
+#print axioms GLCAmitsurIntrinsic.iso
+#print axioms GLCAmitsurIntrinsic.compose
+#print axioms GLCAmitsurIntrinsic.normalized_comp
+#print axioms GLCAmitsurIntrinsic.topRead
+#print axioms GLCAmitsurIntrinsic.multiply
+#print axioms GLCAmitsurIntrinsic.multiply_read
+#print axioms GLCAmitsurIntrinsic.front_full
+#print axioms GLCAmitsurIntrinsic.back_full
+#print axioms GLCAmitsurIntrinsic.topRead_degenerate
+#print axioms GLCAmitsurIntrinsic.topRead_ext
+#print axioms GLCAmitsurIntrinsic.realize
+#print axioms GLCAmitsurIntrinsic.read_realize
+#print axioms GLCAmitsurIntrinsic.bd
+#print axioms GLCAmitsurIntrinsic.vertexLift
+#print axioms GLCAmitsurIntrinsic.vertex
+#print axioms GLCAmitsurIntrinsic.read_vertex
+#print axioms GLCAmitsurIntrinsic.edge
+#print axioms GLCAmitsurIntrinsic.read_edge
+#print axioms GLCAmitsurIntrinsic.identitySimplex
+#print axioms GLCAmitsurIntrinsic.identitySimplex_map
+#print axioms GLCAmitsurIntrinsic.read_identityZero
+#print axioms GLCAmitsurIntrinsic.read_identitySucc
+#print axioms GLCAmitsurIntrinsic.read_leftId
+#print axioms GLCAmitsurIntrinsic.read_rightId
+#print axioms GLCAmitsurIntrinsic.simpId
+#print axioms GLCAmitsurIntrinsic.simpId_one
+#print axioms GLCAmitsurIntrinsic.compose_leftId
+#print axioms GLCAmitsurIntrinsic.compose_rightId
+#print axioms GLCAmitsurIntrinsic.triple_ext
+#print axioms GLCAmitsurIntrinsic.pairProduct
+#print axioms GLCAmitsurIntrinsic.read_pair
+#print axioms GLCAmitsurIntrinsic.pair_assoc
+#print axioms GLCAmitsurIntrinsic.chains_assoc
+#print axioms GLCAmitsurIntrinsic.lax_assoc
+#print axioms GLCAmitsurIntrinsic.compose_assoc
+#print axioms GLCAmitsurIntrinsic.good
+#print axioms GLCAmitsurIntrinsic.intrinsic
+#print axioms GLCAmitsurIntrinsic.intrinsic_read
+#print axioms GLCAmitsurIntrinsic.wordComp
+#print axioms GLCAmitsurIntrinsic.wordId
+#print axioms GLCAmitsurIntrinsic.counit
+#print axioms GLCAmitsurIntrinsic.word_normalized
+#print axioms GLCAmitsurIntrinsic.word_left
+#print axioms GLCAmitsurIntrinsic.word_right
+#print axioms GLCAmitsurIntrinsic.word_assoc
+#print axioms GLCAmitsurIntrinsic.word_identity
+#print axioms GLCAmitsurIntrinsic.edge_vertex
+#print axioms GLCAmitsurIntrinsic.gaussianDG
+#print axioms GLCAmitsurIntrinsic.born
+#print axioms GLCAmitsurIntrinsic.born_closed
+#print axioms GLCAmitsurIntrinsic.rising
+#print axioms GLCAmitsurIntrinsic.later
+#print axioms GLCAmitsurIntrinsic.actual
+#print axioms GLCAmitsurIntrinsic.actual_mixed
+#print axioms GLCAmitsurIntrinsic.gaussian_sign
+#print axioms GLCAmitsurIntrinsic.nondegenerate
+#print axioms GLCAmitsurEnriched.matrix_comp
+#print axioms GLCAmitsurEnriched.matrix_id
+#print axioms GLCAmitsurEnriched.Objects
+#print axioms GLCAmitsurEnriched.source
+#print axioms GLCAmitsurEnriched.strictDG
+#print axioms GLCAmitsurEnriched.eval_assoc
+#print axioms GLCAmitsurEnriched.flipPair
+#print axioms GLCAmitsurEnriched.flip_assoc
+#print axioms GLCAmitsurEnriched.flip_left
+#print axioms GLCAmitsurEnriched.flip_right
+#print axioms GLCAmitsurEnriched.enriched
+#print axioms GLCAmitsurEnriched.read_natural
+#print axioms GLCAmitsurEnriched.send
+#print axioms GLCAmitsurEnriched.top_natural
+#print axioms GLCAmitsurEnriched.send_read
+#print axioms GLCAmitsurEnriched.send_simplex
+#print axioms GLCAmitsurEnriched.send_cut
+#print axioms GLCAmitsurEnriched.send_id
+#print axioms GLCAmitsurEnriched.send_comp
+#print axioms GLCAmitsurEnriched.transport
+#print axioms GLCAmitsurEnriched.base
+#print axioms GLCAmitsurEnriched.words
+#print axioms GLCAmitsurEnriched.embedding
+#print axioms GLCAmitsurEnriched.words_hom
+#print axioms GLCAmitsurEnriched.words_id
+#print axioms GLCAmitsurEnriched.words_comp
+#print axioms GLCAmitsurEnriched.image
+#print axioms GLCAmitsurEnriched.embedding_image
+#print axioms GLCAmitsurEnriched.image_eq
+#print axioms GLCAmitsurEnriched.image_id
+#print axioms GLCAmitsurEnriched.image_mul
+#print axioms GLCAmitsurEnriched.hom_deformation
+#print axioms GLCAmitsurEnriched.two_cut
+#print axioms GLCAmitsurEnriched.X
+#print axioms GLCAmitsurEnriched.Y
+#print axioms GLCAmitsurEnriched.Z
+#print axioms GLCAmitsurEnriched.a
+#print axioms GLCAmitsurEnriched.b
+#print axioms GLCAmitsurEnriched.triangle
+#print axioms GLCAmitsurEnriched.pair
+#print axioms GLCAmitsurEnriched.embedded_pair
+#print axioms GLCAmitsurEnriched.measure
+#print axioms GLCAmitsurEnriched.measure_image
+#print axioms GLCAmitsurEnriched.signed
+#print axioms GLCAmitsurEnriched.signed_boundary
+#print axioms GLCAmitsurEnriched.wrong_sign
+#print axioms GLCAmitsurDual.evaluate
+#print axioms GLCAmitsurDual.orderIdeal
+#print axioms GLCAmitsurDual.expand
+#print axioms GLCAmitsurDual.order_le
+#print axioms GLCAmitsurDual.unit_order_le
+#print axioms GLCAmitsurDual.unit_ideal_iff
+#print axioms GLCAmitsurDual.unit_ideal
+#print axioms GLCAmitsurDual.exists_functional
+#print axioms GLCAmitsurDual.finite_presentation
+#print axioms GLCAmitsurDual.finite_noetherian
+#print axioms GLCAmitsurDual.finite_relations
+#print axioms GLCAmitsurDual.presented_on_cover
+#print axioms GLCAmitsurDual.FreeOn
+#print axioms GLCAmitsurDual.presented_of_free
+#print axioms GLCAmitsurDual.local_unit_ideal
+#print axioms GLCAmitsurDual.HomRetracts
+#print axioms GLCAmitsurDual.retracts_of_unit
+#print axioms GLCAmitsurDual.projective_retracts
+#print axioms GLCAmitsurDual.presented_retracts
+#print axioms GLCAmitsurDual.noetherian_retracts
+#print axioms GLCAmitsurDual.locally_free_retracts
+#print axioms GLCAmitsurDual.gaussian_defect
+#print axioms GLCAmitsurDual.gaussian_ideal
+#print axioms GLCAmitsurDual.gaussian_witness
+#print axioms GLCAmitsurDual.gaussian_separation
+namespace GLCAmitsurProdSmoke
+noncomputable section
+
+example := @GLCAmitsurProd.product_get
+example := @GLCAmitsurProd.product_strict
+example := @GLCAmitsurProd.compose_project
+example := @GLCAmitsurProd.compose_embed
+example := @GLCAmitsurProd.compose_normal
+example := @GLCAmitsurProd.assoc
+example := @GLCAmitsurProd.units
+example := @GLCAmitsurProd.moves
+example := GLCAmitsurProdTest.minus_one
+example := GLCAmitsurProdTest.not_plus
+example := GLCAmitsurProdTest.strict_units_fail
+example := @GLCAmitsurProdTest.no_section
+
+end
+end GLCAmitsurProdSmoke
+
+namespace GLCAmitsurUnitSmoke
+noncomputable section
+
+example := @GLCAmitsurUnit.boundary
+example := @GLCAmitsurUnit.prescribed
+example := @GLCAmitsurUnit.endpoints
+example := @GLCAmitsurUnit.faces
+example := @GLCAmitsurUnit.stationary
+example := @GLCAmitsurUnit.pulse_read
+example := @GLCAmitsurUnit.perturb_law
+example := @GLCAmitsurUnit.perturb_extract
+example := GLCAmitsurUnitTest.moves_edge
+example := GLCAmitsurUnitTest.read_z
+example := GLCAmitsurUnitTest.signed_triangle
+
+end
+end GLCAmitsurUnitSmoke
+
+namespace GLCAmitsurCupSmoke
+noncomputable section
+
+example := @GLCAmitsurCup.dot_slot
+example := @GLCAmitsurCup.cup_ok
+example := @GLCAmitsurCup.raw_D
+example := @GLCAmitsurCup.leibniz
+example := @GLCAmitsurCup.convolution_d
+example := @GLCAmitsurCup.strict
+example := @GLCAmitsurCup.via_projection
+example := @GLCAmitsurCup.correction_ok
+example := @GLCAmitsurCup.compare
+example := @GLCAmitsurCup.matrix_comp
+example := @GLCAmitsurCup.transferred_dg
+example := GLCAmitsurCupTest.visible
+example := GLCAmitsurCupTest.sign
+example := GLCAmitsurCupTest.mismatch
+example := GLCAmitsurCupTest.actual_slot
+
+end
+end GLCAmitsurCupSmoke
+
+namespace GLCAmitsurWordDGSmoke
+noncomputable section
+
+example := @GLCAmitsurWordDG.dot_assoc
+example := @GLCAmitsurWordDG.slot_triple
+example := @GLCAmitsurWordDG.ordered
+example := @GLCAmitsurWordDG.convolution_assoc
+example := @GLCAmitsurWordDG.empty
+example := @GLCAmitsurWordDG.positive
+example := @GLCAmitsurWordDG.closed
+example := @GLCAmitsurWordDG.left_id
+example := @GLCAmitsurWordDG.right_id
+example := @GLCAmitsurWordDG.delta_sq
+example := @GLCAmitsurWordDG.canonical
+example := @GLCAmitsurWordDGTest.inner_word
+example := @GLCAmitsurWordDGTest.outer_word
+example := @GLCAmitsurWordDGTest.transport
+example := GLCAmitsurWordDGTest.gaussian
+example := GLCAmitsurWordDGTest.wrong_sign
+
+end
+end GLCAmitsurWordDGSmoke
+
+namespace GLCAmitsurIntrinsicSmoke
+noncomputable section
+
+example := @GLCAmitsurIntrinsic.model
+example := @GLCAmitsurIntrinsic.graded_d
+example := @GLCAmitsurIntrinsic.normalized_comp
+example := @GLCAmitsurIntrinsic.multiply_read
+example := @GLCAmitsurIntrinsic.read_vertex
+example := @GLCAmitsurIntrinsic.read_edge
+example := @GLCAmitsurIntrinsic.chains_assoc
+example := @GLCAmitsurIntrinsic.compose_assoc
+example := @GLCAmitsurIntrinsic.intrinsic_read
+example := @GLCAmitsurIntrinsic.word_normalized
+example := @GLCAmitsurIntrinsic.word_identity
+example := @GLCAmitsurIntrinsic.word_left
+example := @GLCAmitsurIntrinsic.word_right
+example := @GLCAmitsurIntrinsic.word_assoc
+example := @GLCAmitsurIntrinsic.edge_vertex
+example := @GLCAmitsurIntrinsic.actual_mixed
+example := @GLCAmitsurIntrinsic.gaussian_sign
+example := @GLCAmitsurIntrinsic.nondegenerate
+
+end
+end GLCAmitsurIntrinsicSmoke
+
+namespace GLCAmitsurEnrichedSmoke
+noncomputable section
+
+example := @GLCAmitsurEnriched.matrix_comp
+example := @GLCAmitsurEnriched.matrix_id
+example := @GLCAmitsurEnriched.strictDG
+example := @GLCAmitsurEnriched.enriched
+example := @GLCAmitsurEnriched.top_natural
+example := @GLCAmitsurEnriched.send_cut
+example := @GLCAmitsurEnriched.send_comp
+example := @GLCAmitsurEnriched.transport
+example := @GLCAmitsurEnriched.embedding
+example := @GLCAmitsurEnriched.words_comp
+example := @GLCAmitsurEnriched.embedding_image
+example := @GLCAmitsurEnriched.image_eq
+example := @GLCAmitsurEnriched.image_id
+example := @GLCAmitsurEnriched.image_mul
+example := @GLCAmitsurEnriched.hom_deformation
+example := @GLCAmitsurEnriched.two_cut
+example := @GLCAmitsurEnriched.embedded_pair
+example := @GLCAmitsurEnriched.signed_boundary
+example := @GLCAmitsurEnriched.wrong_sign
+example := GLCAmitsurGaussian.no_section
+example := GLCAmitsurGaussian.not_multiplicative
+example := GLCAmitsurCupTest.mismatch
+
+end
+end GLCAmitsurEnrichedSmoke
+
+namespace GLCAmitsurDualSmoke
+noncomputable section
+
+example := @GLCAmitsurDual.expand
+example := @GLCAmitsurDual.order_le
+example := @GLCAmitsurDual.unit_order_le
+example := @GLCAmitsurDual.unit_ideal_iff
+example := @GLCAmitsurDual.exists_functional
+example := @GLCAmitsurDual.finite_presentation
+example := @GLCAmitsurDual.finite_relations
+example := @GLCAmitsurDual.presented_on_cover
+example := @GLCAmitsurDual.presented_of_free
+example := @GLCAmitsurDual.local_unit_ideal
+example := @GLCAmitsurDual.retracts_of_unit
+example := @GLCAmitsurDual.projective_retracts
+example := @GLCAmitsurDual.presented_retracts
+example := @GLCAmitsurDual.noetherian_retracts
+example := @GLCAmitsurDual.locally_free_retracts
+example := @GLCAmitsurDual.gaussian_defect
+example := @GLCAmitsurDual.gaussian_ideal
+example := @GLCAmitsurDual.gaussian_witness
+example := @GLCAmitsurDual.gaussian_separation
+
+end
+end GLCAmitsurDualSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -44163,6 +44745,391 @@ expected = {
     "GLCAmitsurDG.relative",
     "GLCAmitsurDG.Strong",
     "GLCAmitsurDG.strong_of_split",
+    "GLCAmitsurProd.pair_split",
+    "GLCAmitsurProd.put",
+    "GLCAmitsurProd.get",
+    "GLCAmitsurProd.put_get",
+    "GLCAmitsurProd.product",
+    "GLCAmitsurProd.product_get",
+    "GLCAmitsurProd.product_put",
+    "GLCAmitsurProd.input",
+    "GLCAmitsurProd.output",
+    "GLCAmitsurProd.product_strict",
+    "GLCAmitsurProd.point_split",
+    "GLCAmitsurProd.dgComp",
+    "GLCAmitsurProd.mate",
+    "GLCAmitsurProd.dgComp_normal",
+    "GLCAmitsurProd.compose",
+    "GLCAmitsurProd.compose_project",
+    "GLCAmitsurProd.compose_embed",
+    "GLCAmitsurProd.compose_normal",
+    "GLCAmitsurProd.inject",
+    "GLCAmitsurProd.extract",
+    "GLCAmitsurProd.extract_inject",
+    "GLCAmitsurProd.mul",
+    "GLCAmitsurProd.formula",
+    "GLCAmitsurProd.assoc",
+    "GLCAmitsurProd.unit",
+    "GLCAmitsurProd.leftAction",
+    "GLCAmitsurProd.rightAction",
+    "GLCAmitsurProd.residual",
+    "GLCAmitsurProd.left",
+    "GLCAmitsurProd.right",
+    "GLCAmitsurProd.units",
+    "GLCAmitsurProd.omitZero",
+    "GLCAmitsurProd.hidden",
+    "GLCAmitsurProd.lost",
+    "GLCAmitsurProd.survives",
+    "GLCAmitsurProd.detect_one",
+    "GLCAmitsurProd.moves",
+    "GLCAmitsurProdTest.V",
+    "GLCAmitsurProdTest.adjacent",
+    "GLCAmitsurProdTest.E",
+    "GLCAmitsurProdTest.F",
+    "GLCAmitsurProdTest.G",
+    "GLCAmitsurProdTest.e₀",
+    "GLCAmitsurProdTest.e₁",
+    "GLCAmitsurProdTest.s",
+    "GLCAmitsurProdTest.t",
+    "GLCAmitsurProdTest.disk",
+    "GLCAmitsurProdTest.middle",
+    "GLCAmitsurProdTest.last",
+    "GLCAmitsurProdTest.f",
+    "GLCAmitsurProdTest.g",
+    "GLCAmitsurProdTest.hg",
+    "GLCAmitsurProdTest.hf",
+    "GLCAmitsurProdTest.ε",
+    "GLCAmitsurProdTest.signedValue",
+    "GLCAmitsurProdTest.minus_one",
+    "GLCAmitsurProdTest.not_plus",
+    "GLCAmitsurProdTest.visible",
+    "GLCAmitsurProdTest.strict_units_fail",
+    "GLCAmitsurProdTest.no_section",
+    "GLCAmitsurUnit.I",
+    "GLCAmitsurUnit.J",
+    "GLCAmitsurUnit.side",
+    "GLCAmitsurUnit.cut",
+    "GLCAmitsurUnit.pt",
+    "GLCAmitsurUnit.cuts",
+    "GLCAmitsurUnit.atI",
+    "GLCAmitsurUnit.gap",
+    "GLCAmitsurUnit.triangle",
+    "GLCAmitsurUnit.eval",
+    "GLCAmitsurUnit.boundary",
+    "GLCAmitsurUnit.PathOn",
+    "GLCAmitsurUnit.pair",
+    "GLCAmitsurUnit.binary",
+    "GLCAmitsurUnit.still",
+    "GLCAmitsurUnit.Law",
+    "GLCAmitsurUnit.prescribed",
+    "GLCAmitsurUnit.endpoints",
+    "GLCAmitsurUnit.times",
+    "GLCAmitsurUnit.tile",
+    "GLCAmitsurUnit.faces",
+    "GLCAmitsurUnit.stationary",
+    "GLCAmitsurUnit.edge_projection",
+    "GLCAmitsurUnit.kick",
+    "GLCAmitsurUnit.pulseMap",
+    "GLCAmitsurUnit.pulse",
+    "GLCAmitsurUnit.zero_on",
+    "GLCAmitsurUnit.pulse_read",
+    "GLCAmitsurUnit.one",
+    "GLCAmitsurUnit.label",
+    "GLCAmitsurUnit.move",
+    "GLCAmitsurUnit.onImage",
+    "GLCAmitsurUnit.move_end",
+    "GLCAmitsurUnit.move_fixed",
+    "GLCAmitsurUnit.move_one",
+    "GLCAmitsurUnit.perturb",
+    "GLCAmitsurUnit.perturb_value",
+    "GLCAmitsurUnit.perturb_law",
+    "GLCAmitsurUnit.perturb_extract",
+    "GLCAmitsurUnitTest.detects",
+    "GLCAmitsurUnitTest.visible_sign",
+    "GLCAmitsurUnitTest.moves_edge",
+    "GLCAmitsurUnitTest.K",
+    "GLCAmitsurUnitTest.L",
+    "GLCAmitsurUnitTest.payload",
+    "GLCAmitsurUnitTest.s₁",
+    "GLCAmitsurUnitTest.z",
+    "GLCAmitsurUnitTest.read_z",
+    "GLCAmitsurUnitTest.d",
+    "GLCAmitsurUnitTest.earlier",
+    "GLCAmitsurUnitTest.action",
+    "GLCAmitsurUnitTest.signed_triangle",
+    "GLCAmitsurCup.sg",
+    "GLCAmitsurCup.dot",
+    "GLCAmitsurCup.dot_add",
+    "GLCAmitsurCup.add_dot",
+    "GLCAmitsurCup.dot_sub",
+    "GLCAmitsurCup.sub_dot",
+    "GLCAmitsurCup.dot_neg",
+    "GLCAmitsurCup.neg_dot",
+    "GLCAmitsurCup.dot_pre",
+    "GLCAmitsurCup.dot_post",
+    "GLCAmitsurCup.pre_dot",
+    "GLCAmitsurCup.dot_support",
+    "GLCAmitsurCup.dot_slot",
+    "GLCAmitsurCup.dot_vertical",
+    "GLCAmitsurCup.cuts",
+    "GLCAmitsurCup.cuts_sub",
+    "GLCAmitsurCup.cuts_neg",
+    "GLCAmitsurCup.cuts_zero",
+    "GLCAmitsurCup.cuts_normal",
+    "GLCAmitsurCup.cuts_fits",
+    "GLCAmitsurCup.slot",
+    "GLCAmitsurCup.slot_prefix",
+    "GLCAmitsurCup.cuts_slot",
+    "GLCAmitsurCup.cup",
+    "GLCAmitsurCup.init_slot",
+    "GLCAmitsurCup.cup_ok",
+    "GLCAmitsurCup.start",
+    "GLCAmitsurCup.hd",
+    "GLCAmitsurCup.vd",
+    "GLCAmitsurCup.slot_rest",
+    "GLCAmitsurCup.hd_legal",
+    "GLCAmitsurCup.vd_legal",
+    "GLCAmitsurCup.pull",
+    "GLCAmitsurCup.rest_pull",
+    "GLCAmitsurCup.raw_D",
+    "GLCAmitsurCup.headDot",
+    "GLCAmitsurCup.rest_dot",
+    "GLCAmitsurCup.rest_sum",
+    "GLCAmitsurCup.prefix_cuts",
+    "GLCAmitsurCup.merge_cuts",
+    "GLCAmitsurCup.rest_sign",
+    "GLCAmitsurCup.rest_cuts",
+    "GLCAmitsurCup.cuts_pull",
+    "GLCAmitsurCup.hd_cup",
+    "GLCAmitsurCup.axis_dot",
+    "GLCAmitsurCup.vd_cuts",
+    "GLCAmitsurCup.cuts_add",
+    "GLCAmitsurCup.add_cuts",
+    "GLCAmitsurCup.smul_cuts",
+    "GLCAmitsurCup.cuts_smul",
+    "GLCAmitsurCup.parity",
+    "GLCAmitsurCup.leibniz",
+    "GLCAmitsurCup.convolution",
+    "GLCAmitsurCup.convolution_d",
+    "GLCAmitsurCup.liftV",
+    "GLCAmitsurCup.liftV_nil",
+    "GLCAmitsurCup.liftV_cons",
+    "GLCAmitsurCup.strict",
+    "GLCAmitsurCup.transferred",
+    "GLCAmitsurCup.via_projection",
+    "GLCAmitsurCup.res_ok",
+    "GLCAmitsurCup.res_product",
+    "GLCAmitsurCup.res_d",
+    "GLCAmitsurCup.correction",
+    "GLCAmitsurCup.correction_ok",
+    "GLCAmitsurCup.cup_add_left",
+    "GLCAmitsurCup.cup_add_right",
+    "GLCAmitsurCup.D_add",
+    "GLCAmitsurCup.D_neg",
+    "GLCAmitsurCup.prev_odd",
+    "GLCAmitsurCup.compare",
+    "GLCAmitsurCup.matrix_comp",
+    "GLCAmitsurCup.back_read",
+    "GLCAmitsurCup.transferred_dg",
+    "GLCAmitsurCupTest.a",
+    "GLCAmitsurCupTest.b",
+    "GLCAmitsurCupTest.edge",
+    "GLCAmitsurCupTest.read_cup",
+    "GLCAmitsurCupTest.odd_pair",
+    "GLCAmitsurCupTest.rising",
+    "GLCAmitsurCupTest.crossed",
+    "GLCAmitsurCupTest.readOne",
+    "GLCAmitsurCupTest.readOne_unit",
+    "GLCAmitsurCupTest.loses",
+    "GLCAmitsurCupTest.C",
+    "GLCAmitsurCupTest.first",
+    "GLCAmitsurCupTest.second",
+    "GLCAmitsurCupTest.nativePair",
+    "GLCAmitsurCupTest.mixed",
+    "GLCAmitsurCupTest.scalar",
+    "GLCAmitsurCupTest.positive",
+    "GLCAmitsurCupTest.visible",
+    "GLCAmitsurCupTest.sign",
+    "GLCAmitsurCupTest.mismatch",
+    "GLCAmitsurCupTest.actual_slot",
+    "GLCAmitsurWordDG.dot_assoc",
+    "GLCAmitsurWordDG.slot_triple",
+    "GLCAmitsurWordDG.cuts_head",
+    "GLCAmitsurWordDG.ordered",
+    "GLCAmitsurWordDG.assoc",
+    "GLCAmitsurWordDG.convolution_assoc",
+    "GLCAmitsurWordDG.diagonal_support",
+    "GLCAmitsurWordDG.diagonal_slot",
+    "GLCAmitsurWordDG.identity",
+    "GLCAmitsurWordDG.empty",
+    "GLCAmitsurWordDG.positive",
+    "GLCAmitsurWordDG.closed",
+    "GLCAmitsurWordDG.dot_id",
+    "GLCAmitsurWordDG.id_dot",
+    "GLCAmitsurWordDG.cuts_id",
+    "GLCAmitsurWordDG.left_id",
+    "GLCAmitsurWordDG.right_id",
+    "GLCAmitsurWordDG.regrade",
+    "GLCAmitsurWordDG.delta",
+    "GLCAmitsurWordDG.delta_eq",
+    "GLCAmitsurWordDG.delta_sq",
+    "GLCAmitsurWordDG.DG",
+    "GLCAmitsurWordDG.canonical",
+    "GLCAmitsurWordDGTest.arrow",
+    "GLCAmitsurWordDGTest.arrow_ok",
+    "GLCAmitsurWordDGTest.component",
+    "GLCAmitsurWordDGTest.α",
+    "GLCAmitsurWordDGTest.β",
+    "GLCAmitsurWordDGTest.γ",
+    "GLCAmitsurWordDGTest.path",
+    "GLCAmitsurWordDGTest.innerFirst",
+    "GLCAmitsurWordDGTest.outerFirst",
+    "GLCAmitsurWordDGTest.match_orders",
+    "GLCAmitsurWordDGTest.dot_diagonal",
+    "GLCAmitsurWordDGTest.inner_word",
+    "GLCAmitsurWordDGTest.swap",
+    "GLCAmitsurWordDGTest.transport",
+    "GLCAmitsurWordDGTest.outer_word",
+    "GLCAmitsurWordDGTest.on_generators",
+    "GLCAmitsurWordDGTest.line",
+    "GLCAmitsurWordDGTest.sample",
+    "GLCAmitsurWordDGTest.read_signed",
+    "GLCAmitsurWordDGTest.gaussian",
+    "GLCAmitsurWordDGTest.wrong_sign",
+    "GLCAmitsurIntrinsic.graded",
+    "GLCAmitsurIntrinsic.graded_val",
+    "GLCAmitsurIntrinsic.sign",
+    "GLCAmitsurIntrinsic.graded_d",
+    "GLCAmitsurIntrinsic.model",
+    "GLCAmitsurIntrinsic.gamma_comp_normalized",
+    "GLCAmitsurIntrinsic.space",
+    "GLCAmitsurIntrinsic.iso",
+    "GLCAmitsurIntrinsic.compose",
+    "GLCAmitsurIntrinsic.normalized_comp",
+    "GLCAmitsurIntrinsic.topRead",
+    "GLCAmitsurIntrinsic.multiply",
+    "GLCAmitsurIntrinsic.multiply_read",
+    "GLCAmitsurIntrinsic.front_full",
+    "GLCAmitsurIntrinsic.back_full",
+    "GLCAmitsurIntrinsic.topRead_degenerate",
+    "GLCAmitsurIntrinsic.topRead_ext",
+    "GLCAmitsurIntrinsic.realize",
+    "GLCAmitsurIntrinsic.read_realize",
+    "GLCAmitsurIntrinsic.bd",
+    "GLCAmitsurIntrinsic.vertexLift",
+    "GLCAmitsurIntrinsic.vertex",
+    "GLCAmitsurIntrinsic.read_vertex",
+    "GLCAmitsurIntrinsic.edge",
+    "GLCAmitsurIntrinsic.read_edge",
+    "GLCAmitsurIntrinsic.identitySimplex",
+    "GLCAmitsurIntrinsic.identitySimplex_map",
+    "GLCAmitsurIntrinsic.read_identityZero",
+    "GLCAmitsurIntrinsic.read_identitySucc",
+    "GLCAmitsurIntrinsic.read_leftId",
+    "GLCAmitsurIntrinsic.read_rightId",
+    "GLCAmitsurIntrinsic.simpId",
+    "GLCAmitsurIntrinsic.simpId_one",
+    "GLCAmitsurIntrinsic.compose_leftId",
+    "GLCAmitsurIntrinsic.compose_rightId",
+    "GLCAmitsurIntrinsic.triple_ext",
+    "GLCAmitsurIntrinsic.pairProduct",
+    "GLCAmitsurIntrinsic.read_pair",
+    "GLCAmitsurIntrinsic.pair_assoc",
+    "GLCAmitsurIntrinsic.chains_assoc",
+    "GLCAmitsurIntrinsic.lax_assoc",
+    "GLCAmitsurIntrinsic.compose_assoc",
+    "GLCAmitsurIntrinsic.good",
+    "GLCAmitsurIntrinsic.intrinsic",
+    "GLCAmitsurIntrinsic.intrinsic_read",
+    "GLCAmitsurIntrinsic.wordComp",
+    "GLCAmitsurIntrinsic.wordId",
+    "GLCAmitsurIntrinsic.counit",
+    "GLCAmitsurIntrinsic.word_normalized",
+    "GLCAmitsurIntrinsic.word_left",
+    "GLCAmitsurIntrinsic.word_right",
+    "GLCAmitsurIntrinsic.word_assoc",
+    "GLCAmitsurIntrinsic.word_identity",
+    "GLCAmitsurIntrinsic.edge_vertex",
+    "GLCAmitsurIntrinsic.gaussianDG",
+    "GLCAmitsurIntrinsic.born",
+    "GLCAmitsurIntrinsic.born_closed",
+    "GLCAmitsurIntrinsic.rising",
+    "GLCAmitsurIntrinsic.later",
+    "GLCAmitsurIntrinsic.actual",
+    "GLCAmitsurIntrinsic.actual_mixed",
+    "GLCAmitsurIntrinsic.gaussian_sign",
+    "GLCAmitsurIntrinsic.nondegenerate",
+    "GLCAmitsurEnriched.matrix_comp",
+    "GLCAmitsurEnriched.matrix_id",
+    "GLCAmitsurEnriched.Objects",
+    "GLCAmitsurEnriched.source",
+    "GLCAmitsurEnriched.strictDG",
+    "GLCAmitsurEnriched.eval_assoc",
+    "GLCAmitsurEnriched.flipPair",
+    "GLCAmitsurEnriched.flip_assoc",
+    "GLCAmitsurEnriched.flip_left",
+    "GLCAmitsurEnriched.flip_right",
+    "GLCAmitsurEnriched.enriched",
+    "GLCAmitsurEnriched.read_natural",
+    "GLCAmitsurEnriched.send",
+    "GLCAmitsurEnriched.top_natural",
+    "GLCAmitsurEnriched.send_read",
+    "GLCAmitsurEnriched.send_simplex",
+    "GLCAmitsurEnriched.send_cut",
+    "GLCAmitsurEnriched.send_id",
+    "GLCAmitsurEnriched.send_comp",
+    "GLCAmitsurEnriched.transport",
+    "GLCAmitsurEnriched.base",
+    "GLCAmitsurEnriched.words",
+    "GLCAmitsurEnriched.embedding",
+    "GLCAmitsurEnriched.words_hom",
+    "GLCAmitsurEnriched.words_id",
+    "GLCAmitsurEnriched.words_comp",
+    "GLCAmitsurEnriched.image",
+    "GLCAmitsurEnriched.embedding_image",
+    "GLCAmitsurEnriched.image_eq",
+    "GLCAmitsurEnriched.image_id",
+    "GLCAmitsurEnriched.image_mul",
+    "GLCAmitsurEnriched.hom_deformation",
+    "GLCAmitsurEnriched.two_cut",
+    "GLCAmitsurEnriched.X",
+    "GLCAmitsurEnriched.Y",
+    "GLCAmitsurEnriched.Z",
+    "GLCAmitsurEnriched.a",
+    "GLCAmitsurEnriched.b",
+    "GLCAmitsurEnriched.triangle",
+    "GLCAmitsurEnriched.pair",
+    "GLCAmitsurEnriched.embedded_pair",
+    "GLCAmitsurEnriched.measure",
+    "GLCAmitsurEnriched.measure_image",
+    "GLCAmitsurEnriched.signed",
+    "GLCAmitsurEnriched.signed_boundary",
+    "GLCAmitsurEnriched.wrong_sign",
+    "GLCAmitsurDual.evaluate",
+    "GLCAmitsurDual.orderIdeal",
+    "GLCAmitsurDual.expand",
+    "GLCAmitsurDual.order_le",
+    "GLCAmitsurDual.unit_order_le",
+    "GLCAmitsurDual.unit_ideal_iff",
+    "GLCAmitsurDual.unit_ideal",
+    "GLCAmitsurDual.exists_functional",
+    "GLCAmitsurDual.finite_presentation",
+    "GLCAmitsurDual.finite_noetherian",
+    "GLCAmitsurDual.finite_relations",
+    "GLCAmitsurDual.presented_on_cover",
+    "GLCAmitsurDual.FreeOn",
+    "GLCAmitsurDual.presented_of_free",
+    "GLCAmitsurDual.local_unit_ideal",
+    "GLCAmitsurDual.HomRetracts",
+    "GLCAmitsurDual.retracts_of_unit",
+    "GLCAmitsurDual.projective_retracts",
+    "GLCAmitsurDual.presented_retracts",
+    "GLCAmitsurDual.noetherian_retracts",
+    "GLCAmitsurDual.locally_free_retracts",
+    "GLCAmitsurDual.gaussian_defect",
+    "GLCAmitsurDual.gaussian_ideal",
+    "GLCAmitsurDual.gaussian_witness",
+    "GLCAmitsurDual.gaussian_separation",
     "GLCAmitsurDG.deformation",
     "GLCAmitsurDG.projection_map",
     "GLCAmitsurDG.ordinary",

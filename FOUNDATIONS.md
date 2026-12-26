@@ -7283,3 +7283,19 @@ distinguish a nonzero degree-two class killed by a transition from
 two continuing classes of opposite signs. These are coherent
 parameters over strict filtered systems, not a general theorem
 for homotopy-coherent indexing or geometric realization.
+
+### Intrinsic Amitsur composition and the enriched word category
+
+The normalized semilinear word complex has intrinsic composition by
+ordered cuts, not by a choice of linear functional. Lean checks
+scalar transport, normalization, Leibniz, units and associativity.
+Through good truncation and Dold–Kan this gives strictly unital and
+associative operations on the actual simplicial modules. The base
+dg embedding is strictly multiplicative for the specified
+nonnegative complexes. A unit-preserving linear functional gives a
+pointed mapping comparison; its existence follows for the proved
+finite locally free faithfully flat (and projective) cases. The
+functional need not be a ring map. The Gaussian tests distinguish
+intrinsic from projected composition and verify higher unit
+coherence of the projected product. Neither an enriched inverse nor
+a localization universal property is asserted here.
