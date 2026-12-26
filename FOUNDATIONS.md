@@ -7219,3 +7219,17 @@ with the verified final-section property, every universal cocone
 is preserved by each perfect probe. This includes the specified
 product with a terminal-object factor. It does not remove the
 sequential/final-section hypothesis for unrestricted compactness.
+
+### Gluing ordinary finite-order jet transport and its cocycle
+
+On a supplied finite spanning principal-open cover with free frames
+and flat connection, the ordinary local jet matrices are compatible
+on the actual overlaps and glue to an isomorphism between the two
+endpoint pullbacks. The comparisons include change of frame and
+horizontal maps tested via a graph shear. For the specified charts
+the descended isomorphism respects truncation, restricts to the
+identity on the diagonal, and satisfies the directed three-point
+cocycle in every finite-order quotient. A rational control detects
+the negative mixed term in a descended composite after nonlinear
+coordinate and frame change. No general result for arbitrary schemes,
+derived crystals, or external formalization is asserted.

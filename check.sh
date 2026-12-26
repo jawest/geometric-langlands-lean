@@ -625,6 +625,37 @@ import GLCFullFinalMixed
 import GLCFullFinalProbe
 import GLCFullFinalSequential
 import GLCFullFinalSequentialTest
+import GLCJetGraphShear
+import GLCJetGraphHorizontal
+import GLCJetGraphTransport
+import GLCJetFrameNatural
+import GLCJetFrameGauge
+import GLCJetFrameSigned
+import GLCJetGluePull
+import GLCJetOverlapSections
+import GLCJetGlueMatrix
+import GLCJetOverlapMaps
+import GLCJetOverlapRestriction
+import GLCJetGlueOpen
+import GLCJetOverlapForms
+import GLCJetOverlapFlat
+import GLCJetOverlapNatural
+import GLCJetOverlapCover
+import GLCJetGlueEdge
+import GLCJetGlueDescent
+import GLCJetGlueTransport
+import GLCJetOverlapControl
+import GLCJetGlueControl
+import GLCJetGraphPolynomial
+import GLCJetGraphTest
+import GLCJetLawBase
+import GLCJetLawThree
+import GLCJetLawDetect
+import GLCJetLawCut
+import GLCJetLawCocycle
+import GLCJetLawIdentity
+import GLCJetLawSingle
+import GLCJetLawControl
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -41778,6 +41809,198 @@ example : ∃ x : ConeData diagram 0, IsColimitVertex diagram x ∧
   obtain ⟨⟨x,h⟩,all⟩ := automatic
   exact ⟨x,h,all x h,signed⟩
 end SequentialSmoke
+#print axioms GLCJet.GraphShear.block
+#print axioms GLCJet.GraphShear.shear
+#print axioms GLCJet.GraphShear.shear_mul
+#print axioms GLCJet.GraphShear.shear_cancel
+#print axioms GLCJet.GraphShear.shear_cancel_left
+#print axioms GLCJet.GraphShear.block_mul
+#print axioms GLCJet.GraphShear.change
+#print axioms GLCJet.GraphShear.defect
+#print axioms GLCJet.GraphShear.fixed_iff
+#print axioms GLCJet.GraphShear.change_one
+#print axioms GLCJet.GraphShear.change_mul
+#print axioms GLCJet.GraphShear.map_block
+#print axioms GLCJet.GraphShear.map_shear
+#print axioms GLCJet.GraphShear.map_change
+#print axioms GLCJet.GraphShear.first
+#print axioms GLCJet.GraphShear.errorForm
+#print axioms GLCJet.GraphShear.cotangent_right
+#print axioms GLCJet.GraphShear.first_defect
+#print axioms GLCJet.GraphShear.first_fixed_iff
+#print axioms GLCJet.GraphShear.cut
+#print axioms GLCJet.GraphShear.face
+#print axioms GLCJet.GraphShear.cocycle
+#print axioms GLCJet.GraphShear.twist
+#print axioms GLCJet.GraphShear.block_cocycle
+#print axioms GLCJet.GraphShear.twist_cocycle
+#print axioms GLCJet.GraphShear.twist_cut
+#print axioms GLCJet.GraphShear.twist_normal
+#print axioms GLCJet.GraphShear.natural_of_unique
+#print axioms GLCJet.GraphShear.polynomial_naturality
+#print axioms GLCJet.GraphShear.Example.A
+#print axioms GLCJet.GraphShear.Example.x
+#print axioms GLCJet.GraphShear.Example.H
+#print axioms GLCJet.GraphShear.Example.V
+#print axioms GLCJet.GraphShear.Example.singular
+#print axioms GLCJet.GraphShear.Example.dx_ne
+#print axioms GLCJet.GraphShear.Example.horizontal
+#print axioms GLCJet.GraphShear.Example.signed_control
+#print axioms GLCJet.GraphShear.Example.sumFirst
+#print axioms GLCJet.GraphShear.Example.graph_check
+#print axioms GLCJet.TripleChart.edgeJet_left
+#print axioms GLCJet.TripleChart.edgeJet_right
+#print axioms GLCJet.FrameNatural.forms
+#print axioms GLCJet.FrameNatural.read
+#print axioms GLCJet.FrameNatural.read_map
+#print axioms GLCJet.FrameNatural.horizontal_error
+#print axioms GLCJet.FrameNatural.zero_order
+#print axioms GLCJet.FrameNatural.natural
+#print axioms GLCJet.FrameNatural.gauge
+#print axioms GLCJet.FrameNatural.gauge_apply
+#print axioms GLCJet.FrameNatural.gauge_rule
+#print axioms GLCJet.FrameNatural.gauge_horizontal
+#print axioms GLCJet.FrameNatural.gauge_flat
+#print axioms GLCJet.FrameNatural.gauge_form
+#print axioms GLCJet.FrameNatural.endpoints
+#print axioms GLCJet.FrameNatural.move
+#print axioms GLCJet.FrameNatural.correction
+#print axioms GLCJet.FrameNatural.delta
+#print axioms GLCJet.FrameNatural.signed
+#print axioms GLCJet.Overlap.pair_ideal
+#print axioms GLCJet.Overlap.pair
+#print axioms GLCJet.Overlap.left
+#print axioms GLCJet.Overlap.right
+#print axioms GLCJet.Overlap.point
+#print axioms GLCJet.Overlap.triple_ideal
+#print axioms GLCJet.Overlap.triple
+#print axioms GLCJet.Overlap.face
+#print axioms GLCJet.Overlap.cut
+#print axioms GLCJet.Overlap.inc
+#print axioms GLCJet.Overlap.coords
+#print axioms GLCJet.Overlap.on_coords
+#print axioms GLCJet.Overlap.op
+#print axioms GLCJet.Overlap.op_add
+#print axioms GLCJet.Overlap.op_smul
+#print axioms GLCJet.Overlap.test_generators
+#print axioms GLCJet.Overlap.cocycle
+#print axioms GLCJet.Overlap.truncate
+#print axioms GLCJet.Overlap.pulled
+#print axioms GLCJet.Overlap.first
+#print axioms GLCJet.Overlap.restrict
+#print axioms GLCJet.Overlap.properties
+#print axioms GLCJet.Overlap.principal
+#print axioms GLCJet.Overlap.tower
+#print axioms GLCJet.Overlap.project
+#print axioms GLCJet.Overlap.project_pure
+#print axioms GLCJet.Overlap.project_add
+#print axioms GLCJet.Overlap.from_global
+#print axioms GLCJet.Overlap.transition
+#print axioms GLCJet.Overlap.oneForm
+#print axioms GLCJet.Overlap.twoForm
+#print axioms GLCJet.Overlap.one_pure
+#print axioms GLCJet.Overlap.two_pure
+#print axioms GLCJet.Overlap.wedge_pull
+#print axioms GLCJet.Overlap.restriction_flat
+#print axioms GLCJet.Overlap.localizedChart
+#print axioms GLCJet.Overlap.compare
+#print axioms GLCJet.Overlap.Frames
+#print axioms GLCJet.Overlap.double_open
+#print axioms GLCJet.Overlap.compatible
+#print axioms GLCJet.Overlap.denominator
+#print axioms GLCJet.Overlap.killed
+#print axioms GLCJet.Overlap.changeEntry
+#print axioms GLCJet.Overlap.signed_open
+#print axioms GLCJet.LocalChart.localizationEquiv
+#print axioms GLCJet.Glue.descend
+#print axioms GLCJet.Glue.Pull
+#print axioms GLCJet.Glue.gen
+#print axioms GLCJet.Glue.generate
+#print axioms GLCJet.Glue.baseFrame
+#print axioms GLCJet.Glue.read
+#print axioms GLCJet.Glue.read_gen
+#print axioms GLCJet.Glue.read_local
+#print axioms GLCJet.Glue.covers
+#print axioms GLCJet.Glue.jet_unit
+#print axioms GLCJet.Glue.along
+#print axioms GLCJet.Glue.along_left
+#print axioms GLCJet.Glue.along_right
+#print axioms GLCJet.Glue.back
+#print axioms GLCJet.Glue.liftEquiv
+#print axioms GLCJet.Glue.local_pair
+#print axioms GLCJet.Glue.act
+#print axioms GLCJet.Glue.mv
+#print axioms GLCJet.Glue.scalar
+#print axioms GLCJet.Glue.move
+#print axioms GLCJet.Glue.clear_on
+#print axioms GLCJet.Glue.pullModule
+#print axioms GLCJet.Glue.localLeft
+#print axioms GLCJet.Glue.localRight
+#print axioms GLCJet.Glue.matrix
+#print axioms GLCJet.Glue.unit
+#print axioms GLCJet.Glue.Edge
+#print axioms GLCJet.Glue.pasting
+#print axioms GLCJet.Glue.effective
+#print axioms GLCJet.Glue.column
+#print axioms GLCJet.Glue.column_apply
+#print axioms GLCJet.Glue.test_descent
+#print axioms GLCJet.Glue.opens
+#print axioms GLCJet.Glue.nonzero
+#print axioms bijective_of_isLocalized_span
+#print axioms GLCJet.Law.cancel
+#print axioms GLCJet.Law.send
+#print axioms GLCJet.Law.send_gen
+#print axioms GLCJet.Law.extend
+#print axioms GLCJet.Law.extend_send
+#print axioms GLCJet.Law.read_send
+#print axioms GLCJet.Law.read_extend
+#print axioms GLCJet.Law.pt
+#print axioms GLCJet.Law.pt_ext
+#print axioms GLCJet.Law.pt_map
+#print axioms GLCJet.Law.threeAlong
+#print axioms GLCJet.Law.three_pt
+#print axioms GLCJet.Law.three_back
+#print axioms GLCJet.Law.threeEquiv
+#print axioms GLCJet.Law.local_triple
+#print axioms GLCJet.Law.detect
+#print axioms GLCJet.Law.transport
+#print axioms GLCJet.Law.restriction
+#print axioms GLCJet.Law.chart_laws
+#print axioms GLCJet.Law.chart_cut
+#print axioms GLCJet.Law.read_global
+#print axioms GLCJet.Law.truncate
+#print axioms GLCJet.Law.truncate_section
+#print axioms GLCJet.Law.aug_square
+#print axioms GLCJet.Law.aug_matrix
+#print axioms GLCJet.Law.normalization
+#print axioms GLCJet.Law.diagonal_section
+#print axioms GLCJet.Law.face_left
+#print axioms GLCJet.Law.face_right
+#print axioms GLCJet.Law.edge
+#print axioms GLCJet.Law.columns
+#print axioms GLCJet.Law.tripleRead
+#print axioms GLCJet.Law.read_edge
+#print axioms GLCJet.Law.cocycle
+#print axioms GLCJet.Law.self_form
+#print axioms GLCJet.Law.self_rule
+#print axioms GLCJet.Law.singleSet
+#print axioms GLCJet.Law.at_one
+#print axioms GLCJet.Law.single
+#print axioms GLCJet.Law.self_edges
+#print axioms GLCJet.Law.compositeEntry
+#print axioms GLCJet.Law.composite_eq
+#print axioms GLCJet.Law.controlFlat
+#print axioms GLCJet.Law.signedChange
+#print axioms GLCJet.Law.signed_composite
+#print axioms GLCJet.TripleChart.localizationEquiv
+example := @GLCJet.GraphShear.Example.graph_check
+example := @GLCJet.FrameNatural.signed
+example := @GLCJet.Overlap.signed_open
+example := @GLCJet.Glue.nonzero
+example := @GLCJet.Law.truncate_section
+example := @GLCJet.Law.diagonal_section
+example := @GLCJet.Law.cocycle
+example := @GLCJet.Law.signed_composite
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42806,6 +43029,190 @@ expected = {
     "GLCAmitsurChange.map_eq",
     "GLCAmitsurChange.homotopic",
     "GLCAmitsurChange.piEquiv",
+    "GLCJet.GraphShear.block",
+    "GLCJet.GraphShear.shear",
+    "GLCJet.GraphShear.shear_mul",
+    "GLCJet.GraphShear.shear_cancel",
+    "GLCJet.GraphShear.shear_cancel_left",
+    "GLCJet.GraphShear.block_mul",
+    "GLCJet.GraphShear.change",
+    "GLCJet.GraphShear.defect",
+    "GLCJet.GraphShear.fixed_iff",
+    "GLCJet.GraphShear.change_one",
+    "GLCJet.GraphShear.change_mul",
+    "GLCJet.GraphShear.map_block",
+    "GLCJet.GraphShear.map_shear",
+    "GLCJet.GraphShear.map_change",
+    "GLCJet.GraphShear.first",
+    "GLCJet.GraphShear.errorForm",
+    "GLCJet.GraphShear.cotangent_right",
+    "GLCJet.GraphShear.first_defect",
+    "GLCJet.GraphShear.first_fixed_iff",
+    "GLCJet.GraphShear.cut",
+    "GLCJet.GraphShear.face",
+    "GLCJet.GraphShear.cocycle",
+    "GLCJet.GraphShear.twist",
+    "GLCJet.GraphShear.block_cocycle",
+    "GLCJet.GraphShear.twist_cocycle",
+    "GLCJet.GraphShear.twist_cut",
+    "GLCJet.GraphShear.twist_normal",
+    "GLCJet.GraphShear.natural_of_unique",
+    "GLCJet.GraphShear.polynomial_naturality",
+    "GLCJet.GraphShear.Example.A",
+    "GLCJet.GraphShear.Example.x",
+    "GLCJet.GraphShear.Example.H",
+    "GLCJet.GraphShear.Example.V",
+    "GLCJet.GraphShear.Example.singular",
+    "GLCJet.GraphShear.Example.dx_ne",
+    "GLCJet.GraphShear.Example.horizontal",
+    "GLCJet.GraphShear.Example.signed_control",
+    "GLCJet.GraphShear.Example.sumFirst",
+    "GLCJet.GraphShear.Example.graph_check",
+    "GLCJet.TripleChart.edgeJet_left",
+    "GLCJet.TripleChart.edgeJet_right",
+    "GLCJet.FrameNatural.forms",
+    "GLCJet.FrameNatural.read",
+    "GLCJet.FrameNatural.read_map",
+    "GLCJet.FrameNatural.horizontal_error",
+    "GLCJet.FrameNatural.zero_order",
+    "GLCJet.FrameNatural.natural",
+    "GLCJet.FrameNatural.gauge",
+    "GLCJet.FrameNatural.gauge_apply",
+    "GLCJet.FrameNatural.gauge_rule",
+    "GLCJet.FrameNatural.gauge_horizontal",
+    "GLCJet.FrameNatural.gauge_flat",
+    "GLCJet.FrameNatural.gauge_form",
+    "GLCJet.FrameNatural.endpoints",
+    "GLCJet.FrameNatural.move",
+    "GLCJet.FrameNatural.correction",
+    "GLCJet.FrameNatural.delta",
+    "GLCJet.FrameNatural.signed",
+    "GLCJet.Overlap.pair_ideal",
+    "GLCJet.Overlap.pair",
+    "GLCJet.Overlap.left",
+    "GLCJet.Overlap.right",
+    "GLCJet.Overlap.point",
+    "GLCJet.Overlap.triple_ideal",
+    "GLCJet.Overlap.triple",
+    "GLCJet.Overlap.face",
+    "GLCJet.Overlap.cut",
+    "GLCJet.Overlap.inc",
+    "GLCJet.Overlap.coords",
+    "GLCJet.Overlap.on_coords",
+    "GLCJet.Overlap.op",
+    "GLCJet.Overlap.op_add",
+    "GLCJet.Overlap.op_smul",
+    "GLCJet.Overlap.test_generators",
+    "GLCJet.Overlap.cocycle",
+    "GLCJet.Overlap.truncate",
+    "GLCJet.Overlap.pulled",
+    "GLCJet.Overlap.first",
+    "GLCJet.Overlap.restrict",
+    "GLCJet.Overlap.properties",
+    "GLCJet.Overlap.principal",
+    "GLCJet.Overlap.tower",
+    "GLCJet.Overlap.project",
+    "GLCJet.Overlap.project_pure",
+    "GLCJet.Overlap.project_add",
+    "GLCJet.Overlap.from_global",
+    "GLCJet.Overlap.transition",
+    "GLCJet.Overlap.oneForm",
+    "GLCJet.Overlap.twoForm",
+    "GLCJet.Overlap.one_pure",
+    "GLCJet.Overlap.two_pure",
+    "GLCJet.Overlap.wedge_pull",
+    "GLCJet.Overlap.restriction_flat",
+    "GLCJet.Overlap.localizedChart",
+    "GLCJet.Overlap.compare",
+    "GLCJet.Overlap.Frames",
+    "GLCJet.Overlap.double_open",
+    "GLCJet.Overlap.compatible",
+    "GLCJet.Overlap.denominator",
+    "GLCJet.Overlap.killed",
+    "GLCJet.Overlap.changeEntry",
+    "GLCJet.Overlap.signed_open",
+    "GLCJet.LocalChart.localizationEquiv",
+    "GLCJet.Glue.descend",
+    "GLCJet.Glue.Pull",
+    "GLCJet.Glue.gen",
+    "GLCJet.Glue.generate",
+    "GLCJet.Glue.baseFrame",
+    "GLCJet.Glue.read",
+    "GLCJet.Glue.read_gen",
+    "GLCJet.Glue.read_local",
+    "GLCJet.Glue.covers",
+    "GLCJet.Glue.jet_unit",
+    "GLCJet.Glue.along",
+    "GLCJet.Glue.along_left",
+    "GLCJet.Glue.along_right",
+    "GLCJet.Glue.back",
+    "GLCJet.Glue.liftEquiv",
+    "GLCJet.Glue.local_pair",
+    "GLCJet.Glue.act",
+    "GLCJet.Glue.mv",
+    "GLCJet.Glue.scalar",
+    "GLCJet.Glue.move",
+    "GLCJet.Glue.clear_on",
+    "GLCJet.Glue.pullModule",
+    "GLCJet.Glue.localLeft",
+    "GLCJet.Glue.localRight",
+    "GLCJet.Glue.matrix",
+    "GLCJet.Glue.unit",
+    "GLCJet.Glue.Edge",
+    "GLCJet.Glue.pasting",
+    "GLCJet.Glue.effective",
+    "GLCJet.Glue.column",
+    "GLCJet.Glue.column_apply",
+    "GLCJet.Glue.test_descent",
+    "GLCJet.Glue.opens",
+    "GLCJet.Glue.nonzero",
+    "bijective_of_isLocalized_span",
+    "GLCJet.Law.cancel",
+    "GLCJet.Law.send",
+    "GLCJet.Law.send_gen",
+    "GLCJet.Law.extend",
+    "GLCJet.Law.extend_send",
+    "GLCJet.Law.read_send",
+    "GLCJet.Law.read_extend",
+    "GLCJet.Law.pt",
+    "GLCJet.Law.pt_ext",
+    "GLCJet.Law.pt_map",
+    "GLCJet.Law.threeAlong",
+    "GLCJet.Law.three_pt",
+    "GLCJet.Law.three_back",
+    "GLCJet.Law.threeEquiv",
+    "GLCJet.Law.local_triple",
+    "GLCJet.Law.detect",
+    "GLCJet.Law.transport",
+    "GLCJet.Law.restriction",
+    "GLCJet.Law.chart_laws",
+    "GLCJet.Law.chart_cut",
+    "GLCJet.Law.read_global",
+    "GLCJet.Law.truncate",
+    "GLCJet.Law.truncate_section",
+    "GLCJet.Law.aug_square",
+    "GLCJet.Law.aug_matrix",
+    "GLCJet.Law.normalization",
+    "GLCJet.Law.diagonal_section",
+    "GLCJet.Law.face_left",
+    "GLCJet.Law.face_right",
+    "GLCJet.Law.edge",
+    "GLCJet.Law.columns",
+    "GLCJet.Law.tripleRead",
+    "GLCJet.Law.read_edge",
+    "GLCJet.Law.cocycle",
+    "GLCJet.Law.self_form",
+    "GLCJet.Law.self_rule",
+    "GLCJet.Law.singleSet",
+    "GLCJet.Law.at_one",
+    "GLCJet.Law.single",
+    "GLCJet.Law.self_edges",
+    "GLCJet.Law.compositeEntry",
+    "GLCJet.Law.composite_eq",
+    "GLCJet.Law.controlFlat",
+    "GLCJet.Law.signedChange",
+    "GLCJet.Law.signed_composite",
+    "GLCJet.TripleChart.localizationEquiv",
     "GLCFoundations.FullFinal.Nested.cut",
     "GLCFoundations.FullFinal.Nested.stages",
     "GLCFoundations.FullFinal.Nested.forward",
