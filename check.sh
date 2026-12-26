@@ -826,6 +826,38 @@ import GLCAmitsurInvertInverse
 import GLCAmitsurUnsplitTest
 import GLCAmitsurInvertTest
 import GLCAmitsurOrdinaryTest
+import GLCJetMultiBasis
+import GLCJetMultiIndex
+import GLCJetAtlasBasis
+import GLCJetAtlasLift
+import GLCJetAtlasChange
+import GLCJetAtlasPlane
+import GLCJetAtlasCut
+import GLCJetAtlasFaces
+import GLCJetAtlasMixed
+import GLCJetAtlasProduct
+import GLCJetAtlasControl
+import GLCJetAtlasRecognize
+import GLCJetWeylAction
+import GLCJetWeylSection
+import GLCJetWeylRead
+import GLCJetWeylLaws
+import GLCJetWeylOrder
+import GLCJetWeylBridge
+import GLCJetWeylOrbit
+import GLCJetDualBasis
+import GLCJetDualMixed
+import GLCJetDualFace
+import GLCJetDualProduct
+import GLCJetBoundedBasis
+import GLCJetBoundedOperator
+import GLCJetBoundedTest
+import GLCJetMultiCut
+import GLCJetMultiFaces
+import GLCJetMultiMixed
+import GLCJetMultiProduct
+import GLCJetMultiTest
+import GLCJetMultiControl
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -44028,6 +44060,308 @@ example := @GLCAmitsurInvert.nondegenerate
 
 end
 end GLCAmitsurInvertSmoke
+#print axioms GLCJet.PolynomialLine.Action.mult
+#print axioms GLCJet.PolynomialLine.Action.op
+#print axioms GLCJet.PolynomialLine.Action.op_apply
+#print axioms GLCJet.PolynomialLine.Action.rule
+#print axioms GLCJet.PolynomialLine.Action.relation
+#print axioms GLCJet.PolynomialLine.Action.rep
+#print axioms GLCJet.PolynomialLine.Action.module
+#print axioms GLCJet.PolynomialLine.Action.rep_X
+#print axioms GLCJet.PolynomialLine.Action.rep_D
+#print axioms GLCJet.PolynomialLine.Action.generator
+#print axioms GLCJet.PolynomialLine.Action.includeB
+#print axioms GLCJet.PolynomialLine.Action.rep_include
+#print axioms GLCJet.PolynomialLine.Action.multiplication
+#print axioms GLCJet.PolynomialLine.Action.form_action
+#print axioms GLCJet.PolynomialLine.Action.direction_eq
+#print axioms GLCJet.PolynomialLine.Action.divided
+#print axioms GLCJet.PolynomialLine.Action.value
+#print axioms GLCJet.PolynomialLine.Action.value_pow
+#print axioms GLCJet.PolynomialLine.Action.value_zero
+#print axioms GLCJet.PolynomialLine.Action.value_step
+#print axioms GLCJet.PolynomialLine.Action.value_product
+#print axioms GLCJet.PolynomialLine.Action.potential
+#print axioms GLCJet.PolynomialLine.Action.frame_steps
+#print axioms GLCJet.PolynomialLine.Action.jump
+#print axioms GLCJet.PolynomialLine.Action.jump_nil
+#print axioms GLCJet.PolynomialLine.Action.source
+#print axioms GLCJet.PolynomialLine.Action.frame_eval
+#print axioms GLCJet.PolynomialLine.Action.section_transport
+#print axioms GLCJet.PolynomialLine.Action.cut_two
+#print axioms GLCJet.PolynomialLine.Action.readAt
+#print axioms GLCJet.PolynomialLine.Action.read_term
+#print axioms GLCJet.PolynomialLine.Action.read_action
+#print axioms GLCJet.PolynomialLine.Action.second_action
+#print axioms GLCJet.PolynomialLine.Action.section_test
+#print axioms GLCJet.PolynomialLine.Action.reversed_test
+#print axioms GLCJet.PolynomialLine.Action.Laws.product
+#print axioms GLCJet.PolynomialLine.Action.Laws.coordinate
+#print axioms GLCJet.PolynomialLine.Action.Laws.divided_zero
+#print axioms GLCJet.PolynomialLine.Action.Laws.on_one
+#print axioms GLCJet.PolynomialLine.Action.Laws.scalar
+#print axioms GLCJet.PolynomialLine.Action.Laws.right_read
+#print axioms GLCJet.PolynomialLine.Action.Laws.Leibniz
+#print axioms GLCJet.PolynomialLine.Action.Laws.coeff_x
+#print axioms GLCJet.PolynomialLine.Action.Laws.coeff_apply
+#print axioms GLCJet.PolynomialLine.Action.Laws.changeVar
+#print axioms GLCJet.PolynomialLine.Action.Laws.change_x
+#print axioms GLCJet.PolynomialLine.Action.Laws.change_D
+#print axioms GLCJet.PolynomialLine.Action.Laws.conjugate
+#print axioms GLCJet.PolynomialLine.Action.Laws.apply_conj
+#print axioms GLCJet.PolynomialLine.Action.Laws.conj_mult
+#print axioms GLCJet.PolynomialLine.Action.Laws.conj_rep
+#print axioms GLCJet.PolynomialLine.Action.Laws.faithful
+#print axioms GLCJet.PolynomialLine.Action.Laws.Order
+#print axioms GLCJet.PolynomialLine.Action.Laws.order_iff
+#print axioms GLCJet.PolynomialLine.Action.Laws.in_range
+#print axioms GLCJet.PolynomialLine.Action.Laws.Ops
+#print axioms GLCJet.PolynomialLine.Action.Laws.present
+#print axioms GLCJet.PolynomialLine.Action.Laws.Q
+#print axioms GLCJet.PolynomialLine.Action.Laws.mulOperator
+#print axioms GLCJet.PolynomialLine.Action.Laws.eval_mul
+#print axioms GLCJet.PolynomialLine.Action.Laws.eval_Q
+#print axioms GLCJet.PolynomialLine.Action.Laws.Q_zero
+#print axioms GLCJet.PolynomialLine.Action.Laws.Q_one
+#print axioms GLCJet.PolynomialLine.Action.Laws.Q_mul
+#print axioms GLCJet.PolynomialLine.Action.Laws.Q_X
+#print axioms GLCJet.PolynomialLine.Action.Laws.commute
+#print axioms GLCJet.PolynomialLine.Action.Laws.ordered_mul
+#print axioms GLCJet.PolynomialLine.Action.Laws.act
+#print axioms GLCJet.PolynomialLine.Action.Laws.act_present
+#print axioms GLCJet.PolynomialLine.Action.Laws.act_mul
+#print axioms GLCJet.PolynomialLine.Action.Laws.act_first
+#print axioms GLCJet.PolynomialLine.Action.Laws.act_unique
+#print axioms GLCJet.PolynomialLine.Action.Laws.actionMap_apply
+#print axioms GLCJet.PolynomialLine.Action.Laws.section_read
+#print axioms GLCJet.PolynomialLine.Action.Laws.lineModule
+#print axioms GLCJet.PolynomialLine.Action.Laws.scalars
+#print axioms GLCJet.PolynomialLine.Action.Laws.framed_action
+#print axioms GLCJet.PolynomialLine.Action.Laws.orbit
+#print axioms GLCJet.PolynomialLine.Action.Laws.cubic_test
+#print axioms GLCJet.PolynomialLine.Action.Laws.order_test
+#print axioms GLCJet.PolynomialLine.Action.Dual.smul_eq
+#print axioms GLCJet.PolynomialLine.Action.Dual.read_smul
+#print axioms GLCJet.PolynomialLine.Action.Dual.read_ext
+#print axioms GLCJet.PolynomialLine.Action.Dual.read_power
+#print axioms GLCJet.PolynomialLine.Action.Dual.assemble
+#print axioms GLCJet.PolynomialLine.Action.Dual.chart
+#print axioms GLCJet.PolynomialLine.Action.Dual.basis
+#print axioms GLCJet.PolynomialLine.Action.Dual.basis_apply
+#print axioms GLCJet.PolynomialLine.Action.Dual.dual_apply
+#print axioms GLCJet.PolynomialLine.Action.Dual.dual_operator
+#print axioms GLCJet.PolynomialLine.Action.Dual.expansion
+#print axioms GLCJet.PolynomialLine.Action.Dual.triple
+#print axioms GLCJet.PolynomialLine.Action.Dual.exponent
+#print axioms GLCJet.PolynomialLine.Action.Dual.exponent_eq
+#print axioms GLCJet.PolynomialLine.Action.Dual.mixed
+#print axioms GLCJet.PolynomialLine.Action.Dual.first_jump
+#print axioms GLCJet.PolynomialLine.Action.Dual.last_jump
+#print axioms GLCJet.PolynomialLine.Action.Dual.mixed_power
+#print axioms GLCJet.PolynomialLine.Action.Dual.mixed_scalar
+#print axioms GLCJet.PolynomialLine.Action.Dual.mixed_first
+#print axioms GLCJet.PolynomialLine.Action.Dual.successive
+#print axioms GLCJet.PolynomialLine.Action.Dual.Dist
+#print axioms GLCJet.PolynomialLine.Action.Dual.term
+#print axioms GLCJet.PolynomialLine.Action.Dual.term_eval
+#print axioms GLCJet.PolynomialLine.Action.Dual.dist_ext
+#print axioms GLCJet.PolynomialLine.Action.Dual.evaluate
+#print axioms GLCJet.PolynomialLine.Action.Dual.realize
+#print axioms GLCJet.PolynomialLine.Action.Dual.realize_apply
+#print axioms GLCJet.PolynomialLine.Action.Dual.realize_injective
+#print axioms GLCJet.PolynomialLine.Action.Dual.realize_term
+#print axioms GLCJet.PolynomialLine.Action.Dual.compose
+#print axioms GLCJet.PolynomialLine.Action.Dual.compose_eval
+#print axioms GLCJet.PolynomialLine.Action.Dual.realize_compose
+#print axioms GLCJet.PolynomialLine.Action.Dual.realize_weighted
+#print axioms GLCJet.PolynomialLine.Action.Dual.ordered
+#print axioms GLCJet.PolynomialLine.Action.Dual.weighted
+#print axioms GLCJet.PolynomialLine.Action.Dual.middle_test
+#print axioms GLCJet.PolynomialLine.Action.Bounded.Multi
+#print axioms GLCJet.PolynomialLine.Action.Bounded.Index
+#print axioms GLCJet.PolynomialLine.Action.Bounded.single_degree
+#print axioms GLCJet.PolynomialLine.Action.Bounded.index
+#print axioms GLCJet.PolynomialLine.Action.Bounded.indices
+#print axioms GLCJet.PolynomialLine.Action.Bounded.differenceMonomial
+#print axioms GLCJet.PolynomialLine.Action.Bounded.single_power
+#print axioms GLCJet.PolynomialLine.Action.Bounded.power
+#print axioms GLCJet.PolynomialLine.Action.Bounded.above
+#print axioms GLCJet.PolynomialLine.Action.Bounded.monomialBasis
+#print axioms GLCJet.PolynomialLine.Action.Bounded.basis_apply
+#print axioms GLCJet.PolynomialLine.Action.Bounded.basis_image
+#print axioms GLCJet.PolynomialLine.Action.Bounded.left_image
+#print axioms GLCJet.PolynomialLine.Action.Bounded.right_image
+#print axioms GLCJet.PolynomialLine.Action.Bounded.dual_eq
+#print axioms GLCJet.PolynomialLine.Action.Bounded.left
+#print axioms GLCJet.PolynomialLine.Action.Bounded.right
+#print axioms GLCJet.PolynomialLine.Action.Bounded.taylor
+#print axioms GLCJet.PolynomialLine.Action.Bounded.coordinate
+#print axioms GLCJet.PolynomialLine.Action.Bounded.below
+#print axioms GLCJet.PolynomialLine.Action.Bounded.high
+#print axioms GLCJet.PolynomialLine.Action.Bounded.delta
+#print axioms GLCJet.PolynomialLine.Action.Bounded.left_eval
+#print axioms GLCJet.PolynomialLine.Action.Bounded.right_eval
+#print axioms GLCJet.PolynomialLine.Action.Bounded.cut
+#print axioms GLCJet.PolynomialLine.Action.Bounded.cut_left
+#print axioms GLCJet.PolynomialLine.Action.Bounded.cut_right
+#print axioms GLCJet.PolynomialLine.Action.Bounded.cut_monomial
+#print axioms GLCJet.PolynomialLine.Action.Bounded.coordinate_truncation
+#print axioms GLCJet.PolynomialLine.Action.Bounded.coordinateOperator
+#print axioms GLCJet.PolynomialLine.Action.Bounded.operator_eq
+#print axioms GLCJet.PolynomialLine.Action.Bounded.operator_single
+#print axioms GLCJet.PolynomialLine.Action.Bounded.operator_eval
+#print axioms GLCJet.PolynomialLine.Action.Bounded.product
+#print axioms GLCJet.PolynomialLine.Action.Bounded.ordered
+#print axioms GLCJet.PolynomialLine.Action.Bounded.cutoff_test
+#print axioms GLCJet.PolynomialLine.Action.Bounded.moving_test
+#print axioms GLCJet.MultiParts.Index
+#print axioms GLCJet.MultiParts.delta
+#print axioms GLCJet.MultiParts.word
+#print axioms GLCJet.MultiParts.left_image
+#print axioms GLCJet.MultiParts.right_image
+#print axioms GLCJet.MultiParts.delta_image
+#print axioms GLCJet.MultiParts.word_image
+#print axioms GLCJet.MultiParts.above
+#print axioms GLCJet.MultiParts.read
+#print axioms GLCJet.MultiParts.read_word
+#print axioms GLCJet.MultiParts.read_ext
+#print axioms GLCJet.MultiParts.indices
+#print axioms GLCJet.MultiParts.assemble
+#print axioms GLCJet.MultiParts.coordinates
+#print axioms GLCJet.MultiParts.basis
+#print axioms GLCJet.MultiParts.basis_apply
+#print axioms GLCJet.MultiParts.dual_apply
+#print axioms GLCJet.MultiParts.expand
+#print axioms GLCJet.MultiParts.cut
+#print axioms GLCJet.MultiParts.cut_left
+#print axioms GLCJet.MultiParts.cut_right
+#print axioms GLCJet.MultiParts.cut_word
+#print axioms GLCJet.MultiParts.read_left
+#print axioms GLCJet.MultiParts.read_right
+#print axioms GLCJet.MultiParts.read_cut
+#print axioms GLCJet.MultiParts.join
+#print axioms GLCJet.MultiParts.degree_map
+#print axioms GLCJet.MultiParts.join_degree
+#print axioms GLCJet.MultiParts.join_left
+#print axioms GLCJet.MultiParts.join_right
+#print axioms GLCJet.MultiParts.join_eq
+#print axioms GLCJet.MultiParts.xy
+#print axioms GLCJet.MultiParts.deg_xy
+#print axioms GLCJet.MultiParts.box
+#print axioms GLCJet.MultiParts.box_survives
+#print axioms GLCJet.MultiParts.total_kills
+#print axioms GLCJet.MultiParts.signed_pair
+#print axioms GLCJet.MultiParts.triple
+#print axioms GLCJet.MultiParts.pointValue
+#print axioms GLCJet.MultiParts.point_value
+#print axioms GLCJet.MultiParts.edge_left
+#print axioms GLCJet.MultiParts.edge_right
+#print axioms GLCJet.MultiParts.face
+#print axioms GLCJet.MultiParts.edge_word
+#print axioms GLCJet.MultiParts.face01
+#print axioms GLCJet.MultiParts.face12
+#print axioms GLCJet.MultiParts.face02
+#print axioms GLCJet.MultiParts.cutThree
+#print axioms GLCJet.MultiParts.cut_edge
+#print axioms GLCJet.MultiParts.mixed
+#print axioms GLCJet.MultiParts.mixed_scalar
+#print axioms GLCJet.MultiParts.mixed_word
+#print axioms GLCJet.MultiParts.first_word
+#print axioms GLCJet.MultiParts.successive
+#print axioms GLCJet.MultiParts.Dist
+#print axioms GLCJet.MultiParts.dist_ext
+#print axioms GLCJet.MultiParts.term
+#print axioms GLCJet.MultiParts.term_eval
+#print axioms GLCJet.MultiParts.evaluate
+#print axioms GLCJet.MultiParts.compose
+#print axioms GLCJet.MultiParts.compose_eval
+#print axioms GLCJet.MultiParts.weighted
+#print axioms GLCJet.MultiParts.signed_triple
+#print axioms GLCJet.Atlas.coord
+#print axioms GLCJet.Atlas.delta
+#print axioms GLCJet.Atlas.word
+#print axioms GLCJet.Atlas.left_image
+#print axioms GLCJet.Atlas.delta_image
+#print axioms GLCJet.Atlas.word_image
+#print axioms GLCJet.Atlas.above
+#print axioms GLCJet.Atlas.read
+#print axioms GLCJet.Atlas.read_word
+#print axioms GLCJet.Atlas.read_ext
+#print axioms GLCJet.Atlas.assemble
+#print axioms GLCJet.Atlas.coordinates
+#print axioms GLCJet.Atlas.basis
+#print axioms GLCJet.Atlas.basis_apply
+#print axioms GLCJet.Atlas.dual_apply
+#print axioms GLCJet.Atlas.expand
+#print axioms GLCJet.Atlas.endpoint
+#print axioms GLCJet.Atlas.endpoint_coord
+#print axioms GLCJet.Atlas.origin
+#print axioms GLCJet.Atlas.endpoint_origin
+#print axioms GLCJet.Atlas.endpoint_unique
+#print axioms GLCJet.Atlas.cut
+#print axioms GLCJet.Atlas.cut_left
+#print axioms GLCJet.Atlas.cut_right
+#print axioms GLCJet.Atlas.cut_word
+#print axioms GLCJet.Atlas.read_left
+#print axioms GLCJet.Atlas.read_cut
+#print axioms GLCJet.Atlas.Steps
+#print axioms GLCJet.Atlas.changePair
+#print axioms GLCJet.Atlas.changeTriple
+#print axioms GLCJet.Atlas.change_left
+#print axioms GLCJet.Atlas.change_variable
+#print axioms GLCJet.Atlas.lift_change
+#print axioms GLCJet.Atlas.change_right
+#print axioms GLCJet.Atlas.change_edge
+#print axioms GLCJet.Atlas.triple
+#print axioms GLCJet.Atlas.edge_left
+#print axioms GLCJet.Atlas.edge_delta
+#print axioms GLCJet.Atlas.edge_word
+#print axioms GLCJet.Atlas.face01
+#print axioms GLCJet.Atlas.face12
+#print axioms GLCJet.Atlas.face02
+#print axioms GLCJet.Atlas.cutThree
+#print axioms GLCJet.Atlas.cut_edge
+#print axioms GLCJet.Atlas.mixed
+#print axioms GLCJet.Atlas.mixed_scalar
+#print axioms GLCJet.Atlas.mixed_word
+#print axioms GLCJet.Atlas.first_word
+#print axioms GLCJet.Atlas.successive
+#print axioms GLCJet.Atlas.Dist
+#print axioms GLCJet.Atlas.dist_ext
+#print axioms GLCJet.Atlas.term
+#print axioms GLCJet.Atlas.term_eval
+#print axioms GLCJet.Atlas.evaluate
+#print axioms GLCJet.Atlas.compose
+#print axioms GLCJet.Atlas.compose_eval
+#print axioms GLCJet.Atlas.weighted
+#print axioms GLCJet.Atlas.independent
+#print axioms GLCJet.Atlas.polynomial_endpoint
+#print axioms GLCJet.Atlas.recognize
+#print axioms GLCJet.Atlas.planeEtale
+#print axioms GLCJet.Atlas.flipPlane
+#print axioms GLCJet.Atlas.involutive
+#print axioms GLCJet.Atlas.alternate
+#print axioms GLCJet.Atlas.altAlg
+#print axioms GLCJet.Atlas.altTower
+#print axioms GLCJet.Atlas.altEtale
+#print axioms GLCJet.Atlas.alternate_y
+#print axioms GLCJet.Atlas.xy
+#print axioms GLCJet.Atlas.xy_lt
+#print axioms GLCJet.Atlas.signed_change
+#print axioms GLCJet.Atlas.partialAt
+#print axioms GLCJet.Atlas.partial_coord
+#print axioms GLCJet.Atlas.wrong_order
+noncomputable section
+example := @GLCJet.PolynomialLine.Action.value_product
+example := @GLCJet.PolynomialLine.Action.Laws.ordered_mul
+example := @GLCJet.PolynomialLine.Action.Laws.orbit
+example := @GLCJet.PolynomialLine.Action.Dual.ordered
+example := @GLCJet.PolynomialLine.Action.Bounded.ordered
+example := @GLCJet.MultiParts.signed_pair
+example := @GLCJet.MultiParts.signed_triple
+example := @GLCJet.Atlas.compose_eval
+example := @GLCJet.Atlas.signed_change
+end
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -46489,6 +46823,297 @@ expected = {
     "GLCJet.PolynomialLine.divided_on_frame",
     "GLCJet.PolynomialLine.atTwo",
     "GLCJet.PolynomialLine.signed_test",
+    "GLCJet.PolynomialLine.Action.mult",
+    "GLCJet.PolynomialLine.Action.op",
+    "GLCJet.PolynomialLine.Action.op_apply",
+    "GLCJet.PolynomialLine.Action.rule",
+    "GLCJet.PolynomialLine.Action.relation",
+    "GLCJet.PolynomialLine.Action.rep",
+    "GLCJet.PolynomialLine.Action.module",
+    "GLCJet.PolynomialLine.Action.rep_X",
+    "GLCJet.PolynomialLine.Action.rep_D",
+    "GLCJet.PolynomialLine.Action.generator",
+    "GLCJet.PolynomialLine.Action.includeB",
+    "GLCJet.PolynomialLine.Action.rep_include",
+    "GLCJet.PolynomialLine.Action.multiplication",
+    "GLCJet.PolynomialLine.Action.form_action",
+    "GLCJet.PolynomialLine.Action.direction_eq",
+    "GLCJet.PolynomialLine.Action.divided",
+    "GLCJet.PolynomialLine.Action.value",
+    "GLCJet.PolynomialLine.Action.value_pow",
+    "GLCJet.PolynomialLine.Action.value_zero",
+    "GLCJet.PolynomialLine.Action.value_step",
+    "GLCJet.PolynomialLine.Action.value_product",
+    "GLCJet.PolynomialLine.Action.potential",
+    "GLCJet.PolynomialLine.Action.frame_steps",
+    "GLCJet.PolynomialLine.Action.jump",
+    "GLCJet.PolynomialLine.Action.jump_nil",
+    "GLCJet.PolynomialLine.Action.source",
+    "GLCJet.PolynomialLine.Action.frame_eval",
+    "GLCJet.PolynomialLine.Action.section_transport",
+    "GLCJet.PolynomialLine.Action.cut_two",
+    "GLCJet.PolynomialLine.Action.readAt",
+    "GLCJet.PolynomialLine.Action.read_term",
+    "GLCJet.PolynomialLine.Action.read_action",
+    "GLCJet.PolynomialLine.Action.second_action",
+    "GLCJet.PolynomialLine.Action.section_test",
+    "GLCJet.PolynomialLine.Action.reversed_test",
+    "GLCJet.PolynomialLine.Action.Laws.product",
+    "GLCJet.PolynomialLine.Action.Laws.coordinate",
+    "GLCJet.PolynomialLine.Action.Laws.divided_zero",
+    "GLCJet.PolynomialLine.Action.Laws.on_one",
+    "GLCJet.PolynomialLine.Action.Laws.scalar",
+    "GLCJet.PolynomialLine.Action.Laws.right_read",
+    "GLCJet.PolynomialLine.Action.Laws.Leibniz",
+    "GLCJet.PolynomialLine.Action.Laws.coeff_x",
+    "GLCJet.PolynomialLine.Action.Laws.coeff_apply",
+    "GLCJet.PolynomialLine.Action.Laws.changeVar",
+    "GLCJet.PolynomialLine.Action.Laws.change_x",
+    "GLCJet.PolynomialLine.Action.Laws.change_D",
+    "GLCJet.PolynomialLine.Action.Laws.conjugate",
+    "GLCJet.PolynomialLine.Action.Laws.apply_conj",
+    "GLCJet.PolynomialLine.Action.Laws.conj_mult",
+    "GLCJet.PolynomialLine.Action.Laws.conj_rep",
+    "GLCJet.PolynomialLine.Action.Laws.faithful",
+    "GLCJet.PolynomialLine.Action.Laws.Order",
+    "GLCJet.PolynomialLine.Action.Laws.order_iff",
+    "GLCJet.PolynomialLine.Action.Laws.in_range",
+    "GLCJet.PolynomialLine.Action.Laws.Ops",
+    "GLCJet.PolynomialLine.Action.Laws.present",
+    "GLCJet.PolynomialLine.Action.Laws.Q",
+    "GLCJet.PolynomialLine.Action.Laws.mulOperator",
+    "GLCJet.PolynomialLine.Action.Laws.eval_mul",
+    "GLCJet.PolynomialLine.Action.Laws.eval_Q",
+    "GLCJet.PolynomialLine.Action.Laws.Q_zero",
+    "GLCJet.PolynomialLine.Action.Laws.Q_one",
+    "GLCJet.PolynomialLine.Action.Laws.Q_mul",
+    "GLCJet.PolynomialLine.Action.Laws.Q_X",
+    "GLCJet.PolynomialLine.Action.Laws.commute",
+    "GLCJet.PolynomialLine.Action.Laws.ordered_mul",
+    "GLCJet.PolynomialLine.Action.Laws.act",
+    "GLCJet.PolynomialLine.Action.Laws.act_present",
+    "GLCJet.PolynomialLine.Action.Laws.act_mul",
+    "GLCJet.PolynomialLine.Action.Laws.act_first",
+    "GLCJet.PolynomialLine.Action.Laws.act_unique",
+    "GLCJet.PolynomialLine.Action.Laws.actionMap_apply",
+    "GLCJet.PolynomialLine.Action.Laws.section_read",
+    "GLCJet.PolynomialLine.Action.Laws.lineModule",
+    "GLCJet.PolynomialLine.Action.Laws.scalars",
+    "GLCJet.PolynomialLine.Action.Laws.framed_action",
+    "GLCJet.PolynomialLine.Action.Laws.orbit",
+    "GLCJet.PolynomialLine.Action.Laws.cubic_test",
+    "GLCJet.PolynomialLine.Action.Laws.order_test",
+    "GLCJet.PolynomialLine.Action.Dual.smul_eq",
+    "GLCJet.PolynomialLine.Action.Dual.read_smul",
+    "GLCJet.PolynomialLine.Action.Dual.read_ext",
+    "GLCJet.PolynomialLine.Action.Dual.read_power",
+    "GLCJet.PolynomialLine.Action.Dual.assemble",
+    "GLCJet.PolynomialLine.Action.Dual.chart",
+    "GLCJet.PolynomialLine.Action.Dual.basis",
+    "GLCJet.PolynomialLine.Action.Dual.basis_apply",
+    "GLCJet.PolynomialLine.Action.Dual.dual_apply",
+    "GLCJet.PolynomialLine.Action.Dual.dual_operator",
+    "GLCJet.PolynomialLine.Action.Dual.expansion",
+    "GLCJet.PolynomialLine.Action.Dual.triple",
+    "GLCJet.PolynomialLine.Action.Dual.exponent",
+    "GLCJet.PolynomialLine.Action.Dual.exponent_eq",
+    "GLCJet.PolynomialLine.Action.Dual.mixed",
+    "GLCJet.PolynomialLine.Action.Dual.first_jump",
+    "GLCJet.PolynomialLine.Action.Dual.last_jump",
+    "GLCJet.PolynomialLine.Action.Dual.mixed_power",
+    "GLCJet.PolynomialLine.Action.Dual.mixed_scalar",
+    "GLCJet.PolynomialLine.Action.Dual.mixed_first",
+    "GLCJet.PolynomialLine.Action.Dual.successive",
+    "GLCJet.PolynomialLine.Action.Dual.Dist",
+    "GLCJet.PolynomialLine.Action.Dual.term",
+    "GLCJet.PolynomialLine.Action.Dual.term_eval",
+    "GLCJet.PolynomialLine.Action.Dual.dist_ext",
+    "GLCJet.PolynomialLine.Action.Dual.evaluate",
+    "GLCJet.PolynomialLine.Action.Dual.realize",
+    "GLCJet.PolynomialLine.Action.Dual.realize_apply",
+    "GLCJet.PolynomialLine.Action.Dual.realize_injective",
+    "GLCJet.PolynomialLine.Action.Dual.realize_term",
+    "GLCJet.PolynomialLine.Action.Dual.compose",
+    "GLCJet.PolynomialLine.Action.Dual.compose_eval",
+    "GLCJet.PolynomialLine.Action.Dual.realize_compose",
+    "GLCJet.PolynomialLine.Action.Dual.realize_weighted",
+    "GLCJet.PolynomialLine.Action.Dual.ordered",
+    "GLCJet.PolynomialLine.Action.Dual.weighted",
+    "GLCJet.PolynomialLine.Action.Dual.middle_test",
+    "GLCJet.PolynomialLine.Action.Bounded.Multi",
+    "GLCJet.PolynomialLine.Action.Bounded.Index",
+    "GLCJet.PolynomialLine.Action.Bounded.single_degree",
+    "GLCJet.PolynomialLine.Action.Bounded.index",
+    "GLCJet.PolynomialLine.Action.Bounded.indices",
+    "GLCJet.PolynomialLine.Action.Bounded.differenceMonomial",
+    "GLCJet.PolynomialLine.Action.Bounded.single_power",
+    "GLCJet.PolynomialLine.Action.Bounded.power",
+    "GLCJet.PolynomialLine.Action.Bounded.above",
+    "GLCJet.PolynomialLine.Action.Bounded.monomialBasis",
+    "GLCJet.PolynomialLine.Action.Bounded.basis_apply",
+    "GLCJet.PolynomialLine.Action.Bounded.basis_image",
+    "GLCJet.PolynomialLine.Action.Bounded.left_image",
+    "GLCJet.PolynomialLine.Action.Bounded.right_image",
+    "GLCJet.PolynomialLine.Action.Bounded.dual_eq",
+    "GLCJet.PolynomialLine.Action.Bounded.left",
+    "GLCJet.PolynomialLine.Action.Bounded.right",
+    "GLCJet.PolynomialLine.Action.Bounded.taylor",
+    "GLCJet.PolynomialLine.Action.Bounded.coordinate",
+    "GLCJet.PolynomialLine.Action.Bounded.below",
+    "GLCJet.PolynomialLine.Action.Bounded.high",
+    "GLCJet.PolynomialLine.Action.Bounded.delta",
+    "GLCJet.PolynomialLine.Action.Bounded.left_eval",
+    "GLCJet.PolynomialLine.Action.Bounded.right_eval",
+    "GLCJet.PolynomialLine.Action.Bounded.cut",
+    "GLCJet.PolynomialLine.Action.Bounded.cut_left",
+    "GLCJet.PolynomialLine.Action.Bounded.cut_right",
+    "GLCJet.PolynomialLine.Action.Bounded.cut_monomial",
+    "GLCJet.PolynomialLine.Action.Bounded.coordinate_truncation",
+    "GLCJet.PolynomialLine.Action.Bounded.coordinateOperator",
+    "GLCJet.PolynomialLine.Action.Bounded.operator_eq",
+    "GLCJet.PolynomialLine.Action.Bounded.operator_single",
+    "GLCJet.PolynomialLine.Action.Bounded.operator_eval",
+    "GLCJet.PolynomialLine.Action.Bounded.product",
+    "GLCJet.PolynomialLine.Action.Bounded.ordered",
+    "GLCJet.PolynomialLine.Action.Bounded.cutoff_test",
+    "GLCJet.PolynomialLine.Action.Bounded.moving_test",
+    "GLCJet.MultiParts.Index",
+    "GLCJet.MultiParts.delta",
+    "GLCJet.MultiParts.word",
+    "GLCJet.MultiParts.left_image",
+    "GLCJet.MultiParts.right_image",
+    "GLCJet.MultiParts.delta_image",
+    "GLCJet.MultiParts.word_image",
+    "GLCJet.MultiParts.above",
+    "GLCJet.MultiParts.read",
+    "GLCJet.MultiParts.read_word",
+    "GLCJet.MultiParts.read_ext",
+    "GLCJet.MultiParts.indices",
+    "GLCJet.MultiParts.assemble",
+    "GLCJet.MultiParts.coordinates",
+    "GLCJet.MultiParts.basis",
+    "GLCJet.MultiParts.basis_apply",
+    "GLCJet.MultiParts.dual_apply",
+    "GLCJet.MultiParts.expand",
+    "GLCJet.MultiParts.cut",
+    "GLCJet.MultiParts.cut_left",
+    "GLCJet.MultiParts.cut_right",
+    "GLCJet.MultiParts.cut_word",
+    "GLCJet.MultiParts.read_left",
+    "GLCJet.MultiParts.read_right",
+    "GLCJet.MultiParts.read_cut",
+    "GLCJet.MultiParts.join",
+    "GLCJet.MultiParts.degree_map",
+    "GLCJet.MultiParts.join_degree",
+    "GLCJet.MultiParts.join_left",
+    "GLCJet.MultiParts.join_right",
+    "GLCJet.MultiParts.join_eq",
+    "GLCJet.MultiParts.xy",
+    "GLCJet.MultiParts.deg_xy",
+    "GLCJet.MultiParts.box",
+    "GLCJet.MultiParts.box_survives",
+    "GLCJet.MultiParts.total_kills",
+    "GLCJet.MultiParts.signed_pair",
+    "GLCJet.MultiParts.triple",
+    "GLCJet.MultiParts.pointValue",
+    "GLCJet.MultiParts.point_value",
+    "GLCJet.MultiParts.edge_left",
+    "GLCJet.MultiParts.edge_right",
+    "GLCJet.MultiParts.face",
+    "GLCJet.MultiParts.edge_word",
+    "GLCJet.MultiParts.face01",
+    "GLCJet.MultiParts.face12",
+    "GLCJet.MultiParts.face02",
+    "GLCJet.MultiParts.cutThree",
+    "GLCJet.MultiParts.cut_edge",
+    "GLCJet.MultiParts.mixed",
+    "GLCJet.MultiParts.mixed_scalar",
+    "GLCJet.MultiParts.mixed_word",
+    "GLCJet.MultiParts.first_word",
+    "GLCJet.MultiParts.successive",
+    "GLCJet.MultiParts.Dist",
+    "GLCJet.MultiParts.dist_ext",
+    "GLCJet.MultiParts.term",
+    "GLCJet.MultiParts.term_eval",
+    "GLCJet.MultiParts.evaluate",
+    "GLCJet.MultiParts.compose",
+    "GLCJet.MultiParts.compose_eval",
+    "GLCJet.MultiParts.weighted",
+    "GLCJet.MultiParts.signed_triple",
+    "GLCJet.Atlas.coord",
+    "GLCJet.Atlas.delta",
+    "GLCJet.Atlas.word",
+    "GLCJet.Atlas.left_image",
+    "GLCJet.Atlas.delta_image",
+    "GLCJet.Atlas.word_image",
+    "GLCJet.Atlas.above",
+    "GLCJet.Atlas.read",
+    "GLCJet.Atlas.read_word",
+    "GLCJet.Atlas.read_ext",
+    "GLCJet.Atlas.assemble",
+    "GLCJet.Atlas.coordinates",
+    "GLCJet.Atlas.basis",
+    "GLCJet.Atlas.basis_apply",
+    "GLCJet.Atlas.dual_apply",
+    "GLCJet.Atlas.expand",
+    "GLCJet.Atlas.endpoint",
+    "GLCJet.Atlas.endpoint_coord",
+    "GLCJet.Atlas.origin",
+    "GLCJet.Atlas.endpoint_origin",
+    "GLCJet.Atlas.endpoint_unique",
+    "GLCJet.Atlas.cut",
+    "GLCJet.Atlas.cut_left",
+    "GLCJet.Atlas.cut_right",
+    "GLCJet.Atlas.cut_word",
+    "GLCJet.Atlas.read_left",
+    "GLCJet.Atlas.read_cut",
+    "GLCJet.Atlas.Steps",
+    "GLCJet.Atlas.changePair",
+    "GLCJet.Atlas.changeTriple",
+    "GLCJet.Atlas.change_left",
+    "GLCJet.Atlas.change_variable",
+    "GLCJet.Atlas.lift_change",
+    "GLCJet.Atlas.change_right",
+    "GLCJet.Atlas.change_edge",
+    "GLCJet.Atlas.triple",
+    "GLCJet.Atlas.edge_left",
+    "GLCJet.Atlas.edge_delta",
+    "GLCJet.Atlas.edge_word",
+    "GLCJet.Atlas.face01",
+    "GLCJet.Atlas.face12",
+    "GLCJet.Atlas.face02",
+    "GLCJet.Atlas.cutThree",
+    "GLCJet.Atlas.cut_edge",
+    "GLCJet.Atlas.mixed",
+    "GLCJet.Atlas.mixed_scalar",
+    "GLCJet.Atlas.mixed_word",
+    "GLCJet.Atlas.first_word",
+    "GLCJet.Atlas.successive",
+    "GLCJet.Atlas.Dist",
+    "GLCJet.Atlas.dist_ext",
+    "GLCJet.Atlas.term",
+    "GLCJet.Atlas.term_eval",
+    "GLCJet.Atlas.evaluate",
+    "GLCJet.Atlas.compose",
+    "GLCJet.Atlas.compose_eval",
+    "GLCJet.Atlas.weighted",
+    "GLCJet.Atlas.independent",
+    "GLCJet.Atlas.polynomial_endpoint",
+    "GLCJet.Atlas.recognize",
+    "GLCJet.Atlas.planeEtale",
+    "GLCJet.Atlas.flipPlane",
+    "GLCJet.Atlas.involutive",
+    "GLCJet.Atlas.alternate",
+    "GLCJet.Atlas.altAlg",
+    "GLCJet.Atlas.altTower",
+    "GLCJet.Atlas.altEtale",
+    "GLCJet.Atlas.alternate_y",
+    "GLCJet.Atlas.xy",
+    "GLCJet.Atlas.xy_lt",
+    "GLCJet.Atlas.signed_change",
+    "GLCJet.Atlas.partialAt",
+    "GLCJet.Atlas.partial_coord",
+    "GLCJet.Atlas.wrong_order",
     "GLCJet.PolynomialLine.quadratic_required",
     "GLCJet.PolynomialLine.opposite",
     "GLCJet.PolynomialLine.cut_opposite",

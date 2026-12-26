@@ -48,3 +48,34 @@ prove multiplication compatibility and the coordinate-operator
 identification, then check that transport has the displayed
 coefficients on the upstream pin. These steps are not replaced by the
 local polynomial tests.
+
+## Checked local operator presentation
+
+The local Lean 4.19.0 development now identifies finite-order
+polynomial-line principal-parts duals with ordered Weyl operators. It
+checks the difference-power basis, both endpoints, and multiplication
+defined by the actual three-point faces. For a polynomial potential
+`a`, the verified rule in the local acted model is
+
+```text
+N_a(f) = derivative(f) + a * f
+right(f) * T_a = sum_{i=0}^n e^i * left(N_a^i(f) / i!)
+e = right(X) - left(X).
+```
+
+At `a = f = X` and `X = 2`, the first three coefficients are
+`2, 5, 7` in orders zero, one and two. The nonconstant section makes
+this test sensitive to the source endpoint, not just the transport of
+the generator. The local finite-coordinate construction also
+distinguishes total-order truncation from cutting off each coordinate
+independently. It checks chart-independent finite-order dual
+multiplication for the supplied formally étale charts.
+
+On the upstream pin, the remaining task is to identify its native
+coordinate basis and multiplication with these formulas and install the
+corresponding native action. In one variable, the proposed comparison
+uses the upstream index `Finsupp.single 0 i` for the divided operator
+`derivative^i / i!`. The native action should replace that operator by
+`N_a^i / i!` with polynomial coefficients acting on the left. Matching
+the basis, product and action compatibility on Lean 4.33.1 and
+evaluating the two endpoint pullbacks there have not been executed.

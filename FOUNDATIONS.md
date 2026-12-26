@@ -7330,3 +7330,21 @@ zero linear dual: multiplication by three preserves a nonzero
 order-two class while multiplication by two kills it.
 An enriched inverse and the localization/descent universal property
 remain separate; the result is not for unbounded sources.
+
+### Ordinary principal-parts coordinates and the dual operator algebra
+
+The polynomial-line Weyl action for a scalar polynomial potential
+agrees with actual finite-order transport on sections, with the
+divided iterates and signed endpoint difference. Finite-order
+principal-parts dual multiplication is identified with ordered
+operator multiplication by using the actual three-point face maps.
+The bounded multi-index basis, endpoints, truncations and ordered
+faces extend to supplied finite polynomial and formally étale
+charts; the dual product does not depend on that chart. The
+rational controls distinguish moving coefficients from frozen
+ones and total-order truncation from separate coordinate cutoffs.
+The [rank-one source crosswalk](UPSTREAM-RANK-ONE-COMPARISON.md)
+states the additional native action and coordinate-basis equations
+needed on the external pin. No upstream theorem, arbitrary-scheme
+gluing, derived comparison or representation-theoretic equivalence
+is inferred here.
