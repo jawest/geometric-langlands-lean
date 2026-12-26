@@ -7233,3 +7233,20 @@ cocycle in every finite-order quotient. A rational control detects
 the negative mixed term in a descended composite after nonlinear
 coordinate and frame change. No general result for arbitrary schemes,
 derived crystals, or external formalization is asserted.
+
+### Bounded projective models and a based dg deformation retract
+
+Bounded-above termwise projective complexes compute shifted ordinary
+derived Hom. For chosen finite-interval projective resolutions, the
+stated target degree hypotheses, and a chosen unit-preserving linear
+functional on the cover, the canonical normalized word model computes
+the corresponding shifted morphisms in each nonnegative homology
+degree. For connective targets the appropriate resolution change is a
+quasi-isomorphism, and the checked Dold–Kan comparison is a based
+simplicial homotopy equivalence. The specified word object also has a
+strong deformation retract onto inverse Dold–Kan of the good
+truncation of actual dg Hom. The comparison fixes the embedded dg
+object. The integral Koszul control retains a nonzero order-two class
+under a nonisomorphic comparison and checks its doubled boundary.
+There is no categorical localization or general derived descent
+claim in this tranche.
