@@ -858,6 +858,37 @@ import GLCJetMultiMixed
 import GLCJetMultiProduct
 import GLCJetMultiTest
 import GLCJetMultiControl
+import GLCJetGrNormal
+import GLCJetGrPoint
+import GLCJetGrKernel
+import GLCJetMomentCharts
+import GLCJetMomentExt
+import GLCJetMomentCoord
+import GLCJetMomentVertex
+import GLCJetMomentOverlap
+import GLCJetMomentForm
+import GLCJetMomentIso
+import GLCJetMomentTest
+import GLCJetPunctureCover
+import GLCJetPunctureMaps
+import GLCJetPunctureGlue
+import GLCJetPunctureTest
+import GLCJetOpenPull
+import GLCJetOpenCone
+import GLCJetOpenPush
+import GLCJetOpenSquare
+import GLCJetOpenIso
+import GLCJetOpenTest
+import GLCJetFullSpace
+import GLCJetFullBase
+import GLCJetFullAway
+import GLCJetFullVertex
+import GLCJetFullFiber
+import GLCJetFullSection
+import GLCJetFullTest
+import GLCJetProjJoint
+import GLCJetProjLine
+import GLCJetProjPoint
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -44362,6 +44393,369 @@ example := @GLCJet.MultiParts.signed_triple
 example := @GLCJet.Atlas.compose_eval
 example := @GLCJet.Atlas.signed_change
 end
+#print axioms GLCJet.LineSlTwo.Gr.coneIdeal
+#print axioms GLCJet.LineSlTwo.Gr.decode_mod
+#print axioms GLCJet.LineSlTwo.Gr.point_kernel
+#print axioms GLCJet.LineSlTwo.Gr.coneRange
+#print axioms GLCJet.LineSlTwo.Gr.coneRange_mk
+#print axioms GLCJet.LineSlTwo.Gr.cell_range
+#print axioms GLCJet.LineSlTwo.Gr.quad
+#print axioms GLCJet.LineSlTwo.Gr.normal
+#print axioms GLCJet.LineSlTwo.Gr.reduce
+#print axioms GLCJet.LineSlTwo.Gr.cell
+#print axioms GLCJet.LineSlTwo.Gr.cell_mul
+#print axioms GLCJet.LineSlTwo.Gr.cell_pow
+#print axioms GLCJet.LineSlTwo.Gr.point
+#print axioms GLCJet.LineSlTwo.Gr.point_e
+#print axioms GLCJet.LineSlTwo.Gr.point_f
+#print axioms GLCJet.LineSlTwo.Gr.point_h
+#print axioms GLCJet.LineSlTwo.Gr.point_quad
+#print axioms GLCJet.LineSlTwo.Gr.weight
+#print axioms GLCJet.LineSlTwo.Gr.point_normal
+#print axioms GLCJet.LineSlTwo.Gr.weight_ne
+#print axioms GLCJet.LineSlTwo.Gr.decode
+#print axioms GLCJet.LineSlTwo.Gr.decode_cell
+#print axioms GLCJet.LineSlTwo.Gr.decode_normal
+#print axioms GLCJet.LineSlTwo.Gr.Moment.x
+#print axioms GLCJet.LineSlTwo.Gr.Moment.t
+#print axioms GLCJet.LineSlTwo.Gr.Moment.eC
+#print axioms GLCJet.LineSlTwo.Gr.Moment.fC
+#print axioms GLCJet.LineSlTwo.Gr.Moment.hC
+#print axioms GLCJet.LineSlTwo.Gr.Moment.equation
+#print axioms GLCJet.LineSlTwo.Gr.Moment.north
+#print axioms GLCJet.LineSlTwo.Gr.Moment.north_mk
+#print axioms GLCJet.LineSlTwo.Gr.Moment.north_e
+#print axioms GLCJet.LineSlTwo.Gr.Moment.north_f
+#print axioms GLCJet.LineSlTwo.Gr.Moment.north_h
+#print axioms GLCJet.LineSlTwo.Gr.Moment.other
+#print axioms GLCJet.LineSlTwo.Gr.Moment.other_quad
+#print axioms GLCJet.LineSlTwo.Gr.Moment.south
+#print axioms GLCJet.LineSlTwo.Gr.Moment.south_e
+#print axioms GLCJet.LineSlTwo.Gr.Moment.south_f
+#print axioms GLCJet.LineSlTwo.Gr.Moment.south_h
+#print axioms GLCJet.LineSlTwo.Gr.Moment.chart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.pivot
+#print axioms GLCJet.LineSlTwo.Gr.Moment.signed
+#print axioms GLCJet.LineSlTwo.Gr.Moment.primary
+#print axioms GLCJet.LineSlTwo.Gr.Moment.secondary
+#print axioms GLCJet.LineSlTwo.Gr.Moment.diagonal
+#print axioms GLCJet.LineSlTwo.Gr.Moment.relation
+#print axioms GLCJet.LineSlTwo.Gr.Moment.cone_ext
+#print axioms GLCJet.LineSlTwo.Gr.Moment.signed_ext
+#print axioms GLCJet.LineSlTwo.Gr.Moment.plane_ext
+#print axioms GLCJet.LineSlTwo.Gr.Moment.subst
+#print axioms GLCJet.LineSlTwo.Gr.Moment.subst_const
+#print axioms GLCJet.LineSlTwo.Gr.Moment.subst_x
+#print axioms GLCJet.LineSlTwo.Gr.Moment.subst_t
+#print axioms GLCJet.LineSlTwo.Gr.Moment.loc_ext
+#print axioms GLCJet.LineSlTwo.Gr.Moment.vertex
+#print axioms GLCJet.LineSlTwo.Gr.Moment.zeroSection
+#print axioms GLCJet.LineSlTwo.Gr.Moment.vertex_le
+#print axioms GLCJet.LineSlTwo.Gr.Moment.off_vertex
+#print axioms GLCJet.LineSlTwo.Gr.Moment.zero_mem
+#print axioms GLCJet.LineSlTwo.Gr.Moment.vertex_pull
+#print axioms GLCJet.LineSlTwo.Gr.Moment.opposite_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.y
+#print axioms GLCJet.LineSlTwo.Gr.Moment.xy
+#print axioms GLCJet.LineSlTwo.Gr.Moment.y_unit
+#print axioms GLCJet.LineSlTwo.Gr.Moment.change
+#print axioms GLCJet.LineSlTwo.Gr.Moment.change_x
+#print axioms GLCJet.LineSlTwo.Gr.Moment.change_t
+#print axioms GLCJet.LineSlTwo.Gr.Moment.change_c
+#print axioms GLCJet.LineSlTwo.Gr.Moment.flip
+#print axioms GLCJet.LineSlTwo.Gr.Moment.flip_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.flip_y
+#print axioms GLCJet.LineSlTwo.Gr.Moment.flip_t
+#print axioms GLCJet.LineSlTwo.Gr.Moment.flip_twice
+#print axioms GLCJet.LineSlTwo.Gr.Moment.overlap
+#print axioms GLCJet.LineSlTwo.Gr.Moment.change_zero
+#print axioms GLCJet.LineSlTwo.Gr.Moment.glue
+#print axioms GLCJet.LineSlTwo.Gr.Moment.dx
+#print axioms GLCJet.LineSlTwo.Gr.Moment.tautological
+#print axioms GLCJet.LineSlTwo.Gr.Moment.zero_kernel
+#print axioms GLCJet.LineSlTwo.Gr.Moment.loc
+#print axioms GLCJet.LineSlTwo.Gr.Moment.half
+#print axioms GLCJet.LineSlTwo.Gr.Moment.twice
+#print axioms GLCJet.LineSlTwo.Gr.Moment.coord
+#print axioms GLCJet.LineSlTwo.Gr.Moment.coord_eq
+#print axioms GLCJet.LineSlTwo.Gr.Moment.coords_other
+#print axioms GLCJet.LineSlTwo.Gr.Moment.coord_other
+#print axioms GLCJet.LineSlTwo.Gr.Moment.forward
+#print axioms GLCJet.LineSlTwo.Gr.Moment.forward_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.recover
+#print axioms GLCJet.LineSlTwo.Gr.Moment.recover_t
+#print axioms GLCJet.LineSlTwo.Gr.Moment.recover_x
+#print axioms GLCJet.LineSlTwo.Gr.Moment.recover_c
+#print axioms GLCJet.LineSlTwo.Gr.Moment.backward
+#print axioms GLCJet.LineSlTwo.Gr.Moment.backward_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.left
+#print axioms GLCJet.LineSlTwo.Gr.Moment.forward_coord
+#print axioms GLCJet.LineSlTwo.Gr.Moment.right
+#print axioms GLCJet.LineSlTwo.Gr.Moment.openEquiv
+#print axioms GLCJet.LineSlTwo.Gr.Moment.openEquiv_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.readAt
+#print axioms GLCJet.LineSlTwo.Gr.Moment.readAt_apply
+#print axioms GLCJet.LineSlTwo.Gr.Moment.x_test
+#print axioms GLCJet.LineSlTwo.Gr.Moment.y_test
+#print axioms GLCJet.LineSlTwo.Gr.Moment.wrong_fiber_sign
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cone_unit
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.plane_units
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.coneRes
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.planeRes
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cone_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.plane_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.fromPlane
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.from_t
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.from_x
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.recover_after
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.from_unit
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.to_unit
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.invOn
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.mapOn
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.inv_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.map_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.backward_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.forward_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.punctured
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.intersection
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.preimage
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.double_left
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.double_right
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.doubleEquiv
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.inc
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.inc_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.transition_unit
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.transition
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.transition_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.transition_flip
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.involutive
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.maps_agree
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.inverses_agree
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.backward_agree
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.pt
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.pt_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.sample
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.nonzero_pair
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.orientation
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.open_intersection
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.basicIn
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.basic_range
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.basic_pullback
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.same_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cross_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.pairCover
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.pair_pushout
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.restrict_pullback
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.awayVertex
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.awayVertex_set
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.coneScheme
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.basic_sub
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.coneLeg
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.leg_fac
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.coneLeg_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cone_covers
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.coneEdge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cone_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.specEquiv
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.chartIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.edgeIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cotLeg
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cotLeg_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.zeroEdge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.infEdge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.zero_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.inf_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cot_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cot_covers
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cot_pushout
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cot_exists
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.cotScheme
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.patch
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.momentIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.chart_forward
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.chart_backward
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.round_cot
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.round_cone
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.glued_charts
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.patch_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.patch_cover
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.patch_intersection
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.puncturedCotangent
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.puncturedMoment
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.testPoint
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.firstReading
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.secondReading
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.readings
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.point_zero
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.point_inf
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.distinct_charts
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.one_glued_point
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.atlas
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.space
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.leg
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.leg_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.covers
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.otherEdge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.glued
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.localMap
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.compatibility
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.moment
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.on_chart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.open_base
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.cart_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.liftLeg
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.lift_fst
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.lift_snd
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.liftedSquare
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.fiber_glue
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.puncture_chart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrict_edge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrict_other
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.nonzeroLeg
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.puncture_pushout
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.punctureIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrict_moment
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.erase
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.aug
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.erase_C
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.erase_t
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.aug_C
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.aug_zero
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.aug_kernel
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.erase_chart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.affine_zero
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.vertexIn
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zeroIn
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.basePoint
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.vertex_chart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrictZero
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrictZero_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.reciprocal
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.reciprocal_C
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.reciprocal_X
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zero_change
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.firstEdge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.secondEdge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zero_compatible
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zeroLeg
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zero_pushout
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.retain
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.retain_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.retain_reciprocal
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.line_exists
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.line
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.axis
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.forgetFiber
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.project_compatible
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.project
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.project_chart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.fiberIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zeroMap
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.toPoint
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.vertex_fiber
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zero_chart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.is_section
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.fullReading
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.signed_control
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.same_image
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.jointAway
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.away_first
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.first_ratio
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.second_ratio
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.away_second
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.jointOpen
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.joint_first
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.joint_second
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.proj_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.projLeg
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.proj_pushout
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standardIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.axis_standard
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_axis
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.axis_point
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_base
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standardOver
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standardZero
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_zero_chart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_fiber
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_section
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo_Y
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.ratio_control
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.atCoord
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo_first
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo_second
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.same_proj_point
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.same_zero_point
+noncomputable section
+namespace GLCJet.LineSlTwo.Gr.Moment
+open Puncture
+
+example : pt ((algebraMap _ _) (eC ℚ * fC ℚ)) = -36 :=
+  nonzero_pair.1
+
+example : pt (invOn ℚ false ((algebraMap _ _) (x ℚ))) = 2 ∧
+    pt (invOn ℚ true ((algebraMap _ _) (x ℚ))) = 1/2 :=
+  ⟨nonzero_pair.2.1, nonzero_pair.2.2.2.1⟩
+
+example : pt (invOn ℚ false (transition ℚ ((algebraMap _ _) (t ℚ)))) = -12 ∧
+    pt (invOn ℚ false (transition ℚ ((algebraMap _ _) (t ℚ)))) ≠ 12 :=
+  ⟨orientation.1, orientation.2.1⟩
+
+example : readAt true (1/2) 12 ≠ readAt false 2 3 :=
+  wrong_fiber_sign.2
+
+end GLCJet.LineSlTwo.Gr.Moment
+
+namespace GLCJet.LineSlTwo.Gr.Moment.Puncture
+open AlgebraicGeometry CategoryTheory
+example : puncturedCotangent ℚ ≅ coneScheme ℚ := puncturedMoment ℚ
+
+example : testPoint ≫ zeroEdge ℚ ≠ testPoint ≫ infEdge ℚ := distinct_charts
+
+example :
+    letI := cot_exists ℚ
+    (testPoint ≫ zeroEdge ℚ) ≫ patch ℚ false =
+      (testPoint ≫ infEdge ℚ) ≫ patch ℚ true :=
+  letI := cot_exists ℚ
+  one_glued_point
+end GLCJet.LineSlTwo.Gr.Moment.Puncture
+
+namespace GLCJet.LineSlTwo.Gr.Moment.Puncture.Full
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open GLC1.ProjectiveLine
+
+example : IsPullback (zeroMap ℚ) (toPoint ℚ) (moment ℚ) (vertexIn ℚ) :=
+  vertex_fiber ℚ
+
+example : zeroMap ℚ ≫ project ℚ = 𝟙 (line ℚ) :=
+  is_section ℚ
+
+example : (punctureIso ℚ).hom ≫ pullback.snd _ _ = (puncturedMoment ℚ).hom :=
+  restrict_moment ℚ
+
+example : fullReading false ≠ fullReading true ∧
+    fullReading false ≫ localMap ℚ false = fullReading true ≫ localMap ℚ true :=
+  ⟨signed_control.2.2.2.1, same_image⟩
+end GLCJet.LineSlTwo.Gr.Moment.Puncture.Full
+
+namespace GLCJet.LineSlTwo.Gr.Moment.Puncture.Full
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open GLC1.ProjectiveLine
+
+example : IsPullback (standardZero ℚ) (Standard.structureMap ℚ) (moment ℚ) (vertexIn ℚ) :=
+  standard_fiber ℚ
+
+example : atCoord 2 ≫ Standard.inclusion ℚ 0 =
+    atCoord (1/2) ≫ Standard.inclusion ℚ 1 :=
+  same_proj_point
+
+example : atCoord 2 ≫ zeroIn ℚ ≫ leg ℚ false =
+    atCoord (1/2) ≫ zeroIn ℚ ≫ leg ℚ true :=
+  same_zero_point
+end GLCJet.LineSlTwo.Gr.Moment.Puncture.Full
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -46823,6 +47217,302 @@ expected = {
     "GLCJet.PolynomialLine.divided_on_frame",
     "GLCJet.PolynomialLine.atTwo",
     "GLCJet.PolynomialLine.signed_test",
+    "GLCJet.LineSlTwo.Gr.coneIdeal",
+    "GLCJet.LineSlTwo.Gr.decode_mod",
+    "GLCJet.LineSlTwo.Gr.point_kernel",
+    "GLCJet.LineSlTwo.Gr.coneRange",
+    "GLCJet.LineSlTwo.Gr.coneRange_mk",
+    "GLCJet.LineSlTwo.Gr.cell_range",
+    "GLCJet.LineSlTwo.Gr.quad",
+    "GLCJet.LineSlTwo.Gr.normal",
+    "GLCJet.LineSlTwo.Gr.reduce",
+    "GLCJet.LineSlTwo.Gr.cell",
+    "GLCJet.LineSlTwo.Gr.cell_mul",
+    "GLCJet.LineSlTwo.Gr.cell_pow",
+    "GLCJet.LineSlTwo.Gr.point",
+    "GLCJet.LineSlTwo.Gr.point_e",
+    "GLCJet.LineSlTwo.Gr.point_f",
+    "GLCJet.LineSlTwo.Gr.point_h",
+    "GLCJet.LineSlTwo.Gr.point_quad",
+    "GLCJet.LineSlTwo.Gr.weight",
+    "GLCJet.LineSlTwo.Gr.point_normal",
+    "GLCJet.LineSlTwo.Gr.weight_ne",
+    "GLCJet.LineSlTwo.Gr.decode",
+    "GLCJet.LineSlTwo.Gr.decode_cell",
+    "GLCJet.LineSlTwo.Gr.decode_normal",
+    "GLCJet.LineSlTwo.Gr.Moment.x",
+    "GLCJet.LineSlTwo.Gr.Moment.t",
+    "GLCJet.LineSlTwo.Gr.Moment.eC",
+    "GLCJet.LineSlTwo.Gr.Moment.fC",
+    "GLCJet.LineSlTwo.Gr.Moment.hC",
+    "GLCJet.LineSlTwo.Gr.Moment.equation",
+    "GLCJet.LineSlTwo.Gr.Moment.north",
+    "GLCJet.LineSlTwo.Gr.Moment.north_mk",
+    "GLCJet.LineSlTwo.Gr.Moment.north_e",
+    "GLCJet.LineSlTwo.Gr.Moment.north_f",
+    "GLCJet.LineSlTwo.Gr.Moment.north_h",
+    "GLCJet.LineSlTwo.Gr.Moment.other",
+    "GLCJet.LineSlTwo.Gr.Moment.other_quad",
+    "GLCJet.LineSlTwo.Gr.Moment.south",
+    "GLCJet.LineSlTwo.Gr.Moment.south_e",
+    "GLCJet.LineSlTwo.Gr.Moment.south_f",
+    "GLCJet.LineSlTwo.Gr.Moment.south_h",
+    "GLCJet.LineSlTwo.Gr.Moment.chart",
+    "GLCJet.LineSlTwo.Gr.Moment.pivot",
+    "GLCJet.LineSlTwo.Gr.Moment.signed",
+    "GLCJet.LineSlTwo.Gr.Moment.primary",
+    "GLCJet.LineSlTwo.Gr.Moment.secondary",
+    "GLCJet.LineSlTwo.Gr.Moment.diagonal",
+    "GLCJet.LineSlTwo.Gr.Moment.relation",
+    "GLCJet.LineSlTwo.Gr.Moment.cone_ext",
+    "GLCJet.LineSlTwo.Gr.Moment.signed_ext",
+    "GLCJet.LineSlTwo.Gr.Moment.plane_ext",
+    "GLCJet.LineSlTwo.Gr.Moment.subst",
+    "GLCJet.LineSlTwo.Gr.Moment.subst_const",
+    "GLCJet.LineSlTwo.Gr.Moment.subst_x",
+    "GLCJet.LineSlTwo.Gr.Moment.subst_t",
+    "GLCJet.LineSlTwo.Gr.Moment.loc_ext",
+    "GLCJet.LineSlTwo.Gr.Moment.vertex",
+    "GLCJet.LineSlTwo.Gr.Moment.zeroSection",
+    "GLCJet.LineSlTwo.Gr.Moment.vertex_le",
+    "GLCJet.LineSlTwo.Gr.Moment.off_vertex",
+    "GLCJet.LineSlTwo.Gr.Moment.zero_mem",
+    "GLCJet.LineSlTwo.Gr.Moment.vertex_pull",
+    "GLCJet.LineSlTwo.Gr.Moment.opposite_open",
+    "GLCJet.LineSlTwo.Gr.Moment.y",
+    "GLCJet.LineSlTwo.Gr.Moment.xy",
+    "GLCJet.LineSlTwo.Gr.Moment.y_unit",
+    "GLCJet.LineSlTwo.Gr.Moment.change",
+    "GLCJet.LineSlTwo.Gr.Moment.change_x",
+    "GLCJet.LineSlTwo.Gr.Moment.change_t",
+    "GLCJet.LineSlTwo.Gr.Moment.change_c",
+    "GLCJet.LineSlTwo.Gr.Moment.flip",
+    "GLCJet.LineSlTwo.Gr.Moment.flip_on",
+    "GLCJet.LineSlTwo.Gr.Moment.flip_y",
+    "GLCJet.LineSlTwo.Gr.Moment.flip_t",
+    "GLCJet.LineSlTwo.Gr.Moment.flip_twice",
+    "GLCJet.LineSlTwo.Gr.Moment.overlap",
+    "GLCJet.LineSlTwo.Gr.Moment.change_zero",
+    "GLCJet.LineSlTwo.Gr.Moment.glue",
+    "GLCJet.LineSlTwo.Gr.Moment.dx",
+    "GLCJet.LineSlTwo.Gr.Moment.tautological",
+    "GLCJet.LineSlTwo.Gr.Moment.zero_kernel",
+    "GLCJet.LineSlTwo.Gr.Moment.loc",
+    "GLCJet.LineSlTwo.Gr.Moment.half",
+    "GLCJet.LineSlTwo.Gr.Moment.twice",
+    "GLCJet.LineSlTwo.Gr.Moment.coord",
+    "GLCJet.LineSlTwo.Gr.Moment.coord_eq",
+    "GLCJet.LineSlTwo.Gr.Moment.coords_other",
+    "GLCJet.LineSlTwo.Gr.Moment.coord_other",
+    "GLCJet.LineSlTwo.Gr.Moment.forward",
+    "GLCJet.LineSlTwo.Gr.Moment.forward_on",
+    "GLCJet.LineSlTwo.Gr.Moment.recover",
+    "GLCJet.LineSlTwo.Gr.Moment.recover_t",
+    "GLCJet.LineSlTwo.Gr.Moment.recover_x",
+    "GLCJet.LineSlTwo.Gr.Moment.recover_c",
+    "GLCJet.LineSlTwo.Gr.Moment.backward",
+    "GLCJet.LineSlTwo.Gr.Moment.backward_on",
+    "GLCJet.LineSlTwo.Gr.Moment.left",
+    "GLCJet.LineSlTwo.Gr.Moment.forward_coord",
+    "GLCJet.LineSlTwo.Gr.Moment.right",
+    "GLCJet.LineSlTwo.Gr.Moment.openEquiv",
+    "GLCJet.LineSlTwo.Gr.Moment.openEquiv_on",
+    "GLCJet.LineSlTwo.Gr.Moment.readAt",
+    "GLCJet.LineSlTwo.Gr.Moment.readAt_apply",
+    "GLCJet.LineSlTwo.Gr.Moment.x_test",
+    "GLCJet.LineSlTwo.Gr.Moment.y_test",
+    "GLCJet.LineSlTwo.Gr.Moment.wrong_fiber_sign",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cone_unit",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.plane_units",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.coneRes",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.planeRes",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cone_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.plane_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.fromPlane",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.from_t",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.from_x",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.recover_after",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.from_unit",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.to_unit",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.invOn",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.mapOn",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.inv_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.map_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.backward_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.forward_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.punctured",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.intersection",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.preimage",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.double_left",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.double_right",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.doubleEquiv",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.inc",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.inc_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.transition_unit",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.transition",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.transition_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.transition_flip",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.involutive",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.maps_agree",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.inverses_agree",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.backward_agree",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.pt",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.pt_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.sample",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.nonzero_pair",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.orientation",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.open_intersection",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.basicIn",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.basic_range",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.basic_pullback",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.same_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cross_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.pairCover",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.pair_pushout",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.restrict_pullback",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.awayVertex",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.awayVertex_set",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.coneScheme",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.basic_sub",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.coneLeg",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.leg_fac",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.coneLeg_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cone_covers",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.coneEdge",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cone_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.specEquiv",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.chartIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.edgeIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cotLeg",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cotLeg_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.zeroEdge",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.infEdge",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.zero_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.inf_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cot_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cot_covers",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cot_pushout",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cot_exists",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.cotScheme",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.patch",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.momentIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.chart_forward",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.chart_backward",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.round_cot",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.round_cone",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.glued_charts",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.patch_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.patch_cover",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.patch_intersection",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.puncturedCotangent",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.puncturedMoment",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.testPoint",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.firstReading",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.secondReading",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.readings",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.point_zero",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.point_inf",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.distinct_charts",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.one_glued_point",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.atlas",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.space",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.leg",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.leg_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.covers",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.otherEdge",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.square",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.glued",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.localMap",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.compatibility",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.moment",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.on_chart",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.open_base",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.cart_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.liftLeg",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.lift_fst",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.lift_snd",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.liftedSquare",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.fiber_glue",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.puncture_chart",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrict_edge",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrict_other",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.nonzeroLeg",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.puncture_pushout",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.punctureIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrict_moment",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.erase",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.aug",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.erase_C",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.erase_t",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.aug_C",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.aug_zero",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.aug_kernel",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.erase_chart",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.affine_zero",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.vertexIn",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zeroIn",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.basePoint",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.vertex_chart",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrictZero",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.restrictZero_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.reciprocal",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.reciprocal_C",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.reciprocal_X",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zero_change",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.firstEdge",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.secondEdge",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zero_compatible",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zeroLeg",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zero_pushout",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.retain",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.retain_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.retain_reciprocal",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.line_exists",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.line",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.axis",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.forgetFiber",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.project_compatible",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.project",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.project_chart",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.fiberIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zeroMap",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.toPoint",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.vertex_fiber",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.zero_chart",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.is_section",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.fullReading",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.signed_control",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.same_image",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.jointAway",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.away_first",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.first_ratio",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.second_ratio",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.away_second",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.jointOpen",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.joint_first",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.joint_second",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.proj_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.projLeg",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.proj_pushout",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standardIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.axis_standard",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_axis",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.axis_point",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_base",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standardOver",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standardZero",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_zero_chart",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_fiber",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.standard_section",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo_Y",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.ratio_control",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.atCoord",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo_first",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.readTwo_second",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.same_proj_point",
+    "GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.same_zero_point",
     "GLCJet.PolynomialLine.Action.mult",
     "GLCJet.PolynomialLine.Action.op",
     "GLCJet.PolynomialLine.Action.op_apply",

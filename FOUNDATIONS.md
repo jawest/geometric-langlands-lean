@@ -7348,3 +7348,45 @@ states the additional native action and coordinate-basis equations
 needed on the external pin. No upstream theorem, arbitrary-scheme
 gluing, derived comparison or representation-theoretic equivalence
 is inferred here.
+
+### Ordinary A₁ nilpotent cone and cotangent charts
+
+`GLCJetMomentCharts` through `GLCJetPunctureTest` model the ordinary
+SL₂ cotangent moment map over a characteristic-zero field using the
+two affine charts of T*ℙ¹. The coordinate triples are
+`(t, −X²t, −2Xt)` and `(−Y²s, s, 2Ys)`. They agree under `Y = 1/X`,
+`s = −X²t`, and the Kähler derivation checks `s dY = t dX`. The vertex
+ideal extends to the fiber-coordinate ideal on both charts.
+
+The punctured cone is covered by `D(e)` and `D(f)`. Lean checks the
+localized inverse ring maps, with recovered base coordinates
+`−h/(2e)` and `h/(2f)`, on the actual common localization `D(ef)`.
+The rational control evaluates the same cone point `(3, −12, −12)`
+in both frames. Reversing the fiber sign or failing to invert the
+base coordinate changes the answer.
+
+`GLCJetOpenPull` through `GLCJetOpenTest` assemble an actual scheme
+isomorphism, `puncturedMoment`, using Mathlib’s affine basic-open
+pullback and open-cover gluing. The source is the explicit pushout
+of the two nonzero cotangent charts, and the target is the vertex
+complement as an open subscheme of the cone. Both chart round trips
+are proved. The two different affine readings of the rational point
+become the same map into the glued scheme. No identification with
+a separately bundled intrinsic cotangent bundle, or result about
+derived singular support, is asserted.
+
+`GLCJetFullSpace` through `GLCJetFullTest` extend this to the full
+explicit two-chart cotangent space and global moment morphism. Lean
+checks both affine restrictions. The Cartesian vertex square proves
+that the entire scheme fiber, not just its reduction or its field
+points, is the glued zero section. The pullback to the punctured
+cone recovers the earlier isomorphism. The zero-section base starts
+as an explicit scheme gluing of two affine lines.
+
+`GLCJetProjJoint` through `GLCJetProjPoint` identify the glued base
+and vertex fiber over `Spec k` with Mathlib’s standard binary `Proj`.
+The degree-zero overlap localization identifies the two ratios with
+`X` and `1/X`. The rational regression checks `[1:2] = [1/2:1]` as
+actual maps into this `Proj` and into the zero section, with the
+wrong reciprocal excluded. Identification of the total space with
+a separately constructed intrinsic cotangent bundle remains open.
