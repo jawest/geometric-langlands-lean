@@ -933,6 +933,24 @@ import GLCSwitchReflect
 import GLCSwitchLift
 import GLCSwitchPaths
 import GLCSwitchTest
+import GLCAmitsurWindowCut
+import GLCAmitsurWindowHom
+import GLCAmitsurWindowShift
+import GLCAmitsurWindowRead
+import GLCAmitsurWindowWord
+import GLCAmitsurWindowCompare
+import GLCAmitsurWindowTest
+import GLCAmitsurRefineMap
+import GLCAmitsurRefineIso
+import GLCAmitsurRefineTest
+import GLCAmitsurTurnsPath
+import GLCAmitsurTurnsCut
+import GLCAmitsurTurnsTest
+import GLCAmitsurSphereCycles
+import GLCAmitsurSphereFaces
+import GLCAmitsurSphereCut
+import GLCAmitsurSphereDisk
+import GLCAmitsurSphereTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -45344,6 +45362,442 @@ example : ∃ y : Selection D frames, x.lift 1 ≠ y.lift 1 ∧
 end Moving
 end GLCFoundations.FilteredField.CoherentThree.Slice
 end
+#print axioms GLCAmitsurWindow.term
+#print axioms GLCAmitsurWindow.on
+#print axioms GLCAmitsurWindow.off
+#print axioms GLCAmitsurWindow.incl
+#print axioms GLCAmitsurWindow.take
+#print axioms GLCAmitsurWindow.incl_take
+#print axioms GLCAmitsurWindow.take_incl
+#print axioms GLCAmitsurWindow.step
+#print axioms GLCAmitsurWindow.square
+#print axioms GLCAmitsurWindow.tail
+#print axioms GLCAmitsurWindow.ι
+#print axioms GLCAmitsurWindow.lower
+#print axioms GLCAmitsurWindow.upper
+#print axioms GLCAmitsurWindow.projective
+#print axioms GLCAmitsurWindow.three
+#print axioms GLCAmitsurWindow.restrictHom
+#print axioms GLCAmitsurWindow.pre_v
+#print axioms GLCAmitsurWindow.window_iso
+#print axioms GLCAmitsurWindow.window_at
+#print axioms GLCAmitsurWindow.shiftMap
+#print axioms GLCAmitsurWindow.shift_bijective
+#print axioms GLCAmitsurWindow.bothShift
+#print axioms GLCAmitsurWindow.shift_iso
+#print axioms GLCAmitsurWindow.shift_natural
+#print axioms GLCAmitsurWindow.shiftLower
+#print axioms GLCAmitsurWindow.shiftUpper
+#print axioms GLCAmitsurWindow.read_at
+#print axioms GLCAmitsurWindow.restrictWord
+#print axioms GLCAmitsurWindow.row_eq
+#print axioms GLCAmitsurWindow.dead
+#print axioms GLCAmitsurWindow.word_iso
+#print axioms GLCAmitsurWindow.word_at
+#print axioms GLCAmitsurWindow.compare
+#print axioms GLCAmitsurWindow.comparison_square
+#print axioms GLCAmitsurWindow.compare_at
+#print axioms GLCAmitsurWindow.finite_at
+#print axioms GLCAmitsurWindow.finiteIso
+#print axioms GLCAmitsurWindow.normalized
+#print axioms GLCAmitsurWindow.reflects
+#print axioms GLCAmitsurWindow.disk
+#print axioms GLCAmitsurWindow.above
+#print axioms GLCAmitsurWindow.below
+#print axioms GLCAmitsurWindow.projDisk
+#print axioms GLCAmitsurWindow.probe
+#print axioms GLCAmitsurWindow.live
+#print axioms GLCAmitsurWindow.too_high
+#print axioms GLCAmitsurWindow.sharp
+#print axioms GLCAmitsurRefine.leg
+#print axioms GLCAmitsurRefine.cutMap
+#print axioms GLCAmitsurRefine.cut_square
+#print axioms GLCAmitsurRefine.shift_post
+#print axioms GLCAmitsurRefine.action
+#print axioms GLCAmitsurRefine.words
+#print axioms GLCAmitsurRefine.move
+#print axioms GLCAmitsurRefine.toWords
+#print axioms GLCAmitsurRefine.natural
+#print axioms GLCAmitsurRefine.natural_H
+#print axioms GLCAmitsurRefine.identify
+#print axioms GLCAmitsurRefine.upper_independent
+#print axioms GLCAmitsurRefine.translate
+#print axioms GLCAmitsurRefine.origin
+#print axioms GLCAmitsurRefine.origin_trans
+#print axioms GLCAmitsurRefine.origin_square
+#print axioms GLCAmitsurRefine.change_H
+#print axioms GLCAmitsurRefine.finite_hom
+#print axioms GLCAmitsurRefine.finite_natural
+#print axioms GLCAmitsurRefine.refine_cut
+#print axioms GLCAmitsurRefine.lower_independent
+#print axioms GLCAmitsurRefine.arrow
+#print axioms GLCAmitsurRefine.pair
+#print axioms GLCAmitsurRefine.bottom
+#print axioms GLCAmitsurRefine.topBound
+#print axioms GLCAmitsurRefine.projectives
+#print axioms GLCAmitsurRefine.unitSlot
+#print axioms GLCAmitsurRefine.opposite
+#print axioms GLCAmitsurRefine.H
+#print axioms GLCAmitsurRefine.coordinates
+#print axioms GLCAmitsurRefine.signMap
+#print axioms GLCAmitsurRefine.sign_twice
+#print axioms GLCAmitsurRefine.bare
+#print axioms GLCAmitsurRefine.distinct
+#print axioms GLCAmitsurRefine.earlier
+#print axioms GLCAmitsurRefine.leftLeg
+#print axioms GLCAmitsurRefine.rightLeg
+#print axioms GLCAmitsurRefine.across
+#print axioms GLCAmitsurRefine.wrong
+#print axioms GLCAmitsurRefine.wrong_entry
+#print axioms GLCAmitsurRefine.wrong_class
+#print axioms GLCAmitsurRefine.check_sign
+#print axioms GLCAmitsurTurns.loop_iff
+#print axioms GLCAmitsurTurns.norm_iff
+#print axioms GLCAmitsurTurns.path_iff
+#print axioms GLCAmitsurTurns.pathsIso
+#print axioms GLCAmitsurTurns.on_edge
+#print axioms GLCAmitsurTurns.fills
+#print axioms GLCAmitsurTurns.reflect
+#print axioms GLCAmitsurTurns.represent
+#print axioms GLCAmitsurTurns.normalized_map
+#print axioms GLCAmitsurTurns.send_face
+#print axioms GLCAmitsurTurns.before
+#print axioms GLCAmitsurTurns.after
+#print axioms GLCAmitsurTurns.cut
+#print axioms GLCAmitsurTurns.cut_iff
+#print axioms GLCAmitsurTurns.cut_bijective
+#print axioms GLCAmitsurTurns.cutIso
+#print axioms GLCAmitsurTurns.cut_edge
+#print axioms GLCAmitsurTurns.cut_triangle
+#print axioms GLCAmitsurTurns.cut_represent
+#print axioms GLCAmitsurTurns.fromHom
+#print axioms GLCAmitsurTurns.fromHom_edge
+#print axioms GLCAmitsurTurns.factor
+#print axioms GLCAmitsurTurns.extra
+#print axioms GLCAmitsurTurns.enlarged
+#print axioms GLCAmitsurTurns.drops
+#print axioms GLCAmitsurTurns.ceiling
+#print axioms GLCAmitsurTurns.projectives
+#print axioms GLCAmitsurTurns.retract
+#print axioms GLCAmitsurTurns.old
+#print axioms GLCAmitsurTurns.newSpace
+#print axioms GLCAmitsurTurns.restrictLoop
+#print axioms GLCAmitsurTurns.baseMap
+#print axioms GLCAmitsurTurns.comparison
+#print axioms GLCAmitsurTurns.e
+#print axioms GLCAmitsurTurns.restricted
+#print axioms GLCAmitsurTurns.survives
+#print axioms GLCAmitsurTurns.doubled
+#print axioms GLCAmitsurTurns.noniso
+#print axioms GLCAmitsurTurns.actual_double
+#print axioms GLCAmitsurTurns.no_single
+#print axioms GLCAmitsurTurns.order_two
+#print axioms GLCAmitsurSphere.realizeCycle
+#print axioms GLCAmitsurSphere.boundary
+#print axioms GLCAmitsurSphere.spheres
+#print axioms GLCAmitsurSphere.identify
+#print axioms GLCAmitsurSphere.cls
+#print axioms GLCAmitsurSphere.onto
+#print axioms GLCAmitsurSphere.face
+#print axioms GLCAmitsurSphere.bounds
+#print axioms GLCAmitsurSphere.send
+#print axioms GLCAmitsurSphere.natural
+#print axioms GLCAmitsurSphere.dup
+#print axioms GLCAmitsurSphere.collar
+#print axioms GLCAmitsurSphere.collar_faces
+#print axioms GLCAmitsurSphere.tetra
+#print axioms GLCAmitsurSphere.tetra_iff
+#print axioms GLCAmitsurSphere.relative
+#print axioms GLCAmitsurSphere.S
+#print axioms GLCAmitsurSphere.read
+#print axioms GLCAmitsurSphere.surj
+#print axioms GLCAmitsurSphere.read_eq
+#print axioms GLCAmitsurSphere.ker_iff
+#print axioms GLCAmitsurSphere.classes
+#print axioms GLCAmitsurSphere.push
+#print axioms GLCAmitsurSphere.read_push
+#print axioms GLCAmitsurSphere.induced
+#print axioms GLCAmitsurSphere.class_square
+#print axioms GLCAmitsurSphere.bijective_iff
+#print axioms GLCAmitsurSphere.four
+#print axioms GLCAmitsurSphere.cut_iso
+#print axioms GLCAmitsurSphere.cut_faces
+#print axioms GLCAmitsurSphere.missed
+#print axioms GLCAmitsurSphere.J
+#print axioms GLCAmitsurSphere.K
+#print axioms GLCAmitsurSphere.seed
+#print axioms GLCAmitsurSphere.seed_live
+#print axioms GLCAmitsurSphere.test
+#print axioms GLCAmitsurSphere.test_live
+#print axioms GLCAmitsurSphere.test_twice
+#print axioms GLCAmitsurSphere.F
+#print axioms GLCAmitsurSphere.C
+#print axioms GLCAmitsurSphere.now_closed
+#print axioms GLCAmitsurSphere.cycle
+#print axioms GLCAmitsurSphere.cycle_read
+#print axioms GLCAmitsurSphere.torsion
+#print axioms GLCAmitsurSphere.absent
+#print axioms GLCAmitsurSphere.twice
+#print axioms GLCAmitsurSphere.boundJ
+#print axioms GLCAmitsurSphere.boundK
+#print axioms GLCAmitsurSphere.projJ
+#print axioms GLCAmitsurSphere.src
+#print axioms GLCAmitsurSphere.dst
+#print axioms GLCAmitsurSphere.loss
+#print axioms GLCAmitsurSphere.out
+#print axioms GLCAmitsurSphere.input
+#print axioms GLCAmitsurSphere.src_iso
+#print axioms GLCAmitsurSphere.dst_iso
+#print axioms GLCAmitsurSphere.mark
+#print axioms GLCAmitsurSphere.no_preimage
+#print axioms GLCAmitsurSphere.mark_live
+#print axioms GLCAmitsurSphere.mark_twice
+#print axioms GLCAmitsurSphere.sphere
+#print axioms GLCAmitsurSphere.value
+#print axioms GLCAmitsurSphere.nonzero
+#print axioms GLCAmitsurSphere.sum_fills
+#print axioms GLCAmitsurSphere.single_fails
+#print axioms GLCAmitsurSphere.retained
+#print axioms GLCAmitsurSphere.no_lift
+#print axioms GLCAmitsurSphere.sharp_two
+section
+namespace GLCAmitsurWindowSmoke
+noncomputable section
+
+example := @GLCAmitsurWindow.term
+example := @GLCAmitsurWindow.on
+example := @GLCAmitsurWindow.off
+example := @GLCAmitsurWindow.incl
+example := @GLCAmitsurWindow.take
+example := @GLCAmitsurWindow.incl_take
+example := @GLCAmitsurWindow.take_incl
+example := @GLCAmitsurWindow.step
+example := @GLCAmitsurWindow.square
+example := @GLCAmitsurWindow.tail
+example := @GLCAmitsurWindow.ι
+example := @GLCAmitsurWindow.lower
+example := @GLCAmitsurWindow.upper
+example := @GLCAmitsurWindow.projective
+example := @GLCAmitsurWindow.three
+example := @GLCAmitsurWindow.restrictHom
+example := @GLCAmitsurWindow.pre_v
+example := @GLCAmitsurWindow.window_iso
+example := @GLCAmitsurWindow.window_at
+example := @GLCAmitsurWindow.shiftMap
+example := @GLCAmitsurWindow.shift_bijective
+example := @GLCAmitsurWindow.bothShift
+example := @GLCAmitsurWindow.shift_iso
+example := @GLCAmitsurWindow.shift_natural
+example := @GLCAmitsurWindow.shiftLower
+example := @GLCAmitsurWindow.shiftUpper
+example := @GLCAmitsurWindow.read_at
+example := @GLCAmitsurWindow.restrictWord
+example := @GLCAmitsurWindow.row_eq
+example := @GLCAmitsurWindow.dead
+example := @GLCAmitsurWindow.word_iso
+example := @GLCAmitsurWindow.word_at
+example := @GLCAmitsurWindow.compare
+example := @GLCAmitsurWindow.comparison_square
+example := @GLCAmitsurWindow.compare_at
+example := @GLCAmitsurWindow.finite_at
+example := @GLCAmitsurWindow.finiteIso
+example := @GLCAmitsurWindow.normalized
+example := @GLCAmitsurWindow.reflects
+example := @GLCAmitsurWindow.disk
+example := @GLCAmitsurWindow.above
+example := @GLCAmitsurWindow.below
+example := @GLCAmitsurWindow.projDisk
+example := @GLCAmitsurWindow.probe
+example := @GLCAmitsurWindow.live
+example := @GLCAmitsurWindow.too_high
+example := @GLCAmitsurWindow.sharp
+
+end
+end GLCAmitsurWindowSmoke
+end
+
+section
+namespace GLCAmitsurRefineSmoke
+noncomputable section
+
+example := @GLCAmitsurWindow.sharp
+example := @GLCAmitsurRefine.leg
+example := @GLCAmitsurRefine.cutMap
+example := @GLCAmitsurRefine.cut_square
+example := @GLCAmitsurRefine.shift_post
+example := @GLCAmitsurRefine.action
+example := @GLCAmitsurRefine.words
+example := @GLCAmitsurRefine.move
+example := @GLCAmitsurRefine.toWords
+example := @GLCAmitsurRefine.natural
+example := @GLCAmitsurRefine.natural_H
+example := @GLCAmitsurRefine.identify
+example := @GLCAmitsurRefine.upper_independent
+example := @GLCAmitsurRefine.translate
+example := @GLCAmitsurRefine.origin
+example := @GLCAmitsurRefine.origin_trans
+example := @GLCAmitsurRefine.origin_square
+example := @GLCAmitsurRefine.change_H
+example := @GLCAmitsurRefine.finite_hom
+example := @GLCAmitsurRefine.finite_natural
+example := @GLCAmitsurRefine.refine_cut
+example := @GLCAmitsurRefine.lower_independent
+example := @GLCAmitsurRefine.arrow
+example := @GLCAmitsurRefine.pair
+example := @GLCAmitsurRefine.bottom
+example := @GLCAmitsurRefine.topBound
+example := @GLCAmitsurRefine.projectives
+example := @GLCAmitsurRefine.unitSlot
+example := @GLCAmitsurRefine.opposite
+example := @GLCAmitsurRefine.H
+example := @GLCAmitsurRefine.coordinates
+example := @GLCAmitsurRefine.signMap
+example := @GLCAmitsurRefine.sign_twice
+example := @GLCAmitsurRefine.bare
+example := @GLCAmitsurRefine.distinct
+example := @GLCAmitsurRefine.earlier
+example := @GLCAmitsurRefine.leftLeg
+example := @GLCAmitsurRefine.rightLeg
+example := @GLCAmitsurRefine.across
+example := @GLCAmitsurRefine.wrong
+example := @GLCAmitsurRefine.wrong_entry
+example := @GLCAmitsurRefine.wrong_class
+example := @GLCAmitsurRefine.check_sign
+
+end
+end GLCAmitsurRefineSmoke
+end
+
+section
+namespace GLCAmitsurTurnsSmoke
+noncomputable section
+
+example := @GLCAmitsurWindow.sharp
+example := @GLCAmitsurRefine.check_sign
+example := @GLCAmitsurTurns.loop_iff
+example := @GLCAmitsurTurns.norm_iff
+example := @GLCAmitsurTurns.path_iff
+example := @GLCAmitsurTurns.pathsIso
+example := @GLCAmitsurTurns.on_edge
+example := @GLCAmitsurTurns.fills
+example := @GLCAmitsurTurns.reflect
+example := @GLCAmitsurTurns.represent
+example := @GLCAmitsurTurns.normalized_map
+example := @GLCAmitsurTurns.send_face
+example := @GLCAmitsurTurns.before
+example := @GLCAmitsurTurns.after
+example := @GLCAmitsurTurns.cut
+example := @GLCAmitsurTurns.cut_iff
+example := @GLCAmitsurTurns.cut_bijective
+example := @GLCAmitsurTurns.cutIso
+example := @GLCAmitsurTurns.cut_edge
+example := @GLCAmitsurTurns.cut_triangle
+example := @GLCAmitsurTurns.cut_represent
+example := @GLCAmitsurTurns.fromHom
+example := @GLCAmitsurTurns.fromHom_edge
+example := @GLCAmitsurTurns.factor
+example := @GLCAmitsurTurns.extra
+example := @GLCAmitsurTurns.enlarged
+example := @GLCAmitsurTurns.drops
+example := @GLCAmitsurTurns.ceiling
+example := @GLCAmitsurTurns.projectives
+example := @GLCAmitsurTurns.retract
+example := @GLCAmitsurTurns.old
+example := @GLCAmitsurTurns.newSpace
+example := @GLCAmitsurTurns.restrictLoop
+example := @GLCAmitsurTurns.baseMap
+example := @GLCAmitsurTurns.comparison
+example := @GLCAmitsurTurns.e
+example := @GLCAmitsurTurns.restricted
+example := @GLCAmitsurTurns.survives
+example := @GLCAmitsurTurns.doubled
+example := @GLCAmitsurTurns.noniso
+example := @GLCAmitsurTurns.actual_double
+example := @GLCAmitsurTurns.no_single
+example := @GLCAmitsurTurns.order_two
+
+end
+end GLCAmitsurTurnsSmoke
+end
+
+section
+namespace GLCAmitsurSphereSmoke
+noncomputable section
+
+example := @GLCAmitsurTurns.order_two
+example := @GLCAmitsurTurns.noniso
+example := @GLCAmitsurSphere.realizeCycle
+example := @GLCAmitsurSphere.boundary
+example := @GLCAmitsurSphere.spheres
+example := @GLCAmitsurSphere.identify
+example := @GLCAmitsurSphere.cls
+example := @GLCAmitsurSphere.onto
+example := @GLCAmitsurSphere.face
+example := @GLCAmitsurSphere.bounds
+example := @GLCAmitsurSphere.send
+example := @GLCAmitsurSphere.natural
+example := @GLCAmitsurSphere.dup
+example := @GLCAmitsurSphere.collar
+example := @GLCAmitsurSphere.collar_faces
+example := @GLCAmitsurSphere.tetra
+example := @GLCAmitsurSphere.tetra_iff
+example := @GLCAmitsurSphere.relative
+example := @GLCAmitsurSphere.S
+example := @GLCAmitsurSphere.read
+example := @GLCAmitsurSphere.surj
+example := @GLCAmitsurSphere.read_eq
+example := @GLCAmitsurSphere.ker_iff
+example := @GLCAmitsurSphere.classes
+example := @GLCAmitsurSphere.push
+example := @GLCAmitsurSphere.read_push
+example := @GLCAmitsurSphere.induced
+example := @GLCAmitsurSphere.class_square
+example := @GLCAmitsurSphere.bijective_iff
+example := @GLCAmitsurSphere.four
+example := @GLCAmitsurSphere.cut_iso
+example := @GLCAmitsurSphere.cut_faces
+example := @GLCAmitsurSphere.missed
+example := @GLCAmitsurSphere.J
+example := @GLCAmitsurSphere.K
+example := @GLCAmitsurSphere.seed
+example := @GLCAmitsurSphere.seed_live
+example := @GLCAmitsurSphere.test
+example := @GLCAmitsurSphere.test_live
+example := @GLCAmitsurSphere.test_twice
+example := @GLCAmitsurSphere.F
+example := @GLCAmitsurSphere.C
+example := @GLCAmitsurSphere.now_closed
+example := @GLCAmitsurSphere.cycle
+example := @GLCAmitsurSphere.cycle_read
+example := @GLCAmitsurSphere.torsion
+example := @GLCAmitsurSphere.absent
+example := @GLCAmitsurSphere.twice
+example := @GLCAmitsurSphere.boundJ
+example := @GLCAmitsurSphere.boundK
+example := @GLCAmitsurSphere.projJ
+example := @GLCAmitsurSphere.src
+example := @GLCAmitsurSphere.dst
+example := @GLCAmitsurSphere.loss
+example := @GLCAmitsurSphere.out
+example := @GLCAmitsurSphere.input
+example := @GLCAmitsurSphere.src_iso
+example := @GLCAmitsurSphere.dst_iso
+example := @GLCAmitsurSphere.mark
+example := @GLCAmitsurSphere.no_preimage
+example := @GLCAmitsurSphere.mark_live
+example := @GLCAmitsurSphere.mark_twice
+example := @GLCAmitsurSphere.sphere
+example := @GLCAmitsurSphere.value
+example := @GLCAmitsurSphere.nonzero
+example := @GLCAmitsurSphere.sum_fills
+example := @GLCAmitsurSphere.single_fails
+example := @GLCAmitsurSphere.retained
+example := @GLCAmitsurSphere.no_lift
+example := @GLCAmitsurSphere.sharp_two
+
+end
+end GLCAmitsurSphereSmoke
+end
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -47805,6 +48259,204 @@ expected = {
     "GLCJet.PolynomialLine.divided_on_frame",
     "GLCJet.PolynomialLine.atTwo",
     "GLCJet.PolynomialLine.signed_test",
+    "GLCAmitsurWindow.term",
+    "GLCAmitsurWindow.on",
+    "GLCAmitsurWindow.off",
+    "GLCAmitsurWindow.incl",
+    "GLCAmitsurWindow.take",
+    "GLCAmitsurWindow.incl_take",
+    "GLCAmitsurWindow.take_incl",
+    "GLCAmitsurWindow.step",
+    "GLCAmitsurWindow.square",
+    "GLCAmitsurWindow.tail",
+    "GLCAmitsurWindow.ι",
+    "GLCAmitsurWindow.lower",
+    "GLCAmitsurWindow.upper",
+    "GLCAmitsurWindow.projective",
+    "GLCAmitsurWindow.three",
+    "GLCAmitsurWindow.restrictHom",
+    "GLCAmitsurWindow.pre_v",
+    "GLCAmitsurWindow.window_iso",
+    "GLCAmitsurWindow.window_at",
+    "GLCAmitsurWindow.shiftMap",
+    "GLCAmitsurWindow.shift_bijective",
+    "GLCAmitsurWindow.bothShift",
+    "GLCAmitsurWindow.shift_iso",
+    "GLCAmitsurWindow.shift_natural",
+    "GLCAmitsurWindow.shiftLower",
+    "GLCAmitsurWindow.shiftUpper",
+    "GLCAmitsurWindow.read_at",
+    "GLCAmitsurWindow.restrictWord",
+    "GLCAmitsurWindow.row_eq",
+    "GLCAmitsurWindow.dead",
+    "GLCAmitsurWindow.word_iso",
+    "GLCAmitsurWindow.word_at",
+    "GLCAmitsurWindow.compare",
+    "GLCAmitsurWindow.comparison_square",
+    "GLCAmitsurWindow.compare_at",
+    "GLCAmitsurWindow.finite_at",
+    "GLCAmitsurWindow.finiteIso",
+    "GLCAmitsurWindow.normalized",
+    "GLCAmitsurWindow.reflects",
+    "GLCAmitsurWindow.disk",
+    "GLCAmitsurWindow.above",
+    "GLCAmitsurWindow.below",
+    "GLCAmitsurWindow.projDisk",
+    "GLCAmitsurWindow.probe",
+    "GLCAmitsurWindow.live",
+    "GLCAmitsurWindow.too_high",
+    "GLCAmitsurWindow.sharp",
+    "GLCAmitsurRefine.leg",
+    "GLCAmitsurRefine.cutMap",
+    "GLCAmitsurRefine.cut_square",
+    "GLCAmitsurRefine.shift_post",
+    "GLCAmitsurRefine.action",
+    "GLCAmitsurRefine.words",
+    "GLCAmitsurRefine.move",
+    "GLCAmitsurRefine.toWords",
+    "GLCAmitsurRefine.natural",
+    "GLCAmitsurRefine.natural_H",
+    "GLCAmitsurRefine.identify",
+    "GLCAmitsurRefine.upper_independent",
+    "GLCAmitsurRefine.translate",
+    "GLCAmitsurRefine.origin",
+    "GLCAmitsurRefine.origin_trans",
+    "GLCAmitsurRefine.origin_square",
+    "GLCAmitsurRefine.change_H",
+    "GLCAmitsurRefine.finite_hom",
+    "GLCAmitsurRefine.finite_natural",
+    "GLCAmitsurRefine.refine_cut",
+    "GLCAmitsurRefine.lower_independent",
+    "GLCAmitsurRefine.arrow",
+    "GLCAmitsurRefine.pair",
+    "GLCAmitsurRefine.bottom",
+    "GLCAmitsurRefine.topBound",
+    "GLCAmitsurRefine.projectives",
+    "GLCAmitsurRefine.unitSlot",
+    "GLCAmitsurRefine.opposite",
+    "GLCAmitsurRefine.H",
+    "GLCAmitsurRefine.coordinates",
+    "GLCAmitsurRefine.signMap",
+    "GLCAmitsurRefine.sign_twice",
+    "GLCAmitsurRefine.bare",
+    "GLCAmitsurRefine.distinct",
+    "GLCAmitsurRefine.earlier",
+    "GLCAmitsurRefine.leftLeg",
+    "GLCAmitsurRefine.rightLeg",
+    "GLCAmitsurRefine.across",
+    "GLCAmitsurRefine.wrong",
+    "GLCAmitsurRefine.wrong_entry",
+    "GLCAmitsurRefine.wrong_class",
+    "GLCAmitsurRefine.check_sign",
+    "GLCAmitsurTurns.loop_iff",
+    "GLCAmitsurTurns.norm_iff",
+    "GLCAmitsurTurns.path_iff",
+    "GLCAmitsurTurns.pathsIso",
+    "GLCAmitsurTurns.on_edge",
+    "GLCAmitsurTurns.fills",
+    "GLCAmitsurTurns.reflect",
+    "GLCAmitsurTurns.represent",
+    "GLCAmitsurTurns.normalized_map",
+    "GLCAmitsurTurns.send_face",
+    "GLCAmitsurTurns.before",
+    "GLCAmitsurTurns.after",
+    "GLCAmitsurTurns.cut",
+    "GLCAmitsurTurns.cut_iff",
+    "GLCAmitsurTurns.cut_bijective",
+    "GLCAmitsurTurns.cutIso",
+    "GLCAmitsurTurns.cut_edge",
+    "GLCAmitsurTurns.cut_triangle",
+    "GLCAmitsurTurns.cut_represent",
+    "GLCAmitsurTurns.fromHom",
+    "GLCAmitsurTurns.fromHom_edge",
+    "GLCAmitsurTurns.factor",
+    "GLCAmitsurTurns.extra",
+    "GLCAmitsurTurns.enlarged",
+    "GLCAmitsurTurns.drops",
+    "GLCAmitsurTurns.ceiling",
+    "GLCAmitsurTurns.projectives",
+    "GLCAmitsurTurns.retract",
+    "GLCAmitsurTurns.old",
+    "GLCAmitsurTurns.newSpace",
+    "GLCAmitsurTurns.restrictLoop",
+    "GLCAmitsurTurns.baseMap",
+    "GLCAmitsurTurns.comparison",
+    "GLCAmitsurTurns.e",
+    "GLCAmitsurTurns.restricted",
+    "GLCAmitsurTurns.survives",
+    "GLCAmitsurTurns.doubled",
+    "GLCAmitsurTurns.noniso",
+    "GLCAmitsurTurns.actual_double",
+    "GLCAmitsurTurns.no_single",
+    "GLCAmitsurTurns.order_two",
+    "GLCAmitsurSphere.realizeCycle",
+    "GLCAmitsurSphere.boundary",
+    "GLCAmitsurSphere.spheres",
+    "GLCAmitsurSphere.identify",
+    "GLCAmitsurSphere.cls",
+    "GLCAmitsurSphere.onto",
+    "GLCAmitsurSphere.face",
+    "GLCAmitsurSphere.bounds",
+    "GLCAmitsurSphere.send",
+    "GLCAmitsurSphere.natural",
+    "GLCAmitsurSphere.dup",
+    "GLCAmitsurSphere.collar",
+    "GLCAmitsurSphere.collar_faces",
+    "GLCAmitsurSphere.tetra",
+    "GLCAmitsurSphere.tetra_iff",
+    "GLCAmitsurSphere.relative",
+    "GLCAmitsurSphere.S",
+    "GLCAmitsurSphere.read",
+    "GLCAmitsurSphere.surj",
+    "GLCAmitsurSphere.read_eq",
+    "GLCAmitsurSphere.ker_iff",
+    "GLCAmitsurSphere.classes",
+    "GLCAmitsurSphere.push",
+    "GLCAmitsurSphere.read_push",
+    "GLCAmitsurSphere.induced",
+    "GLCAmitsurSphere.class_square",
+    "GLCAmitsurSphere.bijective_iff",
+    "GLCAmitsurSphere.four",
+    "GLCAmitsurSphere.cut_iso",
+    "GLCAmitsurSphere.cut_faces",
+    "GLCAmitsurSphere.missed",
+    "GLCAmitsurSphere.J",
+    "GLCAmitsurSphere.K",
+    "GLCAmitsurSphere.seed",
+    "GLCAmitsurSphere.seed_live",
+    "GLCAmitsurSphere.test",
+    "GLCAmitsurSphere.test_live",
+    "GLCAmitsurSphere.test_twice",
+    "GLCAmitsurSphere.F",
+    "GLCAmitsurSphere.C",
+    "GLCAmitsurSphere.now_closed",
+    "GLCAmitsurSphere.cycle",
+    "GLCAmitsurSphere.cycle_read",
+    "GLCAmitsurSphere.torsion",
+    "GLCAmitsurSphere.absent",
+    "GLCAmitsurSphere.twice",
+    "GLCAmitsurSphere.boundJ",
+    "GLCAmitsurSphere.boundK",
+    "GLCAmitsurSphere.projJ",
+    "GLCAmitsurSphere.src",
+    "GLCAmitsurSphere.dst",
+    "GLCAmitsurSphere.loss",
+    "GLCAmitsurSphere.out",
+    "GLCAmitsurSphere.input",
+    "GLCAmitsurSphere.src_iso",
+    "GLCAmitsurSphere.dst_iso",
+    "GLCAmitsurSphere.mark",
+    "GLCAmitsurSphere.no_preimage",
+    "GLCAmitsurSphere.mark_live",
+    "GLCAmitsurSphere.mark_twice",
+    "GLCAmitsurSphere.sphere",
+    "GLCAmitsurSphere.value",
+    "GLCAmitsurSphere.nonzero",
+    "GLCAmitsurSphere.sum_fills",
+    "GLCAmitsurSphere.single_fails",
+    "GLCAmitsurSphere.retained",
+    "GLCAmitsurSphere.no_lift",
+    "GLCAmitsurSphere.sharp_two",
     "GLCFoundations.FilteredField.Stage.through",
     "GLCFoundations.FilteredField.Stage.EventuallyFactors",
     "GLCFoundations.FilteredField.Stage.leg",

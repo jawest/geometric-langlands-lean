@@ -7434,3 +7434,26 @@ the existing filtered colimits. Section/reset homotopies commute
 with the terminal faces at each stage and the round trips are
 pointwise homotopic to the identity. Compatibility of the identity
 homotopies simultaneously across faces and stages is not proved.
+
+### Finite Amitsur windows and actual low-dimensional spheres
+
+For a termwise projective source bounded above and a target bounded
+below in degree `a`, the integer Hom comparison at total degree `d`
+uses only the finite source window starting at `a − d − 1`. The
+signed simultaneous reindexing and the comparison to the actual
+translated nonnegative Amitsur word model are checked. Sufficient
+lower bounds, upper bounds and signed origins give the same
+comparison via the integer Hom complex. The chain-map square is
+natural in both source and target. A genuinely nonsplit integral
+cover detects raising the cutoff too far and omitting a reindexing
+sign.
+
+The based loop comparison uses actual 2-simplex witnesses. The
+based 2-sphere comparison uses normalized tetrahedra, with the
+four-face relation `[x] − [y] + [z] − [w] = 0`. Their class maps
+identify with the corresponding normalized homology maps and
+commute with sufficient window restriction. The integral controls
+retain order-two classes, check actual simplices bounding their
+doubles, and reject the excessive cutoff. These statements concern
+the specified normalized word models, not topological realization,
+unrestricted unbounded descent or a localization universal property.
