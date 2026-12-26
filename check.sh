@@ -889,6 +889,50 @@ import GLCJetFullTest
 import GLCJetProjJoint
 import GLCJetProjLine
 import GLCJetProjPoint
+import GLCTrackTetra
+import GLCTrackExample
+import GLCTrackAction
+import GLCTrackLast
+import GLCTrackAnchor
+import GLCTrackBatch
+import GLCTrackShellStage
+import GLCTrackCoverColimit
+import GLCTrackIncoming
+import GLCTrackInspect
+import GLCTrackPost
+import GLCTrackSigns
+import GLCStageSections
+import GLCStageReset
+import GLCStageVary
+import GLCStageJoin
+import GLCStageTetra
+import GLCStagePair
+import GLCStageReflection
+import GLCStageRead
+import GLCStageControl
+import GLCStageFaces
+import GLCFaceInitial
+import GLCFaceArrow
+import GLCFaceTrim
+import GLCFaceVertices
+import GLCFaceContrast
+import GLCFacePair
+import GLCFaceStage
+import GLCFaceDiamond
+import GLCFaceSigned
+import GLCFaceFailure
+import GLCTerminalFace
+import GLCTerminalCut
+import GLCTerminalSystem
+import GLCTerminalTetra
+import GLCTerminalTest
+import GLCSwitchColimit
+import GLCSwitchStages
+import GLCSwitchFaces
+import GLCSwitchReflect
+import GLCSwitchLift
+import GLCSwitchPaths
+import GLCSwitchTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -44756,6 +44800,550 @@ example : atCoord 2 ≫ zeroIn ℚ ≫ leg ℚ false =
     atCoord (1/2) ≫ zeroIn ℚ ≫ leg ℚ true :=
   same_zero_point
 end GLCJet.LineSlTwo.Gr.Moment.Puncture.Full
+#print axioms GLCFoundations.FilteredField.Stage.through
+#print axioms GLCFoundations.FilteredField.Stage.EventuallyFactors
+#print axioms GLCFoundations.FilteredField.Stage.leg
+#print axioms GLCFoundations.FilteredField.Stage.descend
+#print axioms GLCFoundations.FilteredField.Stage.transfer
+#print axioms GLCFoundations.FilteredField.Stage.transition
+#print axioms GLCFoundations.FilteredField.Stage.stay
+#print axioms GLCFoundations.FilteredField.Stage.stages
+#print axioms GLCFoundations.FilteredField.Stage.projection
+#print axioms GLCFoundations.FilteredField.Stage.factors
+#print axioms GLCFoundations.FilteredField.Stage.universal
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.space
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.frameIso
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.observe
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.cover
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.split
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.extend
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.section_eq
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.front_eq
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.back_eq
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.probes
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.aligned
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.lifting
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.family
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.view
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.square
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.all_shells
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.total
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.tetraFrame
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.displayed
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.mixed
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.read_mixed
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.face
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.mixed_change
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.path_visible
+#print axioms GLCFoundations.FilteredField.Stage.sequence
+#print axioms GLCFoundations.FilteredField.Stage.projectionCone
+#print axioms GLCFoundations.FilteredField.Stage.constant
+#print axioms GLCFoundations.FilteredField.Stage.constantUniversal
+#print axioms GLCFoundations.FilteredField.Stage.absolute
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Y
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.r
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.s
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.e
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.flip
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.sr
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.er
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.fixed
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.fold
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.D
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.c
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.step
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.nonmono
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.route
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.start
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.next
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.later
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.advance
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.frames
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.tracks
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.change_path
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.comparison
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.vanish
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.zero_read
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.one_read
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.two_read
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.signs
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.unequal
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.merge
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.E
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.q
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.cocone
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.lifted
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.lifted_tip
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.lifted_step
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.inside
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.paired
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.same_leg
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.boundary_test
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.iso_test
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.marked
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.marked_observe
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.triangles
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.front_face
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.distinct
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.face_step
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.face_colimit
+#print axioms GLCFoundations.FilteredField.CoherentThree.Path
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.read
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.differential
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.forced
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.end_eq
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.simplex
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.faces
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.recover
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.start_eq
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.cone
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.sides
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.post_readout
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.strict_iff
+#print axioms GLCFoundations.FilteredField.CoherentThree.Track.strict_of_zero
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.top
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.proj
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.short
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.long
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.project_short
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.project_long
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.N
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.bridge
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.value
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.erased
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.tetra
+#print axioms GLCFoundations.FilteredField.CoherentThree.Example.equiv
+#print axioms GLCFoundations.FilteredField.CoherentThree.pre
+#print axioms GLCFoundations.FilteredField.CoherentThree.pre_comp
+#print axioms GLCFoundations.FilteredField.CoherentThree.pre_id
+#print axioms GLCFoundations.FilteredField.CoherentThree.slide
+#print axioms GLCFoundations.FilteredField.CoherentThree.slide_end
+#print axioms GLCFoundations.FilteredField.CoherentThree.move
+#print axioms GLCFoundations.FilteredField.CoherentThree.move_end
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.finalPt
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.terminalClosure
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.fixedAt
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.trim
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.trim_covers
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.reverse_covers
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.prescribe
+#print axioms GLCFoundations.FilteredField.Batch.ev
+#print axioms GLCFoundations.FilteredField.Batch.represent
+#print axioms GLCFoundations.FilteredField.Batch.impose
+#print axioms GLCFoundations.FilteredField.Batch.shell
+#print axioms GLCFoundations.FilteredField.Batch.refine_shell
+#print axioms GLCFoundations.FilteredField.Batch.covers
+#print axioms GLCFoundations.FilteredField.Batch.map_covers
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.front_single
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.back_single
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.single
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.single_bij
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.singletonIso
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.iso_covers
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.N
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.diagram
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Joined
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.terminal_vertex
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.oppositeIso
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.readIso
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.inspect
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.boundary
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.reindex
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.walls
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.post
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.post_id
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.post_comp
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.commute
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.slide_cov
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.move_cov
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.post_vertex
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.negId
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.basis
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.score
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.Data
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.actual
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.forced
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.reverse
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.no_zero
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.no_reverse
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.different
+#print axioms GLCFoundations.FilteredField.CoherentThree.Signed.not_strict
+#print axioms GLCFoundations.FilteredField.FaceSections.spread
+#print axioms GLCFoundations.FilteredField.FaceSections.recover
+#print axioms GLCFoundations.FilteredField.FaceSections.root
+#print axioms GLCFoundations.FilteredField.FaceSections.split_iff
+#print axioms GLCFoundations.FilteredField.FaceSections.intersection
+#print axioms GLCFoundations.FilteredField.FaceSections.transition_iff
+#print axioms GLCFoundations.FilteredField.FaceSections.Control.forgetBit
+#print axioms GLCFoundations.FilteredField.FaceSections.Control.zeroBit
+#print axioms GLCFoundations.FilteredField.FaceSections.Control.echo
+#print axioms GLCFoundations.FilteredField.FaceSections.Control.drop
+#print axioms GLCFoundations.FilteredField.FaceSections.Control.bad
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.raw
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.raw_comp
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.readLast
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.last_eq
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.restrict
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.observe
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.thenCut
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.intersection
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.subframe
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.liftFace
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.δ₂
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.δ₁
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.edge03
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.last₂
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.last₁
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.last03
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.meet
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.left
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.right
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.common
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.leftCut
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.rightCut
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.LC
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.RC
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.commute
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.compatible
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.initial
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.down
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.stages
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.project
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.criterion
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.along
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.over
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.universal
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.west
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.east
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.joint
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.leftMap
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.rightMap
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.leftEdge
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.viaRight
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.rightEdge
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.natural_diamond
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.terminal
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.x
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.down03
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.routes
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.square
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.actual_triangle
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.actual_edge
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.edgeCocone
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.edgeColimit
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.comparison
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.sign_test
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.base
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.vertex
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.read_vertex
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.distinct
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.terminal_read
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.equal
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.plain
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.flat
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.translate
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.other
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.first
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.twice
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.cancel_first
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.edgeRows
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.replace
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.failure
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.endpoint
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.code
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.finite
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.Sub
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.uniqueSub
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.category
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.thin
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.inclusion
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.square
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.last
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.point
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.toPoint
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.f013
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.f023
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.f123
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.e03
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.e13
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.e23
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.a03
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.b03
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.a13
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.c13
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.b23
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.c23
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.simplex
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.tip_eq
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.face
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.ambient
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.route
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.cut
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.via
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.raw_identity
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.identity
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.compose
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.induced
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.coherent
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.action
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.diagram
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.restrictAll
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.viaFace
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.sections
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.commute
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.projection
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.constant
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.tipCocone
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.compare
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.universal
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.covers
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.intersections
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.atPoint
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Terminal.system
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Terminal.triangles_at
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Terminal.all_colimits
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Terminal.signed
+#print axioms GLCFoundations.FilteredField.Stage.equal_legs
+#print axioms GLCFoundations.FilteredField.Stage.colim_unique
+#print axioms GLCFoundations.FilteredField.Stage.colim_inverse
+#print axioms GLCFoundations.FilteredField.Stage.colim_iso
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.insert
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.cancel
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switchTo
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switch_app
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switch_over
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switch_comp
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switch_legs
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.eventual
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.canonical
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.unique
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.insert_face
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.switchFaces
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.switch_agrees
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.switch_ambient
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.colim_square
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.forgetTime
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.same_projection
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.retract
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.face_paths
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.pulled
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.pulled_end
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.pulled_over
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.pulled_natural
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.reset_paths
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Reflect.pointwise
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Reflect.sweep
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Reflect.reflect
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Reflect.edgeClosure
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.onFiber
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.cover_of_closure
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.lift_section
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Swap.changeOne
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Swap.alternate
+#print axioms GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Swap.nonmonic
+section
+set_option warningAsError true
+open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open Simplicial Opposite SimplicialCategory
+set_option warningAsError true
+set_option maxHeartbeats 650000
+noncomputable section
+universe u
+namespace GLCFoundations.FilteredField.CoherentThree.Slice
+open scoped Classical FieldStages.Weights
+open FieldStages.Weights (Ch)
+open CoherentNerve CochainComplex CochainComplex.HomComplex ConeTrack ConeRotation
+variable {k : Type u} [Field k] {A B T P : Ch k} {f : A ⟶ B} {g : B ⟶ T} {l : A ⟶ T}
+
+open HigherRight MonoidalCategory PathExtension EndpointPath
+open CoherentNerve.Cocones CoherentNerve.Cocones.Assembly
+open CoherentNerve.Span (reverse turn clock)
+open SimplicialModule
+open FieldStages.Mapping (Space)
+variable {K L : SSet.{u+1}}
+
+local instance : SimplicialCategory (Ch k) := mappingSimplicialCategory k
+variable {U V W Q : Ch k} {w : Track f g l}
+
+
+namespace Moving
+open Test
+
+example : IsColimit Test.cocone := Test.comparison
+example : IsColimit (Stage.through (view D triangles) ((probes Y).mapCocone c)) :=
+  Test.face_colimit
+
+example : ¬ Mono (D.map step) ∧ (frames 0).base ≠ (frames 1).base ∧
+    (triangles 0).base ≠ (triangles 1).base ∧
+    (tracks 0).read ≠ (tracks 1).read ∧
+    Three.post Test.e (tracks 0).path = Three.post Test.e (tracks 1).path :=
+  ⟨Test.nonmono,Test.unequal,Test.distinct,Test.signs.2.2.1,Test.merge.1⟩
+
+end Moving
+end GLCFoundations.FilteredField.CoherentThree.Slice
+end
+
+section
+set_option warningAsError true
+open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open Simplicial Opposite SimplicialCategory
+set_option warningAsError true
+set_option maxHeartbeats 650000
+noncomputable section
+universe u
+namespace GLCFoundations.FilteredField.CoherentThree.Slice
+open scoped Classical FieldStages.Weights
+open FieldStages.Weights (Ch)
+open CoherentNerve CochainComplex CochainComplex.HomComplex ConeTrack ConeRotation
+variable {k : Type u} [Field k] {A B T P : Ch k} {f : A ⟶ B} {g : B ⟶ T} {l : A ⟶ T}
+
+open HigherRight MonoidalCategory PathExtension EndpointPath
+open CoherentNerve.Cocones CoherentNerve.Cocones.Assembly
+open CoherentNerve.Span (reverse turn clock)
+open SimplicialModule
+open FieldStages.Mapping (Space)
+variable {K L : SSet.{u+1}}
+
+local instance : SimplicialCategory (Ch k) := mappingSimplicialCategory k
+variable {U V W Q : Ch k} {w : Track f g l}
+
+
+namespace Moving
+open Frame.Pair Test Test.Diamond
+
+example : Test.E.map Test.step ≫ (rightMap x ≫ rightEdge x).app 2 =
+    (leftMap x ≫ leftEdge x).app 1 ≫ (joint x).stages.map Test.step :=
+  Test.Diamond.sign_test.2.2.2.2
+example : IsColimit edgeCocone := edgeColimit
+example : (leftMap x ≫ leftEdge x) ≫ edgeCocone.ι = Test.cocone.ι :=
+  Test.Diamond.comparison
+example : ∃ y : Selection D edgeRows, (west x).stages.map Test.Diamond.first ≫
+    (LC (frames 1)).restrict Y ≠ (LC (frames 0)).restrict Y ≫ y.stages.map Test.Diamond.first := by
+  obtain ⟨y,_,h⟩ := Test.Diamond.failure
+  exact ⟨y,h⟩
+
+end Moving
+end GLCFoundations.FilteredField.CoherentThree.Slice
+end
+
+
+section
+set_option warningAsError true
+open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open Simplicial Opposite SimplicialCategory
+set_option warningAsError true
+set_option maxHeartbeats 650000
+noncomputable section
+universe u
+namespace GLCFoundations.FilteredField.CoherentThree.Slice
+open scoped Classical FieldStages.Weights
+open FieldStages.Weights (Ch)
+open CoherentNerve CochainComplex CochainComplex.HomComplex ConeTrack ConeRotation
+variable {k : Type u} [Field k] {A B T P : Ch k} {f : A ⟶ B} {g : B ⟶ T} {l : A ⟶ T}
+
+open HigherRight MonoidalCategory PathExtension EndpointPath
+open CoherentNerve.Cocones CoherentNerve.Cocones.Assembly
+open CoherentNerve.Span (reverse turn clock)
+open SimplicialModule
+open FieldStages.Mapping (Space)
+variable {K L : SSet.{u+1}}
+
+local instance : SimplicialCategory (Ch k) := mappingSimplicialCategory k
+variable {U V W Q : Ch k} {w : Track f g l}
+
+
+namespace Moving
+open Frame.Pair Test Test.Diamond
+open Marked
+
+example : Finite (Marked 3) := inferInstance
+example : restrictAll x f013 ≫ Test.Terminal.system.map a03 =
+    restrictAll x f023 ≫ Test.Terminal.system.map b03 := (intersections x).1
+example : restrictAll x f013 ≫ Test.Terminal.system.map a13 =
+    restrictAll x f123 ≫ Test.Terminal.system.map c13 := (intersections x).2.1
+example : restrictAll x f023 ≫ Test.Terminal.system.map b23 =
+    restrictAll x f123 ≫ Test.Terminal.system.map c23 := (intersections x).2.2
+example : (restrictAll x f123 ≫ Test.Terminal.system.map c23) ≫
+    Test.Terminal.system.map (toPoint e23) =
+    (restrictAll x f013 ≫ Test.Terminal.system.map a13) ≫
+    Test.Terminal.system.map (toPoint e13) :=
+  (atPoint x c23).trans (atPoint x a13).symm
+example : IsColimit (tipCocone x e23 c) := Test.Terminal.all_colimits e23
+example : ¬ Mono (D.map Test.step) := Test.Terminal.signed.2.2.2.1
+example : ∃ y : Selection D edgeRows, (west x).stages.map Test.Diamond.first ≫
+    (LC (frames 1)).restrict Y ≠ (LC (frames 0)).restrict Y ≫ y.stages.map Test.Diamond.first := by
+  obtain ⟨y,_,h⟩ := Test.Diamond.failure
+  exact ⟨y,h⟩
+
+end Moving
+end GLCFoundations.FilteredField.CoherentThree.Slice
+end
+
+section
+set_option warningAsError true
+open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open Simplicial Opposite SimplicialCategory
+set_option warningAsError true
+set_option maxHeartbeats 650000
+noncomputable section
+universe u
+namespace GLCFoundations.FilteredField.CoherentThree.Slice
+open scoped Classical FieldStages.Weights
+open FieldStages.Weights (Ch)
+open CoherentNerve CochainComplex CochainComplex.HomComplex ConeTrack ConeRotation
+variable {k : Type u} [Field k] {A B T P : Ch k} {f : A ⟶ B} {g : B ⟶ T} {l : A ⟶ T}
+
+open HigherRight MonoidalCategory PathExtension EndpointPath
+open CoherentNerve.Cocones CoherentNerve.Cocones.Assembly
+open CoherentNerve.Span (reverse turn clock)
+open SimplicialModule
+open FieldStages.Mapping (Space)
+variable {K L : SSet.{u+1}}
+
+local instance : SimplicialCategory (Ch k) := mappingSimplicialCategory k
+variable {U V W Q : Ch k} {w : Track f g l}
+
+
+namespace Moving
+open Frame.Pair Test Test.Diamond
+open Marked
+
+local instance sizes : HasColimitsOfSize.{0,0} SSet.{1} :=
+  hasColimitsOfSizeOfUnivLE.{1,1} _
+
+example (y : Selection D frames) :
+    (Marked.diagram x).map c13 ≫ (switchFaces x y).app e13 =
+      (switchFaces x y).app f123 ≫ (Marked.diagram y).map c13 :=
+  (switchFaces x y).naturality c13
+
+example (y : Selection D frames) :
+    IsColimit (Stage.through y.project ((probes Y).mapCocone c)) :=
+  y.universal (c:=c) (Stage.absolute r s flip sr fixed (probes Y))
+
+example (y : Selection D frames) :
+    x.switchTo y ≫ y.project ≫ ((probes Y).mapCocone c).ι =
+      x.project ≫ ((probes Y).mapCocone c).ι :=
+  x.switch_legs y c
+
+example (y : Selection D frames) :
+    colimMap (y.switchTo x) ≫ colimMap (x.switchTo y) = 𝟙 _ := (x.canonical y).inv_hom_id
+
+example (y : Selection D frames) (a : x.stages ⟶ y.stages) (h : a ≫ y.project = x.project) :
+    colimMap a = colimMap (x.switchTo y) := x.unique y a h
+
+example : ∃ y : Selection D frames, x.lift 1 ≠ y.lift 1 ∧
+    x.lift 1 ≫ x.stages.map Test.step = y.lift 1 ≫ x.stages.map Test.step := by
+  obtain ⟨_,_,_,y,_,ne,h,_⟩ := Test.Swap.nonmonic
+  exact ⟨y,ne,h⟩
+
+end Moving
+end GLCFoundations.FilteredField.CoherentThree.Slice
+end
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -47217,6 +47805,352 @@ expected = {
     "GLCJet.PolynomialLine.divided_on_frame",
     "GLCJet.PolynomialLine.atTwo",
     "GLCJet.PolynomialLine.signed_test",
+    "GLCFoundations.FilteredField.Stage.through",
+    "GLCFoundations.FilteredField.Stage.EventuallyFactors",
+    "GLCFoundations.FilteredField.Stage.leg",
+    "GLCFoundations.FilteredField.Stage.descend",
+    "GLCFoundations.FilteredField.Stage.transfer",
+    "GLCFoundations.FilteredField.Stage.transition",
+    "GLCFoundations.FilteredField.Stage.stay",
+    "GLCFoundations.FilteredField.Stage.stages",
+    "GLCFoundations.FilteredField.Stage.projection",
+    "GLCFoundations.FilteredField.Stage.factors",
+    "GLCFoundations.FilteredField.Stage.universal",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.space",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.frameIso",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.observe",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.cover",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.split",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.extend",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.section_eq",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.front_eq",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.back_eq",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.probes",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.aligned",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.lifting",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.family",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.view",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.square",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.all_shells",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.total",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.tetraFrame",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.displayed",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.mixed",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.read_mixed",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.face",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.mixed_change",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.path_visible",
+    "GLCFoundations.FilteredField.Stage.sequence",
+    "GLCFoundations.FilteredField.Stage.projectionCone",
+    "GLCFoundations.FilteredField.Stage.constant",
+    "GLCFoundations.FilteredField.Stage.constantUniversal",
+    "GLCFoundations.FilteredField.Stage.absolute",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Y",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.r",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.s",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.e",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.flip",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.sr",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.er",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.fixed",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.fold",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.D",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.c",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.step",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.nonmono",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.route",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.start",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.next",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.later",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.advance",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.frames",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.tracks",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.change_path",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.comparison",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.vanish",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.zero_read",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.one_read",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.two_read",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.signs",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.unequal",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.merge",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.E",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.q",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.cocone",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.lifted",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.lifted_tip",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.lifted_step",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.inside",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.paired",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.same_leg",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.boundary_test",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.iso_test",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.marked",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.marked_observe",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.triangles",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.front_face",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.distinct",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.face_step",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.face_colimit",
+    "GLCFoundations.FilteredField.CoherentThree.Path",
+    "GLCFoundations.FilteredField.CoherentThree.Track",
+    "GLCFoundations.FilteredField.CoherentThree.Track.read",
+    "GLCFoundations.FilteredField.CoherentThree.Track.differential",
+    "GLCFoundations.FilteredField.CoherentThree.Track.forced",
+    "GLCFoundations.FilteredField.CoherentThree.Track.end_eq",
+    "GLCFoundations.FilteredField.CoherentThree.Track.simplex",
+    "GLCFoundations.FilteredField.CoherentThree.Track.faces",
+    "GLCFoundations.FilteredField.CoherentThree.Track.recover",
+    "GLCFoundations.FilteredField.CoherentThree.Track.start_eq",
+    "GLCFoundations.FilteredField.CoherentThree.Track.cone",
+    "GLCFoundations.FilteredField.CoherentThree.Track.sides",
+    "GLCFoundations.FilteredField.CoherentThree.Track.post_readout",
+    "GLCFoundations.FilteredField.CoherentThree.Track.strict_iff",
+    "GLCFoundations.FilteredField.CoherentThree.Track.strict_of_zero",
+    "GLCFoundations.FilteredField.CoherentThree.Example.top",
+    "GLCFoundations.FilteredField.CoherentThree.Example.proj",
+    "GLCFoundations.FilteredField.CoherentThree.Example.short",
+    "GLCFoundations.FilteredField.CoherentThree.Example.long",
+    "GLCFoundations.FilteredField.CoherentThree.Example.project_short",
+    "GLCFoundations.FilteredField.CoherentThree.Example.project_long",
+    "GLCFoundations.FilteredField.CoherentThree.Example.N",
+    "GLCFoundations.FilteredField.CoherentThree.Example.bridge",
+    "GLCFoundations.FilteredField.CoherentThree.Example.value",
+    "GLCFoundations.FilteredField.CoherentThree.Example.erased",
+    "GLCFoundations.FilteredField.CoherentThree.Example.tetra",
+    "GLCFoundations.FilteredField.CoherentThree.Example.equiv",
+    "GLCFoundations.FilteredField.CoherentThree.pre",
+    "GLCFoundations.FilteredField.CoherentThree.pre_comp",
+    "GLCFoundations.FilteredField.CoherentThree.pre_id",
+    "GLCFoundations.FilteredField.CoherentThree.slide",
+    "GLCFoundations.FilteredField.CoherentThree.slide_end",
+    "GLCFoundations.FilteredField.CoherentThree.move",
+    "GLCFoundations.FilteredField.CoherentThree.move_end",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.finalPt",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.terminalClosure",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.fixedAt",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.trim",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.trim_covers",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.reverse_covers",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.prescribe",
+    "GLCFoundations.FilteredField.Batch.ev",
+    "GLCFoundations.FilteredField.Batch.represent",
+    "GLCFoundations.FilteredField.Batch.impose",
+    "GLCFoundations.FilteredField.Batch.shell",
+    "GLCFoundations.FilteredField.Batch.refine_shell",
+    "GLCFoundations.FilteredField.Batch.covers",
+    "GLCFoundations.FilteredField.Batch.map_covers",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.front_single",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.back_single",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.single",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.single_bij",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.singletonIso",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.iso_covers",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.N",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.diagram",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Joined",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.terminal_vertex",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.oppositeIso",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.readIso",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.inspect",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.boundary",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.reindex",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.walls",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.post",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.post_id",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.post_comp",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.commute",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.slide_cov",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.move_cov",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.post_vertex",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.negId",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.basis",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.score",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.Data",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.actual",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.forced",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.reverse",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.no_zero",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.no_reverse",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.different",
+    "GLCFoundations.FilteredField.CoherentThree.Signed.not_strict",
+    "GLCFoundations.FilteredField.FaceSections.spread",
+    "GLCFoundations.FilteredField.FaceSections.recover",
+    "GLCFoundations.FilteredField.FaceSections.root",
+    "GLCFoundations.FilteredField.FaceSections.split_iff",
+    "GLCFoundations.FilteredField.FaceSections.intersection",
+    "GLCFoundations.FilteredField.FaceSections.transition_iff",
+    "GLCFoundations.FilteredField.FaceSections.Control.forgetBit",
+    "GLCFoundations.FilteredField.FaceSections.Control.zeroBit",
+    "GLCFoundations.FilteredField.FaceSections.Control.echo",
+    "GLCFoundations.FilteredField.FaceSections.Control.drop",
+    "GLCFoundations.FilteredField.FaceSections.Control.bad",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.raw",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.raw_comp",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.readLast",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.last_eq",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.restrict",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.observe",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.thenCut",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.intersection",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.subframe",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.liftFace",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.δ₂",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.δ₁",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.edge03",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.last₂",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.last₁",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.last03",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.meet",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.left",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.right",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.common",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.leftCut",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.rightCut",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.LC",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.RC",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.commute",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.compatible",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.initial",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.down",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.stages",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.project",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.criterion",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.along",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.over",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.universal",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.west",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.east",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.joint",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.leftMap",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.rightMap",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.leftEdge",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.viaRight",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.rightEdge",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.natural_diamond",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Pair.terminal",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.x",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.down03",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.routes",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.square",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.actual_triangle",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.actual_edge",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.edgeCocone",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.edgeColimit",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.comparison",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.sign_test",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.base",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.vertex",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.read_vertex",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.distinct",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.terminal_read",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.equal",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.plain",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.flat",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.translate",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.EdgeWitness.other",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.first",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.twice",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.cancel_first",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.edgeRows",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.replace",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Diamond.failure",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.endpoint",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.code",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.finite",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.Sub",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.uniqueSub",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.category",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.thin",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.inclusion",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.square",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.last",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.point",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.toPoint",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.f013",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.f023",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.f123",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.e03",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.e13",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.e23",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.a03",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.b03",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.a13",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.c13",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.b23",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.c23",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.simplex",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.tip_eq",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.face",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.ambient",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.route",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.cut",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.via",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.raw_identity",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.identity",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.compose",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.induced",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.coherent",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.action",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.diagram",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.restrictAll",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.viaFace",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.sections",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.commute",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.projection",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.constant",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.tipCocone",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.compare",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.universal",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.covers",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.intersections",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.atPoint",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Terminal.system",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Terminal.triangles_at",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Terminal.all_colimits",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Terminal.signed",
+    "GLCFoundations.FilteredField.Stage.equal_legs",
+    "GLCFoundations.FilteredField.Stage.colim_unique",
+    "GLCFoundations.FilteredField.Stage.colim_inverse",
+    "GLCFoundations.FilteredField.Stage.colim_iso",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.insert",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.cancel",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switchTo",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switch_app",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switch_over",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switch_comp",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.switch_legs",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.eventual",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.canonical",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.unique",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.insert_face",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.switchFaces",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.switch_agrees",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.switch_ambient",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Marked.colim_square",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.forgetTime",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.same_projection",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.retract",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.face_paths",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.pulled",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.pulled_end",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.pulled_over",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.pulled_natural",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Selection.reset_paths",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Reflect.pointwise",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Reflect.sweep",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Reflect.reflect",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Reflect.edgeClosure",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.onFiber",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.cover_of_closure",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Frame.Cut.lift_section",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Swap.changeOne",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Swap.alternate",
+    "GLCFoundations.FilteredField.CoherentThree.Slice.Moving.Test.Swap.nonmonic",
     "GLCJet.LineSlTwo.Gr.coneIdeal",
     "GLCJet.LineSlTwo.Gr.decode_mod",
     "GLCJet.LineSlTwo.Gr.point_kernel",

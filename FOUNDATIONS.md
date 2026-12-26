@@ -7390,3 +7390,47 @@ The degree-zero overlap localization identifies the two ratios with
 actual maps into this `Proj` and into the zero section, with the
 wrong reciprocal excluded. Identification of the total space with
 a separately constructed intrinsic cotangent bundle remains open.
+
+### Moving coherent faces over a strict filtered apex family
+
+`GLCStageSections` and `GLCStageReset` isolate an eventual-factorization
+criterion with split observations. The application in `GLCStageFaces`
+allows the incoming simplex itself to vary. The boundary lifting
+comparison requires the exact square between terminal observation
+and postcomposition; the colimit conclusion additionally uses
+pointwise sections and eventual factorization. Transition maps need
+not be monic.
+
+The rational example reflects a nonzero track and then projects it
+away. The two actual tracks score −1 and +1 before projection and
+become equal as paths afterwards. The construction checks colimits
+for the varying tetrahedra and their mixed triangle faces. The choice
+of sections is not required or shown to be coherent across arbitrary
+shape restrictions. No result on unrestricted compactness, arbitrary
+coherent indexing or stable Ind is asserted.
+
+`GLCFaceInitial` through `GLCFaceFailure` compare the actual restricted
+sections on faces 013 and 023 of a tetrahedron. A common ambient
+section induces the same edge-03 section along either route, and the
+two maps agree as natural transformations of the filtered systems.
+The terminal projection and the colimit comparison are retained.
+The rational counterexample changes just the stage-one edge section
+and breaks the first naturality square. It does not claim that an
+unspecified choice operator would pick that incompatible section.
+
+`GLCTerminalFace` through `GLCTerminalTest` extend this comparison
+to the finite diagram of terminal-preserving faces. Restrictions
+induced from one ambient selection satisfy identity and composition
+laws. The three terminal triangles of a tetrahedron agree on their
+pairwise edges and final vertex, as transformations of the actual
+filtered families. The edge colimits, signed nonmonic control, and
+independent-section counterexample remain visible in the consumer.
+
+`GLCSwitchColimit` through `GLCSwitchTest` compare two different
+ambient selections by observation followed by the other section.
+These maps are actual natural transformations, commute with the
+terminal-face restrictions, and give canonically inverse maps on
+the existing filtered colimits. Section/reset homotopies commute
+with the terminal faces at each stage and the round trips are
+pointwise homotopic to the identity. Compatibility of the identity
+homotopies simultaneously across faces and stages is not proved.
