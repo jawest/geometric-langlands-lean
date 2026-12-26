@@ -972,6 +972,7 @@ import GLCJetIncidence
 import GLCJetIncidenceFlat
 import GLCJetIncidenceTest
 import GLCUnitCut
+import GLCUnitCutNoeth
 import GLCProofDependencyAudit
 import GLCProofDependencyAuditTest
 import GLCAmitsurCanonicalTracks
@@ -46069,6 +46070,10 @@ end
 #print axioms UnitCut.sign
 #print axioms UnitCut.signed
 #print axioms UnitCut.invisible
+#print axioms UnitCutNoeth.split_probe
+#print axioms UnitCutNoeth.fibre
+#print axioms UnitCutNoeth.viaFibre
+#print axioms UnitCutNoeth.bare_injection_control
 #print axioms ProofAudit.walk
 #print axioms ProofAudit.inspect
 #print axioms ProofAudit.moduleReport
@@ -46078,6 +46083,20 @@ noncomputable section
 example := @UnitCut.viaFibre
 example := UnitCut.signed
 example := UnitCut.invisible
+example := @UnitCutNoeth.viaFibre
+example := UnitCutNoeth.bare_injection_control
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let .ok old := ProofAudit.inspect env ``UnitCut.viaFibre | throwError "missing Artinian proof"
+  let .ok new := ProofAudit.inspect env ``UnitCutNoeth.viaFibre | throwError "missing Noetherian proof"
+  unless old.bodyReach.names.contains ``IsArtinian.surjective_of_injective_endomorphism do
+    throwError "the Artinian control failed to reach its finiteness lemma"
+  unless new.bodyReach.names.contains ``IsNoetherian.injective_of_surjective_endomorphism &&
+      !new.bodyReach.names.contains ``IsArtinian.surjective_of_injective_endomorphism &&
+      !new.bodyReach.names.contains ``UnitCut.viaFibre &&
+      new.bodyReach.missing.isEmpty do
+    throwError "Noetherian proof did not replace the Artinian finiteness argument"
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -48550,6 +48569,10 @@ expected = {
     "UnitCut.sign",
     "UnitCut.signed",
     "UnitCut.invisible",
+    "UnitCutNoeth.split_probe",
+    "UnitCutNoeth.fibre",
+    "UnitCutNoeth.viaFibre",
+    "UnitCutNoeth.bare_injection_control",
     "ProofAudit.walk",
     "ProofAudit.inspect",
     "ProofAudit.moduleReport",

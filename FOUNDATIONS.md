@@ -7514,3 +7514,20 @@ statement with equal axiom sets and import closures, but different
 proof dependencies. This is the measurement we intend to apply to the
 native adapter after it elaborates; a shorter source file is not a
 substitute for that comparison.
+
+### A Noetherian variant of the unit criterion
+
+`GLCUnitCutNoeth` gives an alternate finiteness argument for the preceding fibre criterion: the
+shifted Hom modules may be Noetherian instead of Artinian. The fibre epimorphism
+splits in the pretriangulated setting. Precomposition by the section is then a
+surjective linear endomorphism, hence injective by Orzech's theorem. This supplies
+surjectivity for precomposition by the epimorphism; the existing compact
+generation and distinguished triangle argument then detects the vanishing
+complement. The integer doubling regression exhibits why a bare injection on a
+Noetherian module is not enough.
+
+The variant is generic, with no colimit-preservation hypothesis on the point
+right adjoint. This does not establish a dependency cut in the full
+Jordan–Anthropic proof: its compact-image and geometric generation arguments
+have separate coproduct-preservation inputs. It also does not instantiate the
+criterion in the native Lean 4.33.1 model.
