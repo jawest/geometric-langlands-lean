@@ -7250,3 +7250,21 @@ object. The integral Koszul control retains a nonzero order-two class
 under a nonisomorphic comparison and checks its doubled boundary.
 There is no categorical localization or general derived descent
 claim in this tranche.
+
+### Ordinary equivalence of flat connections and jet towers
+
+For a supplied finite spanning principal-open atlas with rational
+formally étale two-coordinate charts and local free frames, an
+unframed normalized order-two transport satisfying the actual
+three-point cocycle induces a flat connection by its first jet.
+The comparison proves compatibility of recovery with localization
+rather than assuming it. Any compatible tower of transports is
+recovered at every finite order by localization and first-jet
+uniqueness. Horizontal maps are exactly tower-intertwining maps and
+intertwining is detected at order one. These constructions give an
+ordinary categorical equivalence with unit, counit and triangle
+identities, allowing different local finite ranks. The signed
+rational tests distinguish a curved normalized jet from an actual
+cocycle, and a nonconstant nonhorizontal map from moving-frame
+intertwiners. This is not unrestricted descent, derived comparison,
+or an identification with an external formalization.

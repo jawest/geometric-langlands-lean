@@ -681,6 +681,44 @@ import GLCAmitsurDGMap
 import GLCAmitsurDGSpace
 import GLCAmitsurSimplicialTest
 import GLCAmitsurDGTest
+import GLCJetReverseTensor
+import GLCJetReverseCoefficient
+import GLCJetReverseRecover
+import GLCJetReverseRead
+import GLCJetReverseMaps
+import GLCJetReverseComparison
+import GLCJetCurlFrame
+import GLCJetCurlPath
+import GLCJetCurlEdge
+import GLCJetCurlMixed
+import GLCJetCurlFlat
+import GLCJetCurlDetect
+import GLCJetCurlCover
+import GLCJetUnframeMatrix
+import GLCJetUnframeScalar
+import GLCJetUnframeColumn
+import GLCJetUnframePair
+import GLCJetUnframeThree
+import GLCJetUnframeLaws
+import GLCJetUnframeRecover
+import GLCJetUnframeCover
+import GLCJetUnframeNormalize
+import GLCJetTowerFirst
+import GLCJetTowerData
+import GLCJetTowerUnique
+import GLCJetTowerEdges
+import GLCJetTowerRestriction
+import GLCJetTowerBuild
+import GLCJetTowerEquiv
+import GLCJetTowerArrows
+import GLCJetCatData
+import GLCJetCatEquiv
+import GLCJetUnframeMove
+import GLCJetReverseControl
+import GLCJetUnframeSigned
+import GLCJetTowerSigned
+import GLCJetCatControl
+import GLCJetCurlControl
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -42412,6 +42450,238 @@ example := GLCAmitsurDGTest.invariant
 
 end
 end GLCAmitsurDGSmoke
+#print axioms GLCJet.Reverse.pull_induct
+#print axioms GLCJet.Reverse.send_scalar
+#print axioms GLCJet.Reverse.liftMap
+#print axioms GLCJet.Reverse.lift_gen
+#print axioms GLCJet.Reverse.gen_scalar
+#print axioms GLCJet.Reverse.extract
+#print axioms GLCJet.Reverse.extract_pure
+#print axioms GLCJet.Reverse.insert
+#print axioms GLCJet.Reverse.insert_pure
+#print axioms GLCJet.Reverse.inc_inj
+#print axioms GLCJet.Reverse.coefficient_exists
+#print axioms GLCJet.Reverse.coeff
+#print axioms GLCJet.Reverse.inc_coeff
+#print axioms GLCJet.Reverse.coeff_left
+#print axioms GLCJet.Reverse.coeff_right
+#print axioms GLCJet.Reverse.coeff_inc
+#print axioms GLCJet.Reverse.peel
+#print axioms GLCJet.Reverse.pack
+#print axioms GLCJet.Reverse.pack_pure
+#print axioms GLCJet.Reverse.peel_pure
+#print axioms GLCJet.Reverse.peel_pack
+#print axioms GLCJet.Reverse.peel_gen
+#print axioms GLCJet.Reverse.peel_right
+#print axioms GLCJet.Reverse.recover
+#print axioms GLCJet.Reverse.leibniz
+#print axioms GLCJet.Reverse.first_vector
+#print axioms GLCJet.Reverse.pack_entry
+#print axioms GLCJet.Reverse.matrix_one
+#print axioms GLCJet.Reverse.framed
+#print axioms GLCJet.Reverse.agrees
+#print axioms GLCJet.Reverse.on_open
+#print axioms GLCJet.Reverse.read_map
+#print axioms GLCJet.Reverse.intertwines
+#print axioms GLCJet.Reverse.all_orders
+#print axioms GLCJet.Reverse.expansion
+#print axioms GLCJet.Reverse.round_trip
+#print axioms GLCJet.Reverse.peel_natural
+#print axioms GLCJet.Reverse.of_first
+#print axioms GLCJet.Reverse.horizontal_iff
+#print axioms GLCJet.Reverse.first_iff
+#print axioms GLCJet.Reverse.variableMap
+#print axioms GLCJet.Reverse.defect_sample
+#print axioms GLCJet.Reverse.not_first
+#print axioms GLCJet.Reverse.moving_frame
+#print axioms GLCJet.Diagonal.splitHom_bijective
+#print axioms GLCJet.Curl.Dual
+#print axioms GLCJet.Curl.Box
+#print axioms GLCJet.Curl.step
+#print axioms GLCJet.Curl.path
+#print axioms GLCJet.Curl.walk
+#print axioms GLCJet.Curl.origin
+#print axioms GLCJet.Curl.walk_center
+#print axioms GLCJet.Curl.box_cube
+#print axioms GLCJet.Curl.test
+#print axioms GLCJet.Curl.start
+#print axioms GLCJet.Curl.middle
+#print axioms GLCJet.Curl.finish
+#print axioms GLCJet.Curl.speed
+#print axioms GLCJet.Curl.speed_pure
+#print axioms GLCJet.Curl.read
+#print axioms GLCJet.Curl.first
+#print axioms GLCJet.Curl.second
+#print axioms GLCJet.Curl.direct
+#print axioms GLCJet.Curl.product
+#print axioms GLCJet.Curl.corner
+#print axioms GLCJet.Curl.corner_formula_raw
+#print axioms GLCJet.Curl.difference
+#print axioms GLCJet.Curl.vanishes
+#print axioms GLCJet.Curl.column
+#print axioms GLCJet.Curl.column_gen
+#print axioms GLCJet.Curl.entries
+#print axioms GLCJet.Curl.read_column
+#print axioms GLCJet.Curl.read_matrix
+#print axioms GLCJet.Curl.speed_matrix
+#print axioms GLCJet.Curl.read_speed
+#print axioms GLCJet.Curl.recovered_flat
+#print axioms GLCJet.Curl.local_zero
+#print axioms GLCJet.Curl.local_curvature
+#print axioms GLCJet.Curl.detect
+#print axioms GLCJet.Curl.on_cover
+#print axioms GLCJet.Curl.bad
+#print axioms GLCJet.Curl.normalized
+#print axioms GLCJet.Curl.invertible
+#print axioms GLCJet.Curl.sampleX
+#print axioms GLCJet.Curl.sampleY
+#print axioms GLCJet.Curl.signed
+#print axioms GLCJet.Curl.fails
+#print axioms GLCJet.SecondDiagonal.quotientEvaluation
+#print axioms GLCJet.Unframe.inFrame
+#print axioms GLCJet.Unframe.record
+#print axioms GLCJet.Unframe.action
+#print axioms GLCJet.Unframe.evaluate
+#print axioms GLCJet.Unframe.unique_record
+#print axioms GLCJet.Unframe.record_trans
+#print axioms GLCJet.Unframe.record_refl
+#print axioms GLCJet.Unframe.record_extend
+#print axioms GLCJet.Unframe.restrictIso
+#print axioms GLCJet.Unframe.changeColumn
+#print axioms GLCJet.Unframe.change_gen
+#print axioms GLCJet.Unframe.restrict_apply
+#print axioms GLCJet.Unframe.change_square
+#print axioms GLCJet.Unframe.record_entry
+#print axioms GLCJet.Unframe.column_send
+#print axioms GLCJet.Unframe.column_extend
+#print axioms GLCJet.Unframe.JetIso
+#print axioms GLCJet.Unframe.localIso
+#print axioms GLCJet.Unframe.mat
+#print axioms GLCJet.Unframe.mat_entry
+#print axioms GLCJet.Unframe.reduceJet
+#print axioms GLCJet.Unframe.Normalized
+#print axioms GLCJet.Unframe.mat_cut
+#print axioms GLCJet.Unframe.mat_norm
+#print axioms GLCJet.Unframe.first_cut
+#print axioms GLCJet.Unframe.along
+#print axioms GLCJet.Unframe.Cocycle
+#print axioms GLCJet.Unframe.mat_face
+#print axioms GLCJet.Unframe.mat_cocycle
+#print axioms GLCJet.Unframe.columns
+#print axioms GLCJet.Unframe.local_normalized
+#print axioms GLCJet.Unframe.local_reduce
+#print axioms GLCJet.Unframe.columns_face
+#print axioms GLCJet.Unframe.local_cocycle
+#print axioms GLCJet.Unframe.coeff_pair
+#print axioms GLCJet.Unframe.leftColumn
+#print axioms GLCJet.Unframe.left_pure
+#print axioms GLCJet.Unframe.peel_left
+#print axioms GLCJet.Unframe.on_section
+#print axioms GLCJet.Unframe.recover_restricts
+#print axioms GLCJet.Unframe.aug_cut
+#print axioms GLCJet.Unframe.aug_cut_matrix
+#print axioms GLCJet.Unframe.recoveredFrames
+#print axioms GLCJet.Unframe.converse
+#print axioms GLCJet.Unframe.send_comp
+#print axioms GLCJet.Unframe.reduce_normalized
+#print axioms GLCJet.Unframe.order_two
+#print axioms GLCJet.Unframe.moved_read
+#print axioms GLCJet.Unframe.moved_mat
+#print axioms GLCJet.Unframe.single_mat
+#print axioms GLCJet.Unframe.shear
+#print axioms GLCJet.Unframe.source
+#print axioms GLCJet.Unframe.source_laws
+#print axioms GLCJet.Unframe.shear_matrix
+#print axioms GLCJet.Unframe.change
+#print axioms GLCJet.Unframe.signed_frame
+#print axioms GLCJet.Tower.split
+#print axioms GLCJet.Tower.expansion
+#print axioms GLCJet.Tower.first_ext
+#print axioms GLCJet.Tower.terms
+#print axioms GLCJet.Tower.induced
+#print axioms GLCJet.Tower.induced_pure
+#print axioms GLCJet.Tower.induced_rule
+#print axioms GLCJet.Tower.induced_restricts
+#print axioms GLCJet.Tower.continued
+#print axioms GLCJet.Tower.continued_gen
+#print axioms GLCJet.Tower.asUnit
+#print axioms GLCJet.Tower.edges
+#print axioms GLCJet.Tower.FlatOp
+#print axioms GLCJet.Tower.System
+#print axioms GLCJet.Tower.Cover
+#print axioms GLCJet.Tower.flat_ext
+#print axioms GLCJet.Tower.system_ext
+#print axioms GLCJet.Tower.extract
+#print axioms GLCJet.Tower.aug_injective
+#print axioms GLCJet.Tower.at_zero
+#print axioms GLCJet.Tower.cut_mat
+#print axioms GLCJet.Tower.chart_ext
+#print axioms GLCJet.Tower.charts
+#print axioms GLCJet.Tower.build
+#print axioms GLCJet.Tower.extract_build
+#print axioms GLCJet.Tower.order_ext
+#print axioms GLCJet.Tower.extract_injective
+#print axioms GLCJet.Tower.build_extract
+#print axioms GLCJet.Tower.at_order
+#print axioms GLCJet.Tower.comparison
+#print axioms GLCJet.Tower.build_independent
+#print axioms GLCJet.Tower.Square
+#print axioms GLCJet.Tower.build_horizontal
+#print axioms GLCJet.Tower.extract_horizontal
+#print axioms GLCJet.Tower.all_iff_one
+#print axioms GLCJet.Tower.arrows
+#print axioms GLCJet.Tower.original
+#print axioms GLCJet.Tower.changed
+#print axioms GLCJet.Tower.restore_operator
+#print axioms GLCJet.Tower.restore
+#print axioms GLCJet.Tower.deltaAfter
+#print axioms GLCJet.Tower.signed_restore
+#print axioms GLCJet.Tower.Cat.Atlas
+#print axioms GLCJet.Tower.Cat.Framed
+#print axioms GLCJet.Tower.Cat.cover
+#print axioms GLCJet.Tower.Cat.Conn
+#print axioms GLCJet.Tower.Cat.JetsObj
+#print axioms GLCJet.Tower.Cat.h_id
+#print axioms GLCJet.Tower.Cat.h_comp
+#print axioms GLCJet.Tower.Cat.connCat
+#print axioms GLCJet.Tower.Cat.j_id
+#print axioms GLCJet.Tower.Cat.jetsCat
+#print axioms GLCJet.Tower.Cat.integrate
+#print axioms GLCJet.Tower.Cat.differentiate
+#print axioms GLCJet.Tower.Cat.unitAt
+#print axioms GLCJet.Tower.Cat.counitAt
+#print axioms GLCJet.Tower.Cat.unit
+#print axioms GLCJet.Tower.Cat.counit
+#print axioms GLCJet.Tower.Cat.equivalence
+#print axioms GLCJet.Tower.Cat.second_triangle
+#print axioms GLCJet.Tower.Cat.ofFirst
+#print axioms GLCJet.Tower.Cat.ofFirst_recovers
+#print axioms GLCJet.Tower.Cat.plane
+#print axioms GLCJet.Tower.Cat.pairBase
+#print axioms GLCJet.Tower.Cat.start
+#print axioms GLCJet.Tower.Cat.finish
+#print axioms GLCJet.Tower.Cat.first_move
+#print axioms GLCJet.Tower.Cat.moving
+#print axioms GLCJet.Tower.Cat.detected
+#print axioms GLCJet.Tower.Cat.fails_variable
+#print axioms GLCJet.Tower.Cat.moving_natural
+#print axioms GLCJet.Tower.Cat.entry
+#print axioms GLCJet.Tower.Cat.entry_eq
+#print axioms GLCJet.Tower.Cat.jump
+#print axioms GLCJet.Tower.Cat.mixed_jump
+#print axioms GLCJet.Tower.Cat.rational_values
+noncomputable section
+example := @GLCJet.Curl.recovered_flat
+example := @GLCJet.Curl.signed
+example := @GLCJet.Unframe.recover_restricts
+example := @GLCJet.Unframe.order_two
+example := @GLCJet.Unframe.signed_frame
+example := @GLCJet.Tower.signed_restore
+example := @GLCJet.Tower.Cat.equivalence
+example := @GLCJet.Tower.Cat.second_triangle
+example := @GLCJet.Tower.Cat.rational_values
+example := @GLCJet.Tower.Cat.fails_variable
+end
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -43900,6 +44170,226 @@ expected = {
     "GLCJet.Law.controlFlat",
     "GLCJet.Law.signedChange",
     "GLCJet.Law.signed_composite",
+    "GLCJet.Reverse.pull_induct",
+    "GLCJet.Reverse.send_scalar",
+    "GLCJet.Reverse.liftMap",
+    "GLCJet.Reverse.lift_gen",
+    "GLCJet.Reverse.gen_scalar",
+    "GLCJet.Reverse.extract",
+    "GLCJet.Reverse.extract_pure",
+    "GLCJet.Reverse.insert",
+    "GLCJet.Reverse.insert_pure",
+    "GLCJet.Reverse.inc_inj",
+    "GLCJet.Reverse.coefficient_exists",
+    "GLCJet.Reverse.coeff",
+    "GLCJet.Reverse.inc_coeff",
+    "GLCJet.Reverse.coeff_left",
+    "GLCJet.Reverse.coeff_right",
+    "GLCJet.Reverse.coeff_inc",
+    "GLCJet.Reverse.peel",
+    "GLCJet.Reverse.pack",
+    "GLCJet.Reverse.pack_pure",
+    "GLCJet.Reverse.peel_pure",
+    "GLCJet.Reverse.peel_pack",
+    "GLCJet.Reverse.peel_gen",
+    "GLCJet.Reverse.peel_right",
+    "GLCJet.Reverse.recover",
+    "GLCJet.Reverse.leibniz",
+    "GLCJet.Reverse.first_vector",
+    "GLCJet.Reverse.pack_entry",
+    "GLCJet.Reverse.matrix_one",
+    "GLCJet.Reverse.framed",
+    "GLCJet.Reverse.agrees",
+    "GLCJet.Reverse.on_open",
+    "GLCJet.Reverse.read_map",
+    "GLCJet.Reverse.intertwines",
+    "GLCJet.Reverse.all_orders",
+    "GLCJet.Reverse.expansion",
+    "GLCJet.Reverse.round_trip",
+    "GLCJet.Reverse.peel_natural",
+    "GLCJet.Reverse.of_first",
+    "GLCJet.Reverse.horizontal_iff",
+    "GLCJet.Reverse.first_iff",
+    "GLCJet.Reverse.variableMap",
+    "GLCJet.Reverse.defect_sample",
+    "GLCJet.Reverse.not_first",
+    "GLCJet.Reverse.moving_frame",
+    "GLCJet.Diagonal.splitHom_bijective",
+    "GLCJet.Curl.Dual",
+    "GLCJet.Curl.Box",
+    "GLCJet.Curl.step",
+    "GLCJet.Curl.path",
+    "GLCJet.Curl.walk",
+    "GLCJet.Curl.origin",
+    "GLCJet.Curl.walk_center",
+    "GLCJet.Curl.box_cube",
+    "GLCJet.Curl.test",
+    "GLCJet.Curl.start",
+    "GLCJet.Curl.middle",
+    "GLCJet.Curl.finish",
+    "GLCJet.Curl.speed",
+    "GLCJet.Curl.speed_pure",
+    "GLCJet.Curl.read",
+    "GLCJet.Curl.first",
+    "GLCJet.Curl.second",
+    "GLCJet.Curl.direct",
+    "GLCJet.Curl.product",
+    "GLCJet.Curl.corner",
+    "GLCJet.Curl.corner_formula_raw",
+    "GLCJet.Curl.difference",
+    "GLCJet.Curl.vanishes",
+    "GLCJet.Curl.column",
+    "GLCJet.Curl.column_gen",
+    "GLCJet.Curl.entries",
+    "GLCJet.Curl.read_column",
+    "GLCJet.Curl.read_matrix",
+    "GLCJet.Curl.speed_matrix",
+    "GLCJet.Curl.read_speed",
+    "GLCJet.Curl.recovered_flat",
+    "GLCJet.Curl.local_zero",
+    "GLCJet.Curl.local_curvature",
+    "GLCJet.Curl.detect",
+    "GLCJet.Curl.on_cover",
+    "GLCJet.Curl.bad",
+    "GLCJet.Curl.normalized",
+    "GLCJet.Curl.invertible",
+    "GLCJet.Curl.sampleX",
+    "GLCJet.Curl.sampleY",
+    "GLCJet.Curl.signed",
+    "GLCJet.Curl.fails",
+    "GLCJet.SecondDiagonal.quotientEvaluation",
+    "GLCJet.Unframe.inFrame",
+    "GLCJet.Unframe.record",
+    "GLCJet.Unframe.action",
+    "GLCJet.Unframe.evaluate",
+    "GLCJet.Unframe.unique_record",
+    "GLCJet.Unframe.record_trans",
+    "GLCJet.Unframe.record_refl",
+    "GLCJet.Unframe.record_extend",
+    "GLCJet.Unframe.restrictIso",
+    "GLCJet.Unframe.changeColumn",
+    "GLCJet.Unframe.change_gen",
+    "GLCJet.Unframe.restrict_apply",
+    "GLCJet.Unframe.change_square",
+    "GLCJet.Unframe.record_entry",
+    "GLCJet.Unframe.column_send",
+    "GLCJet.Unframe.column_extend",
+    "GLCJet.Unframe.JetIso",
+    "GLCJet.Unframe.localIso",
+    "GLCJet.Unframe.mat",
+    "GLCJet.Unframe.mat_entry",
+    "GLCJet.Unframe.reduceJet",
+    "GLCJet.Unframe.Normalized",
+    "GLCJet.Unframe.mat_cut",
+    "GLCJet.Unframe.mat_norm",
+    "GLCJet.Unframe.first_cut",
+    "GLCJet.Unframe.along",
+    "GLCJet.Unframe.Cocycle",
+    "GLCJet.Unframe.mat_face",
+    "GLCJet.Unframe.mat_cocycle",
+    "GLCJet.Unframe.columns",
+    "GLCJet.Unframe.local_normalized",
+    "GLCJet.Unframe.local_reduce",
+    "GLCJet.Unframe.columns_face",
+    "GLCJet.Unframe.local_cocycle",
+    "GLCJet.Unframe.coeff_pair",
+    "GLCJet.Unframe.leftColumn",
+    "GLCJet.Unframe.left_pure",
+    "GLCJet.Unframe.peel_left",
+    "GLCJet.Unframe.on_section",
+    "GLCJet.Unframe.recover_restricts",
+    "GLCJet.Unframe.aug_cut",
+    "GLCJet.Unframe.aug_cut_matrix",
+    "GLCJet.Unframe.recoveredFrames",
+    "GLCJet.Unframe.converse",
+    "GLCJet.Unframe.send_comp",
+    "GLCJet.Unframe.reduce_normalized",
+    "GLCJet.Unframe.order_two",
+    "GLCJet.Unframe.moved_read",
+    "GLCJet.Unframe.moved_mat",
+    "GLCJet.Unframe.single_mat",
+    "GLCJet.Unframe.shear",
+    "GLCJet.Unframe.source",
+    "GLCJet.Unframe.source_laws",
+    "GLCJet.Unframe.shear_matrix",
+    "GLCJet.Unframe.change",
+    "GLCJet.Unframe.signed_frame",
+    "GLCJet.Tower.split",
+    "GLCJet.Tower.expansion",
+    "GLCJet.Tower.first_ext",
+    "GLCJet.Tower.terms",
+    "GLCJet.Tower.induced",
+    "GLCJet.Tower.induced_pure",
+    "GLCJet.Tower.induced_rule",
+    "GLCJet.Tower.induced_restricts",
+    "GLCJet.Tower.continued",
+    "GLCJet.Tower.continued_gen",
+    "GLCJet.Tower.asUnit",
+    "GLCJet.Tower.edges",
+    "GLCJet.Tower.FlatOp",
+    "GLCJet.Tower.System",
+    "GLCJet.Tower.Cover",
+    "GLCJet.Tower.flat_ext",
+    "GLCJet.Tower.system_ext",
+    "GLCJet.Tower.extract",
+    "GLCJet.Tower.aug_injective",
+    "GLCJet.Tower.at_zero",
+    "GLCJet.Tower.cut_mat",
+    "GLCJet.Tower.chart_ext",
+    "GLCJet.Tower.charts",
+    "GLCJet.Tower.build",
+    "GLCJet.Tower.extract_build",
+    "GLCJet.Tower.order_ext",
+    "GLCJet.Tower.extract_injective",
+    "GLCJet.Tower.build_extract",
+    "GLCJet.Tower.at_order",
+    "GLCJet.Tower.comparison",
+    "GLCJet.Tower.build_independent",
+    "GLCJet.Tower.Square",
+    "GLCJet.Tower.build_horizontal",
+    "GLCJet.Tower.extract_horizontal",
+    "GLCJet.Tower.all_iff_one",
+    "GLCJet.Tower.arrows",
+    "GLCJet.Tower.original",
+    "GLCJet.Tower.changed",
+    "GLCJet.Tower.restore_operator",
+    "GLCJet.Tower.restore",
+    "GLCJet.Tower.deltaAfter",
+    "GLCJet.Tower.signed_restore",
+    "GLCJet.Tower.Cat.Atlas",
+    "GLCJet.Tower.Cat.Framed",
+    "GLCJet.Tower.Cat.cover",
+    "GLCJet.Tower.Cat.Conn",
+    "GLCJet.Tower.Cat.JetsObj",
+    "GLCJet.Tower.Cat.h_id",
+    "GLCJet.Tower.Cat.h_comp",
+    "GLCJet.Tower.Cat.connCat",
+    "GLCJet.Tower.Cat.j_id",
+    "GLCJet.Tower.Cat.jetsCat",
+    "GLCJet.Tower.Cat.integrate",
+    "GLCJet.Tower.Cat.differentiate",
+    "GLCJet.Tower.Cat.unitAt",
+    "GLCJet.Tower.Cat.counitAt",
+    "GLCJet.Tower.Cat.unit",
+    "GLCJet.Tower.Cat.counit",
+    "GLCJet.Tower.Cat.equivalence",
+    "GLCJet.Tower.Cat.second_triangle",
+    "GLCJet.Tower.Cat.ofFirst",
+    "GLCJet.Tower.Cat.ofFirst_recovers",
+    "GLCJet.Tower.Cat.plane",
+    "GLCJet.Tower.Cat.pairBase",
+    "GLCJet.Tower.Cat.start",
+    "GLCJet.Tower.Cat.finish",
+    "GLCJet.Tower.Cat.first_move",
+    "GLCJet.Tower.Cat.moving",
+    "GLCJet.Tower.Cat.detected",
+    "GLCJet.Tower.Cat.fails_variable",
+    "GLCJet.Tower.Cat.moving_natural",
+    "GLCJet.Tower.Cat.entry",
+    "GLCJet.Tower.Cat.entry_eq",
+    "GLCJet.Tower.Cat.jump",
+    "GLCJet.Tower.Cat.mixed_jump",
+    "GLCJet.Tower.Cat.rational_values",
     "GLCJet.TripleChart.localizationEquiv",
     "GLCFoundations.FullFinal.Nested.cut",
     "GLCFoundations.FullFinal.Nested.stages",
