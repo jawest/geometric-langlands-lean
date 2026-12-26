@@ -7268,3 +7268,18 @@ rational tests distinguish a curved normalized jet from an actual
 cocycle, and a nonconstant nonhorizontal map from moving-frame
 intertwiners. This is not unrestricted descent, derived comparison,
 or an identification with an external formalization.
+
+### Relative and higher based classes over strict filtered systems
+
+For strict filtered systems of field complexes, the actual right
+mapping simplices of bounded finite-dimensional probes admit finite
+stage lifts with prescribed faces. Equality and prescribed
+nullhomotopies can be witnessed after a later transition; transition
+maps need not be monic or split. A later-stage signed coherent
+triangle keeps its nonzero homotopy, and the higher based relative
+classes are identified with normalized homology with compatible
+group structure and finite-dimensional replacement. Rational tests
+distinguish a nonzero degree-two class killed by a transition from
+two continuing classes of opposite signs. These are coherent
+parameters over strict filtered systems, not a general theorem
+for homotopy-coherent indexing or geometric realization.
