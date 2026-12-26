@@ -7114,3 +7114,16 @@ finite-order induction. A rational quadratic detects the mixed term, and
 a nonzero shear has the resulting first-jet characterization. This is
 an ordinary, framed and conditional uniqueness theorem, not an existence
 theorem, an upstream replay or a derived comparison.
+
+### Nonlinear square-chart principal-parts benchmark
+
+The square chart ℚ[x] → ℚ[u,u⁻¹], x ↦ u², is formally étale. In its
+actual second-order pair-jet ring, the right image of u has the
+coefficient reads 2, +1/4, −1/64 after specializing the left u to 2.
+The signs of the increment and its reverse are checked. A linearized
+endpoint passes the first-order comparison but its square has a
+spurious +1/16 in degree two. On the actual three-point ring, the two
+short-edge coordinates give t/4 − st/32 at the moving midpoint versus
+t/4 at a frozen midpoint. This is a benchmark on this repository's
+Lean pin for a potential comparison with the upstream scalar operator,
+not an upstream build or a comparison of derived crystal categories.

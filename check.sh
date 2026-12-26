@@ -533,6 +533,10 @@ import GLCEtaleLeadingFaces
 import GLCEtaleMatrixLeading
 import GLCEtaleMatrixUniqueness
 import GLCEtaleMatrixUniquenessTest
+import GLCJetSquareChart
+import GLCJetSquareRead
+import GLCJetSquareTest
+import GLCJetSquareMiddle
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40207,6 +40211,77 @@ example :=
   GLCJet.EtalePolynomialFaces.quadratic_leading_control ℚ PUnit (MvPolynomial PUnit ℚ) PUnit.unit
 example := @GLCJet.EtalePolynomialFaces.Test.actual_shear_first_jet_characterizes
 example := @GLCJet.EtalePolynomialFaces.actual_etale_cocycle_first_jet_unique
+#print axioms GLCJet.SquareChart.P
+#print axioms GLCJet.SquareChart.B
+#print axioms GLCJet.SquareChart.u
+#print axioms GLCJet.SquareChart.x
+#print axioms GLCJet.SquareChart.chart
+#print axioms GLCJet.SquareChart.u_unit
+#print axioms GLCJet.SquareChart.chart_x
+#print axioms GLCJet.SquareChart.hom_ext
+#print axioms GLCJet.SquareChart.root_unique
+#print axioms GLCJet.SquareChart.two_unit
+#print axioms GLCJet.SquareChart.tower
+#print axioms GLCJet.SquareChart.formallyEtale
+#print axioms GLCJet.SquareChart.I
+#print axioms GLCJet.SquareChart.J
+#print axioms GLCJet.SquareChart.π
+#print axioms GLCJet.SquareChart.left
+#print axioms GLCJet.SquareChart.right
+#print axioms GLCJet.SquareChart.dx
+#print axioms GLCJet.SquareChart.orientation
+#print axioms GLCJet.SquareChart.cube_diff
+#print axioms GLCJet.SquareChart.w
+#print axioms GLCJet.SquareChart.jacobian
+#print axioms GLCJet.SquareChart.expand
+#print axioms GLCJet.SquareChart.jacobian_map
+#print axioms GLCJet.SquareChart.endpoint
+#print axioms GLCJet.SquareChart.Trunc
+#print axioms GLCJet.SquareChart.read
+#print axioms GLCJet.SquareChart.read_left
+#print axioms GLCJet.SquareChart.read_dx
+#print axioms GLCJet.SquareChart.coordinate
+#print axioms GLCJet.SquareChart.op
+#print axioms GLCJet.SquareChart.coordinate_monomial
+#print axioms GLCJet.SquareChart.coordinate_value
+#print axioms GLCJet.SquareChart.atTwo
+#print axioms GLCJet.SquareChart.atTwo_u
+#print axioms GLCJet.SquareChart.atTwo_w
+#print axioms GLCJet.SquareChart.sample
+#print axioms GLCJet.SquareChart.endpoint_at_two
+#print axioms GLCJet.SquareChart.read_monomial
+#print axioms GLCJet.SquareChart.x_orientation
+#print axioms GLCJet.SquareChart.linearized
+#print axioms GLCJet.SquareChart.linearized_read
+#print axioms GLCJet.SquareChart.linearization_fails
+#print axioms GLCJet.SquareChart.wrong_square
+#print axioms GLCJet.SquareChart.Middle.center
+#print axioms GLCJet.SquareChart.Middle.c
+#print axioms GLCJet.SquareChart.Middle.shift
+#print axioms GLCJet.SquareChart.Middle.residue_shift
+#print axioms GLCJet.SquareChart.Middle.raw
+#print axioms GLCJet.SquareChart.Middle.raw_tmul
+#print axioms GLCJet.SquareChart.Middle.raw_center
+#print axioms GLCJet.SquareChart.Middle.test
+#print axioms GLCJet.SquareChart.Middle.test_raw
+#print axioms GLCJet.SquareChart.Middle.test_mixed
+#print axioms GLCJet.SquareChart.Middle.p
+#print axioms GLCJet.SquareChart.Middle.initial
+#print axioms GLCJet.SquareChart.Middle.coordinate_inputs
+#print axioms GLCJet.SquareChart.Middle.value
+#print axioms GLCJet.SquareChart.Middle.step
+#print axioms GLCJet.SquareChart.Middle.actual
+#print axioms GLCJet.SquareChart.Middle.frozen
+#print axioms GLCJet.SquareChart.Middle.recentered
+#print axioms GLCJet.SquareChart.Middle.step_read
+#print axioms GLCJet.SquareChart.Middle.moving
+#print axioms GLCJet.SquareChart.Middle.stationary
+#print axioms GLCJet.SquareChart.Middle.mixed_contrast
+example := GLCJet.SquareChart.endpoint_at_two
+example := GLCJet.SquareChart.x_orientation
+example := GLCJet.SquareChart.linearization_fails
+example := GLCJet.SquareChart.wrong_square
+example := GLCJet.SquareChart.Middle.mixed_contrast
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40340,6 +40415,72 @@ expected = {
     "GLCJet.EtalePolynomialFaces.Test.shearJet",
     "GLCJet.EtalePolynomialFaces.Test.shearJet_at_zero",
     "GLCJet.EtalePolynomialFaces.Test.actual_shear_first_jet_characterizes",
+    "GLCJet.SquareChart.P",
+    "GLCJet.SquareChart.B",
+    "GLCJet.SquareChart.u",
+    "GLCJet.SquareChart.x",
+    "GLCJet.SquareChart.chart",
+    "GLCJet.SquareChart.u_unit",
+    "GLCJet.SquareChart.chart_x",
+    "GLCJet.SquareChart.hom_ext",
+    "GLCJet.SquareChart.root_unique",
+    "GLCJet.SquareChart.two_unit",
+    "GLCJet.SquareChart.tower",
+    "GLCJet.SquareChart.formallyEtale",
+    "GLCJet.SquareChart.I",
+    "GLCJet.SquareChart.J",
+    "GLCJet.SquareChart.π",
+    "GLCJet.SquareChart.left",
+    "GLCJet.SquareChart.right",
+    "GLCJet.SquareChart.dx",
+    "GLCJet.SquareChart.orientation",
+    "GLCJet.SquareChart.cube_diff",
+    "GLCJet.SquareChart.w",
+    "GLCJet.SquareChart.jacobian",
+    "GLCJet.SquareChart.expand",
+    "GLCJet.SquareChart.jacobian_map",
+    "GLCJet.SquareChart.endpoint",
+    "GLCJet.SquareChart.Trunc",
+    "GLCJet.SquareChart.read",
+    "GLCJet.SquareChart.read_left",
+    "GLCJet.SquareChart.read_dx",
+    "GLCJet.SquareChart.coordinate",
+    "GLCJet.SquareChart.op",
+    "GLCJet.SquareChart.coordinate_monomial",
+    "GLCJet.SquareChart.coordinate_value",
+    "GLCJet.SquareChart.atTwo",
+    "GLCJet.SquareChart.atTwo_u",
+    "GLCJet.SquareChart.atTwo_w",
+    "GLCJet.SquareChart.sample",
+    "GLCJet.SquareChart.endpoint_at_two",
+    "GLCJet.SquareChart.read_monomial",
+    "GLCJet.SquareChart.x_orientation",
+    "GLCJet.SquareChart.linearized",
+    "GLCJet.SquareChart.linearized_read",
+    "GLCJet.SquareChart.linearization_fails",
+    "GLCJet.SquareChart.wrong_square",
+    "GLCJet.SquareChart.Middle.center",
+    "GLCJet.SquareChart.Middle.c",
+    "GLCJet.SquareChart.Middle.shift",
+    "GLCJet.SquareChart.Middle.residue_shift",
+    "GLCJet.SquareChart.Middle.raw",
+    "GLCJet.SquareChart.Middle.raw_tmul",
+    "GLCJet.SquareChart.Middle.raw_center",
+    "GLCJet.SquareChart.Middle.test",
+    "GLCJet.SquareChart.Middle.test_raw",
+    "GLCJet.SquareChart.Middle.test_mixed",
+    "GLCJet.SquareChart.Middle.p",
+    "GLCJet.SquareChart.Middle.initial",
+    "GLCJet.SquareChart.Middle.coordinate_inputs",
+    "GLCJet.SquareChart.Middle.value",
+    "GLCJet.SquareChart.Middle.step",
+    "GLCJet.SquareChart.Middle.actual",
+    "GLCJet.SquareChart.Middle.frozen",
+    "GLCJet.SquareChart.Middle.recentered",
+    "GLCJet.SquareChart.Middle.step_read",
+    "GLCJet.SquareChart.Middle.moving",
+    "GLCJet.SquareChart.Middle.stationary",
+    "GLCJet.SquareChart.Middle.mixed_contrast",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",
