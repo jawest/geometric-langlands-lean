@@ -971,6 +971,7 @@ import GLCJetResolution
 import GLCJetIncidence
 import GLCJetIncidenceFlat
 import GLCJetIncidenceTest
+import GLCJetSkyTest
 import GLCUnitCut
 import GLCUnitCutNoeth
 import GLCProofDependencyAudit
@@ -45990,6 +45991,190 @@ end
 #print axioms GLCJet.Incidence.firstChart
 #print axioms GLCJet.Incidence.chart_upper
 #print axioms GLCJet.Incidence.no_chart_diagonal
+#print axioms GLCJet.Infiber.reduce_scalar
+#print axioms GLCJet.Infiber.reduce_kernel
+#print axioms GLCJet.Infiber.residue
+#print axioms GLCJet.Infiber.residue_mk
+#print axioms GLCJet.Infiber.chartRing
+#print axioms GLCJet.Infiber.chartRing_C
+#print axioms GLCJet.Infiber.chartRing_X
+#print axioms GLCJet.Infiber.factors
+#print axioms GLCJet.Infiber.diag_coordinates
+#print axioms GLCJet.Infiber.forced
+#print axioms GLCJet.Infiber.reduce_point
+#print axioms GLCJet.Infiber.scalar
+#print axioms GLCJet.Infiber.chart_square
+#print axioms GLCJet.Infiber.chart_pushout
+#print axioms GLCJet.Infiber.testMap
+#print axioms GLCJet.Infiber.closed
+#print axioms GLCJet.Infiber.through_vertex
+#print axioms GLCJet.Infiber.base
+#print axioms GLCJet.Infiber.chart_pullback
+#print axioms GLCJet.Infiber.lifted
+#print axioms GLCJet.Infiber.overlap_base
+#print axioms GLCJet.Infiber.glued_pullback
+#print axioms GLCJet.Infiber.lineIso
+#print axioms GLCJet.Infiber.axis_lifted
+#print axioms GLCJet.Infiber.line_fst
+#print axioms GLCJet.Infiber.line_snd
+#print axioms GLCJet.Infiber.line_fiber
+#print axioms GLCJet.Infiber.factor_closed
+#print axioms GLCJet.Infiber.no_flat_lift
+#print axioms GLCJet.Infiber.no_section
+#print axioms GLCJet.Infiber.upperPoint
+#print axioms GLCJet.Infiber.upper_reads
+#print axioms GLCJet.Infiber.upperMap
+#print axioms GLCJet.Infiber.upperLift
+#print axioms GLCJet.Infiber.upper_lift
+#print axioms GLCJet.Infiber.sectionMap
+#print axioms GLCJet.Infiber.upper_section
+#print axioms GLCJet.Infiber.projIso
+#print axioms GLCJet.Infiber.proj_lifted
+#print axioms GLCJet.Infiber.reciprocal_overlap
+#print axioms GLCJet.Infiber.proj_fst
+#print axioms GLCJet.Infiber.proj_snd
+#print axioms GLCJet.Infiber.diagonal_fiber
+#print axioms GLCJet.Upper.relationIdeal
+#print axioms GLCJet.Upper.patchRing
+#print axioms GLCJet.Upper.q
+#print axioms GLCJet.Upper.coeff
+#print axioms GLCJet.Upper.axisX
+#print axioms GLCJet.Upper.eta
+#print axioms GLCJet.Upper.mixed
+#print axioms GLCJet.Upper.descend
+#print axioms GLCJet.Upper.descend_coeff
+#print axioms GLCJet.Upper.descend_X
+#print axioms GLCJet.Upper.patch_ext
+#print axioms GLCJet.Upper.planeMap
+#print axioms GLCJet.Upper.plane_x
+#print axioms GLCJet.Upper.plane_t
+#print axioms GLCJet.Upper.plane_c
+#print axioms GLCJet.Upper.plane_ext
+#print axioms GLCJet.Upper.upper_coords
+#print axioms GLCJet.Upper.north_eq
+#print axioms GLCJet.Upper.north_forced
+#print axioms GLCJet.Upper.atZero
+#print axioms GLCJet.Upper.origin
+#print axioms GLCJet.Upper.red
+#print axioms GLCJet.Upper.atZero_coeff
+#print axioms GLCJet.Upper.atZero_X
+#print axioms GLCJet.Upper.red_coeff
+#print axioms GLCJet.Upper.red_X
+#print axioms GLCJet.Upper.eta_ne
+#print axioms GLCJet.Upper.eta_sq
+#print axioms GLCJet.Upper.red_eta
+#print axioms GLCJet.Upper.red_kernel
+#print axioms GLCJet.Upper.nilpotent_iff
+#print axioms GLCJet.Upper.action
+#print axioms GLCJet.Upper.kills_iff
+#print axioms GLCJet.Upper.annihilator
+#print axioms GLCJet.Upper.point_maximal
+#print axioms GLCJet.Upper.red_surj
+#print axioms GLCJet.Upper.origin_X
+#print axioms GLCJet.Upper.support_iff
+#print axioms GLCJet.Upper.not_at_one
+#print axioms GLCJet.Upper.sign
+#print axioms GLCJet.Upper.red_plane
+#print axioms GLCJet.Upper.section_plane
+#print axioms GLCJet.Upper.north_pushout
+#print axioms GLCJet.Upper.south_eq
+#print axioms GLCJet.Upper.south_forced
+#print axioms GLCJet.Upper.south_pushout
+#print axioms GLCJet.Upper.thin
+#print axioms GLCJet.Upper.thickIn
+#print axioms GLCJet.Upper.thickBase
+#print axioms GLCJet.Upper.north_pull
+#print axioms GLCJet.Upper.south_pull
+#print axioms GLCJet.Upper.two_opens
+#print axioms GLCJet.Upper.nx
+#print axioms GLCJet.Upper.sy
+#print axioms GLCJet.Upper.nx_open
+#print axioms GLCJet.Upper.sy_open
+#print axioms GLCJet.Upper.red_in
+#print axioms GLCJet.Upper.red_base
+#print axioms GLCJet.Upper.patch_agree
+#print axioms GLCJet.Upper.intersection
+#print axioms GLCJet.Upper.upper_fiber
+#print axioms GLCJet.Upper.actual_section
+#print axioms GLCJet.Sky.clear
+#print axioms GLCJet.Sky.mark
+#print axioms GLCJet.Sky.detect
+#print axioms GLCJet.Sky.off
+#print axioms GLCJet.Sky.at_mark
+#print axioms GLCJet.Sky.readLocal
+#print axioms GLCJet.Sky.readLocal_on
+#print axioms GLCJet.Sky.vertex
+#print axioms GLCJet.Sky.probe
+#print axioms GLCJet.Sky.probe_detect
+#print axioms GLCJet.Sky.away
+#print axioms GLCJet.Sky.baseScalars
+#print axioms GLCJet.Sky.probe_base
+#print axioms GLCJet.Sky.ambient
+#print axioms GLCJet.Sky.atoms
+#print axioms GLCJet.Sky.readAt
+#print axioms GLCJet.Sky.scalarAt
+#print axioms GLCJet.Sky.nil_ext
+#print axioms GLCJet.Sky.missing
+#print axioms GLCJet.Sky.value
+#print axioms GLCJet.Sky.val_zero
+#print axioms GLCJet.Sky.val_mul
+#print axioms GLCJet.Sky.square_zero
+#print axioms GLCJet.Sky.write
+#print axioms GLCJet.Sky.val_write
+#print axioms GLCJet.Sky.identify
+#print axioms GLCJet.Sky.affine
+#print axioms GLCJet.Sky.restrictNil
+#print axioms GLCJet.Sky.raw
+#print axioms GLCJet.Sky.sky
+#print axioms GLCJet.Sky.chartIso
+#print axioms GLCJet.Sky.onOpen
+#print axioms GLCJet.Sky.read_res
+#print axioms GLCJet.Sky.comparison
+#print axioms GLCJet.Sky.sheaf
+#print axioms GLCJet.Sky.action
+#print axioms GLCJet.Sky.linear_res
+#print axioms GLCJet.Sky.nilModule
+#print axioms GLCJet.Sky.coord
+#print axioms GLCJet.Sky.skyAction
+#print axioms GLCJet.Sky.coord_smul
+#print axioms GLCJet.Sky.coord_res
+#print axioms GLCJet.Sky.sky_res
+#print axioms GLCJet.Sky.skyModule
+#print axioms GLCJet.Sky.linearIso
+#print axioms GLCJet.Sky.coordinate_action
+#print axioms GLCJet.Sky.keep
+#print axioms GLCJet.Sky.red_keep
+#print axioms GLCJet.Sky.origin_keep
+#print axioms GLCJet.Sky.dropX
+#print axioms GLCJet.Sky.flat_part
+#print axioms GLCJet.Sky.along
+#print axioms GLCJet.Sky.forgetJet
+#print axioms GLCJet.Sky.forget_north
+#print axioms GLCJet.Sky.forget_south
+#print axioms GLCJet.Sky.reduced
+#print axioms GLCJet.Sky.reduced_north
+#print axioms GLCJet.Sky.reduced_south
+#print axioms GLCJet.Sky.retraction
+#print axioms GLCJet.Sky.marked
+#print axioms GLCJet.Sky.affine_vertex
+#print axioms GLCJet.Sky.vertex_proj
+#print axioms GLCJet.Sky.north_mem
+#print axioms GLCJet.Sky.south_miss
+#print axioms GLCJet.Sky.marked_lifts
+#print axioms GLCJet.Sky.line_reduced
+#print axioms GLCJet.Sky.same_prime
+#print axioms GLCJet.Sky.onto
+#print axioms GLCJet.Sky.reduction_kernel
+#print axioms GLCJet.Sky.nilOnLine
+#print axioms GLCJet.Sky.skyscraper
+#print axioms GLCJet.Sky.onThickening
+#print axioms GLCJet.Sky.chart_value
+#print axioms GLCJet.Sky.northValue
+#print axioms GLCJet.Sky.south_zero
+#print axioms GLCJet.Sky.laurent_zero
+#print axioms GLCJet.Sky.glue_zero
+#print axioms GLCJet.Sky.signs
+#print axioms GLCJet.Sky.contrast
 noncomputable section
 namespace GLCJet.LineSlTwo.Gr.Moment.Incidence
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -46058,6 +46243,77 @@ example : ¬ hasLine (diagonal (ε : ℚ[ε])) :=
 example : splitIncident (upper (ε : ℚ[ε])) := line_split (upper_line _)
 end
 end GLCJetIncidenceSmoke
+
+namespace GLCJetSkySmoke
+namespace GLCJetInfiberSmoke
+noncomputable section
+open GLCJet.Infiber
+example := @forced
+example := chartRing_C ℚ
+example := chartRing_X ℚ
+example := chart_pushout ℚ false
+example := chart_pushout ℚ true
+example := GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.reciprocal_X ℚ
+example := reciprocal_overlap ℚ
+example := glued_pullback ℚ
+example := line_fiber ℚ
+example := diagonal_fiber ℚ
+example := @factor_closed
+example := @no_flat_lift
+example := no_section ℚ
+example := upper_reads ℚ
+example := upper_section ℚ
+end
+end GLCJetInfiberSmoke
+namespace GLCJetUpperSmoke
+noncomputable section
+open GLCJet.Upper
+example := north_pushout ℚ
+example := south_pushout ℚ
+example := red_kernel ℚ
+example := red_surj ℚ
+example := nilpotent_iff ℚ
+example := annihilator ℚ
+example := point_maximal ℚ
+example := origin_X ℚ
+example := @support_iff
+example := eta_ne ℚ
+example := GLCJet.Upper.sign ℚ
+example := @GLCJet.Upper.not_at_one
+example := GLCJet.Infiber.chartRing ℚ
+example := GLCJet.LineSlTwo.Gr.Moment.Puncture.Full.reciprocal_X ℚ
+example := GLCJet.Upper.intersection ℚ
+example := upper_fiber ℚ
+example := actual_section ℚ
+example := GLCJet.Infiber.diagonal_fiber ℚ
+example := GLCJet.Infiber.no_section ℚ
+end
+end GLCJetUpperSmoke
+noncomputable section
+open GLCJet.Sky
+example := probe_base ℚ
+example := @nil_ext
+example := square_zero ℚ
+example := affine ℚ
+example := comparison ℚ (forgetJet ℚ)
+example := coordinate_action ℚ (forgetJet ℚ)
+example := retraction ℚ
+example := affine_vertex ℚ
+example := marked_lifts ℚ
+example := reduction_kernel ℚ
+example := skyscraper ℚ
+example := onThickening ℚ
+example := chart_value ℚ (Polynomial.X + Polynomial.C (-2))
+example := northValue ℚ
+example := south_zero ℚ
+example := laurent_zero ℚ
+example := glue_zero ℚ
+example := signs ℚ
+example := contrast ℚ
+example := GLCJet.Upper.actual_section ℚ
+example := GLCJet.Infiber.no_section ℚ
+end
+end GLCJetSkySmoke
 end
 #print axioms UnitCut.extract
 #print axioms UnitCut.point
@@ -48746,6 +49002,190 @@ expected = {
     "GLCJet.Incidence.firstChart",
     "GLCJet.Incidence.chart_upper",
     "GLCJet.Incidence.no_chart_diagonal",
+    "GLCJet.Infiber.reduce_scalar",
+    "GLCJet.Infiber.reduce_kernel",
+    "GLCJet.Infiber.residue",
+    "GLCJet.Infiber.residue_mk",
+    "GLCJet.Infiber.chartRing",
+    "GLCJet.Infiber.chartRing_C",
+    "GLCJet.Infiber.chartRing_X",
+    "GLCJet.Infiber.factors",
+    "GLCJet.Infiber.diag_coordinates",
+    "GLCJet.Infiber.forced",
+    "GLCJet.Infiber.reduce_point",
+    "GLCJet.Infiber.scalar",
+    "GLCJet.Infiber.chart_square",
+    "GLCJet.Infiber.chart_pushout",
+    "GLCJet.Infiber.testMap",
+    "GLCJet.Infiber.closed",
+    "GLCJet.Infiber.through_vertex",
+    "GLCJet.Infiber.base",
+    "GLCJet.Infiber.chart_pullback",
+    "GLCJet.Infiber.lifted",
+    "GLCJet.Infiber.overlap_base",
+    "GLCJet.Infiber.glued_pullback",
+    "GLCJet.Infiber.lineIso",
+    "GLCJet.Infiber.axis_lifted",
+    "GLCJet.Infiber.line_fst",
+    "GLCJet.Infiber.line_snd",
+    "GLCJet.Infiber.line_fiber",
+    "GLCJet.Infiber.factor_closed",
+    "GLCJet.Infiber.no_flat_lift",
+    "GLCJet.Infiber.no_section",
+    "GLCJet.Infiber.upperPoint",
+    "GLCJet.Infiber.upper_reads",
+    "GLCJet.Infiber.upperMap",
+    "GLCJet.Infiber.upperLift",
+    "GLCJet.Infiber.upper_lift",
+    "GLCJet.Infiber.sectionMap",
+    "GLCJet.Infiber.upper_section",
+    "GLCJet.Infiber.projIso",
+    "GLCJet.Infiber.proj_lifted",
+    "GLCJet.Infiber.reciprocal_overlap",
+    "GLCJet.Infiber.proj_fst",
+    "GLCJet.Infiber.proj_snd",
+    "GLCJet.Infiber.diagonal_fiber",
+    "GLCJet.Upper.relationIdeal",
+    "GLCJet.Upper.patchRing",
+    "GLCJet.Upper.q",
+    "GLCJet.Upper.coeff",
+    "GLCJet.Upper.axisX",
+    "GLCJet.Upper.eta",
+    "GLCJet.Upper.mixed",
+    "GLCJet.Upper.descend",
+    "GLCJet.Upper.descend_coeff",
+    "GLCJet.Upper.descend_X",
+    "GLCJet.Upper.patch_ext",
+    "GLCJet.Upper.planeMap",
+    "GLCJet.Upper.plane_x",
+    "GLCJet.Upper.plane_t",
+    "GLCJet.Upper.plane_c",
+    "GLCJet.Upper.plane_ext",
+    "GLCJet.Upper.upper_coords",
+    "GLCJet.Upper.north_eq",
+    "GLCJet.Upper.north_forced",
+    "GLCJet.Upper.atZero",
+    "GLCJet.Upper.origin",
+    "GLCJet.Upper.red",
+    "GLCJet.Upper.atZero_coeff",
+    "GLCJet.Upper.atZero_X",
+    "GLCJet.Upper.red_coeff",
+    "GLCJet.Upper.red_X",
+    "GLCJet.Upper.eta_ne",
+    "GLCJet.Upper.eta_sq",
+    "GLCJet.Upper.red_eta",
+    "GLCJet.Upper.red_kernel",
+    "GLCJet.Upper.nilpotent_iff",
+    "GLCJet.Upper.action",
+    "GLCJet.Upper.kills_iff",
+    "GLCJet.Upper.annihilator",
+    "GLCJet.Upper.point_maximal",
+    "GLCJet.Upper.red_surj",
+    "GLCJet.Upper.origin_X",
+    "GLCJet.Upper.support_iff",
+    "GLCJet.Upper.not_at_one",
+    "GLCJet.Upper.sign",
+    "GLCJet.Upper.red_plane",
+    "GLCJet.Upper.section_plane",
+    "GLCJet.Upper.north_pushout",
+    "GLCJet.Upper.south_eq",
+    "GLCJet.Upper.south_forced",
+    "GLCJet.Upper.south_pushout",
+    "GLCJet.Upper.thin",
+    "GLCJet.Upper.thickIn",
+    "GLCJet.Upper.thickBase",
+    "GLCJet.Upper.north_pull",
+    "GLCJet.Upper.south_pull",
+    "GLCJet.Upper.two_opens",
+    "GLCJet.Upper.nx",
+    "GLCJet.Upper.sy",
+    "GLCJet.Upper.nx_open",
+    "GLCJet.Upper.sy_open",
+    "GLCJet.Upper.red_in",
+    "GLCJet.Upper.red_base",
+    "GLCJet.Upper.patch_agree",
+    "GLCJet.Upper.intersection",
+    "GLCJet.Upper.upper_fiber",
+    "GLCJet.Upper.actual_section",
+    "GLCJet.Sky.clear",
+    "GLCJet.Sky.mark",
+    "GLCJet.Sky.detect",
+    "GLCJet.Sky.off",
+    "GLCJet.Sky.at_mark",
+    "GLCJet.Sky.readLocal",
+    "GLCJet.Sky.readLocal_on",
+    "GLCJet.Sky.vertex",
+    "GLCJet.Sky.probe",
+    "GLCJet.Sky.probe_detect",
+    "GLCJet.Sky.away",
+    "GLCJet.Sky.baseScalars",
+    "GLCJet.Sky.probe_base",
+    "GLCJet.Sky.ambient",
+    "GLCJet.Sky.atoms",
+    "GLCJet.Sky.readAt",
+    "GLCJet.Sky.scalarAt",
+    "GLCJet.Sky.nil_ext",
+    "GLCJet.Sky.missing",
+    "GLCJet.Sky.value",
+    "GLCJet.Sky.val_zero",
+    "GLCJet.Sky.val_mul",
+    "GLCJet.Sky.square_zero",
+    "GLCJet.Sky.write",
+    "GLCJet.Sky.val_write",
+    "GLCJet.Sky.identify",
+    "GLCJet.Sky.affine",
+    "GLCJet.Sky.restrictNil",
+    "GLCJet.Sky.raw",
+    "GLCJet.Sky.sky",
+    "GLCJet.Sky.chartIso",
+    "GLCJet.Sky.onOpen",
+    "GLCJet.Sky.read_res",
+    "GLCJet.Sky.comparison",
+    "GLCJet.Sky.sheaf",
+    "GLCJet.Sky.action",
+    "GLCJet.Sky.linear_res",
+    "GLCJet.Sky.nilModule",
+    "GLCJet.Sky.coord",
+    "GLCJet.Sky.skyAction",
+    "GLCJet.Sky.coord_smul",
+    "GLCJet.Sky.coord_res",
+    "GLCJet.Sky.sky_res",
+    "GLCJet.Sky.skyModule",
+    "GLCJet.Sky.linearIso",
+    "GLCJet.Sky.coordinate_action",
+    "GLCJet.Sky.keep",
+    "GLCJet.Sky.red_keep",
+    "GLCJet.Sky.origin_keep",
+    "GLCJet.Sky.dropX",
+    "GLCJet.Sky.flat_part",
+    "GLCJet.Sky.along",
+    "GLCJet.Sky.forgetJet",
+    "GLCJet.Sky.forget_north",
+    "GLCJet.Sky.forget_south",
+    "GLCJet.Sky.reduced",
+    "GLCJet.Sky.reduced_north",
+    "GLCJet.Sky.reduced_south",
+    "GLCJet.Sky.retraction",
+    "GLCJet.Sky.marked",
+    "GLCJet.Sky.affine_vertex",
+    "GLCJet.Sky.vertex_proj",
+    "GLCJet.Sky.north_mem",
+    "GLCJet.Sky.south_miss",
+    "GLCJet.Sky.marked_lifts",
+    "GLCJet.Sky.line_reduced",
+    "GLCJet.Sky.same_prime",
+    "GLCJet.Sky.onto",
+    "GLCJet.Sky.reduction_kernel",
+    "GLCJet.Sky.nilOnLine",
+    "GLCJet.Sky.skyscraper",
+    "GLCJet.Sky.onThickening",
+    "GLCJet.Sky.chart_value",
+    "GLCJet.Sky.northValue",
+    "GLCJet.Sky.south_zero",
+    "GLCJet.Sky.laurent_zero",
+    "GLCJet.Sky.glue_zero",
+    "GLCJet.Sky.signs",
+    "GLCJet.Sky.contrast",
     "GLCAmitsurWindow.term",
     "GLCAmitsurWindow.on",
     "GLCAmitsurWindow.off",
