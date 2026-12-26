@@ -7127,3 +7127,21 @@ short-edge coordinates give t/4 − st/32 at the moving midpoint versus
 t/4 at a frozen midpoint. This is a benchmark on this repository's
 Lean pin for a potential comparison with the upstream scalar operator,
 not an upstream build or a comparison of derived crystal categories.
+
+### Normalized Amitsur word contraction over a unital linear functional
+
+The affine mapping model uses a unit-preserving linear functional, not
+an algebra retraction. The Gaussian cover is faithfully flat and has no
+algebra retraction. A signed ternary correction identifies extendibility
+with the strict image, with arbitrary internal differentials. In the
+normalized semilinear word model the contraction formula
+`DK + KD = id − residual` holds in all lengths and agrees
+with the previously checked three-column differential under its pair
+sign convention. Tests include a necessary nonzero vertical correction
+and a fourth-column Gaussian discrepancy for a wrong sign or omitted
+term. This is a contraction of the specified word model. It gives a natural chain homotopy equivalence
+between the strict Hom complex and the normalized semilinear product
+total. A bounded-source cutoff and an infinite-support test distinguish
+the product total from a finite-column calculation. None of this is an
+identification with localized mapping spaces or a proof of general
+homotopy-coherent descent.

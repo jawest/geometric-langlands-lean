@@ -537,6 +537,24 @@ import GLCJetSquareChart
 import GLCJetSquareRead
 import GLCJetSquareTest
 import GLCJetSquareMiddle
+import GLCAmitsurBarLinear
+import GLCAmitsurBarLinearRead
+import GLCAmitsurBarLinearImage
+import GLCAmitsurGaussian
+import GLCAmitsurGaussianTest
+import GLCAmitsurGaussianDisk
+import GLCAmitsurGaussianDiskTest
+import GLCAmitsurBarLinearPrism
+import GLCAmitsurBarLinearRange
+import GLCAmitsurBarLinearRangeTest
+import GLCAmitsurWord
+import GLCAmitsurWordPrism
+import GLCAmitsurWordMap
+import GLCAmitsurWordTest
+import GLCAmitsurWordComplex
+import GLCAmitsurWordEquiv
+import GLCAmitsurWordNatural
+import GLCAmitsurWordEquivTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40282,6 +40300,393 @@ example := GLCJet.SquareChart.x_orientation
 example := GLCJet.SquareChart.linearization_fails
 example := GLCJet.SquareChart.wrong_square
 example := GLCJet.SquareChart.Middle.mixed_contrast
+#print axioms GLCAmitsurGaussian.poly
+#print axioms GLCAmitsurGaussian.B
+#print axioms GLCAmitsurGaussian.J
+#print axioms GLCAmitsurGaussian.monic
+#print axioms GLCAmitsurGaussian.degree_two
+#print axioms GLCAmitsurGaussian.square
+#print axioms GLCAmitsurGaussian.no_section
+#print axioms GLCAmitsurGaussian.cover_nontrivial
+#print axioms GLCAmitsurGaussian.cover_flat
+#print axioms GLCAmitsurGaussian.coeff
+#print axioms GLCAmitsurGaussian.coeff_one
+#print axioms GLCAmitsurGaussian.coeff_J
+#print axioms GLCAmitsurGaussian.not_multiplicative
+#print axioms GLCAmitsurBarLinear.tail_formula
+#print axioms GLCAmitsurBarLinear.shift_formula
+#print axioms GLCAmitsurBarLinear.erase
+#print axioms GLCAmitsurBarLinear.erase_shift
+#print axioms GLCAmitsurBarLinear.lowerLin
+#print axioms GLCAmitsurBarLinear.lower_natural
+#print axioms GLCAmitsurBarLinear.lower_section
+#print axioms GLCAmitsurBarLinear.primitive₁
+#print axioms GLCAmitsurBarLinear.primitive₂
+#print axioms GLCAmitsurBarLinear.primitive₁_spec
+#print axioms GLCAmitsurBarLinear.primitive₂_spec
+#print axioms GLCAmitsurBarLinear.evalLin
+#print axioms GLCAmitsurBarLinear.leaveLin
+#print axioms GLCAmitsurBarLinear.restrictVertex
+#print axioms GLCAmitsurBarLinear.restrict_boundary
+#print axioms GLCAmitsurBarLinear.readLin
+#print axioms GLCAmitsurBarLinear.read_strict
+#print axioms GLCAmitsurBarLinear.left_inverse
+#print axioms GLCAmitsurBarLinear.send_iff
+#print axioms GLCAmitsurBarLinear.primitive
+#print axioms GLCAmitsurBarLinear.reduce_to
+#print axioms GLCAmitsurBarLinear.image_linear
+#print axioms GLCAmitsurBarLinear.fixed_point
+#print axioms GLCAmitsurBarLinear.image_field
+#print axioms GLCAmitsurGaussianTest.G
+#print axioms GLCAmitsurGaussianTest.R
+#print axioms GLCAmitsurGaussianTest.live
+#print axioms GLCAmitsurGaussianTest.flat_d
+#print axioms GLCAmitsurGaussianTest.family
+#print axioms GLCAmitsurGaussianTest.read_pair
+#print axioms GLCAmitsurGaussianTest.scalar
+#print axioms GLCAmitsurGaussianTest.value
+#print axioms GLCAmitsurGaussianTest.read_defect
+#print axioms GLCAmitsurGaussianTest.nonzero_pair
+#print axioms GLCAmitsurGaussianTest.extension
+#print axioms GLCAmitsurGaussianTest.recovered_identity
+#print axioms GLCAmitsurGaussianTest.positive
+#print axioms GLCAmitsurGaussianTest.signed_defect
+#print axioms GLCAmitsurGaussianTest.blocked
+#print axioms GLCAmitsurGaussianTest.contrast
+#print axioms GLCAmitsurGaussianDisk.D
+#print axioms GLCAmitsurGaussianDisk.W
+#print axioms GLCAmitsurGaussianDisk.live
+#print axioms GLCAmitsurGaussianDisk.disk_d
+#print axioms GLCAmitsurGaussianDisk.stage_d
+#print axioms GLCAmitsurGaussianDisk.Profile
+#print axioms GLCAmitsurGaussianDisk.pair
+#print axioms GLCAmitsurGaussianDisk.pair_closed
+#print axioms GLCAmitsurGaussianDisk.family
+#print axioms GLCAmitsurGaussianDisk.op_scalar
+#print axioms GLCAmitsurGaussianDisk.scalar
+#print axioms GLCAmitsurGaussianDisk.value
+#print axioms GLCAmitsurGaussianDisk.read_defect
+#print axioms GLCAmitsurGaussianDisk.signed
+#print axioms GLCAmitsurGaussianDisk.necessary
+#print axioms GLCAmitsurGaussianDisk.liftPair
+#print axioms GLCAmitsurGaussianDisk.support
+#print axioms GLCAmitsurGaussianDisk.correction
+#print axioms GLCAmitsurGaussianDisk.lifted
+#print axioms GLCAmitsurGaussianDisk.strict_identity
+#print axioms GLCAmitsurGaussianDisk.criterion
+#print axioms GLCAmitsurGaussianDisk.image
+#print axioms GLCAmitsurGaussianDisk.sample
+#print axioms GLCAmitsurGaussianDisk.test
+#print axioms GLCAmitsurGaussianDisk.positive
+#print axioms GLCAmitsurGaussianDisk.required
+#print axioms GLCAmitsurGaussianDisk.same_low
+#print axioms GLCAmitsurGaussianDisk.wrong
+#print axioms GLCAmitsurBarLinear.discard
+#print axioms GLCAmitsurBarLinear.erase_head
+#print axioms GLCAmitsurBarLinear.head_eval
+#print axioms GLCAmitsurBarLinear.primitive₃
+#print axioms GLCAmitsurBarLinear.prism₁
+#print axioms GLCAmitsurBarLinear.prism₂
+#print axioms GLCAmitsurBarLinear.baseMap
+#print axioms GLCAmitsurBarLinear.objectsLin
+#print axioms GLCAmitsurBarLinear.arrowsLin
+#print axioms GLCAmitsurBarLinear.object_d
+#print axioms GLCAmitsurBarLinear.arrow_d
+#print axioms GLCAmitsurBarLinear.pairsLin
+#print axioms GLCAmitsurBarLinear.homotopyTerm
+#print axioms GLCAmitsurBarLinear.pair_d
+#print axioms GLCAmitsurBarLinear.arrow_eq
+#print axioms GLCAmitsurBarLinear.pair_eq
+#print axioms GLCAmitsurBarLinear.boundary
+#print axioms GLCAmitsurBarLinear.corrected
+#print axioms GLCAmitsurBarLinear.image_iff
+#print axioms GLCAmitsurBarLinear.projector
+#print axioms GLCAmitsurBarLinear.field_iff
+#print axioms GLCAmitsurBarLinearTest.forced
+#print axioms GLCAmitsurBarLinearTest.omit_pair_fails
+#print axioms GLCAmitsurBarLinearTest.realized
+#print axioms GLCAmitsurBarLinearTest.nonsplit
+#print axioms GLCAmitsurBarLinearTest.contrast
+#print axioms GLCAmitsurWord.Word
+#print axioms GLCAmitsurWord.len
+#print axioms GLCAmitsurWord.comp
+#print axioms GLCAmitsurWord.raise
+#print axioms GLCAmitsurWord.Deg
+#print axioms GLCAmitsurWord.raise_deg
+#print axioms GLCAmitsurWord.Row
+#print axioms GLCAmitsurWord.Rows
+#print axioms GLCAmitsurWord.prefixRow
+#print axioms GLCAmitsurWord.merge
+#print axioms GLCAmitsurWord.rest
+#print axioms GLCAmitsurWord.front
+#print axioms GLCAmitsurWord.hor
+#print axioms GLCAmitsurWord.rest_sub
+#print axioms GLCAmitsurWord.rest_merge
+#print axioms GLCAmitsurWord.rest_sq
+#print axioms GLCAmitsurWord.hor_sq
+#print axioms GLCAmitsurWord.Normal
+#print axioms GLCAmitsurWord.normal_prefix
+#print axioms GLCAmitsurWord.normal_id
+#print axioms GLCAmitsurWord.rest_zero
+#print axioms GLCAmitsurWord.rest_id
+#print axioms GLCAmitsurWord.rest_later
+#print axioms GLCAmitsurWord.hor_normal
+#print axioms GLCAmitsurWord.stretch
+#print axioms GLCAmitsurWord.insertAt
+#print axioms GLCAmitsurWord.prism
+#print axioms GLCAmitsurWord.K
+#print axioms GLCAmitsurWord.stretch_rest
+#print axioms GLCAmitsurWord.insert_sub
+#print axioms GLCAmitsurWord.prism_sub
+#print axioms GLCAmitsurWord.insert_rest
+#print axioms GLCAmitsurWord.prism_merge
+#print axioms GLCAmitsurWord.prism_rest
+#print axioms GLCAmitsurWord.prism_front
+#print axioms GLCAmitsurWord.contract
+#print axioms GLCAmitsurWord.vertex
+#print axioms GLCAmitsurWord.prism_normal
+#print axioms GLCAmitsurWord.K_normal
+#print axioms GLCAmitsurWord.axis
+#print axioms GLCAmitsurWord.axis_step
+#print axioms GLCAmitsurWord.axis_post
+#print axioms GLCAmitsurWord.signed
+#print axioms GLCAmitsurWord.total
+#print axioms GLCAmitsurWord.rest_signed
+#print axioms GLCAmitsurWord.total_sq
+#print axioms GLCAmitsurWord.len_raise
+#print axioms GLCAmitsurWord.insert_signed
+#print axioms GLCAmitsurWord.prism_signed
+#print axioms GLCAmitsurWord.K_signed
+#print axioms GLCAmitsurWord.K_total
+#print axioms GLCAmitsurWord.total_contract
+#print axioms GLCAmitsurWord.total_vertex
+#print axioms GLCAmitsurWord.total_normal
+#print axioms GLCAmitsurWord.Maps
+#print axioms GLCAmitsurWord.Legal
+#print axioms GLCAmitsurWord.readRows
+#print axioms GLCAmitsurWord.extendRows
+#print axioms GLCAmitsurWord.legal
+#print axioms GLCAmitsurWord.read_extend
+#print axioms GLCAmitsurWord.extend_read
+#print axioms GLCAmitsurWord.first_face
+#print axioms GLCAmitsurWord.mapK
+#print axioms GLCAmitsurWord.mapD
+#print axioms GLCAmitsurWord.mapD_sq
+#print axioms GLCAmitsurWord.map_contract
+#print axioms GLCAmitsurWord.low
+#print axioms GLCAmitsurWord.low_legal
+#print axioms GLCAmitsurWord.low_D
+#print axioms GLCAmitsurWord.Fits
+#print axioms GLCAmitsurWord.prefix_fits
+#print axioms GLCAmitsurWord.rest_fits
+#print axioms GLCAmitsurWord.total_fits
+#print axioms GLCAmitsurWord.insert_fits
+#print axioms GLCAmitsurWord.prism_fits
+#print axioms GLCAmitsurWord.K_fits
+#print axioms GLCAmitsurWord.Admissible
+#print axioms GLCAmitsurWord.read_ok
+#print axioms GLCAmitsurWord.extend_ok
+#print axioms GLCAmitsurWord.mapD_ok
+#print axioms GLCAmitsurWord.mapK_ok
+#print axioms GLCAmitsurWord.residual
+#print axioms GLCAmitsurWord.homotopy
+#print axioms GLCAmitsurWordTest.spaced
+#print axioms GLCAmitsurWordTest.nextSize
+#print axioms GLCAmitsurWordTest.hit
+#print axioms GLCAmitsurWordTest.input
+#print axioms GLCAmitsurWordTest.normalized
+#print axioms GLCAmitsurWordTest.degree
+#print axioms GLCAmitsurWordTest.valid
+#print axioms GLCAmitsurWordTest.path
+#print axioms GLCAmitsurWordTest.evaluate
+#print axioms GLCAmitsurWordTest.negative
+#print axioms GLCAmitsurWordTest.readBack
+#print axioms GLCAmitsurWordTest.back
+#print axioms GLCAmitsurWordTest.signed_test
+#print axioms GLCAmitsurWordTest.wrong_sign
+#print axioms GLCAmitsurWordTest.opposite
+#print axioms GLCAmitsurWordTest.identity
+#print axioms GLCAmitsurWord.readL
+#print axioms GLCAmitsurWord.extendL
+#print axioms GLCAmitsurWord.rest_smul
+#print axioms GLCAmitsurWord.totalL
+#print axioms GLCAmitsurWord.insert_smul
+#print axioms GLCAmitsurWord.prism_smul
+#print axioms GLCAmitsurWord.KL
+#print axioms GLCAmitsurWord.oddD
+#print axioms GLCAmitsurWord.next_odd
+#print axioms GLCAmitsurWord.strictPart
+#print axioms GLCAmitsurWord.strictStep
+#print axioms GLCAmitsurWord.strictHom
+#print axioms GLCAmitsurWord.productPart
+#print axioms GLCAmitsurWord.productStep
+#print axioms GLCAmitsurWord.productHom
+#print axioms GLCAmitsurWord.down
+#print axioms GLCAmitsurWord.atVertices
+#print axioms GLCAmitsurWord.vertexL
+#print axioms GLCAmitsurWord.baseL
+#print axioms GLCAmitsurWord.base_vertex
+#print axioms GLCAmitsurWord.base_total
+#print axioms GLCAmitsurWord.vertex_total
+#print axioms GLCAmitsurWord.vertex_ok
+#print axioms GLCAmitsurWord.into
+#print axioms GLCAmitsurWord.out
+#print axioms GLCAmitsurWord.inclusion
+#print axioms GLCAmitsurWord.projection
+#print axioms GLCAmitsurWord.retract
+#print axioms GLCAmitsurWord.residual_eq
+#print axioms GLCAmitsurWord.stepBack
+#print axioms GLCAmitsurWord.null_formula
+#print axioms GLCAmitsurWord.equivalence
+#print axioms GLCAmitsurWord.cohomologyIso
+#print axioms GLCAmitsurWord.both
+#print axioms GLCAmitsurWord.both_vert
+#print axioms GLCAmitsurWord.both_support
+#print axioms GLCAmitsurWord.tensorMap
+#print axioms GLCAmitsurWord.tensor_unit
+#print axioms GLCAmitsurWord.tensor_leave
+#print axioms GLCAmitsurWord.moveRow
+#print axioms GLCAmitsurWord.moveRows
+#print axioms GLCAmitsurWord.actL
+#print axioms GLCAmitsurWord.act_legal
+#print axioms GLCAmitsurWord.act_ok
+#print axioms GLCAmitsurWord.read_act
+#print axioms GLCAmitsurWord.act_extend
+#print axioms GLCAmitsurWord.move_rest
+#print axioms GLCAmitsurWord.move_total
+#print axioms GLCAmitsurWord.act_D
+#print axioms GLCAmitsurWord.strict_d
+#print axioms GLCAmitsurWord.product_d
+#print axioms GLCAmitsurWord.strictChange
+#print axioms GLCAmitsurWord.productChange
+#print axioms GLCAmitsurWord.inclusion_natural
+#print axioms GLCAmitsurWord.projection_natural
+#print axioms GLCAmitsurWord.discard_natural
+#print axioms GLCAmitsurWord.move_insert
+#print axioms GLCAmitsurWord.move_prism
+#print axioms GLCAmitsurWord.act_K
+#print axioms GLCAmitsurWord.back_natural
+#print axioms GLCAmitsurWord.cutoff
+#print axioms GLCAmitsurWord.from_strict
+#print axioms GLCAmitsurWord.strict_closed_iff
+#print axioms GLCAmitsurWordEquivTest.allLengths
+#print axioms GLCAmitsurWordEquivTest.valid_all
+#print axioms GLCAmitsurWordEquivTest.unbounded
+#print axioms GLCAmitsurWordEquivTest.staircase
+#print axioms GLCAmitsurWordEquivTest.every_column
+#print axioms GLCAmitsurWordEquivTest.no_finite_cut
+#print axioms GLCAmitsurWordEquivTest.whole_product
+#print axioms GLCAmitsurWordEquivTest.signed_component
+#print axioms GLCAmitsurWordEquivTest.gaussianEquiv
+namespace GLCAmitsurGaussianSmoke
+open CategoryTheory GLCAmitsurGaussian GLCAmitsurGaussianTest GLCAmitsurBarRetract
+  GLCAmitsurBarObstruction GLCAmitsurNaturalityTriple.Test GLCAmitsurCanonicalTracks.Test
+
+attribute [local instance] cover_nontrivial cover_flat
+
+example : IsEmpty (B →ₐ[ℚ] ℚ) := no_section
+example : coeff (J * J) ≠ coeff J * coeff J := not_multiplicative
+
+example (z : (target B lines lines).homology 0) :
+    Extends R R z ↔ z ∈ LinearMap.range (sectionQ B lines lines) :=
+  GLCAmitsurBarLinear.image_field d_zero d_zero z
+
+example (z : (target B lines lines).homology 0) :
+    Extends R R z ↔ sectionQ B lines lines (GLCAmitsurBarLinear.readLin coeff lines lines z) = z :=
+  GLCAmitsurBarLinear.fixed_point coeff coeff_one d_zero d_zero z
+
+example : value unitFaces ≠ 0 := positive
+example : value flipped ∉ LinearMap.range (sectionQ B lines lines) := contrast.2.2.2.1
+example : value unitFaces ≠ value flipped := contrast.2.2.2.2
+
+end GLCAmitsurGaussianSmoke
+namespace GLCAmitsurGaussianDiskSmoke
+open CategoryTheory GLCAmitsurBarObstruction GLCAmitsurBarRetract GLCAmitsurGaussian
+  GLCAmitsurGaussianDisk GLCAmitsurNaturalityTriple.Test
+
+attribute [local instance] cover_nontrivial cover_flat
+
+example (r : Profile) : Extends W W (value r) ↔ ∀ q, 4 ≤ q → r.atRow q = 0 :=
+  criterion r
+
+example (r : Profile) : Extends W W (value r) ↔
+    value r ∈ LinearMap.range (sectionQ B disks disks) := GLCAmitsurGaussianDisk.image r
+
+example : Nonempty (Ternary W W (family (sample 0))) := required.1
+
+example : value (sample 0) ≠ 0 := positive
+
+example : value (sample 1) ∉ LinearMap.range (sectionQ B disks disks) := wrong
+
+end GLCAmitsurGaussianDiskSmoke
+namespace GLCAmitsurBarLinearRangeSmoke
+open CategoryTheory GLCAmitsurBarObstruction GLCAmitsurBarRetract GLCAmitsurBarScalar
+  GLCAmitsurCohomologyRows GLCAmitsurBarLinear
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    [Module.FaithfullyFlat A B] (X Y : Complex A) (ε : B →ₗ[A] A)
+    (hε : ε 1 = 1) (z : (target B X Y).homology 0) :
+    Extends (tensorActions B X) (tensorActions B Y) z ↔ z ∈ LinearMap.range (sectionQ B X Y) :=
+  GLCAmitsurBarLinear.image_iff ε hε z
+
+example {K L : Type} [Field K] [CommRing L] [Algebra K L] [Nontrivial L]
+    (X Y : Complex K) (z : (target L X Y).homology 0) :
+    Extends (tensorActions L X) (tensorActions L Y) z ↔ z ∈ LinearMap.range (sectionQ L X Y) :=
+  field_iff z
+
+example := GLCAmitsurBarLinearTest.realized
+example := GLCAmitsurBarLinearTest.omit_pair_fails
+example := GLCAmitsurBarLinearTest.contrast
+
+end GLCAmitsurBarLinearRangeSmoke
+namespace GLCAmitsurWordSmoke
+open GLCAmitsurCohomologyRows GLCAmitsurWord
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {X Y : Complex A} (ε : B →ₗ[A] A) (hε : ε 1 = 1)
+    (o : Bool) {f : Maps B X Y} (hf : Legal f) :
+    mapD (!o) (mapK ε f) + mapK ε (mapD o f) = f - residual ε f :=
+  GLCAmitsurWord.homotopy ε hε o hf
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {X Y : Complex A} {f : Maps B X Y} {d : ℤ} (hf : Admissible d f) :
+    Admissible (d+1) (mapD (decide (d%2 = 1)) f) :=
+  mapD_ok hf
+
+example := GLCAmitsurWordTest.valid
+example := GLCAmitsurWordTest.identity
+example := GLCAmitsurWordTest.signed_test
+example := GLCAmitsurWordTest.opposite
+example := GLCAmitsurWordTest.wrong_sign
+
+end GLCAmitsurWordSmoke
+namespace GLCAmitsurWordEquivSmoke
+noncomputable section
+open CategoryTheory GLCAmitsurCohomologyRows GLCAmitsurWord
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    (X Y : Complex A) (ε : B →ₗ[A] A) (hε : ε 1 = 1) :
+    HomotopyEquiv (strictHom X Y) (productHom B X Y) :=
+  GLCAmitsurWord.equivalence X Y ε hε
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    (X Y : Complex A) (ε : B →ₗ[A] A) (hε : ε 1 = 1) (d : ℤ) :
+    (strictHom X Y).homology d ≅ (productHom B X Y).homology d :=
+  GLCAmitsurWord.cohomologyIso X Y ε hε d
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {X Y U V : Complex A} (f : U ⟶ X) (g : Y ⟶ V) (ε : B →ₗ[A] A) :
+    productChange f g B ≫ GLCAmitsurWord.projection U V ε =
+      GLCAmitsurWord.projection X Y ε ≫ strictChange f g :=
+  GLCAmitsurWord.projection_natural f g ε
+
+example := GLCAmitsurWordEquivTest.gaussianEquiv
+example := GLCAmitsurWordEquivTest.signed_component
+example := GLCAmitsurWordEquivTest.whole_product
+example := GLCAmitsurWordEquivTest.no_finite_cut
+
+end
+end GLCAmitsurWordEquivSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -40481,6 +40886,284 @@ expected = {
     "GLCJet.SquareChart.Middle.moving",
     "GLCJet.SquareChart.Middle.stationary",
     "GLCJet.SquareChart.Middle.mixed_contrast",
+    "GLCAmitsurGaussian.poly",
+    "GLCAmitsurGaussian.B",
+    "GLCAmitsurGaussian.J",
+    "GLCAmitsurGaussian.monic",
+    "GLCAmitsurGaussian.degree_two",
+    "GLCAmitsurGaussian.square",
+    "GLCAmitsurGaussian.no_section",
+    "GLCAmitsurGaussian.cover_nontrivial",
+    "GLCAmitsurGaussian.cover_flat",
+    "GLCAmitsurGaussian.coeff",
+    "GLCAmitsurGaussian.coeff_one",
+    "GLCAmitsurGaussian.coeff_J",
+    "GLCAmitsurGaussian.not_multiplicative",
+    "GLCAmitsurBarLinear.tail_formula",
+    "GLCAmitsurBarLinear.shift_formula",
+    "GLCAmitsurBarLinear.erase",
+    "GLCAmitsurBarLinear.erase_shift",
+    "GLCAmitsurBarLinear.lowerLin",
+    "GLCAmitsurBarLinear.lower_natural",
+    "GLCAmitsurBarLinear.lower_section",
+    "GLCAmitsurBarLinear.primitive₁",
+    "GLCAmitsurBarLinear.primitive₂",
+    "GLCAmitsurBarLinear.primitive₁_spec",
+    "GLCAmitsurBarLinear.primitive₂_spec",
+    "GLCAmitsurBarLinear.evalLin",
+    "GLCAmitsurBarLinear.leaveLin",
+    "GLCAmitsurBarLinear.restrictVertex",
+    "GLCAmitsurBarLinear.restrict_boundary",
+    "GLCAmitsurBarLinear.readLin",
+    "GLCAmitsurBarLinear.read_strict",
+    "GLCAmitsurBarLinear.left_inverse",
+    "GLCAmitsurBarLinear.send_iff",
+    "GLCAmitsurBarLinear.primitive",
+    "GLCAmitsurBarLinear.reduce_to",
+    "GLCAmitsurBarLinear.image_linear",
+    "GLCAmitsurBarLinear.fixed_point",
+    "GLCAmitsurBarLinear.image_field",
+    "GLCAmitsurGaussianTest.G",
+    "GLCAmitsurGaussianTest.R",
+    "GLCAmitsurGaussianTest.live",
+    "GLCAmitsurGaussianTest.flat_d",
+    "GLCAmitsurGaussianTest.family",
+    "GLCAmitsurGaussianTest.read_pair",
+    "GLCAmitsurGaussianTest.scalar",
+    "GLCAmitsurGaussianTest.value",
+    "GLCAmitsurGaussianTest.read_defect",
+    "GLCAmitsurGaussianTest.nonzero_pair",
+    "GLCAmitsurGaussianTest.extension",
+    "GLCAmitsurGaussianTest.recovered_identity",
+    "GLCAmitsurGaussianTest.positive",
+    "GLCAmitsurGaussianTest.signed_defect",
+    "GLCAmitsurGaussianTest.blocked",
+    "GLCAmitsurGaussianTest.contrast",
+    "GLCAmitsurGaussianDisk.D",
+    "GLCAmitsurGaussianDisk.W",
+    "GLCAmitsurGaussianDisk.live",
+    "GLCAmitsurGaussianDisk.disk_d",
+    "GLCAmitsurGaussianDisk.stage_d",
+    "GLCAmitsurGaussianDisk.Profile",
+    "GLCAmitsurGaussianDisk.pair",
+    "GLCAmitsurGaussianDisk.pair_closed",
+    "GLCAmitsurGaussianDisk.family",
+    "GLCAmitsurGaussianDisk.op_scalar",
+    "GLCAmitsurGaussianDisk.scalar",
+    "GLCAmitsurGaussianDisk.value",
+    "GLCAmitsurGaussianDisk.read_defect",
+    "GLCAmitsurGaussianDisk.signed",
+    "GLCAmitsurGaussianDisk.necessary",
+    "GLCAmitsurGaussianDisk.liftPair",
+    "GLCAmitsurGaussianDisk.support",
+    "GLCAmitsurGaussianDisk.correction",
+    "GLCAmitsurGaussianDisk.lifted",
+    "GLCAmitsurGaussianDisk.strict_identity",
+    "GLCAmitsurGaussianDisk.criterion",
+    "GLCAmitsurGaussianDisk.image",
+    "GLCAmitsurGaussianDisk.sample",
+    "GLCAmitsurGaussianDisk.test",
+    "GLCAmitsurGaussianDisk.positive",
+    "GLCAmitsurGaussianDisk.required",
+    "GLCAmitsurGaussianDisk.same_low",
+    "GLCAmitsurGaussianDisk.wrong",
+    "GLCAmitsurBarLinear.discard",
+    "GLCAmitsurBarLinear.erase_head",
+    "GLCAmitsurBarLinear.head_eval",
+    "GLCAmitsurBarLinear.primitive₃",
+    "GLCAmitsurBarLinear.prism₁",
+    "GLCAmitsurBarLinear.prism₂",
+    "GLCAmitsurBarLinear.baseMap",
+    "GLCAmitsurBarLinear.objectsLin",
+    "GLCAmitsurBarLinear.arrowsLin",
+    "GLCAmitsurBarLinear.object_d",
+    "GLCAmitsurBarLinear.arrow_d",
+    "GLCAmitsurBarLinear.pairsLin",
+    "GLCAmitsurBarLinear.homotopyTerm",
+    "GLCAmitsurBarLinear.pair_d",
+    "GLCAmitsurBarLinear.arrow_eq",
+    "GLCAmitsurBarLinear.pair_eq",
+    "GLCAmitsurBarLinear.boundary",
+    "GLCAmitsurBarLinear.corrected",
+    "GLCAmitsurBarLinear.image_iff",
+    "GLCAmitsurBarLinear.projector",
+    "GLCAmitsurBarLinear.field_iff",
+    "GLCAmitsurBarLinearTest.forced",
+    "GLCAmitsurBarLinearTest.omit_pair_fails",
+    "GLCAmitsurBarLinearTest.realized",
+    "GLCAmitsurBarLinearTest.nonsplit",
+    "GLCAmitsurBarLinearTest.contrast",
+    "GLCAmitsurWord.Word",
+    "GLCAmitsurWord.len",
+    "GLCAmitsurWord.comp",
+    "GLCAmitsurWord.raise",
+    "GLCAmitsurWord.Deg",
+    "GLCAmitsurWord.raise_deg",
+    "GLCAmitsurWord.Row",
+    "GLCAmitsurWord.Rows",
+    "GLCAmitsurWord.prefixRow",
+    "GLCAmitsurWord.merge",
+    "GLCAmitsurWord.rest",
+    "GLCAmitsurWord.front",
+    "GLCAmitsurWord.hor",
+    "GLCAmitsurWord.rest_sub",
+    "GLCAmitsurWord.rest_merge",
+    "GLCAmitsurWord.rest_sq",
+    "GLCAmitsurWord.hor_sq",
+    "GLCAmitsurWord.Normal",
+    "GLCAmitsurWord.normal_prefix",
+    "GLCAmitsurWord.normal_id",
+    "GLCAmitsurWord.rest_zero",
+    "GLCAmitsurWord.rest_id",
+    "GLCAmitsurWord.rest_later",
+    "GLCAmitsurWord.hor_normal",
+    "GLCAmitsurWord.stretch",
+    "GLCAmitsurWord.insertAt",
+    "GLCAmitsurWord.prism",
+    "GLCAmitsurWord.K",
+    "GLCAmitsurWord.stretch_rest",
+    "GLCAmitsurWord.insert_sub",
+    "GLCAmitsurWord.prism_sub",
+    "GLCAmitsurWord.insert_rest",
+    "GLCAmitsurWord.prism_merge",
+    "GLCAmitsurWord.prism_rest",
+    "GLCAmitsurWord.prism_front",
+    "GLCAmitsurWord.contract",
+    "GLCAmitsurWord.vertex",
+    "GLCAmitsurWord.prism_normal",
+    "GLCAmitsurWord.K_normal",
+    "GLCAmitsurWord.axis",
+    "GLCAmitsurWord.axis_step",
+    "GLCAmitsurWord.axis_post",
+    "GLCAmitsurWord.signed",
+    "GLCAmitsurWord.total",
+    "GLCAmitsurWord.rest_signed",
+    "GLCAmitsurWord.total_sq",
+    "GLCAmitsurWord.len_raise",
+    "GLCAmitsurWord.insert_signed",
+    "GLCAmitsurWord.prism_signed",
+    "GLCAmitsurWord.K_signed",
+    "GLCAmitsurWord.K_total",
+    "GLCAmitsurWord.total_contract",
+    "GLCAmitsurWord.total_vertex",
+    "GLCAmitsurWord.total_normal",
+    "GLCAmitsurWord.Maps",
+    "GLCAmitsurWord.Legal",
+    "GLCAmitsurWord.readRows",
+    "GLCAmitsurWord.extendRows",
+    "GLCAmitsurWord.legal",
+    "GLCAmitsurWord.read_extend",
+    "GLCAmitsurWord.extend_read",
+    "GLCAmitsurWord.first_face",
+    "GLCAmitsurWord.mapK",
+    "GLCAmitsurWord.mapD",
+    "GLCAmitsurWord.mapD_sq",
+    "GLCAmitsurWord.map_contract",
+    "GLCAmitsurWord.low",
+    "GLCAmitsurWord.low_legal",
+    "GLCAmitsurWord.low_D",
+    "GLCAmitsurWord.Fits",
+    "GLCAmitsurWord.prefix_fits",
+    "GLCAmitsurWord.rest_fits",
+    "GLCAmitsurWord.total_fits",
+    "GLCAmitsurWord.insert_fits",
+    "GLCAmitsurWord.prism_fits",
+    "GLCAmitsurWord.K_fits",
+    "GLCAmitsurWord.Admissible",
+    "GLCAmitsurWord.read_ok",
+    "GLCAmitsurWord.extend_ok",
+    "GLCAmitsurWord.mapD_ok",
+    "GLCAmitsurWord.mapK_ok",
+    "GLCAmitsurWord.residual",
+    "GLCAmitsurWord.homotopy",
+    "GLCAmitsurWordTest.spaced",
+    "GLCAmitsurWordTest.nextSize",
+    "GLCAmitsurWordTest.hit",
+    "GLCAmitsurWordTest.input",
+    "GLCAmitsurWordTest.normalized",
+    "GLCAmitsurWordTest.degree",
+    "GLCAmitsurWordTest.valid",
+    "GLCAmitsurWordTest.path",
+    "GLCAmitsurWordTest.evaluate",
+    "GLCAmitsurWordTest.negative",
+    "GLCAmitsurWordTest.readBack",
+    "GLCAmitsurWordTest.back",
+    "GLCAmitsurWordTest.signed_test",
+    "GLCAmitsurWordTest.wrong_sign",
+    "GLCAmitsurWordTest.opposite",
+    "GLCAmitsurWordTest.identity",
+    "GLCAmitsurWord.readL",
+    "GLCAmitsurWord.extendL",
+    "GLCAmitsurWord.rest_smul",
+    "GLCAmitsurWord.totalL",
+    "GLCAmitsurWord.insert_smul",
+    "GLCAmitsurWord.prism_smul",
+    "GLCAmitsurWord.KL",
+    "GLCAmitsurWord.oddD",
+    "GLCAmitsurWord.next_odd",
+    "GLCAmitsurWord.strictPart",
+    "GLCAmitsurWord.strictStep",
+    "GLCAmitsurWord.strictHom",
+    "GLCAmitsurWord.productPart",
+    "GLCAmitsurWord.productStep",
+    "GLCAmitsurWord.productHom",
+    "GLCAmitsurWord.down",
+    "GLCAmitsurWord.atVertices",
+    "GLCAmitsurWord.vertexL",
+    "GLCAmitsurWord.baseL",
+    "GLCAmitsurWord.base_vertex",
+    "GLCAmitsurWord.base_total",
+    "GLCAmitsurWord.vertex_total",
+    "GLCAmitsurWord.vertex_ok",
+    "GLCAmitsurWord.into",
+    "GLCAmitsurWord.out",
+    "GLCAmitsurWord.inclusion",
+    "GLCAmitsurWord.projection",
+    "GLCAmitsurWord.retract",
+    "GLCAmitsurWord.residual_eq",
+    "GLCAmitsurWord.stepBack",
+    "GLCAmitsurWord.null_formula",
+    "GLCAmitsurWord.equivalence",
+    "GLCAmitsurWord.cohomologyIso",
+    "GLCAmitsurWord.both",
+    "GLCAmitsurWord.both_vert",
+    "GLCAmitsurWord.both_support",
+    "GLCAmitsurWord.tensorMap",
+    "GLCAmitsurWord.tensor_unit",
+    "GLCAmitsurWord.tensor_leave",
+    "GLCAmitsurWord.moveRow",
+    "GLCAmitsurWord.moveRows",
+    "GLCAmitsurWord.actL",
+    "GLCAmitsurWord.act_legal",
+    "GLCAmitsurWord.act_ok",
+    "GLCAmitsurWord.read_act",
+    "GLCAmitsurWord.act_extend",
+    "GLCAmitsurWord.move_rest",
+    "GLCAmitsurWord.move_total",
+    "GLCAmitsurWord.act_D",
+    "GLCAmitsurWord.strict_d",
+    "GLCAmitsurWord.product_d",
+    "GLCAmitsurWord.strictChange",
+    "GLCAmitsurWord.productChange",
+    "GLCAmitsurWord.inclusion_natural",
+    "GLCAmitsurWord.projection_natural",
+    "GLCAmitsurWord.discard_natural",
+    "GLCAmitsurWord.move_insert",
+    "GLCAmitsurWord.move_prism",
+    "GLCAmitsurWord.act_K",
+    "GLCAmitsurWord.back_natural",
+    "GLCAmitsurWord.cutoff",
+    "GLCAmitsurWord.from_strict",
+    "GLCAmitsurWord.strict_closed_iff",
+    "GLCAmitsurWordEquivTest.allLengths",
+    "GLCAmitsurWordEquivTest.valid_all",
+    "GLCAmitsurWordEquivTest.unbounded",
+    "GLCAmitsurWordEquivTest.staircase",
+    "GLCAmitsurWordEquivTest.every_column",
+    "GLCAmitsurWordEquivTest.no_finite_cut",
+    "GLCAmitsurWordEquivTest.whole_product",
+    "GLCAmitsurWordEquivTest.signed_component",
+    "GLCAmitsurWordEquivTest.gaussianEquiv",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",
