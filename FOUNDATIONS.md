@@ -7190,3 +7190,18 @@ identifies their transports in every finite actual quotient. A nonlinear
 coordinate test detects the nonzero mixed change before comparison.
 This is the classical framed construction on supplied charts, not
 global gluing, a derived comparison, or verified upstream interoperability.
+
+### Ordinary derived morphisms and based simplicial loops
+
+For the specified two-term monic projective resolution and target
+degree hypothesis, the resolved normalized word model computes
+ordinary derived Hom, and its based simplicial path-groupoid
+automorphisms compute shifted ordinary derived Hom. The comparison
+is natural under the specified change of projective resolution.
+In the nonsplit integral Gaussian test, the localized roof is nonzero
+of order two although unresolved strict maps vanish. The actual
+based edge has a filling after double traversal but not a contraction
+of the single traversal, and a comparison acting by three with no
+strict inverse fixes its class. This is not an equivalence of fully
+localized homotopy-coherent mapping spaces or a geometric-realization
+comparison.

@@ -598,6 +598,23 @@ import GLCJetEtaleFrames
 import GLCJetEtaleFlatTransport
 import GLCJetChartIndependent
 import GLCJetChartNonlinear
+import GLCAmitsurRoofProjective
+import GLCAmitsurLoopMoore
+import GLCAmitsurRoofDerived
+import GLCAmitsurLoopPath
+import GLCAmitsurRoofWord
+import GLCAmitsurLoopGroup
+import GLCAmitsurShiftCycle
+import GLCAmitsurRoofTest
+import GLCDoldKanLoopNatural
+import GLCAmitsurShiftDerived
+import GLCAmitsurShiftNormalized
+import GLCAmitsurChangeSlots
+import GLCAmitsurShiftTest
+import GLCAmitsurLoopDerived
+import GLCAmitsurChangeResolution
+import GLCAmitsurLoopTest
+import GLCAmitsurChangeTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -41131,6 +41148,334 @@ example := @GLCJet.ChartForms.flat_transport
 example := @GLCJet.ChartForms.signed_control
 example := @GLCJet.ChartComparison.independent
 example := @GLCJet.ChartComparison.transport_control
+#print axioms GLCAmitsurRoof.ZCh
+#print axioms GLCAmitsurRoof.r01
+#print axioms GLCAmitsurRoof.P
+#print axioms GLCAmitsurRoof.e₀
+#print axioms GLCAmitsurRoof.e₁
+#print axioms GLCAmitsurRoof.read_d
+#print axioms GLCAmitsurRoof.oneStep
+#print axioms GLCAmitsurRoof.track
+#print axioms GLCAmitsurRoof.primitive
+#print axioms GLCAmitsurRoof.split_denominator
+#print axioms GLCAmitsurRoof.portion
+#print axioms GLCAmitsurRoof.restrict
+#print axioms GLCAmitsurRoof.restrict_surj
+#print axioms GLCAmitsurRoof.track_iff
+#print axioms GLCAmitsurRoof.represented
+#print axioms GLCAmitsurRoof.detected
+#print axioms GLCAmitsurRoof.diagonalCycle
+#print axioms GLCAmitsurRoof.strictClass
+#print axioms GLCAmitsurRoof.strict_surjective
+#print axioms GLCAmitsurRoof.strict_eq
+#print axioms GLCAmitsurRoof.HWord
+#print axioms GLCAmitsurRoof.wordClass
+#print axioms GLCAmitsurRoof.word_surjective
+#print axioms GLCAmitsurRoof.word_eq
+#print axioms GLCAmitsurRoof.derived
+#print axioms GLCAmitsurRoof.derived_apply
+#print axioms GLCAmitsurRoof.quotientObject
+#print axioms GLCAmitsurRoof.denominator
+#print axioms GLCAmitsurRoof.denominator_quasi
+#print axioms GLCAmitsurRoof.denominatorIso
+#print axioms GLCAmitsurRoof.resolved
+#print axioms GLCAmitsurRoof.resolved_apply
+#print axioms GLCAmitsurRoof.word_zero
+#print axioms GLCAmitsurRoof.resolved_zero
+#print axioms GLCAmitsurRoofTest.poly
+#print axioms GLCAmitsurRoofTest.B
+#print axioms GLCAmitsurRoofTest.J
+#print axioms GLCAmitsurRoofTest.monic
+#print axioms GLCAmitsurRoofTest.degree_two
+#print axioms GLCAmitsurRoofTest.square
+#print axioms GLCAmitsurRoofTest.no_section
+#print axioms GLCAmitsurRoofTest.cover_nontrivial
+#print axioms GLCAmitsurRoofTest.cover_flat
+#print axioms GLCAmitsurRoofTest.coeff
+#print axioms GLCAmitsurRoofTest.coeff_one
+#print axioms GLCAmitsurRoofTest.coeff_J
+#print axioms GLCAmitsurRoofTest.not_multiplicative
+#print axioms GLCAmitsurRoofTest.line
+#print axioms GLCAmitsurRoofTest.twice
+#print axioms GLCAmitsurRoofTest.line_projective
+#print axioms GLCAmitsurRoofTest.twice_mono
+#print axioms GLCAmitsurRoofTest.target
+#print axioms GLCAmitsurRoofTest.source
+#print axioms GLCAmitsurRoofTest.below
+#print axioms GLCAmitsurRoofTest.comparison
+#print axioms GLCAmitsurRoofTest.numerator
+#print axioms GLCAmitsurRoofTest.numerator_live
+#print axioms GLCAmitsurRoofTest.roof
+#print axioms GLCAmitsurRoofTest.roof_ne_zero
+#print axioms GLCAmitsurRoofTest.double_roof
+#print axioms GLCAmitsurRoofTest.no_strict
+#print axioms GLCAmitsurRoofTest.no_representative
+#print axioms GLCAmitsurRoofTest.witness
+#print axioms GLCAmitsurRoofTest.hits
+#print axioms GLCAmitsurRoofTest.nonzero
+#print axioms GLCAmitsurRoofTest.unresolved_zero
+#print axioms GLCAmitsurShift.strict
+#print axioms GLCAmitsurShift.part
+#print axioms GLCAmitsurShift.closed
+#print axioms GLCAmitsurShift.slots
+#print axioms GLCAmitsurShift.outside
+#print axioms GLCAmitsurShift.lower_zero
+#print axioms GLCAmitsurShift.no_boundary
+#print axioms GLCAmitsurShift.cycleIso
+#print axioms GLCAmitsurShift.readEntry
+#print axioms GLCAmitsurShift.read_eq
+#print axioms GLCAmitsurShift.closed_iff
+#print axioms GLCAmitsurShift.writeEntry
+#print axioms GLCAmitsurShift.read_write
+#print axioms GLCAmitsurShift.write_read
+#print axioms GLCAmitsurShift.readCycles
+#print axioms GLCAmitsurShift.shifted
+#print axioms GLCAmitsurShift.sign
+#print axioms GLCAmitsurShift.liftSlot
+#print axioms GLCAmitsurShift.lift_f
+#print axioms GLCAmitsurShift.rigid
+#print axioms GLCAmitsurShift.readSlot
+#print axioms GLCAmitsurShift.lift_read
+#print axioms GLCAmitsurShift.slotEquiv
+#print axioms GLCAmitsurShift.shiftHom
+#print axioms GLCAmitsurShift.shiftHom_apply
+#print axioms GLCAmitsurShift.shiftHom_add
+#print axioms GLCAmitsurShift.wordProduct
+#print axioms GLCAmitsurShift.simplicialWord
+#print axioms GLCAmitsurShift.normalized
+#print axioms GLCAmitsurShift.normalization
+#print axioms GLCAmitsurShift.firstSlots
+#print axioms GLCAmitsurShift.firstDerived
+#print axioms GLCAmitsurShift.first_apply
+#print axioms GLCAmitsurShiftTest.two
+#print axioms GLCAmitsurShiftTest.reduce
+#print axioms GLCAmitsurShiftTest.reduce_ne
+#print axioms GLCAmitsurShiftTest.killed
+#print axioms GLCAmitsurShiftTest.doubled
+#print axioms GLCAmitsurShiftTest.R
+#print axioms GLCAmitsurShiftTest.belowR
+#print axioms GLCAmitsurShiftTest.slot
+#print axioms GLCAmitsurShiftTest.slot_live
+#print axioms GLCAmitsurShiftTest.slot_twice
+#print axioms GLCAmitsurShiftTest.generator
+#print axioms GLCAmitsurShiftTest.generator_live
+#print axioms GLCAmitsurShiftTest.generator_twice
+#print axioms GLCAmitsurShiftTest.fraction
+#print axioms GLCAmitsurShiftTest.computes
+#print axioms GLCAmitsurShiftTest.order_two
+#print axioms GLCAmitsurShiftTest.lost
+#print axioms GLCAmitsurShiftTest.lost_zero
+#print axioms GLCAmitsurShiftTest.unshift
+#print axioms GLCAmitsurShiftTest.lost_live
+#print axioms GLCAmitsurShiftTest.cannot_drop
+#print axioms GLCAmitsurLoop.basedEdges
+#print axioms GLCAmitsurLoop.edgeClass
+#print axioms GLCAmitsurLoop.edgeClass_surjective
+#print axioms GLCAmitsurLoop.edgeClass_eq_iff
+#print axioms GLCAmitsurLoop.edgeClass_eq_iff_triangle
+#print axioms GLCAmitsurLoop.space
+#print axioms GLCAmitsurLoop.trunc
+#print axioms GLCAmitsurLoop.Vert
+#print axioms GLCAmitsurLoop.paths
+#print axioms GLCAmitsurLoop.origin
+#print axioms GLCAmitsurLoop.base
+#print axioms GLCAmitsurLoop.piOne
+#print axioms GLCAmitsurLoop.gen
+#print axioms GLCAmitsurLoop.gen_id
+#print axioms GLCAmitsurLoop.gen_triangle
+#print axioms GLCAmitsurLoop.d
+#print axioms GLCAmitsurLoop.s
+#print axioms GLCAmitsurLoop.D
+#print axioms GLCAmitsurLoop.S
+#print axioms GLCAmitsurLoop.ds0
+#print axioms GLCAmitsurLoop.ds1
+#print axioms GLCAmitsurLoop.ds00
+#print axioms GLCAmitsurLoop.ds10
+#print axioms GLCAmitsurLoop.ds11
+#print axioms GLCAmitsurLoop.ds21
+#print axioms GLCAmitsurLoop.ds01
+#print axioms GLCAmitsurLoop.ds20
+#print axioms GLCAmitsurLoop.alt
+#print axioms GLCAmitsurLoop.weight
+#print axioms GLCAmitsurLoop.weight_triangle
+#print axioms GLCAmitsurLoop.weight_id
+#print axioms GLCAmitsurLoop.translate
+#print axioms GLCAmitsurLoop.invariant
+#print axioms GLCAmitsurLoop.detect
+#print axioms GLCAmitsurLoop.normalized_boundary
+#print axioms GLCAmitsurLoop.combine
+#print axioms GLCAmitsurLoop.gen_combine
+#print axioms GLCAmitsurLoop.reverse
+#print axioms GLCAmitsurLoop.gen_iso
+#print axioms GLCAmitsurLoop.all_iso
+#print axioms GLCAmitsurLoop.arrow
+#print axioms GLCAmitsurLoop.loop
+#print axioms GLCAmitsurLoop.loop_zero
+#print axioms GLCAmitsurLoop.loop_add
+#print axioms GLCAmitsurLoop.loop_eq
+#print axioms GLCAmitsurLoop.turn
+#print axioms GLCAmitsurLoop.turn_add
+#print axioms GLCAmitsurLoop.turn_eq
+#print axioms GLCAmitsurLoop.turn_surjective
+#print axioms GLCAmitsurLoop.piHomology
+#print axioms GLCAmitsurLoop.piHomology_turn
+#print axioms GLCAmitsurLoop.kan
+#print axioms GLCAmitsurLoop.triangle_iff
+#print axioms GLCAmitsurLoop.piDerived
+#print axioms GLCAmitsurLoop.piDerived_turn
+#print axioms GLCAmitsurLoopTest.M
+#print axioms GLCAmitsurLoopTest.kanSpace
+#print axioms GLCAmitsurLoopTest.edge
+#print axioms GLCAmitsurLoopTest.endpoints
+#print axioms GLCAmitsurLoopTest.represents
+#print axioms GLCAmitsurLoopTest.gaussian
+#print axioms GLCAmitsurLoopTest.computes_fraction
+#print axioms GLCAmitsurLoopTest.live
+#print axioms GLCAmitsurLoopTest.square_one
+#print axioms GLCAmitsurLoopTest.based_zero
+#print axioms GLCAmitsurLoopTest.doubled_fills
+#print axioms GLCAmitsurLoopTest.single_does_not_fill
+#print axioms GLCAmitsurLoop.mapBasedEdge
+#print axioms GLCAmitsurLoop.edgeClass_naturality
+#print axioms GLCDoldKanLoop.forgetMap
+#print axioms GLCDoldKanLoop.onPaths
+#print axioms GLCDoldKanLoop.graphMap
+#print axioms GLCDoldKanLoop.onPaths_gen
+#print axioms GLCDoldKanLoop.point
+#print axioms GLCDoldKanLoop.pointIso
+#print axioms GLCDoldKanLoop.piMap
+#print axioms GLCDoldKanLoop.piMap_turn
+#print axioms GLCDoldKanLoop.naturality
+#print axioms GLCAmitsurChange.preStrict
+#print axioms GLCAmitsurChange.preWords
+#print axioms GLCAmitsurChange.pre
+#print axioms GLCAmitsurChange.pre_normalization
+#print axioms GLCAmitsurChange.toStrict
+#print axioms GLCAmitsurChange.pre_toStrict
+#print axioms GLCAmitsurChange.forgetCycle
+#print axioms GLCAmitsurChange.forgetCycle_π
+#print axioms GLCAmitsurChange.forgetCycle_natural
+#print axioms GLCAmitsurChange.readStrict
+#print axioms GLCAmitsurChange.pre_read
+#print axioms GLCAmitsurChange.coordinate
+#print axioms GLCAmitsurChange.lift_natural
+#print axioms GLCAmitsurChange.denominator_square
+#print axioms GLCAmitsurChange.first_natural
+#print axioms GLCAmitsurChange.pi_natural
+#print axioms GLCAmitsurChange.bijective
+#print axioms GLCAmitsurChange.map_eq
+#print axioms GLCAmitsurChange.homotopic
+#print axioms GLCAmitsurChange.piEquiv
+#print axioms GLCAmitsurChangeTest.triple
+#print axioms GLCAmitsurChangeTest.witness
+#print axioms GLCAmitsurChangeTest.three
+#print axioms GLCAmitsurChangeTest.not_iso
+#print axioms GLCAmitsurChangeTest.derived_id
+#print axioms GLCAmitsurChangeTest.quasi
+#print axioms GLCAmitsurChangeTest.truncated_id
+#print axioms GLCAmitsurChangeTest.fixes
+#print axioms GLCAmitsurChangeTest.moved_edge
+#print axioms GLCAmitsurChangeTest.torsion
+namespace GLCAmitsurRoofSmoke
+noncomputable section
+open CategoryTheory GLCAmitsurRoof GLCAmitsurRoofTest DerivedCategory
+attribute [local instance] HasDerivedCategory.standard
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {U V : ModuleCat A} (a : U ⟶ V) [Projective U] [Projective V] [Mono a]
+    (ε : B →ₗ[A] A) (hε : ε 1 = 1) (T : ZCh A) (hT : Limits.IsZero (T.X (-1))) :
+    HWord a T B ≃ (Q.obj (quotientObject a) ⟶ Q.obj T) :=
+  GLCAmitsurRoof.resolved a ε hε T hT
+
+example : Module.FaithfullyFlat ℤ GLCAmitsurRoofTest.B := GLCAmitsurRoofTest.cover_flat
+example : IsEmpty (GLCAmitsurRoofTest.B →ₐ[ℤ] ℤ) := GLCAmitsurRoofTest.no_section
+example := GLCAmitsurRoofTest.not_multiplicative
+example := GLCAmitsurRoofTest.hits
+example := GLCAmitsurRoofTest.nonzero
+example := GLCAmitsurRoofTest.roof_ne_zero
+example := GLCAmitsurRoofTest.double_roof
+example := GLCAmitsurRoofTest.no_representative
+example := GLCAmitsurRoofTest.unresolved_zero
+
+end
+end GLCAmitsurRoofSmoke
+namespace GLCAmitsurShiftSmoke
+noncomputable section
+open CategoryTheory GLCAmitsurRoof GLCAmitsurShift DerivedCategory
+attribute [local instance] HasDerivedCategory.standard
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {U V : ModuleCat A} (a : U ⟶ V) [Projective U] [Projective V] [Mono a]
+    (ε : B →ₗ[A] A) (hε : ε 1 = 1) (T : ZCh A) (hT : Limits.IsZero (T.X (-1))) :
+    ((normalized a T B).homology 1) ≃+ (Q.obj (quotientObject a) ⟶ (Q.obj T)⟦(-1:ℤ)⟧) :=
+  firstDerived a T ε hε hT
+
+example {A : Type} [CommRing A] (T : ZCh A) : (shifted T).d 1 2 = -T.d 0 1 :=
+  GLCAmitsurShift.sign T
+example := GLCAmitsurShiftTest.generator_live
+example := GLCAmitsurShiftTest.generator_twice
+example := GLCAmitsurShiftTest.computes
+example := GLCAmitsurShiftTest.order_two
+example := GLCAmitsurShiftTest.cannot_drop
+
+end
+end GLCAmitsurShiftSmoke
+namespace GLCAmitsurLoopSmoke
+noncomputable section
+open CategoryTheory GLCAmitsurRoof GLCAmitsurShift GLCAmitsurLoop DerivedCategory
+attribute [local instance] HasDerivedCategory.standard
+
+example {k : Type} [CommRing k] (X : SimplicialObject (ModuleCat.{0} k)) :
+    CategoryTheory.Aut (base X) ≃* Multiplicative ((Abelian.DoldKan.N.obj X).homology 1) :=
+  piHomology X
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {U V : ModuleCat A} (a : U ⟶ V) [Projective U] [Projective V] [Mono a]
+    (ε : B →ₗ[A] A) (hε : ε 1 = 1) (T : ZCh A) (hT : Limits.IsZero (T.X (-1))) :
+    CategoryTheory.Aut (base (simplicialWord a T B)) ≃*
+      Multiplicative (Q.obj (quotientObject a) ⟶ (Q.obj T)⟦(-1:ℤ)⟧) :=
+  piDerived a T ε hε hT
+
+example := GLCAmitsurLoopTest.kanSpace
+example := GLCAmitsurLoopTest.endpoints
+example := GLCAmitsurLoopTest.represents
+example := GLCAmitsurLoopTest.computes_fraction
+example := GLCAmitsurLoopTest.live
+example := GLCAmitsurLoopTest.square_one
+example := GLCAmitsurLoopTest.doubled_fills
+example := GLCAmitsurLoopTest.single_does_not_fill
+
+end
+end GLCAmitsurLoopSmoke
+namespace GLCAmitsurChangeSmoke
+noncomputable section
+open CategoryTheory GLCAmitsurRoof GLCAmitsurShift GLCAmitsurLoop DerivedCategory
+open GLCDoldKanLoop GLCAmitsurChange
+attribute [local instance] HasDerivedCategory.standard
+
+example {k : Type} [CommRing k] {X Y : SimplicialObject (ModuleCat.{0} k)} (f : X ⟶ Y)
+    (p : CategoryTheory.Aut (base X)) :
+    (piHomology Y (piMap f p)).toAdd =
+      (HomologicalComplex.homologyMap (Abelian.DoldKan.N.map f) 1).hom
+        (piHomology X p).toAdd := GLCDoldKanLoop.naturality f p
+
+example {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
+    {U V U' V' : ModuleCat A} {a : U ⟶ V} {b : U' ⟶ V'}
+    [Projective U] [Projective V] [Projective U'] [Projective V'] [Mono a] [Mono b]
+    (ε : B →ₗ[A] A) (hε : ε 1 = 1) (T : ZCh A) (hT : Limits.IsZero (T.X (-1)))
+    (r : P a ⟶ P b) [QuasiIso r] :
+    piOne (simplicialWord b T B) ≃* piOne (simplicialWord a T B) :=
+  piEquiv r T ε hε hT
+
+example := GLCAmitsurChangeTest.three
+example := GLCAmitsurChangeTest.not_iso
+example := GLCAmitsurChangeTest.quasi
+example := GLCAmitsurChangeTest.fixes
+example := GLCAmitsurChangeTest.moved_edge
+example := GLCAmitsurChangeTest.torsion
+
+end
+end GLCAmitsurChangeSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -41941,6 +42286,234 @@ expected = {
     "GLCJet.ChartComparison.moved_jump",
     "GLCJet.ChartComparison.test_eval",
     "GLCJet.ChartComparison.transport_control",
+    "GLCAmitsurRoof.ZCh",
+    "GLCAmitsurRoof.r01",
+    "GLCAmitsurRoof.P",
+    "GLCAmitsurRoof.e₀",
+    "GLCAmitsurRoof.e₁",
+    "GLCAmitsurRoof.read_d",
+    "GLCAmitsurRoof.oneStep",
+    "GLCAmitsurRoof.track",
+    "GLCAmitsurRoof.primitive",
+    "GLCAmitsurRoof.split_denominator",
+    "GLCAmitsurRoof.portion",
+    "GLCAmitsurRoof.restrict",
+    "GLCAmitsurRoof.restrict_surj",
+    "GLCAmitsurRoof.track_iff",
+    "GLCAmitsurRoof.represented",
+    "GLCAmitsurRoof.detected",
+    "GLCAmitsurRoof.diagonalCycle",
+    "GLCAmitsurRoof.strictClass",
+    "GLCAmitsurRoof.strict_surjective",
+    "GLCAmitsurRoof.strict_eq",
+    "GLCAmitsurRoof.HWord",
+    "GLCAmitsurRoof.wordClass",
+    "GLCAmitsurRoof.word_surjective",
+    "GLCAmitsurRoof.word_eq",
+    "GLCAmitsurRoof.derived",
+    "GLCAmitsurRoof.derived_apply",
+    "GLCAmitsurRoof.quotientObject",
+    "GLCAmitsurRoof.denominator",
+    "GLCAmitsurRoof.denominator_quasi",
+    "GLCAmitsurRoof.denominatorIso",
+    "GLCAmitsurRoof.resolved",
+    "GLCAmitsurRoof.resolved_apply",
+    "GLCAmitsurRoof.word_zero",
+    "GLCAmitsurRoof.resolved_zero",
+    "GLCAmitsurRoofTest.poly",
+    "GLCAmitsurRoofTest.B",
+    "GLCAmitsurRoofTest.J",
+    "GLCAmitsurRoofTest.monic",
+    "GLCAmitsurRoofTest.degree_two",
+    "GLCAmitsurRoofTest.square",
+    "GLCAmitsurRoofTest.no_section",
+    "GLCAmitsurRoofTest.cover_nontrivial",
+    "GLCAmitsurRoofTest.cover_flat",
+    "GLCAmitsurRoofTest.coeff",
+    "GLCAmitsurRoofTest.coeff_one",
+    "GLCAmitsurRoofTest.coeff_J",
+    "GLCAmitsurRoofTest.not_multiplicative",
+    "GLCAmitsurRoofTest.line",
+    "GLCAmitsurRoofTest.twice",
+    "GLCAmitsurRoofTest.line_projective",
+    "GLCAmitsurRoofTest.twice_mono",
+    "GLCAmitsurRoofTest.target",
+    "GLCAmitsurRoofTest.source",
+    "GLCAmitsurRoofTest.below",
+    "GLCAmitsurRoofTest.comparison",
+    "GLCAmitsurRoofTest.numerator",
+    "GLCAmitsurRoofTest.numerator_live",
+    "GLCAmitsurRoofTest.roof",
+    "GLCAmitsurRoofTest.roof_ne_zero",
+    "GLCAmitsurRoofTest.double_roof",
+    "GLCAmitsurRoofTest.no_strict",
+    "GLCAmitsurRoofTest.no_representative",
+    "GLCAmitsurRoofTest.witness",
+    "GLCAmitsurRoofTest.hits",
+    "GLCAmitsurRoofTest.nonzero",
+    "GLCAmitsurRoofTest.unresolved_zero",
+    "GLCAmitsurShift.strict",
+    "GLCAmitsurShift.part",
+    "GLCAmitsurShift.closed",
+    "GLCAmitsurShift.slots",
+    "GLCAmitsurShift.outside",
+    "GLCAmitsurShift.lower_zero",
+    "GLCAmitsurShift.no_boundary",
+    "GLCAmitsurShift.cycleIso",
+    "GLCAmitsurShift.readEntry",
+    "GLCAmitsurShift.read_eq",
+    "GLCAmitsurShift.closed_iff",
+    "GLCAmitsurShift.writeEntry",
+    "GLCAmitsurShift.read_write",
+    "GLCAmitsurShift.write_read",
+    "GLCAmitsurShift.readCycles",
+    "GLCAmitsurShift.shifted",
+    "GLCAmitsurShift.sign",
+    "GLCAmitsurShift.liftSlot",
+    "GLCAmitsurShift.lift_f",
+    "GLCAmitsurShift.rigid",
+    "GLCAmitsurShift.readSlot",
+    "GLCAmitsurShift.lift_read",
+    "GLCAmitsurShift.slotEquiv",
+    "GLCAmitsurShift.shiftHom",
+    "GLCAmitsurShift.shiftHom_apply",
+    "GLCAmitsurShift.shiftHom_add",
+    "GLCAmitsurShift.wordProduct",
+    "GLCAmitsurShift.simplicialWord",
+    "GLCAmitsurShift.normalized",
+    "GLCAmitsurShift.normalization",
+    "GLCAmitsurShift.firstSlots",
+    "GLCAmitsurShift.firstDerived",
+    "GLCAmitsurShift.first_apply",
+    "GLCAmitsurShiftTest.two",
+    "GLCAmitsurShiftTest.reduce",
+    "GLCAmitsurShiftTest.reduce_ne",
+    "GLCAmitsurShiftTest.killed",
+    "GLCAmitsurShiftTest.doubled",
+    "GLCAmitsurShiftTest.R",
+    "GLCAmitsurShiftTest.belowR",
+    "GLCAmitsurShiftTest.slot",
+    "GLCAmitsurShiftTest.slot_live",
+    "GLCAmitsurShiftTest.slot_twice",
+    "GLCAmitsurShiftTest.generator",
+    "GLCAmitsurShiftTest.generator_live",
+    "GLCAmitsurShiftTest.generator_twice",
+    "GLCAmitsurShiftTest.fraction",
+    "GLCAmitsurShiftTest.computes",
+    "GLCAmitsurShiftTest.order_two",
+    "GLCAmitsurShiftTest.lost",
+    "GLCAmitsurShiftTest.lost_zero",
+    "GLCAmitsurShiftTest.unshift",
+    "GLCAmitsurShiftTest.lost_live",
+    "GLCAmitsurShiftTest.cannot_drop",
+    "GLCAmitsurLoop.basedEdges",
+    "GLCAmitsurLoop.edgeClass",
+    "GLCAmitsurLoop.edgeClass_surjective",
+    "GLCAmitsurLoop.edgeClass_eq_iff",
+    "GLCAmitsurLoop.edgeClass_eq_iff_triangle",
+    "GLCAmitsurLoop.space",
+    "GLCAmitsurLoop.trunc",
+    "GLCAmitsurLoop.Vert",
+    "GLCAmitsurLoop.paths",
+    "GLCAmitsurLoop.origin",
+    "GLCAmitsurLoop.base",
+    "GLCAmitsurLoop.piOne",
+    "GLCAmitsurLoop.gen",
+    "GLCAmitsurLoop.gen_id",
+    "GLCAmitsurLoop.gen_triangle",
+    "GLCAmitsurLoop.d",
+    "GLCAmitsurLoop.s",
+    "GLCAmitsurLoop.D",
+    "GLCAmitsurLoop.S",
+    "GLCAmitsurLoop.ds0",
+    "GLCAmitsurLoop.ds1",
+    "GLCAmitsurLoop.ds00",
+    "GLCAmitsurLoop.ds10",
+    "GLCAmitsurLoop.ds11",
+    "GLCAmitsurLoop.ds21",
+    "GLCAmitsurLoop.ds01",
+    "GLCAmitsurLoop.ds20",
+    "GLCAmitsurLoop.alt",
+    "GLCAmitsurLoop.weight",
+    "GLCAmitsurLoop.weight_triangle",
+    "GLCAmitsurLoop.weight_id",
+    "GLCAmitsurLoop.translate",
+    "GLCAmitsurLoop.invariant",
+    "GLCAmitsurLoop.detect",
+    "GLCAmitsurLoop.normalized_boundary",
+    "GLCAmitsurLoop.combine",
+    "GLCAmitsurLoop.gen_combine",
+    "GLCAmitsurLoop.reverse",
+    "GLCAmitsurLoop.gen_iso",
+    "GLCAmitsurLoop.all_iso",
+    "GLCAmitsurLoop.arrow",
+    "GLCAmitsurLoop.loop",
+    "GLCAmitsurLoop.loop_zero",
+    "GLCAmitsurLoop.loop_add",
+    "GLCAmitsurLoop.loop_eq",
+    "GLCAmitsurLoop.turn",
+    "GLCAmitsurLoop.turn_add",
+    "GLCAmitsurLoop.turn_eq",
+    "GLCAmitsurLoop.turn_surjective",
+    "GLCAmitsurLoop.piHomology",
+    "GLCAmitsurLoop.piHomology_turn",
+    "GLCAmitsurLoop.kan",
+    "GLCAmitsurLoop.triangle_iff",
+    "GLCAmitsurLoop.piDerived",
+    "GLCAmitsurLoop.piDerived_turn",
+    "GLCAmitsurLoopTest.M",
+    "GLCAmitsurLoopTest.kanSpace",
+    "GLCAmitsurLoopTest.edge",
+    "GLCAmitsurLoopTest.endpoints",
+    "GLCAmitsurLoopTest.represents",
+    "GLCAmitsurLoopTest.gaussian",
+    "GLCAmitsurLoopTest.computes_fraction",
+    "GLCAmitsurLoopTest.live",
+    "GLCAmitsurLoopTest.square_one",
+    "GLCAmitsurLoopTest.based_zero",
+    "GLCAmitsurLoopTest.doubled_fills",
+    "GLCAmitsurLoopTest.single_does_not_fill",
+    "GLCAmitsurLoop.mapBasedEdge",
+    "GLCAmitsurLoop.edgeClass_naturality",
+    "GLCDoldKanLoop.forgetMap",
+    "GLCDoldKanLoop.onPaths",
+    "GLCDoldKanLoop.graphMap",
+    "GLCDoldKanLoop.onPaths_gen",
+    "GLCDoldKanLoop.point",
+    "GLCDoldKanLoop.pointIso",
+    "GLCDoldKanLoop.piMap",
+    "GLCDoldKanLoop.piMap_turn",
+    "GLCDoldKanLoop.naturality",
+    "GLCAmitsurChange.preStrict",
+    "GLCAmitsurChange.preWords",
+    "GLCAmitsurChange.pre",
+    "GLCAmitsurChange.pre_normalization",
+    "GLCAmitsurChange.toStrict",
+    "GLCAmitsurChange.pre_toStrict",
+    "GLCAmitsurChange.forgetCycle",
+    "GLCAmitsurChange.forgetCycle_π",
+    "GLCAmitsurChange.forgetCycle_natural",
+    "GLCAmitsurChange.readStrict",
+    "GLCAmitsurChange.pre_read",
+    "GLCAmitsurChange.coordinate",
+    "GLCAmitsurChange.lift_natural",
+    "GLCAmitsurChange.denominator_square",
+    "GLCAmitsurChange.first_natural",
+    "GLCAmitsurChange.pi_natural",
+    "GLCAmitsurChange.bijective",
+    "GLCAmitsurChange.map_eq",
+    "GLCAmitsurChange.homotopic",
+    "GLCAmitsurChange.piEquiv",
+    "GLCAmitsurChangeTest.triple",
+    "GLCAmitsurChangeTest.witness",
+    "GLCAmitsurChangeTest.three",
+    "GLCAmitsurChangeTest.not_iso",
+    "GLCAmitsurChangeTest.derived_id",
+    "GLCAmitsurChangeTest.quasi",
+    "GLCAmitsurChangeTest.truncated_id",
+    "GLCAmitsurChangeTest.fixes",
+    "GLCAmitsurChangeTest.moved_edge",
+    "GLCAmitsurChangeTest.torsion",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",
