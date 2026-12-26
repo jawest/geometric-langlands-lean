@@ -615,6 +615,16 @@ import GLCAmitsurLoopDerived
 import GLCAmitsurChangeResolution
 import GLCAmitsurLoopTest
 import GLCAmitsurChangeTest
+import GLCFullFinalNested
+import GLCFullFinalNestedTest
+import GLCFullFinalProduct
+import GLCFullFinalProductTest
+import GLCFullFinalBlocks
+import GLCFullFinalDecoration
+import GLCFullFinalMixed
+import GLCFullFinalProbe
+import GLCFullFinalSequential
+import GLCFullFinalSequentialTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -41476,6 +41486,298 @@ example := GLCAmitsurChangeTest.torsion
 
 end
 end GLCAmitsurChangeSmoke
+#print axioms GLCFoundations.FullFinal.Nested.cut
+#print axioms GLCFoundations.FullFinal.Nested.stages
+#print axioms GLCFoundations.FullFinal.Nested.forward
+#print axioms GLCFoundations.FullFinal.Nested.extend
+#print axioms GLCFoundations.FullFinal.Nested.align
+#print axioms GLCFoundations.FullFinal.Nested.detect
+#print axioms GLCFoundations.FullFinal.Nested.afterProbe
+#print axioms GLCFoundations.FullFinal.Nested.Check.middle
+#print axioms GLCFoundations.FullFinal.Nested.Check.incl
+#print axioms GLCFoundations.FullFinal.Nested.Check.inner
+#print axioms GLCFoundations.FullFinal.Nested.Check.outer
+#print axioms GLCFoundations.FullFinal.Nested.Check.proper
+#print axioms GLCFoundations.FullFinal.Nested.Check.filteredMiddle
+#print axioms GLCFoundations.FullFinal.Nested.Check.fullInner
+#print axioms GLCFoundations.FullFinal.Nested.Check.fullOuter
+#print axioms GLCFoundations.FullFinal.Nested.Check.finalInner
+#print axioms GLCFoundations.FullFinal.Nested.Check.finalOuter
+#print axioms GLCFoundations.FullFinal.Nested.Check.factor
+#print axioms GLCFoundations.FullFinal.Nested.Check.D₀
+#print axioms GLCFoundations.FullFinal.Nested.Check.signedTransport
+#print axioms GLCFoundations.FullFinal.TerminalRow.row
+#print axioms GLCFoundations.FullFinal.TerminalRow.forget
+#print axioms GLCFoundations.FullFinal.TerminalRow.ordinary
+#print axioms GLCFoundations.FullFinal.TerminalRow.sweep
+#print axioms GLCFoundations.FullFinal.TerminalRow.closure
+#print axioms GLCFoundations.FullFinal.TerminalRow.sections
+#print axioms GLCFoundations.FullFinal.TerminalRow.composeSections
+#print axioms GLCFoundations.FullFinal.TerminalRow.through
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.value
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.Factor
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.live
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.endPt
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.finalPoint
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.Site
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.filteredSite
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.step
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.kill
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.sign
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.parallel
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.observe
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.reads
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.observed
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.noDecode
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.lastRow
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.entry
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.finalRow
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.noBack
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.noCountable
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.inclusion
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.ordinaryInclusion
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.actual
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.criterion
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.observedCriterion
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.lifted
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.agrees
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.signed
+#print axioms GLCFoundations.FullFinal.TerminalRow.Check.transport
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.SumData
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.last_id
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.add0
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.zeroPlus
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.pad
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.pad_comp
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.pad_cross
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.diag
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.diag_id
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.diag_comp
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.diag_map
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.right_read
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.choose
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.absent
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.second
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.onUnit
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.decorate
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.action
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.inputs
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.enhanced
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.erase
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.liveEdge
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.recover
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.faithful
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.onStep
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.separates
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.preserved
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.both
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.agrees
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.visible
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.signed
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.colimit
+#print axioms GLCFoundations.FullFinal.probeWitness
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.enhanced_iff
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.sensitive_iff
+#print axioms GLCFoundations.FullFinal.TerminalRow.Mixed.signedRow
+#print axioms GLCFoundations.FullFinal.Sequential.along
+#print axioms GLCFoundations.FullFinal.Sequential.product
+#print axioms GLCFoundations.FullFinal.Sequential.Check.C
+#print axioms GLCFoundations.FullFinal.Sequential.Check.J
+#print axioms GLCFoundations.FullFinal.Sequential.Check.topPoint
+#print axioms GLCFoundations.FullFinal.Sequential.Check.terminal
+#print axioms GLCFoundations.FullFinal.Sequential.Check.filtered
+#print axioms GLCFoundations.FullFinal.Sequential.Check.uncountable
+#print axioms GLCFoundations.FullFinal.Sequential.Check.sample
+#print axioms GLCFoundations.FullFinal.Sequential.Check.first
+#print axioms GLCFoundations.FullFinal.Sequential.Check.view
+#print axioms GLCFoundations.FullFinal.Sequential.Check.readout
+#print axioms GLCFoundations.FullFinal.Sequential.Check.diagram
+#print axioms GLCFoundations.FullFinal.Sequential.Check.walk
+#print axioms GLCFoundations.FullFinal.Sequential.Check.triangle
+#print axioms GLCFoundations.FullFinal.Sequential.Check.stage
+#print axioms GLCFoundations.FullFinal.Sequential.Check.step
+#print axioms GLCFoundations.FullFinal.Sequential.Check.kill
+#print axioms GLCFoundations.FullFinal.Sequential.Check.signed
+#print axioms GLCFoundations.FullFinal.Sequential.Check.noFactor
+#print axioms GLCFoundations.FullFinal.Sequential.Check.automatic
+namespace NestedSmoke
+open CategoryTheory Simplicial Opposite
+open GLCFoundations CoherentNerve Cocones FiniteSubcomplex FieldStages.Weights
+open scoped FieldStages.Weights
+open FullFinal.Test FullFinal.Nested.Check
+open FullFinal.Frame (other)
+attribute [local instance high] Preorder.smallCategory
+
+example : (∃ x : middle, ∀ y, FullFinal.Nested.Check.inner y ≠ x) ∧
+    (∀ x, FullFinal.Nested.Check.outer x ≠ ⊥) ∧
+    ¬ Nonempty (Envelope.Closure (Envelope.index row)) :=
+  ⟨proper.1,proper.2,noClosure⟩
+
+example : Envelope.index row ≫ exampleAt 1 ≠ Envelope.index row ≫ other ∧
+    FullFinal.Frame.sample (Square.Rational.actualPath 1) = 1 ∧
+    FullFinal.Frame.sample FullFinal.Frame.negPath = -1 :=
+  ⟨FullFinal.Frame.unequal,FullFinal.Frame.opposite⟩
+
+set_option maxHeartbeats 800000 in
+example (A : Ch ℚ) (ha : PerfectNerve.Good A) :
+    ∃ y z : ConeData (other ≫ Spaces.toSpaces A) 0,
+      IsColimitVertex (other ≫ Spaces.toSpaces A) y ∧
+      IsColimitVertex (other ≫ Spaces.toSpaces A) z ∧
+      (FullFinal.Nested.cut (Envelope.index FullFinal.Nested.Check.inner ≫
+          Envelope.index FullFinal.Nested.Check.outer) (other ≫ Spaces.toSpaces A)).app _ y =
+        (FullFinal.Nested.cut (Envelope.index FullFinal.Nested.Check.inner ≫
+          Envelope.index FullFinal.Nested.Check.outer) (other ≫ Spaces.toSpaces A)).app _ z := by
+  obtain ⟨x,_,m,_,_,_,_,h⟩ := signedTransport
+  obtain ⟨u,z,_,l,s,b,c,_⟩ := h A ha
+  refine ⟨_,_,b,c,?_⟩
+  have a : z ≫ FullFinal.Nested.cut (Envelope.index FullFinal.Nested.Check.inner ≫
+      Envelope.index FullFinal.Nested.Check.outer) _ =
+      (m ≫ Spaces.push (Spaces.toSpaces A) other) ≫ FullFinal.Nested.cut
+        (Envelope.index FullFinal.Nested.Check.inner ≫ Envelope.index FullFinal.Nested.Check.outer) _ :=
+    (congrArg (fun t => t ≫ FullFinal.Nested.cut (Envelope.index FullFinal.Nested.Check.inner)
+      (Envelope.index FullFinal.Nested.Check.outer ≫ other ≫ Spaces.toSpaces A)) s).trans l
+  exact congrFun (NatTrans.congr_app a.symm _) x
+end NestedSmoke
+namespace ProductSmoke
+open CategoryTheory Simplicial Opposite
+open GLCFoundations CoherentNerve Cocones FiniteSubcomplex FieldStages.Weights
+open scoped FieldStages.Weights Classical
+open FullFinal.TerminalRow.Check
+open FiberCone.Cospan (line)
+open FilteredField (shape interval)
+attribute [local instance high] Preorder.smallCategory
+
+abbrev move : ((0,∅) : FullFinal.Test.Index) ⟶ (1,∅) :=
+  homOfLE ⟨by decide,le_rfl⟩
+
+example : step move (-(𝟙 line)) ≠ step move (𝟙 line) ∧
+    step move (-(𝟙 line)) ≫ kill _ = step move (𝟙 line) ≫ kill _ ∧
+    observe.app _ (interval (step move (-(𝟙 line)))) ≠
+      observe.app _ (interval (step move (𝟙 line))) :=
+  ⟨(parallel move).1,(parallel move).2,observed move⟩
+
+example : ¬ ∃ d : (Fin 2 → Site) → (shape Site) _⦋1⦌, ∀ f : line ⟶ line,
+    d (interval (step move f)).down.obj = interval (step move f) :=
+  fun ⟨d,h⟩ => noDecode move d h
+
+example : IsFiltered Site ∧ inclusion.Full ∧ inclusion.Final ∧
+    DirectFinal.FinalSections entry ∧ ¬ Nonempty (Envelope.Closure entry) :=
+  ⟨filteredSite,ordinaryInclusion.1,ordinaryInclusion.2,finalRow,fun ⟨c⟩ => noBack c.r c.back⟩
+
+example : ∃ y : ConeData lifted 0, IsColimitVertex lifted y ∧
+    ∀ A : Ch ℚ, PerfectNerve.Good A →
+      IsColimitVertex (lifted ≫ Spaces.toSpaces A) (Spaces.applyCone (Spaces.toSpaces A) y) := by
+  obtain ⟨_,y,_,_,_,h,p⟩ := GLCFoundations.FullFinal.TerminalRow.Check.transport
+  exact ⟨y,h,p⟩
+end ProductSmoke
+namespace MixedSmoke
+open CategoryTheory Simplicial Opposite
+open GLCFoundations CoherentNerve Cocones FiniteSubcomplex FieldStages.Weights
+open scoped FieldStages.Weights Classical
+open FullFinal.TerminalRow.Check (step kill entry parallel)
+open FullFinal.TerminalRow.Mixed
+open FiberCone.Cospan (line)
+open FilteredField (shape interval)
+attribute [local instance high] Preorder.smallCategory
+
+abbrev move : ((0,∅) : FullFinal.Test.Index) ⟶ (1,∅) :=
+  homOfLE ⟨by decide,le_rfl⟩
+
+example : ∃ y : ConeData both 0, IsColimitVertex both y ∧
+    (∀ A : Ch ℚ, PerfectNerve.Good A →
+      IsColimitVertex (both ≫ Spaces.toSpaces A) (Spaces.applyCone (Spaces.toSpaces A) y)) ∧
+    both.app _ (interval (step move (-(𝟙 line)))) ≠
+      both.app _ (interval (step move (𝟙 line))) ∧
+    step move (-(𝟙 line)) ≫ kill _ = step move (𝟙 line) ≫ kill _ := by
+  obtain ⟨y,_,a,b⟩ := GLCFoundations.FullFinal.TerminalRow.Mixed.colimit
+  exact ⟨y,a,b,signed move⟩
+
+example (s : FullFinal.Test.Stage) (h : 3 ≤ s.card) (v : ComposableArrows (Ch ℚ) 2) :
+    (entry ≫ both).app _ (FullFinal.Test.shared s h) ≠ strict v :=
+  visible s h v
+
+example : ¬ ∃ D : shape FullFinal.Test.Index ⟶ Square.Rational.N,
+    FullFinal.TerminalRow.Mixed.both = FullFinal.TerminalRow.forget _ _ ≫ D := by
+  rintro ⟨D,e⟩
+  apply (signed move).1
+  rw [e]
+  apply congrArg (D.app _)
+  refine ULift.ext _ _ (ComposableArrows.ext₁ rfl rfl ?_)
+  simp only [eqToHom_refl,Category.id_comp,Category.comp_id]
+  rfl
+end MixedSmoke
+namespace ProbeSmoke
+open CategoryTheory Simplicial Opposite
+open GLCFoundations CoherentNerve FieldStages.Weights
+open CoherentNerve.Cocones (ConeData IsColimitVertex)
+open scoped FieldStages.Weights Classical
+open FullFinal.TerminalRow.Check (step entry lastRow finalRow)
+open FullFinal.TerminalRow.Mixed
+open FiberCone.Cospan (line)
+open FilteredField (interval)
+open FullFinal.Test (Index exampleAt changed flag)
+attribute [local instance high] Preorder.smallCategory
+attribute [local instance] FullFinal.Test.filtered
+
+noncomputable abbrev other := enhanced (exampleAt 1)
+abbrev move : ((0,∅) : Index) ⟶ (1,∅) := homOfLE ⟨by decide,le_rfl⟩
+
+theorem common : entry ≫ other = entry ≫ both := by
+  rw [agrees]
+  change FiniteSubcomplex.Envelope.index FullFinal.Test.row ≫ lastRow ≫ enhanced (exampleAt 1) = _
+  rw [erase]
+
+example : other ≠ both := by
+  intro h
+  have c : lastRow ≫ enhanced (changed 1) = lastRow ≫ enhanced (exampleAt 1) :=
+    congrArg (fun d => lastRow ≫ d) h.symm
+  rw [erase,erase] at c
+  exact FullFinal.Test.differs 1 (by decide) (congrFun (NatTrans.congr_app c _) (flag ∅))
+
+example : other.app _ (interval (step move (-(𝟙 line)))) ≠
+    other.app _ (interval (step move (𝟙 line))) :=
+  fun e => FullFinal.TerminalRow.Check.sign (separates (exampleAt 1) move e)
+
+example :
+    (∃ x : ConeData other 0, IsColimitVertex other x) ∧
+    ∀ x : ConeData other 0, IsColimitVertex other x →
+      ∀ A : Ch ℚ, PerfectNerve.Good A →
+        IsColimitVertex (other ≫ Spaces.toSpaces A) (Spaces.applyCone (Spaces.toSpaces A) x) := by
+  letI : SSet.Quasicategory (ambient ℚ) := mappingNerve_quasicategory ℚ
+  obtain ⟨m,_,_,v⟩ := FullFinal.compare (d := both) (e := other) finalRow finalRow common
+  obtain ⟨x,_,hx,_⟩ := FullFinal.TerminalRow.Mixed.colimit
+  exact ⟨⟨m.app _ x,(v x).1.mpr hx⟩,fun _ h => signedRow common h⟩
+end ProbeSmoke
+namespace SequentialSmoke
+open CategoryTheory Simplicial Opposite
+open GLCFoundations FullFinal.Sequential.Check FieldStages.Weights CoherentNerve
+open CoherentNerve.Cocones (ConeData IsColimitVertex)
+open scoped Classical FieldStages.Weights
+open FiberCone.Cospan (line)
+open FilteredField (shape interval nerveDiagram)
+attribute [local instance high] Preorder.smallCategory
+
+example : IsFiltered J ∧ (∀ c : ℕ → J, ¬ ∀ x : J, ∃ n, Nonempty (x ≅ c n)) :=
+  ⟨filtered,uncountable⟩
+
+example (f : J ⥤ Ch ℚ) : diagram ≠ nerveDiagram f := by
+  intro e
+  let v := ((FullFinal.TerminalRow.row ℕ topPoint).app _ walk).down ⋙ f
+  apply triangle v
+  rw [e]
+  rfl
+
+example : ¬ ∃ (r : shape J ⟶ shape ℕ) (d : shape ℕ ⟶ Square.Rational.N), diagram = r ≫ d :=
+  fun ⟨r,d,h⟩ => noFactor r d h
+
+example : ∃ x : ConeData diagram 0, IsColimitVertex diagram x ∧
+    (∀ A : Ch ℚ, PerfectNerve.Good A →
+      IsColimitVertex (diagram ≫ Spaces.toSpaces A) (Spaces.applyCone (Spaces.toSpaces A) x)) ∧
+    diagram.app _ (interval (step (-(𝟙 line)))) ≠ diagram.app _ (interval (step (𝟙 line))) ∧
+    step (-(𝟙 line)) ≫ kill = step (𝟙 line) ≫ kill := by
+  obtain ⟨⟨x,h⟩,all⟩ := automatic
+  exact ⟨x,h,all x h,signed⟩
+end SequentialSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -42504,6 +42806,120 @@ expected = {
     "GLCAmitsurChange.map_eq",
     "GLCAmitsurChange.homotopic",
     "GLCAmitsurChange.piEquiv",
+    "GLCFoundations.FullFinal.Nested.cut",
+    "GLCFoundations.FullFinal.Nested.stages",
+    "GLCFoundations.FullFinal.Nested.forward",
+    "GLCFoundations.FullFinal.Nested.extend",
+    "GLCFoundations.FullFinal.Nested.align",
+    "GLCFoundations.FullFinal.Nested.detect",
+    "GLCFoundations.FullFinal.Nested.afterProbe",
+    "GLCFoundations.FullFinal.Nested.Check.middle",
+    "GLCFoundations.FullFinal.Nested.Check.incl",
+    "GLCFoundations.FullFinal.Nested.Check.inner",
+    "GLCFoundations.FullFinal.Nested.Check.outer",
+    "GLCFoundations.FullFinal.Nested.Check.proper",
+    "GLCFoundations.FullFinal.Nested.Check.filteredMiddle",
+    "GLCFoundations.FullFinal.Nested.Check.fullInner",
+    "GLCFoundations.FullFinal.Nested.Check.fullOuter",
+    "GLCFoundations.FullFinal.Nested.Check.finalInner",
+    "GLCFoundations.FullFinal.Nested.Check.finalOuter",
+    "GLCFoundations.FullFinal.Nested.Check.factor",
+    "GLCFoundations.FullFinal.Nested.Check.D₀",
+    "GLCFoundations.FullFinal.Nested.Check.signedTransport",
+    "GLCFoundations.FullFinal.TerminalRow.row",
+    "GLCFoundations.FullFinal.TerminalRow.forget",
+    "GLCFoundations.FullFinal.TerminalRow.ordinary",
+    "GLCFoundations.FullFinal.TerminalRow.sweep",
+    "GLCFoundations.FullFinal.TerminalRow.closure",
+    "GLCFoundations.FullFinal.TerminalRow.sections",
+    "GLCFoundations.FullFinal.TerminalRow.composeSections",
+    "GLCFoundations.FullFinal.TerminalRow.through",
+    "GLCFoundations.FullFinal.TerminalRow.Check.value",
+    "GLCFoundations.FullFinal.TerminalRow.Check.Factor",
+    "GLCFoundations.FullFinal.TerminalRow.Check.live",
+    "GLCFoundations.FullFinal.TerminalRow.Check.endPt",
+    "GLCFoundations.FullFinal.TerminalRow.Check.finalPoint",
+    "GLCFoundations.FullFinal.TerminalRow.Check.Site",
+    "GLCFoundations.FullFinal.TerminalRow.Check.filteredSite",
+    "GLCFoundations.FullFinal.TerminalRow.Check.step",
+    "GLCFoundations.FullFinal.TerminalRow.Check.kill",
+    "GLCFoundations.FullFinal.TerminalRow.Check.sign",
+    "GLCFoundations.FullFinal.TerminalRow.Check.parallel",
+    "GLCFoundations.FullFinal.TerminalRow.Check.observe",
+    "GLCFoundations.FullFinal.TerminalRow.Check.reads",
+    "GLCFoundations.FullFinal.TerminalRow.Check.observed",
+    "GLCFoundations.FullFinal.TerminalRow.Check.noDecode",
+    "GLCFoundations.FullFinal.TerminalRow.Check.lastRow",
+    "GLCFoundations.FullFinal.TerminalRow.Check.entry",
+    "GLCFoundations.FullFinal.TerminalRow.Check.finalRow",
+    "GLCFoundations.FullFinal.TerminalRow.Check.noBack",
+    "GLCFoundations.FullFinal.TerminalRow.Check.noCountable",
+    "GLCFoundations.FullFinal.TerminalRow.Check.inclusion",
+    "GLCFoundations.FullFinal.TerminalRow.Check.ordinaryInclusion",
+    "GLCFoundations.FullFinal.TerminalRow.Check.actual",
+    "GLCFoundations.FullFinal.TerminalRow.Check.criterion",
+    "GLCFoundations.FullFinal.TerminalRow.Check.observedCriterion",
+    "GLCFoundations.FullFinal.TerminalRow.Check.lifted",
+    "GLCFoundations.FullFinal.TerminalRow.Check.agrees",
+    "GLCFoundations.FullFinal.TerminalRow.Check.signed",
+    "GLCFoundations.FullFinal.TerminalRow.Check.transport",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.SumData",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.last_id",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.add0",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.zeroPlus",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.pad",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.pad_comp",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.pad_cross",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.diag",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.diag_id",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.diag_comp",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.diag_map",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.right_read",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.choose",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.absent",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.second",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.onUnit",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.decorate",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.action",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.inputs",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.enhanced",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.erase",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.liveEdge",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.recover",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.faithful",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.onStep",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.separates",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.preserved",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.both",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.agrees",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.visible",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.signed",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.colimit",
+    "GLCFoundations.FullFinal.probeWitness",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.enhanced_iff",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.sensitive_iff",
+    "GLCFoundations.FullFinal.TerminalRow.Mixed.signedRow",
+    "GLCFoundations.FullFinal.Sequential.along",
+    "GLCFoundations.FullFinal.Sequential.product",
+    "GLCFoundations.FullFinal.Sequential.Check.C",
+    "GLCFoundations.FullFinal.Sequential.Check.J",
+    "GLCFoundations.FullFinal.Sequential.Check.topPoint",
+    "GLCFoundations.FullFinal.Sequential.Check.terminal",
+    "GLCFoundations.FullFinal.Sequential.Check.filtered",
+    "GLCFoundations.FullFinal.Sequential.Check.uncountable",
+    "GLCFoundations.FullFinal.Sequential.Check.sample",
+    "GLCFoundations.FullFinal.Sequential.Check.first",
+    "GLCFoundations.FullFinal.Sequential.Check.view",
+    "GLCFoundations.FullFinal.Sequential.Check.readout",
+    "GLCFoundations.FullFinal.Sequential.Check.diagram",
+    "GLCFoundations.FullFinal.Sequential.Check.walk",
+    "GLCFoundations.FullFinal.Sequential.Check.triangle",
+    "GLCFoundations.FullFinal.Sequential.Check.stage",
+    "GLCFoundations.FullFinal.Sequential.Check.step",
+    "GLCFoundations.FullFinal.Sequential.Check.kill",
+    "GLCFoundations.FullFinal.Sequential.Check.signed",
+    "GLCFoundations.FullFinal.Sequential.Check.noFactor",
+    "GLCFoundations.FullFinal.Sequential.Check.automatic",
     "GLCAmitsurChangeTest.triple",
     "GLCAmitsurChangeTest.witness",
     "GLCAmitsurChangeTest.three",

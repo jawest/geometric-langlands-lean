@@ -7205,3 +7205,17 @@ of the single traversal, and a comparison acting by three with no
 strict inverse fixes its class. This is not an equivalence of fully
 localized homotopy-coherent mapping spaces or a geometric-realization
 comparison.
+
+### Final-section composition and sequential product rows
+
+For nested full final order maps, direct and two-stage extension
+are compared by a simplicial homotopy fixing the inner restriction
+and apex. A terminal row in a product index gives the required
+final-section comparison even for a non-posetal factor. In the
+rational example, one coherent diagram detects
+distinct parallel arrows while retaining non-strict triangles; it
+cannot factor through the first projection. For a sequential row
+with the verified final-section property, every universal cocone
+is preserved by each perfect probe. This includes the specified
+product with a terminal-object factor. It does not remove the
+sequential/final-section hypothesis for unrestricted compactness.
