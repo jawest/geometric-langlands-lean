@@ -7145,3 +7145,17 @@ total. A bounded-source cutoff and an infinite-support test distinguish
 the product total from a finite-column calculation. None of this is an
 identification with localized mapping spaces or a proof of general
 homotopy-coherent descent.
+
+### Exact cocone transport across full final order maps
+
+For the coherent diagram model used here, a full final order map from
+a filtered source supplies a section-lifting property. This lifts a
+prescribed universal cocone without changing its apex, with exact
+restriction along the common row; the comparison applies to every
+perfect probe. The rational example has signed triangles with identical
+edges on a shared final row that is filtered, admits no countable
+cofinal sequence, and has no simplicial retraction. A supplied walking isomorphism can replace literal agreement on the
+common final row. One coherent cylinder fixes both restrictions and the
+apex. A smaller strict
+cofinal subdiagram still exists; this is not a proof of unrestricted
+compactness or general homotopy-coherent finality.

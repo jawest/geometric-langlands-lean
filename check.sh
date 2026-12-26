@@ -555,6 +555,11 @@ import GLCAmitsurWordComplex
 import GLCAmitsurWordEquiv
 import GLCAmitsurWordNatural
 import GLCAmitsurWordEquivTest
+import GLCFullFinal
+import GLCFullFinalTest
+import GLCWalkGraph
+import GLCFullFinalWalk
+import GLCFullFinalWalkTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40687,6 +40692,130 @@ example := GLCAmitsurWordEquivTest.no_finite_cut
 
 end
 end GLCAmitsurWordEquivSmoke
+#print axioms GLCFoundations.FullFinal.ofFinal
+#print axioms GLCFoundations.FullFinal.compare
+#print axioms GLCFoundations.FullFinal.perfect
+#print axioms GLCFoundations.FullFinal.Test.Stage
+#print axioms GLCFoundations.FullFinal.Test.Index
+#print axioms GLCFoundations.FullFinal.Test.D
+#print axioms GLCFoundations.FullFinal.Test.topRow
+#print axioms GLCFoundations.FullFinal.Test.stage
+#print axioms GLCFoundations.FullFinal.Test.triangle
+#print axioms GLCFoundations.FullFinal.Test.family
+#print axioms GLCFoundations.FullFinal.Test.whole
+#print axioms GLCFoundations.FullFinal.Test.upper
+#print axioms GLCFoundations.FullFinal.Test.flag
+#print axioms GLCFoundations.FullFinal.Test.lower
+#print axioms GLCFoundations.FullFinal.Test.nonstrict
+#print axioms GLCFoundations.FullFinal.Test.exampleAt
+#print axioms GLCFoundations.FullFinal.Test.signs
+#print axioms GLCFoundations.FullFinal.Test.large
+#print axioms GLCFoundations.FullFinal.Test.row
+#print axioms GLCFoundations.FullFinal.Test.cofinal
+#print axioms GLCFoundations.FullFinal.Test.filtered
+#print axioms GLCFoundations.FullFinal.Test.full
+#print axioms GLCFoundations.FullFinal.Test.final
+#print axioms GLCFoundations.FullFinal.Test.uncountableCofinality
+#print axioms GLCFoundations.FullFinal.Test.noRetraction
+#print axioms GLCFoundations.FullFinal.Test.noClosure
+#print axioms GLCFoundations.FullFinal.Test.flatten
+#print axioms GLCFoundations.FullFinal.Test.changed
+#print axioms GLCFoundations.FullFinal.Test.agrees
+#print axioms GLCFoundations.FullFinal.Test.shared
+#print axioms GLCFoundations.FullFinal.Test.readShared
+#print axioms GLCFoundations.FullFinal.Test.signed
+#print axioms GLCFoundations.FullFinal.Test.differs
+#print axioms GLCFoundations.FullFinal.Test.original
+#print axioms GLCFoundations.FullFinal.Test.transfer
+#print axioms GLCFoundations.WalkChange.Walk
+#print axioms GLCFoundations.WalkChange.sheet
+#print axioms GLCFoundations.WalkChange.graph
+#print axioms GLCFoundations.WalkChange.sweep
+#print axioms GLCFoundations.WalkChange.close
+#print axioms GLCFoundations.FullFinal.graphSections
+#print axioms GLCFoundations.FullFinal.viaWalk
+#print axioms GLCFoundations.FullFinal.perfectWalk
+#print axioms GLCFoundations.FullFinal.Frame.M
+#print axioms GLCFoundations.FullFinal.Frame.mul
+#print axioms GLCFoundations.FullFinal.Frame.comp
+#print axioms GLCFoundations.FullFinal.Frame.sign
+#print axioms GLCFoundations.FullFinal.Frame.cancel
+#print axioms GLCFoundations.FullFinal.Frame.twist
+#print axioms GLCFoundations.FullFinal.Frame.frames
+#print axioms GLCFoundations.FullFinal.Frame.constant
+#print axioms GLCFoundations.FullFinal.Frame.zeroEdge
+#print axioms GLCFoundations.FullFinal.Frame.labels
+#print axioms GLCFoundations.FullFinal.Frame.other
+#print axioms GLCFoundations.FullFinal.Frame.movie
+#print axioms GLCFoundations.FullFinal.Frame.start
+#print axioms GLCFoundations.FullFinal.Frame.finish
+#print axioms GLCFoundations.FullFinal.Frame.bits
+#print axioms GLCFoundations.FullFinal.Frame.flipped
+#print axioms GLCFoundations.FullFinal.Frame.read
+#print axioms GLCFoundations.FullFinal.Frame.boundary
+#print axioms GLCFoundations.FullFinal.Frame.negPath
+#print axioms GLCFoundations.FullFinal.Frame.path_sign
+#print axioms GLCFoundations.FullFinal.Frame.sample
+#print axioms GLCFoundations.FullFinal.Frame.opposite
+#print axioms GLCFoundations.FullFinal.Frame.distinct
+#print axioms GLCFoundations.FullFinal.Frame.notStrict
+#print axioms GLCFoundations.FullFinal.Frame.signedRow
+#print axioms GLCFoundations.FullFinal.Frame.unequal
+#print axioms GLCFoundations.FullFinal.Frame.transport
+noncomputable section FullFinalSmoke
+open CategoryTheory Simplicial Opposite
+open GLCFoundations GLCFoundations.CoherentNerve.Cocones
+open GLCFoundations.FiniteSubcomplex GLCFoundations.FullFinal.Test
+open GLCFoundations.FieldStages.Weights
+open scoped Classical GLCFoundations.FieldStages.Weights
+attribute [local instance high] Preorder.smallCategory
+
+example : row.monotone.functor.Final ∧ ¬ Nonempty (Envelope.Closure (Envelope.index row)) ∧
+    (∀ c : ℕ → large, ¬ ∀ p, ∃ n, p ≤ c n) :=
+  ⟨GLCFoundations.FullFinal.Test.final, noClosure, uncountableCofinality⟩
+
+example : (changed 1).app _ (flag ∅) ≠ (exampleAt 1).app _ (flag ∅) ∧
+    ∃ z : (Poset.shape large) _⦋2⦌,
+      let v := fun r => (Envelope.index row ≫ changed r).app _ z
+      v 1 ≠ v (-1) ∧ (∀ i : Fin 3, (ambient ℚ).δ i (v 1) = (ambient ℚ).δ i (v (-1))) ∧
+      ∀ f : ComposableArrows (Ch ℚ) 2, v 1 ≠ CoherentNerve.strict f := by
+  obtain ⟨p,h,_⟩ := cofinal ⊥
+  exact ⟨differs 1 (by decide),shared p.2 h,signed p.2 h⟩
+
+example : ∃ y : ConeData (changed (-1)) 0, IsColimitVertex (changed (-1)) y ∧
+    ∀ A : Ch ℚ, PerfectNerve.Good A →
+      IsColimitVertex (changed (-1) ≫ Spaces.toSpaces A) (Spaces.applyCone (Spaces.toSpaces A) y) := by
+  obtain ⟨_,y,_,_,_,h,p⟩ := GLCFoundations.FullFinal.Test.transfer (-1)
+  exact ⟨y,h,fun A a => (p A a).2⟩
+end FullFinalSmoke
+namespace FullFinalWalkSmoke
+open CategoryTheory Simplicial Opposite
+open GLCFoundations CoherentNerve Cocones FiniteSubcomplex FieldStages.Weights
+open scoped FieldStages.Weights
+open FullFinal.Test FullFinal.Frame
+attribute [local instance high] Preorder.smallCategory
+
+example : Envelope.index row ≫ exampleAt 1 ≠ Envelope.index row ≫ other ∧
+    ¬ Nonempty (Envelope.Closure (Envelope.index row)) ∧
+    (∀ c : ℕ → large, ¬ ∀ p, ∃ n, p ≤ c n) :=
+  ⟨unequal,noClosure,uncountableCofinality⟩
+
+example : ∃ s : Stage, ∃ h : 3 ≤ s.card,
+    let x := (Envelope.index row ≫ exampleAt 1).app _ (shared s h)
+    let y := (Envelope.index row ≫ other).app _ (shared s h)
+    x ≠ y ∧ (∀ i : Fin 3, (ambient ℚ).δ i x = (ambient ℚ).δ i y) ∧
+    ∀ f : ComposableArrows (Ch ℚ) 2, x ≠ strict f ∧ y ≠ strict f := by
+  obtain ⟨p,h,_⟩ := cofinal ⊥
+  exact ⟨p.2,h,signedRow p.2 h⟩
+
+example : sample (Square.Rational.actualPath 1) = 1 ∧ sample negPath = -1 := opposite
+
+example : ∃ y : ConeData other 0, IsColimitVertex other y ∧
+    ∀ A : Ch ℚ, PerfectNerve.Good A →
+      IsColimitVertex (other ≫ Spaces.toSpaces A) (Spaces.applyCone (Spaces.toSpaces A) y) := by
+  obtain ⟨_,_,y,_,_,_,_,_,h,p⟩ := GLCFoundations.FullFinal.Frame.transport
+  exact ⟨y,h,fun A a => (p A a).2⟩
+end FullFinalWalkSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -41164,6 +41293,76 @@ expected = {
     "GLCAmitsurWordEquivTest.whole_product",
     "GLCAmitsurWordEquivTest.signed_component",
     "GLCAmitsurWordEquivTest.gaussianEquiv",
+    "GLCFoundations.FullFinal.ofFinal",
+    "GLCFoundations.FullFinal.compare",
+    "GLCFoundations.FullFinal.perfect",
+    "GLCFoundations.FullFinal.Test.Stage",
+    "GLCFoundations.FullFinal.Test.Index",
+    "GLCFoundations.FullFinal.Test.D",
+    "GLCFoundations.FullFinal.Test.topRow",
+    "GLCFoundations.FullFinal.Test.stage",
+    "GLCFoundations.FullFinal.Test.triangle",
+    "GLCFoundations.FullFinal.Test.family",
+    "GLCFoundations.FullFinal.Test.whole",
+    "GLCFoundations.FullFinal.Test.upper",
+    "GLCFoundations.FullFinal.Test.flag",
+    "GLCFoundations.FullFinal.Test.lower",
+    "GLCFoundations.FullFinal.Test.nonstrict",
+    "GLCFoundations.FullFinal.Test.exampleAt",
+    "GLCFoundations.FullFinal.Test.signs",
+    "GLCFoundations.FullFinal.Test.large",
+    "GLCFoundations.FullFinal.Test.row",
+    "GLCFoundations.FullFinal.Test.cofinal",
+    "GLCFoundations.FullFinal.Test.filtered",
+    "GLCFoundations.FullFinal.Test.full",
+    "GLCFoundations.FullFinal.Test.final",
+    "GLCFoundations.FullFinal.Test.uncountableCofinality",
+    "GLCFoundations.FullFinal.Test.noRetraction",
+    "GLCFoundations.FullFinal.Test.noClosure",
+    "GLCFoundations.FullFinal.Test.flatten",
+    "GLCFoundations.FullFinal.Test.changed",
+    "GLCFoundations.FullFinal.Test.agrees",
+    "GLCFoundations.FullFinal.Test.shared",
+    "GLCFoundations.FullFinal.Test.readShared",
+    "GLCFoundations.FullFinal.Test.signed",
+    "GLCFoundations.FullFinal.Test.differs",
+    "GLCFoundations.FullFinal.Test.original",
+    "GLCFoundations.FullFinal.Test.transfer",
+    "GLCFoundations.WalkChange.Walk",
+    "GLCFoundations.WalkChange.sheet",
+    "GLCFoundations.WalkChange.graph",
+    "GLCFoundations.WalkChange.sweep",
+    "GLCFoundations.WalkChange.close",
+    "GLCFoundations.FullFinal.graphSections",
+    "GLCFoundations.FullFinal.viaWalk",
+    "GLCFoundations.FullFinal.perfectWalk",
+    "GLCFoundations.FullFinal.Frame.M",
+    "GLCFoundations.FullFinal.Frame.mul",
+    "GLCFoundations.FullFinal.Frame.comp",
+    "GLCFoundations.FullFinal.Frame.sign",
+    "GLCFoundations.FullFinal.Frame.cancel",
+    "GLCFoundations.FullFinal.Frame.twist",
+    "GLCFoundations.FullFinal.Frame.frames",
+    "GLCFoundations.FullFinal.Frame.constant",
+    "GLCFoundations.FullFinal.Frame.zeroEdge",
+    "GLCFoundations.FullFinal.Frame.labels",
+    "GLCFoundations.FullFinal.Frame.other",
+    "GLCFoundations.FullFinal.Frame.movie",
+    "GLCFoundations.FullFinal.Frame.start",
+    "GLCFoundations.FullFinal.Frame.finish",
+    "GLCFoundations.FullFinal.Frame.bits",
+    "GLCFoundations.FullFinal.Frame.flipped",
+    "GLCFoundations.FullFinal.Frame.read",
+    "GLCFoundations.FullFinal.Frame.boundary",
+    "GLCFoundations.FullFinal.Frame.negPath",
+    "GLCFoundations.FullFinal.Frame.path_sign",
+    "GLCFoundations.FullFinal.Frame.sample",
+    "GLCFoundations.FullFinal.Frame.opposite",
+    "GLCFoundations.FullFinal.Frame.distinct",
+    "GLCFoundations.FullFinal.Frame.notStrict",
+    "GLCFoundations.FullFinal.Frame.signedRow",
+    "GLCFoundations.FullFinal.Frame.unequal",
+    "GLCFoundations.FullFinal.Frame.transport",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",
