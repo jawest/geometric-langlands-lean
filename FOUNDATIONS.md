@@ -7299,3 +7299,18 @@ functional need not be a ring map. The Gaussian tests distinguish
 intrinsic from projected composition and verify higher unit
 coherence of the projected product. Neither an enriched inverse nor
 a localization universal property is asserted here.
+
+### Symmetric monoidal ordinary transport and polynomial-line controls
+
+On the same supplied rational formally étale two-coordinate atlas, the
+ordinary connection/jet-tower equivalence respects tensor products
+and the scalar unit. The finite-order tensorators use actual endpoint
+maps and both Leibniz summands. The functors are strong braided
+monoidal and their unit and counit are monoidal natural isomorphisms.
+A signed rational triple tensor distinguishes the two rotations.
+Separate polynomial-line controls check ordinary functions and the
+nontrivial scalar connection d+X dX, with two independently read
+coefficients in the order-two quotient. The
+[upstream crosswalk](UPSTREAM-RANK-ONE-COMPARISON.md) distinguishes
+verified local formulas from the native action and comparison still
+needed on Jordan–Anthropic's own pin.

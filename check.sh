@@ -786,6 +786,26 @@ import GLCAmitsurUnitPulse
 import GLCAmitsurUnitMotion
 import GLCAmitsurUnitTest
 import GLCAmitsurWordDGTest
+import GLCJetTenEndpoint
+import GLCJetTenExtend
+import GLCJetTenSystem
+import GLCJetTenLeibniz
+import GLCJetTenComparison
+import GLCJetTenNatural
+import GLCJetTenBundle
+import GLCJetSymLine
+import GLCJetSymConstraints
+import GLCJetSymConnection
+import GLCJetSymTransport
+import GLCJetSymScalar
+import GLCJetScalarCrosswalk
+import GLCJetPolynomialLine
+import GLCJetPolynomialLineRead
+import GLCJetSymBraided
+import GLCJetSymAction
+import GLCJetSymControl
+import GLCJetTenRead
+import GLCJetTenControl
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -43454,6 +43474,185 @@ example := @GLCAmitsurDual.gaussian_separation
 
 end
 end GLCAmitsurDualSmoke
+#print axioms GLCJet.Tower.Ten.dist
+#print axioms GLCJet.Tower.Ten.join
+#print axioms GLCJet.Tower.Ten.join_gen
+#print axioms GLCJet.Tower.Ten.join_left
+#print axioms GLCJet.Tower.Ten.join_right
+#print axioms GLCJet.Tower.Ten.product
+#print axioms GLCJet.Tower.Ten.product_join
+#print axioms GLCJet.Tower.Ten.product_gen
+#print axioms GLCJet.Tower.Ten.on_pairs
+#print axioms GLCJet.Tower.Ten.product_refl
+#print axioms GLCJet.Tower.Ten.product_trans
+#print axioms GLCJet.Tower.Ten.send_join
+#print axioms GLCJet.Tower.Ten.extend_gen
+#print axioms GLCJet.Tower.Ten.extend_product
+#print axioms GLCJet.Tower.Ten.pairIso
+#print axioms GLCJet.Tower.Ten.normal
+#print axioms GLCJet.Tower.Ten.trunc
+#print axioms GLCJet.Tower.Ten.face
+#print axioms GLCJet.Tower.Ten.law
+#print axioms GLCJet.Tower.Ten.tensor
+#print axioms GLCJet.Tower.Ten.join_add
+#print axioms GLCJet.Tower.Ten.add_join
+#print axioms GLCJet.Tower.Ten.nil
+#print axioms GLCJet.Tower.Ten.pack_fst
+#print axioms GLCJet.Tower.Ten.pack_snd
+#print axioms GLCJet.Tower.Ten.Formula
+#print axioms GLCJet.Tower.Ten.first
+#print axioms GLCJet.Tower.Ten.formula_unique
+#print axioms GLCJet.Tower.Ten.calculated
+#print axioms GLCJet.Tower.Ten.exists_tensor
+#print axioms GLCJet.Tower.Ten.transport_eq
+#print axioms GLCJet.Tower.Ten.lift_join
+#print axioms GLCJet.Tower.Ten.product_natural
+#print axioms GLCJet.Tower.Ten.natural
+#print axioms GLCJet.Tower.Ten.flatten
+#print axioms GLCJet.Tower.Ten.tensorBase
+#print axioms GLCJet.Tower.Ten.tensorObj
+#print axioms GLCJet.Tower.Ten.tensor_formula
+#print axioms GLCJet.Tower.Ten.at_jet
+#print axioms GLCJet.Tower.Ten.on_system
+#print axioms GLCJet.Tower.Ten.natural_square
+#print axioms GLCJet.Tower.Ten.tensorMap
+#print axioms GLCJet.Tower.Ten.on_arrows
+#print axioms GLCJet.Tower.Ten.rowAt
+#print axioms GLCJet.Tower.Ten.row_gen
+#print axioms GLCJet.Tower.Ten.readPair
+#print axioms GLCJet.Tower.Ten.read_product
+#print axioms GLCJet.Tower.Ten.diagonal_eval
+#print axioms GLCJet.Tower.Ten.diagonal_value
+#print axioms GLCJet.Tower.Ten.planeConn
+#print axioms GLCJet.Tower.Ten.plane_system
+#print axioms GLCJet.Tower.Ten.observed
+#print axioms GLCJet.Tower.Ten.measured
+#print axioms GLCJet.Tower.Ten.mixed
+#print axioms GLCJet.Tower.Sym.scalarOp
+#print axioms GLCJet.Tower.Sym.scalar_rule
+#print axioms GLCJet.Tower.Sym.scalar_one
+#print axioms GLCJet.Tower.Sym.scalar_flat
+#print axioms GLCJet.Tower.Sym.point
+#print axioms GLCJet.Tower.Sym.line
+#print axioms GLCJet.Tower.Sym.backwards
+#print axioms GLCJet.Tower.Sym.liftIso
+#print axioms GLCJet.Tower.Sym.left_h
+#print axioms GLCJet.Tower.Sym.right_h
+#print axioms GLCJet.Tower.Sym.swap_h
+#print axioms GLCJet.Tower.Sym.assoc_h
+#print axioms GLCJet.Tower.Sym.underlying
+#print axioms GLCJet.Tower.Sym.faithful
+#print axioms GLCJet.Tower.Sym.operations
+#print axioms GLCJet.Tower.Sym.dataConn
+#print axioms GLCJet.Tower.Sym.connMono
+#print axioms GLCJet.Tower.Sym.faithfulMono
+#print axioms GLCJet.Tower.Sym.exchange
+#print axioms GLCJet.Tower.Sym.connSym
+#print axioms GLCJet.Tower.Sym.jetMono
+#print axioms GLCJet.Tower.Sym.diffMono
+#print axioms GLCJet.Tower.Sym.intMono
+#print axioms GLCJet.Tower.Sym.eqMono
+#print axioms GLCJet.Tower.Sym.tensor_system
+#print axioms GLCJet.Tower.Sym.endpoint
+#print axioms GLCJet.Tower.Sym.tensor_arrow
+#print axioms GLCJet.Tower.Sym.diff_tensor
+#print axioms GLCJet.Tower.Sym.integrateMono
+#print axioms GLCJet.Tower.Sym.int_tensor
+#print axioms GLCJet.Tower.Sym.int_unit
+#print axioms GLCJet.Tower.Sym.diff_unit
+#print axioms GLCJet.Tower.Sym.jetSwap
+#print axioms GLCJet.Tower.Sym.jetSym
+#print axioms GLCJet.Tower.Sym.diffBraided
+#print axioms GLCJet.Tower.Sym.intBraided
+#print axioms GLCJet.Tower.Sym.unit_monoidal
+#print axioms GLCJet.Tower.Sym.counit_monoidal
+#print axioms GLCJet.Tower.Sym.eval
+#print axioms GLCJet.Tower.Sym.eval_one
+#print axioms GLCJet.Tower.Sym.scalar
+#print axioms GLCJet.Tower.Sym.scalar_gen
+#print axioms GLCJet.Tower.Sym.scalar_ext
+#print axioms GLCJet.Tower.Sym.scalar_extend
+#print axioms GLCJet.Tower.Sym.canonical
+#print axioms GLCJet.Tower.Sym.scalar_system
+#print axioms GLCJet.Tower.Sym.scalar_normalization
+#print axioms GLCJet.Tower.Sym.alpha_apply
+#print axioms GLCJet.Tower.Sym.lambda_apply
+#print axioms GLCJet.Tower.Sym.rho_apply
+#print axioms GLCJet.Tower.Sym.beta_apply
+#print axioms GLCJet.Tower.Sym.forward
+#print axioms GLCJet.Tower.Sym.reverse
+#print axioms GLCJet.Tower.Sym.forward_eq
+#print axioms GLCJet.Tower.Sym.reverse_eq
+#print axioms GLCJet.Tower.Sym.forward_apply
+#print axioms GLCJet.Tower.Sym.reverse_apply
+#print axioms GLCJet.Tower.Sym.x
+#print axioms GLCJet.Tower.Sym.y
+#print axioms GLCJet.Tower.Sym.z
+#print axioms GLCJet.Tower.Sym.probe
+#print axioms GLCJet.Tower.Sym.probe_pure
+#print axioms GLCJet.Tower.Sym.clockwise
+#print axioms GLCJet.Tower.Sym.anticlockwise
+#print axioms GLCJet.Tower.Sym.plusCycle
+#print axioms GLCJet.Tower.Sym.minusCycle
+#print axioms GLCJet.Tower.Sym.signed_hexagons
+#print axioms GLCJet.Tower.Sym.rational_control
+#print axioms GLCJet.Tower.ScalarCheck.determined
+#print axioms GLCJet.Tower.ScalarCheck.functions
+#print axioms GLCJet.Tower.ScalarCheck.target_eval
+#print axioms GLCJet.Tower.ScalarCheck.output
+#print axioms GLCJet.Tower.ScalarCheck.output_eq
+#print axioms GLCJet.Tower.ScalarCheck.unit_output
+#print axioms GLCJet.Tower.ScalarCheck.right_coeff
+#print axioms GLCJet.Tower.ScalarCheck.recover_scalar
+#print axioms GLCJet.Tower.ScalarCheck.expansion_iff
+#print axioms GLCJet.Tower.ScalarCheck.normalized_coordinates
+#print axioms GLCJet.Tower.ScalarCheck.slope
+#print axioms GLCJet.Tower.ScalarCheck.signed_control
+#print axioms KaehlerDifferential.mvPolynomialBasis_repr_apply
+#print axioms GLCJet.PolynomialLine.B
+#print axioms GLCJet.PolynomialLine.x
+#print axioms GLCJet.PolynomialLine.form
+#print axioms GLCJet.PolynomialLine.line
+#print axioms GLCJet.PolynomialLine.rule
+#print axioms GLCJet.PolynomialLine.frame
+#print axioms GLCJet.PolynomialLine.flat
+#print axioms GLCJet.PolynomialLine.U
+#print axioms GLCJet.PolynomialLine.J
+#print axioms GLCJet.PolynomialLine.T
+#print axioms GLCJet.PolynomialLine.e
+#print axioms GLCJet.PolynomialLine.normalized
+#print axioms GLCJet.PolynomialLine.ThreeLaw
+#print axioms GLCJet.PolynomialLine.single_entry
+#print axioms GLCJet.PolynomialLine.cocycle
+#print axioms GLCJet.PolynomialLine.cutOne
+#print axioms GLCJet.PolynomialLine.first_form
+#print axioms GLCJet.PolynomialLine.recover
+#print axioms GLCJet.PolynomialLine.q
+#print axioms GLCJet.PolynomialLine.second_term
+#print axioms GLCJet.PolynomialLine.expansion
+#print axioms GLCJet.PolynomialLine.coefficient
+#print axioms GLCJet.PolynomialLine.monomial_read
+#print axioms GLCJet.PolynomialLine.coefficients
+#print axioms GLCJet.PolynomialLine.cov
+#print axioms GLCJet.PolynomialLine.divided_on_frame
+#print axioms GLCJet.PolynomialLine.atTwo
+#print axioms GLCJet.PolynomialLine.signed_test
+#print axioms GLCJet.PolynomialLine.quadratic_required
+#print axioms GLCJet.PolynomialLine.opposite
+#print axioms GLCJet.PolynomialLine.cut_opposite
+#print axioms GLCJet.PolynomialLine.linearAtTwo
+#print axioms GLCJet.PolynomialLine.orientation
+#print axioms GLCJet.PolynomialLine.instFormallyEtaleB
+noncomputable section
+example := @GLCJet.Tower.Sym.unit_monoidal
+example := @GLCJet.Tower.Sym.counit_monoidal
+example := @GLCJet.Tower.Sym.signed_hexagons
+example := @GLCJet.Tower.Sym.rational_control
+example := @GLCJet.Tower.Ten.at_jet
+example := @GLCJet.Tower.ScalarCheck.signed_control
+example := @GLCJet.PolynomialLine.signed_test
+example := @GLCJet.PolynomialLine.quadratic_required
+end
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -45530,6 +45729,175 @@ expected = {
     "GLCJet.Tower.Cat.unit",
     "GLCJet.Tower.Cat.counit",
     "GLCJet.Tower.Cat.equivalence",
+    "GLCJet.Tower.Ten.dist",
+    "GLCJet.Tower.Ten.join",
+    "GLCJet.Tower.Ten.join_gen",
+    "GLCJet.Tower.Ten.join_left",
+    "GLCJet.Tower.Ten.join_right",
+    "GLCJet.Tower.Ten.product",
+    "GLCJet.Tower.Ten.product_join",
+    "GLCJet.Tower.Ten.product_gen",
+    "GLCJet.Tower.Ten.on_pairs",
+    "GLCJet.Tower.Ten.product_refl",
+    "GLCJet.Tower.Ten.product_trans",
+    "GLCJet.Tower.Ten.send_join",
+    "GLCJet.Tower.Ten.extend_gen",
+    "GLCJet.Tower.Ten.extend_product",
+    "GLCJet.Tower.Ten.pairIso",
+    "GLCJet.Tower.Ten.normal",
+    "GLCJet.Tower.Ten.trunc",
+    "GLCJet.Tower.Ten.face",
+    "GLCJet.Tower.Ten.law",
+    "GLCJet.Tower.Ten.tensor",
+    "GLCJet.Tower.Ten.join_add",
+    "GLCJet.Tower.Ten.add_join",
+    "GLCJet.Tower.Ten.nil",
+    "GLCJet.Tower.Ten.pack_fst",
+    "GLCJet.Tower.Ten.pack_snd",
+    "GLCJet.Tower.Ten.Formula",
+    "GLCJet.Tower.Ten.first",
+    "GLCJet.Tower.Ten.formula_unique",
+    "GLCJet.Tower.Ten.calculated",
+    "GLCJet.Tower.Ten.exists_tensor",
+    "GLCJet.Tower.Ten.transport_eq",
+    "GLCJet.Tower.Ten.lift_join",
+    "GLCJet.Tower.Ten.product_natural",
+    "GLCJet.Tower.Ten.natural",
+    "GLCJet.Tower.Ten.flatten",
+    "GLCJet.Tower.Ten.tensorBase",
+    "GLCJet.Tower.Ten.tensorObj",
+    "GLCJet.Tower.Ten.tensor_formula",
+    "GLCJet.Tower.Ten.at_jet",
+    "GLCJet.Tower.Ten.on_system",
+    "GLCJet.Tower.Ten.natural_square",
+    "GLCJet.Tower.Ten.tensorMap",
+    "GLCJet.Tower.Ten.on_arrows",
+    "GLCJet.Tower.Ten.rowAt",
+    "GLCJet.Tower.Ten.row_gen",
+    "GLCJet.Tower.Ten.readPair",
+    "GLCJet.Tower.Ten.read_product",
+    "GLCJet.Tower.Ten.diagonal_eval",
+    "GLCJet.Tower.Ten.diagonal_value",
+    "GLCJet.Tower.Ten.planeConn",
+    "GLCJet.Tower.Ten.plane_system",
+    "GLCJet.Tower.Ten.observed",
+    "GLCJet.Tower.Ten.measured",
+    "GLCJet.Tower.Ten.mixed",
+    "GLCJet.Tower.Sym.scalarOp",
+    "GLCJet.Tower.Sym.scalar_rule",
+    "GLCJet.Tower.Sym.scalar_one",
+    "GLCJet.Tower.Sym.scalar_flat",
+    "GLCJet.Tower.Sym.point",
+    "GLCJet.Tower.Sym.line",
+    "GLCJet.Tower.Sym.backwards",
+    "GLCJet.Tower.Sym.liftIso",
+    "GLCJet.Tower.Sym.left_h",
+    "GLCJet.Tower.Sym.right_h",
+    "GLCJet.Tower.Sym.swap_h",
+    "GLCJet.Tower.Sym.assoc_h",
+    "GLCJet.Tower.Sym.underlying",
+    "GLCJet.Tower.Sym.faithful",
+    "GLCJet.Tower.Sym.operations",
+    "GLCJet.Tower.Sym.dataConn",
+    "GLCJet.Tower.Sym.connMono",
+    "GLCJet.Tower.Sym.faithfulMono",
+    "GLCJet.Tower.Sym.exchange",
+    "GLCJet.Tower.Sym.connSym",
+    "GLCJet.Tower.Sym.jetMono",
+    "GLCJet.Tower.Sym.diffMono",
+    "GLCJet.Tower.Sym.intMono",
+    "GLCJet.Tower.Sym.eqMono",
+    "GLCJet.Tower.Sym.tensor_system",
+    "GLCJet.Tower.Sym.endpoint",
+    "GLCJet.Tower.Sym.tensor_arrow",
+    "GLCJet.Tower.Sym.diff_tensor",
+    "GLCJet.Tower.Sym.integrateMono",
+    "GLCJet.Tower.Sym.int_tensor",
+    "GLCJet.Tower.Sym.int_unit",
+    "GLCJet.Tower.Sym.diff_unit",
+    "GLCJet.Tower.Sym.jetSwap",
+    "GLCJet.Tower.Sym.jetSym",
+    "GLCJet.Tower.Sym.diffBraided",
+    "GLCJet.Tower.Sym.intBraided",
+    "GLCJet.Tower.Sym.unit_monoidal",
+    "GLCJet.Tower.Sym.counit_monoidal",
+    "GLCJet.Tower.Sym.eval",
+    "GLCJet.Tower.Sym.eval_one",
+    "GLCJet.Tower.Sym.scalar",
+    "GLCJet.Tower.Sym.scalar_gen",
+    "GLCJet.Tower.Sym.scalar_ext",
+    "GLCJet.Tower.Sym.scalar_extend",
+    "GLCJet.Tower.Sym.canonical",
+    "GLCJet.Tower.Sym.scalar_system",
+    "GLCJet.Tower.Sym.scalar_normalization",
+    "GLCJet.Tower.Sym.alpha_apply",
+    "GLCJet.Tower.Sym.lambda_apply",
+    "GLCJet.Tower.Sym.rho_apply",
+    "GLCJet.Tower.Sym.beta_apply",
+    "GLCJet.Tower.Sym.forward",
+    "GLCJet.Tower.Sym.reverse",
+    "GLCJet.Tower.Sym.forward_eq",
+    "GLCJet.Tower.Sym.reverse_eq",
+    "GLCJet.Tower.Sym.forward_apply",
+    "GLCJet.Tower.Sym.reverse_apply",
+    "GLCJet.Tower.Sym.x",
+    "GLCJet.Tower.Sym.y",
+    "GLCJet.Tower.Sym.z",
+    "GLCJet.Tower.Sym.probe",
+    "GLCJet.Tower.Sym.probe_pure",
+    "GLCJet.Tower.Sym.clockwise",
+    "GLCJet.Tower.Sym.anticlockwise",
+    "GLCJet.Tower.Sym.plusCycle",
+    "GLCJet.Tower.Sym.minusCycle",
+    "GLCJet.Tower.Sym.signed_hexagons",
+    "GLCJet.Tower.Sym.rational_control",
+    "GLCJet.Tower.ScalarCheck.determined",
+    "GLCJet.Tower.ScalarCheck.functions",
+    "GLCJet.Tower.ScalarCheck.target_eval",
+    "GLCJet.Tower.ScalarCheck.output",
+    "GLCJet.Tower.ScalarCheck.output_eq",
+    "GLCJet.Tower.ScalarCheck.unit_output",
+    "GLCJet.Tower.ScalarCheck.right_coeff",
+    "GLCJet.Tower.ScalarCheck.recover_scalar",
+    "GLCJet.Tower.ScalarCheck.expansion_iff",
+    "GLCJet.Tower.ScalarCheck.normalized_coordinates",
+    "GLCJet.Tower.ScalarCheck.slope",
+    "GLCJet.Tower.ScalarCheck.signed_control",
+    "KaehlerDifferential.mvPolynomialBasis_repr_apply",
+    "GLCJet.PolynomialLine.B",
+    "GLCJet.PolynomialLine.x",
+    "GLCJet.PolynomialLine.form",
+    "GLCJet.PolynomialLine.line",
+    "GLCJet.PolynomialLine.rule",
+    "GLCJet.PolynomialLine.frame",
+    "GLCJet.PolynomialLine.flat",
+    "GLCJet.PolynomialLine.U",
+    "GLCJet.PolynomialLine.J",
+    "GLCJet.PolynomialLine.T",
+    "GLCJet.PolynomialLine.e",
+    "GLCJet.PolynomialLine.normalized",
+    "GLCJet.PolynomialLine.ThreeLaw",
+    "GLCJet.PolynomialLine.single_entry",
+    "GLCJet.PolynomialLine.cocycle",
+    "GLCJet.PolynomialLine.cutOne",
+    "GLCJet.PolynomialLine.first_form",
+    "GLCJet.PolynomialLine.recover",
+    "GLCJet.PolynomialLine.q",
+    "GLCJet.PolynomialLine.second_term",
+    "GLCJet.PolynomialLine.expansion",
+    "GLCJet.PolynomialLine.coefficient",
+    "GLCJet.PolynomialLine.monomial_read",
+    "GLCJet.PolynomialLine.coefficients",
+    "GLCJet.PolynomialLine.cov",
+    "GLCJet.PolynomialLine.divided_on_frame",
+    "GLCJet.PolynomialLine.atTwo",
+    "GLCJet.PolynomialLine.signed_test",
+    "GLCJet.PolynomialLine.quadratic_required",
+    "GLCJet.PolynomialLine.opposite",
+    "GLCJet.PolynomialLine.cut_opposite",
+    "GLCJet.PolynomialLine.linearAtTwo",
+    "GLCJet.PolynomialLine.orientation",
+    "GLCJet.PolynomialLine.instFormallyEtaleB",
     "GLCFoundations.FilteredField.RelativeStage.cell",
     "GLCFoundations.FilteredField.RelativeStage.drop",
     "GLCFoundations.FilteredField.RelativeStage.Fill",
