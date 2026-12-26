@@ -7314,3 +7314,19 @@ coefficients in the order-two quotient. The
 [upstream crosswalk](UPSTREAM-RANK-ONE-COMPARISON.md) distinguishes
 verified local formulas from the native action and comparison still
 needed on Jordan–Anthropic's own pin.
+
+### Intrinsic word comparison without a linear splitting
+
+For an arbitrary faithfully flat cover, the intrinsic word Hom
+comparison is a quasi-isomorphism for bounded, degreewise
+projective nonnegative sources and nonnegative targets. It gives
+a based simplicial homotopy equivalence after good truncation and
+Dold–Kan without a chosen linear retraction. In the specified
+resolution range the ordinary derived comparison preserves units
+and composition, and changes of projective resolution yield actual
+inverse vertices and homotopies in the intrinsic word mapping space.
+The integral control uses the cover Z[1/2] × Z[1/3] over Z with
+zero linear dual: multiplication by three preserves a nonzero
+order-two class while multiplication by two kills it.
+An enriched inverse and the localization/descent universal property
+remain separate; the result is not for unbounded sources.

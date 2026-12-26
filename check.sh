@@ -806,6 +806,26 @@ import GLCJetSymAction
 import GLCJetSymControl
 import GLCJetTenRead
 import GLCJetTenControl
+import GLCAmitsurEffaceSlot
+import GLCAmitsurEffacePrism
+import GLCAmitsurEffaceTotal
+import GLCAmitsurEffaceQuot
+import GLCAmitsurEffaceRows
+import GLCAmitsurEffaceStep
+import GLCAmitsurEffaceWord
+import GLCAmitsurEffaceIso
+import GLCAmitsurEffaceTest
+import GLCAmitsurUnsplitDK
+import GLCAmitsurOrdinaryVertex
+import GLCAmitsurOrdinaryMap
+import GLCAmitsurOrdinaryDerived
+import GLCAmitsurOrdinaryResolution
+import GLCAmitsurInvertTrack
+import GLCAmitsurInvertWhisker
+import GLCAmitsurInvertInverse
+import GLCAmitsurUnsplitTest
+import GLCAmitsurInvertTest
+import GLCAmitsurOrdinaryTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -43653,6 +43673,361 @@ example := @GLCJet.Tower.ScalarCheck.signed_control
 example := @GLCJet.PolynomialLine.signed_test
 example := @GLCJet.PolynomialLine.quadratic_required
 end
+#print axioms GLCAmitsurEfface.big
+#print axioms GLCAmitsurEfface.inc
+#print axioms GLCAmitsurEfface.route
+#print axioms GLCAmitsurEfface.route_apply
+#print axioms GLCAmitsurEfface.move
+#print axioms GLCAmitsurEfface.route_natural
+#print axioms GLCAmitsurEfface.route_tail
+#print axioms GLCAmitsurEfface.route_head
+#print axioms GLCAmitsurEfface.eff_stretch
+#print axioms GLCAmitsurEfface.eff_insertAt
+#print axioms GLCAmitsurEfface.eff_prism
+#print axioms GLCAmitsurEfface.eff_K
+#print axioms GLCAmitsurEfface.eff_stretch_rest
+#print axioms GLCAmitsurEfface.eff_insert_sub
+#print axioms GLCAmitsurEfface.eff_prism_sub
+#print axioms GLCAmitsurEfface.eff_insert_rest
+#print axioms GLCAmitsurEfface.eff_prism_merge
+#print axioms GLCAmitsurEfface.eff_prism_rest
+#print axioms GLCAmitsurEfface.eff_prism_front
+#print axioms GLCAmitsurEfface.eff_contract
+#print axioms GLCAmitsurEfface.eff_vertex
+#print axioms GLCAmitsurEfface.eff_prism_normal
+#print axioms GLCAmitsurEfface.eff_K_normal
+#print axioms GLCAmitsurEfface.eff_insert_signed
+#print axioms GLCAmitsurEfface.eff_prism_signed
+#print axioms GLCAmitsurEfface.eff_K_signed
+#print axioms GLCAmitsurEfface.eff_K_total
+#print axioms GLCAmitsurEfface.eff_total_contract
+#print axioms GLCAmitsurEfface.eff_total_vertex
+#print axioms GLCAmitsurEfface.eff_insert_fits
+#print axioms GLCAmitsurEfface.eff_prism_fits
+#print axioms GLCAmitsurEfface.eff_K_fits
+#print axioms GLCAmitsurEfface.push
+#print axioms GLCAmitsurEfface.eff_total
+#print axioms GLCAmitsurEfface.eff_strict
+#print axioms GLCAmitsurEfface.smaller
+#print axioms GLCAmitsurEfface.modOut
+#print axioms GLCAmitsurEfface.surj
+#print axioms GLCAmitsurEfface.seq_exact
+#print axioms GLCAmitsurEfface.inj
+#print axioms GLCAmitsurEfface.pow_flat
+#print axioms GLCAmitsurEfface.tensor_inj
+#print axioms GLCAmitsurEfface.tensor_exact
+#print axioms GLCAmitsurEfface.tensor_surj
+#print axioms GLCAmitsurEfface.Valid
+#print axioms GLCAmitsurEfface.valid_sub
+#print axioms GLCAmitsurEfface.valid_D
+#print axioms GLCAmitsurEfface.valid_vertex
+#print axioms GLCAmitsurEfface.valid_push
+#print axioms GLCAmitsurEfface.push_total
+#print axioms GLCAmitsurEfface.push_vertex
+#print axioms GLCAmitsurEfface.lift_entry
+#print axioms GLCAmitsurEfface.lift_rows
+#print axioms GLCAmitsurEfface.push_injective
+#print axioms GLCAmitsurEfface.vertex_injective
+#print axioms GLCAmitsurEfface.push_zero
+#print axioms GLCAmitsurEfface.Relative
+#print axioms GLCAmitsurEfface.descend_vertex
+#print axioms GLCAmitsurEfface.lower
+#print axioms GLCAmitsurEfface.relative
+#print axioms GLCAmitsurEfface.Lifts
+#print axioms GLCAmitsurEfface.detect_boundary
+#print axioms GLCAmitsurEfface.lifts_boundary
+#print axioms GLCAmitsurEfface.lifts_cycles
+#print axioms GLCAmitsurEfface.compare
+#print axioms GLCAmitsurEfface.word_injective
+#print axioms GLCAmitsurEfface.word_lifts
+#print axioms GLCAmitsurEfface.word_quasiIso
+#print axioms GLCAmitsurEfface.word_iso
+#print axioms GLCAmitsurEfface.prod_flat
+#print axioms GLCAmitsurEfface.two
+#print axioms GLCAmitsurEfface.three
+#print axioms GLCAmitsurEfface.cover
+#print axioms GLCAmitsurEfface.integral_flat
+#print axioms GLCAmitsurEfface.kills_away
+#print axioms GLCAmitsurEfface.integral_dual
+#print axioms GLCAmitsurEfface.no_functional
+#print axioms GLCAmitsurEfface.integral_comparison
+#print axioms GLCAmitsurEfface.block
+#print axioms GLCAmitsurEfface.double
+#print axioms GLCAmitsurEfface.differential
+#print axioms GLCAmitsurEfface.disk
+#print axioms GLCAmitsurEfface.disk_bounded
+#print axioms GLCAmitsurEfface.disk_projective
+#print axioms GLCAmitsurEfface.integral_disk
+#print axioms GLCAmitsurEfface.generator
+#print axioms GLCAmitsurEfface.odd_class
+#print axioms GLCAmitsurEfface.odd_closed
+#print axioms GLCAmitsurEfface.odd_survives
+#print axioms GLCAmitsurUnsplit.good
+#print axioms GLCAmitsurUnsplit.counit
+#print axioms GLCAmitsurUnsplit.forward_quasi
+#print axioms GLCAmitsurUnsplit.image_normalized
+#print axioms GLCAmitsurUnsplit.embedding_based
+#print axioms GLCAmitsurUnsplit.image_class
+#print axioms GLCAmitsurUnsplit.triangle
+#print axioms GLCAmitsurUnsplit.L
+#print axioms GLCAmitsurUnsplit.lowerL
+#print axioms GLCAmitsurUnsplit.upperL
+#print axioms GLCAmitsurUnsplit.lowerR
+#print axioms GLCAmitsurUnsplit.projL
+#print axioms GLCAmitsurUnsplit.E
+#print axioms GLCAmitsurUnsplit.F
+#print axioms GLCAmitsurUnsplit.X
+#print axioms GLCAmitsurUnsplit.W
+#print axioms GLCAmitsurUnsplit.ι
+#print axioms GLCAmitsurUnsplit.base_coordinates
+#print axioms GLCAmitsurUnsplit.coordinates
+#print axioms GLCAmitsurUnsplit.generator
+#print axioms GLCAmitsurUnsplit.loopEdge
+#print axioms GLCAmitsurUnsplit.loop_coordinate
+#print axioms GLCAmitsurUnsplit.loop_live
+#print axioms GLCAmitsurUnsplit.loop_order
+#print axioms GLCAmitsurUnsplit.mapped
+#print axioms GLCAmitsurUnsplit.endpoints
+#print axioms GLCAmitsurUnsplit.integral_based
+#print axioms GLCAmitsurUnsplit.mapped_live
+#print axioms GLCAmitsurUnsplit.mapped_order
+#print axioms GLCAmitsurUnsplit.fills_double
+#print axioms GLCAmitsurUnsplit.fails_single
+#print axioms GLCAmitsurOrdinary.V
+#print axioms GLCAmitsurOrdinary.arrows
+#print axioms GLCAmitsurOrdinary.cycle
+#print axioms GLCAmitsurOrdinary.cycle_inj
+#print axioms GLCAmitsurOrdinary.component
+#print axioms GLCAmitsurOrdinary.onto
+#print axioms GLCAmitsurOrdinary.difference
+#print axioms GLCAmitsurOrdinary.component_iff
+#print axioms GLCAmitsurOrdinary.component_mul
+#print axioms GLCAmitsurOrdinary.component_unit
+#print axioms GLCAmitsurOrdinary.cylinder
+#print axioms GLCAmitsurOrdinary.send_component
+#print axioms GLCAmitsurOrdinary.based_bijective
+#print axioms GLCAmitsurOrdinary.W
+#print axioms GLCAmitsurOrdinary.lift
+#print axioms GLCAmitsurOrdinary.lift_bijective
+#print axioms GLCAmitsurOrdinary.baseClass
+#print axioms GLCAmitsurOrdinary.encode
+#print axioms GLCAmitsurOrdinary.base_onto
+#print axioms GLCAmitsurOrdinary.base_comp
+#print axioms GLCAmitsurOrdinary.encode_comp
+#print axioms GLCAmitsurOrdinary.encode_id
+#print axioms GLCAmitsurOrdinary.encode_onto
+#print axioms GLCAmitsurOrdinary.encode_eq
+#print axioms GLCAmitsurOrdinary.derived
+#print axioms GLCAmitsurOrdinary.derived_encode
+#print axioms GLCAmitsurOrdinary.derived_id
+#print axioms GLCAmitsurOrdinary.derived_comp
+#print axioms GLCAmitsurOrdinary.derived_vertices
+#print axioms GLCAmitsurOrdinary.point
+#print axioms GLCAmitsurOrdinary.point_class
+#print axioms GLCAmitsurOrdinary.represented
+#print axioms GLCAmitsurOrdinary.represented_class
+#print axioms GLCAmitsurOrdinary.map_point
+#print axioms GLCAmitsurOrdinary.changeMap
+#print axioms GLCAmitsurOrdinary.change_point
+#print axioms GLCAmitsurOrdinary.natural
+#print axioms GLCAmitsurOrdinary.pre_natural
+#print axioms GLCAmitsurOrdinary.resolved
+#print axioms GLCAmitsurOrdinary.resolution_change
+#print axioms GLCAmitsurOrdinary.resolved_comp
+#print axioms GLCAmitsurOrdinary.T
+#print axioms GLCAmitsurOrdinary.denom
+#print axioms GLCAmitsurOrdinary.compareRoof
+#print axioms GLCAmitsurOrdinary.product
+#print axioms GLCAmitsurOrdinary.read_product
+#print axioms GLCAmitsurOrdinary.two
+#print axioms GLCAmitsurOrdinary.three
+#print axioms GLCAmitsurOrdinary.even_product
+#print axioms GLCAmitsurOrdinary.odd_product
+#print axioms GLCAmitsurOrdinary.distinct
+#print axioms GLCAmitsurInvert.anchored
+#print axioms GLCAmitsurInvert.read_anchored
+#print axioms GLCAmitsurInvert.start
+#print axioms GLCAmitsurInvert.finish
+#print axioms GLCAmitsurInvert.path
+#print axioms GLCAmitsurInvert.path_read
+#print axioms GLCAmitsurInvert.path_start
+#print axioms GLCAmitsurInvert.point_read
+#print axioms GLCAmitsurInvert.path_finish
+#print axioms GLCAmitsurInvert.product
+#print axioms GLCAmitsurInvert.unit
+#print axioms GLCAmitsurInvert.act
+#print axioms GLCAmitsurInvert.sweep
+#print axioms GLCAmitsurInvert.sweep_end
+#print axioms GLCAmitsurInvert.moves
+#print axioms GLCAmitsurInvert.pre
+#print axioms GLCAmitsurInvert.post
+#print axioms GLCAmitsurInvert.pre_id
+#print axioms GLCAmitsurInvert.post_id
+#print axioms GLCAmitsurInvert.constant_mul
+#print axioms GLCAmitsurInvert.pre_comp
+#print axioms GLCAmitsurInvert.post_comp
+#print axioms GLCAmitsurInvert.pre_moves
+#print axioms GLCAmitsurInvert.post_moves
+#print axioms GLCAmitsurInvert.Inverse
+#print axioms GLCAmitsurInvert.pre_inverse
+#print axioms GLCAmitsurInvert.post_inverse
+#print axioms GLCAmitsurInvert.ofTracks
+#print axioms GLCAmitsurInvert.chainInverse
+#print axioms GLCAmitsurInvert.invert
+#print axioms GLCAmitsurInvert.C
+#print axioms GLCAmitsurInvert.x
+#print axioms GLCAmitsurInvert.genuine
+#print axioms GLCAmitsurInvert.over_quotient
+#print axioms GLCAmitsurInvert.automatic
+#print axioms GLCAmitsurInvert.first
+#print axioms GLCAmitsurInvert.second
+#print axioms GLCAmitsurInvert.chosen
+#print axioms GLCAmitsurInvert.actual_inverse
+#print axioms GLCAmitsurInvert.signedMap
+#print axioms GLCAmitsurInvert.reflects
+#print axioms GLCAmitsurInvert.evaluate
+#print axioms GLCAmitsurInvert.plus
+#print axioms GLCAmitsurInvert.minus
+#print axioms GLCAmitsurInvert.score
+#print axioms GLCAmitsurInvert.score_path
+#print axioms GLCAmitsurInvert.left_score
+#print axioms GLCAmitsurInvert.right_score
+#print axioms GLCAmitsurInvert.reverse_score
+#print axioms GLCAmitsurInvert.opposite
+#print axioms GLCAmitsurInvert.nondegenerate
+namespace GLCAmitsurEffaceSmoke
+noncomputable section
+
+example := @GLCAmitsurEfface.route_natural
+example := @GLCAmitsurEfface.eff_K_normal
+example := @GLCAmitsurEfface.eff_total
+example := @GLCAmitsurEfface.eff_strict
+example := @GLCAmitsurEfface.seq_exact
+example := @GLCAmitsurEfface.tensor_inj
+example := @GLCAmitsurEfface.tensor_exact
+example := @GLCAmitsurEfface.lift_rows
+example := @GLCAmitsurEfface.lower
+example := @GLCAmitsurEfface.relative
+example := @GLCAmitsurEfface.compare
+example := @GLCAmitsurEfface.word_lifts
+example := @GLCAmitsurEfface.word_quasiIso
+example := @GLCAmitsurEfface.word_iso
+example := @GLCAmitsurEfface.integral_flat
+example := @GLCAmitsurEfface.integral_dual
+example := @GLCAmitsurEfface.no_functional
+example := @GLCAmitsurEfface.integral_disk
+example := @GLCAmitsurEfface.odd_closed
+example := @GLCAmitsurEfface.odd_survives
+
+end
+end GLCAmitsurEffaceSmoke
+
+namespace GLCAmitsurUnsplitSmoke
+noncomputable section
+
+example := @GLCAmitsurUnsplit.good
+example := @GLCAmitsurUnsplit.counit
+example := @GLCAmitsurUnsplit.forward_quasi
+example := @GLCAmitsurUnsplit.image_normalized
+example := @GLCAmitsurUnsplit.embedding_based
+example := @GLCAmitsurUnsplit.image_class
+example := @GLCAmitsurUnsplit.triangle
+example := @GLCAmitsurUnsplit.coordinates
+example := @GLCAmitsurUnsplit.loop_coordinate
+example := @GLCAmitsurUnsplit.loop_live
+example := @GLCAmitsurUnsplit.loop_order
+example := @GLCAmitsurUnsplit.endpoints
+example := @GLCAmitsurUnsplit.integral_based
+example := @GLCAmitsurUnsplit.mapped_live
+example := @GLCAmitsurUnsplit.mapped_order
+example := @GLCAmitsurUnsplit.fills_double
+example := @GLCAmitsurUnsplit.fails_single
+
+end
+end GLCAmitsurUnsplitSmoke
+
+namespace GLCAmitsurOrdinarySmoke
+noncomputable section
+
+example := @GLCAmitsurOrdinary.cycle_inj
+example := @GLCAmitsurOrdinary.onto
+example := @GLCAmitsurOrdinary.difference
+example := @GLCAmitsurOrdinary.component_iff
+example := @GLCAmitsurOrdinary.component_mul
+example := @GLCAmitsurOrdinary.component_unit
+example := @GLCAmitsurOrdinary.cylinder
+example := @GLCAmitsurOrdinary.send_component
+example := @GLCAmitsurOrdinary.based_bijective
+example := @GLCAmitsurOrdinary.lift_bijective
+example := @GLCAmitsurOrdinary.encode_comp
+example := @GLCAmitsurOrdinary.encode_eq
+example := @GLCAmitsurOrdinary.encode_onto
+example := @GLCAmitsurOrdinary.derived
+example := @GLCAmitsurOrdinary.derived_encode
+example := @GLCAmitsurOrdinary.derived_comp
+example := @GLCAmitsurOrdinary.derived_id
+example := @GLCAmitsurOrdinary.derived_vertices
+example := @GLCAmitsurOrdinary.represented_class
+example := @GLCAmitsurOrdinary.change_point
+example := @GLCAmitsurOrdinary.natural
+example := @GLCAmitsurOrdinary.pre_natural
+example := @GLCAmitsurOrdinary.resolved
+example := @GLCAmitsurOrdinary.resolution_change
+example := @GLCAmitsurOrdinary.resolved_comp
+example := @GLCAmitsurOrdinary.read_product
+example := @GLCAmitsurOrdinary.even_product
+example := @GLCAmitsurOrdinary.odd_product
+example := @GLCAmitsurOrdinary.distinct
+
+end
+end GLCAmitsurOrdinarySmoke
+
+namespace GLCAmitsurInvertSmoke
+noncomputable section
+
+example := @GLCAmitsurInvert.read_anchored
+example := @GLCAmitsurInvert.start
+example := @GLCAmitsurInvert.finish
+example := @GLCAmitsurInvert.path
+example := @GLCAmitsurInvert.path_read
+example := @GLCAmitsurInvert.path_start
+example := @GLCAmitsurInvert.point_read
+example := @GLCAmitsurInvert.path_finish
+example := @GLCAmitsurInvert.product
+example := @GLCAmitsurInvert.unit
+example := @GLCAmitsurInvert.sweep
+example := @GLCAmitsurInvert.sweep_end
+example := @GLCAmitsurInvert.moves
+example := @GLCAmitsurInvert.pre_id
+example := @GLCAmitsurInvert.post_id
+example := @GLCAmitsurInvert.constant_mul
+example := @GLCAmitsurInvert.pre_comp
+example := @GLCAmitsurInvert.post_comp
+example := @GLCAmitsurInvert.pre_moves
+example := @GLCAmitsurInvert.post_moves
+example := @GLCAmitsurInvert.Inverse
+example := @GLCAmitsurInvert.pre_inverse
+example := @GLCAmitsurInvert.post_inverse
+example := @GLCAmitsurInvert.ofTracks
+example := @GLCAmitsurInvert.chainInverse
+example := @GLCAmitsurInvert.invert
+example := @GLCAmitsurInvert.genuine
+example := @GLCAmitsurInvert.over_quotient
+example := @GLCAmitsurInvert.automatic
+example := @GLCAmitsurInvert.chosen
+example := @GLCAmitsurInvert.actual_inverse
+example := @GLCAmitsurInvert.reflects
+example := @GLCAmitsurInvert.plus
+example := @GLCAmitsurInvert.minus
+example := @GLCAmitsurInvert.score_path
+example := @GLCAmitsurInvert.left_score
+example := @GLCAmitsurInvert.right_score
+example := @GLCAmitsurInvert.reverse_score
+example := @GLCAmitsurInvert.opposite
+example := @GLCAmitsurInvert.nondegenerate
+
+end
+end GLCAmitsurInvertSmoke
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -44944,6 +45319,228 @@ expected = {
     "GLCAmitsurDG.relative",
     "GLCAmitsurDG.Strong",
     "GLCAmitsurDG.strong_of_split",
+    "GLCAmitsurEfface.big",
+    "GLCAmitsurEfface.inc",
+    "GLCAmitsurEfface.route",
+    "GLCAmitsurEfface.route_apply",
+    "GLCAmitsurEfface.move",
+    "GLCAmitsurEfface.route_natural",
+    "GLCAmitsurEfface.route_tail",
+    "GLCAmitsurEfface.route_head",
+    "GLCAmitsurEfface.eff_stretch",
+    "GLCAmitsurEfface.eff_insertAt",
+    "GLCAmitsurEfface.eff_prism",
+    "GLCAmitsurEfface.eff_K",
+    "GLCAmitsurEfface.eff_stretch_rest",
+    "GLCAmitsurEfface.eff_insert_sub",
+    "GLCAmitsurEfface.eff_prism_sub",
+    "GLCAmitsurEfface.eff_insert_rest",
+    "GLCAmitsurEfface.eff_prism_merge",
+    "GLCAmitsurEfface.eff_prism_rest",
+    "GLCAmitsurEfface.eff_prism_front",
+    "GLCAmitsurEfface.eff_contract",
+    "GLCAmitsurEfface.eff_vertex",
+    "GLCAmitsurEfface.eff_prism_normal",
+    "GLCAmitsurEfface.eff_K_normal",
+    "GLCAmitsurEfface.eff_insert_signed",
+    "GLCAmitsurEfface.eff_prism_signed",
+    "GLCAmitsurEfface.eff_K_signed",
+    "GLCAmitsurEfface.eff_K_total",
+    "GLCAmitsurEfface.eff_total_contract",
+    "GLCAmitsurEfface.eff_total_vertex",
+    "GLCAmitsurEfface.eff_insert_fits",
+    "GLCAmitsurEfface.eff_prism_fits",
+    "GLCAmitsurEfface.eff_K_fits",
+    "GLCAmitsurEfface.push",
+    "GLCAmitsurEfface.eff_total",
+    "GLCAmitsurEfface.eff_strict",
+    "GLCAmitsurEfface.smaller",
+    "GLCAmitsurEfface.modOut",
+    "GLCAmitsurEfface.surj",
+    "GLCAmitsurEfface.seq_exact",
+    "GLCAmitsurEfface.inj",
+    "GLCAmitsurEfface.pow_flat",
+    "GLCAmitsurEfface.tensor_inj",
+    "GLCAmitsurEfface.tensor_exact",
+    "GLCAmitsurEfface.tensor_surj",
+    "GLCAmitsurEfface.Valid",
+    "GLCAmitsurEfface.valid_sub",
+    "GLCAmitsurEfface.valid_D",
+    "GLCAmitsurEfface.valid_vertex",
+    "GLCAmitsurEfface.valid_push",
+    "GLCAmitsurEfface.push_total",
+    "GLCAmitsurEfface.push_vertex",
+    "GLCAmitsurEfface.lift_entry",
+    "GLCAmitsurEfface.lift_rows",
+    "GLCAmitsurEfface.push_injective",
+    "GLCAmitsurEfface.vertex_injective",
+    "GLCAmitsurEfface.push_zero",
+    "GLCAmitsurEfface.Relative",
+    "GLCAmitsurEfface.descend_vertex",
+    "GLCAmitsurEfface.lower",
+    "GLCAmitsurEfface.relative",
+    "GLCAmitsurEfface.Lifts",
+    "GLCAmitsurEfface.detect_boundary",
+    "GLCAmitsurEfface.lifts_boundary",
+    "GLCAmitsurEfface.lifts_cycles",
+    "GLCAmitsurEfface.compare",
+    "GLCAmitsurEfface.word_injective",
+    "GLCAmitsurEfface.word_lifts",
+    "GLCAmitsurEfface.word_quasiIso",
+    "GLCAmitsurEfface.word_iso",
+    "GLCAmitsurEfface.prod_flat",
+    "GLCAmitsurEfface.two",
+    "GLCAmitsurEfface.three",
+    "GLCAmitsurEfface.cover",
+    "GLCAmitsurEfface.integral_flat",
+    "GLCAmitsurEfface.kills_away",
+    "GLCAmitsurEfface.integral_dual",
+    "GLCAmitsurEfface.no_functional",
+    "GLCAmitsurEfface.integral_comparison",
+    "GLCAmitsurEfface.block",
+    "GLCAmitsurEfface.double",
+    "GLCAmitsurEfface.differential",
+    "GLCAmitsurEfface.disk",
+    "GLCAmitsurEfface.disk_bounded",
+    "GLCAmitsurEfface.disk_projective",
+    "GLCAmitsurEfface.integral_disk",
+    "GLCAmitsurEfface.generator",
+    "GLCAmitsurEfface.odd_class",
+    "GLCAmitsurEfface.odd_closed",
+    "GLCAmitsurEfface.odd_survives",
+    "GLCAmitsurUnsplit.good",
+    "GLCAmitsurUnsplit.counit",
+    "GLCAmitsurUnsplit.forward_quasi",
+    "GLCAmitsurUnsplit.image_normalized",
+    "GLCAmitsurUnsplit.embedding_based",
+    "GLCAmitsurUnsplit.image_class",
+    "GLCAmitsurUnsplit.triangle",
+    "GLCAmitsurUnsplit.L",
+    "GLCAmitsurUnsplit.lowerL",
+    "GLCAmitsurUnsplit.upperL",
+    "GLCAmitsurUnsplit.lowerR",
+    "GLCAmitsurUnsplit.projL",
+    "GLCAmitsurUnsplit.E",
+    "GLCAmitsurUnsplit.F",
+    "GLCAmitsurUnsplit.X",
+    "GLCAmitsurUnsplit.W",
+    "GLCAmitsurUnsplit.ι",
+    "GLCAmitsurUnsplit.base_coordinates",
+    "GLCAmitsurUnsplit.coordinates",
+    "GLCAmitsurUnsplit.generator",
+    "GLCAmitsurUnsplit.loopEdge",
+    "GLCAmitsurUnsplit.loop_coordinate",
+    "GLCAmitsurUnsplit.loop_live",
+    "GLCAmitsurUnsplit.loop_order",
+    "GLCAmitsurUnsplit.mapped",
+    "GLCAmitsurUnsplit.endpoints",
+    "GLCAmitsurUnsplit.integral_based",
+    "GLCAmitsurUnsplit.mapped_live",
+    "GLCAmitsurUnsplit.mapped_order",
+    "GLCAmitsurUnsplit.fills_double",
+    "GLCAmitsurUnsplit.fails_single",
+    "GLCAmitsurOrdinary.V",
+    "GLCAmitsurOrdinary.arrows",
+    "GLCAmitsurOrdinary.cycle",
+    "GLCAmitsurOrdinary.cycle_inj",
+    "GLCAmitsurOrdinary.component",
+    "GLCAmitsurOrdinary.onto",
+    "GLCAmitsurOrdinary.difference",
+    "GLCAmitsurOrdinary.component_iff",
+    "GLCAmitsurOrdinary.component_mul",
+    "GLCAmitsurOrdinary.component_unit",
+    "GLCAmitsurOrdinary.cylinder",
+    "GLCAmitsurOrdinary.send_component",
+    "GLCAmitsurOrdinary.based_bijective",
+    "GLCAmitsurOrdinary.W",
+    "GLCAmitsurOrdinary.lift",
+    "GLCAmitsurOrdinary.lift_bijective",
+    "GLCAmitsurOrdinary.baseClass",
+    "GLCAmitsurOrdinary.encode",
+    "GLCAmitsurOrdinary.base_onto",
+    "GLCAmitsurOrdinary.base_comp",
+    "GLCAmitsurOrdinary.encode_comp",
+    "GLCAmitsurOrdinary.encode_id",
+    "GLCAmitsurOrdinary.encode_onto",
+    "GLCAmitsurOrdinary.encode_eq",
+    "GLCAmitsurOrdinary.derived",
+    "GLCAmitsurOrdinary.derived_encode",
+    "GLCAmitsurOrdinary.derived_id",
+    "GLCAmitsurOrdinary.derived_comp",
+    "GLCAmitsurOrdinary.derived_vertices",
+    "GLCAmitsurOrdinary.point",
+    "GLCAmitsurOrdinary.point_class",
+    "GLCAmitsurOrdinary.represented",
+    "GLCAmitsurOrdinary.represented_class",
+    "GLCAmitsurOrdinary.map_point",
+    "GLCAmitsurOrdinary.changeMap",
+    "GLCAmitsurOrdinary.change_point",
+    "GLCAmitsurOrdinary.natural",
+    "GLCAmitsurOrdinary.pre_natural",
+    "GLCAmitsurOrdinary.resolved",
+    "GLCAmitsurOrdinary.resolution_change",
+    "GLCAmitsurOrdinary.resolved_comp",
+    "GLCAmitsurOrdinary.T",
+    "GLCAmitsurOrdinary.denom",
+    "GLCAmitsurOrdinary.compareRoof",
+    "GLCAmitsurOrdinary.product",
+    "GLCAmitsurOrdinary.read_product",
+    "GLCAmitsurOrdinary.two",
+    "GLCAmitsurOrdinary.three",
+    "GLCAmitsurOrdinary.even_product",
+    "GLCAmitsurOrdinary.odd_product",
+    "GLCAmitsurOrdinary.distinct",
+    "GLCAmitsurInvert.anchored",
+    "GLCAmitsurInvert.read_anchored",
+    "GLCAmitsurInvert.start",
+    "GLCAmitsurInvert.finish",
+    "GLCAmitsurInvert.path",
+    "GLCAmitsurInvert.path_read",
+    "GLCAmitsurInvert.path_start",
+    "GLCAmitsurInvert.point_read",
+    "GLCAmitsurInvert.path_finish",
+    "GLCAmitsurInvert.product",
+    "GLCAmitsurInvert.unit",
+    "GLCAmitsurInvert.act",
+    "GLCAmitsurInvert.sweep",
+    "GLCAmitsurInvert.sweep_end",
+    "GLCAmitsurInvert.moves",
+    "GLCAmitsurInvert.pre",
+    "GLCAmitsurInvert.post",
+    "GLCAmitsurInvert.pre_id",
+    "GLCAmitsurInvert.post_id",
+    "GLCAmitsurInvert.constant_mul",
+    "GLCAmitsurInvert.pre_comp",
+    "GLCAmitsurInvert.post_comp",
+    "GLCAmitsurInvert.pre_moves",
+    "GLCAmitsurInvert.post_moves",
+    "GLCAmitsurInvert.Inverse",
+    "GLCAmitsurInvert.pre_inverse",
+    "GLCAmitsurInvert.post_inverse",
+    "GLCAmitsurInvert.ofTracks",
+    "GLCAmitsurInvert.chainInverse",
+    "GLCAmitsurInvert.invert",
+    "GLCAmitsurInvert.C",
+    "GLCAmitsurInvert.x",
+    "GLCAmitsurInvert.genuine",
+    "GLCAmitsurInvert.over_quotient",
+    "GLCAmitsurInvert.automatic",
+    "GLCAmitsurInvert.first",
+    "GLCAmitsurInvert.second",
+    "GLCAmitsurInvert.chosen",
+    "GLCAmitsurInvert.actual_inverse",
+    "GLCAmitsurInvert.signedMap",
+    "GLCAmitsurInvert.reflects",
+    "GLCAmitsurInvert.evaluate",
+    "GLCAmitsurInvert.plus",
+    "GLCAmitsurInvert.minus",
+    "GLCAmitsurInvert.score",
+    "GLCAmitsurInvert.score_path",
+    "GLCAmitsurInvert.left_score",
+    "GLCAmitsurInvert.right_score",
+    "GLCAmitsurInvert.reverse_score",
+    "GLCAmitsurInvert.opposite",
+    "GLCAmitsurInvert.nondegenerate",
     "GLCAmitsurProd.pair_split",
     "GLCAmitsurProd.put",
     "GLCAmitsurProd.get",
