@@ -560,6 +560,44 @@ import GLCFullFinalTest
 import GLCWalkGraph
 import GLCFullFinalWalk
 import GLCFullFinalWalkTest
+import GLCJetOneStep
+import GLCJetSquareDirection
+import GLCJetOneDirection
+import GLCJetCubicProduct
+import GLCJetSquareExistence
+import GLCJetCubicCompose
+import GLCJetSquareExistenceTest
+import GLCJetCubicEdges
+import GLCJetCubicCriterion
+import GLCJetSquareTaylor
+import GLCJetSquareDivided
+import GLCJetSquareCubic
+import GLCJetDiagonalRecurrence
+import GLCJetCubicTest
+import GLCJetFiniteTranslation
+import GLCJetSquareRecurrence
+import GLCJetSquareTranslation
+import GLCJetTranslationFaces
+import GLCJetDividedAction
+import GLCJetSquareOrdered
+import GLCJetEtaleTaylor
+import GLCJetSquareAllOrders
+import GLCJetEtaleComposition
+import GLCJetEtaleRectangle
+import GLCJetAllOrdersTest
+import GLCJetEtaleExistence
+import GLCJetEtaleRectangleTest
+import GLCJetEtaleChartTest
+import GLCJetTriangle
+import GLCJetTriangleSplice
+import GLCJetEtaleTriangle
+import GLCJetTriangleControl
+import GLCJetEtaleCoframe
+import GLCJetEtaleCurvature
+import GLCJetEtaleFrames
+import GLCJetEtaleFlatTransport
+import GLCJetChartIndependent
+import GLCJetChartNonlinear
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -40816,6 +40854,283 @@ example : ∃ y : ConeData other 0, IsColimitVertex other y ∧
   obtain ⟨_,_,y,_,_,_,_,_,h,p⟩ := GLCFoundations.FullFinal.Frame.transport
   exact ⟨y,h,fun A a => (p A a).2⟩
 end FullFinalWalkSmoke
+#print axioms GLCJet.SquareChart.Direction.partialX
+#print axioms GLCJet.SquareChart.Direction.partialX_x
+#print axioms GLCJet.SquareChart.Direction.partialX_u
+#print axioms GLCJet.SquareChart.Direction.step
+#print axioms GLCJet.SquareChart.Direction.step_sq
+#print axioms GLCJet.SquareChart.Direction.taylor
+#print axioms GLCJet.SquareChart.Direction.right_eq_taylor
+#print axioms GLCJet.SquareChart.Direction.scalar
+#print axioms GLCJet.OneStep.jet
+#print axioms GLCJet.OneStep.map_jet
+#print axioms GLCJet.OneStep.unit
+#print axioms GLCJet.OneStep.compose
+#print axioms GLCJet.OneStep.transport
+#print axioms GLCJet.OneStep.invertible
+#print axioms GLCJet.OneStep.normalized
+#print axioms GLCJet.OneStep.first_jet
+#print axioms GLCJet.OneStep.point
+#print axioms GLCJet.OneStep.positive
+#print axioms GLCJet.OneStep.cube
+#print axioms GLCJet.OneStep.jump
+#print axioms GLCJet.OneStep.error_mem
+#print axioms GLCJet.OneStep.edge
+#print axioms GLCJet.OneStep.cocycle
+#print axioms GLCJet.SquareChart.Direction.cov
+#print axioms GLCJet.SquareChart.Direction.leibniz
+#print axioms GLCJet.SquareChart.Direction.cov_frame
+#print axioms GLCJet.SquareChart.Direction.second
+#print axioms GLCJet.SquareChart.Direction.twice
+#print axioms GLCJet.SquareChart.Direction.second_frame
+#print axioms GLCJet.SquareChart.Direction.matrix
+#print axioms GLCJet.SquareChart.Direction.transport_spec
+#print axioms GLCJet.SquareChart.Direction.control
+#print axioms GLCJet.SquareChart.Direction.partialX_w
+#print axioms GLCJet.SquareChart.Direction.lower_second
+#print axioms GLCJet.SquareChart.Direction.signed_entry
+#print axioms GLCJet.SquareChart.Direction.quadratic_control
+#print axioms GLCJet.Cubic.vanish
+#print axioms GLCJet.Cubic.product
+#print axioms GLCJet.Cubic.pos
+#print axioms GLCJet.Cubic.plus
+#print axioms GLCJet.Cubic.jet
+#print axioms GLCJet.Cubic.unit
+#print axioms GLCJet.Cubic.combine
+#print axioms GLCJet.Cubic.compose
+#print axioms GLCJet.SquareChart.Direction.halfD
+#print axioms GLCJet.SquareChart.Direction.double_halfD
+#print axioms GLCJet.SquareChart.Direction.halfD_mul
+#print axioms GLCJet.SquareChart.Direction.dx_cube
+#print axioms GLCJet.SquareChart.Direction.tprod
+#print axioms GLCJet.SquareChart.Direction.taylor₂
+#print axioms GLCJet.SquareChart.Direction.right_eq_taylor₂
+#print axioms GLCJet.SquareChart.Direction.scalar₂
+#print axioms GLCJet.SquareChart.Direction.divided
+#print axioms GLCJet.SquareChart.Direction.divided_frame
+#print axioms GLCJet.SquareChart.Direction.divided_one
+#print axioms GLCJet.SquareChart.Direction.divided_two
+#print axioms GLCJet.SquareChart.Direction.mixed12
+#print axioms GLCJet.SquareChart.Direction.deriv_product
+#print axioms GLCJet.SquareChart.Direction.deriv_twice
+#print axioms GLCJet.SquareChart.Direction.mixed21
+#print axioms GLCJet.Cubic.transport
+#print axioms GLCJet.Cubic.invertible
+#print axioms GLCJet.Cubic.cut
+#print axioms GLCJet.Cubic.normalized
+#print axioms GLCJet.Cubic.pt
+#print axioms GLCJet.Cubic.aug
+#print axioms GLCJet.Cubic.fourth
+#print axioms GLCJet.Cubic.change_mem
+#print axioms GLCJet.Cubic.s₀₁
+#print axioms GLCJet.Cubic.remainder
+#print axioms GLCJet.Cubic.edge
+#print axioms GLCJet.Cubic.cocycle
+#print axioms GLCJet.SquareChart.Direction.cubic
+#print axioms GLCJet.SquareChart.Direction.cubic_spec
+#print axioms GLCJet.SquareChart.Direction.half_at_two
+#print axioms GLCJet.SquareChart.Direction.ordered_test
+#print axioms GLCJet.SquareChart.Direction.mixed_test
+#print axioms GLCJet.SquareChart.Direction.control_cocycle
+#print axioms GLCJet.Translation.diagonal_step
+#print axioms GLCJet.Translation.cancel
+#print axioms GLCJet.Translation.convolution
+#print axioms GLCJet.Translation.translated_step
+#print axioms GLCJet.SquareChart.Direction.coef
+#print axioms GLCJet.SquareChart.Direction.coef_step
+#print axioms GLCJet.SquareChart.Direction.coef_add
+#print axioms GLCJet.SquareChart.Direction.coef_mul
+#print axioms GLCJet.SquareChart.Direction.along
+#print axioms GLCJet.SquareChart.Direction.along_step
+#print axioms GLCJet.SquareChart.Direction.along_product
+#print axioms GLCJet.SquareChart.Direction.ordered
+#print axioms GLCJet.Translation.collect
+#print axioms GLCJet.Translation.series
+#print axioms GLCJet.Translation.truncate
+#print axioms GLCJet.Translation.binomial
+#print axioms GLCJet.Translation.ordered_eval
+#print axioms GLCJet.SquareChart.Direction.coef_const
+#print axioms GLCJet.SquareChart.Direction.coef_x
+#print axioms GLCJet.SquareChart.Direction.coef_high
+#print axioms GLCJet.SquareChart.Direction.expansion
+#print axioms GLCJet.SquareChart.Direction.constant
+#print axioms GLCJet.SquareChart.Direction.taylorHom
+#print axioms GLCJet.SquareChart.Direction.expansion_x
+#print axioms GLCJet.SquareChart.Direction.expansion_mod
+#print axioms GLCJet.SquareChart.Direction.endpoint_all
+#print axioms GLCJet.SquareChart.Direction.evaluate
+#print axioms GLCJet.SquareChart.Direction.evaluate_zero
+#print axioms GLCJet.SquareChart.Direction.jump_mem
+#print axioms GLCJet.SquareChart.Direction.matrix_endpoint
+#print axioms GLCJet.SquareChart.Direction.translate_column
+#print axioms GLCJet.SquareChart.Direction.translated_product
+#print axioms GLCJet.SquareChart.Direction.evaluate_unit
+#print axioms GLCJet.Translation.sumAt
+#print axioms GLCJet.Translation.map_sumAt
+#print axioms GLCJet.Translation.pair
+#print axioms GLCJet.Translation.pair_cut
+#print axioms GLCJet.Translation.normalized
+#print axioms GLCJet.Translation.point
+#print axioms GLCJet.Translation.edge
+#print axioms GLCJet.Translation.cocycle
+#print axioms GLCJet.SquareChart.Direction.transport
+#print axioms GLCJet.SquareChart.Direction.transport_cut
+#print axioms GLCJet.SquareChart.Direction.transport_unit
+#print axioms GLCJet.SquareChart.Direction.transport_all
+#print axioms GLCJet.SquareChart.Direction.transport_first
+#print axioms GLCJet.SquareChart.Direction.transport_unique
+#print axioms GLCJet.SquareChart.Direction.recover_cubic
+#print axioms GLCJet.SquareChart.Direction.signed_tower
+#print axioms GLCJet.OneVariable.iter
+#print axioms GLCJet.OneVariable.step
+#print axioms GLCJet.OneVariable.iter_add
+#print axioms GLCJet.OneVariable.iter_unique
+#print axioms GLCJet.OneVariable.coeff
+#print axioms GLCJet.OneVariable.coeff_step
+#print axioms GLCJet.OneVariable.coeff_mul
+#print axioms GLCJet.OneVariable.along
+#print axioms GLCJet.OneVariable.product
+#print axioms GLCJet.OneVariable.terms
+#print axioms GLCJet.OneVariable.first
+#print axioms GLCJet.OneVariable.ordered
+#print axioms GLCJet.OneVariable.coeff_const
+#print axioms GLCJet.OneVariable.expansion
+#print axioms GLCJet.OneVariable.constant
+#print axioms GLCJet.OneVariable.taylorHom
+#print axioms GLCJet.OneVariable.expansion_coord
+#print axioms GLCJet.OneVariable.expansion_mod
+#print axioms GLCJet.OneVariable.coord
+#print axioms GLCJet.OneVariable.chart_ext
+#print axioms GLCJet.OneVariable.direction
+#print axioms GLCJet.OneVariable.direction_coord
+#print axioms GLCJet.OneVariable.endpoint
+#print axioms GLCJet.OneVariable.translated
+#print axioms GLCJet.OneVariable.compose
+#print axioms GLCJet.OneVariable.invertible
+#print axioms GLCJet.OneVariable.transport
+#print axioms GLCJet.OneVariable.cut
+#print axioms GLCJet.OneVariable.unit
+#print axioms GLCJet.OneVariable.all_orders
+#print axioms GLCJet.OneVariable.first_jet
+#print axioms GLCJet.OneVariable.exists_unique
+#print axioms GLCJet.OneVariable.square_specialization
+#print axioms GLCJet.OneVariable.square_control
+#print axioms GLCJet.OneVariable.identity_etale
+#print axioms GLCJet.OneVariable.base_parameter
+#print axioms GLCJet.Rectangle.divided_commute
+#print axioms GLCJet.Rectangle.mixed
+#print axioms GLCJet.Rectangle.commutator
+#print axioms GLCJet.Rectangle.mixed_zero_iff
+#print axioms GLCJet.Rectangle.convolution_apply
+#print axioms GLCJet.Rectangle.move
+#print axioms GLCJet.Rectangle.endpoint_square
+#print axioms GLCJet.Rectangle.transport_square
+#print axioms GLCJet.Rectangle.axis
+#print axioms GLCJet.Rectangle.axis_commute
+#print axioms GLCJet.Rectangle.coordinate
+#print axioms GLCJet.Rectangle.axis_coordinate
+#print axioms GLCJet.Rectangle.axis_endpoint
+#print axioms GLCJet.Rectangle.chart_square
+#print axioms GLCJet.Rectangle.upper
+#print axioms GLCJet.Rectangle.row
+#print axioms GLCJet.Rectangle.noncommuting_control
+#print axioms GLCJet.Rectangle.moved_control
+#print axioms GLCJet.Triangle.term
+#print axioms GLCJet.Triangle.eval
+#print axioms GLCJet.Triangle.nil
+#print axioms GLCJet.Triangle.factor
+#print axioms GLCJet.Triangle.map_eval
+#print axioms GLCJet.Triangle.shorten
+#print axioms GLCJet.Triangle.one_axis
+#print axioms GLCJet.Triangle.splice
+#print axioms GLCJet.Triangle.hop
+#print axioms GLCJet.Triangle.compose
+#print axioms GLCJet.Triangle.transport
+#print axioms GLCJet.Triangle.cut
+#print axioms GLCJet.Triangle.diagonal
+#print axioms GLCJet.Triangle.face
+#print axioms GLCJet.Triangle.cocycle
+#print axioms GLCJet.Triangle.order_two
+#print axioms GLCJet.Triangle.discrepancy
+#print axioms GLCJet.Triangle.defect
+#print axioms GLCJet.Triangle.firstStep
+#print axioms GLCJet.Triangle.secondStep
+#print axioms GLCJet.Triangle.cross
+#print axioms GLCJet.Triangle.planeEtale
+#print axioms GLCJet.Triangle.atX
+#print axioms GLCJet.Triangle.atX_coord
+#print axioms GLCJet.Triangle.signed
+#print axioms GLCJet.Triangle.control_cocycle
+#print axioms GLCJet.ChartForms.frame
+#print axioms GLCJet.ChartForms.frame_eq
+#print axioms GLCJet.ChartForms.read_frame
+#print axioms GLCJet.ChartForms.expand
+#print axioms GLCJet.ChartForms.differential
+#print axioms GLCJet.ChartForms.volume
+#print axioms GLCJet.ChartForms.top
+#print axioms GLCJet.ChartForms.orientation
+#print axioms GLCJet.ChartForms.component
+#print axioms GLCJet.ChartForms.component_pure
+#print axioms GLCJet.ChartForms.split
+#print axioms GLCJet.ChartForms.readVolume
+#print axioms GLCJet.ChartForms.readVolume_pure
+#print axioms GLCJet.ChartForms.dir
+#print axioms GLCJet.ChartForms.dir_smul
+#print axioms GLCJet.ChartForms.components
+#print axioms GLCJet.ChartForms.wedge_diag
+#print axioms GLCJet.ChartForms.curvature_dirs
+#print axioms GLCJet.ChartForms.coefficients
+#print axioms GLCJet.ChartForms.dir_apply
+#print axioms GLCJet.ChartForms.curvature_entry
+#print axioms GLCJet.ChartForms.flat_iff
+#print axioms GLCJet.ChartForms.cov
+#print axioms GLCJet.ChartForms.cov_smul
+#print axioms GLCJet.ChartForms.connection
+#print axioms GLCJet.ChartForms.connection_apply
+#print axioms GLCJet.ChartForms.rule
+#print axioms GLCJet.ChartForms.recover
+#print axioms GLCJet.ChartForms.reconstruct
+#print axioms GLCJet.ChartForms.flat_matrix
+#print axioms GLCJet.ChartForms.read_entry
+#print axioms GLCJet.ChartForms.flat_transport
+#print axioms GLCJet.ChartForms.observed
+#print axioms GLCJet.ChartForms.signed_control
+#print axioms GLCJet.ChartComparison.entry
+#print axioms GLCJet.ChartComparison.entry_pure
+#print axioms GLCJet.ChartComparison.firstJet
+#print axioms GLCJet.ChartComparison.intrinsic
+#print axioms GLCJet.ChartComparison.transport_first
+#print axioms GLCJet.ChartComparison.Chart
+#print axioms GLCJet.ChartComparison.via
+#print axioms GLCJet.ChartComparison.properties
+#print axioms GLCJet.ChartComparison.independent
+#print axioms GLCJet.ChartComparison.changeXY
+#print axioms GLCJet.ChartComparison.involution
+#print axioms GLCJet.ChartComparison.chartOf
+#print axioms GLCJet.ChartComparison.usual
+#print axioms GLCJet.ChartComparison.other
+#print axioms GLCJet.ChartComparison.rechart
+#print axioms GLCJet.ChartComparison.sample
+#print axioms GLCJet.ChartComparison.sample_left
+#print axioms GLCJet.ChartComparison.sample_right
+#print axioms GLCJet.ChartComparison.movedX
+#print axioms GLCJet.ChartComparison.moved_jump
+#print axioms GLCJet.ChartComparison.test_eval
+#print axioms GLCJet.ChartComparison.transport_control
+example := @GLCJet.SquareChart.Direction.quadratic_control
+example := @GLCJet.SquareChart.Direction.mixed_test
+example := @GLCJet.SquareChart.Direction.signed_tower
+example := @GLCJet.OneVariable.exists_unique
+example := @GLCJet.OneVariable.square_control
+example := @GLCJet.OneVariable.base_parameter
+example := @GLCJet.Rectangle.chart_square
+example := @GLCJet.Rectangle.moved_control
+example := @GLCJet.Triangle.signed
+example := @GLCJet.Triangle.control_cocycle
+example := @GLCJet.ChartForms.flat_transport
+example := @GLCJet.ChartForms.signed_control
+example := @GLCJet.ChartComparison.independent
+example := @GLCJet.ChartComparison.transport_control
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -41363,6 +41678,269 @@ expected = {
     "GLCFoundations.FullFinal.Frame.signedRow",
     "GLCFoundations.FullFinal.Frame.unequal",
     "GLCFoundations.FullFinal.Frame.transport",
+    "GLCJet.SquareChart.Direction.partialX",
+    "GLCJet.SquareChart.Direction.partialX_x",
+    "GLCJet.SquareChart.Direction.partialX_u",
+    "GLCJet.SquareChart.Direction.step",
+    "GLCJet.SquareChart.Direction.step_sq",
+    "GLCJet.SquareChart.Direction.taylor",
+    "GLCJet.SquareChart.Direction.right_eq_taylor",
+    "GLCJet.SquareChart.Direction.scalar",
+    "GLCJet.OneStep.jet",
+    "GLCJet.OneStep.map_jet",
+    "GLCJet.OneStep.unit",
+    "GLCJet.OneStep.compose",
+    "GLCJet.OneStep.transport",
+    "GLCJet.OneStep.invertible",
+    "GLCJet.OneStep.normalized",
+    "GLCJet.OneStep.first_jet",
+    "GLCJet.OneStep.point",
+    "GLCJet.OneStep.positive",
+    "GLCJet.OneStep.cube",
+    "GLCJet.OneStep.jump",
+    "GLCJet.OneStep.error_mem",
+    "GLCJet.OneStep.edge",
+    "GLCJet.OneStep.cocycle",
+    "GLCJet.SquareChart.Direction.cov",
+    "GLCJet.SquareChart.Direction.leibniz",
+    "GLCJet.SquareChart.Direction.cov_frame",
+    "GLCJet.SquareChart.Direction.second",
+    "GLCJet.SquareChart.Direction.twice",
+    "GLCJet.SquareChart.Direction.second_frame",
+    "GLCJet.SquareChart.Direction.matrix",
+    "GLCJet.SquareChart.Direction.transport_spec",
+    "GLCJet.SquareChart.Direction.control",
+    "GLCJet.SquareChart.Direction.partialX_w",
+    "GLCJet.SquareChart.Direction.lower_second",
+    "GLCJet.SquareChart.Direction.signed_entry",
+    "GLCJet.SquareChart.Direction.quadratic_control",
+    "GLCJet.Cubic.vanish",
+    "GLCJet.Cubic.product",
+    "GLCJet.Cubic.pos",
+    "GLCJet.Cubic.plus",
+    "GLCJet.Cubic.jet",
+    "GLCJet.Cubic.unit",
+    "GLCJet.Cubic.combine",
+    "GLCJet.Cubic.compose",
+    "GLCJet.SquareChart.Direction.halfD",
+    "GLCJet.SquareChart.Direction.double_halfD",
+    "GLCJet.SquareChart.Direction.halfD_mul",
+    "GLCJet.SquareChart.Direction.dx_cube",
+    "GLCJet.SquareChart.Direction.tprod",
+    "GLCJet.SquareChart.Direction.taylor₂",
+    "GLCJet.SquareChart.Direction.right_eq_taylor₂",
+    "GLCJet.SquareChart.Direction.scalar₂",
+    "GLCJet.SquareChart.Direction.divided",
+    "GLCJet.SquareChart.Direction.divided_frame",
+    "GLCJet.SquareChart.Direction.divided_one",
+    "GLCJet.SquareChart.Direction.divided_two",
+    "GLCJet.SquareChart.Direction.mixed12",
+    "GLCJet.SquareChart.Direction.deriv_product",
+    "GLCJet.SquareChart.Direction.deriv_twice",
+    "GLCJet.SquareChart.Direction.mixed21",
+    "GLCJet.Cubic.transport",
+    "GLCJet.Cubic.invertible",
+    "GLCJet.Cubic.cut",
+    "GLCJet.Cubic.normalized",
+    "GLCJet.Cubic.pt",
+    "GLCJet.Cubic.aug",
+    "GLCJet.Cubic.fourth",
+    "GLCJet.Cubic.change_mem",
+    "GLCJet.Cubic.s₀₁",
+    "GLCJet.Cubic.remainder",
+    "GLCJet.Cubic.edge",
+    "GLCJet.Cubic.cocycle",
+    "GLCJet.SquareChart.Direction.cubic",
+    "GLCJet.SquareChart.Direction.cubic_spec",
+    "GLCJet.SquareChart.Direction.half_at_two",
+    "GLCJet.SquareChart.Direction.ordered_test",
+    "GLCJet.SquareChart.Direction.mixed_test",
+    "GLCJet.SquareChart.Direction.control_cocycle",
+    "GLCJet.Translation.diagonal_step",
+    "GLCJet.Translation.cancel",
+    "GLCJet.Translation.convolution",
+    "GLCJet.Translation.translated_step",
+    "GLCJet.SquareChart.Direction.coef",
+    "GLCJet.SquareChart.Direction.coef_step",
+    "GLCJet.SquareChart.Direction.coef_add",
+    "GLCJet.SquareChart.Direction.coef_mul",
+    "GLCJet.SquareChart.Direction.along",
+    "GLCJet.SquareChart.Direction.along_step",
+    "GLCJet.SquareChart.Direction.along_product",
+    "GLCJet.SquareChart.Direction.ordered",
+    "GLCJet.Translation.collect",
+    "GLCJet.Translation.series",
+    "GLCJet.Translation.truncate",
+    "GLCJet.Translation.binomial",
+    "GLCJet.Translation.ordered_eval",
+    "GLCJet.SquareChart.Direction.coef_const",
+    "GLCJet.SquareChart.Direction.coef_x",
+    "GLCJet.SquareChart.Direction.coef_high",
+    "GLCJet.SquareChart.Direction.expansion",
+    "GLCJet.SquareChart.Direction.constant",
+    "GLCJet.SquareChart.Direction.taylorHom",
+    "GLCJet.SquareChart.Direction.expansion_x",
+    "GLCJet.SquareChart.Direction.expansion_mod",
+    "GLCJet.SquareChart.Direction.endpoint_all",
+    "GLCJet.SquareChart.Direction.evaluate",
+    "GLCJet.SquareChart.Direction.evaluate_zero",
+    "GLCJet.SquareChart.Direction.jump_mem",
+    "GLCJet.SquareChart.Direction.matrix_endpoint",
+    "GLCJet.SquareChart.Direction.translate_column",
+    "GLCJet.SquareChart.Direction.translated_product",
+    "GLCJet.SquareChart.Direction.evaluate_unit",
+    "GLCJet.Translation.sumAt",
+    "GLCJet.Translation.map_sumAt",
+    "GLCJet.Translation.pair",
+    "GLCJet.Translation.pair_cut",
+    "GLCJet.Translation.normalized",
+    "GLCJet.Translation.point",
+    "GLCJet.Translation.edge",
+    "GLCJet.Translation.cocycle",
+    "GLCJet.SquareChart.Direction.transport",
+    "GLCJet.SquareChart.Direction.transport_cut",
+    "GLCJet.SquareChart.Direction.transport_unit",
+    "GLCJet.SquareChart.Direction.transport_all",
+    "GLCJet.SquareChart.Direction.transport_first",
+    "GLCJet.SquareChart.Direction.transport_unique",
+    "GLCJet.SquareChart.Direction.recover_cubic",
+    "GLCJet.SquareChart.Direction.signed_tower",
+    "GLCJet.OneVariable.iter",
+    "GLCJet.OneVariable.step",
+    "GLCJet.OneVariable.iter_add",
+    "GLCJet.OneVariable.iter_unique",
+    "GLCJet.OneVariable.coeff",
+    "GLCJet.OneVariable.coeff_step",
+    "GLCJet.OneVariable.coeff_mul",
+    "GLCJet.OneVariable.along",
+    "GLCJet.OneVariable.product",
+    "GLCJet.OneVariable.terms",
+    "GLCJet.OneVariable.first",
+    "GLCJet.OneVariable.ordered",
+    "GLCJet.OneVariable.coeff_const",
+    "GLCJet.OneVariable.expansion",
+    "GLCJet.OneVariable.constant",
+    "GLCJet.OneVariable.taylorHom",
+    "GLCJet.OneVariable.expansion_coord",
+    "GLCJet.OneVariable.expansion_mod",
+    "GLCJet.OneVariable.coord",
+    "GLCJet.OneVariable.chart_ext",
+    "GLCJet.OneVariable.direction",
+    "GLCJet.OneVariable.direction_coord",
+    "GLCJet.OneVariable.endpoint",
+    "GLCJet.OneVariable.translated",
+    "GLCJet.OneVariable.compose",
+    "GLCJet.OneVariable.invertible",
+    "GLCJet.OneVariable.transport",
+    "GLCJet.OneVariable.cut",
+    "GLCJet.OneVariable.unit",
+    "GLCJet.OneVariable.all_orders",
+    "GLCJet.OneVariable.first_jet",
+    "GLCJet.OneVariable.exists_unique",
+    "GLCJet.OneVariable.square_specialization",
+    "GLCJet.OneVariable.square_control",
+    "GLCJet.OneVariable.identity_etale",
+    "GLCJet.OneVariable.base_parameter",
+    "GLCJet.Rectangle.divided_commute",
+    "GLCJet.Rectangle.mixed",
+    "GLCJet.Rectangle.commutator",
+    "GLCJet.Rectangle.mixed_zero_iff",
+    "GLCJet.Rectangle.convolution_apply",
+    "GLCJet.Rectangle.move",
+    "GLCJet.Rectangle.endpoint_square",
+    "GLCJet.Rectangle.transport_square",
+    "GLCJet.Rectangle.axis",
+    "GLCJet.Rectangle.axis_commute",
+    "GLCJet.Rectangle.coordinate",
+    "GLCJet.Rectangle.axis_coordinate",
+    "GLCJet.Rectangle.axis_endpoint",
+    "GLCJet.Rectangle.chart_square",
+    "GLCJet.Rectangle.upper",
+    "GLCJet.Rectangle.row",
+    "GLCJet.Rectangle.noncommuting_control",
+    "GLCJet.Rectangle.moved_control",
+    "GLCJet.Triangle.term",
+    "GLCJet.Triangle.eval",
+    "GLCJet.Triangle.nil",
+    "GLCJet.Triangle.factor",
+    "GLCJet.Triangle.map_eval",
+    "GLCJet.Triangle.shorten",
+    "GLCJet.Triangle.one_axis",
+    "GLCJet.Triangle.splice",
+    "GLCJet.Triangle.hop",
+    "GLCJet.Triangle.compose",
+    "GLCJet.Triangle.transport",
+    "GLCJet.Triangle.cut",
+    "GLCJet.Triangle.diagonal",
+    "GLCJet.Triangle.face",
+    "GLCJet.Triangle.cocycle",
+    "GLCJet.Triangle.order_two",
+    "GLCJet.Triangle.discrepancy",
+    "GLCJet.Triangle.defect",
+    "GLCJet.Triangle.firstStep",
+    "GLCJet.Triangle.secondStep",
+    "GLCJet.Triangle.cross",
+    "GLCJet.Triangle.planeEtale",
+    "GLCJet.Triangle.atX",
+    "GLCJet.Triangle.atX_coord",
+    "GLCJet.Triangle.signed",
+    "GLCJet.Triangle.control_cocycle",
+    "GLCJet.ChartForms.frame",
+    "GLCJet.ChartForms.frame_eq",
+    "GLCJet.ChartForms.read_frame",
+    "GLCJet.ChartForms.expand",
+    "GLCJet.ChartForms.differential",
+    "GLCJet.ChartForms.volume",
+    "GLCJet.ChartForms.top",
+    "GLCJet.ChartForms.orientation",
+    "GLCJet.ChartForms.component",
+    "GLCJet.ChartForms.component_pure",
+    "GLCJet.ChartForms.split",
+    "GLCJet.ChartForms.readVolume",
+    "GLCJet.ChartForms.readVolume_pure",
+    "GLCJet.ChartForms.dir",
+    "GLCJet.ChartForms.dir_smul",
+    "GLCJet.ChartForms.components",
+    "GLCJet.ChartForms.wedge_diag",
+    "GLCJet.ChartForms.curvature_dirs",
+    "GLCJet.ChartForms.coefficients",
+    "GLCJet.ChartForms.dir_apply",
+    "GLCJet.ChartForms.curvature_entry",
+    "GLCJet.ChartForms.flat_iff",
+    "GLCJet.ChartForms.cov",
+    "GLCJet.ChartForms.cov_smul",
+    "GLCJet.ChartForms.connection",
+    "GLCJet.ChartForms.connection_apply",
+    "GLCJet.ChartForms.rule",
+    "GLCJet.ChartForms.recover",
+    "GLCJet.ChartForms.reconstruct",
+    "GLCJet.ChartForms.flat_matrix",
+    "GLCJet.ChartForms.read_entry",
+    "GLCJet.ChartForms.flat_transport",
+    "GLCJet.ChartForms.observed",
+    "GLCJet.ChartForms.signed_control",
+    "GLCJet.ChartComparison.entry",
+    "GLCJet.ChartComparison.entry_pure",
+    "GLCJet.ChartComparison.firstJet",
+    "GLCJet.ChartComparison.intrinsic",
+    "GLCJet.ChartComparison.transport_first",
+    "GLCJet.ChartComparison.Chart",
+    "GLCJet.ChartComparison.via",
+    "GLCJet.ChartComparison.properties",
+    "GLCJet.ChartComparison.independent",
+    "GLCJet.ChartComparison.changeXY",
+    "GLCJet.ChartComparison.involution",
+    "GLCJet.ChartComparison.chartOf",
+    "GLCJet.ChartComparison.usual",
+    "GLCJet.ChartComparison.other",
+    "GLCJet.ChartComparison.rechart",
+    "GLCJet.ChartComparison.sample",
+    "GLCJet.ChartComparison.sample_left",
+    "GLCJet.ChartComparison.sample_right",
+    "GLCJet.ChartComparison.movedX",
+    "GLCJet.ChartComparison.moved_jump",
+    "GLCJet.ChartComparison.test_eval",
+    "GLCJet.ChartComparison.transport_control",
     "GLCJet.CoefficientJet.eval₂Hom_congr_coeff_top_ideal",
     "GLCJet.SecondDiagonal.point2_sub_point1_mem_total",
     "GLCJet.SecondDiagonal.middle_coefficients_agree_on_top",

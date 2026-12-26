@@ -7159,3 +7159,34 @@ common final row. One coherent cylinder fixes both restrictions and the
 apex. A smaller strict
 cofinal subdiagram still exists; this is not a proof of unrestricted
 compactness or general homotopy-coherent finality.
+
+### Finite-order transport existence on formally étale charts
+
+For a supplied formally étale one-variable polynomial chart over a
+commutative rational algebra, the coordinate derivation extends and its
+finite Taylor sum agrees with the actual second endpoint. The ordered
+matrix coefficient recurrence constructs normalized, invertible
+finite-order transport with prescribed first jet and the actual
+three-point cocycle, compatibly with truncation. Prior first-jet
+uniqueness applies in every positive order. The square-chart tests
+distinguish the two ordered mixed terms from the swapped product;
+the base-parameter test keeps the underlying coefficient fixed.
+
+On a supplied two-coordinate chart, the commuting-covariant-operator
+criterion gives the expected curvature matrix and the two orders of
+directional transport agree on a finite rectangle when each second
+leg is evaluated at its translated point. A noncommuting variable
+matrix control detects freezing that point. Under the two-coordinate
+flatness equation, the ordered product satisfies the actual three-point
+cocycle in every total-degree finite quotient, with compatible
+truncations and diagonal normalization. The signed control reads
+zero on the actual midpoint and −st on the frozen alternative.
+For a finite free Leibniz connection the actual étale Kähler coframe
+identifies intrinsic curvature with the signed coordinate expression.
+Thus intrinsic flatness yields the all-orders cocycle in this setting.
+Regression values −1, 0, +1 distinguish nonflat from flat inputs.
+For two supplied charts on the same framed module, first-jet uniqueness
+identifies their transports in every finite actual quotient. A nonlinear
+coordinate test detects the nonzero mixed change before comparison.
+This is the classical framed construction on supplied charts, not
+global gluing, a derived comparison, or verified upstream interoperability.
