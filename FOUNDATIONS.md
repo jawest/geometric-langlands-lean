@@ -7484,3 +7484,33 @@ cone vertex. Only the second admits the displayed split line. The first satisfie
 the public cone equation but cannot factor through either moment chart; its
 incidence obstruction persists after nonzero flat base change. This does not change
 the field-level projection statement and does not assert derived support.
+
+### An abstract proof cut for the adjunction-unit argument
+
+`GLCUnitCut` isolates a categorical step suggested by the field-point
+argument in the Jordan–Anthropic formalization. A natural isomorphism
+of the representable Hom functors determines an epimorphism whose
+precomposition detects the original adjunction comparison. In a
+pretriangulated category, if a chosen object generates the evaluated
+object under the stated shifts, retracts and distinguished extensions,
+Artinian shifted Hom spaces force that epimorphism to be invertible.
+The lemma does not assume that the point right adjoint preserves
+coproducts. The tests include a shifted signed rational map and a
+noninvertible split epimorphism invisible to nonzero probes when the
+generation hypothesis is absent.
+
+This is independently checked on this repository’s pin. It is not a
+replacement proof in the upstream Lean release. To use it there, the
+actual point evaluation, compact generation and Artinian field-point
+inputs have to instantiate the abstract hypotheses, and the dependency
+change must be checked on the native theorem.
+
+`GLCProofDependencyAudit` measures the transitive constants in a checked
+declaration’s type and proof body separately from the owning module’s
+transitive imports. It follows available theorem and opaque values,
+reports missing constants, and does not infer that an unavailable body
+is dependency-free. Its positive test checks two proofs of the same
+statement with equal axiom sets and import closures, but different
+proof dependencies. This is the measurement we intend to apply to the
+native adapter after it elaborates; a shorter source file is not a
+substitute for that comparison.

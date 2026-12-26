@@ -971,6 +971,9 @@ import GLCJetResolution
 import GLCJetIncidence
 import GLCJetIncidenceFlat
 import GLCJetIncidenceTest
+import GLCUnitCut
+import GLCProofDependencyAudit
+import GLCProofDependencyAuditTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -46055,6 +46058,26 @@ example : splitIncident (upper (ε : ℚ[ε])) := line_split (upper_line _)
 end
 end GLCJetIncidenceSmoke
 end
+#print axioms UnitCut.extract
+#print axioms UnitCut.point
+#print axioms UnitCut.silent
+#print axioms UnitCut.splitTest
+#print axioms UnitCut.triangleTest
+#print axioms UnitCut.detect
+#print axioms UnitCut.fibre
+#print axioms UnitCut.viaFibre
+#print axioms UnitCut.sign
+#print axioms UnitCut.signed
+#print axioms UnitCut.invisible
+#print axioms ProofAudit.walk
+#print axioms ProofAudit.inspect
+#print axioms ProofAudit.moduleReport
+#print axioms GLCProofAuditWitness.direct
+#print axioms GLCProofAuditWitness.routed
+noncomputable section
+example := @UnitCut.viaFibre
+example := UnitCut.signed
+example := UnitCut.invisible
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -48516,6 +48539,22 @@ expected = {
     "GLCJet.PolynomialLine.divided_on_frame",
     "GLCJet.PolynomialLine.atTwo",
     "GLCJet.PolynomialLine.signed_test",
+    "UnitCut.extract",
+    "UnitCut.point",
+    "UnitCut.silent",
+    "UnitCut.splitTest",
+    "UnitCut.triangleTest",
+    "UnitCut.detect",
+    "UnitCut.fibre",
+    "UnitCut.viaFibre",
+    "UnitCut.sign",
+    "UnitCut.signed",
+    "UnitCut.invisible",
+    "ProofAudit.walk",
+    "ProofAudit.inspect",
+    "ProofAudit.moduleReport",
+    "GLCProofAuditWitness.direct",
+    "GLCProofAuditWitness.routed",
     "GLCJet.LineSlTwo.Gr.Moment.Incidence.op",
     "GLCJet.LineSlTwo.Gr.Moment.Incidence.flag",
     "GLCJet.LineSlTwo.Gr.Moment.Incidence.mem_flag",
