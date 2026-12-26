@@ -7531,3 +7531,17 @@ right adjoint. This does not establish a dependency cut in the full
 Jordan–Anthropic proof: its compact-image and geometric generation arguments
 have separate coproduct-preservation inputs. It also does not instantiate the
 criterion in the native Lean 4.33.1 model.
+
+
+### Affine excess Tor at the upper infinitesimal point
+
+`GLCJetTorComparison` and `GLCJetTorGeneration` calculate actual
+Mathlib `Tor₁` for the upper infinitesimal point on both affine charts.
+They find a full two-generator basis on each chart, compute the signed
+transition with its factor of two, and glue the generated modules on the
+reduced two-chart model to `𝒪(-1) ⊕ 𝒪(-1)`. The projective-resolution
+comparison uses the affine rings of these charts.
+
+This does not identify the resulting two-chart model with the homology sheaf
+of an independently constructed global derived pullback. In particular it
+does not establish a global derived or Jordan–Anthropic singular-support result.

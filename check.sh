@@ -972,6 +972,8 @@ import GLCJetIncidence
 import GLCJetIncidenceFlat
 import GLCJetIncidenceTest
 import GLCJetSkyTest
+import GLCJetTorComparison
+import GLCJetTorGeneration
 import GLCUnitCut
 import GLCUnitCutNoeth
 import GLCProofDependencyAudit
@@ -46353,6 +46355,85 @@ run_cmd do
       !new.bodyReach.names.contains ``UnitCut.viaFibre &&
       new.bodyReach.missing.isEmpty do
     throwError "Noetherian proof did not replace the Artinian finiteness argument"
+#print axioms GLCJet.Excess.gluedPairIso
+#print axioms GLCJet.Excess.north_iso
+#print axioms GLCJet.Excess.south_iso
+#print axioms GLCJet.Excess.glued_on
+#print axioms GLCJet.Excess.respects_restrictions
+#print axioms GLCJet.Excess.coordinates_n
+#print axioms GLCJet.Excess.coordinates_s
+#print axioms GLCJet.Excess.on_north
+#print axioms GLCJet.Excess.on_south
+#print axioms GLCJet.Excess.actual_glue
+#print axioms GLCJet.Excess.overlapFrame
+#print axioms GLCJet.Excess.onOverlapSections
+#print axioms GLCJet.Excess.onOverlap_val
+#print axioms GLCJet.Excess.missing_two
+#print axioms GLCJet.Excess.quadratic_survives
+#print axioms GLCJet.Excess.wrong_shear
+#print axioms GLCJet.Excess.off_diagonal
+#print axioms GLCJet.Excess.matrix_forward
+#print axioms GLCJet.Excess.matrix_backward
+#print axioms GLCJet.Excess.common_plane
+#print axioms GLCJet.Excess.north_disjoint
+#print axioms GLCJet.Excess.south_disjoint
+#print axioms GLCJet.Excess.north_two
+#print axioms GLCJet.Excess.south_two
+#print axioms GLCJet.Excess.readOverlap_eq
+#print axioms GLCJet.Excess.ideal_three
+#print axioms GLCJet.Excess.tripleRow
+#print axioms GLCJet.Excess.reduce_three
+#print axioms GLCJet.Excess.triple_down
+#print axioms GLCJet.Excess.fiber_cancel
+#print axioms GLCJet.Excess.north_row
+#print axioms GLCJet.Excess.south_row
+#print axioms GLCJet.Excess.lift_rep
+#print axioms GLCJet.Excess.sum_rep
+#print axioms GLCJet.Excess.tor_generate
+#print axioms GLCJet.Excess.north_all
+#print axioms GLCJet.Excess.south_all
+#print axioms GLCJet.Excess.north_basis
+#print axioms GLCJet.Excess.south_basis
+#print axioms GLCJet.Excess.signed_unique
+
+namespace GLCJet.Excess
+noncomputable section
+example := north_two ℚ
+example := south_two ℚ
+example := wrong_shear ℚ
+example := quadratic_survives ℚ
+example := matrix_forward ℚ
+example := matrix_backward ℚ
+example := on_north ℚ
+example := on_south ℚ
+example := actual_glue ℚ
+example := gluedPairIso ℚ
+example := glued_on ℚ (extraLine ℚ)
+example := missing_two ℚ
+end
+end GLCJet.Excess
+
+namespace GLCJet.Excess
+noncomputable section
+example := ideal_three ℚ
+example := @reduce_three
+example := @tor_generate
+example := north_row ℚ
+example := south_row ℚ
+example := north_all ℚ
+example := south_all ℚ
+example := north_basis ℚ
+example := south_basis ℚ
+example := signed_unique ℚ
+example := missing_two ℚ
+example := wrong_shear ℚ
+example := gluedPairIso ℚ
+attribute [local instance] northAction
+example : Polynomial.C (0 : Polynomial ℚ) • signedClass ℚ + Polynomial.C (1 : Polynomial ℚ) • northExtra ℚ ≠
+    Polynomial.C (0 : Polynomial ℚ) • signedClass ℚ - Polynomial.C (1 : Polynomial ℚ) • northExtra ℚ :=
+  fun h => one_ne_zero ((signed_unique ℚ 0 1).mp h)
+end
+end GLCJet.Excess
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -46367,6 +46448,46 @@ import sys
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {
+    "GLCJet.Excess.gluedPairIso",
+    "GLCJet.Excess.north_iso",
+    "GLCJet.Excess.south_iso",
+    "GLCJet.Excess.glued_on",
+    "GLCJet.Excess.respects_restrictions",
+    "GLCJet.Excess.coordinates_n",
+    "GLCJet.Excess.coordinates_s",
+    "GLCJet.Excess.on_north",
+    "GLCJet.Excess.on_south",
+    "GLCJet.Excess.actual_glue",
+    "GLCJet.Excess.overlapFrame",
+    "GLCJet.Excess.onOverlapSections",
+    "GLCJet.Excess.onOverlap_val",
+    "GLCJet.Excess.missing_two",
+    "GLCJet.Excess.quadratic_survives",
+    "GLCJet.Excess.wrong_shear",
+    "GLCJet.Excess.off_diagonal",
+    "GLCJet.Excess.matrix_forward",
+    "GLCJet.Excess.matrix_backward",
+    "GLCJet.Excess.common_plane",
+    "GLCJet.Excess.north_disjoint",
+    "GLCJet.Excess.south_disjoint",
+    "GLCJet.Excess.north_two",
+    "GLCJet.Excess.south_two",
+    "GLCJet.Excess.readOverlap_eq",
+    "GLCJet.Excess.ideal_three",
+    "GLCJet.Excess.tripleRow",
+    "GLCJet.Excess.reduce_three",
+    "GLCJet.Excess.triple_down",
+    "GLCJet.Excess.fiber_cancel",
+    "GLCJet.Excess.north_row",
+    "GLCJet.Excess.south_row",
+    "GLCJet.Excess.lift_rep",
+    "GLCJet.Excess.sum_rep",
+    "GLCJet.Excess.tor_generate",
+    "GLCJet.Excess.north_all",
+    "GLCJet.Excess.south_all",
+    "GLCJet.Excess.north_basis",
+    "GLCJet.Excess.south_basis",
+    "GLCJet.Excess.signed_unique",
     "GLCJet.MixedPairCoordinates.P",
     "GLCJet.MixedPairCoordinates.Differ",
     "GLCJet.MixedPairCoordinates.Pair",
