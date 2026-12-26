@@ -7457,3 +7457,30 @@ retain order-two classes, check actual simplices bounding their
 doubles, and reject the excessive cutoff. These statements concern
 the specified normalized word models, not topological realization,
 unrestricted unbounded descent or a localization universal property.
+
+### Ordinary type-A₁ incidence resolution
+
+The two affine incidence quotients impose `im(N) ⊆ L ⊆ ker(N)` on
+actual test rings. They identify with the earlier cotangent charts
+and have their checked reciprocal-coordinate overlap. The resulting
+incidence map is a closed immersion into the actual scheme product
+of the nilpotent cone and standard ℙ¹ (and into the relative product
+over the ground field). Factorization through a chart is equivalent
+to killing its incidence ideal, also for rings with nilpotents.
+
+For binary Proj over a field the reciprocal chart supplies the
+valuative lift. Over a characteristic-zero field the resulting
+moment map is proper, its explicit source is smooth of relative
+dimension two, and both the puncture and its inverse image are
+dense. Over that open the map is an isomorphism; the scheme-theoretic
+vertex fiber is standard ℙ¹. The rational controls distinguish the
+incorrect diagonal sign, although that sign still satisfies the
+cone equation. These are ordinary type-A₁ statements, not a derived
+or higher-rank Springer comparison.
+
+The dual-number test separates scheme-theoretic image and actual incidence witnesses.
+Both trace-zero square-zero matrices ε diag(1, −1) and ε E₁₂ reduce to the same
+cone vertex. Only the second admits the displayed split line. The first satisfies
+the public cone equation but cannot factor through either moment chart; its
+incidence obstruction persists after nonzero flat base change. This does not change
+the field-level projection statement and does not assert derived support.

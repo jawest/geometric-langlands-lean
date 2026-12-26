@@ -951,6 +951,26 @@ import GLCAmitsurSphereFaces
 import GLCAmitsurSphereCut
 import GLCAmitsurSphereDisk
 import GLCAmitsurSphereTest
+import GLCJetFlagLine
+import GLCJetFlagIdeal
+import GLCJetFlagIso
+import GLCJetFlagCross
+import GLCJetFlagTest
+import GLCJetFlagGlue
+import GLCJetClosedAffine
+import GLCJetClosedRange
+import GLCJetClosedPair
+import GLCJetClosedAbsolute
+import GLCJetClosedTest
+import GLCJetProperChart
+import GLCJetProperLine
+import GLCJetProperMoment
+import GLCJetDense
+import GLCJetSmoothPlane
+import GLCJetResolution
+import GLCJetIncidence
+import GLCJetIncidenceFlat
+import GLCJetIncidenceTest
 import GLCAmitsurCanonicalTracks
 import GLCAmitsurCanonicalTracksTest
 import GLCAmitsurNaturalityCell
@@ -45798,6 +45818,243 @@ example := @GLCAmitsurSphere.sharp_two
 end
 end GLCAmitsurSphereSmoke
 end
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.op
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.flag
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.mem_flag
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.incident
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.criterion
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.diag
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.twice_diag
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.chart_diag
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.equations
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.equations_iff
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.represents
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.Coord
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.out
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cone
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.slope
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.universal
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.solve
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.param
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.param_C
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.param_X
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.param_kills
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.toChart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.to_cone
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.to_slope
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.coord_ext
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.fromChart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.from_x
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.from_t
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.from_c
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.from_cone
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.from_to
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.to_from
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.paramIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.param_pivot
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.Patch
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.incl
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.powers_map
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.localIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.local_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cross
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_on
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_cone
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_slope
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_fiber
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_unique
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.rational
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.rational_cone
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.rational_agree
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.readings
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.sign_test
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.affine
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.joint
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.leftEdge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.rightEdge
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.left_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.right_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.insertChart
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.insert_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.insert_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.intersection
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.assembly
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.map_cone
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.direction
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.direction_X
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.direction_C
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.map_line
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.poly_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.coneBase
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.baseChange
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.drop
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cut
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.chart_product
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cut_closed
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cut_cone
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cut_slope
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.iso_range
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.toLine
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.over_axis
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.proj_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.range_other
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.range_second
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.overlap_preimage
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.range_leg
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.line_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.target
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.chart_eq
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient_fst
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient_snd
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient_open
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.target_cover
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.over_field
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.pairMap
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.pair_fst
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.pair_snd
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.on_ambient
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cut_square
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.pair_closed
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.affine_diagonal
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.relative_closed
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.closed_product
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.factor_iff
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.sample
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.sample_C
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.sample_X
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.sample_coordinates
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.sample_iff
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.signed_product
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.binary_cover
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.change_point
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.chart_point
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.integral_point
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.binary_valuative
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.binary_proper
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.projection_proper
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.moment_proper
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.puncture_isIso
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.moment_geometry
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.signed_reciprocal
+#print axioms AlgebraicGeometry.Proj.isSeparated
+#print axioms AlgebraicGeometry.UniversallyClosed.of_valuativeCriterion
+#print axioms ValuationRing.isInteger_or_isInteger
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.free_coordinate
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.polynomial_standard
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.plane_smooth
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.dense_principal
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.cone_domain
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.dense_puncture
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.dense_inverse_image
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.plane_structure
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.smooth_surface
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.smooth_source
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.ordinary_resolution
+#print axioms GLCJet.LineSlTwo.Gr.Moment.Incidence.rational_puncture
+#print axioms AlgebraicGeometry.IsSmoothOfRelativeDimension.isSmooth
+#print axioms PrimeSpectrum.irreducibleSpace
+#print axioms GLCJet.Incidence.Plane
+#print axioms GLCJet.Incidence.Mat
+#print axioms GLCJet.Incidence.diagonal
+#print axioms GLCJet.Incidence.upper
+#print axioms GLCJet.Incidence.incident
+#print axioms GLCJet.Incidence.splitIncident
+#print axioms GLCJet.Incidence.hasLine
+#print axioms GLCJet.Incidence.line_split
+#print axioms GLCJet.Incidence.cone_diagonal
+#print axioms GLCJet.Incidence.cone_upper
+#print axioms GLCJet.Incidence.diagonal_kernel
+#print axioms GLCJet.Incidence.diagonal_obstruction
+#print axioms GLCJet.Incidence.upper_first
+#print axioms GLCJet.Incidence.upper_line
+#print axioms GLCJet.Incidence.eps_ne
+#print axioms GLCJet.Incidence.eps_exact
+#print axioms GLCJet.Incidence.flat_kernel
+#print axioms GLCJet.Incidence.flat_ne
+#print axioms GLCJet.Incidence.diagonal_map
+#print axioms GLCJet.Incidence.upper_map
+#print axioms GLCJet.Incidence.flat_control
+#print axioms GLCJet.Incidence.reduce
+#print axioms GLCJet.Incidence.same_vertex
+#print axioms GLCJet.Incidence.dual_control
+#print axioms GLCJet.Incidence.reads
+#print axioms GLCJet.Incidence.direction
+#print axioms GLCJet.Incidence.diagonalPoint
+#print axioms GLCJet.Incidence.diagonal_reads
+#print axioms GLCJet.Incidence.firstChart
+#print axioms GLCJet.Incidence.chart_upper
+#print axioms GLCJet.Incidence.no_chart_diagonal
+noncomputable section
+namespace GLCJet.LineSlTwo.Gr.Moment.Incidence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open GLCJet.LineSlTwo.Gr.Moment.Puncture.Full
+
+example : IsClosedImmersion (pairMap ℚ) := pair_closed ℚ
+
+example : IsClosedImmersion
+    (prod.lift (moment ℚ) (project ℚ ≫ (standardIso ℚ).hom)) :=
+  closed_product ℚ
+
+example :
+    (∃ a : Spec (CommRingCat.of ℚ) ⟶ space ℚ, a ≫ pairMap ℚ =
+      Spec.map (CommRingCat.ofHom (sample 2)) ≫ ambient ℚ false) ∧
+    ¬ (∃ a : Spec (CommRingCat.of ℚ) ⟶ space ℚ, a ≫ pairMap ℚ =
+      Spec.map (CommRingCat.ofHom (sample (-2))) ≫ ambient ℚ false) :=
+  signed_product
+end GLCJet.LineSlTwo.Gr.Moment.Incidence
+
+namespace GLCJet.LineSlTwo.Gr.Moment.Incidence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open GLC1.ProjectiveLine
+open GLCJet.LineSlTwo.Gr.Moment.Puncture GLCJet.LineSlTwo.Gr.Moment.Puncture.Full
+
+example : IsProper (Standard.structureMap ℚ) := binary_proper ℚ
+
+example : IsProper (moment ℚ) ∧ IsIso (pullback.snd (moment ℚ) (awayVertex ℚ).ι) ∧
+    IsPullback (standardZero ℚ) (Standard.structureMap ℚ) (moment ℚ) (vertexIn ℚ) :=
+  moment_geometry ℚ
+
+example :
+    atCoord (-2) ≫ projLeg ℚ false = atCoord (-1/2) ≫ projLeg ℚ true ∧
+    atCoord (-2) ≫ projLeg ℚ false ≠ atCoord (1/2) ≫ projLeg ℚ true :=
+  signed_reciprocal
+end GLCJet.LineSlTwo.Gr.Moment.Incidence
+
+namespace GLCJet.LineSlTwo.Gr.Moment.Incidence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open GLCJet.LineSlTwo.Gr.Moment.Puncture GLCJet.LineSlTwo.Gr.Moment.Puncture.Full
+
+example : IsSmoothOfRelativeDimension 2 (moment ℚ ≫ coneBase ℚ) :=
+  (ordinary_resolution ℚ).2.1
+
+example : Dense (awayVertex ℚ).carrier ∧ Dense ((moment ℚ) ⁻¹ᵁ (awayVertex ℚ)).carrier :=
+  ⟨dense_puncture ℚ, dense_inverse_image ℚ⟩
+
+example (p : Spec (CommRingCat.of ℚ)) :
+    ∀ b, (fullReading b ≫ leg ℚ b).base p ∈ (moment ℚ) ⁻¹ᵁ (awayVertex ℚ) :=
+  (rational_puncture p).2.2.2
+end GLCJet.LineSlTwo.Gr.Moment.Incidence
+
+section
+namespace GLCJetIncidenceSmoke
+noncomputable section
+open GLCJet.Incidence DualNumber
+example := same_vertex ℚ
+example := dual_control ℚ
+example := diagonal_reads ℚ
+example := chart_upper ℚ
+example := no_chart_diagonal ℚ false
+example := no_chart_diagonal ℚ true
+example := @flat_kernel
+example := @flat_control
+example : ¬ hasLine (diagonal (ε : ℚ[ε])) :=
+  fun h => diagonal_obstruction _ eps_ne (line_split h)
+example : splitIncident (upper (ε : ℚ[ε])) := line_split (upper_line _)
+end
+end GLCJetIncidenceSmoke
+end
 LEAN
 # Give Lean a 64 MiB thread stack for the combined proof and axiom audit.
 # The combined audit needs a larger Lean worker stack (KiB).
@@ -48259,6 +48516,174 @@ expected = {
     "GLCJet.PolynomialLine.divided_on_frame",
     "GLCJet.PolynomialLine.atTwo",
     "GLCJet.PolynomialLine.signed_test",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.op",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.flag",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.mem_flag",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.incident",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.criterion",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.diag",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.twice_diag",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.chart_diag",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.equations",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.equations_iff",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.represents",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.Coord",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.out",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cone",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.slope",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.universal",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.solve",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.param",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.param_C",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.param_X",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.param_kills",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.toChart",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.to_cone",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.to_slope",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.coord_ext",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.fromChart",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.from_x",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.from_t",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.from_c",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.from_cone",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.from_to",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.to_from",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.paramIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.param_pivot",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.Patch",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.incl",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.powers_map",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.localIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.local_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cross",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_on",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_cone",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_slope",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_fiber",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cross_unique",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.rational",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.rational_cone",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.rational_agree",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.readings",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.sign_test",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.affine",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.joint",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.leftEdge",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.rightEdge",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.left_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.right_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.insertChart",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.insert_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.insert_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.intersection",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.assembly",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.map_cone",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.direction",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.direction_X",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.direction_C",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.map_line",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.poly_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.coneBase",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.baseChange",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.drop",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cut",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.chart_product",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cut_closed",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cut_cone",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cut_slope",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.iso_range",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.toLine",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.over_axis",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.proj_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.range_other",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.range_second",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.overlap_preimage",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.range_leg",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.line_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.target",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.chart_eq",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient_fst",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient_snd",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.ambient_open",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.target_cover",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.over_field",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.pairMap",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.pair_fst",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.pair_snd",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.on_ambient",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cut_square",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.pair_closed",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.affine_diagonal",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.relative_closed",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.closed_product",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.factor_iff",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.sample",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.sample_C",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.sample_X",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.sample_coordinates",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.sample_iff",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.signed_product",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.binary_cover",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.change_point",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.chart_point",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.integral_point",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.binary_valuative",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.binary_proper",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.projection_proper",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.moment_proper",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.puncture_isIso",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.moment_geometry",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.signed_reciprocal",
+    "AlgebraicGeometry.Proj.isSeparated",
+    "AlgebraicGeometry.UniversallyClosed.of_valuativeCriterion",
+    "ValuationRing.isInteger_or_isInteger",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.free_coordinate",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.polynomial_standard",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.plane_smooth",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.dense_principal",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.cone_domain",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.dense_puncture",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.dense_inverse_image",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.plane_structure",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.smooth_surface",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.smooth_source",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.ordinary_resolution",
+    "GLCJet.LineSlTwo.Gr.Moment.Incidence.rational_puncture",
+    "AlgebraicGeometry.IsSmoothOfRelativeDimension.isSmooth",
+    "PrimeSpectrum.irreducibleSpace",
+    "GLCJet.Incidence.Plane",
+    "GLCJet.Incidence.Mat",
+    "GLCJet.Incidence.diagonal",
+    "GLCJet.Incidence.upper",
+    "GLCJet.Incidence.incident",
+    "GLCJet.Incidence.splitIncident",
+    "GLCJet.Incidence.hasLine",
+    "GLCJet.Incidence.line_split",
+    "GLCJet.Incidence.cone_diagonal",
+    "GLCJet.Incidence.cone_upper",
+    "GLCJet.Incidence.diagonal_kernel",
+    "GLCJet.Incidence.diagonal_obstruction",
+    "GLCJet.Incidence.upper_first",
+    "GLCJet.Incidence.upper_line",
+    "GLCJet.Incidence.eps_ne",
+    "GLCJet.Incidence.eps_exact",
+    "GLCJet.Incidence.flat_kernel",
+    "GLCJet.Incidence.flat_ne",
+    "GLCJet.Incidence.diagonal_map",
+    "GLCJet.Incidence.upper_map",
+    "GLCJet.Incidence.flat_control",
+    "GLCJet.Incidence.reduce",
+    "GLCJet.Incidence.same_vertex",
+    "GLCJet.Incidence.dual_control",
+    "GLCJet.Incidence.reads",
+    "GLCJet.Incidence.direction",
+    "GLCJet.Incidence.diagonalPoint",
+    "GLCJet.Incidence.diagonal_reads",
+    "GLCJet.Incidence.firstChart",
+    "GLCJet.Incidence.chart_upper",
+    "GLCJet.Incidence.no_chart_diagonal",
     "GLCAmitsurWindow.term",
     "GLCAmitsurWindow.on",
     "GLCAmitsurWindow.off",
